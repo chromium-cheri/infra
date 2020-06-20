@@ -1002,6 +1002,127 @@ func getACSLabConfig(scanner *bufio.Scanner, machinelse *fleet.MachineLSE) {
 //
 // Pools(repeated string) -> getServos()
 func getLabstation(scanner *bufio.Scanner, machinelse *fleet.MachineLSE) {
+	labstation := &chromeosLab.Labstation{
+		Hostname: machinelse.Hostname,
+		Rpm: &chromeosLab.RPM{
+			PowerunitName:   machinelse.GetChromeosMachineLse().GetDeviceLse().GetRpmInterface().GetRpm(),
+			PowerunitOutlet: fmt.Sprint(machinelse.GetChromeosMachineLse().GetDeviceLse().GetRpmInterface().GetPort()),
+		},
+	}
+	machinelse.GetChromeosMachineLse().GetDeviceLse().Device = &fleet.ChromeOSDeviceLSE_Labstation{
+		Labstation: labstation,
+	}
+	input := &Input{
+		Key:      "Pools (y/n)",
+		Desc:     fmt.Sprintf("%sPool?", OptionToEnter),
+		Required: true,
+	}
+	for input != nil {
+		if input.Desc != "" {
+			fmt.Println(input.Desc)
+		}
+		fmt.Print(input.Key, ": ")
+		for scanner.Scan() {
+			value := scanner.Text()
+			if value == "" && input.Required {
+				fmt.Println(input.Key, RequiredField)
+				fmt.Print(input.Key, ": ")
+				continue
+			}
+			switch input.Key {
+			// Labstation
+			// repeated pools
+			case "Pools (y/n)":
+				vals, done := getRepeatedStringInput(nil, nil, scanner, value, "Pool", input, false)
+				if done {
+					labstation.Pools = vals
+					// get repeated servos
+					getServos(scanner, machinelse)
+					input = nil
+				}
+			}
+			break
+		}
+	}
+}
+
+// getServos get repeated Servos input in interactive mode
+//
+// Servos(repeated) ->  Servo Hostname(string) -> Servo Port(int) ->
+// -> Servo Serial(string) -> Servo Type(string)
+func getServos(scanner *bufio.Scanner, machinelse *fleet.MachineLSE) {
+	servos := make([]*chromeosLab.Servo, 0, 0)
+	var servo *chromeosLab.Servo
+	input := &Input{
+		Key:      "Servos (y/n)",
+		Desc:     fmt.Sprintf("%sServo?", OptionToEnter),
+		Required: true,
+	}
+	for input != nil {
+		if input.Desc != "" {
+			fmt.Println(input.Desc)
+		}
+		fmt.Print(input.Key, ": ")
+		for scanner.Scan() {
+			value := scanner.Text()
+			if value == "" && input.Required {
+				fmt.Println(input.Key, RequiredField)
+				fmt.Print(input.Key, ": ")
+				continue
+			}
+			switch input.Key {
+			// repeated Servos
+			case "Servos (y/n)":
+				value = strings.ToLower(value)
+				if value == "y" {
+					input = &Input{
+						Key: "Servo Hostname",
+					}
+				} else if value == "n" {
+					input = nil
+				} else {
+					input = &Input{
+						Key:      "Servos (y/n)",
+						Desc:     fmt.Sprintf("%s%sServo?", WrongInput, OptionToEnter),
+						Required: true,
+					}
+				}
+			case "Servo Hostname":
+				servo = &chromeosLab.Servo{
+					ServoHostname: value,
+				}
+				input = &Input{
+					Key: "Servo Port",
+				}
+			case "Servo Port":
+				if value != "" {
+					port := getIntInput(value, input)
+					if port == -1 {
+						break
+					}
+					servo.ServoPort = port
+				}
+				input = &Input{
+					Key: "Servo Serial",
+				}
+			case "Servo Serial":
+				servo.ServoSerial = value
+				input = &Input{
+					Key: "Servo Type",
+				}
+			case "Servo Type":
+				servo.ServoType = value
+				servos = append(servos, servo)
+				machinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = servos
+				input = &Input{
+					Key:      "Servos (y/n)",
+					Desc:     fmt.Sprintf("%sServo?", OptionToEnterMore),
+					Required: true,
+				}
+			}
+			break
+		}
+	}
 }
 
 // getOSServerLse get ChromeOSServerLSE input in interactive mode
