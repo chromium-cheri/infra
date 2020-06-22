@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a849bc06_daf3b123",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-06-22T21:17:53Z",
+      "side": 1,
+      "message": "Will update the list if there are any more to look for at EOD. Is it possible to push the change at EOD or morning tomorrow to avoid backfilling unwanted asset tags?",
+      "range": {
+        "startLine": 368,
+        "startChar": 1,
+        "endLine": 368,
+        "endChar": 45
+      },
+      "revId": "9910c821dc4dbc49199b3bdcae31c948833a1e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
