@@ -11,6 +11,7 @@ from __future__ import absolute_import
 from mock import Mock, patch
 import unittest
 import re
+import urllib
 
 from api import resource_name_converters as rnc
 from framework import exceptions
@@ -130,7 +131,7 @@ class ResourceNameConverterTest(unittest.TestCase):
   def testIngestHotlistItemNames(self):
     """We can get Issue IDs from HotlistItems resource names."""
     names = [
-        'hotlists/78909/items/proj.1',
+        'hotlists/78909/items/proj%2E1',
         'hotlists/78909/items/goose.2']
     self.assertEqual(
         rnc.IngestHotlistItemNames(self.cnxn, names, self.services),
@@ -540,9 +541,9 @@ class ResourceNameConverterTest(unittest.TestCase):
         self.cnxn, query_ids, self.project_1.project_id, self.services)
 
     expected_value_1 = 'projects/{}/savedQueries/{}'.format(
-        self.project_1.project_name, self.psq_1.name)
+        self.project_1.project_name, urllib.quote(self.psq_1.name))
     expected_value_2 = 'projects/{}/savedQueries/{}'.format(
-        self.project_1.project_name, self.psq_2.name)
+        self.project_1.project_name, urllib.quote(self.psq_2.name))
     self.assertEqual(
         outcome, {
             self.psq_1.query_id: expected_value_1,

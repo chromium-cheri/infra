@@ -17,6 +17,7 @@ and return resource names.
 
 import re
 import logging
+import urllib
 
 from features import features_constants
 from framework import exceptions
@@ -186,7 +187,12 @@ def IngestHotlistItemNames(cnxn, names, services):
   """
   project_local_id_pairs = []
   for name in names:
-    match = _GetResourceNameMatch(name, HOTLIST_ITEM_NAME_RE)
+    # py3 version
+    # https://docs.python.org/3/library/urllib.parse.html#url-quoting
+    # Periods, although they don't need to be escaped, might be escaped by
+    # requestors.
+    decoded_name = urllib.unquote(name)
+    match = _GetResourceNameMatch(decoded_name, HOTLIST_ITEM_NAME_RE)
     project_local_id_pairs.append(
         (match.group('project_name'), int(match.group('local_id'))))
   return _IssueIdsFromLocalIds(cnxn, project_local_id_pairs, services)
@@ -801,6 +807,7 @@ def ConvertProjectSavedQueryNames(cnxn, query_ids, project_id, services):
           'Ignoring saved query referencing a non-existent id: %s '
           'or not in project: %s', query_id, project_id)
       continue
+    # Some characters e.g. (= and /) do need to be url escaped.
     ids_to_names[query_id] = PROJECT_SQ_NAME_TMPL.format(
-        project_name=project_name, query_name=query.name)
+        project_name=project_name, query_name=urllib.quote(query.name))
   return ids_to_names
