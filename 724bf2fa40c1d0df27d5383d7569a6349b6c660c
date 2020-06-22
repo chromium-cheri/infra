@@ -84,6 +84,53 @@
     },
     {
       "key": {
+        "uuid": "cb0586f4_0f88c4ad",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-22T18:03:48Z",
+      "side": 1,
+      "message": "OK thanks for clarifiyng.",
+      "parentUuid": "6259e95d_1ebb5bf2",
+      "range": {
+        "startLine": 1324,
+        "startChar": 0,
+        "endLine": 1324,
+        "endChar": 67
+      },
+      "revId": "724bf2fa40c1d0df27d5383d7569a6349b6c660c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56b4094f_5bcf3c34",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-22T18:03:48Z",
+      "side": 1,
+      "message": "I\u0027ve read the comment written in the code a few times now and compared it with what\u0027s implemented and I think they may mismatch. See code example below",
+      "range": {
+        "startLine": 1328,
+        "startChar": 0,
+        "endLine": 1328,
+        "endChar": 56
+      },
+      "revId": "724bf2fa40c1d0df27d5383d7569a6349b6c660c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "79f3d3d9_b282151d",
         "filename": "appengine/monorail/tracker/tracker_helpers.py",
         "patchSetId": 1
@@ -175,6 +222,29 @@
       "revId": "724bf2fa40c1d0df27d5383d7569a6349b6c660c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d0361f8_675e76b7",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1344,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-22T18:03:48Z",
+      "side": 1,
+      "message": "issue_a Delta { blocked_on_remove: [issue_b]}\n\n  blocking_remove[issue_b] \u003d [issue_a]\n\nComment based on code\n\nblocking_remove with {issue_b: [issue_a]} means that issue_b is being updated to remove issue_a from their list of blocking issues\n\n\nOriginal comment\n\n    # e.g. removed_blocking with {iid_1: [iid_2, iid_3]} means that\n    # issue 2 and issue 3 are being updated to remove issue 1 from their\n    # blocked_on list of issues.\n\nSo I think the only thing that needs to change is blocked_on \u003d\u003e blocking? (and updating the name from removed_blocking)\n\nAlthough I may be missing something with all of this",
+      "range": {
+        "startLine": 1344,
+        "startChar": 0,
+        "endLine": 1344,
+        "endChar": 48
+      },
+      "revId": "724bf2fa40c1d0df27d5383d7569a6349b6c660c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
