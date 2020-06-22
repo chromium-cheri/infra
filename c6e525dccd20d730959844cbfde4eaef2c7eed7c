@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19e71f6c_e1772d82",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-06-22T21:22:27Z",
+      "side": 1,
+      "message": "These names should be consistent, e.g., they should all be set*TaskName\n\nor you can take off the TaskName",
+      "range": {
+        "startLine": 59,
+        "startChar": 14,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "revId": "c6e525dccd20d730959844cbfde4eaef2c7eed7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
