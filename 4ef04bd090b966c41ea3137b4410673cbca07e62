@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef8df922_30713ae7",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-22T07:18:12Z",
+      "side": 1,
+      "message": "servo is not needed for deployment of labstation at least for now because\n\n* currently we only add servo to labstation when we deploy a DUT with a servo.\n\n* I\u0027m not sure if there\u0027s case like OS lab want to deploy servo and labstation together before they deploy machines. Probably yes, but can we treat it as a feature request and have a full solution for it when it comes true instead of adding servo supports here? e.g. if you allow servos deployment here, you need to change some current deployment workflow, e.g. change the way to check the servo port duplication.",
+      "range": {
+        "startLine": 1040,
+        "startChar": 5,
+        "endLine": 1040,
+        "endChar": 35
+      },
+      "revId": "4ef04bd090b966c41ea3137b4410673cbca07e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
