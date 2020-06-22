@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "da3a2119_a5b5ab4f",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-announcement/chops-announcement.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-22T18:08:51Z",
+      "side": 1,
+      "message": "Added. I\u0027ve been unsure if we should include types for all properties. \n\nVS codes type checking seems to not particularly care either way, and it does feel a bit redundant with LitElement\u0027s property type definitions, so I\u0027ve ended up usually omitting them except in cases where having more detail beyond \"Object\" or \"Array\" seems useful. \n\nBut I don\u0027t feel super strongly about this. Consistency/not having to think too hard about whether to add type annotations is definitely also nice! So I did that here. :)",
+      "parentUuid": "4e23222b_5d59ccda",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 29
+      },
+      "revId": "e9df6c8855a78fe5e09b60e524867ec3384b41bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a407a802_374b15d6",
         "filename": "appengine/monorail/static_src/elements/chops/chops-announcement/chops-announcement.js",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "e9df6c8855a78fe5e09b60e524867ec3384b41bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88260ff9_10389a44",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-announcement/chops-announcement.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-22T18:08:51Z",
+      "side": 1,
+      "message": "Done, thank you!",
+      "parentUuid": "a407a802_374b15d6",
+      "range": {
+        "startLine": 145,
+        "startChar": 5,
+        "endLine": 145,
+        "endChar": 25
+      },
+      "revId": "e9df6c8855a78fe5e09b60e524867ec3384b41bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
