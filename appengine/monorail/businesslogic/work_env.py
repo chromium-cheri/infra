@@ -977,6 +977,42 @@ class WorkEnv(object):
 
     return new_issue, comment
 
+  def CreateIssueFromDelta(self, _issue, _description, _issue_delta):
+    # type: (tracker_pb2.Issue, str, tracker_pb2.IssueDelta) ->
+    #     tracker_pb2.Issue
+    """Creates issue from base issue, issue description, and delta.
+
+    Args:
+      issue: Base issue, as protorpc Issue
+      description: Issue description
+      issue_delta: Difference between desired issue and base issue
+
+    Returns:
+      Newly created issue, as protorpc Issue.
+
+    Raises:
+      TODO(crbug/monorail/7197): Document errors when implemented
+    """
+    # Check proposed owner is in project, else throw
+    # Check proposed owner is not a group, else throw
+    # Check summary has been edited if required, else throw
+    # Check summary is not too long, else throw
+    # Check description is not blank string, else throw
+    # Check description is not too long, else throw
+    # Check description is different from template default, else throw
+
+    # Check edit permission on field values of issue deltas, else throw
+
+    # Merge delta into issue
+
+    # Capitalize every line of description
+
+    # Update attachment quota, if full throw
+
+    # Create issue by calling work_env.CreateIssue
+
+    return tracker_pb2.Issue()
+
   def MoveIssue(self, issue, target_project):
     """Move issue to the target_project.
 
