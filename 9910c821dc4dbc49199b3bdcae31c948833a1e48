@@ -22,6 +22,30 @@
       "revId": "9910c821dc4dbc49199b3bdcae31c948833a1e48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "823e2920_b022e8d3",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-22T21:21:48Z",
+      "side": 1,
+      "message": "need to discuss with lab and deputy. I remembered there\u0027s a war room for this. Please check with @gregory",
+      "parentUuid": "a849bc06_daf3b123",
+      "range": {
+        "startLine": 368,
+        "startChar": 1,
+        "endLine": 368,
+        "endChar": 45
+      },
+      "revId": "9910c821dc4dbc49199b3bdcae31c948833a1e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
