@@ -248,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "6b3a9c8d_8ce5dfc1",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1344,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-22T18:50:48Z",
+      "side": 1,
+      "message": "(1) \"blocking_remove with {issue_b: [issue_a]} means that issue_b is being updated to remove issue_a from issue_b\u0027s list of blocking issues.\"\n\nYes.\n\nAnd I still think the original comment is consistent with the above, it\u0027s just phrased from the \"perspective\" of issue_a.\nRephrasing the original comment in the context of the issue_b+issue_a example (Rather than the iid_1, iid_2, iid_3 example):\n\n(2) \"blocking_remove with {issue_b: [issue_a]} means that issue_a is being updated to remove issue_b from issue_a\u0027s list of blocked_on issues.\"\n\nAFAICT, (1) and (2) are consistent with each other.",
+      "parentUuid": "3d0361f8_675e76b7",
+      "range": {
+        "startLine": 1344,
+        "startChar": 0,
+        "endLine": 1344,
+        "endChar": 48
+      },
+      "revId": "724bf2fa40c1d0df27d5383d7569a6349b6c660c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "464d0f00_5f3fd49d",
         "filename": "appengine/monorail/tracker/tracker_helpers.py",
         "patchSetId": 1
