@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "744cc938_638ab30f",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-22T23:48:35Z",
+      "side": 1,
+      "message": "Based on pattern maybe name will be \u0027GetDeviceManualRepairRecords\u0027 event it works with one",
+      "revId": "b4272025bfdbd7f04661af0cb489e321eea1d8ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d554779_cabf2ba8",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-22T23:48:35Z",
+      "side": 1,
+      "message": "Based on pattern maybe name will be \u0027UpdateDeviceManualRepairRecords\u0027 event it works with one",
+      "revId": "b4272025bfdbd7f04661af0cb489e321eea1d8ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5125df19_957aae58",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-22T23:48:35Z",
+      "side": 1,
+      "message": "is it one record per DUT/servo/labstation?\n\nHow many record will be created when lab tech is tryiing to repair DUT-set with servo and labstation - 1 or 3?",
+      "revId": "b4272025bfdbd7f04661af0cb489e321eea1d8ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15dcacc8_03048941",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-22T23:48:35Z",
+      "side": 1,
+      "message": "Can we combine then in one? I think in any case it looks like: b/xxxxx or crbug/xxxxx  like how we write in  CL?",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 253,
+        "endChar": 30
+      },
+      "revId": "b4272025bfdbd7f04661af0cb489e321eea1d8ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9ada433_4cf8b820",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-22T23:48:35Z",
+      "side": 1,
+      "message": "is info or record? are we going to return latest record or last 5 of them to see some pattern?",
+      "revId": "b4272025bfdbd7f04661af0cb489e321eea1d8ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
