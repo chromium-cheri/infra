@@ -226,3 +226,37 @@ func (s *DecoratedInventory) DeviceConfigsExists(ctx context.Context, req *Devic
 	}
 	return
 }
+
+func (s *DecoratedInventory) GetDeviceManualRepairRecord(ctx context.Context, req *GetDeviceManualRepairRecordRequest) (rsp *GetDeviceManualRepairRecordResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "GetDeviceManualRepairRecord", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.GetDeviceManualRepairRecord(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "GetDeviceManualRepairRecord", rsp, err)
+	}
+	return
+}
+
+func (s *DecoratedInventory) UpdateDeviceManualRepairRecord(ctx context.Context, req *UpdateDeviceManualRepairRecordRequest) (rsp *UpdateDeviceManualRepairRecordResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "UpdateDeviceManualRepairRecord", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.UpdateDeviceManualRepairRecord(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "UpdateDeviceManualRepairRecord", rsp, err)
+	}
+	return
+}
