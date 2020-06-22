@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "8d7cafaa_a56f06b6",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-06-22T21:39:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "191d4dc3_82f34124",
+      "revId": "0ab8c4517ef74a0ce167eef7972966d10f3fe412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb5a6494_629c5367",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
         "patchSetId": 4
@@ -62,6 +80,30 @@
       "revId": "0ab8c4517ef74a0ce167eef7972966d10f3fe412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86439c69_145b750a",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-06-22T21:39:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb5a6494_629c5367",
+      "range": {
+        "startLine": 236,
+        "startChar": 8,
+        "endLine": 236,
+        "endChar": 24
+      },
+      "revId": "0ab8c4517ef74a0ce167eef7972966d10f3fe412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "66a97fb5_28e43b11",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-06-22T21:39:23Z",
+      "side": 1,
+      "message": "In the current spreadsheet they use, they track Servo, DUT, and Labstation for repair type: go/chromeos-repair-list",
+      "parentUuid": "924d5276_db69b3d0",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 242,
+        "endChar": 14
+      },
+      "revId": "0ab8c4517ef74a0ce167eef7972966d10f3fe412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d4f7f2d_35e71ba6",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
         "patchSetId": 4
@@ -111,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "a4f20d68_0aaeda86",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-06-22T21:39:23Z",
+      "side": 1,
+      "message": "Yes agreed. Information can all be retrieved from inventory.",
+      "parentUuid": "3d4f7f2d_35e71ba6",
+      "range": {
+        "startLine": 248,
+        "startChar": 9,
+        "endLine": 251,
+        "endChar": 18
+      },
+      "revId": "0ab8c4517ef74a0ce167eef7972966d10f3fe412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ae7c6fe_3bb07e5c",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
         "patchSetId": 4
@@ -131,6 +221,30 @@
       "revId": "0ab8c4517ef74a0ce167eef7972966d10f3fe412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed50edf3_a996ee12",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-06-22T21:39:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ae7c6fe_3bb07e5c",
+      "range": {
+        "startLine": 255,
+        "startChar": 8,
+        "endLine": 255,
+        "endChar": 21
+      },
+      "revId": "0ab8c4517ef74a0ce167eef7972966d10f3fe412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -171,6 +285,30 @@
       "revId": "0ab8c4517ef74a0ce167eef7972966d10f3fe412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "967f482e_75af10dc",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-06-22T21:39:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72333949_0743f549",
+      "range": {
+        "startLine": 274,
+        "startChar": 33,
+        "endLine": 274,
+        "endChar": 59
+      },
+      "revId": "0ab8c4517ef74a0ce167eef7972966d10f3fe412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
