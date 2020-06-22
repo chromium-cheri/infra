@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2a5326c_bab49b36",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-22T07:12:47Z",
+      "side": 1,
+      "message": "The changes here are not backward-compatible, will break bigquery table dump (for now) or other logics (when it\u0027s in prod)",
+      "revId": "cb5c0e26409e12683907f2462f4fdac8ac14e4cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
