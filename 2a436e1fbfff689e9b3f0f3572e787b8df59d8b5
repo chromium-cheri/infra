@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a11dd50d_9a1e9a6b",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-06-22T22:38:12Z",
+      "side": 1,
+      "message": "This doesn\u0027t do anything?\n\n\"Read reads up to len(p) bytes into p.\"\n\nThe len of resp.Stdout is 0.",
+      "range": {
+        "startLine": 115,
+        "startChar": 35,
+        "endLine": 115,
+        "endChar": 41
+      },
+      "revId": "2a436e1fbfff689e9b3f0f3572e787b8df59d8b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50712981_3a45581e",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-06-22T22:38:12Z",
+      "side": 1,
+      "message": "These two goroutines are accessing the same err variable as the main goroutine concurrently (data race).",
+      "revId": "2a436e1fbfff689e9b3f0f3572e787b8df59d8b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
