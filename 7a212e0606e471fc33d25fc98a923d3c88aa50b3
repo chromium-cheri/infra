@@ -16,6 +16,24 @@
       "revId": "7a212e0606e471fc33d25fc98a923d3c88aa50b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c0a2c58_268407d0",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-22T05:10:59Z",
+      "side": 1,
+      "message": "Applied only for task names. I think project code is not related to the task names.",
+      "parentUuid": "69217a62_d29bae32",
+      "revId": "7a212e0606e471fc33d25fc98a923d3c88aa50b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
