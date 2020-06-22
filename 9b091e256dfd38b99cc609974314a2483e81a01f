@@ -22,6 +22,30 @@
       "revId": "9b091e256dfd38b99cc609974314a2483e81a01f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3fe58ae_63116444",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-22T18:59:50Z",
+      "side": 1,
+      "message": "with sql implemented as is, a set would not work here\n\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/framework/sql.py;l\u003d742?q\u003dSelect\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F",
+      "parentUuid": "1192a9e7_919046dc",
+      "range": {
+        "startLine": 1303,
+        "startChar": 16,
+        "endLine": 1303,
+        "endChar": 20
+      },
+      "revId": "9b091e256dfd38b99cc609974314a2483e81a01f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
