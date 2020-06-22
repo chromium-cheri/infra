@@ -56,6 +56,12 @@ service Inventory {
 
   // DeviceConfigsExists checks if the device_configs exists in the datastore
   rpc DeviceConfigsExists(DeviceConfigsExistsRequest) returns (DeviceConfigsExistsResponse);
+
+  // Get devices info and combine with repair information if exists in datastore
+  rpc GetDeviceManualRepairInfo(GetDeviceManualRepairInfoRequest) returns (GetDeviceManualRepairInfoResponse);
+
+  // Update devices repair action and state in datastore
+  rpc UpdateDeviceManualRepairInfo(UpdateDeviceManualRepairInfoRequest) returns (UpdateDeviceManualRepairInfoResponse);
 }
 
 message DeviceConfigsExistsRequest {
@@ -226,3 +232,58 @@ message AssetIDResponse {
   repeated AssetIDResult passed = 1;
   repeated AssetIDResult failed = 2;
 }
+
+message DeviceManualRepairInfo {
+  enum RepairType {
+    TYPE_DUT = 0;
+    TYPE_LABSTATION = 1;
+    TYPE_SERVO = 2;
+  };
+  RepairType repair_type = 1;
+
+  enum RepairState {
+    STATE_INVALID = 0;
+    STATE_NOT_STARTED = 1;
+    STATE_IN_PROGRESS = 2;
+    STATE_COMPLETED = 3;
+  }
+  RepairState repair_state = 2;
+
+  string buganizer_bug_url = 3;
+  string chromium_bug_url = 4;
+  string dut_repair_failure_description = 5;
+  string dut_verify_failure_description = 6;
+  string servo_failure_description = 7;
+  string servo_verify_failure_description = 8;
+  string diagnosis = 9;
+  string repair_procedure = 10;
+
+  enum RepairActionType {
+    ACTION_FIX_LABSTATION = 0;
+    ACTION_FIX_SERVO = 1;
+    // yoshi cable/servo_micro
+    ACTION_FIX_YOSHI_CABLE = 2;
+    ACTION_VISUAL_INSPECTION = 3;
+    ACTION_DUT_POWER = 4;
+    ACTION_TROUBLESHOOT_DUT = 5;
+    // reimage/reflash DUT
+    ACTION_REIMAGE_DUT = 6;
+  }
+  repeated RepairActionType repair_actions = 11;
+}
+
+message GetDeviceManualRepairInfoRequest {
+  string hostname = 1;
+}
+
+message GetDeviceManualRepairInfoResponse {
+  DeviceManualRepairInfo device_repair_info = 2;
+  string repair_log_history_url = 3;
+}
+
+message UpdateDeviceManualRepairInfoRequest {
+  string hostname = 1;
+  DeviceManualRepairInfo device_repair_info = 2;
+}
+
+message UpdateDeviceManualRepairInfoResponse {}
