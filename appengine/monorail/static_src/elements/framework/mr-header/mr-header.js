@@ -10,6 +10,7 @@ import * as projectV0 from 'reducers/projectV0.js';
 import * as sitewide from 'reducers/sitewide.js';
 
 import {prpcClient} from 'prpc-client-instance.js';
+import 'elements/chops/chops-announcement/chops-announcement.js';
 import 'elements/framework/mr-keystrokes/mr-keystrokes.js';
 import '../mr-dropdown/mr-dropdown.js';
 import '../mr-dropdown/mr-account-dropdown.js';
