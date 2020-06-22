@@ -106,5 +106,24 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
     Raises:
       TODO(crbug/monorail/7197): Document errors when implemented
     """
-    # TODO(crbug/monorail/7197): Actually implement
-    return issue_objects_pb2.Issue();
+    # Check some basic permissions to avoid unnecessary computations
+    #   Get project id from template resource name.
+    #   Get project proto for permission checking.
+    #   Check user has create issue permission in this project.
+
+    # Make tracker_pb2.Issue from template
+    #   Get template name from request resource name
+    #   Look up tracker_pb2.TemplateDef, template_svc.GetTemplateByName()
+    #   Initiate empty tracker_pb2.Issue
+    #   Fill tracker_pb2.Issue with TemplateDef
+
+    # Make tracker_pb2.IssueDelta from request.template_issue_delta
+
+    # with work_env.WorkEnv(mc, self.services) as we:
+    #   created_issue = we.CreateIssueFromDelta(issue, description, delta)
+    #   we.StarIssue(created_issue, True)
+
+    # Return newly created API issue.
+    # return converters.ConvertIssue(created_issue)
+
+    return issue_objects_pb2.Issue()
