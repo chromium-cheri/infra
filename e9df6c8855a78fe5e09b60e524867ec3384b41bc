@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e23222b_5d59ccda",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-announcement/chops-announcement.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-06-22T17:35:37Z",
+      "side": 1,
+      "message": "Do we need typing on these other properties?",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 29
+      },
+      "revId": "e9df6c8855a78fe5e09b60e524867ec3384b41bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a407a802_374b15d6",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-announcement/chops-announcement.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-06-22T17:35:37Z",
+      "side": 1,
+      "message": "\"Fetches the announcement from a given service.\"?",
+      "range": {
+        "startLine": 145,
+        "startChar": 5,
+        "endLine": 145,
+        "endChar": 25
+      },
+      "revId": "e9df6c8855a78fe5e09b60e524867ec3384b41bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
