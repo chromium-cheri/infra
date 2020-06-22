@@ -272,6 +272,30 @@
     },
     {
       "key": {
+        "uuid": "a4d64dc3_3190e2c8",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1344,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-22T22:39:33Z",
+      "side": 1,
+      "message": "I understand now what was confusing to me.\n\nI think a way to reword it so that future Jessans won\u0027t be confused would be\n\n# e.g. `blocking_remove` with {iid_1: [iid_2, iid_3]} means that `TrackImpactedIssues` has been called with a delta of {blocked_on_remove: [iid_1]} for both issue 2 and issue 3.\n\nIs that still a correct description?",
+      "parentUuid": "6b3a9c8d_8ce5dfc1",
+      "range": {
+        "startLine": 1344,
+        "startChar": 0,
+        "endLine": 1344,
+        "endChar": 48
+      },
+      "revId": "724bf2fa40c1d0df27d5383d7569a6349b6c660c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "464d0f00_5f3fd49d",
         "filename": "appengine/monorail/tracker/tracker_helpers.py",
         "patchSetId": 1
