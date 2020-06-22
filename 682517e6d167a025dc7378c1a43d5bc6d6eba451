@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2ed62640_6c636539",
+        "filename": "appengine/monorail/framework/exceptions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-22T19:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83b58b37_25b4b4f5",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 10
+      },
+      "revId": "682517e6d167a025dc7378c1a43d5bc6d6eba451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b373f49_4c8f85cc",
         "filename": "appengine/monorail/framework/test/exceptions_test.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a56d4e7c_862fc930",
+        "filename": "appengine/monorail/framework/test/exceptions_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-22T19:12:50Z",
+      "side": 1,
+      "message": "Done\ninstead of additional test, just updated this one.\nOriginally the different exception types was not testing anything, so I don\u0027t think we\u0027re losing any test coverage by making them the same type.",
+      "parentUuid": "0b373f49_4c8f85cc",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "682517e6d167a025dc7378c1a43d5bc6d6eba451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39b6eb74_b080f3cb",
         "filename": "appengine/monorail/framework/test/exceptions_test.py",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2020-06-22T18:17:41Z",
       "side": 1,
       "message": "just to make sure I understand this means \"if no exceptions are raised in the wrapped code\"?",
+      "range": {
+        "startLine": 44,
+        "startChar": 47,
+        "endLine": 44,
+        "endChar": 74
+      },
+      "revId": "682517e6d167a025dc7378c1a43d5bc6d6eba451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd7b59a2_47144ef7",
+        "filename": "appengine/monorail/framework/test/exceptions_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-22T19:12:50Z",
+      "side": 1,
+      "message": "yeap",
+      "parentUuid": "39b6eb74_b080f3cb",
       "range": {
         "startLine": 44,
         "startChar": 47,
