@@ -647,3 +647,13 @@ func (is *InventoryServerImpl) DeviceConfigsExists(ctx context.Context, req *api
 	}
 	return response, err
 }
+
+// GetDeviceManualRepairRecord checks if there is a current manual repair for a given device hostname.
+func (is *InventoryServerImpl) GetDeviceManualRepairRecord(ctx context.Context, req *api.GetDeviceManualRepairRecordRequest) (rsp *api.GetDeviceManualRepairRecordResponse, err error) {
+	return nil, nil
+}
+
+// UpdateDeviceManualRepairRecord updates the current manual repair record for a given device hostname.
+func (is *InventoryServerImpl) UpdateDeviceManualRepairRecord(ctx context.Context, req *api.UpdateDeviceManualRepairRecordRequest) (rsp *api.UpdateDeviceManualRepairRecordResponse, err error) {
+	return nil, nil
+}
