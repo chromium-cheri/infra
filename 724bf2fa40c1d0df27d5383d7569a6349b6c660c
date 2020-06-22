@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "2e0d01c2_f51d6035",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-22T23:20:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56b4094f_5bcf3c34",
+      "range": {
+        "startLine": 1328,
+        "startChar": 0,
+        "endLine": 1328,
+        "endChar": 56
+      },
+      "revId": "724bf2fa40c1d0df27d5383d7569a6349b6c660c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79f3d3d9_b282151d",
         "filename": "appengine/monorail/tracker/tracker_helpers.py",
         "patchSetId": 1
@@ -293,6 +317,30 @@
       "revId": "724bf2fa40c1d0df27d5383d7569a6349b6c660c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5b5b6c3_cbdd1b07",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1344,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-22T23:20:50Z",
+      "side": 1,
+      "message": "yeap this is an accurate description.\nThanks for being confused and giving me a clearer description.",
+      "parentUuid": "a4d64dc3_3190e2c8",
+      "range": {
+        "startLine": 1344,
+        "startChar": 0,
+        "endLine": 1344,
+        "endChar": 48
+      },
+      "revId": "724bf2fa40c1d0df27d5383d7569a6349b6c660c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
