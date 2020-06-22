@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5f6e6bb8_2796bc14",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-22T23:19:22Z",
+      "side": 1,
+      "message": "I am a little confused too. I can see this pattern is quite common in Google3 code. \nThe implementor defines both the interface and private struct, and returns the interface to consumer, e.g. http://shortn/_a0x89TDm9S\n\nI think the readability guideline is for the client which may have multiple implementers, like getting the area of a circle and a square. But here and in many other Chops/Google3 projects, only one implementer exists. And we just use interface to hide the implementation details. So seems not much difference where to define the interface. I think it is better to follow the conventions in this repo.\n\n\u003e Should ramBufferedBQInserter be made public with all the field inside made private?\nAdd a TODO here because I think this discussion may need a larger context. Many go files in Chops are defining interface inside implementer.",
+      "parentUuid": "2e6fe6ec_4230a5d2",
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7d1363d_fe77c6a2",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
         "patchSetId": 10
@@ -57,6 +75,30 @@
       "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0f4ab2d_b021aac1",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-22T23:19:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7d1363d_fe77c6a2",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -131,6 +173,30 @@
     },
     {
       "key": {
+        "uuid": "c262ebdc_ac332ede",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-22T23:19:22Z",
+      "side": 1,
+      "message": "Thanks for catching it.\nThe initial code is copied from \"infra/qscheduler/service/app/eventlog/ram.go\", where the RAMBufferedBQInserter is an exported type.\nGo to Gary\u0027s recommendation to save one more level delegation.\nI will add unit test in following CL, so that it can be reviewed.",
+      "parentUuid": "a456cab8_123108e7",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 14
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41de0420_5a136381",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
         "patchSetId": 10
@@ -151,6 +217,30 @@
       "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "333cafb6_c35be8de",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-22T23:19:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41de0420_5a136381",
+      "range": {
+        "startLine": 63,
+        "startChar": 24,
+        "endLine": 63,
+        "endChar": 27
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -177,6 +267,30 @@
     },
     {
       "key": {
+        "uuid": "3f44f9e7_9d678f51",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-22T23:19:22Z",
+      "side": 1,
+      "message": "Thanks for catching it. Exactly, they are not used in result flow.",
+      "parentUuid": "01c3ee47_868210a3",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 59
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c391c1b8_ec9f4223",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
         "patchSetId": 10
@@ -197,6 +311,30 @@
       "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8e7ffff_b111321b",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-22T23:19:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c391c1b8_ec9f4223",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 54
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -247,6 +385,30 @@
     },
     {
       "key": {
+        "uuid": "b3139fe1_0b4c2972",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-22T23:19:22Z",
+      "side": 1,
+      "message": "Ack. I will follow the example and file a CL to handle the auth things.",
+      "parentUuid": "aad218c1_19c563e0",
+      "range": {
+        "startLine": 158,
+        "startChar": 52,
+        "endLine": 158,
+        "endChar": 68
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be6bc7ce_8c44050d",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
         "patchSetId": 10
@@ -282,6 +444,24 @@
     },
     {
       "key": {
+        "uuid": "e65f949a_2b85ef4c",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-22T23:19:22Z",
+      "side": 1,
+      "message": "Thanks for pointing that. As http client is safe for concurrent use, I bring it to the main pipeline, thus it can be shared by Buildbucket and bigquery connection.",
+      "parentUuid": "67917e9b_3a873493",
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9961066_fa261aee",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
         "patchSetId": 10
@@ -305,6 +485,30 @@
     },
     {
       "key": {
+        "uuid": "51869190_0627b644",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-22T23:19:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9961066_fa261aee",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 4
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a638c9cd_04d420b2",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
         "patchSetId": 10
@@ -325,6 +529,30 @@
       "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42f08a68_8d5d4cf7",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-22T23:19:22Z",
+      "side": 1,
+      "message": "Thanks. Since this dispatcher works in async way, we need .CloudAndDrain() to finish before ACK all messages.\nInstead add `defer bqClient.Close()` for the case of an early return.",
+      "parentUuid": "a638c9cd_04d420b2",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 28
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -372,6 +600,30 @@
       "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04829d8a_9cf4e06d",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-22T23:19:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be893df1_a8589b24",
+      "range": {
+        "startLine": 169,
+        "startChar": 5,
+        "endLine": 169,
+        "endChar": 15
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
