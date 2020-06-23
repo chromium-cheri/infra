@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03234e26_5e6c7560",
+        "filename": "go/src/infra/cros/cmd/lucifer/admintaskcmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-06-23T20:27:55Z",
+      "side": 1,
+      "message": "comment: you don\u0027t have to check for the file first, because either way you will get an error from ReadFile that tells you what\u0027s wrong, whether that\u0027s because the file doesn\u0027t exist or it has wrong permissions or something else.",
+      "revId": "38047c73fdc92235c754c5876146183ecf5f590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
