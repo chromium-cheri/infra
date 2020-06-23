@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "987085e1_3efcfd34",
+        "filename": "go/src/infra/libs/cros/lab_inventory/deviceconfig/parser.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2020-06-23T21:49:34Z",
+      "side": 1,
+      "message": "Not needed anymore?",
+      "range": {
+        "startLine": 11,
+        "startChar": 29,
+        "endLine": 11,
+        "endChar": 35
+      },
+      "revId": "60bbe4ede75d1a48d799413c07dcc4275eee1cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f066ee2_7e9936c1",
+        "filename": "go/src/infra/libs/cros/lab_inventory/deviceconfig/parser.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2020-06-23T21:49:34Z",
+      "side": 1,
+      "message": "Is this used?",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 13
+      },
+      "revId": "60bbe4ede75d1a48d799413c07dcc4275eee1cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
