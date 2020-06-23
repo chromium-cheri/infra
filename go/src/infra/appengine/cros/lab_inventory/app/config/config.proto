@@ -54,7 +54,7 @@ message Config {
   Boxster boxster_project_source = 16;
 }
 
-// Next tag: 5
+// Next tag: 6
 message Boxster {
   // The gs bucket path for program configs in DLM.
   string program_configs_gs_path = 1;
@@ -64,6 +64,8 @@ message Boxster {
   string project = 3;
   // The branch to get the config file, e.g. "master"
   string branch = 4;
+  // Indicate if boxster is fully enabled.
+  bool enable_boxster = 5;
 }
 
 message AdminService {
