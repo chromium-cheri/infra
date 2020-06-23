@@ -22,6 +22,30 @@
       "revId": "853b2e37e0b56b6ca66f8c5a304f4eb055999544",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0551cb40_026186da",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-06-23T22:23:00Z",
+      "side": 1,
+      "message": "I think it\u0027s possible or actually even easier if to look for  \"telemetry_gpu_integration_test\".\n\nTo be clear: what component(s) should be used for \"telemetry_gpu_integration_test\"? And can we remove this mapping entirely if we use \"telemetry_gpu_integration_test\" instead? If not entirely, what steps can be removed? Or just use \"telemetry_gpu_integration_test\" as a fallback?",
+      "parentUuid": "7686cf1a_76317d72",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "853b2e37e0b56b6ca66f8c5a304f4eb055999544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
