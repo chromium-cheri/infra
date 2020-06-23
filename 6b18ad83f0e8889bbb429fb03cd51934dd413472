@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69062473_45ac33da",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-06-23T15:44:52Z",
+      "side": 1,
+      "message": "You can simply do datetime.utcnow().isoformat()",
+      "range": {
+        "startLine": 152,
+        "startChar": 10,
+        "endLine": 152,
+        "endChar": 66
+      },
+      "revId": "6b18ad83f0e8889bbb429fb03cd51934dd413472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
