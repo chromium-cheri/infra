@@ -16,6 +16,24 @@
       "revId": "4b226547a478f461eaef1521271ae803f0113667",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81a2ce48_dca1909c",
+        "filename": "go/src/infra/cmd/shivas/utils/location_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-06-23T22:38:30Z",
+      "side": 1,
+      "message": "As in for the hostname?",
+      "parentUuid": "701530cf_a9699c43",
+      "revId": "4b226547a478f461eaef1521271ae803f0113667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
