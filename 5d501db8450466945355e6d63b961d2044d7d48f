@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0f5785f8_aaa4aab4",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-23T01:00:33Z",
+      "side": 1,
+      "message": "I 100% agree that permission checking should be in the work_env layer. This is not the entirety of permisison checks.\n\nAs Jessan pointed out in the proposal doc, we will have wasted a lot of compute cycles prior to checking permissions if they end up not having permissions, like creating user, fetching project, config, merging delta and issue, etc. As a middle ground I propose this as an optimization for compute cycles, being redundant with a small part of the 100% certainty permission check in work_env.",
+      "parentUuid": "aaab5719_773babe6",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 63
+      },
+      "revId": "5d501db8450466945355e6d63b961d2044d7d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fcf810c3_d5aa76e4",
         "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "5d501db8450466945355e6d63b961d2044d7d48f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3baefd32_edc73cbd",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-23T01:00:33Z",
+      "side": 1,
+      "message": "Ah will do",
+      "parentUuid": "fcf810c3_d5aa76e4",
+      "range": {
+        "startLine": 1011,
+        "startChar": 4,
+        "endLine": 1011,
+        "endChar": 32
+      },
+      "revId": "5d501db8450466945355e6d63b961d2044d7d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
