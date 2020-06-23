@@ -141,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "e0dd27c8_06a34019",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-23T18:46:34Z",
+      "side": 1,
+      "message": "Yes we have talked with Justin. Ack.",
+      "parentUuid": "71c9d00c_73223b86",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 253,
+        "endChar": 30
+      },
+      "revId": "b4272025bfdbd7f04661af0cb489e321eea1d8ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9ada433_4cf8b820",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
         "patchSetId": 12
