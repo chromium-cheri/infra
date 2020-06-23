@@ -5,6 +5,8 @@
 package deviceconfig
 
 import (
+	"bytes"
+	"context"
 	"fmt"
 	"strings"
 
@@ -12,6 +14,8 @@ import (
 	"go.chromium.org/chromiumos/config/go/api"
 	"go.chromium.org/chromiumos/config/go/payload"
 	"go.chromium.org/chromiumos/infra/proto/go/device"
+
+	"infra/libs/cros/gs"
 )
 
 var (
@@ -21,6 +25,18 @@ var (
 type gitilesInfo struct {
 	project string
 	path    string
+}
+
+func getProgramConfigs(ctx context.Context, gsClient gs.ClientInterface, p string) (*Programs, error) {
+	s, err := gsClient.GetFile(ctx, p)
+	if err != nil {
+		return nil, err
+	}
+	var programs Programs
+	if err := unmarshaller.Unmarshal(bytes.NewReader(s), &programs); err != nil {
+		return nil, err
+	}
+	return &programs, nil
 }
 
 func parsePrograms(programs *Programs) ([]*gitilesInfo, error) {
