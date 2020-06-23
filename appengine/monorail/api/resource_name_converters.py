@@ -17,6 +17,7 @@ and return resource names.
 
 import re
 import logging
+import urllib
 
 from features import features_constants
 from framework import exceptions
@@ -71,12 +72,16 @@ APPROVAL_DEF_TMPL = 'projects/{project_name}/approvalDefs/{approval_name}'
 
 
 def _GetResourceNameMatch(name, regex):
-  # (str, Pattern[str]) -> Match[str]
-  """Takes a resource name and returns the regex match.
+  # type:(str, Pattern[str]) -> Mapping[str, str]
+  """Takes a resource name and returns a dictionary of matches.
 
   Args:
     name: Resource name.
     regex: Compiled regular expression Pattern object used to match name.
+
+
+  Returns:
+    Dictonary of match names to unescaped values.
 
   Raises:
     InputException if there is not match.
@@ -85,7 +90,7 @@ def _GetResourceNameMatch(name, regex):
   if not match:
     raise exceptions.InputException(
         'Invalid resource name: %s.' % name)
-  return match
+  return {k: urllib.unquote(v) for k, v in match.groupdict().items() if v}
 
 
 def _IssueIdsFromLocalIds(cnxn, project_local_id_pairs, services):
@@ -408,12 +413,12 @@ def IngestUserName(cnxn, name, services, autocreate=False):
         was not found.
   """
   match = _GetResourceNameMatch(name, USER_NAME_RE)
-  user_id = match.group('user_id')
+  user_id = match.get('user_id')
   if user_id:
     return int(user_id)
-  elif validate.IsValidEmail(match.group('potential_email')):
+  elif validate.IsValidEmail(match.get('potential_email')):
     return services.user.LookupUserID(
-        cnxn, match.group('potential_email'), autocreate=autocreate)
+        cnxn, match.get('potential_email'), autocreate=autocreate)
   else:
     raise exceptions.InputException(
         'Invalid email format found in User resource name: %s' % name)
@@ -801,6 +806,15 @@ def ConvertProjectSavedQueryNames(cnxn, query_ids, project_id, services):
           'Ignoring saved query referencing a non-existent id: %s '
           'or not in project: %s', query_id, project_id)
       continue
-    ids_to_names[query_id] = PROJECT_SQ_NAME_TMPL.format(
+# we would use _Convert everywhere we use .format currently.
+    ids_to_names[query_id] = _Convert(PROJECT_SQ_NAME_TMPL,
         project_name=project_name, query_name=query.name)
   return ids_to_names
+
+    # py3 version
+    # https://docs.python.org/3/library/urllib.parse.html#url-quoting
+
+def _Convert(template, **kwargs):
+  for k,v in kwargs.items():
+    kwargs[k] = urllib.quote(v)
+  return template.format(**kwargs)
