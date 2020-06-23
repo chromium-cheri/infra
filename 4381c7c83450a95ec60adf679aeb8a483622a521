@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1d602b72_8954289b",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-23T08:10:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7909cbf0_59cc657b",
+      "revId": "4381c7c83450a95ec60adf679aeb8a483622a521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed4077ea_5e6f55c4",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/config/config.proto",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "8ca00be3_5c0872c0",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-23T08:10:00Z",
+      "side": 1,
+      "message": "hmm, wrong example, should be master, changed...",
+      "parentUuid": "ed4077ea_5e6f55c4",
+      "revId": "4381c7c83450a95ec60adf679aeb8a483622a521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8164df0_5269e0dc",
         "filename": "go/src/infra/libs/cros/lab_inventory/deviceconfig/deviceconfig.go",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "4381c7c83450a95ec60adf679aeb8a483622a521",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec7ad9f0_00798024",
+        "filename": "go/src/infra/libs/cros/lab_inventory/deviceconfig/deviceconfig.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-23T08:10:00Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "f8164df0_5269e0dc",
+      "revId": "4381c7c83450a95ec60adf679aeb8a483622a521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
