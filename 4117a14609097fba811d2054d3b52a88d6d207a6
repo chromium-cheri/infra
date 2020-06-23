@@ -194,6 +194,24 @@
       "revId": "4117a14609097fba811d2054d3b52a88d6d207a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94cf896c_ab3f2dc4",
+        "filename": "go/src/infra/libs/cros/lab_inventory/deviceconfig/programs.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-23T19:42:24Z",
+      "side": 1,
+      "message": "it has some automatic  advantage like I can directly call getXXX() without considering if it\u0027s empty or not...but yeah it\u0027s basically the same as defining a go struct.",
+      "parentUuid": "3fedd125_00b585bf",
+      "revId": "4117a14609097fba811d2054d3b52a88d6d207a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
