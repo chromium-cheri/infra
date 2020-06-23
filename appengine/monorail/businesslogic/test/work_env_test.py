@@ -418,7 +418,7 @@ class WorkEnvTest(unittest.TestCase):
     with self.work_env as we:
       actual = we.ListProjects()
 
-    self.assertEqual([3, 789], actual)
+    self.assertEqual([789, 3], actual)
 
   @mock.patch('settings.branded_domains',
               {'proj3': 'branded.com', '*': 'bugs.chromium.org'})
@@ -431,10 +431,10 @@ class WorkEnvTest(unittest.TestCase):
 
     with self.work_env as we:
       actual = we.ListProjects(domain='localhost:8080')
-      self.assertEqual([3, 789], actual)
+      self.assertEqual([789, 3], actual)
 
       actual = we.ListProjects(domain='app-id.appspot.com')
-      self.assertEqual([3, 789], actual)
+      self.assertEqual([789, 3], actual)
 
   @mock.patch('settings.branded_domains',
               {'proj3': 'branded.com', '*': 'bugs.chromium.org'})
