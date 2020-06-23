@@ -22,6 +22,53 @@
       "revId": "c37d43ec1358a9ad0a80a0437155243cbd83f77e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "966f84db_1cdf8eea",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-23T17:58:57Z",
+      "side": 1,
+      "message": "I\u0027m fine to just continue allowing these for now, since it\u0027s unlikely we\u0027re going to handle these issues anytime soon.\n\nIf we were to do something it would probably be to return an ID rather than the user facing template name.",
+      "parentUuid": "90e9d847_25f26d78",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 73
+      },
+      "revId": "c37d43ec1358a9ad0a80a0437155243cbd83f77e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad42d646_19c0726c",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2200,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-23T17:58:57Z",
+      "side": 1,
+      "message": "should this still be here?",
+      "range": {
+        "startLine": 2200,
+        "startChar": 0,
+        "endLine": 2200,
+        "endChar": 68
+      },
+      "revId": "c37d43ec1358a9ad0a80a0437155243cbd83f77e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
