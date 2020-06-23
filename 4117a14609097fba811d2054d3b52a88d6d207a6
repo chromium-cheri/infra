@@ -176,6 +176,24 @@
       "revId": "4117a14609097fba811d2054d3b52a88d6d207a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fedd125_00b585bf",
+        "filename": "go/src/infra/libs/cros/lab_inventory/deviceconfig/programs.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2020-06-23T15:46:10Z",
+      "side": 1,
+      "message": "I was thinking we\u0027d just define a Go struct and unmarshal the JSON. E.g.\n\n```\ntype ProgramsList struct {\n\tPrograms []struct {\n\t\tName           string `json:\"name\"`\n\t\tDeviceProjects []struct {\n\t\t\tGoogleCodeName string `json:\"googleCodeName\"`\n                        ...\n\t\t} `json:\"deviceProjects\"`\n\t} `json:\"programs\"`\n}\n\n\npl :\u003d \u0026ProgramsList{}\nif err :\u003d json.Unmarshal(bytes, pl); err !\u003d nil {\n...\n```\n\ndefining it in Go is basically the same as defining it as a proto in this case, right? Basically the Go struct we define is similar to what is output by protoc, just reduces some of the boilerplate.\n\nI think the main benefit of proto is when the schema def is actually shared, but that isn\u0027t happening in this case?",
+      "parentUuid": "c903b20b_f3d18a20",
+      "revId": "4117a14609097fba811d2054d3b52a88d6d207a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
