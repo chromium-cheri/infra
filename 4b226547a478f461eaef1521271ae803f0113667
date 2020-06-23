@@ -34,6 +34,24 @@
       "revId": "4b226547a478f461eaef1521271ae803f0113667",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "839b93ec_140ee5a1",
+        "filename": "go/src/infra/cmd/shivas/utils/location_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-06-23T22:45:33Z",
+      "side": 1,
+      "message": "Yes, I checked and some of them are missing the last number. However, the code works nonetheless. Thanks, that was a good catch",
+      "parentUuid": "81a2ce48_dca1909c",
+      "revId": "4b226547a478f461eaef1521271ae803f0113667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
