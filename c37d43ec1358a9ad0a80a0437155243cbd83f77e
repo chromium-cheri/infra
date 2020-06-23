@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90e9d847_25f26d78",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-23T00:52:10Z",
+      "side": 1,
+      "message": "We don\u0027t *currently* enforce any limits, ie we allow . , / \\ [ ] ( )\nWe could start enforcing some limits, though all existing data that falls outside of new-enforcement limits will need some migration. This migration could be tough.\n\nFor some context, there are ~200 templates in prod, most of them fit neatly into [a-zA-Z0-9 ]* (letters, numbers, and space)\nOutside of that there are:\n15 templates that use dash\n10 templates that use parenthesis\n2 templates that use dot\n6 templates that use slash, non backslashes\n\nWhether we add template name restrictions is likely to come up again in url encoding.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 73
+      },
+      "revId": "c37d43ec1358a9ad0a80a0437155243cbd83f77e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
