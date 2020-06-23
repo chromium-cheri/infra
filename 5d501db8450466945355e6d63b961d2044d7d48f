@@ -49,6 +49,76 @@
     },
     {
       "key": {
+        "uuid": "0c3027d9_6abddd1a",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-23T17:43:40Z",
+      "side": 1,
+      "message": "This something we might consider as a pattern in the future, but I don\u0027t think it will be worth the extra complexity in this case. \n\nOn average we might be doing more work anyway if most of our traffic is not permission violations.",
+      "parentUuid": "0f5785f8_aaa4aab4",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 63
+      },
+      "revId": "5d501db8450466945355e6d63b961d2044d7d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c3aab7b_263d1e56",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-23T17:43:40Z",
+      "side": 1,
+      "message": "This could potentially be a helper method in another class e.g. tracker_helpers\n\nand also, can it be moved into work_env? (i.e. just pass in the templatedef?",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 47
+      },
+      "revId": "5d501db8450466945355e6d63b961d2044d7d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14e75666_516c62c2",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-23T17:43:40Z",
+      "side": 1,
+      "message": "logic mostly shared with ModifyIssue?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 67
+      },
+      "revId": "5d501db8450466945355e6d63b961d2044d7d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fcf810c3_d5aa76e4",
         "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
         "patchSetId": 2
@@ -93,6 +163,98 @@
       "revId": "5d501db8450466945355e6d63b961d2044d7d48f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc1f4274_644107dd",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-23T17:43:40Z",
+      "side": 1,
+      "message": "Should these happen in CreateIssue?",
+      "range": {
+        "startLine": 999,
+        "startChar": 0,
+        "endLine": 1001,
+        "endChar": 51
+      },
+      "revId": "5d501db8450466945355e6d63b961d2044d7d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41715ca8_1fe087a2",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-23T17:43:40Z",
+      "side": 1,
+      "message": "Just to clarify this means something like call MarkupDescriptionOnInput\n\ni.e. bold the text that matches the template.",
+      "range": {
+        "startLine": 1008,
+        "startChar": 0,
+        "endLine": 1008,
+        "endChar": 42
+      },
+      "revId": "5d501db8450466945355e6d63b961d2044d7d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11a6fe92_593922a8",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-23T17:43:40Z",
+      "side": 1,
+      "message": "Should this happen in CreateIssue?",
+      "range": {
+        "startLine": 1010,
+        "startChar": 0,
+        "endLine": 1010,
+        "endChar": 44
+      },
+      "revId": "5d501db8450466945355e6d63b961d2044d7d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4673af0_7b58b5de",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-23T17:43:40Z",
+      "side": 1,
+      "message": "this would be what we return, I assume",
+      "range": {
+        "startLine": 1012,
+        "startChar": 0,
+        "endLine": 1012,
+        "endChar": 50
+      },
+      "revId": "5d501db8450466945355e6d63b961d2044d7d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
