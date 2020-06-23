@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7686cf1a_76317d72",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2020-06-23T21:57:21Z",
+      "side": 1,
+      "message": "Is this one correct? I thought we named all of our step names \"_test\" or \"_tests\".\n\nAny way we could make these look for binary_name \u003d\u003d \"telemetry_gpu_integration_test\" instead of these step names?",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "853b2e37e0b56b6ca66f8c5a304f4eb055999544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
