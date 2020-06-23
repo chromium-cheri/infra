@@ -7,9 +7,19 @@ import {store, connectStore} from 'reducers/base.js';
 import {SHARED_STYLES} from 'shared/shared-styles.js';
 import 'elements/framework/mr-star-button/mr-star-button.js';
 import 'shared/typedef.js';
+import {projectMemberToProjectName} from 'shared/converters.js';
 import 'elements/chops/chops-chip/chops-chip.js';
 
 import * as projects from 'reducers/projects.js';
+import {users} from 'reducers/users.js';
+
+
+const projectRoles = Object.freeze({
+  PROJECT_ROLE_UNSPECIFIED: '',
+  OWNER: 'Owner',
+  COMMITTER: 'Committer',
+  CONTRIBUTOR: 'Contributor',
+});
 
 
 /**
@@ -164,10 +174,13 @@ export class MrProjectsPage extends connectStore(LitElement) {
       `;
     }
 
+    const myProjectsTemplate = myProjects.map((project) => this._renderProject(
+        project, this._roleByProjectName[project.name]));
+
     return html`
       <h2>My projects</h2>
       <div class="project-container my-projects">
-        ${myProjects.map((project) => this._renderProject(project, 'Owner'))}
+        ${myProjectsTemplate}
       </div>
 
       <h2>Browse other projects</h2>
@@ -182,6 +195,8 @@ export class MrProjectsPage extends connectStore(LitElement) {
     return {
       _projects: {type: Array},
       _isFetchingProjects: {type: Boolean},
+      _currentUser: {type: String},
+      _roleByProjectName: {type: Array},
     };
   }
 
@@ -196,6 +211,14 @@ export class MrProjectsPage extends connectStore(LitElement) {
      * @type {boolean}
      */
     this._isFetchingProjects = false;
+    /**
+     * @type {string}
+     */
+    this._currentUser = undefined;
+    /**
+     * @type {Object.<ProjectName, string>}
+     */
+    this._roleByProjectName = {};
   }
 
   /** @override */
@@ -205,9 +228,36 @@ export class MrProjectsPage extends connectStore(LitElement) {
   }
 
   /** @override */
+  updated(changedProperties) {
+    if (changedProperties.has('_currentUser') && this._currentUser) {
+      store.dispatch(users.gatherProjectMemberships(this._currentUser));
+    }
+  }
+
+  /** @override */
   stateChanged(state) {
     this._projects = projects.all(state);
     this._isFetchingProjects = projects.requests(state).list.requesting;
+    this._currentUser = users.currentUserName(state);
+    const allProjectMemberships = users.projectMemberships(state);
+    this._roleByProjectName = this._computeRoleByProjectName(
+        allProjectMemberships[this._currentUser]);
+  }
+
+  /**
+   * Helper to calculate the value of this._roleByProjectName.
+   * @param {Array<ProjectMember>} projectMembers Project memebrships
+   *   for the current user.
+   * @return {Object.<ProjectName, string>} Mapping of a user's roles,
+   *   by project name.
+   */
+  _computeRoleByProjectName(projectMembers) {
+    const mapping = {};
+    if (!projectMembers) return mapping;
+    projectMembers.forEach(({name, role}) => {
+      mapping[projectMemberToProjectName(name)] = projectRoles[role];
+    });
+    return mapping;
   }
 
   /**
@@ -243,8 +293,8 @@ export class MrProjectsPage extends connectStore(LitElement) {
    * @return {Array<Project>}
    */
   get myProjects() {
-    // TODO(crbug.com/monorail/6966): Implement this.
-    return [];
+    return this._projects.filter(
+        ({name}) => this._userIsMemberOfProject(name));
   }
 
   /**
@@ -252,7 +302,17 @@ export class MrProjectsPage extends connectStore(LitElement) {
    * @return {Array<Project>}
    */
   get otherProjects() {
-    return this._projects;
+    return this._projects.filter(
+        ({name}) => !this._userIsMemberOfProject(name));
+  }
+
+  /**
+   * Helper to check if a user is a member of a project.
+   * @param {ProjectName} project Resource name of a project.
+   * @return {boolean} Whether the user a member of the given project.
+   */
+  _userIsMemberOfProject(project) {
+    return project in this._roleByProjectName;
   }
 }
 customElements.define('mr-projects-page', MrProjectsPage);
