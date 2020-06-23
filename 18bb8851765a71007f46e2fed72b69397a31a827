@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9610ed75_0c4f1575",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2020-06-23T00:27:15Z",
+      "side": 1,
+      "message": "can we make this `4 * 60 * 60`?",
+      "revId": "18bb8851765a71007f46e2fed72b69397a31a827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fe67a37_b7ba9a46",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2020-06-23T00:27:15Z",
+      "side": 1,
+      "message": "can we make this `6 * 60 * 60`?",
+      "revId": "18bb8851765a71007f46e2fed72b69397a31a827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
