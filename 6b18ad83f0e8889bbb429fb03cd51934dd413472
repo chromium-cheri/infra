@@ -22,6 +22,30 @@
       "revId": "6b18ad83f0e8889bbb429fb03cd51934dd413472",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c47aac90_9130087c",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-06-23T17:51:16Z",
+      "side": 1,
+      "message": "time_util. GetUTCNow() is utility function used universally in the code . Please check below. It seems to work. \n\nhttps://source.chromium.org/search?q\u003dtime_util.getutcnow\u0026ss\u003dchromium\u0026originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n\nMoreover below CL is already a working code\n-https://chromium-review.googlesource.com/c/infra/infra/+/2068078/6/appengine/findit/handlers/code_coverage.py\n\nNot sure why to use - \"datetime.utcnow().isoformat()\" ? Did it worked in local env ?",
+      "parentUuid": "69062473_45ac33da",
+      "range": {
+        "startLine": 152,
+        "startChar": 10,
+        "endLine": 152,
+        "endChar": 66
+      },
+      "revId": "6b18ad83f0e8889bbb429fb03cd51934dd413472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
