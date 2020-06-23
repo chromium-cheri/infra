@@ -1,0 +1,29 @@
+// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package inventory.deviceconfig.proto;
+
+option go_package = "infra/libs/cros/lab_inventory/deviceconfig;deviceconfig";
+
+message Programs {
+    repeated Program programs = 1;
+}
+
+message Program {
+    string name = 1;
+    Repo repo = 2;
+    repeated Project device_projects = 3;
+}
+
+message Repo {
+    string name = 1;
+    string repo_path = 2;
+    string config_path = 3;
+}
+
+message Project {
+    Repo repo = 1;
+}

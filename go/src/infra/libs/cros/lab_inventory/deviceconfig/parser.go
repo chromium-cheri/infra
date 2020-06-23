@@ -8,10 +8,14 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/golang/protobuf/jsonpb"
 	"go.chromium.org/chromiumos/config/go/api"
 	"go.chromium.org/chromiumos/config/go/payload"
 	"go.chromium.org/chromiumos/infra/proto/go/device"
-	"go.chromium.org/chromiumos/infra/proto/go/project_mgmt"
+)
+
+var (
+	unmarshaller = jsonpb.Unmarshaler{AllowUnknownFields: true}
 )
 
 type gitilesInfo struct {
@@ -19,41 +23,33 @@ type gitilesInfo struct {
 	path    string
 }
 
-func parsePrograms(programs *project_mgmt.Config, gitilesHost string) ([]*gitilesInfo, error) {
+func parsePrograms(programs *Programs) ([]*gitilesInfo, error) {
 	var gitInfos []*gitilesInfo
-	for _, pg := range programs.GetPrograms().GetValue() {
+	for _, pg := range programs.GetPrograms() {
 		// Add program-level config bundle path
-		project, err := parseRepo(pg.GetRepo(), gitilesHost)
-		if err != nil {
-			return nil, err
-		}
-		gitInfos = append(gitInfos, &gitilesInfo{
-			project: project,
-			path:    pg.GetConfigPath(),
-		})
-		// Add project-level config bundle path
-		for _, pj := range pg.GetProjects().GetValue() {
-			project, err := parseRepo(pj.GetRepo(), gitilesHost)
-			if err != nil {
-				return nil, err
-			}
+		r := pg.GetRepo()
+		if validRepo(r) {
 			gitInfos = append(gitInfos, &gitilesInfo{
-				project: project,
-				path:    pj.GetConfigPath(),
+				project: r.GetName(),
+				path:    r.GetConfigPath(),
 			})
+		}
+		// Add project-level config bundle path
+		for _, p := range pg.GetDeviceProjects() {
+			r := p.GetRepo()
+			if validRepo(r) {
+				gitInfos = append(gitInfos, &gitilesInfo{
+					project: r.GetName(),
+					path:    r.GetConfigPath(),
+				})
+			}
 		}
 	}
 	return gitInfos, nil
 }
 
-func parseRepo(repo, gitilesHost string) (string, error) {
-	if !strings.Contains(repo, gitilesHost) {
-		return "", fmt.Errorf("%s is not a valid gitiles host, should contain %s", repo, gitilesHost)
-	}
-	// Example paths: "https://chrome-internal.googlesource.com/chromeos/project/galaxy/milkyway"
-	paths := strings.SplitAfter(repo, gitilesHost)
-	// Return "chromeos/project/galaxy/milkyway" as project name
-	return paths[1][1:], nil
+func validRepo(r *Repo) bool {
+	return r.GetName() != "" && r.GetConfigPath() != ""
 }
 
 func parseConfigBundle(configBundle payload.ConfigBundle) []*device.Config {
