@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "236f2904_f473335b",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-star/mr-star.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-24T16:50:24Z",
+      "side": 1,
+      "message": "I thought a lot about this awkwardness when implementing this. \n\nIdeally, this is actually a place where I would have preferred to use composition - rather than getters, \u003cmr-star\u003e would just have public attributes for eg. isStarred. Then, \u003cmr-issue-star\u003e would have a nested instance of \u003cmr-star\u003e.\n\nThis design is used a lot in UI frameworks like React. With Lit-Element/Web Components, composition is *awkward* because of ShadowDOM. \n\nIf you enable ShadowDOM, you\u0027re hiding the actual star element behind an extra shadow boundary and behind an extra DOM element, which means that CSS might not work as expected. \n\nIf you disable ShadowDOM for the container element, then you end up losing the ability the style the :host element, (ie: Adding CSS rules for \"mr-issue-star\" would no longer work without a :host). \n\nI stuck with subclassing because it seemed to be the least bad option IMO - it means that \u003cmr-star\u003e is essentially unusable as a standalone element, but it means its subclasses will behave much more similarly to the other elements in our codebase, which seemed like the right tradeoff to me given how we use stars.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 62
+      },
+      "revId": "65908775a9954c345e568703df56337ea6915d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
