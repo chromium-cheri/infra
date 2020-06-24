@@ -6,6 +6,7 @@ package inventory
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes"
@@ -31,6 +32,7 @@ type MachineLSEEntity struct {
 	SwitchID              string   `gae:"switch_id"`
 	RPMID                 string   `gae:"rpm_id"`
 	VlanID                string   `gae:"vlan_id"`
+	ServoID               string   `gae:"servo_id"`
 	// fleet.MachineLSE cannot be directly used as it contains pointer.
 	MachineLSE []byte `gae:",noindex"`
 }
@@ -53,13 +55,19 @@ func newMachineLSEEntity(ctx context.Context, pm proto.Message) (fleetds.FleetEn
 	if err != nil {
 		return nil, errors.Annotate(err, "fail to marshal MachineLSE %s", p).Err()
 	}
+	var servoID string
+	servo := p.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
+	if servo.GetServoHostname() != "" && servo.GetServoPort() != 0 {
+		servoID = fmt.Sprintf("%s%d", servo.GetServoHostname(), servo.GetServoPort())
+	}
 	return &MachineLSEEntity{
 		ID:                    p.GetName(),
 		MachineIDs:            p.GetMachines(),
 		MachineLSEProtoTypeID: p.GetMachineLsePrototype(),
-		SwitchID:              p.GetChromeosMachineLse().GetDut().GetNetworkDeviceInterface().GetSwitch(),
-		RPMID:                 p.GetChromeosMachineLse().GetDut().GetRpmInterface().GetRpm(),
-		VlanID:                p.GetChromeosMachineLse().GetServer().GetSupportedRestrictedVlan(),
+		SwitchID:              p.GetChromeosMachineLse().GetDeviceLse().GetNetworkDeviceInterface().GetSwitch(),
+		RPMID:                 p.GetChromeosMachineLse().GetDeviceLse().GetRpmInterface().GetRpm(),
+		VlanID:                p.GetChromeosMachineLse().GetServerLse().GetSupportedRestrictedVlan(),
+		ServoID:               servoID,
 		MachineLSE:            machineLSE,
 	}, nil
 }

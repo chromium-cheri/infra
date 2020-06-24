@@ -10,8 +10,10 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	chromeosLab "infra/unifiedfleet/api/v1/proto/chromeos/lab"
 	"infra/unifiedfleet/app/model/configuration"
 	fleetds "infra/unifiedfleet/app/model/datastore"
+	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
 	"strings"
 )
@@ -26,6 +28,17 @@ type Resource struct {
 	Kind   string
 	ID     string
 	Entity fleetds.FleetEntity
+}
+
+//GetMachineLSEResource returns a Resource with MachineLSEEntity
+func GetMachineLSEResource(machineLSEID string) *Resource {
+	return &Resource{
+		Kind: inventory.MachineLSEKind,
+		ID:   machineLSEID,
+		Entity: &inventory.MachineLSEEntity{
+			ID: machineLSEID,
+		},
+	}
 }
 
 // GetChromePlatformResource returns a Resource with ChromePlatformEntity
@@ -180,4 +193,20 @@ func ResourceExist(ctx context.Context, resources []*Resource, errorMsg *strings
 		return status.Errorf(codes.FailedPrecondition, errorMsg.String())
 	}
 	return nil
+}
+
+func testServoEq(a, b []*chromeosLab.Servo) bool {
+	// If one is nil, the other must also be nil.
+	if (a == nil) != (b == nil) {
+		return false
+	}
+	if len(a) != len(b) {
+		return false
+	}
+	for i := range a {
+		if a[i] != b[i] {
+			return false
+		}
+	}
+	return true
 }
