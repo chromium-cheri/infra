@@ -436,18 +436,16 @@ class ServletRegistry(object):
   def _RegisterRedirects(self):
     """Register redirects among pages inside monorail."""
     redirect = registerpages_helpers.MakeRedirect('/projects/')
-    self._SetupServlets({
-        '/projects': redirect,
-    })
-
-    redirect = registerpages_helpers.MakeRedirect('/hosting/')
-    self._SetupServlets({
-        '/hosting': redirect,
-        '/p': redirect,
-        '/p/': redirect,
-        '/u': redirect,
-        '/u/': redirect,
-        '/': redirect,
+    self._SetupServlets(
+        {
+            '/projects': redirect,
+            '/hosting/': redirect,
+            '/hosting': redirect,
+            '/p': redirect,
+            '/p/': redirect,
+            '/u': redirect,
+            '/u/': redirect,
+            '/': redirect,
         })
 
     redirect = registerpages_helpers.MakeRedirectInScope(
