@@ -22,6 +22,30 @@
       "revId": "f01824b9dde4980ab233beb42f5fe2399120873e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "507a9e22_66b80fcb",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-24T18:44:54Z",
+      "side": 1,
+      "message": "Thanks! I like that better - I didn\u0027t even notice that comment when I was editing this. I edited a similar comment below as well. I wrote \"localhost\" to try to be less ambiguous.",
+      "parentUuid": "e1535f89_78f85c5d",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 37
+      },
+      "revId": "f01824b9dde4980ab233beb42f5fe2399120873e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
