@@ -118,6 +118,30 @@
       "revId": "6b18ad83f0e8889bbb429fb03cd51934dd413472",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1db1d343_ac5d1d5e",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-06-24T19:20:08Z",
+      "side": 1,
+      "message": "Can you point me to existing working code using isoformat() ? I have setup a meeting to address your concern .",
+      "parentUuid": "2b31912d_75feceaa",
+      "range": {
+        "startLine": 152,
+        "startChar": 10,
+        "endLine": 152,
+        "endChar": 66
+      },
+      "revId": "6b18ad83f0e8889bbb429fb03cd51934dd413472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
