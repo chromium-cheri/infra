@@ -51,6 +51,15 @@ func UpdateMachineLSE(ctx context.Context, machinelse *fleet.MachineLSE) (*fleet
 	if err != nil {
 		return nil, err
 	}
+	if machinelse.GetChromeosMachineLse().GetDeviceLse().GetDut() != nil {
+		// ChromeOSMachineLSE for a DUT
+		return upsertChromeOSMachineLSEDUT(ctx, machinelse, true)
+	}
+	// Make the Hostname of the Labstation same as the machinelse name
+	if machinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation() != nil {
+		machinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Hostname = machinelse.GetName()
+	}
+	// ChromeBrowserMachineLSE, ChromeOSMachineLSE for a Server and Labstation
 	return inventory.UpdateMachineLSE(ctx, machinelse)
 }
 
@@ -217,7 +226,38 @@ func upsertChromeOSMachineLSEDUT(ctx context.Context, machinelse *fleet.MachineL
 			// remove the old Servo info from the labstation and add the new Servo info
 			newServos := newLabstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
 			if update {
-				// Add code block in next CL
+				// Update DUT MachineLSE call, check if the DUT is connected
+				// to the same labstation or a different labstation.
+				existingServo := existingMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
+				if newServo.GetServoHostname() == existingServo.GetServoHostname() {
+					// If DUT is connected to the same Labstation, replace the existing Servo
+					// entry from the Labstation with the newServo entry
+					for i, s := range newServos {
+						if s.GetServoHostname() == existingServo.GetServoHostname() && s.GetServoPort() == existingServo.GetServoPort() {
+							newServos[i] = newServo
+							break
+						}
+					}
+				} else {
+					// If DUT is connected to a different Labstation,
+					// 1. remove the existingServo entry form existingLabstationMachinelse
+					// 2. add the newServo entry to the newLabstationMachinelse
+					existingLabstationMachinelse, err := inventory.GetMachineLSE(ctx, existingServo.GetServoHostname())
+					if err != nil {
+						return err
+					}
+					existingServos := existingLabstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
+					for i, s := range existingServos {
+						if s.GetServoHostname() == existingServo.GetServoHostname() && s.GetServoPort() == existingServo.GetServoPort() {
+							existingServos[i] = existingServos[len(existingServos)-1]
+							existingServos = existingServos[:len(existingServos)-1]
+							break
+						}
+					}
+					existingLabstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = existingServos
+					machinelses = append(machinelses, existingLabstationMachinelse)
+					newServos = append(newServos, newServo)
+				}
 			} else {
 				// Create DUT MachineLSE call. Append the new Servo info to the labstation
 				newServos = append(newServos, newServo)
