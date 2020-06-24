@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a873fc7_992804a7",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-star/mr-project-star.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-06-24T22:47:39Z",
+      "side": 1,
+      "message": "I think go/js-style prefers that we remove the `.` here and below?",
+      "range": {
+        "startLine": 59,
+        "startChar": 15,
+        "endLine": 59,
+        "endChar": 23
+      },
+      "revId": "266a5ee859a77b1c247d5fef17aef11dd67f65bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08c695ee_7fad5fae",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-star/mr-project-star.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-06-24T22:47:39Z",
+      "side": 1,
+      "message": "This makes me wonder whether we need the _canStar property in \u003cmr-star\u003e if it\u0027s never used? \n\nThis method also looks similar to the method in \u003cmr-issue-star\u003e. Is it possible to move this method to live in one place like \u003cmr-star\u003e? (maybe more effort than it\u0027s worth to move around)",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 3
+      },
+      "revId": "266a5ee859a77b1c247d5fef17aef11dd67f65bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
