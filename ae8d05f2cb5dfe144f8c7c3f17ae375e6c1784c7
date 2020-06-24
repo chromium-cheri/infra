@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfd796ee_acc15b44",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/repair_record.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-24T22:11:00Z",
+      "side": 1,
+      "message": "add next tag",
+      "revId": "ae8d05f2cb5dfe144f8c7c3f17ae375e6c1784c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89e4e302_45cdbe37",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/repair_record.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-24T22:11:00Z",
+      "side": 1,
+      "message": "it\u0027s the same as asset_tag, you can keep either asset_tag or device_id, one of them",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "ae8d05f2cb5dfe144f8c7c3f17ae375e6c1784c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28a2f5d0_38e56898",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/repair_record.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-24T22:11:00Z",
+      "side": 1,
+      "message": "we can easily get it if you know the created_time/updated_time/completed_time right?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "ae8d05f2cb5dfe144f8c7c3f17ae375e6c1784c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26582ef0_d9e1c452",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-24T22:11:00Z",
+      "side": 1,
+      "message": "I think we can add it later if we have a use case which needs them, as the biggest possibility is they will use bigquery to query such stuff.",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 51
+      },
+      "revId": "ae8d05f2cb5dfe144f8c7c3f17ae375e6c1784c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
