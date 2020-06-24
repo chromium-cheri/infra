@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "c55d053b_7adf3df6",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-24T03:03:06Z",
+      "side": 1,
+      "message": "SG, removed",
+      "parentUuid": "0c3027d9_6abddd1a",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 63
+      },
+      "revId": "5d501db8450466945355e6d63b961d2044d7d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c3aab7b_263d1e56",
         "filename": "appengine/monorail/api/v3/issues_servicer.py",
         "patchSetId": 2
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "9e6690fb_491f96de",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-24T03:03:06Z",
+      "side": 1,
+      "message": "Discussed offline, see updated proposal: https://docs.google.com/document/d/1aM7r7BQjbeqJfNHNSy4DVwoyXXctIKzR4RxNJs4lyrc/edit#heading\u003dh.jpj3pgq82xza",
+      "parentUuid": "2c3aab7b_263d1e56",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 47
+      },
+      "revId": "5d501db8450466945355e6d63b961d2044d7d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14e75666_516c62c2",
         "filename": "appengine/monorail/api/v3/issues_servicer.py",
         "patchSetId": 2
@@ -116,6 +164,30 @@
       "revId": "5d501db8450466945355e6d63b961d2044d7d48f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae09957f_97d56ec4",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-24T03:03:06Z",
+      "side": 1,
+      "message": "Yup, added verbiage for clarity",
+      "parentUuid": "14e75666_516c62c2",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 67
+      },
+      "revId": "5d501db8450466945355e6d63b961d2044d7d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "81ff4567_2a40d039",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-24T03:03:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc1f4274_644107dd",
+      "range": {
+        "startLine": 999,
+        "startChar": 0,
+        "endLine": 1001,
+        "endChar": 51
+      },
+      "revId": "5d501db8450466945355e6d63b961d2044d7d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41715ca8_1fe087a2",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 2
@@ -209,6 +305,30 @@
       "revId": "5d501db8450466945355e6d63b961d2044d7d48f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eb5686c_51e928f3",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-24T03:03:06Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "41715ca8_1fe087a2",
+      "range": {
+        "startLine": 1008,
+        "startChar": 0,
+        "endLine": 1008,
+        "endChar": 42
+      },
+      "revId": "5d501db8450466945355e6d63b961d2044d7d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -235,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "35284a71_be64ff49",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-24T03:03:06Z",
+      "side": 1,
+      "message": "Discussed offline, refactored, see updated proposal.",
+      "parentUuid": "11a6fe92_593922a8",
+      "range": {
+        "startLine": 1010,
+        "startChar": 0,
+        "endLine": 1010,
+        "endChar": 44
+      },
+      "revId": "5d501db8450466945355e6d63b961d2044d7d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4673af0_7b58b5de",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 2
@@ -246,6 +390,30 @@
       "writtenOn": "2020-06-23T17:43:40Z",
       "side": 1,
       "message": "this would be what we return, I assume",
+      "range": {
+        "startLine": 1012,
+        "startChar": 0,
+        "endLine": 1012,
+        "endChar": 50
+      },
+      "revId": "5d501db8450466945355e6d63b961d2044d7d48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f09e83a_819f669b",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-24T03:03:06Z",
+      "side": 1,
+      "message": "Yes, the return line underneath is just a placeholder",
+      "parentUuid": "f4673af0_7b58b5de",
       "range": {
         "startLine": 1012,
         "startChar": 0,
