@@ -47,6 +47,16 @@ builder(
     # Each trigger from 'publish_tarball_dispatcher' should result in a build.
     triggering_policy = scheduler.greedy_batching(max_batch_size = 1),
     triggers = ["Build From Tarball"],
+    notifies = [
+        luci.notifier(
+            name = "publish_tarball notifier",
+            on_new_status = ["FAILURE"],
+            notify_emails = [
+                "raphael.kubo.da.costa@intel.com",
+                "thomasanderson@chromium.org",
+            ],
+        ),
+    ],
 )
 
 builder(
@@ -56,6 +66,13 @@ builder(
     # Each trigger from 'publish_tarball' should result in a build.
     triggering_policy = scheduler.greedy_batching(max_batch_size = 1),
     cores = 32,
+    notifies = [
+        luci.notifier(
+            name = "Build From Tarball notifier",
+            on_new_status = ["FAILURE"],
+            notify_emails = ["raphael.kubo.da.costa@intel.com"],
+        ),
+    ],
 )
 
 luci.notifier(
