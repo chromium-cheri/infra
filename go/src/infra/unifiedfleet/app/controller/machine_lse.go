@@ -9,14 +9,16 @@ import (
 	"fmt"
 	"strings"
 
-	fleet "infra/unifiedfleet/api/v1/proto"
-	"infra/unifiedfleet/app/model/configuration"
-	"infra/unifiedfleet/app/model/datastore"
-	"infra/unifiedfleet/app/model/inventory"
-	"infra/unifiedfleet/app/util"
-
+	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/logging"
 	crimson "go.chromium.org/luci/machine-db/api/crimson/v1"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+	fleet "infra/unifiedfleet/api/v1/proto"
+	"infra/unifiedfleet/app/model/configuration"
+	fleetds "infra/unifiedfleet/app/model/datastore"
+	"infra/unifiedfleet/app/model/inventory"
+	"infra/unifiedfleet/app/util"
 )
 
 // CreateMachineLSE creates a new machinelse in datastore.
@@ -28,6 +30,15 @@ func CreateMachineLSE(ctx context.Context, machinelse *fleet.MachineLSE) (*fleet
 	if err != nil {
 		return nil, err
 	}
+	if machinelse.GetChromeosMachineLse().GetDeviceLse().GetDut() != nil {
+		// ChromeOSMachineLSE for a DUT
+		return upsertChromeOSMachineLSEDUT(ctx, machinelse, false)
+	}
+	// Make the Hostname of the Labstation same as the machinelse name
+	if machinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation() != nil {
+		machinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Hostname = machinelse.GetName()
+	}
+	// ChromeBrowserMachineLSE, ChromeOSMachineLSE for a Server and Labstation
 	return inventory.CreateMachineLSE(ctx, machinelse)
 }
 
@@ -40,6 +51,15 @@ func UpdateMachineLSE(ctx context.Context, machinelse *fleet.MachineLSE) (*fleet
 	if err != nil {
 		return nil, err
 	}
+	if machinelse.GetChromeosMachineLse().GetDeviceLse().GetDut() != nil {
+		// ChromeOSMachineLSE for a DUT
+		return upsertChromeOSMachineLSEDUT(ctx, machinelse, true)
+	}
+	// Make the Hostname of the Labstation same as the machinelse name
+	if machinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation() != nil {
+		machinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Hostname = machinelse.GetName()
+	}
+	// ChromeBrowserMachineLSE, ChromeOSMachineLSE for a Server and Labstation
 	return inventory.UpdateMachineLSE(ctx, machinelse)
 }
 
@@ -59,7 +79,46 @@ func ListMachineLSEs(ctx context.Context, pageSize int32, pageToken string) ([]*
 // Delete if this MachineLSE is not referenced by other resources in the datastore.
 // If there are any references, delete will be rejected and an error will be returned.
 func DeleteMachineLSE(ctx context.Context, id string) error {
-	return inventory.DeleteMachineLSE(ctx, id)
+	err := validateDeleteMachineLSE(ctx, id)
+	if err != nil {
+		return err
+	}
+	f := func(ctx context.Context) error {
+		existingMachinelse, err := inventory.GetMachineLSE(ctx, id)
+		if err != nil {
+			return err
+		}
+		if existingMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDut() != nil {
+			existingServo := existingMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
+			if existingServo != nil {
+				existingLabstationMachinelse, err := inventory.GetMachineLSE(ctx, existingServo.GetServoHostname())
+				existingServos := existingLabstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
+				for i, s := range existingServos {
+					if s.GetServoHostname() == existingServo.GetServoHostname() && s.GetServoPort() == existingServo.GetServoPort() {
+						existingServos[i] = existingServos[len(existingServos)-1]
+						existingServos = existingServos[:len(existingServos)-1]
+						break
+					}
+				}
+				existingLabstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = existingServos
+				// BatchUpdate Labstatio - Using Batch update and not UpdateMachineLSE,
+				// because we cant have nested transaction in datastore
+				machinelses := make([]*fleet.MachineLSE, 0, 0)
+				machinelses = append(machinelses, existingLabstationMachinelse)
+				_, err = inventory.BatchUpdateMachineLSEs(ctx, machinelses)
+				if err != nil {
+					logging.Errorf(ctx, "Failed to BatchUpdate Labstation MachineLSE %s", err)
+					return err
+				}
+			}
+		}
+		return inventory.DeleteMachineLSE(ctx, id)
+	}
+	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
+		logging.Errorf(ctx, "Failed to delete entity in datastore: %s", err)
+		return err
+	}
+	return nil
 }
 
 // ImportMachineLSEs implements the logic of importing machine lses and related info to backend storage.
@@ -69,8 +128,8 @@ func DeleteMachineLSE(ctx context.Context, id string) error {
 //      * the first error that it meets
 //
 // The function will stop at the very first error.
-func ImportMachineLSEs(ctx context.Context, hosts []*crimson.PhysicalHost, vms []*crimson.VM, pageSize int) (*datastore.OpResults, error) {
-	allRes := make(datastore.OpResults, 0)
+func ImportMachineLSEs(ctx context.Context, hosts []*crimson.PhysicalHost, vms []*crimson.VM, pageSize int) (*fleetds.OpResults, error) {
+	allRes := make(fleetds.OpResults, 0)
 	logging.Debugf(ctx, "Importing the basic lse prototypes for browser lab")
 	lps := []*fleet.MachineLSEPrototype{
 		{
@@ -156,10 +215,41 @@ func validateMachineLSE(ctx context.Context, machinelse *fleet.MachineLSE) error
 	var errorMsg strings.Builder
 	errorMsg.WriteString(fmt.Sprintf("Cannot create MachineLSE %s:\n", machinelse.Name))
 
+	// This check is only for a Labstation
+	// Check if labstation MachineLSE is adding or updating any servo information
+	// For a Labstation create/update call it is not allowed to add any new servo info.
+	// It is also not allowed to update the servo Hostname and servo Port of any servo.
+	// Servo info is added/updated into Labstation only when a DUT(MachineLSE) is added/updated
+	if machinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation() != nil {
+		newServos := machinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
+		existingLabstationMachinelse, err := inventory.GetMachineLSE(ctx, machinelse.GetName())
+		if status.Code(err) == codes.Internal {
+			return err
+		}
+		if existingLabstationMachinelse == nil && len(newServos) != 0 {
+			errorMsg.WriteString("You are not allowed to add Servo info while" +
+				"adding a Labstation.\nYou can add the Servo info only by running " +
+				"a create/update DUT MachineLSE cmd")
+			logging.Errorf(ctx, errorMsg.String())
+			return status.Errorf(codes.FailedPrecondition, errorMsg.String())
+		}
+		if existingLabstationMachinelse != nil {
+			existingServos := existingLabstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
+			if !testServoEq(newServos, existingServos) {
+				errorMsg.WriteString("You are not allowed to update Servo info while " +
+					"updating a Labstation.\nYou can update the Servo info only by " +
+					"running a create/update DUT MachineLSE cmd")
+				logging.Errorf(ctx, errorMsg.String())
+				return status.Errorf(codes.FailedPrecondition, errorMsg.String())
+			}
+		}
+	}
+
+	// check other resources
 	machineIDs := machinelse.GetMachines()
 	machineLSEPrototypeID := machinelse.GetMachineLsePrototype()
-	vlanID := machinelse.GetChromeosMachineLse().GetServer().GetSupportedRestrictedVlan()
-	rpmID := machinelse.GetChromeosMachineLse().GetDut().GetRpmInterface().GetRpm()
+	vlanID := machinelse.GetChromeosMachineLse().GetServerLse().GetSupportedRestrictedVlan()
+	rpmID := machinelse.GetChromeosMachineLse().GetDeviceLse().GetRpmInterface().GetRpm()
 
 	if len(machineIDs) != 0 {
 		for _, machineID := range machineIDs {
@@ -176,4 +266,140 @@ func validateMachineLSE(ctx context.Context, machinelse *fleet.MachineLSE) error
 		resources = append(resources, GetRPMResource(rpmID))
 	}
 	return ResourceExist(ctx, resources, &errorMsg)
+}
+
+// upsertChromeOSMachineLSEDUT creates/updates 2 or 3 ChromeOSMachineLSE entites.
+// One MachineLSE for DUT and another 1 or 2 MachineLSE for a Labstation
+//
+// For ChromeOSMachineLSEDUT we have to add/update the give MachineLSE(DUT) and
+// update the Labstation MachineLSE with new Servo information. We need to
+// upsert all the MachineLSE entities in a single transaction.
+func upsertChromeOSMachineLSEDUT(ctx context.Context, machinelse *fleet.MachineLSE, update bool) (*fleet.MachineLSE, error) {
+	f := func(ctx context.Context) error {
+		machinelses := make([]*fleet.MachineLSE, 0, 0)
+
+		// Check if the MachineLSE(DUT) already exists in the system for
+		// validating add or update scenario
+		existingMachinelse, err := inventory.GetMachineLSE(ctx, machinelse.GetName())
+		if status.Code(err) == codes.Internal {
+			return err
+		}
+		if existingMachinelse == nil && update {
+			return status.Errorf(codes.NotFound, fleetds.NotFound)
+		}
+		if existingMachinelse != nil && !update {
+			return status.Errorf(codes.AlreadyExists, fleetds.AlreadyExists)
+		}
+		machinelses = append(machinelses, machinelse)
+
+		// If the DUT has Servo information
+		newServo := machinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
+		if newServo != nil {
+			// 1. Check if the ServoHostName and ServoPort already in use
+			if newServo.GetServoHostname() != "" && newServo.GetServoPort() != 0 {
+				servoID := fmt.Sprintf("%s%d", newServo.GetServoHostname(), newServo.GetServoPort())
+				machinelses, err := inventory.QueryMachineLSEByPropertyName(ctx, "servo_id", servoID, true)
+				if err != nil {
+					return err
+				}
+				if machinelses != nil && machinelses[0].GetName() != machinelse.GetName() {
+					errorMsg := fmt.Sprintf("Port: %d in Labstation: %s is already "+
+						"in use by MachineLSE: %s. Please provide a different ServoPort.\n",
+						newServo.GetServoPort(), newServo.GetServoHostname(), machinelses[0].GetName())
+					logging.Errorf(ctx, errorMsg)
+					return status.Errorf(codes.FailedPrecondition, errorMsg)
+				}
+			}
+
+			// 2. Check if the Labstation MachineLSE exists in the system. If not return error.
+			newLabstationMachinelse, err := inventory.GetMachineLSE(ctx, newServo.GetServoHostname())
+			if status.Code(err) == codes.Internal {
+				return err
+			}
+			if newLabstationMachinelse == nil {
+				// There is no Labstation MachineLSE existing in the system
+				errorMsg := fmt.Sprintf("Labstation %s not found in the system. "+
+					"Please add MachineLSE for the Labstation %s before adding this MachineLSE.",
+					newServo.GetServoHostname(), newServo.GetServoHostname())
+				logging.Errorf(ctx, errorMsg)
+				return status.Errorf(codes.FailedPrecondition, errorMsg)
+			}
+			// Update the Labstation MachineLSE with new Servo information.
+			// remove the old Servo info from the labstation and add the new Servo info
+			newServos := newLabstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
+			if update {
+				// Update DUT MachineLSE call, check if the DUT is connected
+				// to the same labstation or a different labstation.
+				existingServo := existingMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
+				if newServo.GetServoHostname() == existingServo.GetServoHostname() {
+					// If DUT is connnected to the same Labstation, replace the existing Servo
+					// entry from the Labstation with the newServo entry
+					for i, s := range newServos {
+						if s.GetServoHostname() == existingServo.GetServoHostname() && s.GetServoPort() == existingServo.GetServoPort() {
+							newServos[i] = newServo
+							break
+						}
+					}
+				} else {
+					// If DUT is connnected to a different Labstation,
+					// 1. remove the existingServo entry form existingLabstationMachinelse
+					// 2. add the newServo entry to the newLabstationMachinelse
+					existingLabstationMachinelse, err := inventory.GetMachineLSE(ctx, existingServo.GetServoHostname())
+					if err != nil {
+						return err
+					}
+					existingServos := existingLabstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
+					for i, s := range existingServos {
+						if s.GetServoHostname() == existingServo.GetServoHostname() && s.GetServoPort() == existingServo.GetServoPort() {
+							existingServos[i] = existingServos[len(existingServos)-1]
+							//existingServos[len(existingServos)-1] = nil
+							existingServos = existingServos[:len(existingServos)-1]
+							break
+						}
+					}
+					existingLabstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = existingServos
+					machinelses = append(machinelses, existingLabstationMachinelse)
+					newServos = append(newServos, newServo)
+				}
+			} else {
+				// Create DUT MachineLSE call. Append the new Servo info to the labstation
+				newServos = append(newServos, newServo)
+			}
+			newLabstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = newServos
+			machinelses = append(machinelses, newLabstationMachinelse)
+		}
+
+		// BatchUpdate both DUT and Labstation/s
+		_, err = inventory.BatchUpdateMachineLSEs(ctx, machinelses)
+		if err != nil {
+			logging.Errorf(ctx, "Failed to BatchUpdate MachineLSEs %s", err)
+			return err
+		}
+		return nil
+	}
+	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
+		logging.Errorf(ctx, "Failed to create/update entity in datastore: %s", err)
+		return nil, err
+	}
+	return machinelse, nil
+}
+
+// validateDeleteMachineLSE validates if a MachineLSE can be deleted
+func validateDeleteMachineLSE(ctx context.Context, id string) error {
+	existingMachinelse, err := inventory.GetMachineLSE(ctx, id)
+	if err != nil {
+		return err
+	}
+	if existingMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation() != nil {
+		existingServos := existingMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
+		if len(existingServos) != 0 {
+			var errorMsg strings.Builder
+			errorMsg.WriteString(fmt.Sprintf("Labstation MachineLSE %s cannot be "+
+				"deleted because there are Servos in the labstation referenced by "+
+				"other DUT MachineLSEs.", id))
+			logging.Errorf(ctx, errorMsg.String())
+			return status.Errorf(codes.FailedPrecondition, errorMsg.String())
+		}
+	}
+	return nil
 }
