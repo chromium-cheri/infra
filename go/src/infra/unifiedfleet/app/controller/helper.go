@@ -7,9 +7,11 @@ package controller
 import (
 	"context"
 	"fmt"
+
 	"go.chromium.org/luci/common/logging"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	chromeosLab "infra/unifiedfleet/api/v1/proto/chromeos/lab"
 	"infra/unifiedfleet/app/model/configuration"
 	fleetds "infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/registration"
@@ -180,4 +182,23 @@ func ResourceExist(ctx context.Context, resources []*Resource, errorMsg *strings
 		return status.Errorf(codes.FailedPrecondition, errorMsg.String())
 	}
 	return nil
+}
+
+func testServoEq(a, b []*chromeosLab.Servo) bool {
+	// If one is nil, the other must also be nil.
+	if (a == nil) != (b == nil) {
+		return false
+	}
+	if len(a) != len(b) {
+		return false
+	}
+	for i := range a {
+		if a[i].GetServoHostname() != b[i].GetServoHostname() ||
+			a[i].GetServoPort() != b[i].GetServoPort() ||
+			a[i].GetServoSerial() != b[i].GetServoSerial() ||
+			a[i].GetServoType() != b[i].GetServoType() {
+			return false
+		}
+	}
+	return true
 }
