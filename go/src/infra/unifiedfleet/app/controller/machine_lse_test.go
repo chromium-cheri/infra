@@ -408,3 +408,93 @@ func TestUpdateMachineLSELabstation(t *testing.T) {
 		})
 	})
 }
+
+func TestDeleteMachineLSELabstation(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	Convey("DeleteMachineLSE for a Labstation", t, func() {
+		Convey("Delete machineLSE Labstation with Servo Info", func() {
+			labstationMachinelse1 := mockLabstationMachineLSE()
+			labstationMachinelse1.Name = "RedLabstation-9"
+			resp, err := CreateMachineLSE(ctx, labstationMachinelse1)
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+			So(resp, ShouldResembleProto, labstationMachinelse1)
+
+			servo2 := &chromeosLab.Servo{
+				ServoHostname: "RedLabstation-9",
+				ServoPort:     35,
+			}
+			peripherals2 := &chromeosLab.Peripherals{
+				Servo: servo2,
+			}
+			dutMachinelse2 := mockDutMachineLSE()
+			dutMachinelse2.Name = "DUTmachinelse-9"
+			dutMachinelse2.GetChromeosMachineLse().GetDeviceLse().GetDut().Peripherals = peripherals2
+			resp, err = CreateMachineLSE(ctx, dutMachinelse2)
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+			So(resp, ShouldResembleProto, dutMachinelse2)
+
+			err = DeleteMachineLSE(ctx, labstationMachinelse1.Name)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "cannot be deleted")
+		})
+		Convey("Delete machineLSE Labstation without Servo Info", func() {
+			labstationMachinelse1 := mockLabstationMachineLSE()
+			labstationMachinelse1.Name = "RedLabstation-10"
+			resp, err := CreateMachineLSE(ctx, labstationMachinelse1)
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+			So(resp, ShouldResembleProto, labstationMachinelse1)
+
+			err = DeleteMachineLSE(ctx, labstationMachinelse1.Name)
+			So(err, ShouldBeNil)
+		})
+	})
+}
+
+func TestDeleteMachineLSEDUT(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	Convey("DeleteMachineLSE for a DUT", t, func() {
+		Convey("Delete machineLSE DUT with Servo Info", func() {
+			labstationMachinelse1 := mockLabstationMachineLSE()
+			labstationMachinelse1.Name = "RedLabstation-11"
+			resp, err := CreateMachineLSE(ctx, labstationMachinelse1)
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+			So(resp, ShouldResembleProto, labstationMachinelse1)
+
+			servo2 := &chromeosLab.Servo{
+				ServoHostname: "RedLabstation-11",
+				ServoPort:     35,
+			}
+			peripherals2 := &chromeosLab.Peripherals{
+				Servo: servo2,
+			}
+			dutMachinelse2 := mockDutMachineLSE()
+			dutMachinelse2.Name = "DUTmachinelse-11"
+			dutMachinelse2.GetChromeosMachineLse().GetDeviceLse().GetDut().Peripherals = peripherals2
+			resp, err = CreateMachineLSE(ctx, dutMachinelse2)
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+			So(resp, ShouldResembleProto, dutMachinelse2)
+
+			resp, err = GetMachineLSE(ctx, "RedLabstation-11")
+			servos := resp.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+			So(servo2, ShouldResembleProto, servos[0])
+
+			err = DeleteMachineLSE(ctx, dutMachinelse2.Name)
+			So(err, ShouldBeNil)
+
+			resp, err = GetMachineLSE(ctx, "RedLabstation-11")
+			servos = resp.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+			So(servos, ShouldBeEmpty)
+		})
+	})
+}

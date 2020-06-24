@@ -79,7 +79,48 @@ func ListMachineLSEs(ctx context.Context, pageSize int32, pageToken string) ([]*
 // Delete if this MachineLSE is not referenced by other resources in the datastore.
 // If there are any references, delete will be rejected and an error will be returned.
 func DeleteMachineLSE(ctx context.Context, id string) error {
-	return inventory.DeleteMachineLSE(ctx, id)
+	err := validateDeleteMachineLSE(ctx, id)
+	if err != nil {
+		return err
+	}
+	f := func(ctx context.Context) error {
+		existingMachinelse, err := inventory.GetMachineLSE(ctx, id)
+		if err != nil {
+			return err
+		}
+		// Check if it is a DUT MachineLSE and has servo info.
+		// Update corresponding Labstation MachineLSE.
+		if existingMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDut() != nil {
+			existingServo := existingMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
+			if existingServo != nil {
+				existingLabstationMachinelse, err := inventory.GetMachineLSE(ctx, existingServo.GetServoHostname())
+				existingServos := existingLabstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
+				for i, s := range existingServos {
+					if s.GetServoHostname() == existingServo.GetServoHostname() && s.GetServoPort() == existingServo.GetServoPort() {
+						existingServos[i] = existingServos[len(existingServos)-1]
+						existingServos = existingServos[:len(existingServos)-1]
+						break
+					}
+				}
+				existingLabstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = existingServos
+				// BatchUpdate Labstation - Using Batch update and not UpdateMachineLSE,
+				// because we cant have nested transaction in datastore
+				machinelses := make([]*fleet.MachineLSE, 0, 0)
+				machinelses = append(machinelses, existingLabstationMachinelse)
+				_, err = inventory.BatchUpdateMachineLSEs(ctx, machinelses)
+				if err != nil {
+					logging.Errorf(ctx, "Failed to BatchUpdate Labstation MachineLSE %s", err)
+					return err
+				}
+			}
+		}
+		return inventory.DeleteMachineLSE(ctx, id)
+	}
+	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
+		logging.Errorf(ctx, "Failed to delete entity in datastore: %s", err)
+		return err
+	}
+	return nil
 }
 
 // ImportMachineLSEs implements the logic of importing machine lses and related info to backend storage.
