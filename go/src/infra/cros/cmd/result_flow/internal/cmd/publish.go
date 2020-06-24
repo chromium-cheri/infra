@@ -7,14 +7,18 @@ package cmd
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"time"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/result_flow"
+	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/proto/google"
+	"go.chromium.org/luci/lucictx"
+	"google.golang.org/api/option"
 
 	"infra/cmdsupport/cmdlib"
 	"infra/cros/cmd/result_flow/internal/message"
@@ -49,6 +53,8 @@ type publishRun struct {
 	deadline time.Time
 
 	config *result_flow.PubSubConfig
+
+	httpClient *http.Client
 }
 
 func (c *publishRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -68,6 +74,22 @@ func (c *publishRun) innerRun(a subcommands.Application, args []string, env subc
 		return err
 	}
 	ctx := context.Background()
+
+	authOpts, err := c.authFlags.Options()
+	if err != nil {
+		return err
+	}
+	authCtx, err := lucictx.SwitchLocalAccount(ctx, "system")
+	if err == nil {
+		// If there's a system account use it (the case of running on Swarming).
+		// Otherwise default to user credentials (the local development case).
+		ctx = authCtx
+		authOpts.Method = auth.LUCIContextMethod
+	}
+	c.httpClient, err = auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts).Client()
+	if err != nil {
+		return err
+	}
 
 	var cf context.CancelFunc
 	logging.Infof(ctx, "Running with deadline %s (current time: %s)", c.deadline.UTC(), time.Now().UTC())
@@ -95,7 +117,7 @@ func (c *publishRun) runWithDeadline(ctx context.Context) (result_flow.State, er
 
 func (c *publishRun) pipelineRun(ctx context.Context, ch chan state) {
 	defer close(ch)
-	if err := message.PublishBuildID(ctx, c.buildID, c.config); err != nil {
+	if err := message.PublishBuildID(ctx, c.buildID, c.config, option.WithHTTPClient(c.httpClient)); err != nil {
 		ch <- state{
 			result_flow.State_FAILED,
 			errors.Annotate(err, "failed to publish build ID %d", c.buildID).Err(),

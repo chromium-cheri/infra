@@ -6,10 +6,12 @@ package cmd
 
 import (
 	"context"
+	"net/http"
 
 	"time"
 
 	"cloud.google.com/go/bigquery"
+	"google.golang.org/api/option"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/result_flow"
@@ -18,6 +20,7 @@ import (
 	lucibq "go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/lucictx"
 
 	"infra/cmdsupport/cmdlib"
 	"infra/cros/cmd/result_flow/internal/bb"
@@ -55,6 +58,8 @@ type ctpFlowRun struct {
 	deadline time.Time
 	source   *result_flow.Source
 	target   *result_flow.Target
+
+	httpClient *http.Client
 }
 
 func (c *ctpFlowRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -70,6 +75,22 @@ func (c *ctpFlowRun) innerRun(a subcommands.Application, args []string, env subc
 		return err
 	}
 	ctx := cli.GetContext(a, c, env)
+
+	authOpts, err := c.authFlags.Options()
+	if err != nil {
+		return err
+	}
+	authCtx, err := lucictx.SwitchLocalAccount(ctx, "system")
+	if err == nil {
+		// If there's a system account use it (the case of running on Swarming).
+		// Otherwise default to user credentials (the local development case).
+		ctx = authCtx
+		authOpts.Method = auth.LUCIContextMethod
+	}
+	c.httpClient, err = auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts).Client()
+	if err != nil {
+		return err
+	}
 
 	var cf context.CancelFunc
 	logging.Infof(ctx, "Running with deadline %s (current time: %s)", c.deadline.UTC(), time.Now().UTC())
@@ -91,7 +112,7 @@ func (c *ctpFlowRun) innerRun(a subcommands.Application, args []string, env subc
 
 func (c *ctpFlowRun) pipelineRun(ctx context.Context, ch chan state) {
 	defer close(ch)
-	mClient, err := message.NewClient(ctx, c.source.GetPubsub())
+	mClient, err := message.NewClient(ctx, c.source.GetPubsub(), option.WithHTTPClient(c.httpClient))
 	if err != nil {
 		ch <- state{result_flow.State_FAILED, err}
 		return
@@ -104,23 +125,11 @@ func (c *ctpFlowRun) pipelineRun(ctx context.Context, ch chan state) {
 	}
 	bIDs := message.ToBuildIDs(ctx, msgs)
 
-	authOpts, err := c.authFlags.Options()
-	if err != nil {
-		ch <- state{result_flow.State_FAILED, err}
-		return
-	}
-
-	httpClient, err := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts).Client()
-	if err != nil {
-		ch <- state{result_flow.State_FAILED, err}
-		return
-	}
-
 	bc, err := bb.NewClient(
 		ctx,
 		c.source.GetBb(),
 		c.source.GetFields(),
-		httpClient,
+		c.httpClient,
 	)
 	if err != nil {
 		ch <- state{result_flow.State_FAILED, err}
@@ -135,7 +144,7 @@ func (c *ctpFlowRun) pipelineRun(ctx context.Context, ch chan state) {
 	bqClient, err := bq.NewInserter(ctx,
 		bq.Options{
 			Target:     c.target.GetBq(),
-			HTTPClient: httpClient,
+			HTTPClient: c.httpClient,
 		},
 	)
 	if err != nil {
