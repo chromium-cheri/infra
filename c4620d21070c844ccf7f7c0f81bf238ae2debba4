@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de01ba98_d35c9e78",
+        "filename": "appengine/monorail/static_src/elements/projects/mr-projects-page/helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-06-24T22:25:37Z",
+      "side": 1,
+      "message": "Do we need to mention that this mirrors appengine/monorail/api/v3/api_proto/project_objects.proto?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "c4620d21070c844ccf7f7c0f81bf238ae2debba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceece16d_235ae24d",
+        "filename": "appengine/monorail/static_src/elements/projects/mr-projects-page/mr-projects-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-06-24T22:25:37Z",
+      "side": 1,
+      "message": "I think we don\u0027t use the `.` anymore?",
+      "range": {
+        "startLine": 211,
+        "startChar": 20,
+        "endLine": 211,
+        "endChar": 21
+      },
+      "revId": "c4620d21070c844ccf7f7c0f81bf238ae2debba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f63b8b22_ba01cbbc",
+        "filename": "appengine/monorail/static_src/shared/converters.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-06-24T22:25:37Z",
+      "side": 1,
+      "message": "Is there an equivalent location in the .py that we need to keep in sync with these regex statements?",
+      "revId": "c4620d21070c844ccf7f7c0f81bf238ae2debba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
