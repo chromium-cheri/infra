@@ -211,7 +211,8 @@ Example OS Lab MachineLSE for DUT:
 						"audioBoard": true
 					},
 					"rpm": {
-						"powerunitOutlet": "0"
+						"powerunitName": "rpm-1"
+						"powerunitOutlet": "23"
 					},
 					"connectedCamera": [
 						{
@@ -265,7 +266,56 @@ Example OS Lab MachineLSE for DUT:
 				"port": 23
 			}
 		}
-	}
+	},
+	"machines": [
+		"machine-Chromebook-samus"
+	]
+}
+
+Example OS Lab MachineLSE for Labstation:
+{
+	"name": "A-ChromeOS-Labstation",
+	"hostname": "RedLabstation",
+	"chromeosMachineLse": {
+		"deviceLse": {
+			"labstation": {
+				"hostname": "RedLabstation",
+				"servos": [
+					{
+						"servoHostname": "RedServo",
+						"servoPort": 12,
+						"servoSerial": "1234",
+						"servoType": "V3"
+					},
+					{
+						"servoHostname": "BlueServo",
+						"servoPort": 23,
+						"servoSerial": "4321",
+						"servoType": "V4"
+					}
+				],
+				"rpm": {
+					"powerunitName": "rpm-1"
+					"powerunitOutlet": "23"
+				},
+				"pools": [
+					"ACS_POOL",
+					"ACS_QUOTA"
+				]
+			},
+			"rpmInterface": {
+				"rpm": "rpm-1",
+				"port": 23
+			},
+			"networkDeviceInterface": {
+				"switch": "switch-1",
+				"port": 23
+			}
+		}
+	},
+	"machines": [
+		"machine-Labstation-samus"
+	]
 }
 
 The protobuf definition of MachineLSE is part of

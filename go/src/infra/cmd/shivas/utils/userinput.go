@@ -998,8 +998,48 @@ func getACSLabConfig(scanner *bufio.Scanner, machinelse *fleet.MachineLSE) {
 
 // getLabstation get Labstation input in interactive mode
 //
-// Pools(repeated string) -> getServos()
+// Pools(repeated string) ->
 func getLabstation(scanner *bufio.Scanner, machinelse *fleet.MachineLSE) {
+	labstation := &chromeosLab.Labstation{
+		Hostname: machinelse.Hostname,
+		Rpm: &chromeosLab.RPM{
+			PowerunitName:   machinelse.GetChromeosMachineLse().GetDeviceLse().GetRpmInterface().GetRpm(),
+			PowerunitOutlet: fmt.Sprint(machinelse.GetChromeosMachineLse().GetDeviceLse().GetRpmInterface().GetPort()),
+		},
+	}
+	machinelse.GetChromeosMachineLse().GetDeviceLse().Device = &fleet.ChromeOSDeviceLSE_Labstation{
+		Labstation: labstation,
+	}
+	input := &Input{
+		Key:      "Pools (y/n)",
+		Desc:     fmt.Sprintf("%sPool?", OptionToEnter),
+		Required: true,
+	}
+	for input != nil {
+		if input.Desc != "" {
+			fmt.Println(input.Desc)
+		}
+		fmt.Print(input.Key, ": ")
+		for scanner.Scan() {
+			value := scanner.Text()
+			if value == "" && input.Required {
+				fmt.Println(input.Key, RequiredField)
+				fmt.Print(input.Key, ": ")
+				continue
+			}
+			switch input.Key {
+			// Labstation
+			// repeated pools
+			case "Pools (y/n)":
+				vals, done := getRepeatedStringInput(nil, nil, scanner, value, "Pool", input, false)
+				if done {
+					labstation.Pools = vals
+					input = nil
+				}
+			}
+			break
+		}
+	}
 }
 
 // getOSServerLse get ChromeOSServerLSE input in interactive mode
