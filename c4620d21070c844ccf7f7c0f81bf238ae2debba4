@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c7433c3a_f58d6976",
+        "filename": "appengine/monorail/static_src/elements/projects/mr-projects-page/helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-24T22:34:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de01ba98_d35c9e78",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "c4620d21070c844ccf7f7c0f81bf238ae2debba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ceece16d_235ae24d",
         "filename": "appengine/monorail/static_src/elements/projects/mr-projects-page/mr-projects-page.js",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a58a4b98_0ca106b2",
+        "filename": "appengine/monorail/static_src/elements/projects/mr-projects-page/mr-projects-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-24T22:34:59Z",
+      "side": 1,
+      "message": "Ooops, I\u0027ve been using Object.\u003c a lot. D: It seems like https://jsdoc.app/tags-type.html is out of date/different from the Google style guide. Thank you for this! \n\nI\u0027ll make a followup CL to fix other places where I did this wrong.",
+      "parentUuid": "ceece16d_235ae24d",
+      "range": {
+        "startLine": 211,
+        "startChar": 20,
+        "endLine": 211,
+        "endChar": 21
+      },
+      "revId": "c4620d21070c844ccf7f7c0f81bf238ae2debba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f63b8b22_ba01cbbc",
         "filename": "appengine/monorail/static_src/shared/converters.js",
         "patchSetId": 2
@@ -62,6 +110,24 @@
       "revId": "c4620d21070c844ccf7f7c0f81bf238ae2debba4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7cf372e_5e7c35be",
+        "filename": "appengine/monorail/static_src/shared/converters.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-24T22:34:59Z",
+      "side": 1,
+      "message": "Done, there was a comment below linking to the Python version of this that I forgot to move.",
+      "parentUuid": "f63b8b22_ba01cbbc",
+      "revId": "c4620d21070c844ccf7f7c0f81bf238ae2debba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
