@@ -70,6 +70,30 @@
       "revId": "6b18ad83f0e8889bbb429fb03cd51934dd413472",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e09b6e47_62039fcf",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-06-24T02:07:21Z",
+      "side": 1,
+      "message": "In this case, we cannot test this code in Staging and we know, strftime(\u0027%Y-%m-%d %H:%M:%S.%f%z\u0027) conversion works .\n\nIs there a sample code of isoformat() working ? I appreciate your input, and think we should implement what has worked before. Or else we will have to redo again. What do you think ?",
+      "parentUuid": "e5a30231_0a048a7a",
+      "range": {
+        "startLine": 152,
+        "startChar": 10,
+        "endLine": 152,
+        "endChar": 66
+      },
+      "revId": "6b18ad83f0e8889bbb429fb03cd51934dd413472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
