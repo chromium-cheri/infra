@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d3ad8275_0a7245ed",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-24T21:48:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9610ed75_0c4f1575",
+      "revId": "18bb8851765a71007f46e2fed72b69397a31a827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fe67a37_b7ba9a46",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker.go",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "18bb8851765a71007f46e2fed72b69397a31a827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6daf479a_20e6a7fc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-24T21:48:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fe67a37_b7ba9a46",
+      "revId": "18bb8851765a71007f46e2fed72b69397a31a827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
