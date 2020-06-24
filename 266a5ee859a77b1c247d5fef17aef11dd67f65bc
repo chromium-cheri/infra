@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d94e4e21_3d80dddc",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-star/mr-project-star.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-24T23:14:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a873fc7_992804a7",
+      "range": {
+        "startLine": 59,
+        "startChar": 15,
+        "endLine": 59,
+        "endChar": 23
+      },
+      "revId": "266a5ee859a77b1c247d5fef17aef11dd67f65bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08c695ee_7fad5fae",
         "filename": "appengine/monorail/static_src/elements/framework/mr-star/mr-project-star.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "266a5ee859a77b1c247d5fef17aef11dd67f65bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3e88793_31519da9",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-star/mr-project-star.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-24T23:14:23Z",
+      "side": 1,
+      "message": "The _canStar property was added to \u003cmr-star\u003e because without tying the getter to a property then changes in the underlying getter would never re-render the element. \n\nThis pattern was important to allow testing that the UI changes based on get canStar() and get isStarred() changes in \u003cmr-star\u003e. \n\nThis is where I think inheritance is really the \"wrong\" model for \u003cmr-star\u003e (but used anyways because of issues with composition), because I do think that isStarred really should be a property, not a getter, on \u003cmr-star\u003e but not a property on elements based on \u003cmr-star\u003e. \n\nThe getter based on a property is sort of an attempt to reconcile this awkwardness.\n\nRe: duplication with \u003cmr-issue-star\u003e - I considered this when I refactored \u003cmr-issue-star\u003e, but I ultimately went with the canStar() approach because I thought that \u003cmr-star\u003e having a lot of logic to handle different loading cases seemed like the wrong abstraction. \n\nThe way I think about it is that \u003cmr-star\u003e handles the UI layer, which doesn\u0027t really care right now whether starring is disabled based on loading, permissions, or whatever else. \n\nAn example of a possible scenario for extending this in the future I thought of was that one day we may want to add more permission checks for starring issues but may not want to mirror those permissions checks to project starring (ie: say because issue permissions are project-scoped while project permissions are not). My thinking is that canStar() gets slightly awkward to extend if it has to account for this kind of nuance. ie: it needs to be derived from a lot of different values that the subclasses would need to set instead of letting the subclasses figure out this sort of thing itself. \n\nI\u0027m definitely open to changing this in this future though. ie: There\u0027s probably room to differentiate loading from permissions, especially since we may one day want to have different UXes for those cases.",
+      "parentUuid": "08c695ee_7fad5fae",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 3
+      },
+      "revId": "266a5ee859a77b1c247d5fef17aef11dd67f65bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
