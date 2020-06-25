@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8553235b_85d96030",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-25T06:42:27Z",
+      "side": 1,
+      "message": "nit: was\nAlways assume that the code may outlive anything it does not directly depend on.",
+      "range": {
+        "startLine": 23,
+        "startChar": 38,
+        "endLine": 23,
+        "endChar": 40
+      },
+      "revId": "6cc14e2d3443cbfabf8cbdfa03b2eafa57c78492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b0b41b8_6679be60",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-25T06:42:27Z",
+      "side": 1,
+      "message": "I don\u0027t think stating what this file doesn\u0027t do is particularly useful to the reader. Instead, it would be helpful to give motivation why the testing is focused on insert_id in a comment to TestRamBufferedBQInserter.\nE.g. smth like \"Verify that insert_id is propagated correctly because it is import for deduplication.\"",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 67
+      },
+      "revId": "6cc14e2d3443cbfabf8cbdfa03b2eafa57c78492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4399f85_bcd6e595",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-25T06:42:27Z",
+      "side": 1,
+      "message": "nit:\nIt\u0027s clearer if this is assigned at creation:\n\tHTTPClient: nil,\n\tInsertPRCMock: ...\n}",
+      "range": {
+        "startLine": 47,
+        "startChar": 15,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "revId": "6cc14e2d3443cbfabf8cbdfa03b2eafa57c78492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
