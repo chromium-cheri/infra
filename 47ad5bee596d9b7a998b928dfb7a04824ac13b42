@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "10df413a_445c66f7",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-06-25T18:49:03Z",
+      "side": 1,
+      "message": "If this is being run from within a task, then the task account is the default already (the one in your star file).\n\nThe \"system\" account is really an historical relic to ease migration; It would have been difficult to give all task accounts read/write to isolate, read/write to logdog, etc. so the system account was created. It spans many different builders and is tied to the swarming pool.\n\nI recommend not doing the Switch call here at all.",
+      "parentUuid": "fec22639_e01d812f",
+      "range": {
+        "startLine": 86,
+        "startChar": 50,
+        "endLine": 86,
+        "endChar": 56
+      },
+      "revId": "47ad5bee596d9b7a998b928dfb7a04824ac13b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c552a521_f583848c",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/publish.go",
         "patchSetId": 6
