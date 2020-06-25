@@ -46,6 +46,30 @@
       "revId": "2c17efc89103cb25ff9c46d20f9663e1e2c4d44a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52ee6807_6ea1d5e7",
+        "filename": "infra/config/subprojects/tarballs.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1166470
+      },
+      "writtenOn": "2020-06-25T17:07:10Z",
+      "side": 1,
+      "message": "The most recent email I got was on May 1:\n\n[Build Status] Builder \"infra/cron/Build From Tarball\"\n\nluci-notify detected a status change for builder \"infra/cron/Build From Tarball\" at 2020-05-01 18:19:35.823456 +0000 UTC.\nNew status:\tFAILURE\nPrevious status:\tFAILURE\nBuilder:\tinfra/cron/Build From Tarball\nCreated by:\tproject:infra\nCreated at:\t2020-05-01 17:42:18.275892 +0000 UTC\nFinished at:\t2020-05-01 18:19:35.823456 +0000 UTC\n\nFull details are available here.",
+      "parentUuid": "cad694d1_78687f99",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 1
+      },
+      "revId": "2c17efc89103cb25ff9c46d20f9663e1e2c4d44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
