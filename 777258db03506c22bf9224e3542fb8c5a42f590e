@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8972aee1_aba18d98",
+        "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T07:50:47Z",
+      "side": 1,
+      "message": "can you add doc string for this function? more easy to understand then without reading the codes",
+      "range": {
+        "startLine": 187,
+        "startChar": 5,
+        "endLine": 187,
+        "endChar": 16
+      },
+      "revId": "777258db03506c22bf9224e3542fb8c5a42f590e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbf61056_36b576e2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T07:50:47Z",
+      "side": 1,
+      "message": "Does this equal to proto.equal()?",
+      "range": {
+        "startLine": 196,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 3
+      },
+      "revId": "777258db03506c22bf9224e3542fb8c5a42f590e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe074ce7_22477a1a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T07:50:47Z",
+      "side": 1,
+      "message": "one empty line between external import and internal import (infra/unifiedflee...)",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "777258db03506c22bf9224e3542fb8c5a42f590e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "294f0d7a_57d38edd",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T07:50:47Z",
+      "side": 1,
+      "message": "I\u0027m thinking that from the perspective of users, they don\u0027t need to know that deploy a machine \u003d create its machine LSE, for them, the command should be sth like register-machine, deploy-machine, ..., so here the helper message should be sth like \"you can only add servo to this labstation when you deploy a DUT\", and they will run deploy-machine to deploy devices, which actually creates a LSE in the backend. Thoughts?",
+      "range": {
+        "startLine": 173,
+        "startChar": 62,
+        "endLine": 174,
+        "endChar": 39
+      },
+      "revId": "777258db03506c22bf9224e3542fb8c5a42f590e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
