@@ -16,6 +16,24 @@
       "revId": "3b16d928d735e9d9df7566845be9c1b5671d58c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e766ab6_18316271",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-star/mr-star.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-25T16:48:05Z",
+      "side": 1,
+      "message": "Fixed, thanks!",
+      "parentUuid": "d78db5ad_22195b77",
+      "revId": "3b16d928d735e9d9df7566845be9c1b5671d58c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
