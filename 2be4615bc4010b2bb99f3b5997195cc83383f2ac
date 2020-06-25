@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d32b63b_7ceab915",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-25T17:26:46Z",
+      "side": 1,
+      "message": "\"UpdateNic\"",
+      "revId": "2be4615bc4010b2bb99f3b5997195cc83383f2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d10532d_d45fb20c",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-25T17:26:46Z",
+      "side": 1,
+      "message": "\"UpdateNic\"",
+      "revId": "2be4615bc4010b2bb99f3b5997195cc83383f2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26c36583_2dc89c52",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/state_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-25T17:26:46Z",
+      "side": 1,
+      "message": "One Testcase for item not found.",
+      "revId": "2be4615bc4010b2bb99f3b5997195cc83383f2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
