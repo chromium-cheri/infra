@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ebb098b5_e0953e2a",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-06-25T21:30:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "091b2f58_824dab3e",
+      "range": {
+        "startLine": 74,
+        "startChar": 27,
+        "endLine": 74,
+        "endChar": 49
+      },
+      "revId": "b87a0221d81b22118c5ae0c3c1323e74dddd2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83dca046_f58de710",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
         "patchSetId": 3
@@ -69,6 +93,30 @@
       "revId": "b87a0221d81b22118c5ae0c3c1323e74dddd2f05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccf2ba21_c941dc8a",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-06-25T21:30:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83dca046_f58de710",
+      "range": {
+        "startLine": 90,
+        "startChar": 32,
+        "endLine": 90,
+        "endChar": 35
+      },
+      "revId": "b87a0221d81b22118c5ae0c3c1323e74dddd2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
