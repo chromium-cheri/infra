@@ -21,6 +21,8 @@ import (
 type Environment struct {
 	InventoryService    string
 	UnifiedFleetService string
+	SwarmingService     string
+	ServiceAccount      string
 }
 
 // Prod is the environment for prod.
@@ -28,12 +30,16 @@ var Prod = Environment{
 	InventoryService: "cros-lab-inventory.appspot.com",
 	//TODO(eshwarn) : Change it to prod during release
 	UnifiedFleetService: "unified-fleet-system-dev.appspot.com",
+	SwarmingService:     "https://chromeos-swarming.appspot.com/",
+	ServiceAccount:      "shivas-admin-task@chromeos-service-accounts.iam.gserviceaccount.com",
 }
 
 // Dev is the environment for dev.
 var Dev = Environment{
 	InventoryService:    "cros-lab-inventory-dev.appspot.com",
 	UnifiedFleetService: "unified-fleet-system-dev.appspot.com",
+	SwarmingService:     "https://chromium-swarm-dev.appspot.com/",
+	ServiceAccount:      "shivas-admin-task@chromeos-service-accounts-dev.iam.gserviceaccount.com",
 }
 
 // EnvFlags controls selection of the environment: either prod (default) or dev.
