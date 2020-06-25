@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d57a505f_9bece927",
+        "filename": "go/src/infra/cmd/shivas/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-25T23:07:44Z",
+      "side": 1,
+      "message": "renamed to the State till description explain that command works for DUTs",
+      "parentUuid": "10c3ad7c_92be888e",
+      "revId": "319f0422e7bff0a15783fb1e2f0dbb21b5188ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60e991bd_d471edd0",
         "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_dut.go",
         "patchSetId": 3
@@ -51,6 +69,24 @@
       "revId": "319f0422e7bff0a15783fb1e2f0dbb21b5188ed5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99ec482b_d9ee7ff5",
+        "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-25T23:07:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60e991bd_d471edd0",
+      "revId": "319f0422e7bff0a15783fb1e2f0dbb21b5188ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
