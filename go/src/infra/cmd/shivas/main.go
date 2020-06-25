@@ -45,6 +45,7 @@ func getApplication() *cli.Application {
 			resources.SwitchCmd,
 			subcommands.Section("Inventory"),
 			resources.MachinelseCmd,
+			resources.ReserveCmd,
 			subcommands.Section("Configuration"),
 			resources.MachinelsePrototypeCmd,
 		},
