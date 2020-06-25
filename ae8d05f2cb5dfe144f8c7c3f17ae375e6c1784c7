@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "314593ae_1c3e58ad",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/repair_record.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-06-25T05:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfd796ee_acc15b44",
+      "revId": "ae8d05f2cb5dfe144f8c7c3f17ae375e6c1784c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89e4e302_45cdbe37",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/repair_record.proto",
         "patchSetId": 15
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "a664be0d_fa00047b",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/repair_record.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-06-25T05:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89e4e302_45cdbe37",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "ae8d05f2cb5dfe144f8c7c3f17ae375e6c1784c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28a2f5d0_38e56898",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/repair_record.proto",
         "patchSetId": 15
@@ -53,6 +95,30 @@
       "writtenOn": "2020-06-24T22:11:00Z",
       "side": 1,
       "message": "we can easily get it if you know the created_time/updated_time/completed_time right?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "ae8d05f2cb5dfe144f8c7c3f17ae375e6c1784c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29cfcb88_1b57772f",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/repair_record.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-06-25T05:59:27Z",
+      "side": 1,
+      "message": "According to the gSheet, this is a best guess estimate from the lab tech. I think the lab techs don\u0027t immediately update the gSheet when they finish a repair. I will sync with a lab tech to make sure.",
+      "parentUuid": "28a2f5d0_38e56898",
       "range": {
         "startLine": 78,
         "startChar": 0,
@@ -85,6 +151,30 @@
       "revId": "ae8d05f2cb5dfe144f8c7c3f17ae375e6c1784c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbd98a7a_0e4a2fbb",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-06-25T05:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26582ef0_d9e1c452",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 51
+      },
+      "revId": "ae8d05f2cb5dfe144f8c7c3f17ae375e6c1784c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
