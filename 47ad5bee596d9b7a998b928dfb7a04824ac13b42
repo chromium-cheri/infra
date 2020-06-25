@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "531919d3_0f8f9960",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-25T23:48:18Z",
+      "side": 1,
+      "message": "Sounds like I could remove below ctx switch. Will do.\n```\nauthCtx, err :\u003d lucictx.SwitchLocalAccount(ctx, \"system\")\n\tif err \u003d\u003d nil {\n\t\t// If there\u0027s a system account use it (the case of running on Swarming).\n\t\t// Otherwise default to user credentials (the local development case).\n\t\tctx \u003d authCtx\n\t\tauthOpts.Method \u003d auth.LUCIContextMethod\n\t}\n```",
+      "parentUuid": "10df413a_445c66f7",
+      "range": {
+        "startLine": 86,
+        "startChar": 50,
+        "endLine": 86,
+        "endChar": 56
+      },
+      "revId": "47ad5bee596d9b7a998b928dfb7a04824ac13b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c552a521_f583848c",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/publish.go",
         "patchSetId": 6
