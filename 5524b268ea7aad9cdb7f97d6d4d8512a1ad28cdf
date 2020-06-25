@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be23ea67_a813caba",
+        "filename": "go/src/infra/cmd/shivas/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-25T06:50:46Z",
+      "side": 1,
+      "message": "Have a different subcommands.Section for this command. Maybe subcommands.Section(\"State\")",
+      "revId": "5524b268ea7aad9cdb7f97d6d4d8512a1ad28cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39121f33_1b19d6be",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/resources/reserve_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-25T06:50:46Z",
+      "side": 1,
+      "message": "Move this command under shivas/swarming/cmds. This command is not changing anything in UFS.",
+      "revId": "5524b268ea7aad9cdb7f97d6d4d8512a1ad28cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
