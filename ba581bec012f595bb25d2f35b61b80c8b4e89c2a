@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7b48c477_d8fc1ed1",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-25T13:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7961a58_a6f0145e",
+      "revId": "ba581bec012f595bb25d2f35b61b80c8b4e89c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7a4f61c_0101ddbe",
         "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "ba581bec012f595bb25d2f35b61b80c8b4e89c2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75491b84_4de88320",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-25T13:28:57Z",
+      "side": 1,
+      "message": "I definitely feel the same way - I\u0027m not really happy with the way our routing has evolved on our frontend either. \n\nI filed an issue to track this: https://crbug.com/monorail/7927 And jotted down some of my rough initial thoughts. This seems like something we might want a KR for later down the road when it\u0027s time for us to revisit SPA work again.",
+      "parentUuid": "e7a4f61c_0101ddbe",
+      "revId": "ba581bec012f595bb25d2f35b61b80c8b4e89c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
