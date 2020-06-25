@@ -16,6 +16,47 @@
       "revId": "ce403a20d65aeb091fbc99b03b1f81049ed32aa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff286c37_0fb32141",
+        "filename": "appengine/monorail/search/backendnonviewable.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-25T21:29:26Z",
+      "side": 1,
+      "message": "+1\nThe\n``` \n# type: (\u003carg types\u003e) -\u003e \u003creturn type\u003e\n```\nwe\u0027ve been adding to new code has been really helpful.\n\ne.g. https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/tracker/field_helpers.py;l\u003d317?q\u003d%22%23%20type:%22\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nhttps://mypy.readthedocs.io/en/stable/python2.html",
+      "parentUuid": "9819a862_ef5030ba",
+      "revId": "ce403a20d65aeb091fbc99b03b1f81049ed32aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8a269b0_2a80e67f",
+        "filename": "appengine/monorail/search/backendnonviewable.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-25T21:29:26Z",
+      "side": 1,
+      "message": "Any reason we do this here rather than in the self.services.issue.GetIIDsBylabelIDs?\n\nVery ideally, I feel preventing an [] from causing an exception should be done in the sql layer. e.g. sql.Select() would automatically return [] if it found any kwargs equal to [].\nBut I know that\u0027s not a trivial change and may have some other implications we need to consider carefully etc. so the next best thing feels like checking for the [] and returning [] at the next lowest {issue|project|config}_svc layers. \n\nIOW, the fact that \"[] causes an exception in sql, so we should be careful to not pass in [] to the sql layer\" should be something only the services layer handles and has to worry about, for the sake of simplicity and consistency.  All other layers must go through services/ to get data anyways. \n\nAnd I want to avoid having these checks spread over many layers of our code, and whenever people write new code they have to keep in mind checking for [], or they have to spend decision making time on which layer to do the check in.",
+      "range": {
+        "startLine": 120,
+        "startChar": 3,
+        "endLine": 121,
+        "endChar": 15
+      },
+      "revId": "ce403a20d65aeb091fbc99b03b1f81049ed32aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
