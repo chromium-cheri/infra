@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4866afbd_e8f408b8",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T08:53:27Z",
+      "side": 1,
+      "message": "feel for every lse, the hostname can be the lse\u0027s name...",
+      "range": {
+        "startLine": 599,
+        "startChar": 5,
+        "endLine": 602,
+        "endChar": 47
+      },
+      "revId": "993e38e00fbac90a6765f5e27db8890e07fdb621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5baaf11_790ada55",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T08:53:27Z",
+      "side": 1,
+      "message": "it may cause problem, as RpmInterface\u0027s rpm is the ID for the real rpm, like asset tag (but we probably doesn\u0027t have such info now). and the here rpm is the rpm\u0027s hostname. we\u0027d better let user specify this in the future.",
+      "range": {
+        "startLine": 1013,
+        "startChar": 20,
+        "endLine": 1013,
+        "endChar": 96
+      },
+      "revId": "993e38e00fbac90a6765f5e27db8890e07fdb621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
