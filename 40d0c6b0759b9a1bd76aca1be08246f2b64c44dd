@@ -46,6 +46,30 @@
       "revId": "40d0c6b0759b9a1bd76aca1be08246f2b64c44dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "783223e8_66ad00b7",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-06-25T21:53:00Z",
+      "side": 1,
+      "message": "Sorry, Fixed",
+      "parentUuid": "611fac9e_281f0c6c",
+      "range": {
+        "startLine": 77,
+        "startChar": 20,
+        "endLine": 77,
+        "endChar": 44
+      },
+      "revId": "40d0c6b0759b9a1bd76aca1be08246f2b64c44dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
