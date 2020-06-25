@@ -22,6 +22,30 @@
       "revId": "49af3703fa27b0a96c68c437421f40fab4ca0ccf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e31aee7_4a7e513b",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-06-25T05:08:58Z",
+      "side": 1,
+      "message": "Yes it\u0027s called at https://source.chromium.org/chromium/infra/infra/+/master:appengine/findit/services/disabled_tests/detect_disabled_tests.py;l\u003d296?q\u003dGetTestComponentsForGPUTest\n\nand \nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/findit/services/flake_detection/detect_flake_occurrences.py;l\u003d297?q\u003dGetTestComponentsForGPUTest\n\n(The last 2 entries in the code search results.)",
+      "parentUuid": "f77f0b9c_4a8e3620",
+      "range": {
+        "startLine": 227,
+        "startChar": 4,
+        "endLine": 227,
+        "endChar": 31
+      },
+      "revId": "49af3703fa27b0a96c68c437421f40fab4ca0ccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
