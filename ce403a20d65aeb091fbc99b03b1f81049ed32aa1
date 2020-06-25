@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9819a862_ef5030ba",
+        "filename": "appengine/monorail/search/backendnonviewable.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-25T20:00:39Z",
+      "side": 1,
+      "message": "Unrelated to this change, but should we consider documenting parameters and return values for this code while we\u0027re here? We\u0027ve been doing that in newer code, and I think it would help me review to understand what format other code using GetAtRiskIIDs() is expecting.",
+      "revId": "ce403a20d65aeb091fbc99b03b1f81049ed32aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
