@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c552a521_f583848c",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/publish.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-25T06:28:19Z",
+      "side": 1,
+      "message": "There\u0027s a bunch of non-trivial logic being copied in two places (this also includes option.WithGRPCDialOption(...)). I recommend spinning it off into a separate common function(s) and storing options instead of raw grpc creds.\n\nE.g. all of this can be put into an \"rpc\" package that exposes NewHttpClient and NewGRPCClientOptions which share the authenticator creation logic.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 2
+      },
+      "revId": "47ad5bee596d9b7a998b928dfb7a04824ac13b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
