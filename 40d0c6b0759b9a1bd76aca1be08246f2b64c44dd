@@ -22,6 +22,30 @@
       "revId": "40d0c6b0759b9a1bd76aca1be08246f2b64c44dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "611fac9e_281f0c6c",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-06-25T21:51:16Z",
+      "side": 1,
+      "message": "Enforces size of at least one.\n\nCovers both the problems pointed out\n\nif len(ids) \u003d 5 batchsize \u003d 3 then divide into 2 sets\nif len(ids) \u003c batchsize then divide into 1 set",
+      "parentUuid": "caedad45_069362fd",
+      "range": {
+        "startLine": 77,
+        "startChar": 20,
+        "endLine": 77,
+        "endChar": 44
+      },
+      "revId": "40d0c6b0759b9a1bd76aca1be08246f2b64c44dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
