@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a68a819_6a59a41a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T08:47:38Z",
+      "side": 1,
+      "message": "this is some duplicated logic, feel they can be extracted to some extend and reused by update/insert, e.g. \n\nremoveServosFromLabstation\naddServosToLabstation",
+      "range": {
+        "startLine": 94,
+        "startChar": 3,
+        "endLine": 104,
+        "endChar": 5
+      },
+      "revId": "ce7b5fd93ee51bd4e16959bf882e9c970b2eb5bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc100c17_b9964082",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T08:47:38Z",
+      "side": 1,
+      "message": "[]*fleet.MachineLSE{existingLabstationMachinelse}",
+      "range": {
+        "startLine": 110,
+        "startChar": 51,
+        "endLine": 110,
+        "endChar": 62
+      },
+      "revId": "ce7b5fd93ee51bd4e16959bf882e9c970b2eb5bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "433de7ab_65acb245",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T08:47:38Z",
+      "side": 1,
+      "message": "similar comments for unittest.",
+      "range": {
+        "startLine": 412,
+        "startChar": 5,
+        "endLine": 412,
+        "endChar": 35
+      },
+      "revId": "ce7b5fd93ee51bd4e16959bf882e9c970b2eb5bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
