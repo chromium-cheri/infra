@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b642464b_24f9b0e5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T08:22:00Z",
+      "side": 1,
+      "message": "is this reversed? looks like you want to set the lse\u0027s name to labstation\u0027s hostname?",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 99
+      },
+      "revId": "6fd2cfeac387a760986d8e0cc9d83ca488605e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04a8b35c_29e80723",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T08:22:00Z",
+      "side": 1,
+      "message": "why there\u0027s 2 possible change for labstation?",
+      "range": {
+        "startLine": 161,
+        "startChar": 43,
+        "endLine": 161,
+        "endChar": 55
+      },
+      "revId": "6fd2cfeac387a760986d8e0cc9d83ca488605e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "239f1b39_a47529eb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T08:22:00Z",
+      "side": 1,
+      "message": "it\u0027s not the \"real\" upsert as it requires user to tell if they want to update or insert. Upsert means the function decides insert or update by its own.",
+      "range": {
+        "startLine": 166,
+        "startChar": 5,
+        "endLine": 166,
+        "endChar": 32
+      },
+      "revId": "6fd2cfeac387a760986d8e0cc9d83ca488605e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac94ffab_6f6a4c8b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T08:22:00Z",
+      "side": 1,
+      "message": "helper function?",
+      "range": {
+        "startLine": 189,
+        "startChar": 15,
+        "endLine": 189,
+        "endChar": 88
+      },
+      "revId": "6fd2cfeac387a760986d8e0cc9d83ca488605e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3adb866a_661f45d4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T08:22:00Z",
+      "side": 1,
+      "message": "DutLSEs to make it more clear? as you query this to check if there\u0027s another DUT using the same servo host and servo port right?",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 15
+      },
+      "revId": "6fd2cfeac387a760986d8e0cc9d83ca488605e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45487a5a_1250acdd",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T08:22:00Z",
+      "side": 1,
+      "message": "how does lse\u0027s name get setup originally? i.e. should we compare the hostname directly?",
+      "range": {
+        "startLine": 194,
+        "startChar": 29,
+        "endLine": 194,
+        "endChar": 79
+      },
+      "revId": "6fd2cfeac387a760986d8e0cc9d83ca488605e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f43fbc82_a3ebd673",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T08:22:00Z",
+      "side": 1,
+      "message": "deploy labstation %s before deploy DUTs?",
+      "range": {
+        "startLine": 211,
+        "startChar": 13,
+        "endLine": 211,
+        "endChar": 46
+      },
+      "revId": "6fd2cfeac387a760986d8e0cc9d83ca488605e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bf03ac7_a302170f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T08:22:00Z",
+      "side": 1,
+      "message": "machine lse",
+      "range": {
+        "startLine": 238,
+        "startChar": 47,
+        "endLine": 238,
+        "endChar": 53
+      },
+      "revId": "6fd2cfeac387a760986d8e0cc9d83ca488605e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76a754c4_91a3cfe5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T08:22:00Z",
+      "side": 1,
+      "message": "miss a happy path case with some servos in labstation, and deploy a new DUT with a new servo, then verify the servo is successfully added to labstation\u0027s LSE.",
+      "range": {
+        "startLine": 104,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 49
+      },
+      "revId": "6fd2cfeac387a760986d8e0cc9d83ca488605e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae5d4865_3181edd7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T08:22:00Z",
+      "side": 1,
+      "message": "part of the happy path workflow is merged here so that this test is a little bit unclear. one unittest case should be simple enough to have one goal and test one behavior, e.g.\n\ntest1:\nadd a labstation LSE with some servos (pre-defined)\nadd a machine LSE with an existing servo \u003d\u003e fail\n\ntest2:\nadd a labstation LSE with some servos\nadd a machine LSE with a non-existing servo \u003d\u003e succeed\nverify the servo is successfully added\n\nThis case is kind of mixing the 2 cases together.\n\nhttps://engdoc.corp.google.com/eng/doc/devguide/coding/testing/unit-testing-best-practices.md?cl\u003dhead\u0026polyglot\u003djava#behavior-testing",
+      "range": {
+        "startLine": 135,
+        "startChar": 10,
+        "endLine": 135,
+        "endChar": 77
+      },
+      "revId": "6fd2cfeac387a760986d8e0cc9d83ca488605e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
