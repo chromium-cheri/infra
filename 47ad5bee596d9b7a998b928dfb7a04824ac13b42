@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fec22639_e01d812f",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-25T07:09:58Z",
+      "side": 1,
+      "message": "That\u0027s actually a good discussion, since I don\u0027t particularly understand this part.\nSay, I am associating a service account with a particular builder, e.g. http://cs/chromeos_internal/infra/config/testplatform/main.star?l\u003d121\nIs that the \"task\" account?\nThen, is the \"system\" account the account associated with the underlying Swarming bot?",
+      "parentUuid": "fba1460c_a9610d24",
+      "range": {
+        "startLine": 86,
+        "startChar": 50,
+        "endLine": 86,
+        "endChar": 56
+      },
+      "revId": "47ad5bee596d9b7a998b928dfb7a04824ac13b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c552a521_f583848c",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/publish.go",
         "patchSetId": 6
