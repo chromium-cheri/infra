@@ -117,6 +117,9 @@ class BackendNonviewable(jsonfeed.InternalTask):
     """Return IIDs of restricted issues that user might not be able to view."""
     at_risk_label_ids = search_helpers.GetPersonalAtRiskLabelIDs(
       cnxn, user, self.services.config, effective_ids, project, perms)
+    if not at_risk_label_ids:
+      return []
+
     at_risk_iids = self.services.issue.GetIIDsByLabelIDs(
       cnxn, at_risk_label_ids, project.project_id, shard_id)
 

@@ -68,16 +68,12 @@ class BackendNonviewableTest(unittest.TestCase):
   def testGetAtRiskIIDs_NothingEverAtRisk(self):
     """Handle the case where the site has no restriction labels."""
     fake_restriction_label_rows = []
-    fake_restriction_label_ids = []
-    fake_at_risk_iids = []
     self.mox.StubOutWithMock(self.services.config, 'GetLabelDefRowsAnyProject')
     self.services.config.GetLabelDefRowsAnyProject(
         self.mr.cnxn, where=[('LOWER(label) LIKE %s', ['restrict-view-%'])]
         ).AndReturn(fake_restriction_label_rows)
     self.mox.StubOutWithMock(self.services.issue, 'GetIIDsByLabelIDs')
-    self.services.issue.GetIIDsByLabelIDs(
-        self.mr.cnxn, fake_restriction_label_ids, 789, 2
-        ).AndReturn(fake_at_risk_iids)
+    # We return early and do not call GetIIDsByLabelIDs.
     self.mox.ReplayAll()
 
     at_risk_iids = self.servlet.GetAtRiskIIDs(
