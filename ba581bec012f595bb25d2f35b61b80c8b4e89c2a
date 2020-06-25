@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7961a58_a6f0145e",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-06-25T03:21:55Z",
+      "side": 1,
+      "message": "nit: _preRouteHandler",
+      "revId": "ba581bec012f595bb25d2f35b61b80c8b4e89c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7a4f61c_0101ddbe",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-06-25T03:21:55Z",
+      "side": 1,
+      "message": "Seems a little hacky but I don\u0027t know of anything better...\n\nI feel like we\u0027re slowly headed down the road of needing to replace page.js, between this and the postRouteHandler stuff.",
+      "revId": "ba581bec012f595bb25d2f35b61b80c8b4e89c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
