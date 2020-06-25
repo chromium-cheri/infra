@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05e04c81_c76b5c34",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T08:42:35Z",
+      "side": 1,
+      "message": "I think the difference is big enough that we can separate this to 2 functions for insert \u0026 update plus the function is too long now..",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 36
+      },
+      "revId": "95e2d361ec0c09406afd1a04e0c166df76dc42c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a4ecd45_3813508d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T08:42:35Z",
+      "side": 1,
+      "message": "oh I get why, probably add more docstring here.",
+      "range": {
+        "startLine": 170,
+        "startChar": 43,
+        "endLine": 170,
+        "endChar": 44
+      },
+      "revId": "95e2d361ec0c09406afd1a04e0c166df76dc42c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa985e6b_a43aff9a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T08:42:35Z",
+      "side": 1,
+      "message": "mockLabstationMachineLSE can accept name and set it automatically, as you always call mockLabstationMachineLSE() then set the name.",
+      "range": {
+        "startLine": 220,
+        "startChar": 28,
+        "endLine": 220,
+        "endChar": 54
+      },
+      "revId": "95e2d361ec0c09406afd1a04e0c166df76dc42c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d7fb013_f1bb3b31",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T08:42:35Z",
+      "side": 1,
+      "message": "you don\u0027t need to test this case by create a machine LSE for a DUT. Set the servo info in the labstation and directly call datastore-level function to add it to datastore is better so that users can directly see what\u0027s verified in this unittest.\n\nThe real verification for this case is to verify 1) update succeeds, 2) after update, the servo info in the labstation is unchanged.",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 48
+      },
+      "revId": "95e2d361ec0c09406afd1a04e0c166df76dc42c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e43b8c9_e62f1bc2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T08:42:35Z",
+      "side": 1,
+      "message": "similar suggestions for all the unittests, that it verifies \u0026 calls too many stuff that it doesn\u0027t need to. Calling datastore-layer functions to predefine a \"good\" environment for each test case is good enough. User can clearly see:\n* what\u0027s the pre-defined labstations and their servos\n* what we really want to test, the only machine lse to update \n* what\u0027s the verification\n\nit\u0027s better to set multiple servos for both labstations in test, so that the iteration logic can be verified.",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 259,
+        "endChar": 8
+      },
+      "revId": "95e2d361ec0c09406afd1a04e0c166df76dc42c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
