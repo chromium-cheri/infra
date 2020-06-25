@@ -355,11 +355,11 @@ class FeaturesService(object):
       saved_queries[qid] = tracker_bizobj.MakeSavedQuery(
           qid, name, base_id, query)
 
-    sqeip_rows = self.savedqueryexecutesinproject_tbl.Select(
-        cnxn, cols=SAVEDQUERYEXECUTESINPROJECT_COLS,
-        query_id=query_ids)
-    for query_id, project_id in sqeip_rows:
-      saved_queries[query_id].executes_in_project_ids.append(project_id)
+    if query_ids:
+      sqeip_rows = self.savedqueryexecutesinproject_tbl.Select(
+          cnxn, cols=SAVEDQUERYEXECUTESINPROJECT_COLS, query_id=query_ids)
+      for query_id, project_id in sqeip_rows:
+        saved_queries[query_id].executes_in_project_ids.append(project_id)
 
     return saved_queries
 
@@ -377,12 +377,13 @@ class FeaturesService(object):
           cnxn, cols=SAVEDQUERY_COLS + ['user_id', 'subscription_mode'],
           left_joins=[('SavedQuery ON query_id = id', [])],
           order_by=[('rank', [])], user_id=missed_uids)
-      sqeip_rows = self.savedqueryexecutesinproject_tbl.Select(
-          cnxn, cols=SAVEDQUERYEXECUTESINPROJECT_COLS,
-          query_id={row[0] for row in savedquery_rows})
       sqeip_dict = {}
-      for qid, pid in sqeip_rows:
-        sqeip_dict.setdefault(qid, []).append(pid)
+      query_ids = {row[0] for row in savedquery_rows}
+      if query_ids:
+        sqeip_rows = self.savedqueryexecutesinproject_tbl.Select(
+            cnxn, cols=SAVEDQUERYEXECUTESINPROJECT_COLS, query_id=query_ids)
+        for qid, pid in sqeip_rows:
+          sqeip_dict.setdefault(qid, []).append(pid)
 
       for saved_query_tuple in savedquery_rows:
         query_id, name, base_id, query, uid, sub_mode = saved_query_tuple
