@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "062bc2e7_f1cf390c",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-25T08:54:40Z",
+      "side": 1,
+      "message": "wonder how does labOps know which Vlan ID they want to use (as it\u0027s probably a number)?",
+      "range": {
+        "startLine": 1093,
+        "startChar": 3,
+        "endLine": 1093,
+        "endChar": 10
+      },
+      "revId": "7814d67c310f5febb9cd9b44c253f98db8ea423a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
