@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "744e2014_2e3cab2c",
+        "filename": "go/src/infra/cmd/shivas/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-25T21:15:14Z",
+      "side": 1,
+      "message": "@Xixuan - Is this name appropriate?\nWill we provide a getState cmd to query State record in UFS? If we do, then we can have the State subsystem.",
+      "revId": "319f0422e7bff0a15783fb1e2f0dbb21b5188ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60e991bd_d471edd0",
+        "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-25T21:15:14Z",
+      "side": 1,
+      "message": "\"prevend\" -\u003e prevent",
+      "revId": "319f0422e7bff0a15783fb1e2f0dbb21b5188ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
