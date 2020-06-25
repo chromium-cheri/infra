@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "091b2f58_824dab3e",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-25T21:19:31Z",
+      "side": 1,
+      "message": "+1. Also check case where len(ids) \u003c batchSize.",
+      "parentUuid": "0329abb1_00da63ad",
+      "range": {
+        "startLine": 74,
+        "startChar": 27,
+        "endLine": 74,
+        "endChar": 49
+      },
+      "revId": "b87a0221d81b22118c5ae0c3c1323e74dddd2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "83dca046_f58de710",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
         "patchSetId": 3
