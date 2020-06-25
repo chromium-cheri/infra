@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a6902f5_e6d3bb09",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-06-25T08:19:18Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 45,
+        "startChar": 23,
+        "endLine": 45,
+        "endChar": 24
+      },
+      "revId": "22c5d5c2a884f42e336a845a5904078ee938779a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56d7e279_76ebb48c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-06-25T08:19:18Z",
+      "side": 1,
+      "message": "nit: any specific reason these are two separate lines?\n\nsame below",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 10
+      },
+      "revId": "22c5d5c2a884f42e336a845a5904078ee938779a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d9d7b0b_f60bedcc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-06-25T08:19:18Z",
+      "side": 1,
+      "message": "LOGICAL_AND(not expected)",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 34
+      },
+      "revId": "22c5d5c2a884f42e336a845a5904078ee938779a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6095f8b_fa02d392",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-06-25T08:19:18Z",
+      "side": 1,
+      "message": "LOGICAL_AND(status !\u003d \u0027PASS\u0027)",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 34
+      },
+      "revId": "22c5d5c2a884f42e336a845a5904078ee938779a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
