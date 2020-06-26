@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e69775cc_260538c7",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-26T20:45:43Z",
+      "side": 1,
+      "message": "should this be prevented too if query_ids \u003d []?\n\nIn general for this entire method i think we could just do\n\n```\ndef GetSavedQueries(self, cnxn, query_ids):\n    \"\"\"Retrieve the specified SaveQuery PBs.\"\"\"\n  if not query_ids:\n    return {}\n  ...\n```\n\nbut maybe i\u0027m missing something",
+      "range": {
+        "startLine": 352,
+        "startChar": 36,
+        "endLine": 352,
+        "endChar": 48
+      },
+      "revId": "be3f0b647749f184187b415d3e1da7d2396fa6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b11bc45_3fa4a05f",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-26T20:45:43Z",
+      "side": 1,
+      "message": "seems like this could be\n```\nif savedquery_rows:\n  query_ids \u003d {row[0] for row in savedquery_rows}\n```\njust to avoid the potential unnecessary set comprehension?",
+      "range": {
+        "startLine": 381,
+        "startChar": 6,
+        "endLine": 382,
+        "endChar": 19
+      },
+      "revId": "be3f0b647749f184187b415d3e1da7d2396fa6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
