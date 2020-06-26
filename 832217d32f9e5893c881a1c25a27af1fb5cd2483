@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61179f57_5d8b7ee4",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-06-26T20:57:09Z",
+      "side": 1,
+      "message": "Same comment as initially, we should avoid bunching by newline",
+      "revId": "832217d32f9e5893c881a1c25a27af1fb5cd2483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b88533b_a28f0d23",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-06-26T20:57:09Z",
+      "side": 1,
+      "message": "We shouldn\u0027t send exitinfo for any of the non-final responses, it should only be sent for the final response.",
+      "revId": "832217d32f9e5893c881a1c25a27af1fb5cd2483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
