@@ -23,10 +23,13 @@ class RecipeAutorollerTestApi(recipe_test_api.RecipeTestApi):
                 include_autoroll_options=True,
                 no_cc_authors=False):
     spec = {
-      'api_version': 2,
-      'deps': {
-        'recipe_engine': {},
-      },
+        'api_version': 2,
+        'deps': {
+            'recipe_engine': {
+                'url':
+                    'https://chromium.googlesource.com/infra/luci/recipes-py',
+            },
+        },
     }
     if include_autoroll_options:
       spec['autoroll_recipe_options'] = {
@@ -63,7 +66,7 @@ class RecipeAutorollerTestApi(recipe_test_api.RecipeTestApi):
           {
             'author_email': 'foo@chromium.org',
             'message_lines': [
-              'some commit message',
+              'some commit message that is too long to fit in a single line in Gerrit',
               'R=bar@chromium.org,baz@chromium.org,invalid1,invalid2@chromium',
               'BUG=123,456',
             ],
