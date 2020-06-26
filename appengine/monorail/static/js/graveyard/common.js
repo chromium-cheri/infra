@@ -137,24 +137,24 @@ function BR_IsNav() {
          BR_AgentContains_('mozilla');
 }
 
-var BACKSPACE_KEYCODE = 8;
-var COMMA_KEYCODE = 188; // ',' key
-var DEBUG_KEYCODE = 68; // 'D' key
-var DELETE_KEYCODE = 46;
-var DOWN_KEYCODE = 40; // DOWN arrow key
-var ENTER_KEYCODE = 13; // ENTER key
-var ESC_KEYCODE = 27; // ESC key
-var LEFT_KEYCODE = 37; // LEFT arrow key
-var RIGHT_KEYCODE = 39; // RIGHT arrow key
-var SPACE_KEYCODE = 32; // space bar
-var TAB_KEYCODE = 9; // TAB key
-var UP_KEYCODE = 38; // UP arrow key
-var SHIFT_KEYCODE = 16;
-var PAGE_DOWN_KEYCODE = 34;
-var PAGE_UP_KEYCODE = 33;
+const BACKSPACE_KEYCODE = 8;
+const COMMA_KEYCODE = 188; // ',' key
+const DEBUG_KEYCODE = 68; // 'D' key
+const DELETE_KEYCODE = 46;
+const DOWN_KEYCODE = 40; // DOWN arrow key
+const ENTER_KEYCODE = 13; // ENTER key
+const ESC_KEYCODE = 27; // ESC key
+const LEFT_KEYCODE = 37; // LEFT arrow key
+const RIGHT_KEYCODE = 39; // RIGHT arrow key
+const SPACE_KEYCODE = 32; // space bar
+const TAB_KEYCODE = 9; // TAB key
+const UP_KEYCODE = 38; // UP arrow key
+const SHIFT_KEYCODE = 16;
+const PAGE_DOWN_KEYCODE = 34;
+const PAGE_UP_KEYCODE = 33;
 
-var MAX_EMAIL_ADDRESS_LENGTH = 320; // 64 + '@' + 255
-var MAX_SIGNATURE_LENGTH = 1000; // 1000 chars of maximum signature
+const MAX_EMAIL_ADDRESS_LENGTH = 320; // 64 + '@' + 255
+const MAX_SIGNATURE_LENGTH = 1000; // 1000 chars of maximum signature
 
 // ------------------------------------------------------------------------
 // Assertions
@@ -197,8 +197,8 @@ function raise(msg) {
  * This way, if someone introduces a new value for this enum
  * without noticing this switch statement, then the code will
  * fail if the logic allows it to reach the switch with the
- * new value, alerting the developer that he should add a
- * case to the switch to handle the new value he has introduced.
+ * new value, alerting the developer that they should add a
+ * case to the switch to handle the new value they have introduced.
  *
  * @param {string} opt_msg to display for failure
  *                 DEFAULT: "Assertion failed"
@@ -263,10 +263,10 @@ function AssertType(value, type, opt_msg) {
       if (type == AssertTypeMap[typeof value] || value instanceof type) return;
     } catch (e) {/* failure, type was an illegal argument to instanceof */}
   }
-  let makeMsg = opt_msg === undefined;
+  const makeMsg = opt_msg === undefined;
   if (makeMsg) {
     if (typeof type == 'function') {
-      let match = type.toString().match(/^\s*function\s+([^\s\{]+)/);
+      const match = type.toString().match(/^\s*function\s+([^\s\{]+)/);
       if (match) type = match[1];
     }
     opt_msg = 'AssertType failed: <' + value + '> not typeof '+ type;
@@ -280,7 +280,7 @@ var AssertTypeMap = {
   'boolean': Boolean,
 };
 
-var EXPIRED_COOKIE_VALUE = 'EXPIRED';
+const EXPIRED_COOKIE_VALUE = 'EXPIRED';
 
 
 // ------------------------------------------------------------------------
@@ -311,7 +311,7 @@ function GetPageOffset(el) {
   let x = el.offsetLeft;
   let y = el.offsetTop;
   if (el.offsetParent != null) {
-    let pos = GetPageOffset(el.offsetParent);
+    const pos = GetPageOffset(el.offsetParent);
     x += pos.x;
     y += pos.y;
   }
@@ -353,11 +353,11 @@ var getScrollLeftGetters_ = {
 };
 
 // Scroll so that as far as possible the entire element is in view.
-var ALIGN_BOTTOM = 'b';
-var ALIGN_MIDDLE = 'm';
-var ALIGN_TOP = 't';
+const ALIGN_BOTTOM = 'b';
+const ALIGN_MIDDLE = 'm';
+const ALIGN_TOP = 't';
 
-var getWindowWidthGetters_ = {
+const getWindowWidthGetters_ = {
   ieQuirks_: function(win) {
     return win.document.body.clientWidth;
   },
@@ -455,7 +455,7 @@ function GetCenteringTop(win, height) {
  * @return {Window} a reference to the new child window
  */
 function Popup(url, opt_name, opt_width, opt_height, opt_center,
-  opt_hide_scrollbars, opt_noresize, opt_blocked_msg) {
+    opt_hide_scrollbars, opt_noresize, opt_blocked_msg) {
   if (!opt_height) {
     opt_height = Math.floor(GetWindowHeight(window.top) * 0.8);
   }
@@ -520,31 +520,31 @@ function OpenWindowHelper(win, url, name, features) {
 // String utilities
 // ------------------------------------------------------------------------
 // Do html escaping
-var amp_re_ = /&/g;
-var lt_re_ = /</g;
-var gt_re_ = />/g;
+const amp_re_ = /&/g;
+const lt_re_ = /</g;
+const gt_re_ = />/g;
 
 // converts multiple ws chars to a single space, and strips
 // leading and trailing ws
-var spc_re_ = /\s+/g;
-var beg_spc_re_ = /^ /;
-var end_spc_re_ = / $/;
+const spc_re_ = /\s+/g;
+const beg_spc_re_ = /^ /;
+const end_spc_re_ = / $/;
 
-var newline_re_ = /\r?\n/g;
-var spctab_re_ = /[ \t]+/g;
-var nbsp_re_ = /\xa0/g;
+const newline_re_ = /\r?\n/g;
+const spctab_re_ = /[ \t]+/g;
+const nbsp_re_ = /\xa0/g;
 
 // URL-decodes the string. We need to specially handle '+'s because
 // the javascript library doesn't properly convert them to spaces
-var plus_re_ = /\+/g;
+const plus_re_ = /\+/g;
 
 // Converts any instances of "\r" or "\r\n" style EOLs into "\n" (Line Feed),
 // and also trim the extra newlines and whitespaces at the end.
-var eol_re_ = /\r\n?/g;
-var trailingspc_re_ = /[\n\t ]+$/;
+const eol_re_ = /\r\n?/g;
+const trailingspc_re_ = /[\n\t ]+$/;
 
 // Converts a string to its canonicalized label form.
-var illegal_chars_re_ = /[ \/(){}&|\\\"\000]/g;
+const illegal_chars_re_ = /[ \/(){}&|\\\"\000]/g;
 
 // ------------------------------------------------------------------------
 // TextArea utilities
@@ -563,7 +563,7 @@ function GetCursorPos(win, textfield) {
       // API. Here's what seems to work:
 
       // (1) Obtain a textfield from the current selection (cursor)
-      let tr = win.document.selection.createRange();
+      const tr = win.document.selection.createRange();
 
       // Check if the current selection is in the textfield
       if (tr.parentElement() != textfield) {
@@ -571,14 +571,14 @@ function GetCursorPos(win, textfield) {
       }
 
       // (2) Make a text range encompassing the textfield
-      let tr2 = tr.duplicate();
+      const tr2 = tr.duplicate();
       tr2.moveToElementText(textfield);
 
       // (3) Move the end of the copy to the beginning of the selection
       tr2.setEndPoint('EndToStart', tr);
 
       // (4) The span of the textrange copy is equivalent to the cursor pos
-      let cursor = tr2.text.length;
+      const cursor = tr2.text.length;
 
       // Finally, perform a sanity check to make sure the cursor is in the
       // textfield. IE sometimes screws this up when the window is activated
@@ -609,7 +609,7 @@ function SetCursorPos(win, textfield, pos) {
   } else if (win.document.selection && textfield.createTextRange) {
     // IE has textranges. A textfield's textrange encompasses the
     // entire textfield's text by default
-    let sel = textfield.createTextRange();
+    const sel = textfield.createTextRange();
 
     sel.collapse(true);
     sel.move('character', pos);
@@ -645,7 +645,7 @@ function DeleteArrayElement(array, x) {
 // to check if we need " quotes
 // Note: do not use /g in the regular expression, otherwise the
 // regular expression cannot be reusable.
-var specialchars_re_ = /[()<>@,;:\\\".\[\]]/;
+const specialchars_re_ = /[()<>@,;:\\\".\[\]]/;
 
 // ------------------------------------------------------------------------
 // Timeouts
@@ -672,8 +672,8 @@ function SafeTimeout(win, fn, ms) {
   if (!win._tm) {
     win._tm = [];
   }
-  let timeoutfn = SafeTimeoutFunction_(win, fn);
-  let id = win.setTimeout(timeoutfn, ms);
+  const timeoutfn = SafeTimeoutFunction_(win, fn);
+  const id = win.setTimeout(timeoutfn, ms);
 
   // Save the id so that it can be removed from the _tm array
   timeoutfn.id = id;
@@ -690,7 +690,7 @@ function SafeTimeoutFunction_(win, fn) {
     try {
       fn(win);
 
-      let t = win._tm;
+      const t = win._tm;
       if (t) {
         delete t[timeoutfn.id];
       }
