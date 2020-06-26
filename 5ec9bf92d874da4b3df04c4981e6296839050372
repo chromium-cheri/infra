@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "953926f5_e31db593",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-06-26T00:46:12Z",
+      "side": 1,
+      "message": "This is not generally sufficient.\n\nI think you can improve this further by using the first and last commit rolled to synthesize a single per-repo URL like:\n\nhttps://chromium.googlesource.com/chromium/tools/build/+log/5c5d711c9cd1a9c603a01e61e37ea3717e519f28~..ced2a02d655036e1d005f0a3b45856430a81ec8f\n\nWhich will wrap in an ugly way, but who cares, and then format each line with the shorthash (since it should be unique within that log, and if it\u0027s not we\u0027ll all have a good laugh about it)",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 43
+      },
+      "revId": "5ec9bf92d874da4b3df04c4981e6296839050372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
