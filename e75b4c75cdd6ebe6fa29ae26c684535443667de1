@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43c6148f_b91555c2",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-26T22:40:27Z",
+      "side": 1,
+      "message": "Nit: they are?",
+      "range": {
+        "startLine": 380,
+        "startChar": 20,
+        "endLine": 380,
+        "endChar": 27
+      },
+      "revId": "e75b4c75cdd6ebe6fa29ae26c684535443667de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4203baec_7a5b2cd1",
+        "filename": "appengine/monorail/static/js/graveyard/common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-26T22:40:27Z",
+      "side": 1,
+      "message": "Free linting! \n\nThough we should be careful to make sure this doesn\u0027t cause any new JS console errors - with the legacy Monorail code, because of the way exports are used (not ES modules), var -\u003e const is not a safe replacement.",
+      "revId": "e75b4c75cdd6ebe6fa29ae26c684535443667de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
