@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "191b48f8_972b9ed7",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-06-26T14:43:52Z",
+      "side": 1,
+      "message": "You could also just create a new handler, no? The class name and docstring suggest this is for sync. Then you wouldn\u0027t have had to change decorators.require_taskqueue either.",
+      "revId": "9983250e2faf073de619f3760ca29076fab49cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
