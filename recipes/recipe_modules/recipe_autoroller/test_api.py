@@ -23,10 +23,13 @@ class RecipeAutorollerTestApi(recipe_test_api.RecipeTestApi):
                 include_autoroll_options=True,
                 no_cc_authors=False):
     spec = {
-      'api_version': 2,
-      'deps': {
-        'recipe_engine': {},
-      },
+        'api_version': 2,
+        'deps': {
+            'recipe_engine': {
+                'url':
+                    'https://chromium.googlesource.com/infra/luci/recipes-py',
+            },
+        },
     }
     if include_autoroll_options:
       spec['autoroll_recipe_options'] = {
