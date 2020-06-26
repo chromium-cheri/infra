@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "59ab0d2b_087b368f",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-26T09:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d32b63b_7ceab915",
+      "revId": "2be4615bc4010b2bb99f3b5997195cc83383f2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d10532d_d45fb20c",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "4703a0ae_c022368d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-26T09:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d10532d_d45fb20c",
+      "revId": "2be4615bc4010b2bb99f3b5997195cc83383f2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26c36583_2dc89c52",
         "filename": "go/src/infra/unifiedfleet/app/frontend/state_test.go",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "2be4615bc4010b2bb99f3b5997195cc83383f2ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59e5cef5_bbdefe83",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/state_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-26T09:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26c36583_2dc89c52",
+      "revId": "2be4615bc4010b2bb99f3b5997195cc83383f2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
