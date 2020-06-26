@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "ebd649a0_c85224ef",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-26T00:45:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "531919d3_0f8f9960",
+      "range": {
+        "startLine": 86,
+        "startChar": 50,
+        "endLine": 86,
+        "endChar": 56
+      },
+      "revId": "47ad5bee596d9b7a998b928dfb7a04824ac13b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c552a521_f583848c",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/publish.go",
         "patchSetId": 6
@@ -117,6 +141,30 @@
       "revId": "47ad5bee596d9b7a998b928dfb7a04824ac13b42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6b9c074_b5106492",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/publish.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-26T00:45:10Z",
+      "side": 1,
+      "message": "IMO, rpc package seems not natural to expose an http client. But agree to move them to common functions and store the ClientOption instead of raw creds.",
+      "parentUuid": "c552a521_f583848c",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 2
+      },
+      "revId": "47ad5bee596d9b7a998b928dfb7a04824ac13b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
