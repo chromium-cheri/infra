@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0221b7e9_e64a48f0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-26T07:08:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a68a819_6a59a41a",
+      "range": {
+        "startLine": 94,
+        "startChar": 3,
+        "endLine": 104,
+        "endChar": 5
+      },
+      "revId": "ce7b5fd93ee51bd4e16959bf882e9c970b2eb5bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc100c17_b9964082",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3e524b4b_365449ef",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-26T07:08:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc100c17_b9964082",
+      "range": {
+        "startLine": 110,
+        "startChar": 51,
+        "endLine": 110,
+        "endChar": 62
+      },
+      "revId": "ce7b5fd93ee51bd4e16959bf882e9c970b2eb5bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "433de7ab_65acb245",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "ce7b5fd93ee51bd4e16959bf882e9c970b2eb5bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "703769ce_ecd09c32",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-26T07:08:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "433de7ab_65acb245",
+      "range": {
+        "startLine": 412,
+        "startChar": 5,
+        "endLine": 412,
+        "endChar": 35
+      },
+      "revId": "ce7b5fd93ee51bd4e16959bf882e9c970b2eb5bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
