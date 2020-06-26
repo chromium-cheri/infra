@@ -4,7 +4,6 @@
 
 import base64
 import datetime
-import hashlib
 import re
 
 from google.protobuf import json_format as jsonpb
@@ -46,8 +45,8 @@ class RepoData(object):
 
 
 COMMIT_MESSAGE_HEADER = ("""
-This is an automated CL created by the recipe roller. This CL rolls recipe
-changes from upstream projects (%s) into this repository.
+This is an automated CL created by the recipe roller. This CL rolls
+recipe changes from upstream projects (%s) into this repository.
 """)
 
 NON_TRIVIAL_MESSAGE = ("""
@@ -86,6 +85,7 @@ def get_commit_message(roll_result):
   """
   picked = roll_result['picked_roll_details']
   commit_infos = picked['commit_infos']
+  deps = picked['spec']['deps']
   roll_projects = sorted(commit_infos.keys())
   trivial = roll_result['trivial']
 
@@ -99,15 +99,19 @@ def get_commit_message(roll_result):
 
   blame = []
   for project, commits in commit_infos.iteritems():
+    blame.append('')
     blame.append('%s:' % project)
+    remote = deps[project]['url']
     for commit in commits:
-      blame.append('  https://crrev.com/%s (%s)' % (commit['revision'],
-                                                    commit['author_email']))
-      summary = commit['message_lines']
-      summary = summary[0] if summary else 'n/a'
-      blame.append('    %s' % summary)
+      message_lines = commit['message_lines']
+      summary_line = '      %s' % message_lines[0] if message_lines else 'n/a'
+      if len(summary_line) > 72:
+        summary_line = summary_line[:69].rstrip() + '...'
+      blame.append('  %s/+/%s' % (remote, commit['revision']))
+      blame.append('      (%s)' % commit['author_email'])
+      blame.append(summary_line)
 
-  message += '\n%s\n' % '\n'.join(blame)
+  message += ''.join(l + '\n' for l in blame)
   message += COMMIT_MESSAGE_INFO
   message += COMMIT_MESSAGE_FOOTER
   return message
