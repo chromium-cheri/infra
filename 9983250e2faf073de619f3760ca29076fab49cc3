@@ -16,6 +16,24 @@
       "revId": "9983250e2faf073de619f3760ca29076fab49cc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c47aff2_5022ddb3",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-06-26T19:25:04Z",
+      "side": 1,
+      "message": "new handler \u0026 new route -- lots of copy-pasta for code that will get deleted soon.",
+      "parentUuid": "191b48f8_972b9ed7",
+      "revId": "9983250e2faf073de619f3760ca29076fab49cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
