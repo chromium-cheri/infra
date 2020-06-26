@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ac7d6e2_af696846",
+        "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-26T18:50:11Z",
+      "side": 1,
+      "message": "Reserve the DUT by name",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "revId": "d13b7f312a6e0ab25f55f02a760192b97f3792aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e55a1d00_785f5348",
+        "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-26T18:50:11Z",
+      "side": 1,
+      "message": "Schedule a swarming reserve task to the DUT to set the state to RESERVED to prevent ...",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 2
+      },
+      "revId": "d13b7f312a6e0ab25f55f02a760192b97f3792aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad06e31f_dd87cdba",
+        "filename": "go/src/infra/cmd/shivas/swarming/helper/task_creator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-26T18:50:11Z",
+      "side": 1,
+      "message": "Is many functions here duplicated from skylab? Can we extract them to a swarming_lib to infra/libs/cros?",
+      "revId": "d13b7f312a6e0ab25f55f02a760192b97f3792aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
