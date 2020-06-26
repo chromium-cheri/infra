@@ -34,6 +34,24 @@
       "revId": "9983250e2faf073de619f3760ca29076fab49cc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02a55e0e_468503f0",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-06-26T23:58:37Z",
+      "side": 1,
+      "message": "So? All the more reason to just copy/paste it rather than modifying a function used in many places. It doesn\u0027t need to be compact and efficient if it\u0027s going to be deleted. Plus the function modification will soon have no use whatsoever (nothing else thus far has needed to require one of several task queues). Anyway I don\u0027t have a strong opinion.",
+      "parentUuid": "0c47aff2_5022ddb3",
+      "revId": "9983250e2faf073de619f3760ca29076fab49cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
