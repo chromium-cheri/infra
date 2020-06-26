@@ -155,6 +155,30 @@
     },
     {
       "key": {
+        "uuid": "aaa115d4_472371ae",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/repair_record.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-06-26T01:18:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23271b14_29383e77",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "ae8d05f2cb5dfe144f8c7c3f17ae375e6c1784c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26582ef0_d9e1c452",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
         "patchSetId": 15
