@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b6720339_41e1539a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-26T07:07:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05e04c81_c76b5c34",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 36
+      },
+      "revId": "95e2d361ec0c09406afd1a04e0c166df76dc42c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a4ecd45_3813508d",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "95e2d361ec0c09406afd1a04e0c166df76dc42c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0f4e64d_601a000f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-26T07:07:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a4ecd45_3813508d",
+      "range": {
+        "startLine": 170,
+        "startChar": 43,
+        "endLine": 170,
+        "endChar": 44
+      },
+      "revId": "95e2d361ec0c09406afd1a04e0c166df76dc42c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "88611771_a1ea3d5d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-26T07:07:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa985e6b_a43aff9a",
+      "range": {
+        "startLine": 220,
+        "startChar": 28,
+        "endLine": 220,
+        "endChar": 54
+      },
+      "revId": "95e2d361ec0c09406afd1a04e0c166df76dc42c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d7fb013_f1bb3b31",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "4a98c771_6d1f6ace",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-26T07:07:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d7fb013_f1bb3b31",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 48
+      },
+      "revId": "95e2d361ec0c09406afd1a04e0c166df76dc42c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e43b8c9_e62f1bc2",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "95e2d361ec0c09406afd1a04e0c166df76dc42c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea06cdcd_4bd904e0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-26T07:07:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e43b8c9_e62f1bc2",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 259,
+        "endChar": 8
+      },
+      "revId": "95e2d361ec0c09406afd1a04e0c166df76dc42c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
