@@ -215,7 +215,7 @@ def _compute_task_slices(build, settings):
 
   base_slice = {
       'expiration_secs': str(build.proto.scheduling_timeout.seconds),
-      'wait_for_capacity': False,
+      'wait_for_capacity': build.proto.wait_for_capacity,
       'properties': {
           'cipd_input':
               _compute_cipd_input(build, settings),
