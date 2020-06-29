@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c7ac1863_b4bef726",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-06-29T19:14:08Z",
+      "side": 1,
+      "message": "Ah yeah, that seems better. I missed the first use of query_ids",
+      "parentUuid": "e69775cc_260538c7",
+      "range": {
+        "startLine": 352,
+        "startChar": 36,
+        "endLine": 352,
+        "endChar": 48
+      },
+      "revId": "be3f0b647749f184187b415d3e1da7d2396fa6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b11bc45_3fa4a05f",
         "filename": "appengine/monorail/services/features_svc.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "be3f0b647749f184187b415d3e1da7d2396fa6ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f64061db_5f35f321",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-06-29T19:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b11bc45_3fa4a05f",
+      "range": {
+        "startLine": 381,
+        "startChar": 6,
+        "endLine": 382,
+        "endChar": 19
+      },
+      "revId": "be3f0b647749f184187b415d3e1da7d2396fa6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
