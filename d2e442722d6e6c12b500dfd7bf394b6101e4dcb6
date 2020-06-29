@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab1797f8_4bdf2ca3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-29T22:24:17Z",
+      "side": 1,
+      "message": "already in machine_lse.go?",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 17
+      },
+      "revId": "d2e442722d6e6c12b500dfd7bf394b6101e4dcb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6059d9c7_17df1a08",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-29T22:24:17Z",
+      "side": 1,
+      "message": "somehow it\u0027s using the logic of prod code to test prod code. It\u0027s more proper to directly set the to-be-compared servos.",
+      "range": {
+        "startLine": 327,
+        "startChar": 3,
+        "endLine": 327,
+        "endChar": 15
+      },
+      "revId": "d2e442722d6e6c12b500dfd7bf394b6101e4dcb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
