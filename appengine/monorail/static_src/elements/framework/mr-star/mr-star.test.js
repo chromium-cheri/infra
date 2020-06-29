@@ -26,6 +26,7 @@ describe('mr-star', () => {
 
   it('clicking star toggles star', async () => {
     sinon.spy(element, 'toggleStar');
+    element._isLoggedIn = true;
     element._canStar = true;
 
     await element.updateComplete;
@@ -37,39 +38,132 @@ describe('mr-star', () => {
     sinon.assert.calledOnce(element.toggleStar);
   });
 
-  it('toggleStar stars when unstarred', () => {
-    sinon.spy(element, 'star');
-    sinon.spy(element, 'unstar');
-
+  it('clicking while logged out logs you in', async () => {
+    sinon.stub(element, 'login');
+    element._isLoggedIn = false;
     element._canStar = true;
-    element._isStarred = false;
-
-    element.toggleStar();
-
-    sinon.assert.calledOnce(element.star);
-    sinon.assert.notCalled(element.unstar);
-  });
-
-  it('toggleStar unstars when starred', () => {
-    sinon.spy(element, 'star');
-    sinon.spy(element, 'unstar');
-
-    element._canStar = true;
-    element._isStarred = true;
-
-    element.toggleStar();
-
-    sinon.assert.calledOnce(element.unstar);
-    sinon.assert.notCalled(element.star);
-  });
-
-  it('starring is disabled when canStar is false', async () => {
-    element._canStar = false;
 
     await element.updateComplete;
 
-    const star = element.shadowRoot.querySelector('button');
-    assert.isTrue(star.disabled);
+    sinon.assert.notCalled(element.login);
+
+    element.shadowRoot.querySelector('button').click();
+
+    sinon.assert.calledOnce(element.login);
+  });
+
+  describe('toggleStar', () => {
+    beforeEach(() => {
+      sinon.spy(element, 'star');
+      sinon.spy(element, 'unstar');
+    });
+
+    it('stars when unstarred', () => {
+      element._isLoggedIn = true;
+      element._canStar = true;
+      element._isStarred = false;
+
+      element.toggleStar();
+
+      sinon.assert.calledOnce(element.star);
+      sinon.assert.notCalled(element.unstar);
+    });
+
+    it('unstars when starred', () => {
+      element._isLoggedIn = true;
+      element._canStar = true;
+      element._isStarred = true;
+
+      element.toggleStar();
+
+      sinon.assert.calledOnce(element.unstar);
+      sinon.assert.notCalled(element.star);
+    });
+
+    it('does nothing when user is not logged in', () => {
+      element._isLoggedIn = false;
+      element._canStar = true;
+      element._isStarred = true;
+
+      element.toggleStar();
+
+      sinon.assert.notCalled(element.unstar);
+      sinon.assert.notCalled(element.star);
+    });
+
+    it('does nothing when user does not have permission', () => {
+      element._isLoggedIn = true;
+      element._canStar = false;
+      element._isStarred = true;
+
+      element.toggleStar();
+
+      sinon.assert.notCalled(element.unstar);
+      sinon.assert.notCalled(element.star);
+    });
+
+    it('does nothing when stars are being fetched', () => {
+      element._isLoggedIn = true;
+      element._canStar = true;
+      element._isStarred = true;
+      element._requesting = true;
+
+      element.toggleStar();
+
+      sinon.assert.notCalled(element.unstar);
+      sinon.assert.notCalled(element.star);
+    });
+  });
+
+  describe('disabling star button', () => {
+    it('enabled when user is logged in and has permission', async () => {
+      element._isLoggedIn = true;
+      element._canStar = true;
+      element._isStarred = true;
+      element._requesting = false;
+
+      await element.updateComplete;
+
+      const star = element.shadowRoot.querySelector('button');
+      assert.isFalse(star.disabled);
+    });
+
+    it('enabled when user is logged out', async () => {
+      element._isLoggedIn = false;
+      element._canStar = false;
+      element._isStarred = false;
+      element._requesting = false;
+
+      await element.updateComplete;
+
+      const star = element.shadowRoot.querySelector('button');
+      assert.isFalse(star.disabled);
+      assert.isFalse(element._starringEnabled);
+    });
+
+    it('disabled when user has no permission', async () => {
+      element._isLoggedIn = true;
+      element._canStar = false;
+      element._isStarred = true;
+      element._requesting = false;
+
+      await element.updateComplete;
+
+      const star = element.shadowRoot.querySelector('button');
+      assert.isTrue(star.disabled);
+    });
+
+    it('disabled when requesting star', async () => {
+      element._isLoggedIn = true;
+      element._canStar = true;
+      element._isStarred = true;
+      element._requesting = true;
+
+      await element.updateComplete;
+
+      const star = element.shadowRoot.querySelector('button');
+      assert.isTrue(star.disabled);
+    });
   });
 
   it('isStarred changes displayed icon', async () => {
@@ -103,6 +197,7 @@ describe('mr-star', () => {
 
     it('clicking to star does not cause navigation', async () => {
       sinon.spy(element, 'toggleStar');
+      element._isLoggedIn = true;
       element._canStar = true;
       await element.updateComplete;
 
@@ -113,6 +208,7 @@ describe('mr-star', () => {
     });
 
     it('clicking on disabled star does not cause navigation', async () => {
+      element._isLoggedIn = true;
       element._canStar = false;
       await element.updateComplete;
 
@@ -122,6 +218,7 @@ describe('mr-star', () => {
     });
 
     it('clicking on link still navigates', async () => {
+      element._isLoggedIn = true;
       element._canStar = true;
       await element.updateComplete;
 
@@ -132,13 +229,30 @@ describe('mr-star', () => {
   });
 
   describe('_starToolTip', () => {
+    it('not logged in', () => {
+      element._isLoggedIn = false;
+      element._canStar = false;
+      assert.equal(element._starToolTip,
+          `Login to star this resource.`);
+    });
+
     it('no permission to star', () => {
+      element._isLoggedIn = true;
       element._canStar = false;
       assert.equal(element._starToolTip,
           `You don't have permission to star this resource.`);
     });
 
+    it('star is loading', () => {
+      element._isLoggedIn = true;
+      element._canStar = true;
+      element._requesting = true;
+      assert.equal(element._starToolTip,
+          `Loading star state for this resource.`);
+    });
+
     it('issue is not starred', () => {
+      element._isLoggedIn = true;
       element._canStar = true;
       element._isStarred = false;
       assert.equal(element._starToolTip,
@@ -146,6 +260,7 @@ describe('mr-star', () => {
     });
 
     it('issue is starred', () => {
+      element._isLoggedIn = true;
       element._canStar = true;
       element._isStarred = true;
       assert.equal(element._starToolTip,
