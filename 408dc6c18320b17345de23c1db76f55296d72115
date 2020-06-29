@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6800c935_7a57c082",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-29T22:10:45Z",
+      "side": 1,
+      "message": "feel the needed parameters is only servo and DUTHostname",
+      "range": {
+        "startLine": 219,
+        "startChar": 50,
+        "endLine": 219,
+        "endChar": 78
+      },
+      "revId": "408dc6c18320b17345de23c1db76f55296d72115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7e4dc3b_b7ea6933",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-29T22:10:45Z",
+      "side": 1,
+      "message": "is this function in this CL?",
+      "revId": "408dc6c18320b17345de23c1db76f55296d72115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
