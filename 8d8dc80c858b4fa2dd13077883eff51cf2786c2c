@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dce9e4fd_8f8c6dd2",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-star/mr-star.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-29T16:52:37Z",
+      "side": 1,
+      "message": "FYI thought about this a decent bit when implementing. The alternative solution I considered would have been to use Redux to move loginUrl into \u003cmr-star\u003e, but I think that would have added a lot of complexity for a very niche use case. \n\nAnother consideration was that login would eventually be done through JavaScript actions, not a login URL, once we migrated to GAPI/OAuth. So I figured this infrastructure was likely going to be overhauled soon enough that it wasn\u0027t worth investing in doing it the \"right\" way. In addition, doing it the simpler, \"hackier\" way in this case will make the code easier to remove in the future.",
+      "revId": "8d8dc80c858b4fa2dd13077883eff51cf2786c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
