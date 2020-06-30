@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dd52084_42c0acb4",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/load.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-30T18:30:26Z",
+      "side": 1,
+      "message": "The convention in CTP binaries is that a function adds the same annotation (e.g. \"get DUT info for %s\") to all errors so that it\u0027s easier to navigate the full error structure. The lower level error should tell us that more details (e.g. we should be able to infer the difference between \"get dut info from inventory V2\" and \"adapt to v1 format\" from the returned error itself).\nIn order to fit in the convention the final error would look like:\nerrors.Reason(\"get DUT info for %s: no data responded in either passed or failed list!\", dutName)",
+      "range": {
+        "startLine": 217,
+        "startChar": 36,
+        "endLine": 217,
+        "endChar": 66
+      },
+      "revId": "225a9b475bd27ed3d8f2d75eda452c60f4c8fda4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d7dfbbb_9a7c642c",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/load.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-30T18:30:26Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 222,
+        "startChar": 37,
+        "endLine": 222,
+        "endChar": 55
+      },
+      "revId": "225a9b475bd27ed3d8f2d75eda452c60f4c8fda4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf113718_a3da1940",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/load.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-30T18:30:26Z",
+      "side": 1,
+      "message": "This is extremely brittle: what happens when the respective error messages get modified? It would make more sense if the error messages where generated in the same library/binary, but in this state it\u0027s creating an implicit contract between Fleet and CTP. I strongly prefer returning the error message as it is, rather than try to look into it.",
+      "range": {
+        "startLine": 227,
+        "startChar": 33,
+        "endLine": 227,
+        "endChar": 125
+      },
+      "revId": "225a9b475bd27ed3d8f2d75eda452c60f4c8fda4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19fe9b77_5657724c",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/load.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-30T18:30:26Z",
+      "side": 1,
+      "message": "That\u0027s a lie if len(devices) \u003e 1 due to a bug and is bound to cause major confusion in that case. It would be a lot more helpful for debugging to return separate error message for the case of len(device) \u003e 1 that would include the list of devices.",
+      "range": {
+        "startLine": 232,
+        "startChar": 28,
+        "endLine": 232,
+        "endChar": 99
+      },
+      "revId": "225a9b475bd27ed3d8f2d75eda452c60f4c8fda4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
