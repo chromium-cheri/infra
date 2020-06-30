@@ -24,6 +24,7 @@ SECS_PER_YEAR = SECS_PER_DAY * 365
 # years.   Also, searches can contain date terms like [opened<today-1]
 # that would become wrong if cached for a long time.
 MEMCACHE_EXPIRATION = 6 * SECS_PER_HOUR
+REDIS_EXPIRATION = MEMCACHE_EXPIRATION
 
 # Fulltext indexing happens asynchronously and we get no notification
 # when the indexing operation has completed.  So, when we cache searches
