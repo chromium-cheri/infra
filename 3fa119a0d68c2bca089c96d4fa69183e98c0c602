@@ -16,6 +16,24 @@
       "revId": "3fa119a0d68c2bca089c96d4fa69183e98c0c602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ac94dd9_9595f269",
+        "filename": "python_pb2/luci-go.revision",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-06-30T01:31:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4574921b_1decc396",
+      "revId": "3fa119a0d68c2bca089c96d4fa69183e98c0c602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
