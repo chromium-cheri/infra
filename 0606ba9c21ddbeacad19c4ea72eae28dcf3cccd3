@@ -46,6 +46,30 @@
       "revId": "0606ba9c21ddbeacad19c4ea72eae28dcf3cccd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdce3a82_f2831783",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-06-30T08:16:20Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "0c366029_12edf9de",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 21
+      },
+      "revId": "0606ba9c21ddbeacad19c4ea72eae28dcf3cccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
