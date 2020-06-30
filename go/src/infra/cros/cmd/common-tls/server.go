@@ -5,11 +5,12 @@
 package main
 
 import (
-	"bytes"
 	"context"
 	"fmt"
+	"io"
 	"net"
 	"strings"
+	"sync"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 	"golang.org/x/crypto/ssh"
@@ -41,6 +42,9 @@ func (s *server) Serve(l net.Listener) error {
 	tls.RegisterCommonServer(server, s)
 	return server.Serve(l)
 }
+
+// Batch size of stdout, stderr.
+const messageSize = 5000
 
 func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Common_ExecDutCommandServer) error {
 	ctx := stream.Context()
@@ -97,12 +101,57 @@ func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 		stream.Send(resp)
 		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), err))
 	}
-	defer session.Close()
 
-	var stdout bytes.Buffer
-	var stderr bytes.Buffer
-	session.Stdout = &stdout
-	session.Stderr = &stderr
+	var wg sync.WaitGroup
+	defer wg.Wait()
+
+	// Reading stdout of session and stream to client.
+	stdoutReader, stdoutReaderErr := session.StdoutPipe()
+	if stdoutReaderErr != nil {
+		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), stdoutReaderErr))
+	}
+
+	wg.Add(1)
+
+	stdout := make([]byte, messageSize)
+	go func() {
+		defer wg.Done()
+		for {
+			stdoutN, stdoutReaderErr := stdoutReader.Read(stdout)
+			if stdoutReaderErr == io.EOF {
+				break
+			}
+
+			stdoutResp := &tls.ExecDutCommandResponse{
+				Stdout: stdout[:stdoutN],
+			}
+			stream.Send(stdoutResp)
+		}
+	}()
+
+	// Reading stderr of session and stream to client.
+	stderrReader, stderrReaderErr := session.StderrPipe()
+	if stderrReaderErr != nil {
+		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), stderrReaderErr))
+	}
+	wg.Add(1)
+	stderr := make([]byte, messageSize)
+	go func() {
+		defer wg.Done()
+		for {
+			stderrN, stderrReaderErr := stderrReader.Read(stderr)
+			if stderrReaderErr == io.EOF {
+				break
+			}
+
+			stderrResp := &tls.ExecDutCommandResponse{
+				Stderr: stderr[:stderrN],
+			}
+			stream.Send(stderrResp)
+		}
+	}()
+
+	defer session.Close()
 
 	args := req.GetArgs()
 	if len(args) == 0 {
@@ -126,13 +175,11 @@ func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 		resp.ExitInfo.ErrorMessage = err.Error()
 	default:
 		resp.ExitInfo.ErrorMessage = err.Error()
-		fmt.Fprintf(&stderr, "tls: unknown SSH session error: %s\n", err)
 	}
 
-	resp.Stdout = stdout.Bytes()
-	resp.Stderr = stderr.Bytes()
 	resp.ExitInfo.Status = 0
 	_ = stream.Send(resp)
+
 	return nil
 }
 
