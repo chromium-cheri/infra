@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d4d6bd7c_38076fa5",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-06-30T19:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43c6148f_b91555c2",
+      "range": {
+        "startLine": 380,
+        "startChar": 20,
+        "endLine": 380,
+        "endChar": 27
+      },
+      "revId": "e75b4c75cdd6ebe6fa29ae26c684535443667de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4203baec_7a5b2cd1",
         "filename": "appengine/monorail/static/js/graveyard/common.js",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "e75b4c75cdd6ebe6fa29ae26c684535443667de1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05282503_96b82bb4",
+        "filename": "appengine/monorail/static/js/graveyard/common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-06-30T19:46:40Z",
+      "side": 1,
+      "message": "Done. I undid the linting on common.js - it seems unsafe on the entire file. ac.js seems fine since all the consts are inside functions.",
+      "parentUuid": "4203baec_7a5b2cd1",
+      "revId": "e75b4c75cdd6ebe6fa29ae26c684535443667de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
