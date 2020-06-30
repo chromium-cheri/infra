@@ -87,6 +87,11 @@ func GetUUIDName() string {
 	return uuid.New().String()
 }
 
+// GetRackHostname returns a rack host name.
+func GetRackHostname(rackName string) string {
+	return fmt.Sprintf("%s-host", rackName)
+}
+
 // FormatResourceName formats the resource name
 func FormatResourceName(old string) string {
 	return strings.Replace(old, " ", "_", -1)
