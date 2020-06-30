@@ -22,6 +22,30 @@
       "revId": "0606ba9c21ddbeacad19c4ea72eae28dcf3cccd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c366029_12edf9de",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-06-30T08:15:03Z",
+      "side": 0,
+      "message": "I guess crrev.com/c/2275715 may have fixed the timeout, and the timeout is no longer needed.\nLet me retry the tasks multiple times and see if the timeout still happen.",
+      "parentUuid": "a412c226_c2b6f8c2",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 21
+      },
+      "revId": "0606ba9c21ddbeacad19c4ea72eae28dcf3cccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
