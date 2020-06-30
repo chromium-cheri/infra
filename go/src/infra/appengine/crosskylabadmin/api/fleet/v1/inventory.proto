@@ -84,13 +84,6 @@ service Inventory {
   // ListServers lists the servers in the current environment.
   rpc ListServers(ListServersRequest) returns (ListServersResponse);
 
-  // GetDutInfo returns inventory information about a single DUT.
-  //
-  // This RPC returns possibly cached data about a single DUT. The cache is
-  // updated asynchronously and guaranteed to be a relatively fresh snapshot of
-  // the inventory data.
-  rpc GetDutInfo(GetDutInfoRequest) returns (GetDutInfoResponse);
-
   // GetDroneConfig returns the inventory configuration for a drone.
   //
   // This RPC returns possibly cached data.

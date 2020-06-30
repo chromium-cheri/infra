@@ -25,7 +25,6 @@ import (
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/common/proto/google"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"golang.org/x/net/context"
 	"google.golang.org/grpc/codes"
@@ -49,30 +48,6 @@ func (is *ServerImpl) ListServers(ctx context.Context, req *fleet.ListServersReq
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
 	return nil, status.Error(codes.Unimplemented, "ListServers not yet implemented")
-}
-
-// GetDutInfo implements the method from fleet.InventoryServer interface.
-func (is *ServerImpl) GetDutInfo(ctx context.Context, req *fleet.GetDutInfoRequest) (resp *fleet.GetDutInfoResponse, err error) {
-	defer func() {
-		err = grpcutil.GRPCifyAndLogErr(ctx, err)
-	}()
-
-	if err = req.Validate(); err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, err.Error())
-	}
-
-	ic, err := is.newInventoryClient(ctx)
-	if err != nil {
-		return nil, err
-	}
-	data, updated, err := ic.getDutInfo(ctx, req)
-	if err != nil {
-		return nil, err
-	}
-	return &fleet.GetDutInfoResponse{
-		Spec:    data,
-		Updated: google.NewTimestamp(updated),
-	}, nil
 }
 
 // GetDroneConfig implements the method from fleet.InventoryServer interface.
