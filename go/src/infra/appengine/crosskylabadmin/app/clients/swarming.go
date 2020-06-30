@@ -33,6 +33,7 @@ import (
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/proto/google"
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/retry/transient"
@@ -123,6 +124,7 @@ func NewSwarmingClient(c context.Context, host string) (SwarmingClient, error) {
 	// The Swarming call to list bots requires special previliges (beyond task
 	// trigger privilege) This app is authorized to make those API calls.
 	t, err := auth.GetRPCTransport(c, auth.AsSelf)
+	logging.Infof(c, "+++++++++++++++++++++++++++++%s+++++++++++++++++++++++++++++++++++", t)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to get RPC transport for host %s", host).Err()
 	}

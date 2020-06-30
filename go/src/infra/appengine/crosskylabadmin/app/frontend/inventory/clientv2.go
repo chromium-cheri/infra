@@ -10,9 +10,9 @@ import (
 	"net/http"
 	"runtime/debug"
 	"strings"
-	"time"
+	//"time"
 
-	"github.com/golang/protobuf/proto"
+	//"github.com/golang/protobuf/proto"
 	"go.chromium.org/chromiumos/infra/proto/go/device"
 	"go.chromium.org/gae/service/info"
 	"go.chromium.org/luci/common/errors"
@@ -20,8 +20,8 @@ import (
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
+	//"google.golang.org/grpc/codes"
+	//"google.golang.org/grpc/status"
 
 	"go.chromium.org/chromiumos/infra/proto/go/lab"
 	api "infra/appengine/cros/lab_inventory/api/v1"
@@ -305,13 +305,13 @@ func changePool(dut *lab.DeviceUnderTest, oldPool, newPool string) bool {
 	return modified
 }
 
-func (c *invServiceClient) getDutInfo(ctx context.Context, req *invV1Api.GetDutInfoRequest) ([]byte, time.Time, error) {
+/*func (c *invServiceClient) getDutInfo(ctx context.Context, id, hostname string) ([]byte, time.Time, error) {
 	var devID *api.DeviceID
 	now := time.Now().UTC()
-	if req.Id != "" {
-		devID = &api.DeviceID{Id: &api.DeviceID_ChromeosDeviceId{ChromeosDeviceId: req.Id}}
+	if id != "" {
+		devID = &api.DeviceID{Id: &api.DeviceID_ChromeosDeviceId{ChromeosDeviceId: id}}
 	} else {
-		devID = &api.DeviceID{Id: &api.DeviceID_Hostname{Hostname: req.Hostname}}
+		devID = &api.DeviceID{Id: &api.DeviceID_Hostname{Hostname: hostname}}
 	}
 	var rsp *api.GetCrosDevicesResponse
 	f := func() (err error) {
@@ -341,8 +341,8 @@ func (c *invServiceClient) getDutInfo(ctx context.Context, req *invV1Api.GetDutI
 		}
 		return nil, now, errors.Reason(devices[0].ErrorMsg).Err()
 	}
-	return nil, now, errors.Reason("GetDutInfo %#v failed. No data responsed in either passed or failed list!", req).Err()
-}
+	return nil, now, errors.Reason("GetDutInfo %s failed. No data responsed in either passed or failed list!", hostname).Err()
+}*/
 
 func (c *invServiceClient) deviceConfigsExists(ctx context.Context, configIds []*device.ConfigId) (map[int32]bool, error) {
 	// In case there's any panic happens in the new code.

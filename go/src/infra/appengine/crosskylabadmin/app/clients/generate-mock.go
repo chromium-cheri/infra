@@ -18,3 +18,4 @@
 package clients
 
 //go:generate mockgen -source swarming.go -destination mock/swarming.mock.go -package mock
+//go:generate mockgen -source inventoryV2.go -destination mock/inventoryV2.mock.go -package mock

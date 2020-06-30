@@ -20,18 +20,20 @@ import (
 	"strings"
 	"time"
 
-	"github.com/golang/protobuf/proto"
+	//"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes"
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/common/proto/google"
+	//"go.chromium.org/luci/common/proto/google"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"golang.org/x/net/context"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	invV2Api "infra/appengine/cros/lab_inventory/api/v1"
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
+	"infra/appengine/crosskylabadmin/app/clients"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/datastore/dronecfg"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/datastore/freeduts"
 	dsinventory "infra/appengine/crosskylabadmin/app/frontend/internal/datastore/inventory"
@@ -52,7 +54,7 @@ func (is *ServerImpl) ListServers(ctx context.Context, req *fleet.ListServersReq
 }
 
 // GetDutInfo implements the method from fleet.InventoryServer interface.
-func (is *ServerImpl) GetDutInfo(ctx context.Context, req *fleet.GetDutInfoRequest) (resp *fleet.GetDutInfoResponse, err error) {
+/*func (is *ServerImpl) GetDutInfo(ctx context.Context, req *fleet.GetDutInfoRequest) (resp *fleet.GetDutInfoResponse, err error) {
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
@@ -73,7 +75,7 @@ func (is *ServerImpl) GetDutInfo(ctx context.Context, req *fleet.GetDutInfoReque
 		Spec:    data,
 		Updated: google.NewTimestamp(updated),
 	}, nil
-}
+}*/
 
 // GetDroneConfig implements the method from fleet.InventoryServer interface.
 func (is *ServerImpl) GetDroneConfig(ctx context.Context, req *fleet.GetDroneConfigRequest) (resp *fleet.GetDroneConfigResponse, err error) {
@@ -130,7 +132,7 @@ func (is *ServerImpl) GetStableVersion(ctx context.Context, req *fleet.GetStable
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
 
-	ic, err := is.newInventoryClient(ctx)
+	ic, err := is.newInventoryV2Client(ctx)
 	if err != nil {
 		logging.Errorf(ctx, "Failed to create inventory client: %s", err.Error())
 		logging.Infof(ctx, "Fall back to legacy flow")
@@ -307,7 +309,7 @@ func freeDUTInfo(d *inventory.DeviceUnderTest) freeduts.DUT {
 
 // getStableVersionImpl returns all the stable versions associated with a given buildTarget and model
 // NOTE: hostname is explicitly allowed to be "". If hostname is "", then no hostname was provided in the GetStableVersion RPC call
-func getStableVersionImpl(ctx context.Context, ic inventoryClient, buildTarget string, model string, hostname string) (*fleet.GetStableVersionResponse, error) {
+func getStableVersionImpl(ctx context.Context, ic clients.InventoryV2Client, buildTarget string, model string, hostname string) (*fleet.GetStableVersionResponse, error) {
 	logging.Infof(ctx, "getting stable version for buildTarget: %s and model: %s", buildTarget, model)
 
 	if hostname == "" {
@@ -356,7 +358,7 @@ func getStableVersionImplNoHostname(ctx context.Context, buildTarget string, mod
 // getStableVersionImplWithHostname return stable version information given just a hostname
 // TODO(gregorynisbet): Consider under what circumstances an error leaving this function
 // should be considered transient or non-transient.
-func getStableVersionImplWithHostname(ctx context.Context, ic inventoryClient, hostname string) (*fleet.GetStableVersionResponse, error) {
+func getStableVersionImplWithHostname(ctx context.Context, ic clients.InventoryV2Client, hostname string) (*fleet.GetStableVersionResponse, error) {
 	var err error
 
 	// If the DUT in question is a labstation or a servo (i.e. is a servo host), then it does not have
@@ -419,10 +421,12 @@ func getServoHostHostname(dut *inventory.DeviceUnderTest) (string, error) {
 }
 
 // getDUT returns the DUT associated with a particular hostname from datastore
-func getDUT(ctx context.Context, ic inventoryClient, hostname string) (*inventory.DeviceUnderTest, error) {
+/*func getDUT(ctx context.Context, hostname string) (*inventory.DeviceUnderTest, error) {
+	ic, err := newInventoryV2Client(ctx)
 	if ic == nil {
-		return nil, errors.Reason("Inventory Client cannot be nil").Err()
+		return nil, errors.Reason("Failed to get Inventory V2 Client").Err()
 	}
+	return invV2client.getDutInfo(ctx, "", hostname)
 	resp, _, err := ic.getDutInfo(ctx, &fleet.GetDutInfoRequest{
 		Hostname: hostname,
 	})
@@ -434,6 +438,27 @@ func getDUT(ctx context.Context, ic inventoryClient, hostname string) (*inventor
 		return nil, errors.Annotate(err, "unserializing DUT for hostname %q", hostname).Err()
 	}
 	return dut, nil
+}*/
+
+func getDUT(ctx context.Context, ic clients.InventoryV2Client, hostname string) (*inventory.DeviceUnderTest, error) {
+	resp, err := ic.GetDutInfoFromV2(ctx, "", hostname)
+	if err != nil {
+		return nil, errors.Annotate(err, "load from inventory V2").Err()
+	}
+	if devices := resp.GetData(); len(devices) == 1 {
+		dut, err := invV2Api.AdaptToV1DutSpec(devices[0])
+		if err != nil {
+			return nil, errors.Annotate(err, "adapt to v1 format").Err()
+		}
+		return dut, nil
+	}
+	if devices := resp.GetFailedDevices(); len(devices) == 1 {
+		if msg := devices[0].ErrorMsg; strings.Contains(msg, "No such host:") || strings.Contains(msg, "datastore: no such entity") {
+			return nil, status.Errorf(codes.NotFound, msg)
+		}
+		return nil, errors.Reason(devices[0].ErrorMsg).Err()
+	}
+	return nil, errors.Reason("getDut %s failed. No data responsed in either passed or failed list!", hostname).Err()
 }
 
 // This is a heuristic to check if something is a labstation and might be wrong.
@@ -457,7 +482,7 @@ func looksLikeFakeServo(hostname string) bool {
 // hostname : hostname of the servo host (e.g. labstation)
 // NOTE: If hostname is "", this indicates the absence of a relevant servo host.
 // This can happen if the DUT in question is already a labstation, for instance.
-func getCrosVersionFromServoHost(ctx context.Context, ic inventoryClient, hostname string) (string, error) {
+func getCrosVersionFromServoHost(ctx context.Context, ic clients.InventoryV2Client, hostname string) (string, error) {
 	if hostname == "" {
 		return "", nil
 	}

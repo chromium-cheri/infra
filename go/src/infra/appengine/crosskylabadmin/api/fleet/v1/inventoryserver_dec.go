@@ -176,23 +176,6 @@ func (s *DecoratedInventory) ListServers(ctx context.Context, req *ListServersRe
 	return
 }
 
-func (s *DecoratedInventory) GetDutInfo(ctx context.Context, req *GetDutInfoRequest) (rsp *GetDutInfoResponse, err error) {
-	if s.Prelude != nil {
-		var newCtx context.Context
-		newCtx, err = s.Prelude(ctx, "GetDutInfo", req)
-		if err == nil {
-			ctx = newCtx
-		}
-	}
-	if err == nil {
-		rsp, err = s.Service.GetDutInfo(ctx, req)
-	}
-	if s.Postlude != nil {
-		err = s.Postlude(ctx, "GetDutInfo", rsp, err)
-	}
-	return
-}
-
 func (s *DecoratedInventory) GetDroneConfig(ctx context.Context, req *GetDroneConfigRequest) (rsp *GetDroneConfigResponse, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context

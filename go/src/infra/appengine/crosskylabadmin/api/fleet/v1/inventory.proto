@@ -89,7 +89,7 @@ service Inventory {
   // This RPC returns possibly cached data about a single DUT. The cache is
   // updated asynchronously and guaranteed to be a relatively fresh snapshot of
   // the inventory data.
-  rpc GetDutInfo(GetDutInfoRequest) returns (GetDutInfoResponse);
+  //rpc GetDutInfo(GetDutInfoRequest) returns (GetDutInfoResponse);
 
   // GetDroneConfig returns the inventory configuration for a drone.
   //
@@ -613,7 +613,7 @@ message ListServersResponse {
   repeated Server servers = 1;
 }
 
-message GetDutInfoRequest {
+/*message GetDutInfoRequest {
   // id of the DUT to get info for.
   //
   // One of id or hostname is required.
@@ -641,7 +641,7 @@ message GetDutInfoResponse {
   // Returned specs are guaranteed to be up-to-date with the source of truth as
   // of this timestamp.
   google.protobuf.Timestamp updated = 2;
-}
+}*/
 
 message GetDroneConfigRequest {
   // hostname of the drone, fully qualified.

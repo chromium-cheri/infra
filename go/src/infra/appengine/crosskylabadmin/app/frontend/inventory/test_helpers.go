@@ -48,10 +48,11 @@ type testFixture struct {
 
 	Inventory *ServerImpl
 
-	FakeGerrit   *fakes.GerritClient
-	FakeGitiles  *fakes.GitilesClient
-	MockSwarming *mock.MockSwarmingClient
-	MockTracker  *fleet.MockTrackerServer
+	FakeGerrit      *fakes.GerritClient
+	FakeGitiles     *fakes.GitilesClient
+	MockSwarming    *mock.MockSwarmingClient
+	MockTracker     *fleet.MockTrackerServer
+	MockInventoryV2 *mock.MockInventoryV2Client
 }
 
 type fakeGitClient struct {
@@ -96,6 +97,7 @@ func newTestFixtureWithContext(ctx context.Context, t *testing.T) (testFixture, 
 	tf.FakeGitiles = fakes.NewGitilesClient()
 	tf.MockSwarming = mock.NewMockSwarmingClient(mc)
 	tf.MockTracker = fleet.NewMockTrackerServer(mc)
+	tf.MockInventoryV2 = mock.NewMockInventoryV2Client(mc)
 	tf.Inventory = &ServerImpl{
 		GerritFactory: func(context.Context, string) (gerrit.GerritClient, error) {
 			return tf.FakeGerrit, nil
@@ -108,6 +110,9 @@ func newTestFixtureWithContext(ctx context.Context, t *testing.T) (testFixture, 
 		},
 		TrackerFactory: func() fleet.TrackerServer {
 			return tf.MockTracker
+		},
+		InventoryV2Factory: func(context.Context, string) (clients.InventoryV2Client, error) {
+			return tf.MockInventoryV2, nil
 		},
 	}
 

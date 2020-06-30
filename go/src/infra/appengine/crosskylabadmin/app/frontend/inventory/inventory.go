@@ -71,6 +71,9 @@ type SwarmingFactory func(c context.Context, host string) (clients.SwarmingClien
 // TrackerFactory is a constructor for a TrackerServer object.
 type TrackerFactory func() fleet.TrackerServer
 
+// InventoryV2Factory is a constructor for a InventoryV2Client.
+type InventoryV2Factory func(c context.Context, host string) (clients.InventoryV2Client, error)
+
 // StableVersionGitClientFactory is a constructor for a git client pointed at the source of truth
 // for the stable version information
 type StableVersionGitClientFactory func(c context.Context) (git.ClientInterface, error)
@@ -97,6 +100,11 @@ type ServerImpl struct {
 	// TODO(pprabhu) Move tracker/tasker to individual sub-packages and inject
 	// dependencies directly (instead of factory functions).
 	TrackerFactory TrackerFactory
+
+	// InventoryV2Factory is an optional factory function for creating clients.
+	//
+	// If InventoryV2Factory is nil, clients.NewInventoryV2Client is used.
+	InventoryV2Factory InventoryV2Factory
 
 	// StableVersionGitClientFactory
 	StableVersionGitClientFactory StableVersionGitClientFactory
@@ -179,6 +187,14 @@ func (is *ServerImpl) newInventoryClient(ctx context.Context) (inventoryClient, 
 		return nil, errors.Annotate(err, "create duo client").Err()
 	}
 	return client, nil
+}
+
+func (is *ServerImpl) newInventoryV2Client(ctx context.Context) (clients.InventoryV2Client, error) {
+	cfg := config.Get(ctx).InventoryProvider
+	if is.InventoryV2Factory != nil {
+		return is.InventoryV2Factory(ctx, cfg.GetHost())
+	}
+	return clients.NewInventoryV2Client(ctx, cfg.GetHost())
 }
 
 func (is *ServerImpl) newStableVersionGitClient(ctx context.Context) (git.ClientInterface, error) {

@@ -7,11 +7,11 @@ package inventory
 import (
 	"context"
 	"fmt"
-	"time"
+	//"time"
 
 	"github.com/golang/protobuf/proto"
 	"go.chromium.org/chromiumos/infra/proto/go/device"
-	"go.chromium.org/gae/service/datastore"
+	//"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry"
@@ -20,7 +20,7 @@ import (
 
 	api "infra/appengine/cros/lab_inventory/api/v1"
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	dsinventory "infra/appengine/crosskylabadmin/app/frontend/internal/datastore/inventory"
+	//dsinventory "infra/appengine/crosskylabadmin/app/frontend/internal/datastore/inventory"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/gitstore"
 	"infra/libs/skylab/inventory"
 )
@@ -33,7 +33,7 @@ type inventoryClient interface {
 	deleteDUTsFromFleet(context.Context, []string) (string, []string, error)
 	selectDutsFromInventory(context.Context, *fleet.DutSelector) ([]*inventory.DeviceUnderTest, error)
 	commitBalancePoolChanges(context.Context, []*fleet.PoolChange) (string, error)
-	getDutInfo(context.Context, *fleet.GetDutInfoRequest) ([]byte, time.Time, error)
+	//getDutInfo(context.Context, *fleet.GetDutInfoRequest) ([]byte, time.Time, error)
 	deviceConfigsExists(context.Context, []*device.ConfigId) (map[int32]bool, error)
 }
 
@@ -82,7 +82,7 @@ func (client *gitStoreClient) deviceConfigsExists(ctx context.Context, configIds
 	return nil, errors.New("gitStoreClient - nothing to check for device configs in gitStore")
 }
 
-func (client *gitStoreClient) getDutInfo(ctx context.Context, req *fleet.GetDutInfoRequest) ([]byte, time.Time, error) {
+/*func (client *gitStoreClient) getDutInfo(ctx context.Context, req *fleet.GetDutInfoRequest) ([]byte, time.Time, error) {
 	var dut *dsinventory.DeviceUnderTest
 	var now time.Time
 	var err error
@@ -98,7 +98,7 @@ func (client *gitStoreClient) getDutInfo(ctx context.Context, req *fleet.GetDutI
 		return nil, now, err
 	}
 	return dut.Data, dut.Updated, nil
-}
+}*/
 
 func addManyDUTsToFleet(ctx context.Context, s *gitstore.InventoryStore, nds []*inventory.CommonDeviceSpecs, pickServoPort bool) (string, []*inventory.CommonDeviceSpecs, error) {
 	var respURL string

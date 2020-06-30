@@ -67,7 +67,7 @@ func (client *duoClient) willWriteToV2() bool {
 	return r.Intn(100) < client.writeTrafficRatio
 }
 
-func (client *duoClient) willReadFromV2(req *fleet.GetDutInfoRequest) bool {
+/*func (client *duoClient) willReadFromV2(req *fleet.GetDutInfoRequest) bool {
 	if req.MustFromV1 {
 		return false
 	}
@@ -79,7 +79,7 @@ func (client *duoClient) willReadFromV2(req *fleet.GetDutInfoRequest) bool {
 	}
 	r := rand.New(rand.NewSource(time.Now().UnixNano()))
 	return r.Intn(100) < client.readTrafficRatio
-}
+}*/
 
 func (client *duoClient) addManyDUTsToFleet(ctx context.Context, nds []*inventory.CommonDeviceSpecs, pickServoPort bool) (url string, ds []*inventory.CommonDeviceSpecs, err error) {
 	if !client.inventoryV2Only {
@@ -158,14 +158,14 @@ func (client *duoClient) commitBalancePoolChanges(ctx context.Context, changes [
 	return
 }
 
-func (client *duoClient) getDutInfo(ctx context.Context, req *fleet.GetDutInfoRequest) ([]byte, time.Time, error) {
-	if client.willReadFromV2(req) {
-		dut, now, err := client.ic.getDutInfo(ctx, req)
-		logging.Infof(ctx, "[v2] GetDutInfo result: %#v: %s", req, err)
-		return dut, now, err
-	}
-	return client.gc.getDutInfo(ctx, req)
-}
+/*func (client *duoClient) getDutInfo(ctx context.Context, req *fleet.GetDutInfoRequest) ([]byte, time.Time, error) {
+	//if client.willReadFromV2(req) {
+	dut, now, err := client.ic.getDutInfo(ctx, req)
+	logging.Infof(ctx, "[v2] GetDutInfo result: %#v: %s", req, err)
+	return dut, now, err
+	//}
+	//return client.gc.getDutInfo(ctx, req)
+}*/
 
 func (client *duoClient) deviceConfigsExists(ctx context.Context, configIds []*device.ConfigId) (map[int32]bool, error) {
 	return client.ic.deviceConfigsExists(ctx, configIds)
