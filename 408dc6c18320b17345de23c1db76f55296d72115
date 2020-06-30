@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "10d37ba9_4126d5da",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-30T18:22:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6800c935_7a57c082",
+      "range": {
+        "startLine": 219,
+        "startChar": 50,
+        "endLine": 219,
+        "endChar": 78
+      },
+      "revId": "408dc6c18320b17345de23c1db76f55296d72115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7e4dc3b_b7ea6933",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2020-06-29T22:10:45Z",
       "side": 1,
       "message": "is this function in this CL?",
+      "revId": "408dc6c18320b17345de23c1db76f55296d72115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69741a1a_111f26f0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-30T18:22:17Z",
+      "side": 1,
+      "message": "Its in the previous CL - https://chromium-review.googlesource.com/c/infra/infra/+/2265273/3/go/src/infra/unifiedfleet/app/model/datastore/helper.go",
+      "parentUuid": "e7e4dc3b_b7ea6933",
       "revId": "408dc6c18320b17345de23c1db76f55296d72115",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
