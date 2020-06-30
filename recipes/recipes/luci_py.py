@@ -51,17 +51,22 @@ def RunSteps(api):
       ok_ret = 'any' if api.platform.is_win else (0,)
       _step_run_py_tests(api, luci_dir.join('client'), ok_ret=ok_ret)
       ok_ret = (0,) if api.platform.is_linux else 'any'
-      _step_run_py_tests(api, luci_dir.join('client'), ok_ret=ok_ret,
-                         python3=True)
+      timeout = 120
+      extra_args = ['-N', '1']
+      _step_run_py_tests(
+          api,
+          luci_dir.join('client'),
+          extra_args=extra_args,
+          ok_ret=ok_ret,
+          python3=True,
+          timeout=timeout)
 
     with api.step.nest('swarming bot'):
       bot_dir = appeng_dir.join('swarming', 'swarming_bot')
       # TODO(crbug.com/1019105): remove this timeout.
-      if api.platform.is_mac:
-        timeout = 120
-      else:
-        timeout = None
-      _step_run_py_tests(api, bot_dir, timeout=timeout)
+      timeout = 120
+      extra_args = ['-N', '1']
+      _step_run_py_tests(api, bot_dir, extra_args, timeout=timeout)
       # TODO(crbug.com/1017545): enable python3 on Windows and Mac.
       # swarming bot tests run in python3, but it ignores failures on Windows
       # and Mac.
@@ -79,11 +84,17 @@ def RunSteps(api):
       _step_swarming_ui_tests(api)
 
 
-def _step_run_py_tests(api, cwd, python3=False, timeout=None, ok_ret=(0,)):
+def _step_run_py_tests(api,
+                       cwd,
+                       extra_args=None,
+                       python3=False,
+                       timeout=None,
+                       ok_ret=(0,)):
   luci_dir = api.context.cwd
   with api.context(cwd=cwd):
     cfg = api.context.cwd.join('unittest.cfg')
     testpy_args = ['-v', '--conf', cfg]
+    testpy_args += extra_args
 
     if python3:
       venv = luci_dir.join('.vpython3')
