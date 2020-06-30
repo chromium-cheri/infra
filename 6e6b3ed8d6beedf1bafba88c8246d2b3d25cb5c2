@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a771b4e8_40786488",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-30T17:29:26Z",
+      "side": 1,
+      "message": "Use NotifyType I think https://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/monorail/api/v3/api_proto/issues.proto;l\u003d195?q\u003df:monorail%20notification%20f:proto\u0026ss\u003dchromium%2Finfra%2Finfra",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 21
+      },
+      "revId": "6e6b3ed8d6beedf1bafba88c8246d2b3d25cb5c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
