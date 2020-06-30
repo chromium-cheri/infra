@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da8ff79d_e2952238",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-30T17:45:29Z",
+      "side": 1,
+      "message": "\"FLT\" is a chromium only thing.\n\nI would replace with \"does not support phases, approvals, or approval fields\".",
+      "range": {
+        "startLine": 53,
+        "startChar": 43,
+        "endLine": 53,
+        "endChar": 46
+      },
+      "revId": "c3565f41ccbf69cd8f2d0f4f8ec300e7ac75ba60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
