@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93ab4801_010662f2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-30T21:21:25Z",
+      "side": 0,
+      "message": "I suggest we deprecate it instead of deleting it directly: https://stackoverflow.com/questions/43275832/how-to-mark-rpc-as-deprecated",
+      "revId": "15560e9013e06ed1f959be16e0d32c94b64d449c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
