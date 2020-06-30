@@ -51,8 +51,16 @@ def RunSteps(api):
       ok_ret = 'any' if api.platform.is_win else (0,)
       _step_run_py_tests(api, luci_dir.join('client'), ok_ret=ok_ret)
       ok_ret = (0,) if api.platform.is_linux else 'any'
-      _step_run_py_tests(api, luci_dir.join('client'), ok_ret=ok_ret,
-                         python3=True)
+      if api.platform.is_mac:
+        timeout = 120
+      else:
+        timeout = None
+      _step_run_py_tests(
+          api,
+          luci_dir.join('client'),
+          ok_ret=ok_ret,
+          python3=True,
+          timeout=timeout)
 
     with api.step.nest('swarming bot'):
       bot_dir = appeng_dir.join('swarming', 'swarming_bot')
@@ -79,11 +87,18 @@ def RunSteps(api):
       _step_swarming_ui_tests(api)
 
 
-def _step_run_py_tests(api, cwd, python3=False, timeout=None, ok_ret=(0,)):
+def _step_run_py_tests(api,
+                       cwd,
+                       extra_args=None,
+                       python3=False,
+                       timeout=None,
+                       ok_ret=(0,)):
   luci_dir = api.context.cwd
   with api.context(cwd=cwd):
     cfg = api.context.cwd.join('unittest.cfg')
     testpy_args = ['-v', '--conf', cfg]
+    if extra_args:
+      testpy_args += extra_args
 
     if python3:
       venv = luci_dir.join('.vpython3')
