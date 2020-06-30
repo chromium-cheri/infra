@@ -22,6 +22,30 @@
       "revId": "5603ed2d0930e27ca6b901fb199e20f8dad3939f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b80548dc_7ee774c5",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/test_runner_request_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1128435
+      },
+      "writtenOn": "2020-06-30T17:00:00Z",
+      "side": 1,
+      "message": "1) Grouping that way is probably a bit awkward since it may make the test method a bit large. I think it\u0027s fine to group things like\n\n...\ntest_method1_cases_1()\ntest_method1_cases_2()\n...\ntest_method2_cases_1()\ntest_method2_cases_2()\n...\n2) I think these tests mostly assert data after testRunnerRequest is invoked, so test_runner_request_test is probably the right place for these tests.",
+      "parentUuid": "9601143c_eec3e50f",
+      "range": {
+        "startLine": 191,
+        "startChar": 5,
+        "endLine": 191,
+        "endChar": 31
+      },
+      "revId": "5603ed2d0930e27ca6b901fb199e20f8dad3939f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
