@@ -22,6 +22,30 @@
       "revId": "cfc92970c4fa816d8f26c4b6546e46720d72a61c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cb0e3a4_c6e0325e",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/load.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-30T23:42:11Z",
+      "side": 1,
+      "message": "Perhaps, we can switch skylab_local_state to proper V2-format API directly? What are the key differences?",
+      "parentUuid": "f2804ea1_5c372a22",
+      "range": {
+        "startLine": 220,
+        "startChar": 13,
+        "endLine": 220,
+        "endChar": 48
+      },
+      "revId": "cfc92970c4fa816d8f26c4b6546e46720d72a61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
