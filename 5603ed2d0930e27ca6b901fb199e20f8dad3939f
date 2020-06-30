@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9601143c_eec3e50f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/test_runner_request_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-30T16:47:23Z",
+      "side": 1,
+      "message": "IMO, from the perspective of each test verifying specific functionality it makes more sense to gather all display name asserts (for autotest request, keyvals and tags) into a single test (this one). Perhaps, this file should be renamed generator_test.\n(Not a strong opinion.)",
+      "range": {
+        "startLine": 191,
+        "startChar": 5,
+        "endLine": 191,
+        "endChar": 31
+      },
+      "revId": "5603ed2d0930e27ca6b901fb199e20f8dad3939f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
