@@ -18,6 +18,7 @@ import (
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 
+	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes"
 	build_api "go.chromium.org/chromiumos/infra/proto/go/chromite/api"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
@@ -156,7 +157,7 @@ func (g *Generator) GenerateArgs(ctx context.Context) (request.Args, error) {
 
 	return request.Args{
 		Cmd:                              *cmd,
-		SchedulableLabels:                *labels,
+		SchedulableLabels:                proto.Clone(labels).(*inventory.SchedulableLabels),
 		Dimensions:                       g.params.GetFreeformAttributes().GetSwarmingDimensions(),
 		ParentTaskID:                     g.parentTaskID,
 		Priority:                         g.params.GetScheduling().GetPriority(),
