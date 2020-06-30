@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2804ea1_5c372a22",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/load.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-30T22:41:58Z",
+      "side": 1,
+      "message": "How about we expose a V1-format api? If we changes this, skylab_local_state will need a push, I\u0027m not sure it\u0027s a good thing or not. Before we have the similar issue, that we have a bug in Adapter and ssw needs to be pushed also.",
+      "range": {
+        "startLine": 220,
+        "startChar": 13,
+        "endLine": 220,
+        "endChar": 48
+      },
+      "revId": "cfc92970c4fa816d8f26c4b6546e46720d72a61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
