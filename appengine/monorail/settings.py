@@ -191,6 +191,12 @@ user_cache_max_size = 150 * 1000
 # sometimes useful to run a tainted version on staging that has a separate
 # memcache namespace.  E.g., os.environ.get('CURRENT_VERSION_ID')
 memcache_namespace = None  # Should be None when committed.
+redis_namespace = None
+
+# IP address for Redis instance
+redis_host = None
+# Port for Redis instance
+redis_port = '6379'
 
 # Recompute derived issue fields via work items rather than while
 # the user is waiting for a page to load.

@@ -13,6 +13,7 @@ import unittest
 from google.appengine.api import memcache
 from google.appengine.ext import testbed
 
+import settings
 from services import caches
 from testing import fake
 
@@ -143,15 +144,19 @@ class ShardedRamCacheTest(unittest.TestCase):
 
 class TestableTwoLevelCache(caches.AbstractTwoLevelCache):
 
-  def __init__(self, cache_manager, kind, max_size=None):
+  def __init__(self, cache_manager, kind, max_size=None, enable_redis=False):
     super(TestableTwoLevelCache, self).__init__(
-        cache_manager, kind, 'testable:', None, max_size=max_size)
+        cache_manager,
+        kind,
+        'testable:',
+        None,
+        max_size=max_size,
+        enable_redis=enable_redis)
 
   # pylint: disable=unused-argument
   def FetchItems(self, cnxn, keys, **kwargs):
     """On RAM and memcache miss, hit the database."""
     return {key: key for key in keys if key < 900}
-
 
 class AbstractTwoLevelCacheTest(unittest.TestCase):
 
@@ -162,93 +167,187 @@ class AbstractTwoLevelCacheTest(unittest.TestCase):
 
     self.cnxn = 'fake connection'
     self.cache_manager = fake.CacheManager()
-    self.testable_cache = TestableTwoLevelCache(self.cache_manager, 'issue')
+    self.memcache_cache = TestableTwoLevelCache(
+        self.cache_manager,
+        'issue',
+    )
+
+    self.redis_cache = TestableTwoLevelCache(
+        self.cache_manager, 'issue', enable_redis=True)
 
   def tearDown(self):
     self.testbed.deactivate()
 
+  def testRedisPing(self):
+    if self.redis_cache.redis_enabled:
+      self.assertTrue(self.redis_cache._RedisPing())
+    else:
+      self.assertFalse(self.redis_cache._RedisPing())
+
+  def testFormatRedisKey(self):
+    redis_key = self.redis_cache._FormatRedisKey(123)
+    self.assertEqual('testable:123', redis_key)
+    redis_key = self.redis_cache._FormatRedisKey(123, namespace='testing:')
+    self.assertEqual('testing:testable:123', redis_key)
+
   def testCacheItem(self):
-    self.testable_cache.CacheItem(123, 12300)
-    self.assertEqual(12300, self.testable_cache.cache.cache[123])
+    self.memcache_cache.CacheItem(123, 12300)
+    self.assertEqual(12300, self.memcache_cache.cache.cache[123])
 
-  def testHasItem(self):
-    self.testable_cache.CacheItem(123, 12300)
-    self.assertTrue(self.testable_cache.HasItem(123))
-    self.assertFalse(self.testable_cache.HasItem(444))
-    self.assertFalse(self.testable_cache.HasItem(999))
+  def testHasItem_memcache(self):
+    self.memcache_cache.CacheItem(123, 12300)
+    self.assertTrue(self.memcache_cache.HasItem(123))
+    self.assertFalse(self.memcache_cache.HasItem(444))
+    self.assertFalse(self.memcache_cache.HasItem(999))
 
-  def testGetAll_FetchGetsItFromMemcache(self):
-    self.testable_cache.CacheItem(123, 12300)
-    self.testable_cache.CacheItem(124, 12400)
+  @unittest.skipIf(not settings.redis_host, 'Redis is not enabled')
+  def testHasItem_reids(self):
+    self.redis_cache.CacheItem(123, 12300)
+    self.assertTrue(self.redis_cache.HasItem(123))
+    self.assertFalse(self.redis_cache.HasItem(444))
+    self.assertFalse(self.redis_cache.HasItem(999))
+
+  def testGetAll_FetchGetsIt_Memcache(self):
+    self.memcache_cache.CacheItem(123, 12300)
+    self.memcache_cache.CacheItem(124, 12400)
     # Clear the RAM cache so that we find items in memcache.
-    self.testable_cache.cache.LocalInvalidateAll()
-    self.testable_cache.CacheItem(125, 12500)
-    hits, misses = self.testable_cache.GetAll(
-        self.cnxn, [123, 124, 333, 444])
+    self.memcache_cache.cache.LocalInvalidateAll()
+    self.memcache_cache.CacheItem(125, 12500)
+    hits, misses = self.memcache_cache.GetAll(self.cnxn, [123, 124, 333, 444])
     self.assertEqual({123: 12300, 124: 12400, 333: 333, 444: 444}, hits)
     self.assertEqual([], misses)
     # The RAM cache now has items found in memcache and DB.
     self.assertItemsEqual(
-        [123, 124, 125, 333, 444],
-        list(self.testable_cache.cache.cache.keys()))
+        [123, 124, 125, 333, 444], list(self.memcache_cache.cache.cache.keys()))
 
-  def testGetAll_FetchGetsItFromDB(self):
-    self.testable_cache.CacheItem(123, 12300)
-    self.testable_cache.CacheItem(124, 12400)
-    hits, misses = self.testable_cache.GetAll(
-        self.cnxn, [123, 124, 333, 444])
+  @unittest.skipIf(not settings.redis_host, 'Redis is not enabled')
+  def testGetAll_FetchGetsIt_Redis(self):
+    # Redis will return a serialized value unless PB class is int
+    self.redis_cache.pb_class = int
+    self.redis_cache.CacheItem(123, 12300)
+    self.redis_cache.CacheItem(124, 12400)
+    # Clear the RAM cache so that we find items in redis.
+    self.redis_cache.cache.LocalInvalidateAll()
+    self.redis_cache.CacheItem(125, 12500)
+    hits, misses = self.redis_cache.GetAll(self.cnxn, [123, 124, 333, 444])
+    self.assertEqual({123: 12300, 124: 12400, 333: 333, 444: 444}, hits)
+    self.assertEqual([], misses)
+    # The RAM cache now has items found in memcache and DB.
+    self.assertItemsEqual(
+        [123, 124, 125, 333, 444], list(self.redis_cache.cache.cache.keys()))
+
+  def testGetAll_FetchGetsItFromDB_Memcache(self):
+    self.memcache_cache.CacheItem(123, 12300)
+    self.memcache_cache.CacheItem(124, 12400)
+    hits, misses = self.memcache_cache.GetAll(self.cnxn, [123, 124, 333, 444])
     self.assertEqual({123: 12300, 124: 12400, 333: 333, 444: 444}, hits)
     self.assertEqual([], misses)
 
-  def testGetAll_FetchDoesNotFindIt(self):
-    self.testable_cache.CacheItem(123, 12300)
-    self.testable_cache.CacheItem(124, 12400)
-    hits, misses = self.testable_cache.GetAll(
-        self.cnxn, [123, 124, 999])
+  @unittest.skipIf(not settings.redis_host, 'Redis is not enabled')
+  def testGetAll_FetchGetsItFromDB_Redis(self):
+    # Redis will return a serialized value unless PB class is int
+    self.redis_cache.pb_class = int
+    self.redis_cache.CacheItem(123, 12300)
+    self.redis_cache.CacheItem(124, 12400)
+    hits, misses = self.redis_cache.GetAll(self.cnxn, [123, 124, 333, 444])
+    self.assertEqual({123: 12300, 124: 12400, 333: 333, 444: 444}, hits)
+    self.assertEqual([], misses)
+
+  def testGetAll_FetchDoesNotFindIt_Memcache(self):
+    self.memcache_cache.CacheItem(123, 12300)
+    self.memcache_cache.CacheItem(124, 12400)
+    hits, misses = self.memcache_cache.GetAll(self.cnxn, [123, 124, 999])
+    self.assertEqual({123: 12300, 124: 12400}, hits)
+    self.assertEqual([999], misses)
+
+  @unittest.skipIf(not settings.redis_host, 'Redis is not enabled')
+  def testGetAll_FetchDoesNotFindIt_Redis(self):
+    self.redis_cache.CacheItem(123, 12300)
+    self.redis_cache.CacheItem(124, 12400)
+    hits, misses = self.redis_cache.GetAll(self.cnxn, [123, 124, 999])
     self.assertEqual({123: 12300, 124: 12400}, hits)
     self.assertEqual([999], misses)
 
   def testWriteToMemcache_Normal(self):
     retrieved_dict = {123: 12300, 124: 12400}
-    self.testable_cache._WriteToMemcache(retrieved_dict)
-    actual_123 = memcache.get('testable:123')
-    self.assertEqual(12300, actual_123)
-    actual_124 = memcache.get('testable:124')
-    self.assertEqual(12400, actual_124)
+    self.memcache_cache._WriteToMemcache(retrieved_dict)
+    actual_123, _ = self.memcache_cache._ReadFromMemcache([123])
+    self.assertEqual(12300, actual_123[123])
+    actual_124, _ = self.memcache_cache._ReadFromMemcache([124])
+    self.assertEqual(12400, actual_124[124])
+
+  @unittest.skipIf(not settings.redis_host, 'Redis is not enabled')
+  def testWriteToRedis_Normal(self):
+    retrieved_dict = {123: 12300, 124: 12400}
+    self.redis_cache._WriteToRedis(retrieved_dict)
+    actual_123, _ = self.redis_cache._ReadFromRedis([123])
+    self.assertEqual('12300', actual_123[123])
+    actual_124, _ = self.redis_cache._ReadFromRedis([124])
+    self.assertEqual('12400', actual_124[124])
+
+  def testWriteToMemcache_pb_int(self):
+    self.memcache_cache.pb_class = int
+    retrieved_dict = {123: 12300, 124: 12400}
+    self.memcache_cache._WriteToMemcache(retrieved_dict)
+    actual_123, _ = self.memcache_cache._ReadFromMemcache([123])
+    self.assertEqual(12300, actual_123[123])
+    actual_124, _ = self.memcache_cache._ReadFromMemcache([124])
+    self.assertEqual(12400, actual_124[124])
+
+  @unittest.skipIf(not settings.redis_host, 'Redis is not enabled')
+  def testWriteToRedis_pb_int(self):
+    self.redis_cache.pb_class = int
+    retrieved_dict = {123: 12300, 124: 12400}
+    self.redis_cache._WriteToRedis(retrieved_dict)
+    actual_123, _ = self.redis_cache._ReadFromRedis([123])
+    self.assertEqual(12300, actual_123[123])
+    actual_124, _ = self.redis_cache._ReadFromRedis([124])
+    self.assertEqual(12400, actual_124[124])
 
   def testWriteToMemcache_HugeValue(self):
     """If memcache refuses to store a huge value, we don't store any."""
-    self.testable_cache._WriteToMemcache({124: 124999})  # Gets deleted.
-
+    self.memcache_cache._WriteToMemcache({124: 124999})  # Gets deleted.
     huge_str = 'huge' * 260000
     retrieved_dict = {123: huge_str, 124: 12400}
-    self.testable_cache._WriteToMemcache(retrieved_dict)
+    self.memcache_cache._WriteToMemcache(retrieved_dict)
     actual_123 = memcache.get('testable:123')
     self.assertEqual(None, actual_123)
     actual_124 = memcache.get('testable:124')
     self.assertEqual(None, actual_124)
 
-  def testInvalidateKeys(self):
-    self.testable_cache.CacheItem(123, 12300)
-    self.testable_cache.CacheItem(124, 12400)
-    self.testable_cache.CacheItem(125, 12500)
-    self.testable_cache.InvalidateKeys(self.cnxn, [124])
-    self.assertEqual(2, len(self.testable_cache.cache.cache))
-    self.assertNotIn(124, self.testable_cache.cache.cache)
+  def testInvalidateKeys_Memcache(self):
+    self.memcache_cache.CacheItem(123, 12300)
+    self.memcache_cache.CacheItem(124, 12400)
+    self.memcache_cache.CacheItem(125, 12500)
+    self.memcache_cache.InvalidateKeys(self.cnxn, [124])
+    self.assertEqual(2, len(self.memcache_cache.cache.cache))
+    self.assertNotIn(124, self.memcache_cache.cache.cache)
     self.assertEqual(self.cache_manager.last_call,
                      ('StoreInvalidateRows', self.cnxn, 'issue', [124]))
 
+  @unittest.skipIf(not settings.redis_host, 'Redis is not enabled')
+  def testInvalidateKeys_Redis(self):
+    self.redis_cache.CacheItem(123, 12300)
+    self.redis_cache.CacheItem(124, 12400)
+    self.redis_cache.CacheItem(125, 12500)
+    self.redis_cache.InvalidateKeys(self.cnxn, [124])
+    self.assertEqual(2, len(self.redis_cache.cache.cache))
+    self.assertNotIn(124, self.redis_cache.cache.cache)
+    self.assertEqual(
+        self.cache_manager.last_call,
+        ('StoreInvalidateRows', self.cnxn, 'issue', [124]))
+
   def testGetAllAlreadyInRam(self):
-    self.testable_cache.CacheItem(123, 12300)
-    self.testable_cache.CacheItem(124, 12400)
-    hits, misses = self.testable_cache.GetAllAlreadyInRam(
+    self.memcache_cache.CacheItem(123, 12300)
+    self.memcache_cache.CacheItem(124, 12400)
+    hits, misses = self.memcache_cache.GetAllAlreadyInRam(
         [123, 124, 333, 444, 999])
     self.assertEqual({123: 12300, 124: 12400}, hits)
     self.assertEqual([333, 444, 999], misses)
 
   def testInvalidateAllRamEntries(self):
-    self.testable_cache.CacheItem(123, 12300)
-    self.testable_cache.CacheItem(124, 12400)
-    self.testable_cache.InvalidateAllRamEntries(self.cnxn)
-    self.assertFalse(self.testable_cache.HasItem(123))
-    self.assertFalse(self.testable_cache.HasItem(124))
+    self.memcache_cache.CacheItem(123, 12300)
+    self.memcache_cache.CacheItem(124, 12400)
+    self.memcache_cache.InvalidateAllRamEntries(self.cnxn)
+    self.assertFalse(self.memcache_cache.HasItem(123))
+    self.assertFalse(self.memcache_cache.HasItem(124))
