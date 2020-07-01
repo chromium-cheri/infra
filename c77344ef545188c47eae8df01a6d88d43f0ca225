@@ -16,6 +16,24 @@
       "revId": "c77344ef545188c47eae8df01a6d88d43f0ca225",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f526bc6_9a06e4db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-01T09:23:37Z",
+      "side": 1,
+      "message": "I\u0027m thinking to\n1) change them to experimental.\n2) skip failing tests.\n3) change them to non-experimental.\n\nAs fixing Windows tests isn\u0027t high priority now, I don\u0027t have plan on doing 2) 3).",
+      "parentUuid": "33b290e3_b2fb43c4",
+      "revId": "c77344ef545188c47eae8df01a6d88d43f0ca225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
