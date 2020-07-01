@@ -1423,3 +1423,52 @@ class Converter(object):
               display_name=sq.name,
               query=query))
     return api_psqs
+
+  def IngestIssue(self, issue, project_id, autocreate_owner=True):
+    # type: (api_proto.issue_objects.Issue, str, bool) ->
+    #     proto.tracker_pb2.Issue
+    """Convert a protoc Issue to a protorpc issue
+
+    Args:
+      issue: Issue to ingest.
+      project_id: ID of the project this issue should belong to.
+      autocreate_owner: Indicator whether to create owner if not found.
+
+    This method only ingest non-derived values and ignore OUTPUT_ONLY protos.
+    This method is only used for issue creation, and therefore the following
+    fields are not ingested:
+      issue_id,
+      local_id,
+      summary,
+      reporter_id
+    """
+    status = issue.status.status
+    owner_id = rnc.IngestUserName(self.cnxn, issue.owner.user, self.services, autocreate_owner=True)
+    cc_ids = rnc.IngestUserName(self.cnxn, [uv.user for uv in issue.cc_users], self.services, autocreate=True)
+    labels = [lv.label for lv in issue.labels]
+
+    # TODO(crbug/monorail/7919): Implement IngestComponentDefNames
+    # component_ids = rnc.IngestComponentDefNames([cv.component for cv in issue.components])
+
+    # TODO(crbug/monorail/7919): Implement IngestFieldValues
+    # field_values = IngestFieldValues(issue.field_values)
+
+    # TODO(crbug/monorail/7919): Implement ingesting blockedOn and blocking
+    # blocked_on_iids = [ir for ir in issue.blocked_on_issue_refs if ir.issue]
+    # blocking_iids = [ir for ir in issue.blocking_issue_refs if ir.issue]
+    # TODO(crbug/monorail/7919): Implement dangling issue relations
+    # dangling_blocked_on_refs = [ir for ir in issue.blocked_on_issue_refs if ir.ext_identifier]
+    # dangling_blocking_refs = [ir for ir in issue.blocking_issue_refs if ir.ext_identifier]
+
+    return tracker_pb2.Issue(
+        status=status,
+        owner_id=owner_id,
+        cc_ids=cc_ids,
+        labels=labels,
+        # component_ids=component_ids,
+        # field_values=field_values,
+        # blocked_on_iids=blocked_on_iids,
+        # blocking_iids=blocking_iids,
+        # dangling_blocked_on_refs=dangling_blocked_on_refs,
+        # dangling_blocking_refs=dangling_blocking_refs,
+    )
