@@ -52,6 +52,24 @@
       "revId": "90fe6e029b9f81104434f183bdc71c402fa1c839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db2f7989_6a1a9b62",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-01T23:30:09Z",
+      "side": 1,
+      "message": "Done. \nhttps://chromium-review.googlesource.com/c/infra/infra/+/2276304/1",
+      "parentUuid": "ab6e48a5_c3dacbe9",
+      "revId": "90fe6e029b9f81104434f183bdc71c402fa1c839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
