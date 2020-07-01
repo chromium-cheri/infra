@@ -233,6 +233,23 @@
     ]
   },
   {
+    "cmd": [
+      "vpython",
+      "-vpython-spec",
+      "[START_DIR]/infra/luci/.vpython3",
+      "-u",
+      "test.py",
+      "-v",
+      "--conf",
+      "[START_DIR]/infra/luci/appengine/isolate/unittest.cfg"
+    ],
+    "cwd": "[START_DIR]/infra/luci/appengine/isolate",
+    "name": "isolate.run tests python3",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
     "cmd": [],
     "name": "client"
   },

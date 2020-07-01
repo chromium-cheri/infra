@@ -43,6 +43,7 @@ def RunSteps(api):
 
       with api.step.nest('isolate'):
         _step_run_py_tests(api, appeng_dir.join('isolate'))
+        _step_run_py_tests(api, appeng_dir.join('isolate'), python3=True)
 
     # TODO(crbug.com/1017545): enable on Windows.
     # clients tests run in python2/3, but it ignores failures on Windows.
