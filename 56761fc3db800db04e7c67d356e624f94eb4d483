@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "922c5efe_8d4ea507",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-07-01T06:48:06Z",
+      "side": 1,
+      "message": "Good catch. I was not aware of the memcache limit.\n\nI just made a query, it returns 580 records for the table https://screenshot.googleplex.com/w9K7eBLkXu7.\n\nThis take ~450kb of the memcache. So I think it is possible that we can exceed the limit of a memcache entry.\n\nI am not so worry about the performance hit though, as the number of items is small. In fact, I am quite confident that it will run faster, because currently most of the running time is spent on querying BQ.",
+      "parentUuid": "218f58de_60b74998",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "56761fc3db800db04e7c67d356e624f94eb4d483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be17e2a8_980b5021",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
         "patchSetId": 2
