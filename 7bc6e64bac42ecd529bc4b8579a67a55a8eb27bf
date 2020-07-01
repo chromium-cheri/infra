@@ -68,6 +68,30 @@
       "revId": "7bc6e64bac42ecd529bc4b8579a67a55a8eb27bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67f566fb_a84f8e1b",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1232,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-01T20:51:02Z",
+      "side": 1,
+      "message": "Given that we\u0027re filtering the add and remove lists based on what\u0027s in the current blocked_on in line 1211\n\nI couldn\u0027t find a case where this would be possible\n\nif current \u003d [a, b]\n\nadd \u003d [a, b, c] -\u003e filtered -\u003e [c]\nremove \u003d [a, b, c] -\u003e filtered -\u003e [a, b]\n\n\nthough now that I\u0027ve thought more about it, I\u0027m open to suggestions on whether we actually want this to be the behavior. e.g. in the above example if a, b is in `remove` and `add`, should we not remove it from the `current`? I currently feel fine with this behavior. (I couldn\u0027t find any examples of adding/removing many things at the same time in buganizer)\n\n\nIf my above logic checks out, I\u0027ll add a comment noting that the filtered add and remove could never contain the same items.",
+      "parentUuid": "17c7b0b5_81fddf76",
+      "range": {
+        "startLine": 1232,
+        "startChar": 25,
+        "endLine": 1232,
+        "endChar": 59
+      },
+      "revId": "7bc6e64bac42ecd529bc4b8579a67a55a8eb27bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
