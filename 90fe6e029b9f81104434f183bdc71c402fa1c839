@@ -16,6 +16,24 @@
       "revId": "90fe6e029b9f81104434f183bdc71c402fa1c839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85d2889d_e4c75ca1",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-01T20:20:13Z",
+      "side": 1,
+      "message": "Gave a thought initially but left as it is because the chain keeps going 😊\n\nSince it is a command line option, there are few places in the code which call the cli command from code.\nhttps://source.corp.google.com/chromium_infra/go/src/infra/appengine/crosskylabadmin/app/frontend/tasker_test.go;l\u003d47?q\u003dTestRunTaskByBotID\n\nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/libs/skylab/worker/worker.go#64\n\nToo many changes for this CL and im not sure where things will break.\nThis CL is only addressing the deprecation of GetDutInfo from crosskylabadmin and use only inventoryV2.\n\nSeparate bug can be used to remove the force-fresh option from skylab-swarming-worker.",
+      "parentUuid": "2a3e16d0_0a346574",
+      "revId": "90fe6e029b9f81104434f183bdc71c402fa1c839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
