@@ -34,6 +34,24 @@
       "revId": "c77344ef545188c47eae8df01a6d88d43f0ca225",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a188c2e_a06dd2ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-07-01T09:26:34Z",
+      "side": 1,
+      "message": "Keeping existing python2 code tested on windows is still important.",
+      "parentUuid": "2f526bc6_9a06e4db",
+      "revId": "c77344ef545188c47eae8df01a6d88d43f0ca225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
