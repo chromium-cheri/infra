@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fd475391_d78a76cb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-07-01T07:07:15Z",
+      "side": 0,
+      "message": "There is a separate `sheriff-o-matic.chromium.sheriffable_failures` table, but it is just a subset of `sheriff-o-matic.chrome.sheriffable_failures`. The reason is because in buildbucket, for some reasons, \"chromium\" is a part of \"chrome\", https://screenshot.googleplex.com/fULU0gRVUjZ",
+      "parentUuid": "3d4d2204_be138aa9",
+      "range": {
+        "startLine": 230,
+        "startChar": 58,
+        "endLine": 230,
+        "endChar": 66
+      },
+      "revId": "dc44a3eeb40b19e6180f493bf6a2682fd7d3baee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c3a688b_403575f3",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
         "patchSetId": 3
