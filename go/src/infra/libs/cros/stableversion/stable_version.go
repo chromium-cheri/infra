@@ -15,8 +15,8 @@ import (
 	sv "go.chromium.org/chromiumos/infra/proto/go/lab_platform"
 )
 
-// AddUpdatedCros add and update the new cros stable version to old.
-func AddUpdatedCros(old, updated []*sv.StableCrosVersion) []*sv.StableCrosVersion {
+// addUpdatedCros add and update the new cros stable version to old.
+func addUpdatedCros(old, updated []*sv.StableCrosVersion) []*sv.StableCrosVersion {
 	oldM := make(map[string]*sv.StableCrosVersion, len(old))
 	for _, osv := range old {
 		oldM[crosSVKey(osv)] = osv

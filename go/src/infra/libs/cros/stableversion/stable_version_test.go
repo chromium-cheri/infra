@@ -200,7 +200,7 @@ func TestAddUpdatedCros(t *testing.T) {
 		nil,
 		nil,
 	)
-	res := AddUpdatedCros(old.Cros, updated.Cros)
+	res := addUpdatedCros(old.Cros, updated.Cros)
 	m := make(map[string]string, len(res))
 	for _, r := range res {
 		m[crosSVKey(r)] = r.GetVersion()
