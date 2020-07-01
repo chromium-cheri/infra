@@ -22,6 +22,7 @@ from __future__ import division
 from __future__ import absolute_import
 
 import logging
+import redis
 
 from protorpc import protobuf
 
@@ -187,10 +188,52 @@ class AbstractTwoLevelCache(object):
   _FETCH_BATCH_SIZE = 10000
 
   def __init__(
-      self, cache_manager, kind, memcache_prefix, pb_class, max_size=None):
+      self,
+      cache_manager,
+      kind,
+      memcache_prefix,
+      pb_class,
+      max_size=None,
+      enable_redis=False):
     self.cache = self._MakeCache(cache_manager, kind, max_size=max_size)
     self.memcache_prefix = memcache_prefix
     self.pb_class = pb_class
+
+    if enable_redis:
+      self.redis_enabled = self._EnableRedis()
+    else:
+      self.redis_client = None
+      self.redis_enabled = False
+    self.redis_prefix = memcache_prefix
+
+  def _RedisPing(self):
+    if self.redis_enabled:
+      return self.redis_client.ping()
+    else:
+      return False
+
+  def _EnableRedis(self, timeout=0.01):
+    """Returns true when connection is successfully made to a redis-server """
+    try:
+      if settings.redis_host is None:
+        logging.info(
+            'redis-host is not assigned an IP address in setting.py:197')
+        return False
+      self.redis_client = redis.Redis(
+          host=settings.redis_host,
+          port=settings.redis_port,
+          socket_timeout=timeout)
+    except redis.ConnectionError as _:
+      logging.error(
+          'Error Connecting to redis-server %s:%s', settings.redis_host,
+          settings.redis_port)
+      return False
+    return True
+
+  def _DisableRedis(self):
+    """disconnect from redis client"""
+    self.redis_enabled = False
+    self.redis_client.client_kill(settings.redis_host)
 
   def _MakeCache(self, cache_manager, kind, max_size=None):
     """Make the RAM cache and register it with the cache_manager."""
@@ -199,7 +242,10 @@ class AbstractTwoLevelCache(object):
   def CacheItem(self, key, value):
     """Add the given key-value pair to RAM and memcache."""
     self.cache.CacheItem(key, value)
-    self._WriteToMemcache({key: value})
+    if self.redis_enabled:
+      self._WriteToRedis({key: value})
+    else:
+      self._WriteToMemcache({key: value})
 
   def HasItem(self, key):
     """Return True if the given key is in the RAM cache."""
@@ -242,7 +288,10 @@ class AbstractTwoLevelCache(object):
 
     if missed_keys:
       if use_cache:
-        memcache_hits, missed_keys = self._ReadFromMemcache(missed_keys)
+        if self.redis_enabled:
+          memcache_hits, missed_keys = self._ReadFromRedis(missed_keys)
+        else:
+          memcache_hits, missed_keys = self._ReadFromMemcache(missed_keys)
         result_dict.update(memcache_hits)
         self.cache.CacheAll(memcache_hits)
 
@@ -253,7 +302,10 @@ class AbstractTwoLevelCache(object):
       result_dict.update(retrieved_dict)
       if use_cache:
         self.cache.CacheAll(retrieved_dict)
-        self._WriteToMemcache(retrieved_dict)
+        if self.redis_enabled:
+          self._WriteToRedis(retrieved_dict)
+        else:
+          self._WriteToMemcache(retrieved_dict)
 
     still_missing_keys = [key for key in keys if key not in result_dict]
     return result_dict, still_missing_keys
@@ -278,6 +330,27 @@ class AbstractTwoLevelCache(object):
         len(memcache_hits), self.memcache_prefix, len(still_missing_keys))
     return memcache_hits, still_missing_keys
 
+  def _ReadFromRedis(self, keys):
+    """Read the given key from Redis, return {key: value}, missing keys"""
+    cache_hits = {}
+    missing_keys = []
+
+    values_list = self.redis_client.mget(
+        [self._FormatRedisKey(key) for key in keys])
+
+    for key, serialized_value in zip(keys, values_list):
+      if serialized_value:
+        value = self._StrToValue(serialized_value)
+        cache_hits[key] = value
+        self.cache.CacheItem(key, value)
+      else:
+        missing_keys.append(key)
+
+    logging.info(
+        'decoded %d values from redis %s, missing %d', len(cache_hits),
+        self.redis_prefix, len(missing_keys))
+    return cache_hits, missing_keys
+
   # pylint: disable=unused-argument
   def _CheckCompatibility(self, value):
     """Subclasses can check if value is usable by the current app version."""
@@ -298,14 +371,45 @@ class AbstractTwoLevelCache(object):
       # If memcache does not accept the values, ensure that no stale
       # values are left, then bail out.
       logging.error('Got memcache error: %r', e)
-      memcache.delete_multi(
-          list(strs_to_cache.keys()), seconds=5,
-          key_prefix=self.memcache_prefix,
-          namespace=settings.memcache_namespace)
+      self._DeleteKeysFromMemcache(list(strs_to_cache.keys()))
       return
 
     logging.info('cached batch of %d values in memcache %s',
                  len(retrieved_dict), self.memcache_prefix)
+
+  def _WriteToRedis(self, retrieved_dict):
+    try:
+      for key, value in retrieved_dict.items():
+        redis_key, value_str = self._FormatRedisKey(key), self._ValueToStr(
+            value)
+        self.redis_client.setex(
+            redis_key, framework_constants.REDIS_EXPIRATION, value_str)
+    except (redis.RedisError, redis.DataError, redis.ConnectionError,
+            redis.TimeoutError, redis.ResponseError) as e:
+      logging.error('Got redis error %r', e)
+      self._DeleteKeysFromRedis(list(retrieved_dict.keys()))
+      return
+
+    logging.info(
+        'cached batch of %d values in redis %s', len(retrieved_dict),
+        self.memcache_prefix)
+
+  def _DeleteKeysFromMemcache(self, keys):
+    memcache.delete_multi(
+        [self._KeyToStr(key) for key in keys],
+        seconds=5,
+        key_prefix=self.memcache_prefix,
+        namespace=settings.memcache_namespace)
+
+  def _DeleteKeysFromRedis(self, keys):
+    self.redis_client.delete(*[self._FormatRedisKey(key) for key in keys])
+
+  def _FormatRedisKey(self, key, namespace=settings.redis_namespace):
+    """Converts key to string and prepends key with namespace and prefix."""
+    if namespace is None:
+      return self.redis_prefix + str(key)
+    else:
+      return namespace + self.redis_prefix + str(key)
 
   def _KeyToStr(self, key):
     """Convert our int IDs to strings for use as memcache keys."""
@@ -342,10 +446,10 @@ class AbstractTwoLevelCache(object):
   def InvalidateKeys(self, cnxn, keys):
     """Drop the given keys from both RAM and memcache."""
     self.cache.InvalidateKeys(cnxn, keys)
-    memcache.delete_multi(
-        [self._KeyToStr(key) for key in keys], seconds=5,
-        key_prefix=self.memcache_prefix,
-        namespace=settings.memcache_namespace)
+    if self.redis_enabled:
+      self._DeleteKeysFromRedis(keys)
+    else:
+      self._DeleteKeysFromMemcache(keys)
 
   def InvalidateAllKeys(self, cnxn, keys):
     """Drop the given keys from memcache and invalidate all keys in RAM.
@@ -354,10 +458,10 @@ class AbstractTwoLevelCache(object):
     invalidating a large group of keys all at once. Only use when necessary.
     """
     self.cache.InvalidateAll(cnxn)
-    memcache.delete_multi(
-        [self._KeyToStr(key) for key in keys], seconds=5,
-        key_prefix=self.memcache_prefix,
-        namespace=settings.memcache_namespace)
+    if self.redis_enabled:
+      self._DeleteKeysFromRedis(keys)
+    else:
+      self._DeleteKeysFromMemcache(keys)
 
   def GetAllAlreadyInRam(self, keys):
     """Look only in RAM to return {key: values}, missed_keys."""
