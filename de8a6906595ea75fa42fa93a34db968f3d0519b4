@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5fd7c169_975c7323",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-01T19:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96aeb07c_028b48b7",
+      "range": {
+        "startLine": 62,
+        "startChar": 44,
+        "endLine": 62,
+        "endChar": 53
+      },
+      "revId": "de8a6906595ea75fa42fa93a34db968f3d0519b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55e417cf_97c13a63",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b97da492_7115f9f6",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-01T19:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55e417cf_97c13a63",
+      "range": {
+        "startLine": 65,
+        "startChar": 61,
+        "endLine": 65,
+        "endChar": 62
+      },
+      "revId": "de8a6906595ea75fa42fa93a34db968f3d0519b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2face73_2d2e8237",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2020-06-30T21:45:09Z",
       "side": 1,
       "message": "There\u0027s a potential robustness issue, before the crosskylabadmin API of GetDutInfo is actually retrying the V2 call: https://source.corp.google.com/chromium_infra/go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/clientv2.go;l\u003d323?q\u003dgetDutInfo\u0026sq\u003dpackage:%5Echromium_infra$\n\nnow the retry is removed. we probably want to add retry in the server-side for v2.",
+      "range": {
+        "startLine": 133,
+        "startChar": 15,
+        "endLine": 133,
+        "endChar": 25
+      },
+      "revId": "de8a6906595ea75fa42fa93a34db968f3d0519b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12436218_f918ceab",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-01T19:53:11Z",
+      "side": 1,
+      "message": "We can have retry in server-side V2. But having a retry here in ssw makes sure it handles loss of connection/data calling inventoryV2. Adding retry similar to getStableVersion retry logic.",
+      "parentUuid": "e2face73_2d2e8237",
       "range": {
         "startLine": 133,
         "startChar": 15,
