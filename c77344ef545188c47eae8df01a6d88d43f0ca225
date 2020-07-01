@@ -52,6 +52,24 @@
       "revId": "c77344ef545188c47eae8df01a6d88d43f0ca225",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbc39467_d8e142c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-01T09:31:47Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t realize that bot code python 2 is tested.\nI agree to keep the Windows builders as non-experimental, then. \n\nAs I commented, I won\u0027t work on skipping failing tests now.",
+      "parentUuid": "2a188c2e_a06dd2ae",
+      "revId": "c77344ef545188c47eae8df01a6d88d43f0ca225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
