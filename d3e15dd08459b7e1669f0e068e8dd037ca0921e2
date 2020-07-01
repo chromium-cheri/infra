@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "545291b4_ccb7ca70",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-07-01T06:59:18Z",
+      "side": 1,
+      "message": "Suggest adding a TODO to update this function too",
+      "range": {
+        "startLine": 288,
+        "startChar": 1,
+        "endLine": 288,
+        "endChar": 25
+      },
+      "revId": "d3e15dd08459b7e1669f0e068e8dd037ca0921e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18bf52f7_0390235f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-07-01T06:59:18Z",
+      "side": 1,
+      "message": "If you\u0027re storing this as json, consider compressing it too. This will help keep it under the memcache limit. Here\u0027s an example CL from Milo that does that: https://crrev.com/c/2156709\n\nMaybe add a TODO to do that in a separate CL though, so it\u0027s easier to review.",
+      "range": {
+        "startLine": 325,
+        "startChar": 15,
+        "endLine": 325,
+        "endChar": 40
+      },
+      "revId": "d3e15dd08459b7e1669f0e068e8dd037ca0921e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

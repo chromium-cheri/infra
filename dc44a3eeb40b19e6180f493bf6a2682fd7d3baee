@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d4d2204_be138aa9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-07-01T06:59:18Z",
+      "side": 0,
+      "message": "Is there a separate \u0027chromium\u0027 sheriffable-failures table or should this one also be \"chrome\"? Your CL description says this one uses the \"chrome\" table.",
+      "range": {
+        "startLine": 230,
+        "startChar": 58,
+        "endLine": 230,
+        "endChar": 66
+      },
+      "revId": "dc44a3eeb40b19e6180f493bf6a2682fd7d3baee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c3a688b_403575f3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-07-01T06:59:18Z",
+      "side": 0,
+      "message": "Please remove this in a separate CL; it seems unrelated to this change.",
+      "range": {
+        "startLine": 429,
+        "startChar": 3,
+        "endLine": 429,
+        "endChar": 75
+      },
+      "revId": "dc44a3eeb40b19e6180f493bf6a2682fd7d3baee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
