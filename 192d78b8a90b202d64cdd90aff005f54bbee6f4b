@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18386b26_babd2bf7",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-07-01T21:09:16Z",
+      "side": 1,
+      "message": "You can move the constant declaration inside the function since it will likely not be used elsewhere. That will reduce its visibility scope.",
+      "revId": "192d78b8a90b202d64cdd90aff005f54bbee6f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "703c38db_e5ca4801",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-07-01T21:09:16Z",
+      "side": 1,
+      "message": "Since these buffers are only used in the goroutines you should declare them inside.",
+      "revId": "192d78b8a90b202d64cdd90aff005f54bbee6f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3bb6d2e_d27e9daf",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-07-01T21:09:16Z",
+      "side": 1,
+      "message": "Why did you change the stop condition?  The read could return other errors (e.g. broken pipe) which would cause an infinite loop.",
+      "revId": "192d78b8a90b202d64cdd90aff005f54bbee6f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44a7c771_96a2f444",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-07-01T21:09:16Z",
+      "side": 1,
+      "message": "You should make the response objects once as well\n\n go func() {\n   resp :\u003d \u0026tls.ExecDutCommandResponse{...}\n   for ... {\n     n, err \u003d stdoutReader.Read(resp.Stdout)\n     ...\n     stream.Send(resp)\n    }\n }",
+      "revId": "192d78b8a90b202d64cdd90aff005f54bbee6f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
