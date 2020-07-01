@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9b526464_e58afe1b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-07-01T07:09:36Z",
+      "side": 0,
+      "message": "So actually I think we can ignore the `sheriff-o-matic.chromium.sheriffable_failures` altogether and just use the chrome one",
+      "parentUuid": "fd475391_d78a76cb",
+      "range": {
+        "startLine": 230,
+        "startChar": 58,
+        "endLine": 230,
+        "endChar": 66
+      },
+      "revId": "dc44a3eeb40b19e6180f493bf6a2682fd7d3baee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c3a688b_403575f3",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
         "patchSetId": 3
