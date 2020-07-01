@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e2bc73b_795e4055",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-01T19:55:39Z",
+      "side": 1,
+      "message": "any reason not to use sequence here?",
+      "range": {
+        "startLine": 1186,
+        "startChar": 8,
+        "endLine": 1186,
+        "endChar": 12
+      },
+      "revId": "7bc6e64bac42ecd529bc4b8579a67a55a8eb27bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34865f14_1579a2c3",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-01T19:55:39Z",
+      "side": 1,
+      "message": "Optional:\n\nMoving amendment generation here and below to a helper method will make this method more readable\n\nIt could either be two clearly named helper methods or maybe even one with shared logic (which might lose some of the readability wins).\n\nMaking the helper local to this function could also be OK\n\n  def MakeAmendment(issues_add, issues_remove, amendment_fn)",
+      "range": {
+        "startLine": 1216,
+        "startChar": 1,
+        "endLine": 1223,
+        "endChar": 35
+      },
+      "revId": "7bc6e64bac42ecd529bc4b8579a67a55a8eb27bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17c7b0b5_81fddf76",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1232,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-01T19:55:39Z",
+      "side": 1,
+      "message": "I think there\u0027s a minor edge case here where an issue is in blocked on add and blocked on remove.\n\nThat issue would technically be not impacted?",
+      "range": {
+        "startLine": 1232,
+        "startChar": 25,
+        "endLine": 1232,
+        "endChar": 59
+      },
+      "revId": "7bc6e64bac42ecd529bc4b8579a67a55a8eb27bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
