@@ -16,6 +16,24 @@
       "revId": "3ed7d9678f989ab3ff7c1227db0ecf9951940467",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "563fe0b4_ff1f1c42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-01T08:53:11Z",
+      "side": 1,
+      "message": "How about keep them as experimental, and enable exit code check only?\nThis way we can easily see if the try jobs failed or not.",
+      "parentUuid": "c2e87755_904910d4",
+      "revId": "3ed7d9678f989ab3ff7c1227db0ecf9951940467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
