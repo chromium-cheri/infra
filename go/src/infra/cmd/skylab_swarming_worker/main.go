@@ -237,9 +237,6 @@ func harnessOptions(a *args) []harness.Option {
 	if updatesInventory(a) {
 		ho = append(ho, harness.UpdateInventory(getTaskName(a)))
 	}
-	if a.forceFreshInventory {
-		ho = append(ho, harness.WaitForFreshInventory)
-	}
 	return ho
 }
 
