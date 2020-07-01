@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "218f58de_60b74998",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-07-01T06:29:10Z",
+      "side": 1,
+      "message": "How big is the set of results for this query? Are you sure it will fit in memcache? IIRC the limit for a single memcache entry is only 1MB.\n\nRelatedly, your androidFilterFunc moves filtering logic out of the SQL and into our own Go code. If the set of results is large, I imagine that could be a significant performance hit.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "56761fc3db800db04e7c67d356e624f94eb4d483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be17e2a8_980b5021",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-07-01T06:29:10Z",
+      "side": 1,
+      "message": "nit: remove one fullstop",
+      "range": {
+        "startLine": 113,
+        "startChar": 101,
+        "endLine": 113,
+        "endChar": 102
+      },
+      "revId": "56761fc3db800db04e7c67d356e624f94eb4d483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
