@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "48557e53_da44deba",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-01T22:41:38Z",
+      "side": 1,
+      "message": "no sorry again, set can be expressed with Collection[]\nupdated.",
+      "parentUuid": "4507f35f_407ae792",
+      "range": {
+        "startLine": 1186,
+        "startChar": 8,
+        "endLine": 1186,
+        "endChar": 12
+      },
+      "revId": "7bc6e64bac42ecd529bc4b8579a67a55a8eb27bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34865f14_1579a2c3",
         "filename": "appengine/monorail/tracker/tracker_bizobj.py",
         "patchSetId": 2
