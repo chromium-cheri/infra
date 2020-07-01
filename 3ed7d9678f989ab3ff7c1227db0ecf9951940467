@@ -52,6 +52,24 @@
       "revId": "3ed7d9678f989ab3ff7c1227db0ecf9951940467",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7958f663_ac640907",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-01T09:02:55Z",
+      "side": 1,
+      "message": "I reverted luci-py.star. PTAL",
+      "parentUuid": "1fe15122_98ee1806",
+      "revId": "3ed7d9678f989ab3ff7c1227db0ecf9951940467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
