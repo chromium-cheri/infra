@@ -92,6 +92,30 @@
       "revId": "7bc6e64bac42ecd529bc4b8579a67a55a8eb27bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbf0e042_3f085dab",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1232,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-01T22:27:50Z",
+      "side": 1,
+      "message": "You\u0027re right, the edge case doesn\u0027t seem possible given the above check. Thank you for catching \u0026 explaining.\n\nTo be clear, in the case above, the issue would just have [c] at the end, right?\n\nI think this is fine behavior for this weird case.",
+      "parentUuid": "67f566fb_a84f8e1b",
+      "range": {
+        "startLine": 1232,
+        "startChar": 25,
+        "endLine": 1232,
+        "endChar": 59
+      },
+      "revId": "7bc6e64bac42ecd529bc4b8579a67a55a8eb27bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
