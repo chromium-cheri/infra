@@ -12,7 +12,11 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/golang/protobuf/proto"
+
 	"github.com/maruel/subcommands"
+	"go.chromium.org/chromiumos/infra/proto/go/chromiumos"
+	"go.chromium.org/chromiumos/infra/proto/go/device"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
@@ -27,6 +31,13 @@ import (
 
 	sv "go.chromium.org/chromiumos/infra/proto/go/lab_platform"
 )
+
+const badNewVersion = "badNewVersion"
+const badOldVersion = "badOldVersion"
+const cantCompare = "cantCompare"
+const newer = "newer"
+const equal = "equal"
+const older = "older"
 
 // UpdateWithOmaha subcommand: read stable version in omaha json file in GS.
 var UpdateWithOmaha = &subcommands.Command{
@@ -167,12 +178,12 @@ func getGSCrosSV(ctx context.Context, outDir string, gsc gslib.Client) ([]*sv.St
 	return cros, nil
 }
 
+// getGitSV gets stable versions from the git client.
 func getGitSV(ctx context.Context, gc *gitlib.Client) (*sv.StableVersions, error) {
 	res, err := gc.GetFile(ctx, cmd.StableVersionConfigPath)
 	if err != nil {
 		return nil, err
 	}
-	// TODO(xixuan): make it a subcommand to check the config file's validity and call it in builder.
 	if res == "" {
 		logging.Warningf(ctx, "empty stable version config file: %s", cmd.StableVersionConfigPath)
 		return nil, err
@@ -192,30 +203,131 @@ func logInvalidCrosSV(ctx context.Context, crosSV []*sv.StableCrosVersion) {
 	}
 }
 
-func compareCrosSV(ctx context.Context, newCrosSV []*sv.StableCrosVersion, oldCrosSV []*sv.StableCrosVersion) []*sv.StableCrosVersion {
-	oldMap := make(map[string]string, len(oldCrosSV))
-	for _, csv := range oldCrosSV {
-		if err := svlib.ValidateCrOSVersion(csv.GetVersion()); err != nil {
-			continue
-		}
-		oldMap[csv.GetKey().GetBuildTarget().GetName()] = csv.GetVersion()
+func betterMatch(newV, oldV *sv.StableCrosVersion) string {
+	if svlib.ValidateCrOSVersion(newV.GetVersion()) != nil {
+		return badNewVersion
 	}
-	var updated []*sv.StableCrosVersion
+	if svlib.ValidateCrOSVersion(oldV.GetVersion()) != nil {
+		return badOldVersion
+	}
+	cmp, err := svlib.CompareCrOSVersions(
+		newV.GetVersion(),
+		oldV.GetVersion(),
+	)
+	if err != nil {
+		return cantCompare
+	}
+	if cmp > 0 {
+		return newer
+	}
+	if cmp == 0 {
+		return equal
+	}
+	return older
+}
+
+func updateSingleCrosSV(newCrosSV []*sv.StableCrosVersion, oldCrosSV *sv.StableCrosVersion) *sv.StableCrosVersion {
+	board := oldCrosSV.GetKey().GetBuildTarget().GetName()
+	model := oldCrosSV.GetKey().GetModelId().GetValue()
+
+	key := &sv.StableVersionKey{
+		ModelId: &device.ModelId{
+			Value: model,
+		},
+		BuildTarget: &chromiumos.BuildTarget{
+			Name: board,
+		},
+	}
+
+	var bothMatch *sv.StableCrosVersion
+	var boardMatch *sv.StableCrosVersion
+
 	for _, nsv := range newCrosSV {
-		k := nsv.GetKey().GetBuildTarget().GetName()
-		v, ok := oldMap[k]
-		if ok {
-			nv := nsv.GetVersion()
-			cp, err := svlib.CompareCrOSVersions(v, nv)
-			if err == nil && cp == -1 {
-				updated = append(updated, nsv)
-			} else {
-				logging.Debugf(ctx, "new version %s is not newer than existing version %s for board %s", nv, v, k)
-			}
-		} else {
-			updated = append(updated, nsv)
+		b := nsv.GetKey().GetBuildTarget().GetName()
+		m := nsv.GetKey().GetModelId().GetValue()
+
+		if b == board && m == model && m != "" {
+			bothMatch = proto.Clone(nsv).(*sv.StableCrosVersion)
+		}
+
+		if b == board && m == "" {
+			boardMatch = proto.Clone(nsv).(*sv.StableCrosVersion)
 		}
 	}
+
+	if bothMatch != nil {
+		bothMatch.Key = key
+		switch betterMatch(bothMatch, oldCrosSV) {
+		case badNewVersion:
+			return nil
+		case badOldVersion:
+			return bothMatch
+		case cantCompare:
+			return nil
+		case newer:
+			return bothMatch
+		case older:
+			return nil
+		case equal:
+			return nil
+		default:
+			return nil
+		}
+	}
+	if boardMatch != nil {
+		boardMatch.Key = key
+		switch betterMatch(boardMatch, oldCrosSV) {
+		case badNewVersion:
+			return nil
+		case badOldVersion:
+			return boardMatch
+		case cantCompare:
+			return nil
+		case newer:
+			return boardMatch
+		case older:
+			return nil
+		case equal:
+			return nil
+		default:
+			return nil
+		}
+	}
+
+	return nil
+}
+
+func isNewBoard(newCrosSV *sv.StableCrosVersion, oldCrosSV []*sv.StableCrosVersion) bool {
+	board := newCrosSV.GetKey().GetBuildTarget().GetName()
+
+	for _, osv := range oldCrosSV {
+		b := osv.GetKey().GetBuildTarget().GetName()
+
+		if b == board {
+			return false
+		}
+	}
+	return true
+}
+
+// compareCrosSV takes the old stable versions and the new stable versions and produces
+// a list of updates, the updates are the stable versions that supersede the old ones.
+func compareCrosSV(ctx context.Context, newCrosSV []*sv.StableCrosVersion, oldCrosSV []*sv.StableCrosVersion) []*sv.StableCrosVersion {
+	var updated []*sv.StableCrosVersion
+
+	for _, oldEntry := range oldCrosSV {
+		item := updateSingleCrosSV(newCrosSV, oldEntry)
+		if item != nil {
+			updated = append(updated, item)
+		}
+	}
+
+	for _, newEntry := range newCrosSV {
+		if isNewBoard(newEntry, oldCrosSV) {
+			updated = append(updated, newEntry)
+		}
+	}
+
 	return updated
 }
 

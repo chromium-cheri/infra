@@ -6,12 +6,15 @@ package omaha
 
 import (
 	"context"
+	"fmt"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
 	. "github.com/smartystreets/goconvey/convey"
 
-	sv "go.chromium.org/chromiumos/infra/proto/go/lab_platform"
 	"infra/cmd/stable_version2/internal/utils"
+
+	sv "go.chromium.org/chromiumos/infra/proto/go/lab_platform"
 )
 
 func TestCompareCrosSV(t *testing.T) {
@@ -46,4 +49,51 @@ func TestCompareCrosSV(t *testing.T) {
 			So(utils.GetCrOSSVByBuildtarget(updated, "newer"), ShouldEqual, "")
 		})
 	})
+}
+
+func TestCompareSpecificCrosSV(t *testing.T) {
+	t.Parallel()
+
+	v := func(xs ...interface{}) string {
+		return fmt.Sprintf("R%d-%d.%d.%d", xs...)
+	}
+
+	cases := []struct {
+		name    string
+		oldcros []*sv.StableCrosVersion
+		newcros []*sv.StableCrosVersion
+		result  []*sv.StableCrosVersion
+	}{
+		{
+			"trivial",
+			nil,
+			nil,
+			nil,
+		},
+		{
+			"override specific with general",
+			[]*sv.StableCrosVersion{
+				utils.MakeSpecificCrOSSV("xxx-board", "xxx-model", v(1, 2, 3, 4)),
+			},
+			[]*sv.StableCrosVersion{
+				utils.MakeCrOSSV("xxx-board", v(5, 6, 7, 8)),
+			},
+			[]*sv.StableCrosVersion{
+				utils.MakeSpecificCrOSSV("xxx-board", "xxx-model", v(5, 6, 7, 8)),
+			},
+		},
+	}
+
+	for _, tt := range cases {
+		tt := tt
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			bg := context.Background()
+			want := tt.result
+			got := compareCrosSV(bg, tt.newcros, tt.oldcros)
+			if diff := cmp.Diff(want, got); diff != "" {
+				t.Errorf("diff (-want +got):\n%s", diff)
+			}
+		})
+	}
 }
