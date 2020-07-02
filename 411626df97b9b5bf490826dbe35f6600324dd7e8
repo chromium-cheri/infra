@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7148a598_b619f465",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-07-02T02:10:35Z",
+      "side": 1,
+      "message": "Nit: nil rather than empty slice (here and below)",
+      "range": {
+        "startLine": 743,
+        "startChar": 9,
+        "endLine": 743,
+        "endChar": 23
+      },
+      "revId": "411626df97b9b5bf490826dbe35f6600324dd7e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
