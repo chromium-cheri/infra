@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "18cb0baa_e7c51630",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-07-02T04:19:34Z",
+      "side": 1,
+      "message": "Good catch.",
+      "parentUuid": "4825318b_f30385b0",
+      "range": {
+        "startLine": 298,
+        "startChar": 2,
+        "endLine": 298,
+        "endChar": 28
+      },
+      "revId": "411626df97b9b5bf490826dbe35f6600324dd7e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7148a598_b619f465",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "411626df97b9b5bf490826dbe35f6600324dd7e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de22756c_9a30cdcc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-07-02T04:19:34Z",
+      "side": 1,
+      "message": "Thanks. Somehow I thought that I cannot return nil for a slice.",
+      "parentUuid": "7148a598_b619f465",
+      "range": {
+        "startLine": 743,
+        "startChar": 9,
+        "endLine": 743,
+        "endChar": 23
+      },
+      "revId": "411626df97b9b5bf490826dbe35f6600324dd7e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
