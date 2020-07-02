@@ -404,6 +404,60 @@ class IssueServiceTest(unittest.TestCase):
     self.mox.ResetAll()
     self.patcher.stop()
 
+  def _we_CreateIssue(
+      self,
+      _cnxn,
+      services,
+      project_id,
+      summary,
+      status,
+      owner_id,
+      _cc_ids,
+      labels,
+      _field_values,
+      _component_ids,
+      reporter_id,
+      marked_description,
+      _blocked_on=None,
+      _blocking=None,
+      attachments=None,
+      timestamp=None,
+      index_now=False,
+      _phases=None,
+      approval_values=None,
+      importer_id=None,
+      dangling_blocked_on=None,
+      dangling_blocking=None):
+
+    input_issue = tracker_pb2.Issue(
+        project_id=project_id,
+        summary=summary,
+        status=status,
+        owner_id=owner_id,
+        labels=labels,
+        reporter_id=reporter_id,
+    )
+    if timestamp:
+      input_issue.opened_timestamp = timestamp
+      input_issue.modified_timestamp = timestamp
+      input_issue.owner_modified_timestamp = timestamp
+      input_issue.status_modified_timestamp = timestamp
+      input_issue.component_modified_timestamp = timestamp
+    if approval_values:
+      input_issue.approval_values = approval_values
+    if dangling_blocked_on is not None:
+      input_issue.dangling_blocked_on_refs = dangling_blocked_on
+    if dangling_blocking is not None:
+      input_issue.dangling_blocking_refs = dangling_blocking
+    return services.issue.CreateIssue(
+        self.cnxn,
+        self.services,
+        input_issue,
+        marked_description,
+        attachments=attachments,
+        index_now=index_now,
+        importer_id=importer_id)
+
   ### Issue ID lookups
 
   def testLookupIssueIDsFollowMoves(self):
@@ -523,7 +577,7 @@ class IssueServiceTest(unittest.TestCase):
     self.SetUpEnqueueIssuesForIndexing([78901])
 
     self.mox.ReplayAll()
-    created_issue, _ = self.services.issue.CreateIssue(
+    created_issue, _ = self._we_CreateIssue(
         self.cnxn,
         self.services,
         789,
@@ -569,13 +623,13 @@ class IssueServiceTest(unittest.TestCase):
     self.SetUpEnqueueIssuesForIndexing([78901])
 
     self.mox.ReplayAll()
-    created_issue, _ = self.services.issue.CreateIssue(
+    created_issue, _ = self._we_CreateIssue(
         self.cnxn,
         self.services,
         789,
         'sum',
         'New',
-        111, [], [',', '', ' ', ', '], [], [],
+        111, [], [], [], [],
         111,
         'content',
         index_now=False,
@@ -604,7 +658,7 @@ class IssueServiceTest(unittest.TestCase):
     self.SetUpEnqueueIssuesForIndexing([78901])
 
     self.mox.ReplayAll()
-    created_issue, _ = self.services.issue.CreateIssue(
+    created_issue, _ = self._we_CreateIssue(
         self.cnxn,
         self.services,
         789,
@@ -634,7 +688,7 @@ class IssueServiceTest(unittest.TestCase):
     self.SetUpEnqueueIssuesForIndexing([78901])
 
     self.mox.ReplayAll()
-    created_issue, _ = self.services.issue.CreateIssue(
+    created_issue, _ = self._we_CreateIssue(
         self.cnxn,
         self.services,
         789,
@@ -666,16 +720,25 @@ class IssueServiceTest(unittest.TestCase):
     self.SetUpEnqueueIssuesForIndexing([78901])
 
     self.mox.ReplayAll()
-    self.services.issue.CreateIssue(
-        self.cnxn, self.services, 789, 'sum',
-        'New', 111, [], ['Type-Defect'], [], [], 111, 'content',
-        index_now=False, timestamp=self.now,
+    self._we_CreateIssue(
+        self.cnxn,
+        self.services,
+        789,
+        'sum',
+        'New',
+        111, [], ['Type-Defect'], [], [],
+        111,
+        'content',
+        index_now=False,
+        timestamp=self.now,
         dangling_blocked_on=[
-          tracker_pb2.DanglingIssueRef(ext_issue_identifier=shortlink)
-          for shortlink in ['b/1234', 'b/5678']],
+            tracker_pb2.DanglingIssueRef(ext_issue_identifier=shortlink)
+            for shortlink in ['b/1234', 'b/5678']
+        ],
         dangling_blocking=[
-          tracker_pb2.DanglingIssueRef(ext_issue_identifier=shortlink)
-          for shortlink in ['b/9876', 'b/5432']])
+            tracker_pb2.DanglingIssueRef(ext_issue_identifier=shortlink)
+            for shortlink in ['b/9876', 'b/5432']
+        ])
     self.mox.VerifyAll()
 
   def testCreateIssue_Imported(self):
@@ -694,13 +757,13 @@ class IssueServiceTest(unittest.TestCase):
     self.SetUpEnqueueIssuesForIndexing([78901])
     self.mox.ReplayAll()
 
-    created_issue, comment = self.services.issue.CreateIssue(
+    created_issue, comment = self._we_CreateIssue(
         self.cnxn,
         self.services,
         789,
         'sum',
         'New',
-        111, [], [',', '', ' ', ', '], [], [],
+        111, [], [], [], [],
         111,
         'content',
         index_now=False,

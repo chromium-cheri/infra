@@ -242,6 +242,50 @@ class ShouldShowFlipperTest(unittest.TestCase):
   def setUp(self):
     self.cnxn = 'fake cnxn'
 
+  def _we_CreateIssue(
+      self,
+      _cnxn,
+      services,
+      project_id,
+      summary,
+      status,
+      owner_id,
+      _cc_ids,
+      labels,
+      _field_values,
+      _component_ids,
+      reporter_id,
+      marked_description,
+      _blocked_on=None,
+      _blocking=None,
+      attachments=None,
+      timestamp=None,
+      index_now=False,
+      _phases=None,
+      _approval_values=None,
+      importer_id=None,
+      _dangling_blocked_on=None,
+      _dangling_blocking=None):
+
+    input_issue = tracker_pb2.Issue(
+        project_id=project_id,
+        summary=summary,
+        status=status,
+        owner_id=owner_id,
+        labels=labels,
+        reporter_id=reporter_id,
+    )
+    if timestamp:
+      input_issue.opened_timestamp = timestamp
+    return services.issue.CreateIssue(
+        self.cnxn,
+        services,
+        input_issue,
+        marked_description,
+        attachments=attachments,
+        index_now=index_now,
+        importer_id=importer_id)
+
   def VerifyShouldShowFlipper(
       self, expected, query, sort_spec, can, create_issues=0):
     """Instantiate a _Flipper and check if makes a pipeline or not."""
@@ -260,7 +304,7 @@ class ShouldShowFlipperTest(unittest.TestCase):
     mr.project = project
 
     for idx in range(create_issues):
-      _created_issue, _ = services.issue.CreateIssue(
+      _created_issue, _ = self._we_CreateIssue(
           self.cnxn, services, project.project_id, 'summary_%d' % idx, 'status',
           111, [], [], [], [], 111, 'description_%d' % idx)
 

@@ -1111,6 +1111,50 @@ class IssueMergeTest(unittest.TestCase):
     self.project_dict = {self.project.project_id: self.project}
     self.config_dict = {self.config.project_id: self.config}
 
+  def _we_CreateIssue(
+      self,
+      cnxn,
+      services,
+      project_id,
+      summary,
+      status,
+      owner_id,
+      _cc_ids,
+      labels,
+      _field_values,
+      _component_ids,
+      reporter_id,
+      marked_description,
+      _blocked_on=None,
+      _blocking=None,
+      attachments=None,
+      timestamp=None,
+      index_now=False,
+      _phases=None,
+      _approval_values=None,
+      importer_id=None,
+      _dangling_blocked_on=None,
+      _dangling_blocking=None):
+
+    input_issue = tracker_pb2.Issue(
+        project_id=project_id,
+        summary=summary,
+        status=status,
+        owner_id=owner_id,
+        labels=labels,
+        reporter_id=reporter_id,
+    )
+    if timestamp:
+      input_issue.opened_timestamp = timestamp
+    return services.issue.CreateIssue(
+        cnxn,
+        services,
+        input_issue,
+        marked_description,
+        attachments=attachments,
+        index_now=index_now,
+        importer_id=importer_id)
+
   def testParseMergeFields_NotSpecified(self):
     issue = fake.MakeTestIssue(987, 1, 'summary', 'New', 111)
     errors = template_helpers.EZTError()
@@ -1163,10 +1207,10 @@ class IssueMergeTest(unittest.TestCase):
     self.assertEqual('Cannot merge issue into itself', errors.merge_into_id)
 
   def testParseMergeFields_NewIssueToMerge(self):
-    merged_issue, _ = self.services.issue.CreateIssue(
+    merged_issue, _ = self._we_CreateIssue(
         self.cnxn, self.services, self.project.project_id, 'unused_summary',
         'unused_status', 111, [], [], [], [], 111, 'unused_marked_description')
-    mergee_issue, _ = self.services.issue.CreateIssue(
+    mergee_issue, _ = self._we_CreateIssue(
         self.cnxn, self.services, self.project.project_id, 'unused_summary',
         'unused_status', 111, [], [], [], [], 111, 'unused_marked_description')
 

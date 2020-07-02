@@ -53,7 +53,7 @@ class IssueOriginalTest(unittest.TestCase):
     status = 'New'
     cnxn = 'fake connection'
     self.services.user.TestAddUser('commenter@example.com', 222)
-    created_issue_1, desc = self.services.issue.CreateIssue(
+    created_issue_1, desc = self._we_CreateIssue(
         cnxn, self.services, 789, summary, status, 111, [], [], [], [], 111,
         'The screen is just dark when I press power on')
     self.local_id_1 = created_issue_1.local_id
@@ -76,6 +76,50 @@ class IssueOriginalTest(unittest.TestCase):
     self.issue_1 = self.services.issue.GetIssueByLocalID(
         cnxn, 789, self.local_id_1)
     self.comments = [comment_0, comment_1, comment_2, comment_3]
+
+  def _we_CreateIssue(
+      self,
+      cnxn,
+      services,
+      project_id,
+      summary,
+      status,
+      owner_id,
+      _cc_ids,
+      labels,
+      _field_values,
+      _component_ids,
+      reporter_id,
+      marked_description,
+      _blocked_on=None,
+      _blocking=None,
+      attachments=None,
+      timestamp=None,
+      index_now=False,
+      _phases=None,
+      _approval_values=None,
+      importer_id=None,
+      _dangling_blocked_on=None,
+      _dangling_blocking=None):
+
+    input_issue = tracker_pb2.Issue(
+        project_id=project_id,
+        summary=summary,
+        status=status,
+        owner_id=owner_id,
+        labels=labels,
+        reporter_id=reporter_id,
+    )
+    if timestamp:
+      input_issue.opened_timestamp = timestamp
+    return services.issue.CreateIssue(
+        cnxn,
+        services,
+        input_issue,
+        marked_description,
+        attachments=attachments,
+        index_now=index_now,
+        importer_id=importer_id)
 
   @mock.patch('framework.permissions.GetPermissions')
   def testAssertBasePermission(self, mock_getpermissions):
