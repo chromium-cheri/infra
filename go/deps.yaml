@@ -3,8 +3,6 @@ import:
 - package: github.com/andygrunwald/go-gerrit
   version: master
   repo: https://chromium.googlesource.com/external/github.com/andygrunwald/go-gerrit.git
-
-# Next version pulls in a bunch of stuff.
 - package: github.com/aws/aws-sdk-go
   version: 1edb62f3185db2bf621d84de5fcfbd12fdc8796f
   repo: https://chromium.googlesource.com/external/github.com/aws/aws-sdk-go.git
@@ -198,9 +196,6 @@ import:
 - package: github.com/kisielk/errcheck
   version: master
   repo: https://chromium.googlesource.com/external/github.com/kisielk/errcheck.git
-
-# The version after dbef... includes some unicode filenames which break deps.py
-# when running in python2.
 - package: github.com/maruel/panicparse
   version: dbef8f1427b92b4b9eab050a5800fcdfbe161145
   repo: https://chromium.googlesource.com/external/github.com/maruel/panicparse.git
@@ -479,9 +474,6 @@ import:
 - package: github.com/hashicorp/errwrap
   version: master
   repo: https://chromium.googlesource.com/external/github.com/hashicorp/errwrap.git
-
-# Freeze all prometheus packages since future versions are incompatible with
-# Glide-based vendoring and will require switching to go modules.
 - package: github.com/prometheus/client_golang
   version: 9a37535b1ba53f6216e9c8557559a714e0dbb84a
   repo: https://chromium.googlesource.com/external/github.com/prometheus/client_golang.git
@@ -494,7 +486,6 @@ import:
 - package: github.com/prometheus/procfs
   version: de25ac347ef9305868b04dc42425c973b863b18c
   repo: https://chromium.googlesource.com/external/github.com/prometheus/procfs.git
-
 - package: github.com/beorn7/perks
   version: master
   repo: https://chromium.googlesource.com/external/github.com/beorn7/perks.git
@@ -541,11 +532,11 @@ import:
   version: master
   repo: https://chromium.googlesource.com/external/github.com/mattn/go-tty.git
 - package: golang.org/x/mod
+  version: master
   repo: https://go.googlesource.com/mod.git
-  version: master
 - package: golang.org/x/xerrors
-  repo: https://go.googlesource.com/xerrors.git
   version: master
+  repo: https://go.googlesource.com/xerrors.git
 - package: github.com/bazelbuild/remote-apis
   version: upstream/master
   repo: https://chromium.googlesource.com/external/github.com/bazelbuild/remote-apis.git
@@ -563,3 +554,6 @@ import:
 - package: github.com/bazelbuild/buildtools
   version: master
   repo: https://chromium.googlesource.com/external/github.com/bazelbuild/buildtools.git
+- package: github.com/bazelbuild/remote-apis-sdks
+  repo: https://chromium.googlesource.com/external/github.com/bazelbuild/remote-apis-sdks.git
+  version: master
