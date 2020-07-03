@@ -62,7 +62,7 @@ func LoadRawBuildBucketResp(ctx context.Context, b *bbpb.Build, bb *result_flow.
 	setDefaultStructValues(prop)
 	op := prop.GetFields()
 	if rValue, ok := op["request"]; ok {
-		request, err := structPBToRequest(rValue)
+		request, err := structPBToCTPRequest(rValue)
 		if err != nil {
 			return nil, errors.Annotate(err, "failed to extract CTP request").Err()
 		}
@@ -71,11 +71,11 @@ func LoadRawBuildBucketResp(ctx context.Context, b *bbpb.Build, bb *result_flow.
 		}
 	}
 	if raw, ok := op["requests"]; ok {
-		if c.reqs, err = structPBToRequests(raw); err != nil {
+		if c.reqs, err = structPBToCTPRequests(raw); err != nil {
 			return nil, errors.Annotate(err, "failed to extract CTP requests").Err()
 		}
 	}
-	v, ok := getCTPResponseValue(b)
+	v, ok := getStructPBValue(b, "compressed_responses")
 	if !ok {
 		logging.Infof(ctx, "Build has no output properties yet, %d", b.GetId())
 		return c, nil
@@ -158,12 +158,14 @@ func (c *ctpBuild) getTimeline() *analytics.Timeline {
 	}
 }
 
-// TODO(linxinan): Original code is at "infra/cmd/skylab/internal/bb/bb.go". Consider
-// moving them to shared libs.
 func extractCTPBuildResponses(rs *structpb.Value) (map[string]*steps.ExecuteResponse, error) {
 	if b64 := rs.GetStringValue(); b64 != "" {
-		responses, err := compressedPBToExecuteResponses(b64)
+		responsesPB, err := compressedStructPBToPB(b64, &steps.ExecuteResponses{})
 		if err != nil {
+			return nil, errors.Annotate(err, "extractBuildData").Err()
+		}
+		responses, ok := responsesPB.(*steps.ExecuteResponses)
+		if !ok {
 			return nil, errors.Annotate(err, "extractBuildData").Err()
 		}
 		return responses.TaggedResponses, nil
@@ -171,42 +173,52 @@ func extractCTPBuildResponses(rs *structpb.Value) (map[string]*steps.ExecuteResp
 	return nil, fmt.Errorf("Failed to find response field")
 }
 
-func getCTPResponseValue(b *bbpb.Build) (*structpb.Value, bool) {
-	op := b.GetOutput().GetProperties().GetFields()
-	if op == nil {
-		return nil, false
-	}
-	v, ok := op["compressed_responses"]
-	return v, ok
-}
-
-func structPBToRequest(from *structpb.Value) (*test_platform.Request, error) {
-	m := jsonpb.Marshaler{}
-	json, err := m.MarshalToString(from)
-	if err != nil {
-		return nil, errors.Annotate(err, "structPBToExecuteRequest").Err()
-	}
-	request := &test_platform.Request{}
-	if err := jsonpb.UnmarshalString(json, request); err != nil {
-		return nil, errors.Annotate(err, "structPBToExecuteRequest").Err()
-	}
-	return request, nil
-}
-
-func structPBToRequests(from *structpb.Value) (map[string]*test_platform.Request, error) {
+func structPBToCTPRequests(from *structpb.Value) (map[string]*test_platform.Request, error) {
 	requests := make(map[string]*test_platform.Request)
 	m, err := structPBStructToMap(from)
 	if err != nil {
 		return nil, errors.Annotate(err, "struct PB to requests").Err()
 	}
 	for k, v := range m {
-		r, err := structPBToRequest(v)
-		if err != nil {
-			return nil, errors.Annotate(err, "struct PB to requests").Err()
+		if requests[k], err = structPBToCTPRequest(v); err != nil {
+			return nil, err
 		}
-		requests[k] = r
 	}
 	return requests, nil
+}
+
+func structPBToCTPRequest(from *structpb.Value) (*test_platform.Request, error) {
+	res, err := structPBToPB(from, &test_platform.Request{})
+	if err != nil {
+		return nil, errors.Annotate(err, "struct PB to CTP request").Err()
+	}
+	request, ok := res.(*test_platform.Request)
+	if !ok {
+		return nil, errors.Annotate(err, "struct PB to CTP requests").Err()
+	}
+	return request, nil
+}
+
+// TODO(lxn@): Below functions are PB neutral, and will be moved to common.go in the next CL.
+func getStructPBValue(b *bbpb.Build, field string) (*structpb.Value, bool) {
+	op := b.GetOutput().GetProperties().GetFields()
+	if op == nil {
+		return nil, false
+	}
+	v, ok := op[field]
+	return v, ok
+}
+
+func structPBToPB(from *structpb.Value, to proto.Message) (proto.Message, error) {
+	m := jsonpb.Marshaler{}
+	json, err := m.MarshalToString(from)
+	if err != nil {
+		return nil, errors.Annotate(err, "structPBToExecuteRequest").Err()
+	}
+	if err := jsonpb.UnmarshalString(json, to); err != nil {
+		return nil, errors.Annotate(err, "structPBToExecuteRequest").Err()
+	}
+	return to, nil
 }
 
 func structPBStructToMap(from *structpb.Value) (map[string]*structpb.Value, error) {
@@ -221,35 +233,27 @@ func structPBStructToMap(from *structpb.Value) (map[string]*structpb.Value, erro
 	}
 }
 
-func compressedPBToExecuteResponses(from string) (*steps.ExecuteResponses, error) {
+func compressedStructPBToPB(from string, to proto.Message) (proto.Message, error) {
+	var err error
 	if from == "" {
 		return nil, nil
 	}
 	bs, err := base64.StdEncoding.DecodeString(from)
 	if err != nil {
-		return nil, errors.Annotate(err, "compressedPBToExecuteResponses").Err()
+		return nil, errors.Annotate(err, "compressedStructPBToPB").Err()
 	}
 	reader, err := zlib.NewReader(bytes.NewReader(bs))
 	if err != nil {
-		return nil, errors.Annotate(err, "compressedPBToExecuteResponses").Err()
+		return nil, errors.Annotate(err, "compressedStructPBToPB").Err()
 	}
 	bs, err = ioutil.ReadAll(reader)
 	if err != nil {
-		return nil, errors.Annotate(err, "compressedPBToExecuteResponses").Err()
+		return nil, errors.Annotate(err, "compressedStructPBToPB").Err()
 	}
-	resp, err := binPBToExecuteResponses(bs)
-	if err != nil {
-		return nil, errors.Annotate(err, "compressedPBToExecuteResponses").Err()
+	if err := proto.Unmarshal(bs, to); err != nil {
+		return nil, errors.Annotate(err, "compressedStructPBToPB").Err()
 	}
-	return resp, nil
-}
-
-func binPBToExecuteResponses(from []byte) (*steps.ExecuteResponses, error) {
-	response := &steps.ExecuteResponses{}
-	if err := proto.Unmarshal(from, response); err != nil {
-		return nil, errors.Annotate(err, "binPBToExecuteResponses").Err()
-	}
-	return response, nil
+	return to, nil
 }
 
 // setDefaultStructValues defaults nil or empty values inside the given
