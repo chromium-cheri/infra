@@ -22,6 +22,30 @@
       "revId": "c9f927f63841145c8a06d029d015eaa884e6aca3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "605eaa90_6be4d74d",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-03T22:04:49Z",
+      "side": 1,
+      "message": "Not sure what the logic needs to be. Will leave it as it is.",
+      "parentUuid": "bb357855_a8269a94",
+      "range": {
+        "startLine": 138,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 2
+      },
+      "revId": "c9f927f63841145c8a06d029d015eaa884e6aca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
