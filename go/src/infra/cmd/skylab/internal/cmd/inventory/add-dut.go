@@ -16,10 +16,10 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/grpc/prpc"
 
-	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	skycmdlib "infra/cmd/skylab/internal/cmd/cmdlib"
+	"infra/cmd/skylab/internal/cmd/utils"
+	inv "infra/cmd/skylab/internal/inventory"
 	"infra/cmd/skylab/internal/site"
 	"infra/cmd/skylab/internal/userinput"
 	"infra/cmdsupport/cmdlib"
@@ -100,18 +100,6 @@ func (c *addDutRun) innerRun(a subcommands.Application, args []string, env subco
 		return cmdlib.NewUsageError(c.Flags, "unexpected positional args: %s", args)
 	}
 
-	ctx := cli.GetContext(a, c, env)
-	hc, err := cmdlib.NewHTTPClient(ctx, &c.authFlags)
-	if err != nil {
-		return err
-	}
-	e := c.envFlags.Env()
-	ic := fleet.NewInventoryPRPCClient(&prpc.Client{
-		C:       hc,
-		Host:    e.AdminService,
-		Options: site.DefaultPRPCOptions,
-	})
-
 	if c.mcsv {
 		specs, err = userinput.GetMCSVSpecs(c.newSpecsFile)
 		if err != nil {
@@ -134,20 +122,46 @@ func (c *addDutRun) innerRun(a subcommands.Application, args []string, env subco
 		setIgnoredID(spec)
 	}
 
-	deploymentID, err := c.triggerDeploy(ctx, ic, specs)
+	ctx := cli.GetContext(a, c, env)
+	hc, err := cmdlib.NewHTTPClient(ctx, &c.authFlags)
 	if err != nil {
 		return err
 	}
-	ds, err := ic.GetDeploymentStatus(ctx, &fleet.GetDeploymentStatusRequest{DeploymentId: deploymentID})
+	icV2 := inv.NewInventoryClient(hc, c.envFlags.Env())
+	creator, err := utils.NewTaskCreator(ctx, &c.authFlags, c.envFlags)
 	if err != nil {
 		return err
 	}
-	if err := printDeploymentStatus(a.GetOut(), deploymentID, ds); err != nil {
+	passed, failed, err := c.triggerDeploy(ctx, icV2, specs, creator)
+	if err != nil {
 		return err
 	}
-
-	if c.tail {
-		return tailDeployment(ctx, a.GetOut(), ic, deploymentID, ds)
+	if len(passed) > 0 {
+		fmt.Fprintf(a.GetOut(), "Deploy task URL:\t%s\n", creator.SessionTasksURL())
+	}
+	if len(failed) > 0 {
+		fmt.Fprintf(a.GetOut(), "Deployment failures:\n")
+		swarmingFailedHosts := make([]*dutFailureInfo, 0)
+		inventoryFailedHosts := make([]*dutFailureInfo, 0)
+		for _, f := range failed {
+			if utils.IsSwarmingTaskErr(f.err) {
+				swarmingFailedHosts = append(swarmingFailedHosts, f)
+			} else {
+				inventoryFailedHosts = append(inventoryFailedHosts, f)
+			}
+		}
+		if len(swarmingFailedHosts) > 0 {
+			fmt.Fprintf(a.GetOut(), "DUTs added to the inventory but failed to kick off deployment swarming:\n")
+			for _, h := range swarmingFailedHosts {
+				fmt.Fprintf(a.GetOut(), "%s: %s\n", h.hostname, h.err.Error())
+			}
+		}
+		if len(inventoryFailedHosts) > 0 {
+			fmt.Fprintf(a.GetOut(), "DUTs failed to be added to the inventory:\n")
+			for _, h := range inventoryFailedHosts {
+				fmt.Fprintf(a.GetOut(), "%s: %s\n", h.hostname, h.err.Error())
+			}
+		}
 	}
 	return nil
 }
@@ -214,31 +228,43 @@ func serializeMany(specs []*inventory.DeviceUnderTest) ([][]byte, error) {
 	return out, nil
 }
 
-// triggerDeploy kicks off a DeployDut attempt via crosskylabadmin.
-//
-// This function returns the deployment task ID for the attempt.
-func (c *addDutRun) triggerDeploy(ctx context.Context, ic fleet.InventoryClient, specs []*inventory.DeviceUnderTest) (string, error) {
-	serialized, err := serializeMany(specs)
-	if err != nil {
-		return "", errors.Annotate(err, "trigger deploy").Err()
+type dutFailureInfo struct {
+	hostname string
+	err      error
+}
+
+// triggerDeploy updates inventory changes and kick off deployment swarming tasks for successfully added DUTs.
+func (c *addDutRun) triggerDeploy(ctx context.Context, ic inv.Client, newDUTs []*inventory.DeviceUnderTest, creator *utils.TaskCreator) ([]string, []*dutFailureInfo, error) {
+	newSpecs := make([]*inventory.CommonDeviceSpecs, len(newDUTs))
+	for i, d := range newDUTs {
+		newSpecs[i] = d.GetCommon()
 	}
 
-	resp, err := ic.DeployDut(ctx, &fleet.DeployDutRequest{
-		NewSpecs: serialized,
-		Actions: &fleet.DutDeploymentActions{
-			StageImageToUsb:          c.stageImageToUsb(),
-			InstallFirmware:          !c.skipInstallFirmware,
-			InstallTestImage:         !c.skipInstallOS,
-			RunPreDeployVerification: true,
-		},
-		Options: &fleet.DutDeploymentOptions{
-			AssignServoPortIfMissing: !c.skipServoPortAssignment,
-		},
-	})
+	resp, err := ic.AddDUTs(ctx, newSpecs, c.skipServoPortAssignment)
 	if err != nil {
-		return "", errors.Annotate(err, "trigger deploy").Err()
+		return nil, nil, errors.Annotate(err, "add DUTs to inventory").Err()
 	}
-	return resp.GetDeploymentId(), nil
+
+	failed := make([]*dutFailureInfo, 0, len(newDUTs))
+	passed := make([]string, 0, len(newDUTs))
+	for _, f := range resp.GetFailedDevices() {
+		failed = append(failed, &dutFailureInfo{
+			hostname: f.GetHostname(),
+			err:      errors.New(f.GetErrorMsg()),
+		})
+	}
+	for _, pd := range resp.GetPassedDevices() {
+		_, err := creator.DeployTask(ctx, pd.GetId(), c.deployActions())
+		if err != nil {
+			failed = append(failed, &dutFailureInfo{
+				hostname: pd.GetHostname(),
+				err:      err,
+			})
+		} else {
+			passed = append(passed, pd.GetHostname())
+		}
+	}
+	return passed, failed, nil
 }
 
 func (c *addDutRun) stageImageToUsb() bool {
@@ -246,6 +272,23 @@ func (c *addDutRun) stageImageToUsb() bool {
 		return false
 	}
 	return !c.skipImageDownload
+}
+
+func (c *addDutRun) deployActions() string {
+	s := make([]string, 0, 5)
+	if c.stageImageToUsb() {
+		s = append(s, "stage-usb")
+	}
+	if !c.skipInstallOS {
+		s = append(s, "install-test-image")
+		s = append(s, "update-label")
+	}
+	if !c.skipInstallFirmware {
+		s = append(s, "install-firmware")
+		s = append(s, "verify-recovery-mode")
+	}
+	s = append(s, "run-pre-deploy-verification")
+	return strings.Join(s, ",")
 }
 
 func ensureNoPlaceholderValues(specs *inventory.DeviceUnderTest) error {

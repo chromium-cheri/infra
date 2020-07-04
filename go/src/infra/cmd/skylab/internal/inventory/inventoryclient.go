@@ -14,6 +14,7 @@ import (
 	"strings"
 	"time"
 
+	"go.chromium.org/chromiumos/infra/proto/go/device"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry"
@@ -39,6 +40,7 @@ type Client interface {
 	FilterDUTHostnames(context.Context, []string) ([]string, error)
 	UpdateLabstations(context.Context, string, string) (*invV2Api.UpdateLabstationsResponse, error)
 	UpdateDUT(context.Context, *inventory.CommonDeviceSpecs) error
+	AddDUTs(context.Context, []*inventory.CommonDeviceSpecs, bool) (*invV2Api.AddCrosDevicesResponse, error)
 }
 
 type inventoryClientV2 struct {
@@ -54,6 +56,56 @@ func NewInventoryClient(hc *http.Client, env site.Environment) Client {
 			Options: site.DefaultPRPCOptions,
 		}),
 	}
+}
+
+func (client *inventoryClientV2) AddDUTs(ctx context.Context, newSpecs []*inventory.CommonDeviceSpecs, skipServoPortAssignment bool) (*invV2Api.AddCrosDevicesResponse, error) {
+	// Verify device config's existence
+	devCfgIds := make([]*device.ConfigId, 0, len(newSpecs))
+	for _, d := range newSpecs {
+		devConfigID := &device.ConfigId{
+			PlatformId: &device.PlatformId{
+				Value: d.GetLabels().GetBoard(),
+			},
+			ModelId: &device.ModelId{
+				Value: d.GetLabels().GetModel(),
+			},
+		}
+		devCfgIds = append(devCfgIds, devConfigID)
+	}
+	resp, err := client.ic.DeviceConfigsExists(ctx, &invV2Api.DeviceConfigsExistsRequest{
+		ConfigIds: devCfgIds,
+	})
+	if err != nil {
+		return nil, errors.Annotate(err, "check device config existence").Err()
+	}
+	exists := resp.GetExists()
+	for i := range devCfgIds {
+		if !exists[int32(i)] {
+			return nil, errors.Annotate(err, fmt.Sprintf("device config not found for %s", devCfgIds[i].String())).Err()
+		}
+	}
+
+	// Copy from https://chromium.git.corp.google.com/infra/infra/+/d0b7fa7d180b2fa273ddd93cf6e6183b65c3b32a/go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/clientv2.go#56
+	devicesToAdd, labstations, _, err := invV2Api.ImportFromV1DutSpecs(newSpecs)
+	if err != nil {
+		return nil, errors.Annotate(err, "import DUT specs").Err()
+	}
+	if len(devicesToAdd) == 0 {
+		devicesToAdd = labstations
+	}
+	var rsp *invV2Api.AddCrosDevicesResponse
+	f := func() error {
+		rsp, err = client.ic.AddCrosDevices(ctx, &invV2Api.AddCrosDevicesRequest{
+			Devices:       devicesToAdd,
+			PickServoPort: !skipServoPortAssignment,
+		})
+		return err
+	}
+	err = retry.Retry(ctx, transientErrorRetries(), f, retry.LogCallback(ctx, "AddDuts (v2)"))
+	if err != nil {
+		return nil, errors.Annotate(err, "add cros devices").Err()
+	}
+	return rsp, nil
 }
 
 func (client *inventoryClientV2) UpdateDUT(ctx context.Context, newSpecs *inventory.CommonDeviceSpecs) error {
