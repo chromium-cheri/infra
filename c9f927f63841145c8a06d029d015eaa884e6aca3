@@ -46,6 +46,30 @@
       "revId": "c9f927f63841145c8a06d029d015eaa884e6aca3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "204cb058_12036547",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-07-04T06:26:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "605eaa90_6be4d74d",
+      "range": {
+        "startLine": 138,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 2
+      },
+      "revId": "c9f927f63841145c8a06d029d015eaa884e6aca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
