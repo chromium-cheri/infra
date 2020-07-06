@@ -33,6 +33,24 @@
       "revId": "5b26f5e88f9a0d90a3c17fc265b277c8071dc0d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9310968_3449375f",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/asset.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-06T22:58:47Z",
+      "side": 1,
+      "message": "Removed  assets proto and used machine instead",
+      "parentUuid": "9960f706_91639db7",
+      "revId": "5b26f5e88f9a0d90a3c17fc265b277c8071dc0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
