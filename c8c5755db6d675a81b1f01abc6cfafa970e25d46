@@ -1,0 +1,273 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d00f0d9_9b7e0810",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-06T16:08:13Z",
+      "side": 1,
+      "message": "Hmm, for some reason this isn\u0027t autolinking in the CL description? Does either adding a space after \"Bug:\" or making \"Monorail\" lowercase help?",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d00f941e_c12ce039",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-06T16:08:13Z",
+      "side": 1,
+      "message": "Great progress! :D I left some initial comments with some thoughts - high level suggestion is that we should probably deploy a demo of this to monorail-dev to make sure the Redis import works on App Engine as well as locally. \n\nI\u0027m also curious to hear if you tried testing out this code locally (or on dev) with redis_enabled \u003d True to verify that the functionality works. ",
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2638ef92_919b594f",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-06T16:08:13Z",
+      "side": 1,
+      "message": "We should test deploying this change on monorail-dev as well, to make sure this import works on a live App Engine server in addition to locally.",
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91431683_7006e1d4",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-06T16:08:13Z",
+      "side": 1,
+      "message": "Nice! I like that this design will allow us to incrementally replace uses of Memcache with Redis. \n\nSince uses of Memcache seem split among several different instances of AbstractTwoLevelCache ( https://source.chromium.org/search?q\u003dAbstractTwoLevelCache\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra ), we could probably pick one smaller use case to start, to test that there are no issues with moving Memcache to Redis.",
+      "range": {
+        "startLine": 197,
+        "startChar": 6,
+        "endLine": 197,
+        "endChar": 24
+      },
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77e1d4f1_e7bdc5b4",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-06T16:08:13Z",
+      "side": 1,
+      "message": "I\u0027m not quite familiar enough yet with Redis\u0027 API to know if this is a problem, but are there any possible concerns with having multiple instances of Redis clients around? ie: if multiple instances of AbstractTwoLevelCache were created in different sections of the codebase, would it be a problem that each one would have its own Redis client instance?",
+      "range": {
+        "startLine": 205,
+        "startChar": 6,
+        "endLine": 205,
+        "endChar": 30
+      },
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4440e50_6acbd793",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-06T16:08:13Z",
+      "side": 1,
+      "message": "For newer Python code, we\u0027re adding comments with type annotations. ie: Here\u0027s an example: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/api/v3/converters.py;l\u003d37\n\nWhile the older code is not very commented, we want to add comments going forward, so newer code is better. :)",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 23
+      },
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24bb15f2_c59cdd38",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-06T16:08:13Z",
+      "side": 1,
+      "message": "Where does this timeout come from?",
+      "range": {
+        "startLine": 215,
+        "startChar": 25,
+        "endLine": 215,
+        "endChar": 37
+      },
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83cdc6e8_0bced21d",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-06T16:08:13Z",
+      "side": 1,
+      "message": "I\u0027m not sure about having this function disable Redis when a connection fails - while it provides a failsafe, it also seems like that design could lead to an error in connecting Redis being unnoticed for a long time, because the server would default to Memcache. \n\nkweng@/dtu@, WDYT?",
+      "range": {
+        "startLine": 215,
+        "startChar": 2,
+        "endLine": 215,
+        "endChar": 39
+      },
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e537699_930f4651",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-06T16:08:13Z",
+      "side": 1,
+      "message": "Nit: settings.py",
+      "range": {
+        "startLine": 220,
+        "startChar": 57,
+        "endLine": 220,
+        "endChar": 64
+      },
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68db86cd_7ecde684",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-06T16:08:13Z",
+      "side": 1,
+      "message": "nit: lowercase c?",
+      "range": {
+        "startLine": 228,
+        "startChar": 17,
+        "endLine": 228,
+        "endChar": 18
+      },
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3faedef7_0025cd98",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-06T16:08:13Z",
+      "side": 1,
+      "message": "When do we expect _DisableRedis() to be called? It seems to be a private method that\u0027s not internally referenced within this class.",
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2614ba65_f1ff0d8e",
+        "filename": "appengine/monorail/services/test/caches_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-06T16:08:13Z",
+      "side": 1,
+      "message": "Should we test _EnableRedis and _DisableRedis as well? Since Memcache didn\u0027t require additional logic to establish a connection, this functionality is new.",
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "366989ad_4f1d711b",
+        "filename": "appengine/monorail/services/test/caches_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-06T16:08:13Z",
+      "side": 1,
+      "message": "It\u0027d be better to test both the redis_enabled \u003d true and redis_enabled \u003d false cases separately than to have a branching statement in a test. \n\nie: with this current structure, only one of these two asserts can be checked at a given time, which means we could miss testing either the case when Redis is enabled or disabled.",
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
