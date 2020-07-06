@@ -305,6 +305,30 @@
     },
     {
       "key": {
+        "uuid": "96c4422f_2fcbd938",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-06T19:53:16Z",
+      "side": 1,
+      "message": "Whether we enable redis should be in settings.py or some run-time command-line flag (which we don\u0027t support). The client should be initiated once per app instead of once per cache.",
+      "parentUuid": "83cdc6e8_0bced21d",
+      "range": {
+        "startLine": 215,
+        "startChar": 2,
+        "endLine": 215,
+        "endChar": 39
+      },
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e537699_930f4651",
         "filename": "appengine/monorail/services/caches.py",
         "patchSetId": 3
@@ -349,6 +373,29 @@
       "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "507e5696_4c16e660",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-06T19:53:16Z",
+      "side": 1,
+      "message": "Instantiating the client should be once per application, similar to the mysql client  in sql.py, though redis does not need to worry about connection pools unlike our mysql clients",
+      "range": {
+        "startLine": 222,
+        "startChar": 6,
+        "endLine": 222,
+        "endChar": 23
+      },
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -431,6 +478,52 @@
       "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2058a6de_b1898831",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-06T19:53:16Z",
+      "side": 1,
+      "message": "Could you please point to the documentation that says mget returns equal number of elements as input and that it also returns None instead of an empty string?",
+      "range": {
+        "startLine": 342,
+        "startChar": 9,
+        "endLine": 342,
+        "endChar": 25
+      },
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77429f8d_cdee144f",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-06T19:53:16Z",
+      "side": 1,
+      "message": "Prefer not single letter variables",
+      "range": {
+        "startLine": 388,
+        "startChar": 56,
+        "endLine": 388,
+        "endChar": 57
+      },
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
