@@ -16,6 +16,24 @@
       "revId": "722ef04edf3ca59969bde4c6c3b86f28c9613a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa520991_7d390fcb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-06T10:34:48Z",
+      "side": 1,
+      "message": "the code is written based on V1, so I believe it\u0027s not used by drone queen or any person. Inventory provides a list of DUTs to drone queen via a cron job.",
+      "parentUuid": "ae431202_0bcbc0ad",
+      "revId": "722ef04edf3ca59969bde4c6c3b86f28c9613a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
