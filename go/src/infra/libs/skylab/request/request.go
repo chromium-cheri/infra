@@ -51,6 +51,7 @@ type Args struct {
 	Timeout           time.Duration
 	Priority          int64
 	ParentTaskID      string
+	ParentRequestUID  string
 	//Pubsub Topic for status updates on the tests run for the request
 	StatusTopic string
 	// Test describes the test to be run.
@@ -91,7 +92,7 @@ func (a *Args) NewBBRequest(b *buildbucket_pb.BuilderID) (*buildbucket_pb.Schedu
 		Swarming: &buildbucket_pb.ScheduleBuildRequest_Swarming{
 			ParentRunId: a.ParentTaskID,
 		},
-		Notify: newNotificationConfig(a.StatusTopic),
+		Notify: newNotificationConfig(a.StatusTopic, []byte(a.ParentRequestUID)),
 	}, nil
 }
 
@@ -206,7 +207,7 @@ func requestToStructPB(from *skylab_test_runner.Request) (*structpb.Value, error
 }
 
 // newNotificationConfig constructs a valid NotificationConfig.
-func newNotificationConfig(topic string) *buildbucket_pb.NotificationConfig {
+func newNotificationConfig(topic string, payload []byte) *buildbucket_pb.NotificationConfig {
 	if topic == "" {
 		// BB will crash if it encounters a non-nil NotificationConfig with an
 		// empty PubsubTopic.
@@ -214,6 +215,7 @@ func newNotificationConfig(topic string) *buildbucket_pb.NotificationConfig {
 	}
 	return &buildbucket_pb.NotificationConfig{
 		PubsubTopic: topic,
+		UserData:    payload,
 	}
 }
 
