@@ -16,6 +16,167 @@
       "revId": "43528fb26bd55db7c07668596057706b1207579d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "041d253c_695a350b",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-06T20:02:07Z",
+      "side": 1,
+      "message": "use_redis",
+      "range": {
+        "startLine": 197,
+        "startChar": 6,
+        "endLine": 197,
+        "endChar": 18
+      },
+      "revId": "43528fb26bd55db7c07668596057706b1207579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "808ce34d_b494c83d",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-06T20:02:07Z",
+      "side": 1,
+      "message": "I don\u0027t believe ping() returns anything.",
+      "range": {
+        "startLine": 212,
+        "startChar": 31,
+        "endLine": 212,
+        "endChar": 35
+      },
+      "revId": "43528fb26bd55db7c07668596057706b1207579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fee73660_770060a1",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-06T20:02:07Z",
+      "side": 1,
+      "message": "Avoid line numbers, as settings.py can change.",
+      "range": {
+        "startLine": 223,
+        "startChar": 69,
+        "endLine": 223,
+        "endChar": 72
+      },
+      "revId": "43528fb26bd55db7c07668596057706b1207579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02fb5f63_fba36e4f",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-06T20:02:07Z",
+      "side": 1,
+      "message": "Spelling errors",
+      "range": {
+        "startLine": 224,
+        "startChar": 12,
+        "endLine": 224,
+        "endChar": 43
+      },
+      "revId": "43528fb26bd55db7c07668596057706b1207579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7f54e59_483fb1c5",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-06T20:02:07Z",
+      "side": 1,
+      "message": "I haven\u0027t seen this pattern before where you connect to the redis instance and ping it in code to make sure it\u0027s actually connected.\nI would remove this section.",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 34
+      },
+      "revId": "43528fb26bd55db7c07668596057706b1207579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "028fcf62_ea90301b",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-06T20:02:07Z",
+      "side": 1,
+      "message": "In a previous comment I recommended to rename this to use_redis. That\u0027s what this variable is really doing, telling the code to use redis instead of memcache",
+      "range": {
+        "startLine": 249,
+        "startChar": 12,
+        "endLine": 249,
+        "endChar": 25
+      },
+      "revId": "43528fb26bd55db7c07668596057706b1207579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22df428b_de8cd6d0",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-06T20:02:07Z",
+      "side": 1,
+      "message": "Maybe we should rename this to cache_hits",
+      "range": {
+        "startLine": 296,
+        "startChar": 10,
+        "endLine": 296,
+        "endChar": 23
+      },
+      "revId": "43528fb26bd55db7c07668596057706b1207579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

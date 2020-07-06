@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37f4fe38_8e35e322",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-06T20:02:07Z",
+      "side": 0,
+      "message": "Perhaps ReadFromMemcache and _WriteToMemcache should be abstrated to ReadFromCache and WriteToCache, each actually calling ReadFrom/WriteTo Memcache/Redis",
+      "range": {
+        "startLine": 256,
+        "startChar": 13,
+        "endLine": 256,
+        "endChar": 29
+      },
+      "revId": "4e542db6c3a4f1660fee70bd15ec3d74635d1d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
