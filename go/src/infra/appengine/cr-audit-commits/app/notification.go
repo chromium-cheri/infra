@@ -196,7 +196,8 @@ func fileBugForViolation(ctx context.Context, cfg *RepoConfig, rc *RelevantCommi
 		}
 
 		if existingIssue == nil || !isValidIssue(existingIssue, sa, cfg) {
-			issueID, err = postIssue(ctx, cfg, summary, resultText(cfg, rc, false), cs, components, labels)
+			labelsWithOS = append(labels, "OS-Windows", "OS-Mac", "OS-Linux", "OS-Android", "OS-iOS", "OS-Chrome")
+			issueID, err = postIssue(ctx, cfg, summary, resultText(cfg, rc, false), cs, components, labelsWithOs)
 			if err != nil {
 				return "", err
 			}
