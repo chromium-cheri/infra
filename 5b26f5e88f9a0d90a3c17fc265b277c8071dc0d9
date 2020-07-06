@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df5cd122_ca71bcfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-06T21:05:35Z",
+      "side": 1,
+      "message": "Adding the asset info proto to UFS to enable migrating the data from inventory v2",
+      "revId": "5b26f5e88f9a0d90a3c17fc265b277c8071dc0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

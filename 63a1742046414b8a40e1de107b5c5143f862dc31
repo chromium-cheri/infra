@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "797ffb62_ba070a0a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/assetinfo.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-06T21:05:35Z",
+      "side": 1,
+      "message": "\u003e \"Refrence\" is a possible misspelling of \"Reference\".\n\nPlease fix.",
+      "parentUuid": "dbb8bf4b_84b2ddf6",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "63a1742046414b8a40e1de107b5c5143f862dc31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
