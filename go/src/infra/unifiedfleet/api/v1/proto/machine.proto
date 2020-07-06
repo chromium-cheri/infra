@@ -11,6 +11,7 @@ option go_package = "infra/unifiedfleet/api/v1/proto;ufspb";
 import "google/protobuf/timestamp.proto";
 import "go.chromium.org/luci/grpc/proto/google/api/resource.proto";
 import "go.chromium.org/luci/grpc/proto/google/api/field_behavior.proto";
+import "infra/unifiedfleet/api/v1/proto/assetinfo.proto";
 import "infra/unifiedfleet/api/v1/proto/location.proto";
 import "infra/unifiedfleet/api/v1/proto/peripherals.proto";
 
@@ -44,6 +45,9 @@ message Machine {
         (google.api.field_behavior) = OUTPUT_ONLY];
     // Record the ACL info of the machine
     string realm = 7;
+
+    // Info about the asset as recorded by HaRT
+    AssetInfo info = 8;
 }
 
 // ChromeBrowserMachine refers to bare metal servers in Chrome Browser lab
