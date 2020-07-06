@@ -16,6 +16,24 @@
       "revId": "8d76c71cc32341ea7e6ef1a635d7d90bb6eae5b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8375bc2f_2d364265",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-06T20:14:51Z",
+      "side": 1,
+      "message": "The intent of this CL is to refactor filter rule application from the svc layer to the work_env layer. That also means moving the issue proto construction from the svc layer to the work_env layer.\n\nReally, it\u0027s copy-pasting https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/services/issue_svc.py;l\u003d701-756?q\u003dissue_svc.py\u0026ss\u003dchromium%2Finfra%2Finfra into work_env\u0027s CreateIssue.\n\nThis move only impacts work_env.CreateIssue, as no other code (non-test) calls issue_svc\u0027s CreateIssue method.\n\nSo why are there so many test file changes? A lot of our tests create issue by directly calling the fake\u0027s IssueService.CreateIssue().",
+      "parentUuid": "598cf0eb_2df0b199",
+      "revId": "8d76c71cc32341ea7e6ef1a635d7d90bb6eae5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
