@@ -16,6 +16,23 @@
       "revId": "5b26f5e88f9a0d90a3c17fc265b277c8071dc0d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9960f706_91639db7",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/asset.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-06T22:29:03Z",
+      "side": 1,
+      "message": "Generally it\u0027s already defined https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/api/v1/proto/machine.proto;l\u003d19?q\u003dmachine.proto\u0026sq\u003dpackage:%5Echromium_infra$\n\nyou can add any missing fields there",
+      "revId": "5b26f5e88f9a0d90a3c17fc265b277c8071dc0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
