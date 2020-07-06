@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ea62382_4adbb5a1",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-07-06T20:24:01Z",
+      "side": 1,
+      "message": "Please add this as structured data that can be extended, e.g. as JSON:\n\n  {\n    \"parent_task_uid\": a.ParentRequestUID,\n  }\n\nDirectly setting the payload to be the request UID makes it impossible to safely make any changes to the payload.\n\nConsider the situation where you want to migrate to a different kind of UID (say also include the buildbucket service name in the UID). You may need to migrate clients incrementally, and want both versions to exist for a while in the payload.\n\nOr, you may want to include some other data in the future.\n\n\nChosing a JSON payload makes the implementation easy for now, but allows for a more structured explicit data format that is convertible to JSON (Say json encoded protobuf) in the future.",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 218,
+        "endChar": 23
+      },
+      "revId": "afdf48e801425566799c6bcb21e6fe41108ea342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
