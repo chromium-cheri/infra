@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "600ee2c7_c64746ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-06T21:05:01Z",
+      "side": 1,
+      "message": "New patterns established by this CL,\n\n1)work_env Assert methods should still be responsible to raising the permission exceptions, so we expect any AssertFoos() that calls AssertFoo() to try-catch exceptions from AssertFoo().\n2)We need to be more specific in our AssertFoo exception messages. \n  e.g. \"user cannot modify this field\" -\u003e \"user cannot modify field \u0027chicken\u0027\" so that they can make sense in aggregated error messages.",
+      "revId": "ddbea7ee2bf6c4c61c4c37f61d683432baac86dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
