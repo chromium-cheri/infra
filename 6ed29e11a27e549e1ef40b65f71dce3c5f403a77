@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd88ec02_c95350df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000986
+      },
+      "writtenOn": "2020-07-06T18:42:46Z",
+      "side": 1,
+      "message": "Does swarming support tasks longer than 1 days / ~18 hours now?\nThis CL pretty much undid this bug\nhttps://bugs.chromium.org/p/chromium/issues/detail?id\u003d1057262#c2",
+      "revId": "6ed29e11a27e549e1ef40b65f71dce3c5f403a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
