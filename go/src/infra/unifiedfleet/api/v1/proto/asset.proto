@@ -9,10 +9,12 @@ package unifiedfleet.api.v1.proto;
 option go_package = "infra/unifiedfleet/api/v1/proto;ufspb";
 
 import "infra/unifiedfleet/api/v1/proto/location.proto";
+import "infra/unifiedfleet/api/v1/proto/assetinfo.proto";
 
 // Next Tag: 3
-message ChopsAsset {
+message Asset {
   // Asset's state and location
   string id = 1;
   Location location = 2;
+  AssetInfo info = 3;
 }
