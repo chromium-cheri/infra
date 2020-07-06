@@ -1,0 +1,60 @@
+// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Copied from https://source.corp.google.com/piper///depot/google3/java/com/google/chrome/crosbuilds/backend/hartapi/proto/pubsub/assetinfo/assetinfo.proto
+syntax = "proto3";
+
+package unifiedfleet.api.v1.proto;
+
+option go_package = "infra/unifiedfleet/api/v1/proto;ufspb";
+
+// Asset info stores information on the asset as recorded by HaRT
+message AssetInfo {
+  // Every trackable asset is referenced by asset_tag. This can be found on a
+  // barcode pasted on the asset.
+  string asset_tag = 1;
+
+  // Serial number of the asset.
+  string serial_number = 2;
+  // Cost center associated with the asset.
+  string cost_center = 3;
+  // Google code name for the asset. This is expected to correlate to model.
+  string google_code_name = 4;
+  // Model of the asset.
+  string model = 5;
+  // Build target for the asset. If one exists
+  string build_target = 6;
+  // Refrence board for the asset. If one exists
+  string reference_board = 7;
+  // Ethernet MAC address of the asset.
+  string ethernet_mac_address = 8;
+  string sku = 9;
+  // Phase of the asset if its a DUT.
+  string phase = 10;
+}
+
+message AssetInfoRequest {
+  // Required. Asset tag(s) to lookup.
+  repeated string asset_tags = 1;
+}
+
+message AssetInfoResponse {
+  // Indicator of whether the request call succeed or not.
+  RequestStatus request_status = 1;
+  // A list of asset info retrieved from Hart.
+  repeated AssetInfo assets = 2;
+  // A list of asset tags not found in Corporate Asset Management platform.
+  repeated string missing_asset_tags = 3;
+  // A list of asset tags whose part number not found in Hart.
+  repeated string failed_asset_tags = 4;
+}
+
+//TODO(anushruth): Use 0 as Undefined inline with https://google.aip.dev/126
+enum RequestStatus {
+  OK = 0;
+  INVALID_MESSAGE = 1;
+  SERVER_ERROR = 2;
+  NO_ASSET_TAG = 3;
+  NO_GPN = 4;
+}
