@@ -42,6 +42,57 @@
     },
     {
       "key": {
+        "uuid": "061f474b_81812a99",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-06T20:48:18Z",
+      "side": 1,
+      "message": "This is just a duplicate with a different name. What if we renamed memcache_prefix to key_prefix instead?",
+      "revId": "43528fb26bd55db7c07668596057706b1207579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f08d2d80_fbbe1053",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-06T20:48:18Z",
+      "side": 1,
+      "message": "nit: prefer enable_redis over redis_enabled\n\nAlso, static analysis generally likes it better if you always initialize fields in the constructor. So maybe _ConnectToRedis should return True/False if it succeeds/fails, and this could be `self.redis_enabled \u003d enable_redis and self._ConnectToRedis()`",
+      "revId": "43528fb26bd55db7c07668596057706b1207579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9653a18c_92e90246",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-06T20:48:18Z",
+      "side": 1,
+      "message": "nit: unused method. Delete?",
+      "revId": "43528fb26bd55db7c07668596057706b1207579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "808ce34d_b494c83d",
         "filename": "appengine/monorail/services/caches.py",
         "patchSetId": 4
@@ -59,6 +110,23 @@
         "endLine": 212,
         "endChar": 35
       },
+      "revId": "43528fb26bd55db7c07668596057706b1207579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f8e7c72_3770cc55",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-06T20:48:18Z",
+      "side": 1,
+      "message": "nit: go/python-style: prefer `if not settings.redis_host`",
       "revId": "43528fb26bd55db7c07668596057706b1207579d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -111,6 +179,40 @@
     },
     {
       "key": {
+        "uuid": "1bde7368_ba9a1eeb",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-06T20:48:18Z",
+      "side": 1,
+      "message": "Nit: for string continuations in Python, put the two strings back to back.\n`logging.info(\u0027abc\u0027 \u0027def\u0027 \u0027ghi\u0027)` is the same as `logging.info(\u0027abcdefghi\u0027)`",
+      "revId": "43528fb26bd55db7c07668596057706b1207579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c96786fb_8825f51e",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-06T20:48:18Z",
+      "side": 1,
+      "message": "Maybe we want to put this in a separate module/file so that we can re-use it in other places that don\u0027t use TwoLevelCache.",
+      "revId": "43528fb26bd55db7c07668596057706b1207579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7f54e59_483fb1c5",
         "filename": "appengine/monorail/services/caches.py",
         "patchSetId": 4
@@ -128,6 +230,23 @@
         "endLine": 234,
         "endChar": 34
       },
+      "revId": "43528fb26bd55db7c07668596057706b1207579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c31dff6c_ada4fd1e",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-06T20:48:18Z",
+      "side": 1,
+      "message": "nit: is there more information about the reason for the error, that the error message can give us in case we need to debug?",
       "revId": "43528fb26bd55db7c07668596057706b1207579d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -174,6 +293,74 @@
         "endLine": 296,
         "endChar": 23
       },
+      "revId": "43528fb26bd55db7c07668596057706b1207579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e9de026_27938531",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-06T20:48:18Z",
+      "side": 1,
+      "message": "Random broader thought: I looked at the RAM cache that\u0027s being used here and got into a rabbit hole.\n\nA RAM cache is local to the instance, so that means it will be stale if a different instance modifies the data. CacheManager addresses this using an \"Invalidate\" SQL table. \"When an item is modified, ... the key is written to the Invalidate table. On each incoming request, the job checks the Invalidate table for any entries added since the last time that it checked.\" This is a red flag to me; if it checks SQL for every retrieval, that undermines the point of having a RAM cache. It looks like in reality, it doesn\u0027t check the Invalidate table for every retrieval, but rather relies on MonorailServicer.Run() to batch-invalidate at the beginning of every request.",
+      "revId": "43528fb26bd55db7c07668596057706b1207579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5c67428_15a704b8",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-06T20:48:18Z",
+      "side": 1,
+      "message": "nit: prefer to separate these assignments to their own lines",
+      "revId": "43528fb26bd55db7c07668596057706b1207579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "494c49ce_39df8b8c",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-06T20:48:18Z",
+      "side": 1,
+      "message": "nit: Are all of these subclasses of RedisError? Is just catching RedisError enough?",
+      "revId": "43528fb26bd55db7c07668596057706b1207579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d3daf9a_760e1866",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-06T20:48:18Z",
+      "side": 1,
+      "message": "nit: `if not namespace`\nsuper minor nit: prefer the \"positive\" framing of the conditional (`if namespace`) unless you\u0027re using a guard clause.",
       "revId": "43528fb26bd55db7c07668596057706b1207579d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
