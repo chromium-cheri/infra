@@ -152,6 +152,9 @@ func inferPrejobVerdict(res *runner.Result) string {
 }
 
 func (c *testRunner) ToTestCaseResults(context.Context) []*analytics.TestCaseResult {
+	if c.res == nil {
+		return nil
+	}
 	var r []*analytics.TestCaseResult
 	for _, v := range c.res.GetAutotestResult().GetTestCases() {
 		r = append(r, &analytics.TestCaseResult{
