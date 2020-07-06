@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c79d155_7fd557ab",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/frontend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-06T17:16:12Z",
+      "side": 1,
+      "message": "Were you able to get the user-agent from incoming context? I had trouble getting it while implementing for shivas.",
+      "revId": "19c1b21387d668c58f0c03f84847f192780d6600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
