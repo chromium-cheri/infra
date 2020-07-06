@@ -34,6 +34,52 @@
       "revId": "8d76c71cc32341ea7e6ef1a635d7d90bb6eae5b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ace29f79_0d781668",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1762,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-06T20:35:24Z",
+      "side": 1,
+      "message": "please fix?",
+      "range": {
+        "startLine": 1757,
+        "startChar": 4,
+        "endLine": 1762,
+        "endChar": 56
+      },
+      "revId": "8d76c71cc32341ea7e6ef1a635d7d90bb6eae5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "842fbd57_2de9752d",
+        "filename": "appengine/monorail/tracker/test/issuebulkedit_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-06T20:35:24Z",
+      "side": 1,
+      "message": "AFAIK, I don\u0027t think it\u0027s required that \"services.issue.CreateIssue()\" is the one we call here to create a new issue in our fake services \"DB\". \n\nRather than creating a new norm of adding some _we_CreateIssue() in a bunch of test files I believe this is a good opportunity to bring these tests to consistency with the other pattern we already see in many places, which is:\n```\nissue_1 \u003d fake.MakeTestIssue(789, 1, \u0027summary\u0027, \u0027Available\u0027, 111)\nself.services.issue.TestAddIssue(issue_1)\n```",
+      "range": {
+        "startLine": 132,
+        "startChar": 25,
+        "endLine": 132,
+        "endChar": 45
+      },
+      "revId": "8d76c71cc32341ea7e6ef1a635d7d90bb6eae5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
