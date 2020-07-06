@@ -8,11 +8,26 @@ package unifiedfleet.api.v1.proto;
 
 option go_package = "infra/unifiedfleet/api/v1/proto;ufspb";
 
+import "google/protobuf/timestamp.proto";
 import "infra/unifiedfleet/api/v1/proto/location.proto";
+import "infra/unifiedfleet/api/v1/proto/assetinfo.proto";
+import "go.chromium.org/luci/grpc/proto/google/api/resource.proto";
+import "go.chromium.org/luci/grpc/proto/google/api/field_behavior.proto";
 
-// Next Tag: 3
-message ChopsAsset {
-  // Asset's state and location
-  string id = 1;
+// Asset is a generic record of all the trackable devices.
+message Asset {
+    option (google.api.resource) = {
+        type: "unified-fleet-system.appspot.com/Asset"
+        pattern: "assets/{asset}"
+    };
+  // Every trackable asset is referenced by id. This id (asset tag) is found
+  // on a barcode pasted on the asset.
+  string id = 1 [(google.api.field_behavior) = REQUIRED];
+  // Location details of the asset
   Location location = 2;
+  // More info on the asset. This is obtained from HaRT
+  AssetInfo info = 3;
+  // Last time this record was updated
+  google.protobuf.Timestamp update_time = 4 [
+        (google.api.field_behavior) = OUTPUT_ONLY];
 }
