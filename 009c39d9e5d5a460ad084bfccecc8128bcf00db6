@@ -53,6 +53,57 @@
     },
     {
       "key": {
+        "uuid": "7bb41f62_f84509f0",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-07T18:11:03Z",
+      "side": 1,
+      "message": "nit: missing colon",
+      "revId": "009c39d9e5d5a460ad084bfccecc8128bcf00db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12f802e5_a6f90844",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-07T18:11:03Z",
+      "side": 1,
+      "message": "nit: space between the sentences",
+      "revId": "009c39d9e5d5a460ad084bfccecc8128bcf00db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f6f2f24_08f1ac2b",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-07T18:11:03Z",
+      "side": 1,
+      "message": "Pull out these two lines to be after the if statement, since they\u0027re executed in both branches. (Also fixes the minor bug that it doesn\u0027t return True in the `else` branch.)",
+      "revId": "009c39d9e5d5a460ad084bfccecc8128bcf00db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3943c9fe_83ad2ac9",
         "filename": "appengine/monorail/services/caches.py",
         "patchSetId": 6
