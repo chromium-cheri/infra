@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "4845157f_087241ac",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/register.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-07T22:05:21Z",
+      "side": 1,
+      "message": "generally I think these peripherals shouldn\u0027t be registered/decommissioned separately ... they can be updated though",
+      "range": {
+        "startLine": 19,
+        "startChar": 52,
+        "endLine": 19,
+        "endChar": 75
+      },
+      "revId": "2119ddc31ab0dc701dca7fdad3ce892571f335dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba9f454c_857835a6",
         "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/register.go",
         "patchSetId": 1
@@ -35,6 +58,29 @@
         "startChar": 0,
         "endLine": 20,
         "endChar": 62
+      },
+      "revId": "2119ddc31ab0dc701dca7fdad3ce892571f335dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9aa557c_9e58024f",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/reregister.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-07T22:05:21Z",
+      "side": 1,
+      "message": "what\u0027s reregister? update?",
+      "range": {
+        "startLine": 16,
+        "startChar": 26,
+        "endLine": 16,
+        "endChar": 36
       },
       "revId": "2119ddc31ab0dc701dca7fdad3ce892571f335dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
