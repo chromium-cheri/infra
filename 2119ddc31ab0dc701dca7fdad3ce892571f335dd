@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af361768_46f81b35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-07T17:29:43Z",
+      "side": 1,
+      "message": "LGTM + nits\n\nI see that you are changing the hierarchy of the commands. I preferred the last one as, it gave an intuitive understanding of all the operations that could be performed on a target. Now it\u0027s possible to see all the targets that can be selected for an operation. Any reasoning as to why this is better?",
+      "revId": "2119ddc31ab0dc701dca7fdad3ce892571f335dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba9f454c_857835a6",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/register.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-07T17:29:43Z",
+      "side": 1,
+      "message": "Short \u003c-\u003e Long ?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 62
+      },
+      "revId": "2119ddc31ab0dc701dca7fdad3ce892571f335dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
