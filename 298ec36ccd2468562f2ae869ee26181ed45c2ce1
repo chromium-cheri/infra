@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae3d8ec1_5e01a6b8",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/machine/get_machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-07T22:19:27Z",
+      "side": 1,
+      "message": "should this be annotated? the name is neither a hostname nor a machine name",
+      "range": {
+        "startLine": 83,
+        "startChar": 10,
+        "endLine": 83,
+        "endChar": 13
+      },
+      "revId": "298ec36ccd2468562f2ae869ee26181ed45c2ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
