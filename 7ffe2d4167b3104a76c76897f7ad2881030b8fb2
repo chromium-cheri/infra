@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8959fec2_2dea6b74",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/location.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-07T23:14:25Z",
+      "side": 1,
+      "message": "Its better to maintain a static constant list of Lab names at server side rather than allowing the client to enter the lab names. They can make mistakes and we will lose the data.",
+      "parentUuid": "c12eb66d_b5a57c31",
+      "revId": "7ffe2d4167b3104a76c76897f7ad2881030b8fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23b0873d_3010ca31",
         "filename": "go/src/infra/unifiedfleet/api/v1/proto/location.proto",
         "patchSetId": 6
