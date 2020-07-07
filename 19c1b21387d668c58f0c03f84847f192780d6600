@@ -16,6 +16,24 @@
       "revId": "19c1b21387d668c58f0c03f84847f192780d6600",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1279ddb3_2d563d78",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/frontend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-07T06:39:45Z",
+      "side": 1,
+      "message": "They\u0027re set here for skylab tool: https://source.corp.google.com/chromium_infra/go/src/infra/cmd/skylab/internal/site/site.go;l\u003d127?q\u003duseragent\u0026sq\u003d\u0026ss\u003dpiper%2FGoogle%2Fchromium_infra:go%2Fsrc%2Finfra%2Fcmd%2Fskylab%2F\n\nIs this what you mean to ask?",
+      "parentUuid": "7c79d155_7fd557ab",
+      "revId": "19c1b21387d668c58f0c03f84847f192780d6600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
