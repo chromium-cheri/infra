@@ -12,8 +12,6 @@ import (
 	"golang.org/x/net/context"
 
 	"infra/monitoring/messages"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func fakeNow(t time.Time) func() time.Time {
@@ -75,39 +73,6 @@ func newTestAnalyzer(minBuilds, maxBuilds int) *Analyzer {
 	a.FindIt = nil
 
 	return a
-}
-
-func TestWouldCloseTree(t *testing.T) {
-	ctx := context.Background()
-	Convey("gatekepeer", t, func() {
-		gkr := NewGatekeeperRules(ctx, []*messages.GatekeeperConfig{
-			{
-				Masters: map[string][]messages.MasterConfig{
-					"https://ci.chromium.org/p/fake.master": {{
-						Builders: map[string]messages.BuilderConfig{
-							"fake.builder": {
-								ClosingSteps: []string{"*"},
-							},
-						},
-						ExcludedBuilders: []string{"other.builder"},
-					}},
-				},
-			},
-		}, map[string][]messages.TreeMasterConfig{
-			"test_tree": {
-				messages.TreeMasterConfig{
-					Masters: map[messages.MasterLocation][]string{
-						{URL: *urlParse(
-							"https://ci.chromium.org/p/fake.master", t)}: {"fake.builder", "other.builder"},
-					},
-				},
-			},
-		})
-
-		loc := &messages.MasterLocation{URL: *urlParse("https://ci.chromium.org/p/fake.master", t)}
-		So(gkr.WouldCloseTree(ctx, loc, "fake.builder", "fake.step"), ShouldEqual, true)
-		So(gkr.WouldCloseTree(ctx, loc, "other.builder", "fake.step"), ShouldEqual, false)
-	})
 }
 
 func TestExcludeFailure(t *testing.T) {
