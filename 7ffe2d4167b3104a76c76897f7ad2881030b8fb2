@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "7e470471_01bbe024",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/location.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-07T22:00:30Z",
+      "side": 1,
+      "message": "So it will be Location.Name. It need not be in Lab message. If its in a desk location, then its suitable to be assigned as Location.Name instead of Lab.Name.",
+      "parentUuid": "7e0d8a23_cc3cccca",
+      "revId": "7ffe2d4167b3104a76c76897f7ad2881030b8fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23b0873d_3010ca31",
         "filename": "go/src/infra/unifiedfleet/api/v1/proto/location.proto",
         "patchSetId": 6
