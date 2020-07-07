@@ -16,6 +16,24 @@
       "revId": "91fc24bc170133bafa241ef01a4a43014b458477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b833a365_8162f999",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-07-07T04:44:27Z",
+      "side": 1,
+      "message": "Right. It\u0027s not going away *that* soon, so that shouldn\u0027t be an issue. We need v8 infra team to migrate their configs out first.",
+      "parentUuid": "b424b7a0_b98a8646",
+      "revId": "91fc24bc170133bafa241ef01a4a43014b458477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
