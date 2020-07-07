@@ -16,6 +16,29 @@
       "revId": "9619a69fc4bfe41f2cd1d2f90e91095992c4bdc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61595d5a_57434877",
+        "filename": "appengine/findit/services/swarmed_test_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-07-07T04:06:23Z",
+      "side": 1,
+      "message": "I don\u0027t think this log is the problem, it\u0027s just unfortunate to be the last one before the limit was reached.",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 68
+      },
+      "revId": "9619a69fc4bfe41f2cd1d2f90e91095992c4bdc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
