@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df35a9c9_29fe0fe3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-07T22:33:23Z",
+      "side": 1,
+      "message": "@eshwarn can comment more. ",
+      "revId": "e308a5f00256d0c75f7de54d74a1758a0d8a9f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e85a77c_953e68d1",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/location.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-07T22:33:23Z",
+      "side": 1,
+      "message": "you can add a name here directly? by looking at the regexp here:\n\n\u003e-------regexp.MustCompile(`ROW[\\d]*-RACK[\\d]*-HOST[\\d]*`),\n\u003e-------regexp.MustCompile(`chromeos[\\d]*-row[\\d]*-rack[\\d]*-host[\\d]*`),\n\u003e-------regexp.MustCompile(`chromeos[\\d]*-row[\\d]*-rack[\\d]*-labstation[\\d]*`),\n\u003e-------regexp.MustCompile(`chromeos[\\d]*-floor`),\n\u003e-------regexp.MustCompile(`chromeos[\\d]*-rack[\\d]*`),\n\u003e-------regexp.MustCompile(`[\\w]*[\\d]*-storage[\\d]*`),                                                                                                                                 \n\u003e-------regexp.MustCompile(`[\\w]*[\\d]*-container[\\d]*`),\n\u003e-------regexp.MustCompile(`[\\w]*[\\d]*-desk-[\\w]*`),\n\ndesk, stoage, container doesn\u0027t look like a lab variable I think",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "e308a5f00256d0c75f7de54d74a1758a0d8a9f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
