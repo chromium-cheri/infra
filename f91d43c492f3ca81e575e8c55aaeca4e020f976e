@@ -39,6 +39,30 @@
       "revId": "f91d43c492f3ca81e575e8c55aaeca4e020f976e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f3e7027_1830ff4b",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-07T21:55:54Z",
+      "side": 1,
+      "message": "I think this is already achieved by the line above(L171)? Variable `experiments` is the result of `compute_experiments` which has considered both builder config and schedule build request and a map of enabled/disabled experiments. L171 will filter out those disabled experiments.\n\nI think you are talking about what test case `test_schedule_build_request_experiments` is testing for. Let me know if my understand is incorrect.",
+      "parentUuid": "7468ed59_e8b7d90c",
+      "range": {
+        "startLine": 173,
+        "startChar": 13,
+        "endLine": 173,
+        "endChar": 24
+      },
+      "revId": "f91d43c492f3ca81e575e8c55aaeca4e020f976e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
