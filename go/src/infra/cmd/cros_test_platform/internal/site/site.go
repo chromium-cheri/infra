@@ -16,6 +16,10 @@ import (
 	"go.chromium.org/luci/common/gcloud/gs"
 )
 
+// CTPRequestUIDTemplate is the template to generate the UID of
+// a test plan run, a.k.a. CTP request.
+const CTPRequestUIDTemplate = "TestPlanRuns/%d/%s"
+
 // DefaultAuthOptions is an auth.Options struct prefilled with command-wide
 // defaults.
 //

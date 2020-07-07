@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 	"infra/cmd/cros_test_platform/internal/execution/skylab"
+	"infra/cmd/cros_test_platform/internal/site"
 	"time"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/config"
@@ -37,11 +38,18 @@ func NewRunnerWithRequestTaskSets(requestTaskSets ...*RequestTaskSet) *Runner {
 }
 
 // NewRunner returns a Runner that will execute the given requests.
-func NewRunner(workerConfig *config.Config_SkylabWorker, parentTaskID string, deadline time.Time, requests map[string]*steps.ExecuteRequest) (*Runner, error) {
+func NewRunner(workerConfig *config.Config_SkylabWorker, parentTaskID string, deadline time.Time, request steps.ExecuteRequests) (*Runner, error) {
 	ts := make(map[string]*RequestTaskSet)
-	for t, r := range requests {
+	for t, r := range request.GetTaggedRequests() {
 		var err error
-		ts[t], err = NewRequestTaskSet(r.Enumeration.AutotestInvocations, r.RequestParams, workerConfig, parentTaskID, deadline)
+		ts[t], err = NewRequestTaskSet(
+			r.Enumeration.AutotestInvocations,
+			r.RequestParams,
+			workerConfig,
+			parentTaskID,
+			constructRequestUID(request.GetBuild().GetId(), t),
+			deadline,
+		)
 		if err != nil {
 			return nil, errors.Annotate(err, "new skylab runner").Err()
 		}
@@ -118,4 +126,8 @@ func (r *Runner) Responses() map[string]*steps.ExecuteResponse {
 		resps[t] = ts.response(running)
 	}
 	return resps
+}
+
+func constructRequestUID(buildID int64, key string) string {
+	return fmt.Sprintf(site.CTPRequestUIDTemplate, buildID, key)
 }

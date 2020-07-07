@@ -19,22 +19,24 @@ import (
 // RequestTaskSet encapsulates the running state of the set of tasks for one
 // cros_test_platform request.
 type RequestTaskSet struct {
+	uid              string
 	testTaskSets     []*testTaskSet
 	globalMaxRetries int32
 	retries          int32
 }
 
 // NewRequestTaskSet creates a new RequestTaskSet.
-func NewRequestTaskSet(tests []*steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID string, deadline time.Time) (*RequestTaskSet, error) {
+func NewRequestTaskSet(tests []*steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID, requestUID string, deadline time.Time) (*RequestTaskSet, error) {
 	testTaskSets := make([]*testTaskSet, len(tests))
 	for i, test := range tests {
-		t, err := newTestTaskSet(test, params, workerConfig, parentTaskID, deadline)
+		t, err := newTestTaskSet(test, params, workerConfig, parentTaskID, requestUID, deadline)
 		if err != nil {
 			return nil, errors.Annotate(err, "new task set").Err()
 		}
 		testTaskSets[i] = t
 	}
 	return &RequestTaskSet{
+		uid:              requestUID,
 		testTaskSets:     testTaskSets,
 		globalMaxRetries: inferGlobalMaxRetries(params),
 	}, nil
