@@ -7,6 +7,8 @@ package query
 import (
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/cli"
+
+	"infra/cmd/shivas/ufs/subcmds/machine"
 	"infra/cmd/shivas/ufs/subcmds/machineconfig"
 )
 
@@ -41,6 +43,7 @@ func (c listApp) GetCommands() []*subcommands.Command {
 	return []*subcommands.Command{
 		subcommands.CmdHelp,
 		machineconfig.ListMachineConfigCmd,
+		machine.ListMachineCmd,
 	}
 }
 
