@@ -16,6 +16,57 @@
       "revId": "009c39d9e5d5a460ad084bfccecc8128bcf00db6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11df0ebe_2c38e9d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-07T17:07:38Z",
+      "side": 1,
+      "message": "Comments about connection management and removing an legacy(?) function. ",
+      "revId": "009c39d9e5d5a460ad084bfccecc8128bcf00db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2f3fb3a_716444c8",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-07T17:07:38Z",
+      "side": 1,
+      "message": "Edward, should be we remove this function? It\u0027s only used once other than here.\nhttps://source.chromium.org/search?q\u003d_CheckCompatibility\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\u0026originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F",
+      "revId": "009c39d9e5d5a460ad084bfccecc8128bcf00db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3943c9fe_83ad2ac9",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-07T17:07:38Z",
+      "side": 1,
+      "message": "This is the easiest way to manage a singular connection to Redis. A client can be created by passing in the connection pool to the constructor. When the client executes a command, the client is assigned a connection, and releases the connection back to the pool once the command is executed. All of the connection logic is handled within redis-py.\n\nI chose to use a blocking connection so the client will wait until a connection is available before raising a connection error. This timeout is configurable with the `timeout` parameter on the connection pool.\n\nRead more here:\nLink to execute command: https://redis-py.readthedocs.io/en/stable/_modules/redis/client.html#Redis.execute_command\n\nLink to BlockingConnectionPool docs: https://redis-py.readthedocs.io/en/stable/index.html#redis.BlockingConnectionPool",
+      "revId": "009c39d9e5d5a460ad084bfccecc8128bcf00db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
