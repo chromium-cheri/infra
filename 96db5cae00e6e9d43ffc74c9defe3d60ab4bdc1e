@@ -46,6 +46,30 @@
       "revId": "96db5cae00e6e9d43ffc74c9defe3d60ab4bdc1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5131b64_53f18086",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-07T18:32:03Z",
+      "side": 1,
+      "message": "One thing that we should ensure is that ALL Builds have some entry for both of the currently well-known experiments so that they can be searched by not-having canary.",
+      "parentUuid": "e51bc186_eb6acc83",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 65
+      },
+      "revId": "96db5cae00e6e9d43ffc74c9defe3d60ab4bdc1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
