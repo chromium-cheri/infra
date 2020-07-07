@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c0c9f3ab_a92ce132",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-07T22:56:46Z",
+      "side": 1,
+      "message": "The initial commands confused the user. The feedback was to keep the lingo similar to existing names like deploy/register instead of add/set.",
+      "parentUuid": "af361768_46f81b35",
+      "revId": "2119ddc31ab0dc701dca7fdad3ce892571f335dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4845157f_087241ac",
         "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/register.go",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2020-07-07T22:05:21Z",
       "side": 1,
       "message": "generally I think these peripherals shouldn\u0027t be registered/decommissioned separately ... they can be updated though",
+      "range": {
+        "startLine": 19,
+        "startChar": 52,
+        "endLine": 19,
+        "endChar": 75
+      },
+      "revId": "2119ddc31ab0dc701dca7fdad3ce892571f335dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "700e2984_62dd8717",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/register.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-07T22:56:46Z",
+      "side": 1,
+      "message": "Isnt the idea that all hardware must be registered? It will be confusing to the user if we give add/delete for peripherals and register/decom for machine/rack.",
+      "parentUuid": "4845157f_087241ac",
       "range": {
         "startLine": 19,
         "startChar": 52,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "c1a7a495_b0659cdb",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/register.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-07T22:56:46Z",
+      "side": 1,
+      "message": "Will add more details to Longdesc as i get more feedback from the user.",
+      "parentUuid": "ba9f454c_857835a6",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 62
+      },
+      "revId": "2119ddc31ab0dc701dca7fdad3ce892571f335dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f9aa557c_9e58024f",
         "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/reregister.go",
         "patchSetId": 1
@@ -76,6 +142,30 @@
       "writtenOn": "2020-07-07T22:05:21Z",
       "side": 1,
       "message": "what\u0027s reregister? update?",
+      "range": {
+        "startLine": 16,
+        "startChar": 26,
+        "endLine": 16,
+        "endChar": 36
+      },
+      "revId": "2119ddc31ab0dc701dca7fdad3ce892571f335dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1428533_1adeec57",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/reregister.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-07T22:56:46Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "f9aa557c_9e58024f",
       "range": {
         "startLine": 16,
         "startChar": 26,
