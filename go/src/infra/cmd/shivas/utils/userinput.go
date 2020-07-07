@@ -180,7 +180,7 @@ func GetMachineInteractiveInput(ctx context.Context, ic UfleetAPI.FleetClient, m
 				machine.Name = value
 				input = &Input{
 					Key:  "Lab",
-					Desc: fmt.Sprintf("%s%s", ChooseLab, createKeyValuePairs(fleet.Lab_name)),
+					Desc: fmt.Sprintf("%s%s", ChooseLab, createKeyValuePairs(fleet.Locality_name)),
 				}
 			case "Lab":
 				if value == "" || value == "0" {
@@ -190,12 +190,14 @@ func GetMachineInteractiveInput(ctx context.Context, ic UfleetAPI.FleetClient, m
 						Required: true,
 					}
 				} else {
-					option := getSelectionInput(value, fleet.Lab_name, input)
+					option := getSelectionInput(value, fleet.Locality_name, input)
 					if option == -1 {
 						break
 					}
 					machine.Location = &fleet.Location{
-						Lab: fleet.Lab(option),
+						Lab: &fleet.Lab{
+							Locality: fleet.Locality(option),
+						},
 					}
 					input = &Input{
 						Key: "Realm",
@@ -1511,20 +1513,20 @@ func createKeyValuePairs(m map[int32]string) string {
 	return s
 }
 
-func getLab(lab fleet.Lab) string {
-	switch lab {
-	case fleet.Lab_LAB_CHROME_ATLANTA,
-		fleet.Lab_LAB_DATACENTER_ATL97,
-		fleet.Lab_LAB_DATACENTER_IAD97,
-		fleet.Lab_LAB_DATACENTER_MTV96,
-		fleet.Lab_LAB_DATACENTER_MTV97,
-		fleet.Lab_LAB_DATACENTER_FUCHSIA:
+func getLab(lab *fleet.Lab) string {
+	switch lab.Locality {
+	case fleet.Locality_LAB_CHROME_ATLANTA,
+		fleet.Locality_LAB_DATACENTER_ATL97,
+		fleet.Locality_LAB_DATACENTER_IAD97,
+		fleet.Locality_LAB_DATACENTER_MTV96,
+		fleet.Locality_LAB_DATACENTER_MTV97,
+		fleet.Locality_LAB_DATACENTER_FUCHSIA:
 		return Browser
-	case fleet.Lab_LAB_CHROMEOS_DESTINY,
-		fleet.Lab_LAB_CHROMEOS_PROMETHEUS,
-		fleet.Lab_LAB_CHROMEOS_ATLANTIS:
+	case fleet.Locality_LAB_CHROMEOS_DESTINY,
+		fleet.Locality_LAB_CHROMEOS_PROMETHEUS,
+		fleet.Locality_LAB_CHROMEOS_ATLANTIS:
 		return ATL
-	case fleet.Lab_LAB_CHROMEOS_LINDAVISTA:
+	case fleet.Locality_LAB_CHROMEOS_LINDAVISTA:
 		return ACS
 	default:
 		return Unknown
