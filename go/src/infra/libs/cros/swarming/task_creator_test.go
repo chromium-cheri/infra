@@ -26,7 +26,7 @@ func TestChangeDUTStateCommand(t *testing.T) {
 			out := []string{
 				"/bin/sh",
 				"-c",
-				"/opt/infra-tools/skylab_swarming_worker -task-name " + tc + "; echo Zzz...; do sleep 180",
+				"/opt/infra-tools/skylab_swarming_worker -task-name " + tc + "; while true; do sleep 60; echo Zzz...; done",
 			}
 			if diff := cmp.Diff(out, got); diff != "" {
 				t.Errorf("output mismatch (-want +got): %s\n", diff)
