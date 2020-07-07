@@ -6,6 +6,7 @@ package utils
 
 import (
 	"bufio"
+	"context"
 	"fmt"
 	"os"
 	"strings"
@@ -15,7 +16,9 @@ import (
 	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes"
 	fleet "infra/unifiedfleet/api/v1/proto"
+	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	UfleetUtil "infra/unifiedfleet/app/util"
+	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 var (
@@ -38,6 +41,79 @@ var tw = tabwriter.NewWriter(os.Stdout, 0, 0, 3, ' ', 0)
 // The io writer for json output
 var bw = bufio.NewWriter(os.Stdout)
 
+type printAll func(context.Context, ufsAPI.FleetClient, bool, int32, string, string) (string, error)
+
+// PrintListJSONFormat prints the list output in JSON format
+func PrintListJSONFormat(ctx context.Context, ic ufsAPI.FleetClient, f printAll, json bool, pageSize int32, filter string) error {
+	var pageToken string
+	fmt.Print("[")
+	if pageSize == 0 {
+		for {
+			pageToken, err := f(ctx, ic, json, ufsUtil.MaxPageSize, pageToken, filter)
+			if err != nil {
+				return err
+			}
+			if pageToken == "" {
+				break
+			}
+			fmt.Print(",")
+		}
+	} else {
+		for i := int32(0); i < pageSize; i = i + ufsUtil.MaxPageSize {
+			var size int32
+			if pageSize-i < ufsUtil.MaxPageSize {
+				size = pageSize % ufsUtil.MaxPageSize
+			} else {
+				size = ufsUtil.MaxPageSize
+			}
+			pageToken, err := f(ctx, ic, json, size, pageToken, filter)
+			if err != nil {
+				return err
+			}
+			if pageToken == "" {
+				break
+			} else if i+ufsUtil.MaxPageSize < pageSize {
+				fmt.Print(",")
+			}
+		}
+	}
+	fmt.Println("]")
+	return nil
+}
+
+// PrintListTableFormat prints list output in Table format
+func PrintListTableFormat(ctx context.Context, ic ufsAPI.FleetClient, f printAll, json bool, pageSize int32, filter string) error {
+	var pageToken string
+	if pageSize == 0 {
+		for {
+			pageToken, err := f(ctx, ic, json, ufsUtil.MaxPageSize, pageToken, filter)
+			if err != nil {
+				return err
+			}
+			if pageToken == "" {
+				break
+			}
+		}
+	} else {
+		for i := int32(0); i < pageSize; i = i + ufsUtil.MaxPageSize {
+			var size int32
+			if pageSize-i < ufsUtil.MaxPageSize {
+				size = pageSize % ufsUtil.MaxPageSize
+			} else {
+				size = ufsUtil.MaxPageSize
+			}
+			pageToken, err := f(ctx, ic, json, size, pageToken, filter)
+			if err != nil {
+				return err
+			}
+			if pageToken == "" {
+				break
+			}
+		}
+	}
+	return nil
+}
+
 // PrintProtoJSON prints the output as json
 func PrintProtoJSON(pm proto.Message) {
 	defer bw.Flush()
@@ -48,7 +124,6 @@ func PrintProtoJSON(pm proto.Message) {
 	if err := m.Marshal(bw, pm); err != nil {
 		fmt.Println("Failed to marshal JSON")
 	}
-	fmt.Println()
 }
 
 // printTitle prints the title fields in table form.
@@ -169,8 +244,12 @@ func printMachineLSEPrototype(m *fleet.MachineLSEPrototype) {
 
 // PrintMachineLSEPrototypesJSON prints the mslep details in json format.
 func PrintMachineLSEPrototypesJSON(msleps []*fleet.MachineLSEPrototype) {
-	for _, m := range msleps {
+	for i, m := range msleps {
 		m.Name = UfleetUtil.RemovePrefix(m.Name)
 		PrintProtoJSON(m)
+		if i < len(msleps)-1 {
+			fmt.Print(",")
+			fmt.Println()
+		}
 	}
 }

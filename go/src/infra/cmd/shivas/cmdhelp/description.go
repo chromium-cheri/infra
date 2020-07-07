@@ -6,8 +6,7 @@ package cmdhelp
 
 var (
 	// ListPageSizeDesc description for List PageSize
-	ListPageSizeDesc string = `number of items to get. The service may return fewer than this value.If unspecified, at most 100 items will be returned.
-The maximum value is 1000; values above 1000 will be coerced to 1000.`
+	ListPageSizeDesc string = `number of items to get. The service may return fewer than this value.`
 
 	// RegisterSwitchLongDesc long description for RegisterSwitchCmd
 	RegisterSwitchLongDesc string = `Register a switch by name.
@@ -338,20 +337,21 @@ Updates a machineconfig by reading a JSON file input.
 shivas update-machineconfig -i
 Updates a machineconfig by reading input through interactive mode.`
 
-	// ListMachinelsePrototypeLongDesc long description for ListMachinelsePrototypeCmd
-	ListMachinelsePrototypeLongDesc string = `list all MachineLSEPrototypes
+	// ListMachineConfigLongDesc long description for ListMachineConfigCmd
+	ListMachineConfigLongDesc string = `List all machine configurations
 
-./shivas machinelseprototype ls
-Fetches 100 items and prints the output in table format
+Examples:
+shivas ls machineconfig
+Fetches all the machine configurations in table format
 
-./shivas machinelseprototype ls -n 50
+shivas ls machineconfig -n 50
 Fetches 50 items and prints the output in table format
 
-./shivas machinelseprototype ls -lab acs
-Fetches only ACS lab items and prints the output in table format
+shivas ls machineconfig -lab acs -json
+Fetches only ACS lab items and prints the output in json format
 
-./shivas machinelseprototype ls -json
-Fetches 100 items and prints the output in JSON format
+shivas ls machineconfig -n 5 -lab atl -json
+Fetches 5 machine configurations for ATL lab and prints the output in JSON format
 `
 
 	// MachinelsePrototypeFileText description for machinelseprototype file input

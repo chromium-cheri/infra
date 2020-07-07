@@ -7,6 +7,7 @@ package query
 import (
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/cli"
+	"infra/cmd/shivas/ufs/subcmds/machineconfig"
 )
 
 type get struct {
@@ -39,6 +40,7 @@ func (c *get) Run(a subcommands.Application, args []string, env subcommands.Env)
 func (c getApp) GetCommands() []*subcommands.Command {
 	return []*subcommands.Command{
 		subcommands.CmdHelp,
+		machineconfig.GetMachineConfigCmd,
 	}
 }
 
