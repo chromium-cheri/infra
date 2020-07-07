@@ -33,6 +33,24 @@
       "revId": "29491736e2c28d19909bc23b5cf9e7faccfbdccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6dca98c_1c250553",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-07-07T02:07:10Z",
+      "side": 1,
+      "message": "I would be interested to see a useful docstring initial sentence terminated with a question mark.",
+      "parentUuid": "346e8984_2219c91f",
+      "revId": "29491736e2c28d19909bc23b5cf9e7faccfbdccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
