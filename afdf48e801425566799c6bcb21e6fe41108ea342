@@ -22,6 +22,30 @@
       "revId": "afdf48e801425566799c6bcb21e6fe41108ea342",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70603add_54c8a566",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-07-07T05:27:58Z",
+      "side": 1,
+      "message": "Gotcha. Json seems enough for now, since ParentUID is the only payload.",
+      "parentUuid": "4ea62382_4adbb5a1",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 218,
+        "endChar": 23
+      },
+      "revId": "afdf48e801425566799c6bcb21e6fe41108ea342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
