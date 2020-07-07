@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "a8388a5a_a8a3dbb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-07T18:24:18Z",
+      "side": 1,
+      "message": "Dave, Thanks for comments! I implemented all of the feedback. ",
+      "revId": "009c39d9e5d5a460ad084bfccecc8128bcf00db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0728566_fb8bf8ac",
         "filename": "appengine/monorail/services/caches.py",
         "patchSetId": 6
@@ -87,6 +104,24 @@
     },
     {
       "key": {
+        "uuid": "01c56e1e_fd1f603a",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-07T18:24:18Z",
+      "side": 1,
+      "message": "Added colon.",
+      "parentUuid": "7bb41f62_f84509f0",
+      "revId": "009c39d9e5d5a460ad084bfccecc8128bcf00db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12f802e5_a6f90844",
         "filename": "appengine/monorail/services/caches.py",
         "patchSetId": 6
@@ -104,6 +139,24 @@
     },
     {
       "key": {
+        "uuid": "319abde3_dde3f154",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-07T18:24:18Z",
+      "side": 1,
+      "message": "Added trailing space to first sentence.",
+      "parentUuid": "12f802e5_a6f90844",
+      "revId": "009c39d9e5d5a460ad084bfccecc8128bcf00db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f6f2f24_08f1ac2b",
         "filename": "appengine/monorail/services/caches.py",
         "patchSetId": 6
@@ -118,6 +171,24 @@
       "revId": "009c39d9e5d5a460ad084bfccecc8128bcf00db6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25a480cf_807f7524",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-07T18:24:18Z",
+      "side": 1,
+      "message": "Refactored this logic slightly. It\u0027s now:\n1. Check valid IP from settings.py\n2. Check if connection is not none. If it is none, create it\n3. Set redis client. \n\nThis did resolve the repeated line of code.",
+      "parentUuid": "6f6f2f24_08f1ac2b",
+      "revId": "009c39d9e5d5a460ad084bfccecc8128bcf00db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
