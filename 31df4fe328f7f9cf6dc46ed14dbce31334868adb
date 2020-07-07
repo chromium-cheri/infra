@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87d1591a_0adacc06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-07T18:42:31Z",
+      "side": 1,
+      "message": "These files are required for redis-py to be imported. The update script will install these files as well, but we are also adding them to the repository to follow the same pattern as the other third_party libraries. \n\n",
+      "revId": "31df4fe328f7f9cf6dc46ed14dbce31334868adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
