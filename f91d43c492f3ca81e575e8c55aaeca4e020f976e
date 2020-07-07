@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06c17d3f_dc3edb2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-07T21:46:01Z",
+      "side": 1,
+      "message": "noticed one more thing",
+      "revId": "f91d43c492f3ca81e575e8c55aaeca4e020f976e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7468ed59_e8b7d90c",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-07T21:46:01Z",
+      "side": 1,
+      "message": "I believe we should also _remove_ experiments here, if experiments marks them as `not enabled`, right? I.e. if the builder config indicated that there\u0027s a \"project.blarf\" experiment at 50% and we selected it, but `sbr.experiments[\u0027project.blarf\u0027] \u003d False`, we should remove it here.",
+      "range": {
+        "startLine": 173,
+        "startChar": 13,
+        "endLine": 173,
+        "endChar": 24
+      },
+      "revId": "f91d43c492f3ca81e575e8c55aaeca4e020f976e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
