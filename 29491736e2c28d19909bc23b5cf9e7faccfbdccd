@@ -16,6 +16,23 @@
       "revId": "29491736e2c28d19909bc23b5cf9e7faccfbdccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "346e8984_2219c91f",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-07T01:39:57Z",
+      "side": 1,
+      "message": "nit: from https://google.github.io/styleguide/pyguide.html#381-docstrings\n\n\"A docstring should be organized as a summary line (one physical line) terminated by a period, question mark, or exclamation point, followed by a blank line, followed by the rest of the docstring starting at the same cursor position as the first quote of the first line. \"",
+      "revId": "29491736e2c28d19909bc23b5cf9e7faccfbdccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
