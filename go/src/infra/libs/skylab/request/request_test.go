@@ -200,7 +200,27 @@ func TestPriorityBB(t *testing.T) {
 	})
 }
 
-func TestStatusTopicBB(t *testing.T) {
+func TestStatusTopicBWithParentUID(t *testing.T) {
+	Convey("Given request arguments that specify a Pubsub topic for status updates", t, func() {
+		args := request.Args{
+			StatusTopic:       "a topic name",
+			ParentRequestUID:  "testPlanRun/12345689/foo",
+			TestRunnerRequest: &skylab_test_runner.Request{},
+		}
+		Convey("when a request is formed", func() {
+			req, err := args.NewBBRequest(nil)
+			So(err, ShouldBeNil)
+			So(req, ShouldNotBeNil)
+			Convey("then request should have the Pubsub topic assigned.", func() {
+				So(req.Notify, ShouldNotBeNil)
+				So(req.Notify.PubsubTopic, ShouldEqual, "a topic name")
+				So(string(req.Notify.UserData), ShouldEqual, `{"ParentRequestUID":"testPlanRun/12345689/foo"}`)
+			})
+		})
+	})
+}
+
+func TestStatusTopicBWithoutParentUID(t *testing.T) {
 	Convey("Given request arguments that specify a Pubsub topic for status updates", t, func() {
 		args := request.Args{
 			StatusTopic:       "a topic name",
@@ -213,6 +233,7 @@ func TestStatusTopicBB(t *testing.T) {
 			Convey("then request should have the Pubsub topic assigned.", func() {
 				So(req.Notify, ShouldNotBeNil)
 				So(req.Notify.PubsubTopic, ShouldEqual, "a topic name")
+				So(string(req.Notify.UserData), ShouldEqual, `{"ParentRequestUID":""}`)
 			})
 		})
 	})
