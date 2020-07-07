@@ -16,6 +16,24 @@
       "revId": "504622b0ab3c27d8f28a65a4c5dae86a26e135be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9c9ce1f_cd5f60fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-07-07T08:55:54Z",
+      "side": 1,
+      "message": "I think I ran:\n\ngo get honnef.co/go/tools/cmd/staticcheck\n\nas per https://staticcheck.io/docs",
+      "parentUuid": "4af4ea90_1d97eafb",
+      "revId": "504622b0ab3c27d8f28a65a4c5dae86a26e135be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
