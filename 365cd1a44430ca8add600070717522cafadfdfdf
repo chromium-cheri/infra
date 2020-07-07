@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "acec9149_7a64314b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-07T17:44:58Z",
+      "side": 1,
+      "message": "This would work even if location is used as schema in datastore or bq.",
+      "revId": "365cd1a44430ca8add600070717522cafadfdfdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19801f0e_71b05c88",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/location.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-07T17:44:58Z",
+      "side": 1,
+      "message": "Lab is stored as an int32.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 14
+      },
+      "revId": "365cd1a44430ca8add600070717522cafadfdfdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdd85e1a_93360617",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/location.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-07T17:44:58Z",
+      "side": 1,
+      "message": "You can rename this in place and it wouldn\u0027t break anything. Need not deprecate an enum index this early.",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "365cd1a44430ca8add600070717522cafadfdfdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
