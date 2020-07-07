@@ -1,0 +1,88 @@
+// Copyright 2020 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package tasks
+
+import (
+	"fmt"
+	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/auth/client/authcli"
+	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/common/errors"
+	"infra/cmd/shivas/site"
+	"infra/cmd/shivas/utils"
+	"infra/libs/skylab/swarming"
+)
+
+type reserveDuts struct {
+	subcommands.CommandRunBase
+	authFlags authcli.Flags
+	envFlags  site.EnvFlags
+}
+
+// ReserveDutsCmd contains reserve-dut command specification
+var ReserveDutsCmd = &subcommands.Command{
+	UsageLine: "reserve-duts",
+	ShortDesc: "Reserve the DUT by name",
+	LongDesc: `Reserve the DUT by name.
+	./shivas reserve <dut_name>
+	Schedule a swarming Reserve task to the DUT to set the state to RESERVED to prevent scheduling tasks and tests to the DUT. 
+	Reserved DUT does not have expiration time and can be changed by scheduling any admin task on it.`,
+	CommandRun: func() subcommands.CommandRun {
+		c := &reserveDuts{}
+		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.envFlags.Register(&c.Flags)
+		return c
+	},
+}
+
+// Run represent runner for reserve command
+func (c *reserveDuts) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+	if err := c.innerRun(a, args, env); err != nil {
+		fmt.Fprintf(a.GetErr(), "%s: %s\n", a.GetName(), err)
+		return 1
+	}
+	return 0
+}
+
+func (c *reserveDuts) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
+	if len(args) == 0 {
+		return errors.Reason("at least one hostname has to be provided").Err()
+	}
+	ctx := cli.GetContext(a, c, env)
+	ctx = utils.SetupContext(ctx)
+	creator, err := swarming.NewTaskCreator(ctx, &c.authFlags, c.envFlags.Env().SwarmingService)
+	if err != nil {
+		return err
+	}
+
+	successMap := make(map[string]*swarming.TaskInfo)
+	errorMap := make(map[string]error)
+	for _, host := range args {
+		req := creator.ReserveDUTRequest(host)
+		task, err := creator.Schedule(ctx, req)
+		if err != nil {
+			errorMap[host] = err
+		} else {
+			successMap[host] = task
+		}
+	}
+	if len(errorMap) > 0 {
+		fmt.Fprintln(a.GetOut(), "\n### Failed to create ###")
+		for host, err := range errorMap {
+			fmt.Fprintf(a.GetOut(), "%s: %s\n", host, err.Error())
+		}
+	}
+	if len(successMap) > 0 {
+		fmt.Fprintf(a.GetOut(), "\n### Successful created Swarming tasks - %d ###\n", len(successMap))
+		for host, task := range successMap {
+			fmt.Fprintf(a.GetOut(), "%s: %s\n", host, task.TaskURL)
+		}
+		if len(successMap) > 1 {
+			fmt.Fprintln(a.GetOut(), "\n### Batch tasks URL ###")
+			fmt.Fprintln(a.GetOut(), creator.SessionTasksURL())
+		}
+	}
+	return nil
+}
