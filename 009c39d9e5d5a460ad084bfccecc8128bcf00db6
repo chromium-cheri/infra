@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "d0728566_fb8bf8ac",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-07T18:13:04Z",
+      "side": 1,
+      "message": "Be sure to commit the third_party/redis/ files before this change, or the import will break for other people / deployments.",
+      "revId": "009c39d9e5d5a460ad084bfccecc8128bcf00db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a2f3fb3a_716444c8",
         "filename": "appengine/monorail/services/caches.py",
         "patchSetId": 6
