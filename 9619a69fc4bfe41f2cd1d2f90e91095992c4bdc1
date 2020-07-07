@@ -39,6 +39,30 @@
       "revId": "9619a69fc4bfe41f2cd1d2f90e91095992c4bdc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34891348_b6c3c831",
+        "filename": "appengine/findit/services/swarmed_test_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-07-07T07:21:41Z",
+      "side": 1,
+      "message": "You are right.\nI executed the pipeline again, this time without this statement and it exited with the same error.\nhttps://screenshot.googleplex.com/Mj3p3AARjPh\n\nI believe we are hitting the log count of cron job. Any ideas how to get around this?",
+      "parentUuid": "61595d5a_57434877",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 68
+      },
+      "revId": "9619a69fc4bfe41f2cd1d2f90e91095992c4bdc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
