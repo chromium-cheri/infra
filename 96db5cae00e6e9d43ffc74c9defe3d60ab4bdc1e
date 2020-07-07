@@ -22,6 +22,30 @@
       "revId": "96db5cae00e6e9d43ffc74c9defe3d60ab4bdc1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e51bc186_eb6acc83",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-07T18:11:17Z",
+      "side": 1,
+      "message": "Maybe? From the deleted line L581 (i.e. [1]), it looks like `task_template_canary_percentage` may not be defined in the builder_cfg? If that is true, then experiments may not have canary experiment.\n\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/master:appengine/cr-buildbucket/creation.py;l\u003d581-584;drc\u003dbab8629ca79af0c03eecf774f66c45c58b7cb9cb",
+      "parentUuid": "78300492_4325aa50",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 65
+      },
+      "revId": "96db5cae00e6e9d43ffc74c9defe3d60ab4bdc1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
