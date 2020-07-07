@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c75e323_d858032f",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-07T21:54:38Z",
+      "side": 1,
+      "message": "machine.Location \u003d \u0026fleet.Location{Lab:  \u0026fleet.Lab{}}",
+      "revId": "7ffe2d4167b3104a76c76897f7ad2881030b8fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98d58220_21b620e1",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-07T21:54:38Z",
+      "side": 1,
+      "message": "machine.Location.Lab.Locality \u003d fleet.Locality(option)\n\nYou can add this as well - When value \u003d\u003d \"0\" you can ask the user for entering Lab Name.",
+      "revId": "7ffe2d4167b3104a76c76897f7ad2881030b8fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e0d8a23_cc3cccca",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/location.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-07T21:54:38Z",
+      "side": 1,
+      "message": "Im thinking do we need to change Lab enum as message or just add a field in Location as string name. thoughts?",
+      "revId": "7ffe2d4167b3104a76c76897f7ad2881030b8fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23b0873d_3010ca31",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/location.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-07T21:54:38Z",
+      "side": 1,
+      "message": "This change will break current version of shivas. You need to bump up the major version for the client.",
+      "revId": "7ffe2d4167b3104a76c76897f7ad2881030b8fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a8b4ecc_270e34c4",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/location.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-07T21:54:38Z",
+      "side": 1,
+      "message": "LOCALITY_CHROME_ATLANTA. Same for all.",
+      "revId": "7ffe2d4167b3104a76c76897f7ad2881030b8fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
