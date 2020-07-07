@@ -34,6 +34,24 @@
       "revId": "19c1b21387d668c58f0c03f84847f192780d6600",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10b53c4f_d8fef957",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/frontend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-07T23:10:04Z",
+      "side": 1,
+      "message": "Yes. I was not able to get hold of the user-agent in the incoming context on the server side.",
+      "parentUuid": "1279ddb3_2d563d78",
+      "revId": "19c1b21387d668c58f0c03f84847f192780d6600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
