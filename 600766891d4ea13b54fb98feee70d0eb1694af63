@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a44bcc09_8e9c688e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-07T21:27:50Z",
+      "side": 1,
+      "message": "LGTM\nPlease, land this after the recipe and infra/config changes are in, otherwise CTP staging will be in a broken state.",
+      "revId": "600766891d4ea13b54fb98feee70d0eb1694af63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
