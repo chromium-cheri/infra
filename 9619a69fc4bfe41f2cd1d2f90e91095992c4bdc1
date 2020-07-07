@@ -63,6 +63,30 @@
       "revId": "9619a69fc4bfe41f2cd1d2f90e91095992c4bdc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed721729_424a3875",
+        "filename": "appengine/findit/services/swarmed_test_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-07-07T16:25:43Z",
+      "side": 1,
+      "message": "Have you tried to scan through all the logs and find the most popular one and try to remove it? For example, I saw a few: \"got response 200 for ....\", there is really no point in logging 200 response.",
+      "parentUuid": "34891348_b6c3c831",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 68
+      },
+      "revId": "9619a69fc4bfe41f2cd1d2f90e91095992c4bdc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
