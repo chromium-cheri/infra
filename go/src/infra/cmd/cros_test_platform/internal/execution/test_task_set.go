@@ -18,7 +18,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 )
 
-// testTaskSet encapsulates the running state of the set of tasks for one test.
+// testTaskSet encapsulates the running state of the set of tasks for one test.// testTaskSet encapsulates the running state of the set of tasks for one test.
 type testTaskSet struct {
 	argsGenerator *args.Generator
 	Name          string
@@ -27,9 +27,9 @@ type testTaskSet struct {
 	tasks         []*skylab.Task
 }
 
-func newTestTaskSet(invocation *steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID string, deadline time.Time) (*testTaskSet, error) {
+func newTestTaskSet(invocation *steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID, parentRequestUID string, deadline time.Time) (*testTaskSet, error) {
 	t := testTaskSet{runnable: true, Name: invocation.GetTest().GetName()}
-	t.argsGenerator = args.NewGenerator(invocation, params, workerConfig, parentTaskID, deadline)
+	t.argsGenerator = args.NewGenerator(invocation, params, workerConfig, parentTaskID, parentRequestUID, deadline)
 	t.maxAttempts = 1 + int(inferTestMaxRetries(invocation))
 	return &t, nil
 }
