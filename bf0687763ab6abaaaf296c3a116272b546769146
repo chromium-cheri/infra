@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b9b8c2d_d8eb726e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-07T18:32:25Z",
+      "side": 1,
+      "message": "PTAL, I\u0027m not sure if this change should be submitted or not. When I tried to run my Monorail devserver after rebasing I got an error (pasted below). Since the stacktrace showed proto files, I thought rebuilding my protos might fix it. It did fix the problem for me locally. \n\nBut it sounds like this problem isn\u0027t happening for others on the team, so I\u0027m not sure if this is something specific to my local setup or not. \n\nStacktrace:\n\n\"\"\"\nTraceback (most recent call last):\n  File \"/Users/zhangtiff/infra/gcloud/platform/google_appengine/google/appengine/runtime/wsgi.py\", line 240, in Handle\n    handler \u003d _config_handle.add_wsgi_middleware(self._LoadHandler())\n  File \"/Users/zhangtiff/infra/gcloud/platform/google_appengine/google/appengine/runtime/wsgi.py\", line 311, in _LoadHandler\n    handler, path, err \u003d LoadObject(self._handler)\n  File \"/Users/zhangtiff/infra/gcloud/platform/google_appengine/google/appengine/runtime/wsgi.py\", line 85, in LoadObject\n    obj \u003d __import__(path[0])\n  File \"/Users/zhangtiff/infra/infra/appengine/monorail/monorailapp.py\", line 22, in \u003cmodule\u003e\n    import registerpages\n  File \"/Users/zhangtiff/infra/infra/appengine/monorail/registerpages.py\", line 104, in \u003cmodule\u003e\n    from api.v3 import api_routes as api_routes_v3\n  File \"/Users/zhangtiff/infra/infra/appengine/monorail/api/v3/api_routes.py\", line 24, in \u003cmodule\u003e\n    from api.v3 import issues_servicer\n  File \"/Users/zhangtiff/infra/infra/appengine/monorail/api/v3/issues_servicer.py\", line 11, in \u003cmodule\u003e\n    from api.v3 import converters\n  File \"/Users/zhangtiff/infra/infra/appengine/monorail/api/v3/converters.py\", line 16, in \u003cmodule\u003e\n    from api.v3.api_proto import feature_objects_pb2\n  File \"/Users/zhangtiff/infra/infra/appengine/monorail/api/v3/api_proto/feature_objects_pb2.py\", line 17, in \u003cmodule\u003e\nINFO     2020-07-06 23:22:07,664 module.py:865] default: \"GET / HTTP/1.1\" 500 -\n    from api.v3.api_proto import issue_objects_pb2 as api_dot_v3_dot_api__proto_dot_issue__objects__pb2\n  File \"/Users/zhangtiff/infra/infra/appengine/monorail/api/v3/api_proto/issue_objects_pb2.py\", line 25, in \u003cmodule\u003e\n    create_key\u003d_descriptor._internal_create_key,\nAttributeError: \u0027module\u0027 object has no attribute \u0027_internal_create_key\u0027\n\"\"\"",
+      "revId": "bf0687763ab6abaaaf296c3a116272b546769146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
