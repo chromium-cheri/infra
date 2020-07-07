@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "546f8aa2_a3054114",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/labsetup/abandon_machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-07T09:38:59Z",
+      "side": 1,
+      "message": "Yes. Abandon is delete machinelse.\nDecom is delete machine.",
+      "parentUuid": "4b16c958_554732ac",
+      "revId": "0bea21b168942e0b360706bcab57babe8fefc338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1da3b83_4fde3fc9",
         "filename": "go/src/infra/cmd/shivas/ufs/cmds/labsetup/abandon_machine.go",
         "patchSetId": 2
@@ -56,6 +74,30 @@
       "revId": "0bea21b168942e0b360706bcab57babe8fefc338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cc0be22_2c761a39",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/labsetup/abandon_machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-07T09:38:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1da3b83_4fde3fc9",
+      "range": {
+        "startLine": 22,
+        "startChar": 42,
+        "endLine": 22,
+        "endChar": 44
+      },
+      "revId": "0bea21b168942e0b360706bcab57babe8fefc338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
