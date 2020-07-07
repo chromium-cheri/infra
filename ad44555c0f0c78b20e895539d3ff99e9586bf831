@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "48343832_b29031bb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/analyzer_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-07-07T04:18:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a847a07_296fd793",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "ad44555c0f0c78b20e895539d3ff99e9586bf831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30c3ec3d_9fe7711b",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/analyzer_test.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "ad44555c0f0c78b20e895539d3ff99e9586bf831",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dbb252c_17ec0f78",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/analyzer_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-07-07T04:18:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30c3ec3d_9fe7711b",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 1
+      },
+      "revId": "ad44555c0f0c78b20e895539d3ff99e9586bf831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
