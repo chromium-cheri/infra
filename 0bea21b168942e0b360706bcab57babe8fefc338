@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1da3b83_4fde3fc9",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/labsetup/abandon_machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-07T04:28:38Z",
+      "side": 1,
+      "message": "Extra whitespace",
+      "range": {
+        "startLine": 22,
+        "startChar": 42,
+        "endLine": 22,
+        "endChar": 44
+      },
+      "revId": "0bea21b168942e0b360706bcab57babe8fefc338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9750d891_94419905",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/labsetup/deploy_machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-07T04:28:38Z",
+      "side": 1,
+      "message": "Might wanna add a case where both are specified, At least throw a warning that json input is ignored",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 44
+      },
+      "revId": "0bea21b168942e0b360706bcab57babe8fefc338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75a6ca05_0b45d4d9",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/labsetup/redeploy_machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-07T04:28:38Z",
+      "side": 1,
+      "message": "Here too. Unless it\u0027s documented elsewhere 😊",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 44
+      },
+      "revId": "0bea21b168942e0b360706bcab57babe8fefc338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
