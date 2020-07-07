@@ -46,17 +46,29 @@ func toLocation(rack, datacenter string) *fleet.Location {
 	}
 	switch strings.ToLower(datacenter) {
 	case "atl97":
-		l.Lab = fleet.Lab_LAB_DATACENTER_ATL97
+		l.Lab = &fleet.Lab{
+			Locality: fleet.Locality_LAB_DATACENTER_ATL97,
+		}
 	case "iad97":
-		l.Lab = fleet.Lab_LAB_DATACENTER_IAD97
+		l.Lab = &fleet.Lab{
+			Locality: fleet.Locality_LAB_DATACENTER_IAD97,
+		}
 	case "mtv96":
-		l.Lab = fleet.Lab_LAB_DATACENTER_MTV96
+		l.Lab = &fleet.Lab{
+			Locality: fleet.Locality_LAB_DATACENTER_MTV96,
+		}
 	case "mtv97":
-		l.Lab = fleet.Lab_LAB_DATACENTER_MTV97
+		l.Lab = &fleet.Lab{
+			Locality: fleet.Locality_LAB_DATACENTER_MTV97,
+		}
 	case "lab01":
-		l.Lab = fleet.Lab_LAB_DATACENTER_FUCHSIA
+		l.Lab = &fleet.Lab{
+			Locality: fleet.Locality_LAB_DATACENTER_FUCHSIA,
+		}
 	default:
-		l.Lab = fleet.Lab_LAB_UNSPECIFIED
+		l.Lab = &fleet.Lab{
+			Name: datacenter,
+		}
 	}
 	return l
 }
