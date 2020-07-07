@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "d4071dc5_a7a51523",
+        "filename": "appengine/monorail/framework/framework_constants.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-07T16:12:39Z",
+      "side": 1,
+      "message": "What about renaming MEMCACHE_EXPIRATION to CACHE_EXPIRATION?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 5
+      },
+      "revId": "43528fb26bd55db7c07668596057706b1207579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "041d253c_695a350b",
         "filename": "appengine/monorail/services/caches.py",
         "patchSetId": 4
