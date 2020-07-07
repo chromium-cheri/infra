@@ -211,6 +211,30 @@
     },
     {
       "key": {
+        "uuid": "4fdf1cbc_a154e58e",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-07T16:52:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81c11bd7_58b16a28",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 23
+      },
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24bb15f2_c59cdd38",
         "filename": "appengine/monorail/services/caches.py",
         "patchSetId": 3
@@ -329,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "365ccb68_d629b362",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-07T16:52:03Z",
+      "side": 1,
+      "message": "Added this in Patchset 5.",
+      "parentUuid": "96c4422f_2fcbd938",
+      "range": {
+        "startLine": 215,
+        "startChar": 2,
+        "endLine": 215,
+        "endChar": 39
+      },
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e537699_930f4651",
         "filename": "appengine/monorail/services/caches.py",
         "patchSetId": 3
@@ -396,6 +444,30 @@
       "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "593e674f_55882bcf",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-07T16:52:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "507e5696_4c16e660",
+      "range": {
+        "startLine": 222,
+        "startChar": 6,
+        "endLine": 222,
+        "endChar": 23
+      },
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -504,6 +576,30 @@
     },
     {
       "key": {
+        "uuid": "4422dc0c_8bc86cf7",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-07T16:52:03Z",
+      "side": 1,
+      "message": "Here are the docs that I read:\nhttps://redis-py.readthedocs.io/en/stable/#redis.Redis.mget\n\nThe following output is the test that I ran:\n\u003e\u003e\u003e import redis\n\u003e\u003e\u003e r\u003dredis.Redis()\n\u003e\u003e\u003e r.set(\u0027123\u0027,\u002712300\u0027)\nTrue\n\u003e\u003e\u003e r.mget(\u0027123\u0027,\u0027456\u0027)\n[\u002712300\u0027, None]",
+      "parentUuid": "2058a6de_b1898831",
+      "range": {
+        "startLine": 342,
+        "startChar": 9,
+        "endLine": 342,
+        "endChar": 25
+      },
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "77429f8d_cdee144f",
         "filename": "appengine/monorail/services/caches.py",
         "patchSetId": 3
@@ -524,6 +620,30 @@
       "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f37c474f_50ea7cc8",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-07T16:52:03Z",
+      "side": 1,
+      "message": "renamed to `identifier`",
+      "parentUuid": "77429f8d_cdee144f",
+      "range": {
+        "startLine": 388,
+        "startChar": 56,
+        "endLine": 388,
+        "endChar": 57
+      },
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
