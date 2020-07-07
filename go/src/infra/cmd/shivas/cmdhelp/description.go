@@ -318,21 +318,25 @@ Example OS machine deployment for a Labstation:
 The protobuf definition of a deployed machine is part of
 https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto#24`
 
-	// AddMachinelsePrototypeLongDesc long description for AddMachinelsePrototypeCmd
-	AddMachinelsePrototypeLongDesc string = `add MachineLSEPrototype by name.
-./shivas machinelseprototype add -j -f machinelseprototype.json
-Adds a MachineLSEPrototype by reading a JSON file input.
+	// AddMachineConfigLongDesc long description for AddMachineConfigCmd
+	AddMachineConfigLongDesc string = `Add configuration for machine deployment.
 
-./shivas machinelseprototype add -i
-Adds a MachineLSEPrototype by reading input through interactive mode.`
+Examples:	
+shivas add-machineconfig -f machineconfig.json
+Adds a machineconfig by reading a JSON file input.
 
-	// UpdateMachinelsePrototypeLongDesc long description for UpdateMachinelsePrototypeCmd
-	UpdateMachinelsePrototypeLongDesc string = `update MachineLSEPrototype by name.
-./shivas machinelseprototype set -j -f machinelseprototype.json
-Updates a MachineLSEPrototype by reading a JSON file input.
+shivas add-machineconfig -i
+Adds a machineconfig by reading input through interactive mode.`
 
-./shivas machinelseprototype set -i
-Updates a MachineLSEPrototype by reading input through interactive mode.`
+	// UpdateMachineConfigLongDesc long description for UpdateMachineConfigCmd
+	UpdateMachineConfigLongDesc string = `Update configuration for machine deployment.
+
+Examples:
+shivas update-machineconfig -f machineconfig.json
+Updates a machineconfig by reading a JSON file input.
+
+shivas update-machineconfig -i
+Updates a machineconfig by reading input through interactive mode.`
 
 	// ListMachinelsePrototypeLongDesc long description for ListMachinelsePrototypeCmd
 	ListMachinelsePrototypeLongDesc string = `list all MachineLSEPrototypes
@@ -351,10 +355,10 @@ Fetches 100 items and prints the output in JSON format
 `
 
 	// MachinelsePrototypeFileText description for machinelseprototype file input
-	MachinelsePrototypeFileText string = `Path to a file containing MachineLSEPrototype specification in JSON format.
-This file must contain one MachineLSEPrototype JSON message
+	MachinelsePrototypeFileText string = `Path to a file containing configuration for machine deployment specification in JSON format.
+This file must contain one machine configuration JSON message
 
-Example MachineLSEPrototype:
+Example Browser configuration for machine deployment:
 {
 	"name": "browser-lab:vm",
 	"peripheralRequirements": [{
@@ -370,6 +374,6 @@ Example MachineLSEPrototype:
 	}]
 }
 
-The protobuf definition of MachineLSEPrototype is part of
+The protobuf definition of configuration for machine deployment is part of
 https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/lse_prototype.proto#29`
 )

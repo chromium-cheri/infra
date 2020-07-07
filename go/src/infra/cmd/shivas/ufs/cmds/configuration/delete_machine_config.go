@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package machinelseprototype
+package configuration
 
 import (
 	"fmt"
@@ -12,35 +12,38 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/grpc/prpc"
+
 	"infra/cmd/shivas/site"
 	"infra/cmd/shivas/utils"
 	"infra/cmdsupport/cmdlib"
-	UfleetAPI "infra/unifiedfleet/api/v1/rpc"
-	UfleetUtil "infra/unifiedfleet/app/util"
+	ufsAPI "infra/unifiedfleet/api/v1/rpc"
+	ufsUtil "infra/unifiedfleet/app/util"
 )
 
-// DeleteMachinelsePrototypeCmd delete machinelsePrototype by given name.
-var DeleteMachinelsePrototypeCmd = &subcommands.Command{
-	UsageLine: "del",
-	ShortDesc: "delete MachineLSEPrototype by name",
-	LongDesc: `delete MachineLSEPrototype by name.
-	./shivas machinelseprototype del {MachineLSEPrototype Name}
-	Deletes the given MachineLSEPrototype.`,
+// DeleteMachineConfigCmd delete MachineLSEPrototype by given name.
+var DeleteMachineConfigCmd = &subcommands.Command{
+	UsageLine: "delete-machineconfig",
+	ShortDesc: "Delete configuration for machine deployment",
+	LongDesc: `Delete configuration for machine deployment.
+
+Example:
+shivas delete-machineconfig {MachineConfig Name}
+Deletes the given machineconfig.`,
 	CommandRun: func() subcommands.CommandRun {
-		c := &deleteMachinelsePrototype{}
+		c := &deleteMachineConfig{}
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		return c
 	},
 }
 
-type deleteMachinelsePrototype struct {
+type deleteMachineConfig struct {
 	subcommands.CommandRunBase
 	authFlags authcli.Flags
 	envFlags  site.EnvFlags
 }
 
-func (c *deleteMachinelsePrototype) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+func (c *deleteMachineConfig) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
 		cmdlib.PrintError(a, err)
 		return 1
@@ -48,7 +51,7 @@ func (c *deleteMachinelsePrototype) Run(a subcommands.Application, args []string
 	return 0
 }
 
-func (c *deleteMachinelsePrototype) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
+func (c *deleteMachineConfig) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
 	if err := c.validateArgs(); err != nil {
 		return err
 	}
@@ -59,18 +62,18 @@ func (c *deleteMachinelsePrototype) innerRun(a subcommands.Application, args []s
 		return err
 	}
 	prompt := utils.CLIPrompt(a.GetOut(), os.Stdin, false)
-	if !prompt(fmt.Sprintf("Are you sure you want to delete MachineLSEPrototype: %s", args[0])) {
+	if !prompt(fmt.Sprintf("Are you sure you want to delete the machineconfig: %s", args[0])) {
 		return nil
 	}
 	e := c.envFlags.Env()
 	fmt.Printf("Using UnifiedFleet service %s\n", e.UnifiedFleetService)
-	ic := UfleetAPI.NewFleetPRPCClient(&prpc.Client{
+	ic := ufsAPI.NewFleetPRPCClient(&prpc.Client{
 		C:       hc,
 		Host:    e.UnifiedFleetService,
 		Options: site.DefaultPRPCOptions,
 	})
-	_, err = ic.DeleteMachineLSEPrototype(ctx, &UfleetAPI.DeleteMachineLSEPrototypeRequest{
-		Name: UfleetUtil.AddPrefix(UfleetUtil.MachineLSEPrototypeCollection, args[0]),
+	_, err = ic.DeleteMachineLSEPrototype(ctx, &ufsAPI.DeleteMachineLSEPrototypeRequest{
+		Name: ufsUtil.AddPrefix(ufsUtil.MachineLSEPrototypeCollection, args[0]),
 	})
 	if err == nil {
 		fmt.Fprintln(a.GetOut(), args[0], "deleted successfully.")
@@ -79,9 +82,9 @@ func (c *deleteMachinelsePrototype) innerRun(a subcommands.Application, args []s
 	return err
 }
 
-func (c *deleteMachinelsePrototype) validateArgs() error {
+func (c *deleteMachineConfig) validateArgs() error {
 	if c.Flags.NArg() == 0 {
-		return cmdlib.NewUsageError(c.Flags, "Please provide a MachineLSEPrototype Name")
+		return cmdlib.NewUsageError(c.Flags, "Please provide the machineconfig name to be deleted.")
 	}
 	return nil
 }
