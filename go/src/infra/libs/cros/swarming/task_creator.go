@@ -120,7 +120,7 @@ func changeDUTStateCommand(task string) []string {
 	return []string{
 		"/bin/sh",
 		"-c",
-		fmt.Sprintf("/opt/infra-tools/skylab_swarming_worker -task-name %s; while true; do sleep 60; echo Zzz...; done", task),
+		fmt.Sprintf("/opt/infra-tools/skylab_swarming_worker -task-name %s; echo Zzz...; do sleep 180", task),
 	}
 }
 
