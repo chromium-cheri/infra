@@ -16,6 +16,161 @@
       "revId": "848f1cde4e130924379e8795bf4caeeace8c3ab6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d70e2585_0323014d",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-07T01:47:49Z",
+      "side": 1,
+      "message": "unnecessary",
+      "range": {
+        "startLine": 176,
+        "startChar": 15,
+        "endLine": 176,
+        "endChar": 16
+      },
+      "revId": "848f1cde4e130924379e8795bf4caeeace8c3ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1463f4b_29d4fb21",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-07T01:47:49Z",
+      "side": 1,
+      "message": "this does not help much because we are appending the sorted list.\nperhaps we should extend(), and then call sort",
+      "range": {
+        "startLine": 176,
+        "startChar": 8,
+        "endLine": 176,
+        "endChar": 14
+      },
+      "revId": "848f1cde4e130924379e8795bf4caeeace8c3ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d55c05f0_3cbe2be7",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-07T01:47:49Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/pyguide.html#381-docstrings",
+      "revId": "848f1cde4e130924379e8795bf4caeeace8c3ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24241577_710fb3e5",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-07T01:47:49Z",
+      "side": 1,
+      "message": "we shouldn\u0027t mutate the param. why not \n\n  experiments[config.EXPERIMENT_CANARY] \u003d _should_enable_experiment(_DEFAULT_CANARY_PERCENTAGE)",
+      "range": {
+        "startLine": 235,
+        "startChar": 8,
+        "endLine": 235,
+        "endChar": 57
+      },
+      "revId": "848f1cde4e130924379e8795bf4caeeace8c3ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a31e827_080c2707",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-07T01:47:49Z",
+      "side": 1,
+      "message": "nit: w",
+      "range": {
+        "startLine": 241,
+        "startChar": 15,
+        "endLine": 241,
+        "endChar": 16
+      },
+      "revId": "848f1cde4e130924379e8795bf4caeeace8c3ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8c21b42_7d625ff8",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-07T01:47:49Z",
+      "side": 1,
+      "message": "nit: period\nsame below",
+      "range": {
+        "startLine": 241,
+        "startChar": 66,
+        "endLine": 241,
+        "endChar": 67
+      },
+      "revId": "848f1cde4e130924379e8795bf4caeeace8c3ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbd5b068_ac1a95a6",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-07T01:47:49Z",
+      "side": 1,
+      "message": "nit: unnecessary",
+      "range": {
+        "startLine": 243,
+        "startChar": 46,
+        "endLine": 243,
+        "endChar": 47
+      },
+      "revId": "848f1cde4e130924379e8795bf4caeeace8c3ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
