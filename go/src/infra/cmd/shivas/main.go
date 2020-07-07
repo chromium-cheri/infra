@@ -18,6 +18,7 @@ import (
 	"infra/cmd/shivas/meta"
 	"infra/cmd/shivas/query"
 	"infra/cmd/shivas/site"
+	sw_tasks "infra/cmd/shivas/swarming/cmds/tasks"
 	"infra/cmd/shivas/ufs/cmds/labsetup"
 	"infra/cmd/shivas/ufs/cmds/resources"
 )
@@ -50,6 +51,8 @@ func getApplication() *cli.Application {
 			labsetup.AbandonMachineCmd,
 			subcommands.Section("Configuration Management"),
 			resources.MachinelsePrototypeCmd,
+			subcommands.Section("State"),
+			sw_tasks.ReserveDutsCmd,
 		},
 	}
 }
