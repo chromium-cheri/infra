@@ -39,7 +39,9 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
         return_value='cr-buildbucket.appspot.com'
     )
 
-    self.patch('creation._should_be_canary', side_effect=lambda p: p > 50)
+    self.patch(
+        'creation._should_enable_experiment', side_effect=lambda p: p > 50
+    )
 
     auth_testing.reset_local_state()
     auth.bootstrap_group('all', [auth.Anonymous])
