@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "c12eb66d_b5a57c31",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/location.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-07T22:10:56Z",
+      "side": 1,
+      "message": "Alternatively, We can just use the string. Choosing a proper lab name can be enforced at the tool WDYT?\n\nPros: \n1. Lab name {chromeos[\\d]} -\u003e Lab enum can be done, but not the other way around. Meaning its easy to add code to do this.\n2. All the barcodes report lab name\n\nCons:\nEvery tool should have this change. Now and in future",
+      "parentUuid": "7e470471_01bbe024",
+      "revId": "7ffe2d4167b3104a76c76897f7ad2881030b8fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23b0873d_3010ca31",
         "filename": "go/src/infra/unifiedfleet/api/v1/proto/location.proto",
         "patchSetId": 6
@@ -82,6 +100,24 @@
       "writtenOn": "2020-07-07T21:54:38Z",
       "side": 1,
       "message": "This change will break current version of shivas. You need to bump up the major version for the client.",
+      "revId": "7ffe2d4167b3104a76c76897f7ad2881030b8fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05f1b572_3d6f9ac6",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/location.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-07T22:10:56Z",
+      "side": 1,
+      "message": "Will do 👍",
+      "parentUuid": "23b0873d_3010ca31",
       "revId": "7ffe2d4167b3104a76c76897f7ad2881030b8fb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
