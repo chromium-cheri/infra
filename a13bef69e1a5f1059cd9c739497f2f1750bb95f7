@@ -16,6 +16,24 @@
       "revId": "a13bef69e1a5f1059cd9c739497f2f1750bb95f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc8d4938_ec7223d5",
+        "filename": "go/src/infra/unifiedfleet/app/util/cros_to_ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-07T16:38:49Z",
+      "side": 1,
+      "message": "Ignore.",
+      "parentUuid": "f60dcf17_c7880a7c",
+      "revId": "a13bef69e1a5f1059cd9c739497f2f1750bb95f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
