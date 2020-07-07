@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "0632f318_00393e12",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1762,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-07T01:10:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ace29f79_0d781668",
+      "range": {
+        "startLine": 1757,
+        "startChar": 4,
+        "endLine": 1762,
+        "endChar": 56
+      },
+      "revId": "8d76c71cc32341ea7e6ef1a635d7d90bb6eae5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "842fbd57_2de9752d",
         "filename": "appengine/monorail/tracker/test/issuebulkedit_test.py",
         "patchSetId": 2
@@ -80,6 +104,30 @@
       "revId": "8d76c71cc32341ea7e6ef1a635d7d90bb6eae5b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0306967_57bc88dd",
+        "filename": "appengine/monorail/tracker/test/issuebulkedit_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-07T01:10:47Z",
+      "side": 1,
+      "message": "Ah yeah, that\u0027s probably a better idea",
+      "parentUuid": "842fbd57_2de9752d",
+      "range": {
+        "startLine": 132,
+        "startChar": 25,
+        "endLine": 132,
+        "endChar": 45
+      },
+      "revId": "8d76c71cc32341ea7e6ef1a635d7d90bb6eae5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
