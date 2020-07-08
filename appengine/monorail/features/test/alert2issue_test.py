@@ -240,6 +240,8 @@ class ProcessEmailNotificationTests(unittest.TestCase, TestData):
     self.assertEqual(actual_issue.status, alert_props['status'])
     self.assertEqual(actual_issue.reporter_id, self.user_id)
     self.assertEqual(actual_issue.component_ids, [self.component_id])
+    print(actual_issue.owner_id)
+    print(alert_props['owner_id'])
     self.assertEqual(actual_issue.owner_id, alert_props['owner_id'])
     self.assertEqual(sorted(actual_issue.labels), sorted(alert_props['labels']))
     return actual_comments
