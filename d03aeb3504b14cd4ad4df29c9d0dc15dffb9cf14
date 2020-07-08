@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94799a49_26e86087",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-08T18:06:38Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "d03aeb3504b14cd4ad4df29c9d0dc15dffb9cf14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5dd47504_5216f7eb",
+        "filename": "go/src/infra/unifiedfleet/app/util/input.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-08T18:06:38Z",
+      "side": 1,
+      "message": "I think a better case would be \u0027pageSize \u003c\u003d 0\u0027. It would handle negative numbers too",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 20
+      },
+      "revId": "d03aeb3504b14cd4ad4df29c9d0dc15dffb9cf14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
