@@ -16,6 +16,24 @@
       "revId": "0c3ae2be9cf82a033984757ef66725332cd48585",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4df3f7ea_01b6f79a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/analyzer_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-07-08T01:29:04Z",
+      "side": 0,
+      "message": "Strictly speaking, yes, this could have been removed independently of this change. But it was necessary for making the tests work with ConfigRules. And since it\u0027s a pretty small change, I think it\u0027s fine to keep it in this CL.",
+      "parentUuid": "0fdf9aaf_332fe2b8",
+      "revId": "0c3ae2be9cf82a033984757ef66725332cd48585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

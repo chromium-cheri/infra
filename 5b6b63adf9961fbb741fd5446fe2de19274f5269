@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bd6af1d9_17026116",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/config/config.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-07-08T01:29:04Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s the idea. Seemed counterproductive to use the term given that we have a KR to get rid of it. You could make the argument though that since it\u0027s referring to a specific thing in another system it should be retained until that system has changed the term. WDYT?",
+      "parentUuid": "eda0836f_6a74b2ca",
+      "range": {
+        "startLine": 7,
+        "startChar": 3,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "5b6b63adf9961fbb741fd5446fe2de19274f5269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c3ab47c_de46ff0d",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/analyzer_test.go",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "5b6b63adf9961fbb741fd5446fe2de19274f5269",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5800481b_d6129a91",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/analyzer_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-07-08T01:29:04Z",
+      "side": 1,
+      "message": "I\u0027ve added a TODO on the gatekeeper analyzer file to remove all gatekeeper related stuff.",
+      "parentUuid": "2c3ab47c_de46ff0d",
+      "revId": "5b6b63adf9961fbb741fd5446fe2de19274f5269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
