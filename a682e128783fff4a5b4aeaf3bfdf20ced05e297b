@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4356563_5f868ace",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-08T17:50:20Z",
+      "side": 1,
+      "message": "Should we check for clientversion? if we are including user-agent in shivas client?\nWe can ask for once for all to update their shivas tool and skip clientversion check?",
+      "revId": "a682e128783fff4a5b4aeaf3bfdf20ced05e297b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
