@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6d2b09c_198a17e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-08T23:35:38Z",
+      "side": 1,
+      "message": "Thanks for kicking this off, Andrew!",
+      "revId": "c9fa5df03cec31483574107e7071cbe51245fcdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07255b85_00c7eb2d",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-08T23:35:38Z",
+      "side": 1,
+      "message": "@jojwang  -thoughts about how we want to handle error aggregation for this function, given that there are multiple exception types?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 11
+      },
+      "revId": "c9fa5df03cec31483574107e7071cbe51245fcdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fac80d1c_e9bd0a75",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-08T23:35:38Z",
+      "side": 1,
+      "message": "missing isn\u0027t an error here",
+      "range": {
+        "startLine": 52,
+        "startChar": 57,
+        "endLine": 52,
+        "endChar": 68
+      },
+      "revId": "c9fa5df03cec31483574107e7071cbe51245fcdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f12aa2b4_71b9e07b",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-08T23:35:38Z",
+      "side": 1,
+      "message": "\u0027%s is not a child issue of %s\u0027, name, request.parent",
+      "range": {
+        "startLine": 66,
+        "startChar": 16,
+        "endLine": 66,
+        "endChar": 73
+      },
+      "revId": "c9fa5df03cec31483574107e7071cbe51245fcdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee7b9d14_8cb7035d",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-08T23:35:38Z",
+      "side": 1,
+      "message": "Might be worth noting we\u0027re using GetIssue rather than GetIssuesDict in order to make our error handling easier. There is a performance cost to this.",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 18
+      },
+      "revId": "c9fa5df03cec31483574107e7071cbe51245fcdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3edc20eb_d486c53f",
+        "filename": "appengine/monorail/api/v3/test/issues_servicer_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-08T23:35:38Z",
+      "side": 1,
+      "message": "This is actually an input error. Please add validation in the code that would raise an error on this input\n\nprojects/cow would be the resource name",
+      "range": {
+        "startLine": 100,
+        "startChar": 8,
+        "endLine": 100,
+        "endChar": 21
+      },
+      "revId": "c9fa5df03cec31483574107e7071cbe51245fcdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
