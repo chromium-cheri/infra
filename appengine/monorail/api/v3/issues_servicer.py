@@ -44,6 +44,33 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
     return self.converter.ConvertIssue(issue)
 
   @monorail_servicer.PRPCMethod
+  def BatchGetIssues(self, mc, request):
+    # type: (MonorailContext, BatchGetIssuesRequest) -> BatchGetIssuesResponse
+    """pRPC API method that implements GetIssue.
+
+    Raises:
+      InputException: If `names` is formatted incorrectly or missing. Or if a
+          parent collection in `names` does not match the value in `parent`.
+      NoSuchIssueException: If any of the given issues do not exist.
+      PermissionException If the requester does not have permission to view one
+          (or more) of the given issues. Or if any of the `names`
+    """
+    api_issues = []
+    with work_env.WorkEnv(mc, self.services) as we:
+      for name in request.names:
+        if request.parent:
+          match = rnc._GetResourceNameMatch(name, rnc.ISSUE_NAME_RE)
+          project = match.group('project')
+          if project != request.parent:
+            raise exceptions.InputException(
+                'Parent: %s not found in name: %s', request.parent, name)
+
+        issue_id = rnc.IngestIssueName(mc.cnxn, name, self.services)
+        api_issues.append(we.GetIssue(issue_id, allow_viewing_deleted=True))
+    return issues_pb2.BatchGetIssuesResponse(
+        issues=self.converter.ConvertIssues(api_issues))
+
+  @monorail_servicer.PRPCMethod
   def SearchIssues(self, mc, request):
     # type: (MonorailContext, SearchIssuesRequest) -> SearchIssuesResponse
     """pRPC API method that implements SearchIssue.
