@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "eda0836f_6a74b2ca",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/config/config.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-07-08T01:20:09Z",
+      "side": 1,
+      "message": "These are master names, right? I\u0027m guessing you want to avoid the master terminology. This is a little confusing though because \"trees\" in SoM means something else (most of the masters below are under the \"Chromium\" tree).\n\nNot sure I have a better idea, though.",
+      "range": {
+        "startLine": 7,
+        "startChar": 3,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "5b6b63adf9961fbb741fd5446fe2de19274f5269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c3ab47c_de46ff0d",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/analyzer_test.go",
         "patchSetId": 1
