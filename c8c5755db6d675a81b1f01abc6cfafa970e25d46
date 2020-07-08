@@ -164,6 +164,30 @@
     },
     {
       "key": {
+        "uuid": "748bf8b0_78452162",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-08T20:33:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eaacd6b_6a514980",
+      "range": {
+        "startLine": 205,
+        "startChar": 6,
+        "endLine": 205,
+        "endChar": 30
+      },
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4440e50_6acbd793",
         "filename": "appengine/monorail/services/caches.py",
         "patchSetId": 3
@@ -600,6 +624,30 @@
     },
     {
       "key": {
+        "uuid": "d265c74c_f714e640",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-08T20:33:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4422dc0c_8bc86cf7",
+      "range": {
+        "startLine": 342,
+        "startChar": 9,
+        "endLine": 342,
+        "endChar": 25
+      },
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77429f8d_cdee144f",
         "filename": "appengine/monorail/services/caches.py",
         "patchSetId": 3
@@ -664,6 +712,24 @@
     },
     {
       "key": {
+        "uuid": "782bd4b4_dba0cfa1",
+        "filename": "appengine/monorail/services/test/caches_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-08T20:33:08Z",
+      "side": 1,
+      "message": "These functions were removed.",
+      "parentUuid": "2614ba65_f1ff0d8e",
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "366989ad_4f1d711b",
         "filename": "appengine/monorail/services/test/caches_test.py",
         "patchSetId": 3
@@ -678,6 +744,24 @@
       "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbd5fe6b_0c308346",
+        "filename": "appengine/monorail/services/test/caches_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-08T20:33:08Z",
+      "side": 1,
+      "message": "This test was removed. But thank you for the feedback about good test design.",
+      "parentUuid": "366989ad_4f1d711b",
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
