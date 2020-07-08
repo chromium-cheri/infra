@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "06ed4e55_26a55978",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/config/config.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-07-08T02:06:20Z",
+      "side": 1,
+      "message": "I\u0027ve changed it to \"master\".",
+      "parentUuid": "5cd80332_f11a7288",
+      "range": {
+        "startLine": 7,
+        "startChar": 3,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "5b6b63adf9961fbb741fd5446fe2de19274f5269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c3ab47c_de46ff0d",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/analyzer_test.go",
         "patchSetId": 1
