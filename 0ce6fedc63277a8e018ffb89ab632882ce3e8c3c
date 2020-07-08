@@ -16,6 +16,29 @@
       "revId": "0ce6fedc63277a8e018ffb89ab632882ce3e8c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d690267c_b2b31048",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-08T16:21:03Z",
+      "side": 1,
+      "message": "re our GVC conversation about raising input exceptions + filter rule exceptions:\n\nBased on the other CL, I assume you went with raising these exceptions separately from raising filter rule exceptions (IOW, we\u0027re not aggregating them) ?\n(I think that makes sense since we\u0027re already accumulating a bunch of errors here, so separating the filter exception raising only requires one extra round trip)\n\nIf we don\u0027t plan on having other \u0027phases\u0027 that may raise exceptions that we want to bundle with these exceptions, I think this would be a good helper method.\nLike somewhere right under tracker_helpers.AssertIssueChangesValid(). \nIdeally I feel like AssertIssueChangesValid() and AssertNewIssueValid() should share some code, but while I don\u0027t know how we can combine them right now, I would like to keep them close together. \ne.g. if we ever want to add or change these things we\u0027re enforcing, keeping these two close would help make sure that we make those changes in both issuechangesvalid and newissuevalid or it\u0027d be easier to spot that one is checking summary and description length while the other is not.",
+      "range": {
+        "startLine": 974,
+        "startChar": 6,
+        "endLine": 974,
+        "endChar": 76
+      },
+      "revId": "0ce6fedc63277a8e018ffb89ab632882ce3e8c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
