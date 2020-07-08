@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "2c3ab47c_de46ff0d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/analyzer_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-07-08T01:13:44Z",
+      "side": 1,
+      "message": "Perhaps you want to add a TODO to remove this after we finish?",
+      "revId": "5b6b63adf9961fbb741fd5446fe2de19274f5269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68dfbcb7_a7522ea3",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/config.go",
         "patchSetId": 1
