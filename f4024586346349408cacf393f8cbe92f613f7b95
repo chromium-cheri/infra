@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "275cdeb7_3d2226a7",
+        "filename": "infra/config/subprojects/infra.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-08T20:56:54Z",
+      "side": 1,
+      "message": "Should these two also be cleaned up?",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 68
+      },
+      "revId": "f4024586346349408cacf393f8cbe92f613f7b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
