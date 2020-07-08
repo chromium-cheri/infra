@@ -72,6 +72,7 @@ from search import frontendsearchpipeline
 from services import features_svc
 from services import tracker_fulltext
 from sitewide import sitewide_helpers
+from tracker import field_helpers
 from tracker import rerank_helpers
 from tracker import tracker_bizobj
 from tracker import tracker_constants
@@ -955,13 +956,6 @@ class WorkEnv(object):
     self._AssertPermInProject(permissions.CREATE_ISSUE, project)
 
     # TODO(crbug/monorail/7197): The following are needed for v3 API
-    # Phase 5.1 Validate input
-    # Check proposed owner is in project, else throw
-    # Check proposed owner is not a group, else throw
-    # Check summary is not too long, else throw
-    # Check description is not blank string, else throw
-    # Check description is not too long, else throw
-    # Check every proposed field value is valid against field def, else throw
     # Phase 5.2 Validate sufficient attachment quota and update
     # Phase 5.3 Must respect filter rule errors, either update underlying
     # issue_svc.CreateIssue to throw/accumulate filter rule errors, or check
@@ -976,6 +970,24 @@ class WorkEnv(object):
 
     with self.mc.profiler.Phase('creating issue in project %r' % project_id):
       config = self.services.config.GetProjectConfig(self.mc.cnxn, project_id)
+
+      with exceptions.ErrorAggregator(exceptions.InputException) as err_agg:
+        owner_is_valid, owner_err_msg = tracker_helpers.IsValidIssueOwner(
+            self.mc.cnxn, project, owner_id, self.services)
+        if not owner_is_valid:
+          err_agg.AddErrorMessage(owner_err_msg)
+        if not summary.strip():
+          err_agg.AddErrorMessage('Summary is required')
+        if not marked_description.strip():
+          err_agg.AddErrorMessage('Description is required')
+        if len(summary) > tracker_constants.MAX_SUMMARY_CHARS:
+          err_agg.AddErrorMessage('Summary is too long')
+        if len(marked_description) > tracker_constants.MAX_COMMENT_CHARS:
+          err_agg.AddErrorMessage('Description is too long')
+        field_validity_errors = field_helpers.ValidateCustomFields(
+            self.mc.cnxn, self.services, field_values, config, project)
+        if field_validity_errors:
+          err_agg.AddErrorMessage("\n".join(field_validity_errors))
 
       status = framework_bizobj.CanonicalizeLabel(status)
       labels = [framework_bizobj.CanonicalizeLabel(l) for l in labels]
