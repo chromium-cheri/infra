@@ -63,6 +63,30 @@
       "revId": "711363f06cf2b5f09752ea2ef2a8d59ce5b741db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e12853b0_fd383a7d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-08T19:14:34Z",
+      "side": 1,
+      "message": "should they also be rejected by shivas tool? as anyway you need to convert the json file to the machinelse format.  looks like it\u0027s an invalid input from json file that we can check locally.",
+      "parentUuid": "3198dcb6_a370b408",
+      "range": {
+        "startLine": 231,
+        "startChar": 24,
+        "endLine": 231,
+        "endChar": 102
+      },
+      "revId": "711363f06cf2b5f09752ea2ef2a8d59ce5b741db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
