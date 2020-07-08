@@ -1543,6 +1543,82 @@ class ModifyIssuesHelpersTest(unittest.TestCase):
     self.config.field_defs = [self.int_fd]
     self.services.config.StoreConfig('cnxn', self.config)
 
+  def testModifyIssuesPBs(self):
+    issue_delta_pairs = []
+    no_change_iid = 78942
+
+    issue_2 = _Issue('proj', 2)
+    self.services.issue.TestAddIssue(issue_2)
+
+    issue_3 = _Issue('proj', 3)
+    self.services.issue.TestAddIssue(issue_3)
+
+    issue_4 = _Issue('proj', 4)
+    self.services.issue.TestAddIssue(issue_4)
+
+    issue_5 = _Issue('proj', 5)
+    self.services.issue.TestAddIssue(issue_5)
+
+    issue_6 = _Issue('proj', 6)
+    self.services.issue.TestAddIssue(issue_6)
+
+    issue_7 = _Issue('proj', 7)
+    self.services.issue.TestAddIssue(issue_7)
+    delta_7 = tracker_pb2.IssueDelta(labels_add=['more_chickens'])
+
+    issue_1 = _Issue('proj', 1)
+    issue_1.owner_id = 999
+    issue_1.cc_ids = [111, 222]
+    issue_1.labels = ['dont_touch', 'remove_me']
+    issue_1.merged_into = issue_2.issue_id
+    issue_1.blocked_on_iids = [no_change_iid, issue_5.issue_id]
+    issue_1.blocking_iids = [no_change_iid, issue_7.issue_id]
+    self.services.issue.TestAddIssue(issue_1)
+
+    # A 404-suffixed ID means it does not exist in the issue.
+    delta_1 = tracker_pb2.IssueDelta(
+        owner_id=888,
+        cc_ids_remove=[222, 404], cc_ids_add=[333],
+        labels_remove=['remove_me', 'remove_404'], labels_add=['add_me'],
+        merged_into=issue_3.issue_id,
+        blocked_on_add=[issue_4.issue_id], blocked_on_remove=[issue_5.issue_id, 78404],
+        blocking_add=[issue_6.issue_id], blocking_remove=[issue_7.issue_id, 78404])
+    issue_delta_pairs.append((issue_1, delta_1))
+    expected_1 = copy.deepcopy(issue_1)
+    expected_1.owner_id = 888
+    expected_1.cc_ids = [111, 333]
+    expected_1.labels = ['dont_touch', 'add_me']
+    expected_1.merged_into = issue_3.issue_id
+    expected_1.blocked_on_iids = [no_change_iid, issue_4.issue_id]
+    expected_1.blocking_iids = [no_change_iid, issue_6.issue_id]
+
+    expected_amendments {}
+
+
+    expected_2 = copy.deepcopy(issue_2)
+
+
+
+
+
+
+
+
+    actual_tuple = tracker_helpers.ModifyIssuePBs(
+        self.cnxn, issue_delta_pairs, self.services.issue)
+    expected_tuple = tracker_helpers.ModifyIssuePBsTuple()
+    self.assertEqual(actual_tuple, expected_tuple)
+
+  def testModifyIssuePBs_Empty(self):
+    issue_delta_pairs = []
+    actual_tuple = tracker_helpers.ModifyIssuePBs(
+        self.cnxn, issue_delta_pairs, self.services.issue)
+    expected_tuple = tracker_helpers.ModifyIssuePBsTuple(
+        {}, {}, {}, {}, {})
+    self.assertEqual(actual_tuple, expected_tuple)
+
+
+
   def testGroupUniqueDeltaIssues(self):
     """We can identify unique IssueDeltas and group Issues by their deltas."""
     issue_1 = _Issue('proj', 1)
@@ -1684,6 +1760,20 @@ class IssueChangeImpactedIssuesTest(unittest.TestCase):
         issue=fake.IssueService())
     self.cnxn = 'fake connection'
 
+  def testComputeAllImpactedIDs(self):
+    tracker = tracker_helpers._IssueChangeImpactedIssues()
+    tracker.blocking_add[78901].append([1, 2, 3])
+    tracker.blocking_remove[78902] = []
+    tracker.blocked_on_add[78903].append([1, 2, 3])
+    tracker.blocked_on_remove[78904].append([1, 2, 3])
+    tracker.merged_from_add[78905].append([1, 2, 3])
+    tracker.merged_from_remove[78906].append([1, 2, 3])
+
+    actual = tracker.ComputeAllImpactedIIDs()
+    expected = {78901, 78902, 78903, 78904, 78905, 78906}
+    self.assertEqual(actual, expected)
+
+
   def testTrackImpactedIssues(self):
     issue_delta_pairs = []
 
@@ -1712,7 +1802,7 @@ class IssueChangeImpactedIssuesTest(unittest.TestCase):
         merged_into=framework_constants.NO_ISSUE_SPECIFIED)
     issue_delta_pairs.append((issue_4, delta_4))
 
-    impacted_issues = tracker_helpers.IssueChangeImpactedIssues()
+    impacted_issues = tracker_helpers._IssueChangeImpactedIssues()
     for issue, delta in issue_delta_pairs:
       impacted_issues.TrackImpactedIssues(issue, delta)
 
@@ -1745,7 +1835,7 @@ class IssueChangeImpactedIssuesTest(unittest.TestCase):
         })
 
   def testApplyImpactedIssueChanges(self):
-    impacted_tracker = tracker_helpers.IssueChangeImpactedIssues()
+    impacted_tracker = tracker_helpers._IssueChangeImpactedIssues()
     impacted_issue = _Issue('proj', 1)
     impacted_iid = impacted_issue.issue_id
 
@@ -1816,7 +1906,7 @@ class IssueChangeImpactedIssuesTest(unittest.TestCase):
     self.assertEqual(impacted_issue, expected_issue)
 
   def testApplyImpactedIssueChanges_Empty(self):
-    impacted_tracker = tracker_helpers.IssueChangeImpactedIssues()
+    impacted_tracker = tracker_helpers._IssueChangeImpactedIssues()
     impacted_issue = _Issue('proj', 1)
     expected_issue = copy.deepcopy(impacted_issue)
 
@@ -1829,7 +1919,7 @@ class IssueChangeImpactedIssuesTest(unittest.TestCase):
 
   def testApplyImpactedIssueChanges_PartiallyEmptyMergedFrom(self):
     """We can process merged_from changes when one of the lists is empty."""
-    impacted_tracker = tracker_helpers.IssueChangeImpactedIssues()
+    impacted_tracker = tracker_helpers._IssueChangeImpactedIssues()
     impacted_issue = _Issue('proj', 1)
     impacted_iid = impacted_issue.issue_id
     expected_issue = copy.deepcopy(impacted_issue)

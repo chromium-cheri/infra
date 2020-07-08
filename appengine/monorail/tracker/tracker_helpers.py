@@ -1243,6 +1243,66 @@ def _GetEnumFieldValuesAndDocstrings(field_def, config):
   return tuples
 
 
+# ModifyIssuePBsTuple is returned by ModifyIssuePBs and is used to bundle the updated issues.
+# resulting amendments, and old owners needed by the caller to process the changes in the DB
+# and send notifications.
+ModifyIssuePBsTuple = collections.namedtuple(
+    'ModifyIssuePBsTuple',
+    ['issues_to_update_dict', 'merged_from_add_by_iid', 'amendments_by_iid',
+     'imp_amendments_by_iid', 'old_owners_by_iid'])
+# type: (Mapping[int, Issue], DefaultDict[int, Sequence], Mapping[int, Amendment],
+#     Mapping[int, Amendment], Mapping[int, int]) -> None
+
+
+def ModifyIssuePBs(cnxn, issue_delta_pairs, services):
+  # type: (MonorailConnection, Tuple[Issue, IssueDelta], Services) -> ModifyIssuePBsTuple
+  """Modify the given issues in RAM with the given deltas and filter rules."""
+
+  impacted_tracker = _IssueChangeImpactedIssues()
+  project_ids = {issue.project_id for issue, _delta in issue_delta_pairs}
+  configs_by_pid = services.config.GetProjectConfigs(cnxn, list(project_ids))
+
+  # Track issues which have been modified in RAM and will need to
+  # be updated in the DB.
+  issues_to_update_dict = {}
+
+  amendments_by_iid = {}
+  old_owners_by_iid = {}
+  # PHASE 3: Update the main issues in RAM (not indirectly, impacted issues).
+  for issue, delta in issue_delta_pairs:
+    issue = services.issue.GetIssue(cnxn, issue.issue_id)
+    if issue.owner_id:
+      old_owners_by_iid[issue_id] = issue.owner_id
+    configs_by_pid.get(issue.project_id)
+    amendments, impacted_iids = tracker_helpers.ApplyIssueDelta(
+        cnxn, services.issue, issue, delta, config)
+    issues_to_update_dict[issue.issue_id] = issue
+    amendments_by_iid[issue_id] = amendments
+    impacted_tracker.TrackImpactedIssues(issue, delta)
+
+  # PHASE 4: Update impacted issues in RAM.
+  imp_amendments_by_iid = {}
+  impacted_iids = impacted_tracker.ComputeAllImpactedIIDs()
+  for issue_id in impacted_iids:
+    # Changes made to an impacted issue should be on top of changes
+    # made to it in PHASE 3 where it might have been a 'main' issue.
+    if issue_id not in issues_to_update_dict:
+        issues_to_update_dict[issue_id] = self.services.issue.GetIssue(issue_id)
+    issue = issues_to_update_dict.get(issue_id)
+
+    # Apply impacted changes.
+    amendments = impacted_issues.ApplyImpactedIssueChanges(cnxn, issue, services.issue)
+    imp_amendments_by_iid[issue.issue_id] = amendments
+
+  # PHASE 5 Apply filter rules.
+  # TODO(crbug.com/monorail/7657): Apply filter rules and raise exceptions
+  # for errors found.
+
+  return ModifyIssuePBsTuple(
+      issues_to_update_dict, impacted_tracker.merged_from_add,
+      amendments_by_iid, imp_amendments_by_iid, old_owners_by_iid)
+
+
 def GroupUniqueDeltaIssues(issue_delta_pairs):
   # type: (Tuple[Issue, IssueDelta]) -> (
   #     Sequence[IssueDelta], Sequence[Sequence[Issue]])
@@ -1332,7 +1392,7 @@ def _ComputeNewCcsFromIssueMerge(merge_into_issue, source_issues):
   return [cc_id for cc_id in new_cc_ids if cc_id not in merge_into_issue.cc_ids]
 
 
-class IssueChangeImpactedIssues():
+class _IssueChangeImpactedIssues():
   """Class to track changes of issues impacted by updates to other issues."""
 
   def __init__(self):
@@ -1349,6 +1409,11 @@ class IssueChangeImpactedIssues():
     self.blocked_on_remove = collections.defaultdict(list)
     self.merged_from_add = collections.defaultdict(list)
     self.merged_from_remove = collections.defaultdict(list)
+
+  def ComputeAllImpactedIIDs(self):
+    return set(self.blocking_add.keys() + self.blocking_remove.keys() +
+               self.blocked_on_add.keys() + self.blocked_on_remove.keys() +
+               self.merged_from_add.keys() + self.merged_from_remove.keys())
 
   def TrackImpactedIssues(self, issue, delta):
     # type: (Issue, IssueDelta) -> None
