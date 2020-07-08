@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52c8286d_57ce341a",
+        "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_duts.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-08T19:12:12Z",
+      "side": 1,
+      "message": "is the path toooooo long?\n\nswarming/cmds/reserve_duts.go is good enough?",
+      "revId": "36ad035697736a550d6dea863c51bbf85d532a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0b06cac_1f003ef2",
+        "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_duts.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-08T19:12:12Z",
+      "side": 1,
+      "message": "one line between the native package and the external go package",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 6
+      },
+      "revId": "36ad035697736a550d6dea863c51bbf85d532a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd5182b6_c9aae8b8",
+        "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_duts.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-08T19:12:12Z",
+      "side": 1,
+      "message": "one line between the external and internal go package",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "36ad035697736a550d6dea863c51bbf85d532a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bea06fd4_87cd1503",
+        "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_duts.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-08T19:12:12Z",
+      "side": 1,
+      "message": "based on the description here, I feel if bot script can read state from UFS, we don\u0027t even need to bother kicking off a swarming task right? (but for now, it\u0027s needed)",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 100
+      },
+      "revId": "36ad035697736a550d6dea863c51bbf85d532a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c874d74_0fb87e8b",
+        "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_duts.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-08T19:12:12Z",
+      "side": 1,
+      "message": "this isn\u0027t needed as swarming doesn\u0027t care the tool\u0027s client version.",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 30
+      },
+      "revId": "36ad035697736a550d6dea863c51bbf85d532a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ce58919_7ace4b42",
+        "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_duts.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-08T19:12:12Z",
+      "side": 1,
+      "message": "existing creator usually call sth like creator.ReserveTask(), which does both thing together. Any reason to separate them out?",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "36ad035697736a550d6dea863c51bbf85d532a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d272ad7c_b6109ad0",
+        "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_duts.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-08T19:12:12Z",
+      "side": 1,
+      "message": "helper function?",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "36ad035697736a550d6dea863c51bbf85d532a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
