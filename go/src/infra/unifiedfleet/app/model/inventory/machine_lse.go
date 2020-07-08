@@ -170,7 +170,7 @@ func putMachineLSE(ctx context.Context, machineLSE *fleet.MachineLSE, update boo
 	machineLSE.UpdateTime = ptypes.TimestampNow()
 	pm, err := fleetds.Put(ctx, machineLSE, newMachineLSEEntity, update)
 	if err == nil {
-		return pm.(*fleet.MachineLSE), err
+		return pm.(*fleet.MachineLSE), errors.Annotate(err, "put machine LSE").Err()
 	}
 	return nil, err
 }

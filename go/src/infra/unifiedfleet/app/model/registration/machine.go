@@ -196,7 +196,7 @@ func putMachine(ctx context.Context, machine *fleet.Machine, update bool) (*flee
 	machine.UpdateTime = ptypes.TimestampNow()
 	pm, err := fleetds.Put(ctx, machine, newMachineEntity, update)
 	if err == nil {
-		return pm.(*fleet.Machine), err
+		return pm.(*fleet.Machine), errors.Annotate(err, "put machine").Err()
 	}
 	return nil, err
 }

@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"go.chromium.org/gae/service/datastore"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	crimson "go.chromium.org/luci/machine-db/api/crimson/v1"
 	"google.golang.org/grpc/codes"
@@ -32,7 +33,7 @@ func CreateMachineLSE(ctx context.Context, machinelse *fleet.MachineLSE) (*fleet
 	machinelse.Name = machinelse.GetHostname()
 	err := validateMachineLSE(ctx, machinelse)
 	if err != nil {
-		return nil, err
+		return nil, errors.Annotate(err, "create machine LSE").Err()
 	}
 	if machinelse.GetChromeosMachineLse().GetDeviceLse().GetDut() != nil {
 		// ChromeOSMachineLSE for a DUT
@@ -484,7 +485,10 @@ func validateMachineLSE(ctx context.Context, machinelse *fleet.MachineLSE) error
 
 	if len(machineIDs) != 0 {
 		for _, machineID := range machineIDs {
-			resources = append(resources, GetMachineResource(machineID))
+			// TODO: should disallow deploying un-registered machines later
+			if machineID != "" {
+				resources = append(resources, GetMachineResource(machineID))
+			}
 		}
 	}
 	if machineLSEPrototypeID != "" {
