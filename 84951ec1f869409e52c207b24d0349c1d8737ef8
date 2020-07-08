@@ -16,6 +16,24 @@
       "revId": "84951ec1f869409e52c207b24d0349c1d8737ef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6e129d8_085b68cb",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/location.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-08T20:48:33Z",
+      "side": 1,
+      "message": "I agree that Location.Location is a bad idea. But, desc will give a wrong idea (I mean it can be mistaken for human readable description). I wanted to avoid name because it can be mistaken for hostname due to similarities in data. I\u0027ll try to come up with some thing. If I don\u0027t find a decent synonym, I\u0027ll use some form of \u0027barcode-name\u0027.",
+      "parentUuid": "e4dbb6a1_34f84733",
+      "revId": "84951ec1f869409e52c207b24d0349c1d8737ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
