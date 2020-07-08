@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c09259c5_fc9e2a6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-08T23:38:21Z",
+      "side": 1,
+      "message": "Small helper method.\nSee draft CL below for why it\u0027s needed.\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2285852/3/appengine/monorail/tracker/tracker_helpers.py",
+      "revId": "f0d4be983bd1574ce0e5629741232bdb31bf972a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
