@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33aa3a20_4521cab0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-08T02:48:58Z",
+      "side": 1,
+      "message": "While this may be a very straight-forward change it is techncially a breaking change. Our endpoints API for issues.insert never enforced these validations:\n0 \u003c len(summary) \u003c summary_max\n0 \u003c len(description) \u003c description max\nowner must be project member\n\nWhile I doubt this breaks any existing clients for our API users I do want to be cautious. Is this announcement worthy?",
+      "revId": "0ce6fedc63277a8e018ffb89ab632882ce3e8c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
