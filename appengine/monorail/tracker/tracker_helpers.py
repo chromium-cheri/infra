@@ -1243,7 +1243,52 @@ def _GetEnumFieldValuesAndDocstrings(field_def, config):
   return tuples
 
 
-def GroupUniqueDeltaIssues(issue_delta_pairs):
+def ModifyIssuePBs(issue_delta_pairs, is_description, err_agg, comment_content=None):
+  # type: (Tuple[Issue, IssueDelta], Boolean, ErrorAggregator, Optional[str]) -> TODO
+
+  # PHASE 2: Organize data and initiate impacted issues tracking.
+  unique_deltas, issues_for_deltas = _groupUniqueDeltaIssues(
+      issue_delta_pairs)
+  impacted_tracker = _IssueChangeImpactedIssues()
+
+  # Track issues which have been modified in RAM
+  # and will need to be updated in the DB.
+  issues_to_update = {}
+
+  amendments_by_iid = {}
+  old_owners_by_iid = {}
+  # PHASE 3: Update the main issue in RAM (not indirectly, impacted issues).
+  for delta, issue_ids in zip(unique_deltas, issues_for_deltas):
+    for issue_id in issue_ids:
+        issue = self.services.issue.GetIssue(issue_id)
+        if issue.owner_id:
+          old_owners_by_iid[issue_id] = issue.owner_id
+          amendments, impacted_iids = tracker_helpers.ApplyIssueDelta(issue, delta)
+          issues_to_update[issue.issue_id] = issue
+          amendments_by_iid[issue_id] = amendments
+          impacted_tracker.TrackImpactedIssues(issue, delta)
+
+  # PHASE 4: Update impacted issues in RAM.
+  imp_amendments_by_iid = {}
+  impacted_iids = impacted_tracker.computeAllImpactedIIDs()
+  for issue_id in impacted_iids:
+    # Changes made to an impacted issue should be on top of changes
+    # made to it in PHASE 3 where it might have been a 'main' issue.
+    if issue_id not in issues_to_update:
+        issues_to_update[issue_id] = self.services.issue.GetIssue(issue_id)
+    issue = issues_to_update.get(issue_id)
+
+    # Apply impacted changes.
+    amendments = impacted_issues.ApplyImpactedIssueChanges(issue)
+    imp_amendments_by_iid[issue.issue_id] = amendments
+
+  # PHASE 5 Apply filter rules.
+  # TODO figure out errors.
+
+  return ModifyIssuesTuple
+
+
+def _groupUniqueDeltaIssues(issue_delta_pairs):
   # type: (Tuple[Issue, IssueDelta]) -> (
   #     Sequence[IssueDelta], Sequence[Sequence[Issue]])
   """Identifies unique IssueDeltas and groups Issues with identical IssueDeltas.
@@ -1332,7 +1377,7 @@ def _ComputeNewCcsFromIssueMerge(merge_into_issue, source_issues):
   return [cc_id for cc_id in new_cc_ids if cc_id not in merge_into_issue.cc_ids]
 
 
-class IssueChangeImpactedIssues():
+class _IssueChangeImpactedIssues():
   """Class to track changes of issues impacted by updates to other issues."""
 
   def __init__(self):
