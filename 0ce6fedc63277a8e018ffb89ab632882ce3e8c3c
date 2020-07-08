@@ -39,6 +39,30 @@
       "revId": "0ce6fedc63277a8e018ffb89ab632882ce3e8c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19848444_4001e029",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-08T23:55:50Z",
+      "side": 1,
+      "message": "re: input exceptions encompassing filter rule exceptions, yeah I wanted to make a distinction, despite its contribution to potentially additional round trips for end users. Attachment quota validation throws a different error, so there\u0027s that. I don\u0027t expect that to be happening nearly as often though.\n\nre helper method: I had a similar thought but haven\u0027t find a way to make it \"pretty\".\n\nIf we keep the validation up front, prior to constructing an issue proto, we would need to pass in a bunch of params: project, project_config, summary, description, field_values, and owner_id. That just doesn\u0027t seem right to me.\n\nAlternatively, we can do the validation after proto construction, would look like this: https://chromium-review.googlesource.com/c/infra/infra/+/2288734. Let me know what you think of the sketch",
+      "parentUuid": "d690267c_b2b31048",
+      "range": {
+        "startLine": 974,
+        "startChar": 6,
+        "endLine": 974,
+        "endChar": 76
+      },
+      "revId": "0ce6fedc63277a8e018ffb89ab632882ce3e8c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
