@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "957880ab_2f415aef",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/location.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-08T19:17:18Z",
+      "side": 1,
+      "message": "Ya, I agree",
+      "parentUuid": "8959fec2_2dea6b74",
+      "revId": "7ffe2d4167b3104a76c76897f7ad2881030b8fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23b0873d_3010ca31",
         "filename": "go/src/infra/unifiedfleet/api/v1/proto/location.proto",
         "patchSetId": 6

@@ -63,6 +63,30 @@
       "revId": "e308a5f00256d0c75f7de54d74a1758a0d8a9f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b358e167_ce94cb21",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/location.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-08T19:17:18Z",
+      "side": 1,
+      "message": "This sounds like a good idea, provided we store all the location descriptors along with the enum, i.e, Store \u0027chromeos6-row2-rack4-host3\u0027 or \u0027anushruth-desk-where\u0027 along with the location message. This will make backfilling a lot easier",
+      "parentUuid": "54ee95cf_db97f74a",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "e308a5f00256d0c75f7de54d74a1758a0d8a9f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
