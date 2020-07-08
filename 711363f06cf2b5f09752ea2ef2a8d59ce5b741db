@@ -87,6 +87,30 @@
       "revId": "711363f06cf2b5f09752ea2ef2a8d59ce5b741db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b27acd17_ed1ef59a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-08T19:37:46Z",
+      "side": 1,
+      "message": "Done. Yes. Need to add json validator in the client. Removed the check. CL is just reversing the checks for labstation.",
+      "parentUuid": "e12853b0_fd383a7d",
+      "range": {
+        "startLine": 231,
+        "startChar": 24,
+        "endLine": 231,
+        "endChar": 102
+      },
+      "revId": "711363f06cf2b5f09752ea2ef2a8d59ce5b741db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
