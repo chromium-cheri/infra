@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4dbb6a1_34f84733",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/location.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-08T20:15:00Z",
+      "side": 1,
+      "message": "can we name something different(maybe name, desc) than location. location field inside Location is confusing.",
+      "revId": "84951ec1f869409e52c207b24d0349c1d8737ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
