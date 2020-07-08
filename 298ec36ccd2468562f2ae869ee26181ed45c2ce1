@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "3f7f1479_01c71d54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-08T18:45:49Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "298ec36ccd2468562f2ae869ee26181ed45c2ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae3d8ec1_5e01a6b8",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/machine/get_machine.go",
         "patchSetId": 1
@@ -18,6 +35,29 @@
         "startChar": 10,
         "endLine": 83,
         "endChar": 13
+      },
+      "revId": "298ec36ccd2468562f2ae869ee26181ed45c2ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1f95f69_89781c6a",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/machine/list_machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-08T18:45:49Z",
+      "side": 1,
+      "message": "s.",
+      "range": {
+        "startLine": 22,
+        "startChar": 34,
+        "endLine": 22,
+        "endChar": 35
       },
       "revId": "298ec36ccd2468562f2ae869ee26181ed45c2ce1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
