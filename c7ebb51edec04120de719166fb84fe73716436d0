@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f6b4b29_ef13cd3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-08T18:05:09Z",
+      "side": 1,
+      "message": "Minor thing I happened to notice.\n\nThere\u0027s also 3 instances in converters which I\u0027ll fix later to avoid merge conflict with my converters CL.",
+      "revId": "c7ebb51edec04120de719166fb84fe73716436d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
