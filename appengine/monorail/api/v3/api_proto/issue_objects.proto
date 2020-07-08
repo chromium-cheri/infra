@@ -276,7 +276,8 @@ message IssuesListColumn {
 }
 
 // Refers to an issue that may or may not be tracked in Monorail.
-// Only one of `issue` and `ext_identifier` should be set.
+// At least one of `issue` and `ext_identifier` MUST be set; they MUST NOT both
+// be set.
 // Next available tag: 3
 message IssueRef {
   // Resource name of an issue tracked in Monorail
