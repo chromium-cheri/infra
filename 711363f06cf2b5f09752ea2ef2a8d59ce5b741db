@@ -22,6 +22,30 @@
       "revId": "711363f06cf2b5f09752ea2ef2a8d59ce5b741db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3198dcb6_a370b408",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-08T18:33:34Z",
+      "side": 1,
+      "message": "shivas interactive input will reject. This check is for other input like json where they pass empty details for a servo json object.",
+      "parentUuid": "a88bb212_aebc432c",
+      "range": {
+        "startLine": 231,
+        "startChar": 24,
+        "endLine": 231,
+        "endChar": 102
+      },
+      "revId": "711363f06cf2b5f09752ea2ef2a8d59ce5b741db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
