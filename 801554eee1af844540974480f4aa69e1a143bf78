@@ -39,6 +39,30 @@
       "revId": "801554eee1af844540974480f4aa69e1a143bf78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "715f139d_f6a76d38",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-08T23:50:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9075d11_83207f0b",
+      "range": {
+        "startLine": 144,
+        "startChar": 9,
+        "endLine": 144,
+        "endChar": 10
+      },
+      "revId": "801554eee1af844540974480f4aa69e1a143bf78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
