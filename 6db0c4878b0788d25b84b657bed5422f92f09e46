@@ -39,6 +39,30 @@
       "revId": "6db0c4878b0788d25b84b657bed5422f92f09e46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43b94226_74dbe4aa",
+        "filename": "appengine/findit/docs/flake_portal.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-07-09T22:11:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5435e112_aa187d51",
+      "range": {
+        "startLine": 105,
+        "startChar": 73,
+        "endLine": 105,
+        "endChar": 77
+      },
+      "revId": "6db0c4878b0788d25b84b657bed5422f92f09e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
