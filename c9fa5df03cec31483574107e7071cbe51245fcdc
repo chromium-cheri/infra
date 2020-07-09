@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "d3a543ce_d9c06352",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-09T16:59:34Z",
+      "side": 1,
+      "message": "I went with raising a PermissionException first, if applicable, followed by an aggregator of the InputExceptions.\n\nIs there anything special we need to do to handle NoSuchIssueException?",
+      "parentUuid": "85ec0535_42983c58",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 11
+      },
+      "revId": "c9fa5df03cec31483574107e7071cbe51245fcdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fac80d1c_e9bd0a75",
         "filename": "appengine/monorail/api/v3/issues_servicer.py",
         "patchSetId": 2
@@ -86,6 +110,30 @@
       "revId": "c9fa5df03cec31483574107e7071cbe51245fcdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a9140af_ee4a9cda",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-09T16:59:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fac80d1c_e9bd0a75",
+      "range": {
+        "startLine": 52,
+        "startChar": 57,
+        "endLine": 52,
+        "endChar": 68
+      },
+      "revId": "c9fa5df03cec31483574107e7071cbe51245fcdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -132,6 +180,30 @@
       "revId": "c9fa5df03cec31483574107e7071cbe51245fcdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e12c3770_1d976124",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-09T16:59:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f12aa2b4_71b9e07b",
+      "range": {
+        "startLine": 66,
+        "startChar": 16,
+        "endLine": 66,
+        "endChar": 73
+      },
+      "revId": "c9fa5df03cec31483574107e7071cbe51245fcdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -182,6 +254,30 @@
     },
     {
       "key": {
+        "uuid": "9d97f130_7a3a6c9f",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-09T16:59:34Z",
+      "side": 1,
+      "message": "I took jojwang\u0027s snippet and implemented an iteration of it here, PTAL",
+      "parentUuid": "b168ade0_a6dca6a1",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 18
+      },
+      "revId": "c9fa5df03cec31483574107e7071cbe51245fcdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3edc20eb_d486c53f",
         "filename": "appengine/monorail/api/v3/test/issues_servicer_test.py",
         "patchSetId": 2
@@ -202,6 +298,30 @@
       "revId": "c9fa5df03cec31483574107e7071cbe51245fcdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6a4eaac_fbd4a082",
+        "filename": "appengine/monorail/api/v3/test/issues_servicer_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-09T16:59:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3edc20eb_d486c53f",
+      "range": {
+        "startLine": 100,
+        "startChar": 8,
+        "endLine": 100,
+        "endChar": 21
+      },
+      "revId": "c9fa5df03cec31483574107e7071cbe51245fcdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
