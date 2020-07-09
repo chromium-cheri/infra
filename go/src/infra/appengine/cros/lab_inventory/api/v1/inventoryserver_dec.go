@@ -244,6 +244,23 @@ func (s *DecoratedInventory) GetDeviceManualRepairRecords(ctx context.Context, r
 	return
 }
 
+func (s *DecoratedInventory) AddDeviceManualRepairRecords(ctx context.Context, req *AddDeviceManualRepairRecordsRequest) (rsp *AddDeviceManualRepairRecordsResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "AddDeviceManualRepairRecords", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.AddDeviceManualRepairRecords(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "AddDeviceManualRepairRecords", rsp, err)
+	}
+	return
+}
+
 func (s *DecoratedInventory) UpdateDeviceManualRepairRecords(ctx context.Context, req *UpdateDeviceManualRepairRecordsRequest) (rsp *UpdateDeviceManualRepairRecordsResponse, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
