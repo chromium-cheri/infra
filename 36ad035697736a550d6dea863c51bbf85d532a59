@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "05ff1ee0_1d28e96a",
+        "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_duts.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-07-09T22:33:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52c8286d_57ce341a",
+      "revId": "36ad035697736a550d6dea863c51bbf85d532a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0b06cac_1f003ef2",
         "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_duts.go",
         "patchSetId": 13
@@ -39,6 +57,30 @@
       "revId": "36ad035697736a550d6dea863c51bbf85d532a59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce1e1754_302c8b03",
+        "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_duts.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-07-09T22:33:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0b06cac_1f003ef2",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 6
+      },
+      "revId": "36ad035697736a550d6dea863c51bbf85d532a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "0d941c0d_858aa5fc",
+        "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_duts.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-07-09T22:33:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd5182b6_c9aae8b8",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "36ad035697736a550d6dea863c51bbf85d532a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bea06fd4_87cd1503",
         "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_duts.go",
         "patchSetId": 13
@@ -76,6 +142,30 @@
       "writtenOn": "2020-07-08T19:12:12Z",
       "side": 1,
       "message": "based on the description here, I feel if bot script can read state from UFS, we don\u0027t even need to bother kicking off a swarming task right? (but for now, it\u0027s needed)",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 100
+      },
+      "revId": "36ad035697736a550d6dea863c51bbf85d532a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "290c2dc8_b94d40b9",
+        "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_duts.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-07-09T22:33:00Z",
+      "side": 1,
+      "message": "we need one task to apply state for now. later when we will be sure how to manage the state we will revisit it.",
+      "parentUuid": "bea06fd4_87cd1503",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "e99fda26_eb667694",
+        "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_duts.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-07-09T22:33:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c874d74_0fb87e8b",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 30
+      },
+      "revId": "36ad035697736a550d6dea863c51bbf85d532a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ce58919_7ace4b42",
         "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_duts.go",
         "patchSetId": 13
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "98a8dc9a_6b59ed6e",
+        "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_duts.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-07-09T22:33:00Z",
+      "side": 1,
+      "message": "Good idea! I revisited previous CL.",
+      "parentUuid": "7ce58919_7ace4b42",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "36ad035697736a550d6dea863c51bbf85d532a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d272ad7c_b6109ad0",
         "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_duts.go",
         "patchSetId": 13
@@ -154,6 +292,30 @@
       "revId": "36ad035697736a550d6dea863c51bbf85d532a59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "149b1030_cf340601",
+        "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_duts.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-07-09T22:33:00Z",
+      "side": 1,
+      "message": "i have extracted as new method and put to the previous CL",
+      "parentUuid": "d272ad7c_b6109ad0",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "36ad035697736a550d6dea863c51bbf85d532a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
