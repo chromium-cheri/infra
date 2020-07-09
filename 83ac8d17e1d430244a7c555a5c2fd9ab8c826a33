@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "423e66c8_6c98b550",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2020-07-09T22:06:15Z",
+      "side": 1,
+      "message": "Have you tested this? I tried to make a local version and this caused a null pointer panic, though it could be my local implmentation",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 42
+      },
+      "revId": "83ac8d17e1d430244a7c555a5c2fd9ab8c826a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
