@@ -16,6 +16,159 @@
       "revId": "3da014dd0e8760d34e2fe012e9cd5f46e29ce58d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "771bea6b_67e5d229",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-09T19:45:56Z",
+      "side": 1,
+      "message": "I\u0027ve never modified this file before, so I\u0027d defer to someone else for final review. zhangtiff@, would you be a better reviewer?\n\nOne high level comment though: should we use https://pypi.org/project/fakeredis instead of writing our own fake?\nThis week\u0027s ToTT is relevant: http://go/tott/617",
+      "revId": "3da014dd0e8760d34e2fe012e9cd5f46e29ce58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fced1c7_910b66cf",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2853,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-09T19:45:56Z",
+      "side": 1,
+      "message": "The other Fakes in this file exclude the word Fake from the name.",
+      "revId": "3da014dd0e8760d34e2fe012e9cd5f46e29ce58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55cff732_22760f45",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2854,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-09T19:45:56Z",
+      "side": 1,
+      "message": "nit: go/python-style: terminate with a period.",
+      "revId": "3da014dd0e8760d34e2fe012e9cd5f46e29ce58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d17bdf4_a9e4ef8b",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2857,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-09T19:45:56Z",
+      "side": 1,
+      "message": "nit: _store",
+      "revId": "3da014dd0e8760d34e2fe012e9cd5f46e29ce58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18ea63ae_d0acc087",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2859,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-09T19:45:56Z",
+      "side": 1,
+      "message": "nit: go/python-style: \"Unused argument warnings can be suppressed by deleting the variables at the beginning of the function. Always include a comment explaining why you are deleting it. \u0027Unused.\u0027 is sufficient.\"\n\nFun fact: one of my previous teams had a longstanding argument that resulted in the creation of this style rule.",
+      "revId": "3da014dd0e8760d34e2fe012e9cd5f46e29ce58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "220cfb0e_00be07f0",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2867,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-09T19:45:56Z",
+      "side": 1,
+      "message": "nit: \"ordered\"",
+      "revId": "3da014dd0e8760d34e2fe012e9cd5f46e29ce58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d10fadf7_4f9eb360",
+        "filename": "appengine/monorail/testing/test/fake_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-09T19:45:56Z",
+      "side": 1,
+      "message": "Prefer to use explicit constants to minimize test logic.",
+      "revId": "3da014dd0e8760d34e2fe012e9cd5f46e29ce58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c945774_07de285c",
+        "filename": "appengine/monorail/testing/test/fake_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-09T19:45:56Z",
+      "side": 1,
+      "message": "I would call this covered by the SetAndGet test, so not needed.\n\nI can\u0027t find specific guidance or documentation for this, but I think it\u0027s better to test only the public API. Since `_store` is private, this means testing set and get together.",
+      "revId": "3da014dd0e8760d34e2fe012e9cd5f46e29ce58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09eb1c74_ab6f2c08",
+        "filename": "appengine/monorail/testing/test/fake_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-09T19:45:56Z",
+      "side": 1,
+      "message": "Prefer doing everything explicitly rather than using a loop for this.\nhttp://go/unit-test-practices#control-structures",
+      "revId": "3da014dd0e8760d34e2fe012e9cd5f46e29ce58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
