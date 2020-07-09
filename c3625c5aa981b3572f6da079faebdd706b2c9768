@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c4ba972_59613719",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-09T18:15:13Z",
+      "side": 0,
+      "message": "Yeah, this is ok to remove.\n\nWe should remove this too:\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/services/project_svc.py;l\u003d66\n\nAnd maybe this as well, but not sure if it\u0027s safe:\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/proto/project_pb2.py;l\u003d104\n\nMight want to do that in a separate CL.",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 15
+      },
+      "revId": "c3625c5aa981b3572f6da079faebdd706b2c9768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
