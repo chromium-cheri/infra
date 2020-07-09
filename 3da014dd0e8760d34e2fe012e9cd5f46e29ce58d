@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "afefd394_95623d3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-09T20:32:50Z",
+      "side": 1,
+      "message": "Yup, I\u0027m happy to review this - I\u0027ve used and modified Monorail\u0027s fakes several times before. \n\nI can\u0027t comment as much on whether fakeredis would be better or not. Rob, I think it may be helpful for you to list out alternatives you considered in the CL description and if there were any reasons why we chose not to go with them.",
+      "parentUuid": "771bea6b_67e5d229",
+      "revId": "3da014dd0e8760d34e2fe012e9cd5f46e29ce58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7fced1c7_910b66cf",
         "filename": "appengine/monorail/testing/fake.py",
         "patchSetId": 1
