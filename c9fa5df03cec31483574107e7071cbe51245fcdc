@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "85ec0535_42983c58",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-09T00:26:42Z",
+      "side": 1,
+      "message": "I definitely want to make \"reasonable\" effort to accumulate errors and to do this we need to modify how our resource names raise exceptions.\nI don\u0027t want to impede this CL for this because I still don\u0027t know exactly what I want to do.\n\nFor this CL we can just accumulate the line 65 exceptions with the ErrorAggregator.",
+      "parentUuid": "07255b85_00c7eb2d",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 11
+      },
+      "revId": "c9fa5df03cec31483574107e7071cbe51245fcdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fac80d1c_e9bd0a75",
         "filename": "appengine/monorail/api/v3/issues_servicer.py",
         "patchSetId": 2
@@ -62,6 +86,29 @@
       "revId": "c9fa5df03cec31483574107e7071cbe51245fcdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "980f61e8_97e15500",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-09T00:26:42Z",
+      "side": 1,
+      "message": "FYI `api_foo` is usually used to indicate that foo is in the api form \ne.g. api_proto.issue_objects_pb2.Issue",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 14
+      },
+      "revId": "c9fa5df03cec31483574107e7071cbe51245fcdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +146,30 @@
       "writtenOn": "2020-07-08T23:35:38Z",
       "side": 1,
       "message": "Might be worth noting we\u0027re using GetIssue rather than GetIssuesDict in order to make our error handling easier. There is a performance cost to this.",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 18
+      },
+      "revId": "c9fa5df03cec31483574107e7071cbe51245fcdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b168ade0_a6dca6a1",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-09T00:26:42Z",
+      "side": 1,
+      "message": "I might be missing something but how does using GetIssue make error handling easier?\n\nIngestIssueName called above also requires talking to the DB to get the global issue_id.\n\nSince we have IngestIssueNames and GetIssuesDict\ncould we do \n```\nif request.parent:\n  with ErrorAggregator(exceptions.InputException) as err_agg:\n    for name in request.names:\n      # check `parent` in `name` matches `parent\n      err_agg.AddErrorMessage(\u0027...\u0027)\n\n  with work_env.WorkEnv(mc, self.services) as we:\n    issue_ids \u003d rnc.IngestIssueNames(mc.cnxn, request.names, self.services)\n  \n    issues_by_iid \u003d we.GetIssuesDict(issue_ids)\n  \n  api_issues \u003d converters.ConvertIssues([issues_by_iid[issue_id] for issue_id in issue_ids)\n```\n?",
+      "parentUuid": "ee7b9d14_8cb7035d",
       "range": {
         "startLine": 69,
         "startChar": 8,
