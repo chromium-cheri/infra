@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "708d6cd7_bc37d213",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-09T20:37:11Z",
+      "side": 1,
+      "message": "Fakeredis looks promising (I didn\u0027t see this when I searched for fake redis clients earlier). \n\nThe only issue I see, it says that is requires python 3.5+, so I am not sure that it will work in Monorail\u0027s environment currently, but I can test.",
+      "parentUuid": "afefd394_95623d3b",
+      "revId": "3da014dd0e8760d34e2fe012e9cd5f46e29ce58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7fced1c7_910b66cf",
         "filename": "appengine/monorail/testing/fake.py",
         "patchSetId": 1
