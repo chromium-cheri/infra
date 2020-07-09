@@ -127,6 +127,44 @@ Example rpm:
 The protobuf definition of rpm is part of
 https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto`
 
+	// RegisterDracLongDesc long description for RegisterDracCmd
+	RegisterDracLongDesc string = `Register a drac by name.
+
+Examples:
+shivas register drac -f drac.json
+Register a drac by reading a JSON file input.
+
+shivas register drac -i
+Register a drac by reading input through interactive mode.`
+
+	// ReregisterDracLongDesc long description for ReregisterDracCmd
+	ReregisterDracLongDesc string = `Reregister/Update a drac by name.
+
+Examples:
+shivas reregister drac -f drac.json
+Reregister/Update a drac by reading a JSON file input.
+
+shivas reregister drac -i
+Reregister/Update a drac by reading input through interactive mode.`
+
+	// DracFileText description for drac file input
+	DracFileText string = `Path to a file containing drac specification in JSON format.
+This file must contain one drac JSON message
+
+Example drac:
+{
+	"name": "drac-23",
+	"displayName": "Cisco Drac",
+	"macAddress": "00:0d:5d:10:64:8d",
+	"switchInterface": {
+		"switch": "switch-12",
+		"port": 15
+	}
+}
+
+The protobuf definition of drac is part of
+https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto`
+
 	// RegisterMachineLongDesc long description for RegisterMachineCmd
 	RegisterMachineLongDesc string = `Register a machine(ChromeBook, Bare metal server, Macbook.) by name.
 
