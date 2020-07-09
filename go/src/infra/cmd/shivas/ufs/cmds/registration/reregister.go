@@ -8,6 +8,7 @@ import (
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/cli"
 
+	"infra/cmd/shivas/ufs/subcmds/kvm"
 	"infra/cmd/shivas/ufs/subcmds/machine"
 	"infra/cmd/shivas/ufs/subcmds/switches"
 )
@@ -43,6 +44,7 @@ func (c reregisterApp) GetCommands() []*subcommands.Command {
 		subcommands.CmdHelp,
 		machine.ReregisterMachineCmd,
 		switches.ReregisterSwitchCmd,
+		kvm.ReregisterKVMCmd,
 	}
 }
 

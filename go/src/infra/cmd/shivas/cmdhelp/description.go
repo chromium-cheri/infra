@@ -58,6 +58,41 @@ Example switch:
 The protobuf definition of switch is part of
 https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto#71`
 
+	// RegisterKVMLongDesc long description for RegisterKVMCmd
+	RegisterKVMLongDesc string = `Register a kvm by name.
+
+Examples:
+shivas register kvm -f kvm.json
+Register a kvm by reading a JSON file input.
+
+shivas register kvm -i
+Register a kvm by reading input through interactive mode.`
+
+	// ReregisterKVMLongDesc long description for ReregisterKVMCmd
+	ReregisterKVMLongDesc string = `Reregister/Update a kvm by name.
+
+Examples:
+shivas reregister kvm -f kvm.json
+Reregister/Update a kvm by reading a JSON file input.
+
+shivas reregister kvm -i
+Reregister/Update a kvm by reading input through interactive mode.`
+
+	// KVMFileText description for kvm file input
+	KVMFileText string = `Path to a file containing kvm specification in JSON format.
+This file must contain one kvm JSON message
+
+Example kvm:
+{
+	"name": "kvm-23",
+	"macAddress": "00:0d:5d:10:64:8d",
+	"chromePlatform": "Gigabyte R181-T92",
+	"capacityPort": 48
+}
+
+The protobuf definition of kvm is part of
+https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto`
+
 	// RegisterMachineLongDesc long description for RegisterMachineCmd
 	RegisterMachineLongDesc string = `Register a machine(ChromeBook, Bare metal server, Macbook.) by name.
 
