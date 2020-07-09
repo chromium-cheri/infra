@@ -16,6 +16,23 @@
       "revId": "039890bd549981cd4e9e6c1e42a1f905427c3044",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ce663a4_461a6140",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-09T22:30:26Z",
+      "side": 1,
+      "message": "Similar to get/List switch CL -\n2284434: shivas: get/list switch | https://chromium-review.googlesource.com/c/infra/infra/+/2284434",
+      "revId": "039890bd549981cd4e9e6c1e42a1f905427c3044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
