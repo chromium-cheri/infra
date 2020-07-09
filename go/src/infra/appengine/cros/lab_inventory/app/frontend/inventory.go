@@ -681,12 +681,17 @@ func (is *InventoryServerImpl) DeviceConfigsExists(ctx context.Context, req *api
 	return response, err
 }
 
-// GetDeviceManualRepairRecords checks if there are current manual repairs for given device hostnames.
+// GetDeviceManualRepairRecords checks if there are current manual repairs for given device hostnames and asset tags.
 func (is *InventoryServerImpl) GetDeviceManualRepairRecords(ctx context.Context, req *api.GetDeviceManualRepairRecordsRequest) (rsp *api.GetDeviceManualRepairRecordsResponse, err error) {
 	return nil, nil
 }
 
-// UpdateDeviceManualRepairRecords updates the current manual repair records for given device hostnames.
+// CreateDeviceManualRepairRecords add manual repairs for given device hostnames and asset tags.
+func (is *InventoryServerImpl) CreateDeviceManualRepairRecords(ctx context.Context, req *api.CreateDeviceManualRepairRecordsRequest) (rsp *api.CreateDeviceManualRepairRecordsResponse, err error) {
+	return nil, nil
+}
+
+// UpdateDeviceManualRepairRecords updates the current manual repair records for given device hostnames and asset tags.
 func (is *InventoryServerImpl) UpdateDeviceManualRepairRecords(ctx context.Context, req *api.UpdateDeviceManualRepairRecordsRequest) (rsp *api.UpdateDeviceManualRepairRecordsResponse, err error) {
 	return nil, nil
 }
