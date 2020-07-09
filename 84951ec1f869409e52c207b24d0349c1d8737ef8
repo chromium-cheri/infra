@@ -34,6 +34,24 @@
       "revId": "84951ec1f869409e52c207b24d0349c1d8737ef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e740a177_2533a853",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/location.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-09T18:52:17Z",
+      "side": 1,
+      "message": "barcode_name sounds better to me",
+      "parentUuid": "e6e129d8_085b68cb",
+      "revId": "84951ec1f869409e52c207b24d0349c1d8737ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
