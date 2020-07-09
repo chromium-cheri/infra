@@ -11,6 +11,7 @@ import (
 	"infra/cmd/shivas/ufs/subcmds/drac"
 	"infra/cmd/shivas/ufs/subcmds/kvm"
 	"infra/cmd/shivas/ufs/subcmds/machine"
+	"infra/cmd/shivas/ufs/subcmds/nic"
 	"infra/cmd/shivas/ufs/subcmds/rpm"
 	"infra/cmd/shivas/ufs/subcmds/switches"
 )
@@ -49,6 +50,7 @@ func (c decomApp) GetCommands() []*subcommands.Command {
 		rpm.DecomRPMCmd,
 		switches.DecomSwitchCmd,
 		drac.DecomDracCmd,
+		nic.DecomNicCmd,
 	}
 }
 
