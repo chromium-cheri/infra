@@ -114,6 +114,30 @@
     },
     {
       "key": {
+        "uuid": "572dcefb_6d7c4f0f",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-09T18:22:22Z",
+      "side": 1,
+      "message": "\u003e I went with raising a PermissionException first, if applicable, followed by an aggregator of the InputExceptions.\n\nEr, I wrote that message while in a previous iteration I didn\u0027t end up patching in here. To clarify, we\u0027re now mostly relying on the ErrorAggregator. \n\nI can take a look at one of those bugs after this CL since I\u0027m already here and it\u0027s part of the API dogfood anyways",
+      "parentUuid": "90b150f1_d9b52eb1",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 11
+      },
+      "revId": "c9fa5df03cec31483574107e7071cbe51245fcdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fac80d1c_e9bd0a75",
         "filename": "appengine/monorail/api/v3/issues_servicer.py",
         "patchSetId": 2

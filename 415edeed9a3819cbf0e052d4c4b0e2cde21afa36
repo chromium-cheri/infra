@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "29994634_ef0d9e29",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-09T18:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4631f0a_bc6d70e0",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 23
+      },
+      "revId": "415edeed9a3819cbf0e052d4c4b0e2cde21afa36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebf56e24_b5990c2d",
         "filename": "appengine/monorail/api/v3/issues_servicer.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "415edeed9a3819cbf0e052d4c4b0e2cde21afa36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65ea7ead_a4bf4e78",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-09T18:22:22Z",
+      "side": 1,
+      "message": "Ah interesting, VSCode yelled about message not being a member, but it is. 😐\nDone. Added a test to verify contents of the error message.",
+      "parentUuid": "ebf56e24_b5990c2d",
+      "range": {
+        "startLine": 70,
+        "startChar": 36,
+        "endLine": 70,
+        "endChar": 37
+      },
+      "revId": "415edeed9a3819cbf0e052d4c4b0e2cde21afa36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "78c81ffd_735cef2b",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-09T18:22:22Z",
+      "side": 1,
+      "message": "Ah good catch, thanks. Added a test to verify this error message too.\nDone.",
+      "parentUuid": "69e7e571_f231f92f",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 73,
+        "endChar": 73
+      },
+      "revId": "415edeed9a3819cbf0e052d4c4b0e2cde21afa36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dca5369_f2e52504",
         "filename": "appengine/monorail/api/v3/test/issues_servicer_test.py",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "415edeed9a3819cbf0e052d4c4b0e2cde21afa36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14895440_e3612145",
+        "filename": "appengine/monorail/api/v3/test/issues_servicer_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-09T18:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dca5369_f2e52504",
+      "range": {
+        "startLine": 110,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 36
+      },
+      "revId": "415edeed9a3819cbf0e052d4c4b0e2cde21afa36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
