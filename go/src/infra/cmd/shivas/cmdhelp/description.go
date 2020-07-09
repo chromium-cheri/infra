@@ -93,6 +93,40 @@ Example kvm:
 The protobuf definition of kvm is part of
 https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto`
 
+	// RegisterRPMLongDesc long description for RegisterRPMCmd
+	RegisterRPMLongDesc string = `Register a rpm by name.
+
+Examples:
+shivas register rpm -f rpm.json
+Register a rpm by reading a JSON file input.
+
+shivas register rpm -i
+Register a rpm by reading input through interactive mode.`
+
+	// ReregisterRPMLongDesc long description for ReregisterRPMCmd
+	ReregisterRPMLongDesc string = `Reregister/Update a rpm by name.
+
+Examples:
+shivas reregister rpm -f rpm.json
+Reregister/Update a rpm by reading a JSON file input.
+
+shivas reregister rpm -i
+Reregister/Update a rpm by reading input through interactive mode.`
+
+	// RPMFileText description for rpm file input
+	RPMFileText string = `Path to a file containing rpm specification in JSON format.
+This file must contain one rpm JSON message
+
+Example rpm:
+{
+	"name": "rpm-23",
+	"macAddress": "00:0d:5d:10:64:8d",
+	"capacityPort": 48
+}
+
+The protobuf definition of rpm is part of
+https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto`
+
 	// RegisterMachineLongDesc long description for RegisterMachineCmd
 	RegisterMachineLongDesc string = `Register a machine(ChromeBook, Bare metal server, Macbook.) by name.
 
