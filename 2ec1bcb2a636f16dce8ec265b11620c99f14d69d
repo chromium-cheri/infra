@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "940a8105_695692f9",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-09T21:01:43Z",
+      "side": 1,
+      "message": "Create****",
+      "range": {
+        "startLine": 66,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 34
+      },
+      "revId": "2ec1bcb2a636f16dce8ec265b11620c99f14d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17b70f4a_b3052fdb",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-09T21:01:43Z",
+      "side": 1,
+      "message": "can user offer you asset tag when they do first querying? I guess no. asset tag you should get them internally based on hostname",
+      "range": {
+        "startLine": 260,
+        "startChar": 2,
+        "endLine": 260,
+        "endChar": 32
+      },
+      "revId": "2ec1bcb2a636f16dce8ec265b11620c99f14d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
