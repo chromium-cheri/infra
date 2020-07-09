@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cb4f285_dae7b263",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-09T18:32:23Z",
+      "side": 1,
+      "message": "Overall looks good",
+      "revId": "f798b0c0c2b450edb1e2eb7c0c0338c29c391fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7671a336_478b9816",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-09T18:32:23Z",
+      "side": 1,
+      "message": "Can you name this ingested, or ingestedDict, or something like that?\n`fields` makes me think of field_def and field_value, and can be confusing",
+      "range": {
+        "startLine": 451,
+        "startChar": 33,
+        "endLine": 451,
+        "endChar": 39
+      },
+      "revId": "f798b0c0c2b450edb1e2eb7c0c0338c29c391fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7fc5e50_5ccb2797",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-09T18:32:23Z",
+      "side": 1,
+      "message": "This comment is a bit unclear to me:\nAre you calling out that the caller of this method must input a user who is a project member, or are you calling out that the following will throw an error if user is not a project member?\n\n\nIngestUserName() does not check if the user is project member, only that the user exists.",
+      "range": {
+        "startLine": 457,
+        "startChar": 8,
+        "endLine": 457,
+        "endChar": 49
+      },
+      "revId": "f798b0c0c2b450edb1e2eb7c0c0338c29c391fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ca57de5_b84ef0a2",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-09T18:32:23Z",
+      "side": 1,
+      "message": "FYI rnc.IngestIssueName() also potentially throws NoSuchProjectException",
+      "range": {
+        "startLine": 478,
+        "startChar": 6,
+        "endLine": 478,
+        "endChar": 12
+      },
+      "revId": "f798b0c0c2b450edb1e2eb7c0c0338c29c391fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2515a236_7eeda10f",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-09T18:32:23Z",
+      "side": 1,
+      "message": "Perhaps put this comment in the if block of issue_ref.ext_identifier",
+      "range": {
+        "startLine": 486,
+        "startChar": 4,
+        "endLine": 487,
+        "endChar": 58
+      },
+      "revId": "f798b0c0c2b450edb1e2eb7c0c0338c29c391fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59d16f65_2e640c4a",
+        "filename": "appengine/monorail/api/v3/test/converters_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-09T18:32:23Z",
+      "side": 1,
+      "message": "These are output only, do you actually need them to construct the api issue proto?",
+      "range": {
+        "startLine": 847,
+        "startChar": 8,
+        "endLine": 853,
+        "endChar": 27
+      },
+      "revId": "f798b0c0c2b450edb1e2eb7c0c0338c29c391fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4659986c_a6f1444d",
+        "filename": "appengine/monorail/api/v3/test/converters_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-09T18:32:23Z",
+      "side": 1,
+      "message": "If this is ignored, why include it?",
+      "range": {
+        "startLine": 854,
+        "startChar": 8,
+        "endLine": 854,
+        "endChar": 34
+      },
+      "revId": "f798b0c0c2b450edb1e2eb7c0c0338c29c391fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
