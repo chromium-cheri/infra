@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "f5817ae3_ffbbc3cd",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-09T19:16:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b60990b_70800799",
+      "range": {
+        "startLine": 49,
+        "startChar": 38,
+        "endLine": 49,
+        "endChar": 39
+      },
+      "revId": "7330937887f76da2595df39aa76b81d53e331bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3499c216_c571df54",
         "filename": "appengine/monorail/api/v3/test/issues_servicer_test.py",
         "patchSetId": 4
@@ -62,6 +86,30 @@
       "revId": "7330937887f76da2595df39aa76b81d53e331bdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48a9c700_3670dcae",
+        "filename": "appengine/monorail/api/v3/test/issues_servicer_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-09T19:16:36Z",
+      "side": 1,
+      "message": "Done.\n\nAlso added a test case if names has no values. I noticed one in hotlist_servicer_test and this seemed reasonable to add.",
+      "parentUuid": "3499c216_c571df54",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "revId": "7330937887f76da2595df39aa76b81d53e331bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
