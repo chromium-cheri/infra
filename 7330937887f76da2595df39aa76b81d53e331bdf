@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30bd4cf3_181886c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-09T18:52:24Z",
+      "side": 1,
+      "message": "thanks for quick response\n\njust recommending one more test case",
+      "revId": "7330937887f76da2595df39aa76b81d53e331bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b60990b_70800799",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-09T18:52:24Z",
+      "side": 1,
+      "message": "Batch!",
+      "range": {
+        "startLine": 49,
+        "startChar": 38,
+        "endLine": 49,
+        "endChar": 39
+      },
+      "revId": "7330937887f76da2595df39aa76b81d53e331bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3499c216_c571df54",
+        "filename": "appengine/monorail/api/v3/test/issues_servicer_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-09T18:52:24Z",
+      "side": 1,
+      "message": "Could we get one more test for a successful request with no `request.parent` + issues from different projects?",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "revId": "7330937887f76da2595df39aa76b81d53e331bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
