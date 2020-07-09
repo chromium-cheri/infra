@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84a90fce_41bfdae9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-09T16:30:59Z",
+      "side": 1,
+      "message": "Mostly style stuff although not sure if the nil err issues are actually bugs.",
+      "revId": "e56fa9f4b8ce535f8ae43e07aa6bbc5335f569d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3eb46ba_41a4f1ba",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-09T16:30:59Z",
+      "side": 1,
+      "message": "err is nil here.  Is that a problem?",
+      "revId": "e56fa9f4b8ce535f8ae43e07aa6bbc5335f569d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45e3a588_27613285",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-09T16:30:59Z",
+      "side": 1,
+      "message": "Err is also nil here.",
+      "revId": "e56fa9f4b8ce535f8ae43e07aa6bbc5335f569d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf3c0706_2f217436",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-09T16:30:59Z",
+      "side": 1,
+      "message": "Should this be called getOutputPropertiesValue?",
+      "revId": "e56fa9f4b8ce535f8ae43e07aa6bbc5335f569d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "860bef1b_bf19e16c",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-09T16:30:59Z",
+      "side": 1,
+      "message": "Maybe call this unmarshallStruct?",
+      "revId": "e56fa9f4b8ce535f8ae43e07aa6bbc5335f569d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f6582b9_24fcf4ad",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-09T16:30:59Z",
+      "side": 1,
+      "message": "Is this used in multiple places?  If not, does it make sense to inline it into structPBtoCTPRequests?",
+      "revId": "e56fa9f4b8ce535f8ae43e07aa6bbc5335f569d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd254a93_737ae1dd",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-09T16:30:59Z",
+      "side": 1,
+      "message": "Maybe call this unmarshallCompressed?",
+      "revId": "e56fa9f4b8ce535f8ae43e07aa6bbc5335f569d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
