@@ -199,6 +199,23 @@ Example drac:
 The protobuf definition of drac is part of
 https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto`
 
+	// ListDracLongDesc long description for ListDracCmd
+	ListDracLongDesc string = `List all dracs
+
+Examples:
+shivas ls drac
+Fetches all dracs and prints the output in table format
+
+shivas ls drac -n 50
+Fetches 50 dracs and prints the output in table format
+
+shivas ls drac -json
+Fetches all dracs and prints the output in JSON format
+
+shivas ls drac -n 50 -json
+Fetches 50 dracs and prints the output in JSON format
+`
+
 	// RegisterNicLongDesc long description for RegisterNicCmd
 	RegisterNicLongDesc string = `Register a nic by name.
 
