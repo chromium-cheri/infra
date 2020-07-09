@@ -111,6 +111,30 @@
       "revId": "0ce6fedc63277a8e018ffb89ab632882ce3e8c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa08241e_b5edb039",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-09T18:23:24Z",
+      "side": 1,
+      "message": "got it, thank you for explaining.\nI agree doing now is not necessarily best use of time.\nIf this isn\u0027t already explained in a TODO bug somewhere, that would be really helpful so we keep this mind in the future.",
+      "parentUuid": "c2da51ba_23afdc5c",
+      "range": {
+        "startLine": 974,
+        "startChar": 6,
+        "endLine": 974,
+        "endChar": 76
+      },
+      "revId": "0ce6fedc63277a8e018ffb89ab632882ce3e8c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
