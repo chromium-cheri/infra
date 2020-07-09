@@ -65,3 +65,24 @@ class FakeMetaTest(unittest.TestCase):
         self.assertEqual(
             real_spec[3], fake_spec[3],
             'Mismatched kwarg defaults on %s.%s' % (fake_cls.__name__, name))
+
+
+class RedisClientTest(unittest.TestCase):
+
+  def setUp(self):
+    self.client = fake.RedisClient()
+
+  def testSetAndGet(self):
+    self.client.setex(123, None, 12300)
+    self.client.setex(124, None, 12400)
+
+    values = self.client.mget([123, 124])
+    self.assertEqual(values, ['12300', '12400'])
+
+  def testSetDeleteAndGet(self):
+    self.client.setex(123, None, 12300)
+    self.client.setex(124, None, 12400)
+    self.client.setex(125, None, 12500)
+    self.client.delete(123, 124)
+    values = self.client.mget([123, 124, 125])
+    self.assertEquals(values, [None, None, '12500'])

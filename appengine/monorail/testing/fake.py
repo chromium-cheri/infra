@@ -2848,3 +2848,37 @@ class FakeFile:
 
 def gcs_open(filename, mode):
   return FakeFile(filename)
+
+
+class RedisClient(object):
+  """ A dictionary-like object to represent the Redis data-store. """
+
+  def __init__(self):
+    self._store = {}
+
+  def setex(self, name, expiration_time, value):
+    # type: (str, int, str) -> None
+    """ Set the value of `name` to `value`. Time is not implemented. """
+    del expiration_time  # unused
+    self._store[name] = str(value)
+
+  def mget(self, keys):
+    # type: (Sequence[str]) -> Sequence[str]
+    """ Returns list of values ordered identically to keys. """
+    values = []
+    for key in keys:
+      try:
+        value = self._store[key]
+      except KeyError:
+        value = None
+      values.append(value)
+    return values
+
+  def delete(self, *names):
+    # type: (* str)  -> None
+    """ Deletes key from data store. """
+    for name in names:
+      try:
+        del self._store[name]
+      except KeyError:
+        pass
