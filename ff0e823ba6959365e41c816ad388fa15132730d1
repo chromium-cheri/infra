@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8d4d32e_e54ec04e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-09T21:19:13Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "ff0e823ba6959365e41c816ad388fa15132730d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df501c84_99abb733",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-09T21:19:13Z",
+      "side": 1,
+      "message": "for a given hostname",
+      "range": {
+        "startLine": 684,
+        "startChar": 75,
+        "endLine": 684,
+        "endChar": 117
+      },
+      "revId": "ff0e823ba6959365e41c816ad388fa15132730d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdc8ed5a_f169146e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-09T21:19:13Z",
+      "side": 1,
+      "message": "for a given device. \n\nIt\u0027s unclear to me what you try to say by current docstring though, looks like create/updateXXX  won\u0027t need user to specify hostname/assetTag individually.",
+      "range": {
+        "startLine": 689,
+        "startChar": 54,
+        "endLine": 689,
+        "endChar": 96
+      },
+      "revId": "ff0e823ba6959365e41c816ad388fa15132730d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfbd26d0_1977b346",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-09T21:19:13Z",
+      "side": 1,
+      "message": "for a given device",
+      "range": {
+        "startLine": 694,
+        "startChar": 77,
+        "endLine": 694,
+        "endChar": 119
+      },
+      "revId": "ff0e823ba6959365e41c816ad388fa15132730d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
