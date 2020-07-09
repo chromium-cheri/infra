@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b8ac142_ae1908dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-09T13:35:04Z",
+      "side": 1,
+      "message": "Added clarifying comments about some things that might have gone unnoticed. ",
+      "revId": "a9291e77d3adca3ebca3579c5b79794bfffabaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6052cd4d_39f602b3",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-09T13:35:04Z",
+      "side": 1,
+      "message": "This line is necessary since `use_redis` should only be True when the connection to the redis server is valid. It is possible to create a connection pool and a client without testing the connection. By pinging the server, the state of the connection is determined. If the connection is invalid, a ConnectionError will be rasied, which will results in setting `use_redis` to False as intended.",
+      "revId": "a9291e77d3adca3ebca3579c5b79794bfffabaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c62e11c0_e45488f2",
+        "filename": "appengine/monorail/services/test/caches_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-09T13:35:04Z",
+      "side": 1,
+      "message": "Notice that Redis will always return a string. The _StrToValue() method must cast the string to the desired output type. This is accomplished by setting the `pb_class` to the desired type.\n\nThis behavior is different than Memcache which will automatically cast strings to integers. Notice the differences between `testWriteToMemcache_Normal` and `testWriteToRedis_Normal`. This difference is also displayed in `testGetAll_FetchGetsIt_Memcache` and `testGetAll_FetchGetsIt_Redis`.",
+      "revId": "a9291e77d3adca3ebca3579c5b79794bfffabaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c89b8f7_5f83d9f0",
+        "filename": "appengine/monorail/services/test/caches_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-09T13:35:04Z",
+      "side": 1,
+      "message": "This test does not have a Redis equivalent since Redis can save a string up to 512MB. This caused \u0027Max Memory\u0027 errors while testing, so I removed the test.",
+      "revId": "a9291e77d3adca3ebca3579c5b79794bfffabaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8a3da67_91204daf",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-09T13:35:04Z",
+      "side": 1,
+      "message": "When this is set to None, the tests that use Redis are skipped.",
+      "revId": "a9291e77d3adca3ebca3579c5b79794bfffabaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
