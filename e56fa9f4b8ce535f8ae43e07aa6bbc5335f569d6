@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "63e600b0_9487e2ec",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-07-09T23:56:24Z",
+      "side": 1,
+      "message": "Done. Nice catch!",
+      "parentUuid": "c3eb46ba_41a4f1ba",
+      "revId": "e56fa9f4b8ce535f8ae43e07aa6bbc5335f569d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45e3a588_27613285",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
         "patchSetId": 8
@@ -50,6 +68,24 @@
       "revId": "e56fa9f4b8ce535f8ae43e07aa6bbc5335f569d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3608668b_55afd61c",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-07-09T23:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45e3a588_27613285",
+      "revId": "e56fa9f4b8ce535f8ae43e07aa6bbc5335f569d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "852e4864_5ab9a0a7",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-07-09T23:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf3c0706_2f217436",
+      "revId": "e56fa9f4b8ce535f8ae43e07aa6bbc5335f569d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "860bef1b_bf19e16c",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
         "patchSetId": 8
@@ -84,6 +138,24 @@
       "revId": "e56fa9f4b8ce535f8ae43e07aa6bbc5335f569d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66a93746_65df23cc",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-07-09T23:56:24Z",
+      "side": 1,
+      "message": "unmarshallStructPB sounds more accurate.",
+      "parentUuid": "860bef1b_bf19e16c",
+      "revId": "e56fa9f4b8ce535f8ae43e07aa6bbc5335f569d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "21ef6aeb_98e669f4",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-07-09T23:56:24Z",
+      "side": 1,
+      "message": "Now, structPBStructToMap is only required for CTP build, where we are using map in proto.\nBut I am still prone to leave this function here, because, \n1. it is proto neutral \n2. structPB is too zigzaggery. Keep this separate from structPBtoCTPRequests to lower the bar for readability.",
+      "parentUuid": "9f6582b9_24fcf4ad",
+      "revId": "e56fa9f4b8ce535f8ae43e07aa6bbc5335f569d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd254a93_737ae1dd",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
         "patchSetId": 8
@@ -118,6 +208,24 @@
       "revId": "e56fa9f4b8ce535f8ae43e07aa6bbc5335f569d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39eecb5d_0ec714ff",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-07-09T23:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd254a93_737ae1dd",
+      "revId": "e56fa9f4b8ce535f8ae43e07aa6bbc5335f569d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
