@@ -144,6 +144,23 @@ Example rpm:
 The protobuf definition of rpm is part of
 https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto`
 
+	// ListRPMLongDesc long description for ListRPMCmd
+	ListRPMLongDesc string = `List all rpms
+
+Examples:
+shivas ls rpm
+Fetches all rpms and prints the output in table format
+
+shivas ls rpm -n 50
+Fetches 50 rpms and prints the output in table format
+
+shivas ls rpm -json
+Fetches all rpms and prints the output in JSON format
+
+shivas ls rpm -n 50 -json
+Fetches 50 rpms and prints the output in JSON format
+`
+
 	// RegisterDracLongDesc long description for RegisterDracCmd
 	RegisterDracLongDesc string = `Register a drac by name.
 
