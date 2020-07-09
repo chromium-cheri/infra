@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6670b62b_2c860cab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-09T19:22:02Z",
+      "side": 1,
+      "message": "lgtm w/ one more tiny missing s\nthanks",
+      "revId": "2f9999a8fa461c2c6bbaabbe894d96d62479807f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ddfd1ab6_fcb63f83",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-09T19:22:02Z",
+      "side": 1,
+      "message": "missing `s`",
+      "range": {
+        "startLine": 49,
+        "startChar": 51,
+        "endLine": 49,
+        "endChar": 52
+      },
+      "revId": "2f9999a8fa461c2c6bbaabbe894d96d62479807f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
