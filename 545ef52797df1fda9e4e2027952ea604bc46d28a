@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3219a54d_f830a534",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-09T22:56:41Z",
+      "side": 1,
+      "message": "Generally looks good. Have you deployed this to dev to demo? You can deploy to dev via `make deploy_dev`.\nFYI in the future, maybe break this down into multiple CLs:\n1. Cache interfaces for read/write/delete (separate memcache and redis)\n2. Implement redis read/write/delete\n3. Create redis client\n",
+      "revId": "545ef52797df1fda9e4e2027952ea604bc46d28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d507aac2_a49b2593",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-09T22:56:41Z",
+      "side": 1,
+      "message": "This is kind of confusing to read. IIUC you are trying to combine \"use redis\" and \"redis client is connected\". How about this instead? https://paste.googleplex.com/6348183724621824",
+      "range": {
+        "startLine": 205,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 28
+      },
+      "revId": "545ef52797df1fda9e4e2027952ea604bc46d28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0214061_1d7fc808",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-09T22:56:41Z",
+      "side": 1,
+      "message": "nit: redis_key to redis_value. But open to a convincing argument though not worth \u003e10 minutes",
+      "range": {
+        "startLine": 426,
+        "startChar": 8,
+        "endLine": 426,
+        "endChar": 17
+      },
+      "revId": "545ef52797df1fda9e4e2027952ea604bc46d28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df05dbc4_de61515b",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-09T22:56:41Z",
+      "side": 1,
+      "message": "What if there was an existing key-value that was about to be updated but the write operation here fails, do we want to also remove that redis cache entry?\nie:\nExisting redis entries: [{a: 1}, {b: 2}, {c: 3}]\nUpdating entries: [{a: 7}, {b: 8}]\nFails on updating {a: 7}\nCurrent implementation would also delete {b: 2}\nIs this intended?",
+      "range": {
+        "startLine": 433,
+        "startChar": 11,
+        "endLine": 433,
+        "endChar": 27
+      },
+      "revId": "545ef52797df1fda9e4e2027952ea604bc46d28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9abfadc4_61c14ab4",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-09T22:56:41Z",
+      "side": 1,
+      "message": "Was this for testing?",
+      "range": {
+        "startLine": 452,
+        "startChar": 6,
+        "endLine": 453,
+        "endChar": 61
+      },
+      "revId": "545ef52797df1fda9e4e2027952ea604bc46d28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
