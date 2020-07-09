@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4631f0a_bc6d70e0",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-09T17:33:48Z",
+      "side": 1,
+      "message": "don\u0027t think you need this anymore",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 23
+      },
+      "revId": "415edeed9a3819cbf0e052d4c4b0e2cde21afa36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebf56e24_b5990c2d",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-09T17:33:48Z",
+      "side": 1,
+      "message": "I may be wrong but I think this should be:\n`e.message`.\nI\u0027m not sure passing in the entire Exception will work.\nShould add to the tests to catch this.",
+      "range": {
+        "startLine": 70,
+        "startChar": 36,
+        "endLine": 70,
+        "endChar": 37
+      },
+      "revId": "415edeed9a3819cbf0e052d4c4b0e2cde21afa36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69e7e571_f231f92f",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-09T17:33:48Z",
+      "side": 1,
+      "message": "I think this should be under the `try` block.\nIIUC, as is, an issue `name` could be badly formatted, but since we don\u0027t raise an exception\nissue_project would be None at this point. \nWe should also add a test that would catch this.",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 73,
+        "endChar": 73
+      },
+      "revId": "415edeed9a3819cbf0e052d4c4b0e2cde21afa36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dca5369_f2e52504",
+        "filename": "appengine/monorail/api/v3/test/issues_servicer_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-09T17:33:48Z",
+      "side": 1,
+      "message": "nit: testBatchGetIssues_WithBadInput()\nfor consistency w/ other test method names",
+      "range": {
+        "startLine": 110,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 36
+      },
+      "revId": "415edeed9a3819cbf0e052d4c4b0e2cde21afa36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
