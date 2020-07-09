@@ -140,6 +140,24 @@
     },
     {
       "key": {
+        "uuid": "d59c7f71_69948b6b",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2859,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-09T20:49:57Z",
+      "side": 1,
+      "message": "Do you have any opinions on using `_expiration_time` instead of deleting?",
+      "parentUuid": "18ea63ae_d0acc087",
+      "revId": "3da014dd0e8760d34e2fe012e9cd5f46e29ce58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "220cfb0e_00be07f0",
         "filename": "appengine/monorail/testing/fake.py",
         "patchSetId": 1
@@ -151,6 +169,24 @@
       "writtenOn": "2020-07-09T19:45:56Z",
       "side": 1,
       "message": "nit: \"ordered\"",
+      "revId": "3da014dd0e8760d34e2fe012e9cd5f46e29ce58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a988de8_dd9d2514",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2867,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-09T20:49:57Z",
+      "side": 1,
+      "message": "or \"in the same order as keys\"?",
+      "parentUuid": "220cfb0e_00be07f0",
       "revId": "3da014dd0e8760d34e2fe012e9cd5f46e29ce58d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
