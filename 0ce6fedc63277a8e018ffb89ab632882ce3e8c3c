@@ -87,6 +87,30 @@
       "revId": "0ce6fedc63277a8e018ffb89ab632882ce3e8c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2da51ba_23afdc5c",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-09T18:12:53Z",
+      "side": 1,
+      "message": "We do want to IngestIssue() in the API layer and ideally it goes like: API layer ingests issue and calls we.CreateIssue(issue_proto)\n\nBut we.CreateIssue() is also called by issueentry, alert2issue.ProcessEmailNotification() and api_svc_v1.issues_insert(), and they pass in mostly unfiltered / untreated string values. Want to avoid touching issueentry since new issue entry page is in the horizon; avoiding api_svc_v1 as we plan on replacing it with v3 anyway; also avoiding alert2issue.\nSo the middleground here is that v3 API layer would ingestIssue, and call we.CreateIssue() with all the props of issue_proto.\n\nFor the future though, it would be nice if we.CreateIssue() only accepted the constructed issue_proto. However thinking about how to make that happen: issuentry, alert2issue, and api_svc_v1 would all need to do more ingestion work such as figuring out reporter \u003d auth user, assigning blocked_on_ranks, looking up and setting project name and id, setting opened/modified timestamps, and attachment count. Doing that in three places seems like a good candidate for deduping into one method, and work_env.CreateIssue() already does it.\n\nHow and if we do those refactors for a nice interface did not seem to be high enough of a priority for getting us closer to v3 API work. And the MakeIssue and MakeIssueFromTemplate approach does not incur more tech debt, it\u0027s not any more work to refactor in the future.\n\nNot discouraging anyone from attempting some refactor though.",
+      "parentUuid": "706dd8f7_5f7b37b1",
+      "range": {
+        "startLine": 974,
+        "startChar": 6,
+        "endLine": 974,
+        "endChar": 76
+      },
+      "revId": "0ce6fedc63277a8e018ffb89ab632882ce3e8c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
