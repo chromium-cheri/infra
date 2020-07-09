@@ -65,3 +65,34 @@ class FakeMetaTest(unittest.TestCase):
         self.assertEqual(
             real_spec[3], fake_spec[3],
             'Mismatched kwarg defaults on %s.%s' % (fake_cls.__name__, name))
+
+
+class FakeRedisClientTest(unittest.TestCase):
+
+  def setUp(self):
+    self.client = fake.RedisClientFake()
+    self.expiration_time = 1
+
+  def testSet(self):
+    data_dict = {123: 12300, 124: 12400}
+    for key, value in data_dict.items():
+      self.client.setex(key, self.expiration_time, value)
+      data_dict[key] = str(value)
+    self.assertEqual(data_dict, self.client.store)
+
+  def testSetAndGet(self):
+    data_dict = {123: 12300, 124: 12400}
+    for key, value in data_dict.items():
+      self.client.setex(key, self.expiration_time, value)
+      data_dict[key] = str(value)
+    values = self.client.mget(data_dict.keys())
+    self.assertEqual(values, data_dict.values())
+
+  def testSetDeleteAndGet(self):
+    data_dict = {123: 12300, 124: 12400, 125: 12500}
+    for key, value in data_dict.items():
+      self.client.setex(key, self.expiration_time, value)
+      data_dict[key] = str(value)
+    self.client.delete(123, 124)
+    values = self.client.mget(data_dict.keys())
+    self.assertEquals([None, None, '12500'], values)
