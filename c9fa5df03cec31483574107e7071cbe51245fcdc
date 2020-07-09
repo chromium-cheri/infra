@@ -90,6 +90,30 @@
     },
     {
       "key": {
+        "uuid": "90b150f1_d9b52eb1",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-09T17:52:37Z",
+      "side": 1,
+      "message": "Is the PermissionException part talking about GetIssuesDict?\n\nI think at some point in the future (soon) IngestIssueNames needs to be re-organized to aggregate errors. (crbug.com/monorail/7999)\n\nAs does GetIssuesDict (crbug.com/monorail/7998)",
+      "parentUuid": "d3a543ce_d9c06352",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 11
+      },
+      "revId": "c9fa5df03cec31483574107e7071cbe51245fcdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fac80d1c_e9bd0a75",
         "filename": "appengine/monorail/api/v3/issues_servicer.py",
         "patchSetId": 2
