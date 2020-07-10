@@ -90,6 +90,30 @@
     },
     {
       "key": {
+        "uuid": "108c764e_f47e127b",
+        "filename": "go/src/infra/tools/dirmeta/mapping.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-10T21:02:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dbf50af_6aa1d585",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "70d33844c80b1d3335c7eeee5389c3214cb884b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5efcdd1_0c9924a1",
         "filename": "go/src/infra/tools/dirmeta/mapping.go",
         "patchSetId": 5
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "Ack.\nIs there a valid use case for that, or is it a sign that something went wrong somewhere and we should return an error?",
       "parentUuid": "76bb3805_5039f2f4",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "70d33844c80b1d3335c7eeee5389c3214cb884b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97f3c24b_1bfc499d",
+        "filename": "go/src/infra/tools/dirmeta/mapping.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-10T21:02:41Z",
+      "side": 1,
+      "message": "I don\u0027t think there is a use case for that.\n\ni think you are right: \"nil\" does not appear to be a valid map value, so I\u0027ve removed this check.",
+      "parentUuid": "4570a3aa_20b02110",
       "range": {
         "startLine": 60,
         "startChar": 12,
