@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ca252e7_d9416a48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-10T18:27:04Z",
+      "side": 1,
+      "message": "Code LGTM but would like a clearer decision on tradeoffs of implementing our own fake vs using an existing fake. \n\nOne thing that might be worth considering here is if it makes sense to try to run a fake Redis client on our local dev servers, to avoid the need to have every developer run a local Redis instance. This was something I think jessan@ suggested in the idempotency design review.\n\nNotably, most of the existing fakes in fakes.py are fakes for APIs we own though I think FakeFile might be the exception. ",
+      "revId": "26e4ab0969641f5a6742ada82130006a2a8a4e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
