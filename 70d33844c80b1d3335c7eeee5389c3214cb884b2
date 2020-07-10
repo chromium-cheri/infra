@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "1dbf50af_6aa1d585",
+        "filename": "go/src/infra/tools/dirmeta/mapping.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-10T20:32:24Z",
+      "side": 1,
+      "message": "\u003e the root never has an ancestor?\nRight.\n\n\u003e do you mean that we should require that the root dir always has some metadata defined?\nYeah. But after thinking a bit more, rather return an empty Metadata proto if there is no ancestor.\nI thought it could simplify the code, but it\u0027s fine either way.\n\n\u003e also, could you elaborate on why this is needed and what do you expect the test to assert?\nJust for the sake of completeness have a test with entries for `a` and `b` but not `.`",
+      "parentUuid": "9dd08380_6f6abce6",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "70d33844c80b1d3335c7eeee5389c3214cb884b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5efcdd1_0c9924a1",
         "filename": "go/src/infra/tools/dirmeta/mapping.go",
         "patchSetId": 5
@@ -110,6 +134,30 @@
       "revId": "70d33844c80b1d3335c7eeee5389c3214cb884b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4570a3aa_20b02110",
+        "filename": "go/src/infra/tools/dirmeta/mapping.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-10T20:32:24Z",
+      "side": 1,
+      "message": "Ack.\nIs there a valid use case for that, or is it a sign that something went wrong somewhere and we should return an error?",
+      "parentUuid": "76bb3805_5039f2f4",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "70d33844c80b1d3335c7eeee5389c3214cb884b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
