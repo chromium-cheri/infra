@@ -52,6 +52,24 @@
       "revId": "6a8e1386bb527a2533d35198997ffcdcfbf2cb16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fec833d8_e10f1faa",
+        "filename": "go/deps.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-10T03:44:37Z",
+      "side": 0,
+      "message": "Please restore them, e.g. by reverting deps.yaml and adding \n\n  - package: github.com/bazelbuild/remote-apis-sdks\n    version: master\n    repo: https://chromium.googlesource.com/external/github.com/bazelbuild/remote-apis-sdks.git\n\nto it manually.",
+      "parentUuid": "b59f2a9d_5cb0996d",
+      "revId": "6a8e1386bb527a2533d35198997ffcdcfbf2cb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
