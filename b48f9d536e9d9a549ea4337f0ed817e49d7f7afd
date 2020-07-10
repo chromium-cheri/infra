@@ -45,6 +45,30 @@
       "revId": "b48f9d536e9d9a549ea4337f0ed817e49d7f7afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33041000_5b0ee12f",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-10T20:18:42Z",
+      "side": 1,
+      "message": "yes we definitely should, thank you for bringing this up.\nI prefer we do full formal sentences that end with periods. A quick google shows most people also recommending this, though i found nothing definitive. \n\nAlso most exception message examples found in google\u0027s Python Dev Guide  are full sentences with periods.\n\nupdated CL to add periods for all messages that appear here.",
+      "parentUuid": "ae899372_5e09a0c2",
+      "range": {
+        "startLine": 1305,
+        "startChar": 17,
+        "endLine": 1305,
+        "endChar": 50
+      },
+      "revId": "b48f9d536e9d9a549ea4337f0ed817e49d7f7afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
