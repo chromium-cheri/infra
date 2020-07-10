@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f7fd0a5_a20f3fbf",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1452,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-10T22:26:42Z",
+      "side": 0,
+      "message": "since defaultdict key-values are initiated with a call like this, it was getting annoying in tests because\n\nactual defaultdict{a: [], b: [], c: [1]} !\u003d expected defaultdict{c: [1]}",
+      "range": {
+        "startLine": 1452,
+        "startChar": 42,
+        "endLine": 1452,
+        "endChar": 52
+      },
+      "revId": "a05bcba71306f1f72e4b8d19124a9df4e4ef9988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

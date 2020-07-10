@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb06cbba_3b54709c",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-10T22:26:42Z",
+      "side": 1,
+      "message": "ApplyFilterRules is in filterrules_helpers which imports tracker_helpers. So it cannot be called in tracker_helpers.ApplyAllIssueChanges.\n\nI don\u0027t want to mess with or rethink the existing file importing order just to get ApplyFilterRules done in ApplyAllIssueChanges. In my experience the current file importing structure is pretty well thought-out and I\u0027m actually happy with separating the delta changes form the filter rule changes.",
+      "range": {
+        "startLine": 1704,
+        "startChar": 15,
+        "endLine": 1704,
+        "endChar": 34
+      },
+      "revId": "ca417e4033d3bd493ea44ea80fe4461166bb7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
