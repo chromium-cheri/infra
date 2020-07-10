@@ -39,6 +39,30 @@
       "revId": "ebeab7aaf6fbfbd621000bb7b48c2916b3f48644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eba96616_2c500244",
+        "filename": "go/src/infra/tools/dirmeta/proto/mapping.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-10T18:19:08Z",
+      "side": 1,
+      "message": "It matters if the consumer of the mapping does want to implement inheritance on their own (most don\u0027t, unless they have this lib).\n\nI don\u0027t yet know if it should be a part of the proto. My thinking is, if the consumer requires an expanded form, it should read only from a place which guarantees an expanded form (e.g. our GCS file), so they would need this field.\n\nWDYT about adding the field when we see the need?\n\nlets continue this discussion and I will land this CL in the meantime, so that I can land some other stuff.",
+      "parentUuid": "5b21a259_3f1fe2f0",
+      "range": {
+        "startLine": 18,
+        "startChar": 24,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "revId": "ebeab7aaf6fbfbd621000bb7b48c2916b3f48644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
