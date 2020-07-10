@@ -16,6 +16,29 @@
       "revId": "ebeab7aaf6fbfbd621000bb7b48c2916b3f48644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b21a259_3f1fe2f0",
+        "filename": "go/src/infra/tools/dirmeta/proto/mapping.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-10T18:13:53Z",
+      "side": 1,
+      "message": "Does this distinction matter to the users of this proto?\nShould this be a field in Mapping?",
+      "range": {
+        "startLine": 18,
+        "startChar": 24,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "revId": "ebeab7aaf6fbfbd621000bb7b48c2916b3f48644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

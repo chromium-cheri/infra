@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56347512_66895a8c",
+        "filename": "go/src/infra/tools/dirmeta/owners_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-10T18:13:53Z",
+      "side": 1,
+      "message": "Should we modify the proto so that there is no duplicate OS_ prefix?",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "daed319d4e778d22ba759124909c3b3c30cf0663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
