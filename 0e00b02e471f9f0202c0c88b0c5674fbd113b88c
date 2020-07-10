@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "ad049191_8b61d10c",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-10T21:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df0d5c77_355faffd",
+      "range": {
+        "startLine": 1116,
+        "startChar": 21,
+        "endLine": 1116,
+        "endChar": 49
+      },
+      "revId": "0e00b02e471f9f0202c0c88b0c5674fbd113b88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2fe00eef_023b69a3",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 2
@@ -68,6 +92,30 @@
       "revId": "0e00b02e471f9f0202c0c88b0c5674fbd113b88c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d08b59b_f10ce2b8",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-10T21:15:36Z",
+      "side": 1,
+      "message": "Ah yes I most certainly can.\n\nThis is not urgent but only tangential, why does the ezt-focused method raise assertion error rather than permission exception? EZT doesn\u0027t catch anyway. It\u0027s not accumulating erors with mr.error like others.\nAlso, that path is almost never hit since the client doesn\u0027t show fields the user cannot edit",
+      "parentUuid": "2fe00eef_023b69a3",
+      "range": {
+        "startLine": 1116,
+        "startChar": 18,
+        "endLine": 1116,
+        "endChar": 45
+      },
+      "revId": "0e00b02e471f9f0202c0c88b0c5674fbd113b88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
