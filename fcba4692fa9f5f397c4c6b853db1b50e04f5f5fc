@@ -16,6 +16,23 @@
       "revId": "fcba4692fa9f5f397c4c6b853db1b50e04f5f5fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f03e7dc9_f8b38ecc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-10T22:15:13Z",
+      "side": 1,
+      "message": "Thanks for this!\n\nI was initially confused how we were throttling requests without disabling the button but I see the check in `toggleStar` 😊",
+      "revId": "fcba4692fa9f5f397c4c6b853db1b50e04f5f5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
