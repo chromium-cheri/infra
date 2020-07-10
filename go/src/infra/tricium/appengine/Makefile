@@ -7,7 +7,7 @@
 
 .PHONY: default help frontend rpcexplorer deploy_prod deploy_dev
 
-default: help
+default: halp 
 
 help:
 	@echo "Available commands:"
