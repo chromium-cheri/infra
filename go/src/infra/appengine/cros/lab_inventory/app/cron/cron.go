@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
 	"golang.org/x/oauth2"
+	"google.golang.org/api/iterator"
 
 	apibq "infra/appengine/cros/lab_inventory/api/bigquery"
 	"infra/appengine/cros/lab_inventory/app/config"
@@ -398,36 +399,64 @@ func isDUT(googleCodeName string) bool {
 func backfillAssetTagsToDevices(c *router.Context) error {
 	ctx := c.Context
 
-	logging.Infof(ctx, "Backfill AssetTags to CrosDevices")
+	// Get all the config
+	cfg := config.Get(ctx).GetBackfillingConfig()
 
-	// Attempt to create Hostname from location
-	assets, err := datastore.GetAllAssets(ctx, false)
+	project := info.AppID(ctx)
+	bSize := cfg.GetRate()
+	table := cfg.GetTable()
+	dataset := cfg.GetDataset()
+	enable := cfg.GetEnable()
+
+	if enable {
+		logging.Infof(ctx, "Backfill AssetTags to CrosDevices.")
+	} else {
+		return errors.Reason("Backfilling asset tags not enabled.").Err()
+	}
+
+	client, err := bigquery.NewClient(ctx, project)
 	if err != nil {
 		return err
 	}
 
-	assetIDs := make([]string, 0, len(assets))
-	for _, a := range assets {
-		assetIDs = append(assetIDs, a.GetId())
+	// HostNameAT is used here to record the mapping between
+	// HostName and AssetTag from bigquery
+	type HostNameAT struct {
+		Hostname string
+		AssetTag string
 	}
-	assetInfoRes := datastore.GetAssetInfo(ctx, assetIDs)
 
-	hostAT := make(map[string]string, len(assets))
-	hosts := make([]string, 0, len(assets))
-	for idx, a := range assets {
-		// Ignore assets that are servos or are missing asset info
-		if assetInfoRes[idx].Err == nil &&
-			isDUT(assetInfoRes[idx].Entity.Info.GetGoogleCodeName()) {
-			loc := a.GetLocation()
-			hostname := fmt.Sprintf("%v-row%v-rack%v-host%v",
-				loc.GetLab(), loc.GetRow(), loc.GetRack(), loc.GetPosition())
-			hostAT[hostname] = a.GetId()
-			hosts = append(hosts, hostname)
-		}
+	// Get all the known hostname <-> Asset tag mapping
+	q := client.Query(`SELECT s_hostname as hostname, a_asset_tag as asset_tag FROM ` +
+		"`" + dataset + "." + table)
+	it, err := q.Read(ctx)
+	if err != nil {
+		return err
 	}
+	// PageInfo doesn't necessarily contain the length of total data.
+	// https://godoc.org/google.golang.org/api/iterator#PageInfo.Remaining
+	hostAT := make(map[string]string, it.PageInfo().Remaining())
+	hosts := make([]string, 0, it.PageInfo().Remaining())
+
+	for {
+		var value HostNameAT
+		err := it.Next(&value)
+		if err != nil {
+			if err == iterator.Done {
+				break
+			}
+			return err
+		}
+		hostAT[value.Hostname] = value.AssetTag
+		hosts = append(hosts, value.Hostname)
+	}
+
 	devOpRes := datastore.GetDevicesByHostnames(ctx, hosts)
 	for _, dev := range devOpRes {
 		if dev.Err == nil && string(dev.Entity.ID) != hostAT[dev.Entity.Hostname] {
+			if bSize--; bSize == 0 {
+				return nil
+			}
 			logging.Infof(ctx, "Updating %v from %v to %v",
 				dev.Entity.Hostname, dev.Entity.ID,
 				hostAT[dev.Entity.Hostname])
