@@ -1299,7 +1299,7 @@ class WorkEnv(object):
   # TODO(crbug/monorail/6988): add boolean to ignore_private_issues
   def GetIssuesDict(self, issue_ids, use_cache=True,
                     allow_viewing_deleted=False):
-    # type: (Collection[int], Optional[Boolean], Optaional[Boolean]) ->
+    # type: (Collection[int], Optional[Boolean], Optional[Boolean]) ->
     #     Mapping[int, Issue]
     """Return a dict {iid: issue} with the specified issues, if allowed.
 
@@ -1321,11 +1321,23 @@ class WorkEnv(object):
           self.mc.cnxn, issue_ids, use_cache=use_cache)
 
     if len(issues_by_id) != len(set(issue_ids)):
-      raise exceptions.NoSuchIssueException()
+      missing_ids = [
+          issue_id for issue_id in issue_ids if issue_id not in issues_by_id
+      ]
+      with exceptions.ErrorAggregator(
+          exceptions.NoSuchIssueException) as missing_err_agg:
+        for missing_id in missing_ids:
+          missing_err_agg.AddErrorMessage('%s: No such issue.' % missing_id)
 
-    for issue in issues_by_id.values():
-      self._AssertUserCanViewIssue(
-          issue, allow_viewing_deleted=allow_viewing_deleted)
+    with exceptions.ErrorAggregator(
+        permissions.PermissionException) as permission_err_agg:
+      for issue in issues_by_id.values():
+        try:
+          self._AssertUserCanViewIssue(
+              issue, allow_viewing_deleted=allow_viewing_deleted)
+        except permissions.PermissionException as e:
+          permission_err_agg.AddErrorMessage(
+              '%s: %s' % (issue.issue_id, e.message))
 
     return issues_by_id
 
