@@ -16,6 +16,23 @@
       "revId": "9cf9110f75d6161d4dad158ce7382e03a0bfe330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b677818_d26762b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-07-10T17:46:45Z",
+      "side": 1,
+      "message": "I think the problem is that the isolated task output may not contain the tricium data json input file that is needed for children tasks.",
+      "revId": "9cf9110f75d6161d4dad158ce7382e03a0bfe330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
