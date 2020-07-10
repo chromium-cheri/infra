@@ -9,6 +9,7 @@ import (
 	"sort"
 
 	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/reflect/protoreflect"
 
 	dirmetapb "infra/tools/dirmeta/proto"
 )
@@ -25,7 +26,70 @@ func (m *Mapping) Proto() *dirmetapb.Mapping {
 
 // Reduce returns a new mapping with all redundancies removed.
 func (m *Mapping) Reduce() *Mapping {
-	panic("not implemented")
+	ret := &Mapping{
+		Dirs: make(map[string]*dirmetapb.Metadata, len(m.Dirs)),
+	}
+
+	expanded := m.Expand()
+
+	// Process directories in the shorest-path to longest-path order,
+	// such that, when computing the expanded metadata for a given directory,
+	// we only need to check the nearest ancestor.
+	for _, dir := range m.dirsSortedByLength() {
+		if ancestor := expanded.nearestAncestor(dir); ancestor == nil {
+			ret.Dirs[dir] = m.Dirs[dir]
+		} else if m.Dirs[dir] != nil {
+			meta := proto.Clone(m.Dirs[dir]).(*dirmetapb.Metadata)
+			excludeSame(meta.ProtoReflect(), ancestor.ProtoReflect())
+			ret.Dirs[dir] = meta
+		}
+	}
+
+	return ret
+}
+
+// exclude mutates m in place to clear fields that have same values as ones
+// in exclude.
+func excludeSame(m, exclude protoreflect.Message) {
+	fields := m.Descriptor().Fields()
+	for i := 0; i < fields.Len(); i++ {
+		f := fields.Get(i)
+
+		switch {
+		case !m.Has(f) || !exclude.Has(f):
+			// Nothing to exclude, or the value wouldn't match.
+			continue
+
+		case f.Kind() == protoreflect.MessageKind:
+			// Recurse.
+			excludeSame(m.Get(f).Message(), exclude.Get(f).Message())
+
+		case f.Cardinality() == protoreflect.Repeated:
+			panic("Reduce() is not implemented for repeated fields. We don't have them as of writing")
+
+		case scalarValuesEqual(m.Get(f), exclude.Get(f), f.Kind()):
+			m.Clear(f)
+		}
+	}
+}
+
+// scalarValuesEqual returns true if a and b are determined to be equal.
+// May return false negatives.
+func scalarValuesEqual(a, b protoreflect.Value, kind protoreflect.Kind) bool {
+	switch kind {
+	case protoreflect.BoolKind:
+		return a.Bool() == b.Bool()
+	case protoreflect.EnumKind:
+		return a.Enum() == b.Enum()
+	case protoreflect.Int32Kind, protoreflect.Int64Kind:
+		return a.Int() == b.Int()
+	case protoreflect.FloatKind, protoreflect.DoubleKind:
+		return a.Float() == b.Float()
+	case protoreflect.StringKind:
+		return a.String() == b.String()
+	default:
+		return false
+	}
 }
 
 // Expand returns a new mapping where each dir has attributes inherited
@@ -35,27 +99,11 @@ func (m *Mapping) Expand() *Mapping {
 		Dirs: make(map[string]*dirmetapb.Metadata, len(m.Dirs)),
 	}
 
-	// nearestAncestor returns metadata of the nearest ancestor in ret.
-	nearestAncestor := func(dir string) *dirmetapb.Metadata {
-		for {
-			parent := path.Dir(dir)
-			if parent == dir {
-				// We have reached the root.
-				return nil
-			}
-			dir = parent
-
-			if meta, ok := ret.Dirs[dir]; ok {
-				return meta
-			}
-		}
-	}
-
 	// Process directories in the shorest-path to longest-path order,
 	// such that, when computing the expanded metadata for a given directory,
 	// we only need to check the nearest ancestor.
 	for _, dir := range m.dirsSortedByLength() {
-		if ancestor := nearestAncestor(dir); ancestor == nil {
+		if ancestor := ret.nearestAncestor(dir); ancestor == nil {
 			ret.Dirs[dir] = m.Dirs[dir]
 		} else if m.Dirs[dir] != nil {
 			meta := proto.Clone(ancestor).(*dirmetapb.Metadata)
@@ -65,6 +113,22 @@ func (m *Mapping) Expand() *Mapping {
 	}
 
 	return ret
+}
+
+// nearestAncestor returns metadata of the nearest ancestor.
+func (m *Mapping) nearestAncestor(dir string) *dirmetapb.Metadata {
+	for {
+		parent := path.Dir(dir)
+		if parent == dir {
+			// We have reached the root.
+			return nil
+		}
+		dir = parent
+
+		if meta, ok := m.Dirs[dir]; ok {
+			return meta
+		}
+	}
 }
 
 // dirsSortedByLength returns directory names sorted by length.
