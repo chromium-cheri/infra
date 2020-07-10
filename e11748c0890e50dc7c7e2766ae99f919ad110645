@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "065daa17_709ad90a",
+        "filename": "go/src/infra/unifiedfleet/app/util/realm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-10T22:35:02Z",
+      "side": 1,
+      "message": "do you really want to keep ACLs for UFS in https://chromium.googlesource.com/chromium/src/+/refs/heads/master/infra/config/?\n\nConsider changing \"chromium\" to \"@internal\", then you can keep ACLs in https://chrome-internal.googlesource.com/infradata/config/+/refs/heads/master/starlark/realms \n\nSee also https://docs.google.com/document/d/1Mk4nAB-vxvkx7qz8gT8Pr9e1k6K0TJIuIEwdvXE8lSo/edit#heading\u003dh.wy46idi1xj4h",
+      "range": {
+        "startLine": 8,
+        "startChar": 30,
+        "endLine": 8,
+        "endChar": 38
+      },
+      "revId": "e11748c0890e50dc7c7e2766ae99f919ad110645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
