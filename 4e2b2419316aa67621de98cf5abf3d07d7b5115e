@@ -22,6 +22,30 @@
       "revId": "4e2b2419316aa67621de98cf5abf3d07d7b5115e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aa1ebe7_6d9c19d0",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-10T23:07:41Z",
+      "side": 1,
+      "message": "\u003e optional or for future tests:\n\u003e Another reason we wanted the ErrorAggregator is so we could combine some tests and remove duplicate \u0027set-up\u0027 code.\n\u003e this test could be combined with the one below \n\u003e with an assertRaisesRegexp() check\n\nThey\u0027re not the same set up. The first checks a restricted string field whereas the second checks a restricted enum field which holds the fv as a label.",
+      "parentUuid": "90ad5236_25449bce",
+      "range": {
+        "startLine": 1125,
+        "startChar": 20,
+        "endLine": 1125,
+        "endChar": 42
+      },
+      "revId": "4e2b2419316aa67621de98cf5abf3d07d7b5115e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
