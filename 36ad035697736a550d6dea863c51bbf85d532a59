@@ -178,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "12c762ed_5ba74c96",
+        "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_duts.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-10T22:31:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "290c2dc8_b94d40b9",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 100
+      },
+      "revId": "36ad035697736a550d6dea863c51bbf85d532a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c874d74_0fb87e8b",
         "filename": "go/src/infra/cmd/shivas/swarming/cmds/tasks/reserve_duts.go",
         "patchSetId": 13
