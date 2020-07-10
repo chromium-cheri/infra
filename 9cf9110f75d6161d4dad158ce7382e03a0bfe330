@@ -33,6 +33,24 @@
       "revId": "9cf9110f75d6161d4dad158ce7382e03a0bfe330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b0cc0b6_c9042be5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-07-10T20:54:39Z",
+      "side": 1,
+      "message": "As far as I understand, this shouldn\u0027t be a problem -- the tricium service itself doesn\u0027t create the data json file that\u0027s used for child tasks that use FILES data (tricium/data/files.json). That file is written by GitFileIsolator and included in its output, just like the analyzers write the results.json file (https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/tricium/functions/git-file-isolator/isolator.go;l\u003d100).\n\nAnd none of the analyzers now read both FILES and GIT_FILE_ISOLATOR data, they only ever read one of those two but not both.",
+      "parentUuid": "7b677818_d26762b4",
+      "revId": "9cf9110f75d6161d4dad158ce7382e03a0bfe330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
