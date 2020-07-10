@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5306108_485f0bb4",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-10T17:44:17Z",
+      "side": 1,
+      "message": "Should we be asserting this as well below?",
+      "range": {
+        "startLine": 1113,
+        "startChar": 53,
+        "endLine": 1113,
+        "endChar": 76
+      },
+      "revId": "0e00b02e471f9f0202c0c88b0c5674fbd113b88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df0d5c77_355faffd",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-10T17:44:17Z",
+      "side": 1,
+      "message": "nit: \nHad a convo with Jessan this week that resulted in this:\nhttps://docs.google.com/document/d/1dckkpqSNQwSvyTdIpnbZAlHDza8BJp56fmPFZ5m4ZRI/edit#heading\u003dh.kazwdicu9uia",
+      "range": {
+        "startLine": 1116,
+        "startChar": 21,
+        "endLine": 1116,
+        "endChar": 49
+      },
+      "revId": "0e00b02e471f9f0202c0c88b0c5674fbd113b88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fe00eef_023b69a3",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-10T17:44:17Z",
+      "side": 1,
+      "message": "Can we use this instead: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/businesslogic/work_env.py;l\u003d297?q\u003dassertusercan\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nThe one in field_helpers is used in the ezt pages, which is why it throws an assertion error rather than PermissionException",
+      "range": {
+        "startLine": 1116,
+        "startChar": 18,
+        "endLine": 1116,
+        "endChar": 45
+      },
+      "revId": "0e00b02e471f9f0202c0c88b0c5674fbd113b88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
