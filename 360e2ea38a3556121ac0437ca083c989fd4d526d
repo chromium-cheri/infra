@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9a7b7ba_12cc4048",
+        "filename": "go/src/infra/tools/dirmeta/proto/mapping.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-10T18:43:33Z",
+      "side": 1,
+      "message": "redundant\nSorry didn\u0027t catch this earlier.",
+      "range": {
+        "startLine": 15,
+        "startChar": 25,
+        "endLine": 15,
+        "endChar": 34
+      },
+      "revId": "360e2ea38a3556121ac0437ca083c989fd4d526d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
