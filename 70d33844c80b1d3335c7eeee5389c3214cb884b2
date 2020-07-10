@@ -16,6 +16,52 @@
       "revId": "70d33844c80b1d3335c7eeee5389c3214cb884b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f520d4d4_7294f66d",
+        "filename": "go/src/infra/tools/dirmeta/mapping.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-10T20:02:28Z",
+      "side": 1,
+      "message": "Can we require that there always be a top-level metadata file?\nIf so, there will always be an ancestor, and I think the code below can be simplified to \n\n  for _, dir :\u003d range m.dirsSortedByLength() {\n    meta :\u003d proto.Clone(nearestAncestor(dir)).(*dirmetapb.Metadata)\n    proto.Merge(meta, m.Dirs[dir])\n    ret.Dirs[dir] \u003d meta\n  }\n\nIf not, then let\u0027s add a test for that.",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "70d33844c80b1d3335c7eeee5389c3214cb884b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5efcdd1_0c9924a1",
+        "filename": "go/src/infra/tools/dirmeta/mapping.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-10T20:02:28Z",
+      "side": 1,
+      "message": "When is this nil?",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "70d33844c80b1d3335c7eeee5389c3214cb884b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
