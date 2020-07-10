@@ -87,6 +87,30 @@
       "revId": "ebeab7aaf6fbfbd621000bb7b48c2916b3f48644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53eb4b04_90a0fa74",
+        "filename": "go/src/infra/tools/dirmeta/proto/mapping.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-10T19:19:13Z",
+      "side": 1,
+      "message": "in GCS we will offer only expanded form.\n\nnobody would want to implement inheritance again, but our code in Go wouldn\u0027t have because it is implemented here. \nSuch code would prefer reduced form because it is more compact.",
+      "parentUuid": "1a0494ff_b0ef149a",
+      "range": {
+        "startLine": 18,
+        "startChar": 24,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "revId": "ebeab7aaf6fbfbd621000bb7b48c2916b3f48644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
