@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1389db5d_959ce880",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-10T22:02:33Z",
+      "side": 1,
+      "message": "dev.Entity.ID is the current ID (asset_tag) in our database which is used by swarming. hostAT[hostname] is the ID that was obtained from audit. I\u0027m trying to replace the old with the new",
+      "parentUuid": "40342d0d_160644aa",
+      "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c4db993_bd008ee5",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2020-07-10T21:40:09Z",
       "side": 1,
       "message": "Im not sure whats happening with bSize logic here.",
+      "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4810e24c_aebb0645",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-10T22:02:33Z",
+      "side": 1,
+      "message": "Ya, that needs some explanation.\n\nbSize [batch size] is set by rate config. Each time the job is run, we try to update bSize number of devices. The vanilla implementation of this would be \n\n    -\u003e Read all data from BQ table\n    -\u003e Estimate bSize number of devices\n    -\u003e Update\n\nThe problem with this is, BQ query seems to be slow. While testing on dev, I found that jobs would get terminated prematurely. The new logic is to assume that the first bSize number of devices that are read, will need to be updated. The process is just updated for next loop with next bSize number of devices being the target.\n\n    -\u003e Read bSize rows from BQ table\n    -\u003e Check if any of those need update\n    -\u003e Update devices that need an update\n    -\u003e Update bSize to the new batch size\n\nThis seems to work better than the vanilla version. It might have issues though, as  I tested it on dev and the amount of data on dev is very small compared to prod. It\u0027s safe to use however, as the worst case scenario is that this job times out. It will not do a bad update.",
+      "parentUuid": "7c4db993_bd008ee5",
       "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
