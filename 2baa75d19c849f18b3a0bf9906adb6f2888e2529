@@ -16,6 +16,24 @@
       "revId": "2baa75d19c849f18b3a0bf9906adb6f2888e2529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d13911b1_5ada74e7",
+        "filename": "go/src/infra/cmd/skylab/internal/inventory/inventoryclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-10T22:34:08Z",
+      "side": 1,
+      "message": "(not reject, but skip some functionality...)",
+      "parentUuid": "f9ac3dbb_a5d29b3a",
+      "revId": "2baa75d19c849f18b3a0bf9906adb6f2888e2529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
