@@ -69,6 +69,24 @@
       "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "641e737e_ac90fc42",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-10T22:06:17Z",
+      "side": 1,
+      "message": "Also the table is created using that script at http://shortn/_f1L1ywsvbz. Which requires more explanation 😞. I\u0027ll write up an update in the bug crbug.com/1064071",
+      "parentUuid": "4810e24c_aebb0645",
+      "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
