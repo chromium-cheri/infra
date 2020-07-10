@@ -22,6 +22,30 @@
       "revId": "5c1d2abcc01aa451743ab060bb790e66f52c1840",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b466ab9_b39080b4",
+        "filename": "go/src/infra/tools/dirmeta/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-10T17:01:00Z",
+      "side": 1,
+      "message": "thanks for flagging. You are right! done",
+      "parentUuid": "95c7e2f8_150ff45e",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 19
+      },
+      "revId": "5c1d2abcc01aa451743ab060bb790e66f52c1840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
