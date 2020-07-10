@@ -16,6 +16,46 @@
       "revId": "39e18be67a993d2f59d55349113f0b90e681f1d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2426be7_58e32de6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-10T20:35:24Z",
+      "side": 1,
+      "message": "Not familiar with the skeleton for go subcommands, though.",
+      "revId": "39e18be67a993d2f59d55349113f0b90e681f1d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31e29f93_4ebed318",
+        "filename": "go/src/infra/tools/dirmeta/cmd/dirmeta/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-10T20:35:24Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 10,
+        "startChar": 40,
+        "endLine": 10,
+        "endChar": 48
+      },
+      "revId": "39e18be67a993d2f59d55349113f0b90e681f1d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
