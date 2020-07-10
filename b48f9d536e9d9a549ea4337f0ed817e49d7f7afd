@@ -22,6 +22,29 @@
       "revId": "b48f9d536e9d9a549ea4337f0ed817e49d7f7afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae899372_5e09a0c2",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-10T19:21:52Z",
+      "side": 1,
+      "message": "Nit. Sometimes we end our errors messages with a period and sometimes we do not. I\u0027m not sure which way these should be. Whatever we pick, we should probably apply to the other errors in this method.",
+      "range": {
+        "startLine": 1305,
+        "startChar": 17,
+        "endLine": 1305,
+        "endChar": 50
+      },
+      "revId": "b48f9d536e9d9a549ea4337f0ed817e49d7f7afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
