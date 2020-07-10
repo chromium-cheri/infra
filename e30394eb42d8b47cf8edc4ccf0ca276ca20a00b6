@@ -2,6 +2,144 @@
   "comments": [
     {
       "key": {
+        "uuid": "f5b0f63c_9caa2dc0",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-10T22:47:52Z",
+      "side": 1,
+      "message": "backfillAssetTagsToDevicesHandler",
+      "range": {
+        "startLine": 404,
+        "startChar": 5,
+        "endLine": 404,
+        "endChar": 31
+      },
+      "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "854c9d03_d87172d4",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-10T22:47:52Z",
+      "side": 1,
+      "message": "set everything inline if they\u0027re only used once",
+      "range": {
+        "startLine": 409,
+        "startChar": 1,
+        "endLine": 413,
+        "endChar": 26
+      },
+      "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76cfd1db_7d049929",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-10T22:47:52Z",
+      "side": 1,
+      "message": "no need to be a failure, just logging and normally return.",
+      "range": {
+        "startLine": 417,
+        "startChar": 9,
+        "endLine": 418,
+        "endChar": 9
+      },
+      "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff66c0fc_84a02dfc",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-10T22:47:52Z",
+      "side": 1,
+      "message": "AssetTag",
+      "range": {
+        "startLine": 430,
+        "startChar": 2,
+        "endLine": 430,
+        "endChar": 7
+      },
+      "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4133ef1e_17ee7aa6",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-10T22:47:52Z",
+      "side": 1,
+      "message": "How is your table get created/updated? can we guanrantee that the process of creating this table always only contain the DUTs which are in swarming but without valid assetTags?",
+      "range": {
+        "startLine": 435,
+        "startChar": 24,
+        "endLine": 435,
+        "endChar": 29
+      },
+      "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "343fac89_589dda95",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-10T22:47:52Z",
+      "side": 1,
+      "message": "batchSize",
+      "range": {
+        "startLine": 441,
+        "startChar": 5,
+        "endLine": 441,
+        "endChar": 10
+      },
+      "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "40342d0d_160644aa",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
         "patchSetId": 4
@@ -84,6 +222,29 @@
       "side": 1,
       "message": "Also the table is created using that script at http://shortn/_f1L1ywsvbz. Which requires more explanation 😞. I\u0027ll write up an update in the bug crbug.com/1064071",
       "parentUuid": "4810e24c_aebb0645",
+      "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94c91171_77b7a21b",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-10T22:47:52Z",
+      "side": 1,
+      "message": "I think we can use some way to populate a bigquery table without valid assetTag",
+      "range": {
+        "startLine": 467,
+        "startChar": 4,
+        "endLine": 467,
+        "endChar": 28
+      },
       "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
