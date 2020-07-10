@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90ad5236_25449bce",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-10T22:04:14Z",
+      "side": 1,
+      "message": "optional or for future tests:\nAnother reason we wanted the ErrorAggregator is so we could combine some tests and remove duplicate \u0027set-up\u0027 code.\nthis test could be combined with the one below \nwith an assertRaisesRegexp() check",
+      "range": {
+        "startLine": 1125,
+        "startChar": 20,
+        "endLine": 1125,
+        "endChar": 42
+      },
+      "revId": "4e2b2419316aa67621de98cf5abf3d07d7b5115e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

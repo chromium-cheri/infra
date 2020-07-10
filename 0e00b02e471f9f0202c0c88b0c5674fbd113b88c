@@ -116,6 +116,30 @@
       "revId": "0e00b02e471f9f0202c0c88b0c5674fbd113b88c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8069b3c2_954994e0",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-10T22:04:14Z",
+      "side": 1,
+      "message": "mr.errors are for valid \u0027mistakes\u0027 a user could make while filling out a form like giving an int_value higher than max value allowed for that int field.\n\nWhile the ezt page will filter out fields the user cannot edit, people can still hack the form to include those restricted fields so we need to check and raise an assertion error. we don\u0027t accumulate an error like this in mr.errors because the only way it could have been raised is if someone was messing around and trying to do something they shouldn\u0027t.",
+      "parentUuid": "6d08b59b_f10ce2b8",
+      "range": {
+        "startLine": 1116,
+        "startChar": 18,
+        "endLine": 1116,
+        "endChar": 45
+      },
+      "revId": "0e00b02e471f9f0202c0c88b0c5674fbd113b88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
