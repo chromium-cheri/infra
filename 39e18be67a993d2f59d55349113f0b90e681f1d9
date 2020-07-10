@@ -56,6 +56,30 @@
       "revId": "39e18be67a993d2f59d55349113f0b90e681f1d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cdd5cf3_5af5d0ed",
+        "filename": "go/src/infra/tools/dirmeta/cmd/dirmeta/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-10T21:25:44Z",
+      "side": 1,
+      "message": "sorry, missed this question.\n\nthis is a fairly standard part of the program initialization. Without it, the seed is 0, so all random values are same. It is not like we use random values here, but i have added it here just for the sake of consistency",
+      "parentUuid": "31e29f93_4ebed318",
+      "range": {
+        "startLine": 10,
+        "startChar": 40,
+        "endLine": 10,
+        "endChar": 48
+      },
+      "revId": "39e18be67a993d2f59d55349113f0b90e681f1d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
