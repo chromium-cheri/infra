@@ -358,6 +358,7 @@ def AssertCustomFieldsEditPerms(
   for field_id in field_ids:
     fd = fds_by_id.get(field_id)
     if fd:
+      # TODO(crbug/monorail/7919): refactor to throw with error aggregator.
       assert permissions.CanEditValueForFieldDef(
           mr.auth.effective_ids, mr.perms, mr.project,
           fd), 'No permission to edit certain fields.'
