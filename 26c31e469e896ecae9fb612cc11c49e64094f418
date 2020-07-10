@@ -16,6 +16,24 @@
       "revId": "26c31e469e896ecae9fb612cc11c49e64094f418",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e9a704a_482385f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-07-10T16:51:58Z",
+      "side": 1,
+      "message": "test_plan_run.go is for the CTP output. The following CLs(not rebase yet) will commit the pipeline for test runner output, which may reuse the functions here.",
+      "parentUuid": "e94b68cc_308f06d2",
+      "revId": "26c31e469e896ecae9fb612cc11c49e64094f418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
