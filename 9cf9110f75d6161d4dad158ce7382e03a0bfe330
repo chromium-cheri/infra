@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "389aa676_6b3c4de9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-07-10T17:40:14Z",
+      "side": 1,
+      "message": "This change I\u0027m slightly less certain about, but hopefully it\u0027s this simple -- again, instead of making a new isolate for FILES data which includes GIT_FILE_DETAILS data, we could just directly use the one created by GitFileIsolator and I think it should work.",
+      "revId": "9cf9110f75d6161d4dad158ce7382e03a0bfe330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
