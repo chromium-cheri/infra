@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "198b1970_4f8841b9",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-10T19:06:42Z",
+      "side": 1,
+      "message": "Original plan was Phase 2 checks quota is not exceeded\nand Phase 6 updates the quota,\nbut decided it was better for checking and updating to be done as close as possible.\n\nComputeNewQuotaBytesUsed raises an OverAttachmentQuota exception anyways and I want to keep it that way rather than make it raise inputexception in AssertIssueChangesValid.\n\nIn a followup CL I\u0027m adding a mapping of OverAttachmentQuota to https://grpc.github.io/grpc/python/grpc.html#grpc.StatusCode.RESOURCE_EXHAUSTED",
+      "range": {
+        "startLine": 1704,
+        "startChar": 15,
+        "endLine": 1704,
+        "endChar": 49
+      },
+      "revId": "b48f9d536e9d9a549ea4337f0ed817e49d7f7afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
