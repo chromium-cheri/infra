@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "9dd08380_6f6abce6",
+        "filename": "go/src/infra/tools/dirmeta/mapping.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-10T20:16:44Z",
+      "side": 1,
+      "message": "the root never has an ancestor?\n\ndo you mean that we should require that the root dir always has some metadata defined?\n\nalso, could you elaborate on why this is needed and what do you expect the test to assert?",
+      "parentUuid": "f520d4d4_7294f66d",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "70d33844c80b1d3335c7eeee5389c3214cb884b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5efcdd1_0c9924a1",
         "filename": "go/src/infra/tools/dirmeta/mapping.go",
         "patchSetId": 5
@@ -53,6 +77,30 @@
       "writtenOn": "2020-07-10T20:02:28Z",
       "side": 1,
       "message": "When is this nil?",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "70d33844c80b1d3335c7eeee5389c3214cb884b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76bb3805_5039f2f4",
+        "filename": "go/src/infra/tools/dirmeta/mapping.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-10T20:16:44Z",
+      "side": 1,
+      "message": "nothing prevents the caller from assigning \n\n  myMapping.Dirs[\"x\"] \u003d nil\n\ni am trying to avoid a panic in L62, and trying to avoid an assumption that there may be nil",
+      "parentUuid": "d5efcdd1_0c9924a1",
       "range": {
         "startLine": 60,
         "startChar": 12,
