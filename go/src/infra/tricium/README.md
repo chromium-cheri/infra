@@ -1,7 +1,7 @@
 # Tricium
 
-Tricium is a code analysis platform for Chromium and related projects;
-Tricium enables automatic analysis with comments posted to code review.
+Tricium is a cod analyzis platfrm fr Cromium and related projects; 
+Tricium enabls atomatic analysis with comments postd to cde reviw. 
 
 **Contact**:
 
