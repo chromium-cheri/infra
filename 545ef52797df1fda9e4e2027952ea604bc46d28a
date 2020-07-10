@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d7ff9296_8ba6b2a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-10T21:26:41Z",
+      "side": 1,
+      "message": "Yes, I will do that in the future! Thanks for the feedback.",
+      "parentUuid": "3219a54d_f830a534",
+      "revId": "545ef52797df1fda9e4e2027952ea604bc46d28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d507aac2_a49b2593",
         "filename": "appengine/monorail/services/caches.py",
         "patchSetId": 11
@@ -39,6 +57,30 @@
       "revId": "545ef52797df1fda9e4e2027952ea604bc46d28a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df52e69d_4095d6b7",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-10T21:26:41Z",
+      "side": 1,
+      "message": "I like the logic in the paste. It\u0027s been implemented for next patchset.",
+      "parentUuid": "d507aac2_a49b2593",
+      "range": {
+        "startLine": 205,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 28
+      },
+      "revId": "545ef52797df1fda9e4e2027952ea604bc46d28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "34253dec_72ec01a0",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-10T21:26:41Z",
+      "side": 1,
+      "message": "SGTM. variables name has been changed.",
+      "parentUuid": "f0214061_1d7fc808",
+      "range": {
+        "startLine": 426,
+        "startChar": 8,
+        "endLine": 426,
+        "endChar": 17
+      },
+      "revId": "545ef52797df1fda9e4e2027952ea604bc46d28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df05dbc4_de61515b",
         "filename": "appengine/monorail/services/caches.py",
         "patchSetId": 11
@@ -76,6 +142,30 @@
       "writtenOn": "2020-07-09T22:56:41Z",
       "side": 1,
       "message": "What if there was an existing key-value that was about to be updated but the write operation here fails, do we want to also remove that redis cache entry?\nie:\nExisting redis entries: [{a: 1}, {b: 2}, {c: 3}]\nUpdating entries: [{a: 7}, {b: 8}]\nFails on updating {a: 7}\nCurrent implementation would also delete {b: 2}\nIs this intended?",
+      "range": {
+        "startLine": 433,
+        "startChar": 11,
+        "endLine": 433,
+        "endChar": 27
+      },
+      "revId": "545ef52797df1fda9e4e2027952ea604bc46d28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86aea421_a6fcffae",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-10T21:26:41Z",
+      "side": 1,
+      "message": "In short, I think this is okay since instances check RAM before L2. In many scenarios the RAM cache will have the value even if the L2 write fails. However, if the value is not in RAM, the key-value will be fetched from the DB. The scenario where problems arise is when an updated value is only in cache and has not been written to the DB yet. In this scenario, a L2 cache write failure will result in the only valid data being in RAM, which has a significant probability of being deleted.\n\nAfter some digging, I do not think the problem-scenario (fresh data is only in cache) happens often because most (if not all) writes happen at the database level, which also invalidates the caches. The freshest data is always in the DB, so needlessly deleting the L2 cache will not delete an updated resource. However, it could delete a stale cached item that was still in use. \n\nA traceback shows there are two public methods where _WriteToCache() is called - GetAll() and CacheItem().\n\nIn GetAll, this situation only can occur after a failed _ReadToCache(), since the key is checked for residency before writing to L2 cache. After failure to read from Cache, the value is fetched from the DB. On a _WriteToCache failure, the updated key will be placed into RAM but not into the L2. When the RAM entries are deleted and there are no backups of the cached data in L2, the next GetAll() call will have to pull key-values from the DB again. This is slow but not detrimental.\n\nIn CacheItem(), on L2 write failure, the data is still in RAM. However, once the RAM is deleted, it is impossible to recover this information. I still have some uncertainty about the intended behavior of CacheItem().",
+      "parentUuid": "df05dbc4_de61515b",
       "range": {
         "startLine": 433,
         "startChar": 11,
@@ -108,6 +198,30 @@
       "revId": "545ef52797df1fda9e4e2027952ea604bc46d28a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b901fa6_880e3a37",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-10T21:26:41Z",
+      "side": 1,
+      "message": "Whoops, I missed removing this. Yes, this was for testing.",
+      "parentUuid": "9abfadc4_61c14ab4",
+      "range": {
+        "startLine": 452,
+        "startChar": 6,
+        "endLine": 453,
+        "endChar": 61
+      },
+      "revId": "545ef52797df1fda9e4e2027952ea604bc46d28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
