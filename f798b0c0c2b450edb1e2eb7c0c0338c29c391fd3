@@ -88,6 +88,29 @@
     },
     {
       "key": {
+        "uuid": "e6b65525_0f695643",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-10T23:57:23Z",
+      "side": 1,
+      "message": "It might be worth figuring out how we want ingest blocked_on and blocking early, if you haven\u0027t already. \nSince for those we may want to be able to ingest many at once (e.g. IngestIssueRefs) and the IngestIssueRef below may end up getting implemented by calling IngestIssueRefs.\n\nI had envisioned something like \n```\n# type: (Sequence[api_proto.issue_objects.IssueRef]) -\u003e Sequence[int], Sequence[DanglingIssueRef]\n```",
+      "range": {
+        "startLine": 482,
+        "startChar": 7,
+        "endLine": 482,
+        "endChar": 21
+      },
+      "revId": "f798b0c0c2b450edb1e2eb7c0c0338c29c391fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2515a236_7eeda10f",
         "filename": "appengine/monorail/api/v3/converters.py",
         "patchSetId": 1
@@ -150,6 +173,29 @@
         "startChar": 8,
         "endLine": 854,
         "endChar": 34
+      },
+      "revId": "f798b0c0c2b450edb1e2eb7c0c0338c29c391fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cab44c0_5090cb17",
+        "filename": "appengine/monorail/framework/exceptions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-10T23:57:23Z",
+      "side": 1,
+      "message": "thank you this is really helpful",
+      "range": {
+        "startLine": 33,
+        "startChar": 37,
+        "endLine": 33,
+        "endChar": 43
       },
       "revId": "f798b0c0c2b450edb1e2eb7c0c0338c29c391fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
