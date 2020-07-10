@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6236321_3299c351",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-10T22:27:04Z",
+      "side": 1,
+      "message": "PTAL, I ran into https://crbug.com/monorail/3200 when using hotlists and since I was already working with SPA code, it seemed easy enough to go ahead and fix. \n\nI ended up fixing this for the EZT page as well, though that was a bit of an adventure! I didn\u0027t realize that the EZT hotlist was actually generated with legacy JavaScript with manual dom manipulation. ",
+      "revId": "195338fb41aecbc70730ca0e4559a037802f9c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
