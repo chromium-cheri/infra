@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40342d0d_160644aa",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-10T21:40:09Z",
+      "side": 1,
+      "message": "ID is the asset tag and hostname will be something like chromeos5-***.\nYou want to update the ID and hostname to be same?",
+      "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c4db993_bd008ee5",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-10T21:40:09Z",
+      "side": 1,
+      "message": "Im not sure whats happening with bSize logic here.",
+      "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
