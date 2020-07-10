@@ -73,6 +73,7 @@ from services import features_svc
 from services import tracker_fulltext
 from sitewide import sitewide_helpers
 from tracker import rerank_helpers
+from tracker import field_helpers
 from tracker import tracker_bizobj
 from tracker import tracker_constants
 from tracker import tracker_helpers
@@ -1006,11 +1007,13 @@ class WorkEnv(object):
       issue.project_name = self.services.project.LookupProjectNames(
           self.mc.cnxn, [project_id]).get(project_id)
       issue.summary = summary
+      # TODO(crbug/monorail/7919): Validate status is defined.
       issue.status = status
       issue.owner_id = owner_id
       issue.cc_ids.extend(cc_ids)
       issue.labels.extend(labels)
       issue.field_values.extend(field_values)
+      # TODO(crbug/monorail/7919): Validate components exist.
       issue.component_ids.extend(component_ids)
       issue.reporter_id = reporter_id
       if blocked_on is not None:
@@ -1105,6 +1108,28 @@ class WorkEnv(object):
     # Phase 5: Create issue by calling work_env.CreateIssue
 
     return tracker_pb2.Issue()
+
+  def MakeIssue(self, issue, description, send_email):
+    # type: (tracker_pb2.Issue, str, bool) -> tracker_pb2.Issue
+    """Check restricted field permissions and create issue."""
+    config = self.GetProjectConfig(issue.project_id)
+    field_helpers.AssertCustomFieldsEditPerms(
+        self.mc, config, issue.field_values, [], [], issue.labels, [])
+    return self.CreateIssue(
+        issue.project_id,
+        issue.summary,
+        issue.status,
+        issue.owner_id,
+        issue.cc_ids,
+        issue.labels,
+        issue.field_values,
+        issue.component_ids,
+        description,
+        blocked_on=issue.blocked_on_iids,
+        blocking=issue.blocking_iids,
+        dangling_blocked_on=issue.dangling_blocked_on_refs,
+        dangling_blocking=issue.dangling_blocking_refs,
+        send_email=send_email)
 
   def MoveIssue(self, issue, target_project):
     """Move issue to the target_project.
