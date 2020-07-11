@@ -7,9 +7,12 @@ package dirmeta
 import (
 	"io/ioutil"
 	"os"
+	"path"
 	"path/filepath"
+	"strings"
 
 	"google.golang.org/protobuf/encoding/prototext"
+	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -42,39 +45,78 @@ func ReadMetadata(dir string) (*dirmetapb.Metadata, error) {
 	return &ret, nil
 }
 
-// ReadMapping reads metadata from the given directory tree.
-//
-// The returned metadata is neither reduced, not expanded. It represents
-// data from the files as is.
-func ReadMapping(root string) (*Mapping, error) {
-	ret := &Mapping{
-		Dirs: map[string]*dirmetapb.Metadata{},
+// MappingReader reads Mapping from the file system.
+type MappingReader struct {
+	Mapping
+	// Root is a path to the root directory.
+	Root string
+}
+
+// DirKey returns a r.Dirs key for the given path.
+// The path must be a part of the tree under r.Root.
+func (r *MappingReader) DirKey(path string) (string, error) {
+	key, err := filepath.Rel(r.Root, path)
+	if err != nil {
+		return "", err
 	}
-	err := filepath.Walk(root, func(path string, info os.FileInfo, err error) error {
+
+	// Dir keys do not use backslashes.
+	key = filepath.ToSlash(key)
+
+	if strings.HasPrefix(key, "../") {
+		return "", errors.Reason("the path %q must be under the root %q", path, r.Root).Err()
+	}
+
+	return key, nil
+}
+
+// ReadAll reads metadata from the entire directory tree, overwriting
+// r.Metadata.
+//
+// If expand is true, the returned mapping has an entry for each directory in
+// the tree, even if that directory does not define its own metadata.
+// If expand is false, then the returned metadata is neither reduced nor
+// expanded, but represents data from the files as is.
+func (r *MappingReader) ReadAll(expand bool) error {
+	r.Mapping = Mapping{Dirs: map[string]*dirmetapb.Metadata{}}
+	return filepath.Walk(r.Root, func(dir string, info os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
 		if !info.IsDir() {
 			return nil
 		}
 
-		// The key in ret.Dirs must be relative to the root.
-		key, err := filepath.Rel(root, path)
+		key, err := r.DirKey(dir)
 		if err != nil {
 			return err
 		}
-		// The key must be in canonical form.
-		key = filepath.ToSlash(key)
 
-		switch meta, err := ReadMetadata(path); {
+		switch meta, err := ReadMetadata(dir); {
 		case err != nil:
-			return errors.Annotate(err, "failed to read metadata of %q", path).Err()
+			return errors.Annotate(err, "failed to read metadata of %q", dir).Err()
 
 		case meta != nil:
-			ret.Dirs[key] = meta
+			r.Dirs[key] = meta
 		}
+
+		if expand {
+			// Compute full metadata for the dir.
+			// Note: filepath.Walk walks in lexical order, so by this time we have
+			// expanded parent.
+			parentKey := path.Dir(key)
+			meta := r.Dirs[parentKey]
+			if meta == nil {
+				meta = &dirmetapb.Metadata{}
+			} else {
+				meta = proto.Clone(meta).(*dirmetapb.Metadata)
+			}
+			if r.Dirs[key] != nil {
+				Merge(meta, r.Dirs[key])
+			}
+			r.Dirs[key] = meta
+		}
+
 		return nil
 	})
-	if err != nil {
-		return nil, err
-	}
-
-	return ret, nil
 }
