@@ -20,11 +20,14 @@ import (
 // All dirmeta subcommands must embed it directly or indirectly.
 type baseCommandRun struct {
 	subcommands.CommandRunBase
-	output string
+
+	// out is the filename for the output.
+	// If "-", the stdout must be used.
+	out string
 }
 
 func (r *baseCommandRun) RegisterOutputFlag() {
-	r.Flags.StringVar(&r.output, "output", "-", `Path to the output file. If "-", then print the output to stdout`)
+	r.Flags.StringVar(&r.out, "out", "-", `Path to the output file. If "-", then print the output to stdout`)
 }
 
 func (r *baseCommandRun) done(ctx context.Context, err error) int {
@@ -46,9 +49,9 @@ func (r *baseCommandRun) writeMapping(m *dirmeta.Mapping) error {
 
 func (r *baseCommandRun) writeTextOutput(data []byte) error {
 	out := os.Stdout
-	if r.output != "-" {
+	if r.out != "-" {
 		var err error
-		if out, err = os.Create(r.output); err != nil {
+		if out, err = os.Create(r.out); err != nil {
 			return err
 		}
 		defer out.Close()
