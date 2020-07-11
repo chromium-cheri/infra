@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8e022b38_2a254a42",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-11T03:45:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5b0f63c_9caa2dc0",
+      "range": {
+        "startLine": 404,
+        "startChar": 5,
+        "endLine": 404,
+        "endChar": 31
+      },
+      "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "854c9d03_d87172d4",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6af7885f_6d8f45a4",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-11T03:45:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "854c9d03_d87172d4",
+      "range": {
+        "startLine": 409,
+        "startChar": 1,
+        "endLine": 413,
+        "endChar": 26
+      },
+      "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f397669f_94070f36",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-11T03:45:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76cfd1db_7d049929",
+      "range": {
+        "startLine": 417,
+        "startChar": 9,
+        "endLine": 418,
+        "endChar": 9
+      },
+      "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff66c0fc_84a02dfc",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "f3de45e4_a3bfd320",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-11T03:45:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff66c0fc_84a02dfc",
+      "range": {
+        "startLine": 430,
+        "startChar": 2,
+        "endLine": 430,
+        "endChar": 7
+      },
+      "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4133ef1e_17ee7aa6",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
         "patchSetId": 4
@@ -105,6 +201,30 @@
       "writtenOn": "2020-07-10T22:47:52Z",
       "side": 1,
       "message": "How is your table get created/updated? can we guanrantee that the process of creating this table always only contain the DUTs which are in swarming but without valid assetTags?",
+      "range": {
+        "startLine": 435,
+        "startChar": 24,
+        "endLine": 435,
+        "endChar": 29
+      },
+      "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b04ac8d0_03a4f1c6",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-11T03:45:35Z",
+      "side": 1,
+      "message": "The table lists the assets that are in swarming along with their asset tags. It doesn\u0027t list only those without valid asset tags. It should not be limited to that, this is because the mistakes done by old backfilling algorithm will not be undone (In some cases servo asset tags were assigned to the devices and in some labstation asset tags were assigned to hosts).\n \nWhat I can guarantee, with a reasonable degree of confidence, is that the mapping of asset tags to hostname is correct. I wrote a small explanation in the associated bug. It doesn\u0027t prove correctness, I have a set of SQL queries that I performed to ensure correctness. I\u0027ll add them to a doc or somewhere and you can verify the correctness.",
+      "parentUuid": "4133ef1e_17ee7aa6",
       "range": {
         "startLine": 435,
         "startChar": 24,
@@ -137,6 +257,30 @@
       "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c032a43_20449842",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-11T03:45:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "343fac89_589dda95",
+      "range": {
+        "startLine": 441,
+        "startChar": 5,
+        "endLine": 441,
+        "endChar": 10
+      },
+      "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -248,6 +392,30 @@
       "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca13a299_18d7962c",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-11T03:45:35Z",
+      "side": 1,
+      "message": "Yes, We can. But, I think we should not. That will not correct the mistakes that were made in the initial backfilling algorithm",
+      "parentUuid": "94c91171_77b7a21b",
+      "range": {
+        "startLine": 467,
+        "startChar": 4,
+        "endLine": 467,
+        "endChar": 28
+      },
+      "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
