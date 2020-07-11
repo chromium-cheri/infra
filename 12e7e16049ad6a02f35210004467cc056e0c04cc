@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ad9b863_0d085dc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-11T01:33:15Z",
+      "side": 1,
+      "message": "Created a bug for this effort: https://bugs.chromium.org/p/monorail/issues/detail?id\u003d8011\n\nplease contribute when you encounter a lack of MakeTestFoo and TestAddFoo while writing tests. #teamwork",
+      "revId": "12e7e16049ad6a02f35210004467cc056e0c04cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
