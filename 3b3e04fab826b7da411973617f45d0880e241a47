@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4e027cb_f3c26ea7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-11T01:25:44Z",
+      "side": 1,
+      "message": "Have been increasingly annoyed with our lack of \u003cwhat this CL does\u003e.\n\nOnly updated a few tests with new fake.MakeTestFieldDef() just to make sure it was working.\n\nIt is more of a coincidence that field_name was used a lot during these tests and field_type was not needed as much.\nI still think field_name will not be needed a lot and should stay optional\nand field_type will be needed often because most other tests will test/need the type specified and the name doesn\u0027t matter so much.\n\nshould use MakeTestFieldDef and TestAddFieldDef moving forward.\nshould also be gradually adding this consistency for other resources as well.\n",
+      "revId": "3b3e04fab826b7da411973617f45d0880e241a47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
