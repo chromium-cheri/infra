@@ -17,6 +17,8 @@ import (
 	"go.chromium.org/luci/machine-db/api/common/v1"
 	crimson "go.chromium.org/luci/machine-db/api/crimson/v1"
 
+	"infra/libs/cros/git"
+	"infra/libs/cros/sheet"
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/frontend/fake"
 )
@@ -36,6 +38,8 @@ func newTestFixtureWithContext(ctx context.Context, t *testing.T) (testFixture, 
 		cfgInterfaceFactory:           fakeCfgInterfaceFactory,
 		machineDBInterfaceFactory:     fakeMachineDBInterface,
 		crosInventoryInterfaceFactory: fakeCrosInventoryInterface,
+		sheetInterfaceFactory:         fakeSheetInterfaceFactory,
+		gitInterfaceFactory:           fakeGitInterfaceFactory,
 		importPageSize:                testImportPageSize,
 	}
 
@@ -49,7 +53,20 @@ func testingContext() context.Context {
 	c := gaetesting.TestingContextWithAppID("dev~infra-unified-fleet-system")
 	c = gologger.StdConfig.Use(c)
 	c = logging.SetLevel(c, logging.Debug)
-	c = config.Use(c, &config.Config{})
+	c = config.Use(c, &config.Config{
+		CrosNetworkConfig: &config.OSNetworkConfig{
+			GitilesHost: "test_gitiles",
+			Project:     "test_project",
+			Branch:      "test_branch",
+			CrosNetworkTopology: []*config.OSNetworkConfig_OSNetworkTopology{
+				{
+					Name:       "test_name",
+					RemotePath: "test_git_path",
+					SheetId:    "test_sheet",
+				},
+			},
+		},
+	})
 	datastore.GetTestable(c).Consistent(true)
 	return c
 }
@@ -164,4 +181,12 @@ func fakeCrosInventoryInterface(ctx context.Context, host string) (CrosInventory
 
 func fakeCfgInterfaceFactory(ctx context.Context) luciconfig.Interface {
 	return &fake.LuciConfigClient{}
+}
+
+func fakeSheetInterfaceFactory(ctx context.Context) (sheet.ClientInterface, error) {
+	return &fake.SheetClient{}, nil
+}
+
+func fakeGitInterfaceFactory(ctx context.Context) (git.ClientInterface, error) {
+	return &fake.GitClient{}, nil
 }

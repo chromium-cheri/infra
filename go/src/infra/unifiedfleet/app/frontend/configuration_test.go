@@ -1575,6 +1575,48 @@ func TestImportVlans(t *testing.T) {
 	})
 }
 
+func TestOSImportVlans(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	tf, validate := newTestFixtureWithContext(ctx, t)
+	defer validate()
+	Convey("Import OS vlan-related infos", t, func() {
+		Convey("happy path", func() {
+			req := &api.ImportOSVlansRequest{
+				Source: &api.ImportOSVlansRequest_MachineDbSource{
+					MachineDbSource: &api.MachineDBSource{
+						Host: "fake_host",
+					},
+				},
+			}
+			tf.Fleet.importPageSize = 25
+			res, err := tf.Fleet.ImportOSVlans(ctx, req)
+			So(err, ShouldBeNil)
+			So(res.Code, ShouldEqual, code.Code_OK)
+			vlans, _, err := configuration.ListVlans(ctx, 100, "")
+			So(err, ShouldBeNil)
+			So(api.ParseResources(vlans, "Name"), ShouldResemble, []string{"atl-lab:201", "atl-lab:202"})
+			vlan, err := configuration.GetVlan(ctx, "atl-lab:201")
+			So(err, ShouldBeNil)
+			// OS specific: 2 free ips are reserved
+			expectedCapacity := getCapacity(vlan.GetVlanAddress()) - 2
+			So(vlan.GetCapacityIp(), ShouldEqual, int32(expectedCapacity))
+
+			ips, err := configuration.QueryIPByPropertyName(ctx, "vlan", "atl-lab:201")
+			So(err, ShouldBeNil)
+			So(len(ips), ShouldEqual, expectedCapacity)
+
+			dhcps, _, err := configuration.ListDHCPConfigs(ctx, 100, "")
+			So(err, ShouldBeNil)
+			So(dhcps, ShouldHaveLength, 3)
+			So(api.ParseResources(dhcps, "Hostname"), ShouldResemble, []string{"host1", "host2", "host3"})
+			So(api.ParseResources(dhcps, "Ip"), ShouldResemble, []string{"100.115.224.1", "100.115.224.2", "100.115.224.3"})
+			// empty string is omited by ParseResources()
+			So(api.ParseResources(dhcps, "MacAddress"), ShouldResemble, []string{"aa:00:00:00:00:00"})
+		})
+	})
+}
+
 func getReturnedPlatformNames(res datastore.OpResults) []string {
 	gets := make([]string, len(res))
 	for i, r := range res {

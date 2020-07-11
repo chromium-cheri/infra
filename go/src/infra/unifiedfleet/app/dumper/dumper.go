@@ -25,15 +25,18 @@ type Options struct {
 
 // InitServer initializes a purger server.
 func InitServer(srv *server.Server, opts Options) {
-	srv.RunInBackground("ufs.dumper", func(ctx context.Context) {
-		minInterval := 24 * 60 * time.Minute
-		if opts.CronInterval > 0 {
-			minInterval = opts.CronInterval
-		}
-		run(ctx, minInterval)
-	})
-	srv.RunInBackground("ufs.cros_inventory.dump", func(ctx context.Context) {
-		cron.Run(ctx, 60*time.Minute, dumpCrosInvcentory)
+	//srv.RunInBackground("ufs.dumper", func(ctx context.Context) {
+	//	minInterval := 24 * 60 * time.Minute
+	//	if opts.CronInterval > 0 {
+	//		minInterval = opts.CronInterval
+	//	}
+	//	run(ctx, minInterval)
+	//})
+	//srv.RunInBackground("ufs.cros_inventory.dump", func(ctx context.Context) {
+	//	cron.Run(ctx, 60*time.Minute, dumpCrosInvcentory)
+	//})
+	srv.RunInBackground("ufs.cros_network.dump", func(ctx context.Context) {
+		cron.Run(ctx, 60*time.Minute, dumpCrosNetwork)
 	})
 }
 
@@ -81,6 +84,13 @@ func dumpCrosInvcentory(ctx context.Context) (err error) {
 		dumpCrosInvcentoryTick.Add(ctx, 1, err == nil)
 	}()
 	return importCrosInventory(ctx)
+}
+
+func dumpCrosNetwork(ctx context.Context) (err error) {
+	defer func() {
+		dumpCrosNetworkTick.Add(ctx, 1, err == nil)
+	}()
+	return importCrosNetwork(ctx)
 }
 
 // unique key used to store and retrieve context.
