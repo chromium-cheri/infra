@@ -5,11 +5,13 @@
 package util
 
 import (
+	"io/ioutil"
 	"testing"
 
 	"github.com/golang/protobuf/proto"
 	. "github.com/smartystreets/goconvey/convey"
 
+	ufspb "infra/unifiedfleet/api/v1/proto"
 	"infra/unifiedfleet/app/frontend/fake"
 )
 
@@ -37,6 +39,82 @@ func TestCopyLabstation(t *testing.T) {
 			ob, err := proto.Marshal(mockLabConfig.GetConfig().GetLabstation())
 			So(err, ShouldBeNil)
 			So(nb, ShouldResemble, ob)
+		})
+	})
+}
+
+func TestParseNetworkConfig(t *testing.T) {
+	Convey("Verify ParseATLTopology", t, func() {
+		Convey("happy path", func() {
+			resp, err := fake.SheetData("../frontend/fake/sheet_data.json")
+			So(err, ShouldBeNil)
+			topology := ParseATLTopology(resp)
+			So(topology, ShouldHaveLength, 2)
+			So(topology, ShouldContainKey, "100.115.224.0")
+			So(topology, ShouldContainKey, "100.115.226.0")
+			for k, vlan := range topology {
+				switch k {
+				case "100.115.224.0":
+					So(vlan.GetName(), ShouldEqual, "atl-lab:201")
+					So(vlan.GetCapacityIp(), ShouldEqual, 510)
+					So(vlan.GetVlanAddress(), ShouldEqual, "100.115.224.0/23")
+					So(vlan.GetDescription(), ShouldEqual, "ATL-DUT-Row1_2")
+				case "100.115.226.0":
+					So(vlan.GetName(), ShouldEqual, "atl-lab:202")
+					So(vlan.GetCapacityIp(), ShouldEqual, 510)
+					So(vlan.GetVlanAddress(), ShouldEqual, "100.115.226.0/23")
+					So(vlan.GetDescription(), ShouldEqual, "ATL-DUT-Row3_4")
+				}
+			}
+
+		})
+	})
+
+	Convey("Verify ParseOSDhcpdConf", t, func() {
+		Convey("happy path", func() {
+			resp, err := fake.SheetData("../frontend/fake/sheet_data.json")
+			So(err, ShouldBeNil)
+			topology := ParseATLTopology(resp)
+			b, err := ioutil.ReadFile("../frontend/fake/dhcp_test.conf")
+			So(err, ShouldBeNil)
+
+			vlans, ips, dhcps, err := ParseOSDhcpdConf(string(b), topology)
+			So(err, ShouldBeNil)
+			So(vlans, ShouldHaveLength, 2)
+			So(ips, ShouldHaveLength, 510)
+			ipMaps := make(map[string]*ufspb.IP, 0)
+			for _, ip := range ips {
+				ipMaps[ip.GetId()] = ip
+			}
+			So(len(ipMaps), ShouldEqual, 510)
+			ip, ok := ipMaps["atl-lab:201/100.115.224.1"]
+			So(ok, ShouldBeTrue)
+			So(ip.GetOccupied(), ShouldBeTrue)
+			So(ip.GetVlan(), ShouldEqual, "atl-lab:201")
+			ip2, ok := ipMaps["atl-lab:201/100.115.224.2"]
+			So(ok, ShouldBeTrue)
+			So(ip2.GetOccupied(), ShouldBeTrue)
+			So(ip2.GetVlan(), ShouldEqual, "atl-lab:201")
+			ip3, ok := ipMaps["atl-lab:201/100.115.224.3"]
+			So(ok, ShouldBeTrue)
+			So(ip3.GetOccupied(), ShouldBeTrue)
+			So(ip3.GetVlan(), ShouldEqual, "atl-lab:201")
+
+			So(dhcps, ShouldHaveLength, 3)
+			for _, dhcp := range dhcps {
+				So([]string{"host1", "host2", "host3"}, ShouldContain, dhcp.GetHostname())
+				switch dhcp.GetHostname() {
+				case "host1":
+					So(dhcp.GetIp(), ShouldEqual, "100.115.224.1")
+					So(dhcp.GetMacAddress(), ShouldEqual, "aa:00:00:00:00:00")
+				case "host2":
+					So(dhcp.GetIp(), ShouldEqual, "100.115.224.2")
+					So(dhcp.GetMacAddress(), ShouldEqual, "")
+				case "host3":
+					So(dhcp.GetIp(), ShouldEqual, "100.115.224.3")
+					So(dhcp.GetMacAddress(), ShouldEqual, "")
+				}
+			}
 		})
 	})
 }

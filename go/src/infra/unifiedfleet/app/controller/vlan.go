@@ -13,7 +13,11 @@ import (
 	crimsonconfig "go.chromium.org/luci/machine-db/api/config/v1"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+
+	"infra/libs/cros/git"
+	"infra/libs/cros/sheet"
 	fleet "infra/unifiedfleet/api/v1/proto"
+	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/model/configuration"
 	"infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/inventory"
@@ -106,6 +110,83 @@ func ImportVlans(ctx context.Context, vlans []*crimsonconfig.VLAN, pageSize int)
 			return &allRes, err
 		}
 		if i+pageSize >= len(IPs) {
+			break
+		}
+	}
+	return &allRes, nil
+}
+
+// ImportOSVlans imports the logic of parse and save network infos.
+func ImportOSVlans(ctx context.Context, sheetClient sheet.ClientInterface, gitClient git.ClientInterface, pageSize int) (*datastore.OpResults, error) {
+	networkCfg := config.Get(ctx).GetCrosNetworkConfig()
+	fmt.Println(networkCfg)
+	allVlans := make([]*fleet.Vlan, 0)
+	allIPs := make([]*fleet.IP, 0)
+	allDhcps := make([]*fleet.DHCPConfig, 0)
+	for _, cfg := range networkCfg.GetCrosNetworkTopology() {
+		resp, err := sheetClient.Get(ctx, cfg.GetSheetId(), []string{"VLANs and Netblocks"})
+		if err != nil {
+			return nil, status.Error(codes.FailedPrecondition, err.Error())
+		}
+		conf, err := gitClient.GetFile(ctx, cfg.GetRemotePath())
+		if err != nil {
+			return nil, status.Error(codes.FailedPrecondition, err.Error())
+		}
+		topology := util.ParseATLTopology(resp)
+		vlans, ips, dhcps, err := util.ParseOSDhcpdConf(conf, topology)
+		if err != nil {
+			return nil, status.Error(codes.FailedPrecondition, err.Error())
+		}
+		for _, v := range vlans {
+			logging.Debugf(ctx, "vlans %s, %s", v.GetName(), v.GetVlanAddress())
+		}
+		logging.Debugf(ctx, "vlans %#v", len(vlans))
+		logging.Debugf(ctx, "ips %#v", len(ips))
+		logging.Debugf(ctx, "dhcps %#v", len(dhcps))
+		allVlans = append(allVlans, vlans...)
+		allIPs = append(allIPs, ips...)
+		allDhcps = append(allDhcps, dhcps...)
+	}
+
+	allRes := make(datastore.OpResults, 0)
+	logging.Debugf(ctx, "Importing %d vlans", len(allVlans))
+	for i := 0; ; i += pageSize {
+		end := util.Min(i+pageSize, len(allVlans))
+		logging.Debugf(ctx, "importing vlan %dth - %dth", i, end-1)
+		res, err := configuration.ImportVlans(ctx, allVlans[i:end])
+		allRes = append(allRes, *res...)
+		if err != nil {
+			return &allRes, err
+		}
+		if i+pageSize >= len(allVlans) {
+			break
+		}
+	}
+
+	logging.Debugf(ctx, "Importing %d ips", len(allIPs))
+	for i := 0; ; i += pageSize {
+		end := util.Min(i+pageSize, len(allIPs))
+		logging.Debugf(ctx, "importing ip %dth - %dth", i, end-1)
+		res, err := configuration.ImportIPs(ctx, allIPs[i:end])
+		allRes = append(allRes, *res...)
+		if err != nil {
+			return &allRes, err
+		}
+		if i+pageSize >= len(allIPs) {
+			break
+		}
+	}
+
+	logging.Debugf(ctx, "Importing %d ips", len(allDhcps))
+	for i := 0; ; i += pageSize {
+		end := util.Min(i+pageSize, len(allDhcps))
+		logging.Debugf(ctx, "importing ip %dth - %dth", i, end-1)
+		res, err := configuration.ImportDHCPConfigs(ctx, allDhcps[i:end])
+		allRes = append(allRes, *res...)
+		if err != nil {
+			return &allRes, err
+		}
+		if i+pageSize >= len(allDhcps) {
 			break
 		}
 	}

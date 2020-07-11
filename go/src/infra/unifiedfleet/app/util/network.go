@@ -32,7 +32,7 @@ func ParseVlan(vlan *crimsonconfig.VLAN) ([]*ufspb.IP, int, error) {
 	startIP := binary.BigEndian.Uint32(ipv4)
 	for i := 0; i < length; i++ {
 		ips[i] = &ufspb.IP{
-			Id:   getIPName(vlan.GetId(), startIP),
+			Id:   getIPName(vlan.GetId(), ParseIPv4Int(startIP)),
 			Ipv4: startIP,
 		}
 		startIP++
@@ -47,15 +47,15 @@ func FormatIP(vlan int64, ipAddress string, occupied bool) *ufspb.IP {
 		return nil
 	}
 	return &ufspb.IP{
-		Id:       getIPName(vlan, ipv4),
+		Id:       getIPName(vlan, ipAddress),
 		Ipv4:     ipv4,
 		Vlan:     GetBrowserLabVlanName(vlan),
 		Occupied: occupied,
 	}
 }
 
-func getIPName(vlan int64, ipv4 uint32) string {
-	return fmt.Sprintf("vlan-%d/%d", vlan, ipv4)
+func getIPName(vlan int64, ipAddress string) string {
+	return fmt.Sprintf("vlan-%d/%s", vlan, ipAddress)
 }
 
 // ParseIPv4 returns an uint32 address from the given ip address.
@@ -68,4 +68,11 @@ func ParseIPv4(ipAddress string) (uint32, error) {
 		return 0, errors.Reason("invalid IPv4 address %q", ipAddress).Err()
 	}
 	return binary.BigEndian.Uint32(ip), nil
+}
+
+// ParseIPv4Int returns a string ip address
+func ParseIPv4Int(ipAddress uint32) string {
+	ip := make(net.IP, 4)
+	binary.BigEndian.PutUint32(ip, ipAddress)
+	return ip.String()
 }

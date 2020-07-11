@@ -268,6 +268,16 @@ func GetBrowserLabVlanName(id int64) string {
 	return fmt.Sprintf("browser-lab:%d", id)
 }
 
+// GetATLLabVlanName returns a resource name with atl-lab prefix
+func GetATLLabVlanName(id string) string {
+	return fmt.Sprintf("atl-lab:%s", id)
+}
+
+// GetOSLabVlanName returns a resource name with ChromeOS lab prefix
+func GetOSLabVlanName(id string) string {
+	return fmt.Sprintf("cros-lab:%s", id)
+}
+
 // getVMHostname return a vm hostname
 func getVMHostname(phisicalHost, vmName string) string {
 	return fmt.Sprintf("%s:%s", phisicalHost, vmName)

@@ -5,20 +5,19 @@
 package frontend
 
 import (
+	"fmt"
 	"net/http"
 
 	empty "github.com/golang/protobuf/ptypes/empty"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/grpc/grpcutil"
-	"go.chromium.org/luci/server/auth"
-	"golang.org/x/net/context"
-
-	status "google.golang.org/genproto/googleapis/rpc/status"
-
 	luciproto "go.chromium.org/luci/common/proto"
 	luciconfig "go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/impl/remote"
+	"go.chromium.org/luci/grpc/grpcutil"
 	crimsonconfig "go.chromium.org/luci/machine-db/api/config/v1"
+	"go.chromium.org/luci/server/auth"
+	"golang.org/x/net/context"
+	status "google.golang.org/genproto/googleapis/rpc/status"
 
 	proto "infra/unifiedfleet/api/v1/proto"
 	api "infra/unifiedfleet/api/v1/rpc"
@@ -480,6 +479,30 @@ func (fs *FleetServerImpl) ImportVlans(ctx context.Context, req *api.ImportVlans
 
 	pageSize := fs.getImportPageSize()
 	res, err := controller.ImportVlans(ctx, vlans.GetVlan(), pageSize)
+	s := processImportDatastoreRes(res, err)
+	if s.Err() != nil {
+		return s.Proto(), s.Err()
+	}
+	return successStatus.Proto(), nil
+}
+
+// ImportOSVlans imports the ChromeOS vlans, ips and dhcp configs.
+func (fs *FleetServerImpl) ImportOSVlans(ctx context.Context, req *api.ImportOSVlansRequest) (response *status.Status, err error) {
+	source := req.GetMachineDbSource()
+	if err := api.ValidateMachineDBSource(source); err != nil {
+		return nil, err
+	}
+	sheetClient, err := fs.newSheetInterface(ctx)
+	if err != nil {
+		return nil, sheetConnectionFailureStatus.Err()
+	}
+	networkCfg := config.Get(ctx).GetCrosNetworkConfig()
+	gitClient, err := fs.newGitInterface(ctx, networkCfg.GetGitilesHost(), networkCfg.GetProject(), networkCfg.GetBranch())
+	if err != nil {
+		return nil, gitConnectionFailureStatus.Err()
+	}
+	res, err := controller.ImportOSVlans(ctx, sheetClient, gitClient, fs.getImportPageSize())
+	fmt.Println("#####################")
 	s := processImportDatastoreRes(res, err)
 	if s.Err() != nil {
 		return s.Proto(), s.Err()
