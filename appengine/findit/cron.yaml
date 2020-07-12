@@ -55,6 +55,6 @@ cron:
 
 - description: Query and store disabled tests.
   url: /disabled-tests/detection/cron/detect-test-disablement
-  schedule: every 6 hours
+  schedule: every 2 days
   retry_parameters:
     job_retry_limit: 0
