@@ -32,8 +32,8 @@ const _ = proto.ProtoPackageIsVersion4
 // Maps from a directory to its metadata.
 //
 // A mapping may contain redundant information. For example, it is redundant to
-// specify the same value for the same metadata attribute in both "a/" and
-// "a/b/".
+// specify the same value for the same metadata attribute in both "a" and
+// "a/b".
 // A mapping is called "reduced" if it has no redundancies, and "expanded"
 // if all information is duplicated for each directory with DIR_METADATA file.
 // Go package "dirmeta" contains functions to convert between the two.
@@ -46,6 +46,7 @@ type Mapping struct {
 	//
 	// The key is directory name, relative to the root.
 	// The key must use forward slash as directory separator.
+	// The key must be clean: https://pkg.go.dev/path?tab=doc#Clean
 	// Special key "." represents the root directory.
 	//
 	// The root must be known from the context where Mapping is used and is not
