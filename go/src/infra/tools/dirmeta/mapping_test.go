@@ -15,6 +15,15 @@ import (
 func TestExpand(t *testing.T) {
 	t.Parallel()
 
+	Convey(`Nearest ancestor`, t, func() {
+		m := &Mapping{
+			Dirs: map[string]*dirmetapb.Metadata{
+				".": {TeamEmail: "0"},
+			},
+		}
+		So(m.nearestAncestor("a/b/c").TeamEmail, ShouldEqual, "0")
+	})
+
 	Convey(`Expand`, t, func() {
 		Convey(`Works`, func() {
 			input := &Mapping{
