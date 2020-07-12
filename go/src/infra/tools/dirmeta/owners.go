@@ -20,7 +20,7 @@ import (
 // The file implements reading of metadata from legacy OWNERS files.
 // TODO(crbug.com/1104246): delete this file.
 
-var ownerKeyValurPairRe = regexp.MustCompile(`#\s*(\w+)\s*:\s*(\S+)`)
+var ownerKeyValuePairRe = regexp.MustCompile(`#\s*(\w+)\s*:\s*(\S+)`)
 
 // readOwners reads metadata from legacy OWNERS of the given directory.
 // Returns (nil, nil) if OWNERS file does not exist.
@@ -47,7 +47,7 @@ func parseOwners(r io.Reader) (*dirmetapb.Metadata, error) {
 	scan := bufio.NewScanner(r)
 	for scan.Scan() {
 		line := scan.Text()
-		if m := ownerKeyValurPairRe.FindStringSubmatch(line); len(m) > 0 {
+		if m := ownerKeyValuePairRe.FindStringSubmatch(line); len(m) > 0 {
 			key, value := m[1], m[2]
 			switch key {
 			case "TEAM":
