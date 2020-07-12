@@ -14,6 +14,7 @@ import (
 	"go.chromium.org/luci/appengine/gaetesting"
 	. "go.chromium.org/luci/common/testing/assertions"
 	. "infra/unifiedfleet/app/model/datastore"
+	"infra/unifiedfleet/app/util"
 )
 
 func mockMachineLSEPrototype(id string) *fleet.MachineLSEPrototype {
@@ -154,7 +155,7 @@ func TestListMachineLSEPrototypes(t *testing.T) {
 			So(resp, ShouldResembleProto, machineLSEPrototypes[3:])
 		})
 		Convey("List machineLSEPrototypes - filter only browser lab prototypes", func() {
-			resp, _, err := ListMachineLSEPrototypes(ctx, 10, "", Lab+FilterConditionSeparator+Browser)
+			resp, _, err := ListMachineLSEPrototypes(ctx, 10, "", util.Lab+util.FilterConditionSeparator+util.Browser)
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
 			So(resp, ShouldResembleProto, machineLSEPrototypes[:1])

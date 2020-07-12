@@ -738,9 +738,10 @@ func TestImportMachineLSEs(t *testing.T) {
 			So(err, ShouldBeNil)
 			ips, err := configuration.QueryIPByPropertyName(ctx, "ipv4", strconv.FormatUint(uint64(ipv4), 10))
 			So(err, ShouldBeNil)
+			fmt.Println(ips)
 			So(ips, ShouldHaveLength, 1)
 			So(ips[0].GetOccupied(), ShouldBeTrue)
-			So(ips[0].GetVlan(), ShouldEqual, util.GetBrowserLabVlanName(40))
+			So(ips[0].GetVlan(), ShouldEqual, "browser-lab:40")
 		})
 	})
 }

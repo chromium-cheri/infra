@@ -195,6 +195,7 @@ func ToMachineLSEs(hosts []*crimson.PhysicalHost, vms []*crimson.VM) ([]*fleet.M
 		}
 		hostToVMs[vm.GetHost()] = append(hostToVMs[vm.GetHost()], v)
 		ip := FormatIP(vm.GetVlan(), vm.GetIpv4(), true)
+		fmt.Println("########### ", ip, vm.GetVlan(), string(vm.GetVlan()))
 		if ip != nil {
 			ips = append(ips, ip)
 		}
@@ -261,11 +262,6 @@ func ToState(state crimsoncommon.State) fleet.State {
 
 func getNicName(nic *crimson.NIC) string {
 	return fmt.Sprintf("%s-%s", nic.GetMachine(), nic.GetName())
-}
-
-// GetBrowserLabVlanName return a browser lab vlan ID
-func GetBrowserLabVlanName(id int64) string {
-	return fmt.Sprintf("browser-lab:%d", id)
 }
 
 // getVMHostname return a vm hostname
