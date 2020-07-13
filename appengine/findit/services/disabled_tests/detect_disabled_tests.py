@@ -69,21 +69,23 @@ def _ExecuteQuery(parameters=None):
   query = GetQuery()
   local_tests = {}
   total_rows = 0
-  bigquery_rows = []
   for row in bigquery_helper.QueryResultIterator(
       appengine_util.GetApplicationId(), query, parameters=parameters):
     total_rows += 1
-    _CreateLocalTests(row, local_tests, component_mapping, watchlists)
-    bigquery_rows.append(
-        _CreateBigqueryRow(row, component_mapping, team_mapping))
+    logging.info("total_rows = %d", total_rows)
+    try:
+      _CreateLocalTests(row, local_tests, component_mapping, watchlists)
+      bqrow = _CreateBigqueryRow(row, component_mapping, team_mapping)
+      bigquery_helper.ReportRowsToBigquery([bqrow], 'findit-for-me',
+                                           'disabled_tests_summaries',
+                                           'disabled_tests')
+    except Exception as e:
+      logging.error(e, exc_info=True)
 
   assert total_rows > 0, '0 rows fetched for disabled tests from BigQuery.'
 
   logging.info('Total fetched %d rows for disabled tests from BigQuery.',
                total_rows)
-  bigquery_helper.ReportRowsToBigquery(bigquery_rows, 'findit-for-me',
-                                       'disabled_tests_summaries',
-                                       'disabled_tests')
   return local_tests
 
 
