@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "fe88f095_16de2dae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-07-13T05:59:38Z",
+      "side": 1,
+      "message": "did you confirm that second run utilizes cache?",
+      "revId": "13c3b8752b3d63b88000f258da6fb9277d33fcc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c66ad521_e179a0b1",
         "filename": "recipes/recipes/luci_py.py",
         "patchSetId": 3
