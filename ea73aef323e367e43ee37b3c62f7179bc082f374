@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51bf382d_cea742e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-13T17:56:00Z",
+      "side": 1,
+      "message": "PTAL, between patchset 1 and patchset 2 in https://chromium-review.googlesource.com/c/infra/infra/+/2293396/2 I accidentally lost a function parameter leading to a JavaScript error in hotlists. \n\nI believe this came from a bad code merge. ",
+      "revId": "ea73aef323e367e43ee37b3c62f7179bc082f374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
