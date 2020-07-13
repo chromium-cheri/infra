@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8237302_7fe475b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-13T22:34:14Z",
+      "side": 1,
+      "message": "No longer true",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 42
+      },
+      "revId": "23800e6ab46fa14d13c29aea5904e5cbde9e6290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e48fc58_06db5a4b",
+        "filename": "go/src/infra/tools/dirmeta/read.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-13T22:34:14Z",
+      "side": 1,
+      "message": "Why do COMPUTED and REDUCED too as we go along?\n\n\n  if meta \u003d\u003d nil \u0026\u0026 form \u003d\u003d dirmetapb.MappingForm_FULL {\n    r.Dirs[key] \u003d dirmetapb.Metadata{}\n  }\n\n  if meta !\u003d nil {\n    switch form {\n    case dirmetapb.MappingForm_FULL || form \u003d\u003d dirmetapb.MappingForm_COMPUTED:\n      r.Dirs[key] \u003d inherit(meta, m.nearestAncestor(key))\n    case dirmetapb.MappingForm_REDUCED:\n      r.Dirs[key] \u003d reduce(meta, m.nearestAncestor(key))\n    }\n  }",
+      "range": {
+        "startLine": 77,
+        "startChar": 23,
+        "endLine": 77,
+        "endChar": 39
+      },
+      "revId": "23800e6ab46fa14d13c29aea5904e5cbde9e6290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
