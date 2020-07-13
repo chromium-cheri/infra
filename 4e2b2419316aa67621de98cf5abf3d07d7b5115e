@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7c50c944_712c77d6",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-13T18:20:58Z",
+      "side": 1,
+      "message": "Removed. This is the remnant of an earlier iteration when I had used a different helper method that wasn\u0027t throwing.",
+      "parentUuid": "2fd2dd92_d659b63c",
+      "range": {
+        "startLine": 1150,
+        "startChar": 0,
+        "endLine": 1150,
+        "endChar": 68
+      },
+      "revId": "4e2b2419316aa67621de98cf5abf3d07d7b5115e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "927c9cdb_7782eeac",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 3
@@ -83,6 +107,30 @@
       "writtenOn": "2020-07-13T17:46:30Z",
       "side": 1,
       "message": "I know for Issues the resource_name_converter handles the existence check. I\u0027m assuming we\u0027ll do the same for components.\n\n@jojwang - thoughts?",
+      "range": {
+        "startLine": 1016,
+        "startChar": 0,
+        "endLine": 1016,
+        "endChar": 61
+      },
+      "revId": "4e2b2419316aa67621de98cf5abf3d07d7b5115e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e824266f_393e0ab5",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-13T18:20:58Z",
+      "side": 1,
+      "message": "We actually call out in rnc to not rely on it for existence checks: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/api/resource_name_converters.py;l\u003d8-11?q\u003dresource_name_converter\u0026ss\u003dchromium%2Finfra%2Finfra.\nI also believe validations should happen as close to the create as possible",
+      "parentUuid": "927c9cdb_7782eeac",
       "range": {
         "startLine": 1016,
         "startChar": 0,
