@@ -22,6 +22,30 @@
       "revId": "fb36f3028d541bef91dc2bec33c7ffd808d9aeac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5169fdbb_b94dfccc",
+        "filename": "go/src/infra/tools/dirmeta/cli/cmd_export.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-13T22:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3da14f6a_7b667ddc",
+      "range": {
+        "startLine": 66,
+        "startChar": 21,
+        "endLine": 66,
+        "endChar": 55
+      },
+      "revId": "fb36f3028d541bef91dc2bec33c7ffd808d9aeac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
