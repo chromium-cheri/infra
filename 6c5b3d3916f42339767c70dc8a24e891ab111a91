@@ -1,0 +1,160 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b74639c_9d6b482d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-13T19:24:55Z",
+      "side": 1,
+      "message": "There are some style questions I\u0027m not sure about. Might be worth asking someone more familiar with Go.",
+      "revId": "6c5b3d3916f42339767c70dc8a24e891ab111a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "889b761b_b612ab95",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-13T19:24:55Z",
+      "side": 1,
+      "message": "nit: by a",
+      "range": {
+        "startLine": 29,
+        "startChar": 40,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "6c5b3d3916f42339767c70dc8a24e891ab111a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8995f35_c1539e1c",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-13T19:24:55Z",
+      "side": 1,
+      "message": "Should function names be verbs?",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "6c5b3d3916f42339767c70dc8a24e891ab111a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf00068_25bdfd78",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-13T19:24:55Z",
+      "side": 1,
+      "message": "\u003e \"mutliple\" is a possible misspelling of \"multiple\".\n\nPlease fix.",
+      "parentUuid": "50c5590e_a1e113f9",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "6c5b3d3916f42339767c70dc8a24e891ab111a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3881d5fa_ff3c5787",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-13T19:24:55Z",
+      "side": 1,
+      "message": "Is this idiomatic, or is it better to return (int, err)?",
+      "range": {
+        "startLine": 49,
+        "startChar": 37,
+        "endLine": 49,
+        "endChar": 41
+      },
+      "revId": "6c5b3d3916f42339767c70dc8a24e891ab111a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc2bb864_0447afba",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-13T19:24:55Z",
+      "side": 1,
+      "message": "nit: Make this and git-svn-id a constant.",
+      "range": {
+        "startLine": 50,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "6c5b3d3916f42339767c70dc8a24e891ab111a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b44277bf_95531cb1",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-13T19:24:55Z",
+      "side": 1,
+      "message": "Maybe we should error out when there are multiple footers?\nWhat does the old version of cr-rev do in this case?",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 28
+      },
+      "revId": "6c5b3d3916f42339767c70dc8a24e891ab111a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
