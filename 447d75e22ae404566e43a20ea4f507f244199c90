@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8bfac09f_d3c0c3a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-13T18:00:39Z",
+      "side": 1,
+      "message": "Ah, just saw the next change in the chain.\nMaybe we should define expand in the proto in the sense of 2) since there are commands that will use that concept?",
+      "parentUuid": "143c4c15_8664f1b3",
+      "revId": "447d75e22ae404566e43a20ea4f507f244199c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d70028b2_48e64f31",
         "filename": "go/src/infra/tools/dirmeta/mapping_test.go",
         "patchSetId": 21
