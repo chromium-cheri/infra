@@ -39,6 +39,30 @@
       "revId": "76236e8db7dd706a6bb896d64c67dffd84e4ba6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eea8b0f4_873d6425",
+        "filename": "go/src/infra/unifiedfleet/.gitignore",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-13T21:05:55Z",
+      "side": 1,
+      "message": "I couldn\u0027t get git to ignore ufs-service binary after doing make build. Changing it to this made git ignore it. It might be a good idea to check it in other developers machines. I searched for other examples https://source.chromium.org/search?q\u003d.gitignore\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Finfra%2F\u0026originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F and found that \u0027./\u0027 is quite uncommon in .gitignore and thus this change",
+      "parentUuid": "bb7c4333_f2a46312",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "76236e8db7dd706a6bb896d64c67dffd84e4ba6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
