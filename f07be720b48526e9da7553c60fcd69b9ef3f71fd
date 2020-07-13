@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34491fed_0fd9c3d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-13T07:07:34Z",
+      "side": 1,
+      "message": "It seems that the infra_checkout recipe module solves the issue.\n\nFirst try: gclient runhooks took 43 secs\nhttps://chromium-swarm.appspot.com/task?id\u003d4d5fb6bc05faa110\n\nSecond try: gclient runhooks took 17 secs on the same bot.\nhttps://chromium-swarm.appspot.com/task?id\u003d4d5fcc45b6135e10\n\nWill fix the CQ.",
+      "revId": "f07be720b48526e9da7553c60fcd69b9ef3f71fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
