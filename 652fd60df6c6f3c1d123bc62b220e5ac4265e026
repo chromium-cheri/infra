@@ -16,6 +16,23 @@
       "revId": "652fd60df6c6f3c1d123bc62b220e5ac4265e026",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87b9bd45_bf5f5bfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-13T18:57:58Z",
+      "side": 1,
+      "message": "oh, I think I misunderstand your question about if it suffices... It\u0027s used by unittest:\n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/libs/cros/lab_inventory/deviceconfig/parser_test.go;l\u003d26\n\nAs the format here is changed, the parser/unittest needs to be changed corresondingly. Do you want me to use your changes here and modify the parser corresondingly?",
+      "revId": "652fd60df6c6f3c1d123bc62b220e5ac4265e026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
