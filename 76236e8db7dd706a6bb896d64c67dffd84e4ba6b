@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "779afe24_ff5c208a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-13T20:46:10Z",
+      "side": 1,
+      "message": "LGTM without the gitignore change",
+      "revId": "76236e8db7dd706a6bb896d64c67dffd84e4ba6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb7c4333_f2a46312",
+        "filename": "go/src/infra/unifiedfleet/.gitignore",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-13T20:46:10Z",
+      "side": 1,
+      "message": "why the change here is needed?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "76236e8db7dd706a6bb896d64c67dffd84e4ba6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
