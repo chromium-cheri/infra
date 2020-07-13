@@ -52,6 +52,24 @@
       "revId": "84951ec1f869409e52c207b24d0349c1d8737ef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f078ee0b_97447c1b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/location.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-13T20:32:29Z",
+      "side": 1,
+      "message": "Changed to barcode_name",
+      "parentUuid": "e740a177_2533a853",
+      "revId": "84951ec1f869409e52c207b24d0349c1d8737ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
