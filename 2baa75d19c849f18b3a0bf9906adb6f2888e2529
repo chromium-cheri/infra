@@ -34,6 +34,24 @@
       "revId": "2baa75d19c849f18b3a0bf9906adb6f2888e2529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55b59cd2_a3dfbd9e",
+        "filename": "go/src/infra/cmd/skylab/internal/inventory/inventoryclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-07-13T18:43:47Z",
+      "side": 1,
+      "message": "we add as separate CL",
+      "parentUuid": "d13911b1_5ada74e7",
+      "revId": "2baa75d19c849f18b3a0bf9906adb6f2888e2529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
