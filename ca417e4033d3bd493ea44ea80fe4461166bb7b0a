@@ -22,6 +22,29 @@
       "revId": "ca417e4033d3bd493ea44ea80fe4461166bb7b0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e33e0ecc_59f1ceee",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-13T16:31:26Z",
+      "side": 1,
+      "message": "Would splitting the phase3 and phase4 pieces into their own methods make it easier to read or test?",
+      "range": {
+        "startLine": 1301,
+        "startChar": 1,
+        "endLine": 1301,
+        "endChar": 43
+      },
+      "revId": "ca417e4033d3bd493ea44ea80fe4461166bb7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
