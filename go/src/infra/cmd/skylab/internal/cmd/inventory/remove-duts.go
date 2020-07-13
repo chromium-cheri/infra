@@ -18,7 +18,7 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/grpc/prpc"
+	//"go.chromium.org/luci/grpc/prpc"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	skycmdlib "infra/cmd/skylab/internal/cmd/cmdlib"
@@ -86,23 +86,23 @@ func (c *removeDutsRun) innerRun(a subcommands.Application, args []string, env s
 	}
 
 	// Duplicate traffic to UFS (in experiment)
-	ufsClient := ufsAPI.NewFleetPRPCClient(&prpc.Client{
-		C:       hc,
-		Host:    e.UFSService,
-		Options: site.DefaultPRPCOptions,
-	})
-	fmt.Fprintf(a.GetOut(), "####### TESTING with ufs service: %s #######\n", e.UFSService)
-	if err := c.deleteFromUFS(ctx, ufsClient, hostnames); err != nil {
-		fmt.Fprintf(a.GetOut(), "%s\n", err.Error())
-		fmt.Fprintf(a.GetOut(), "####### The above error is NOT FATAL #######\n")
-	} else {
-		fmt.Fprintf(a.GetOut(), "Successfully undeploy the following machines from UFS:\n")
-		for _, h := range hostnames {
-			fmt.Fprintf(a.GetOut(), "\t%s\n", h)
-		}
-		fmt.Fprintf(a.GetOut(), "####### Finish TESTING #######\n")
-	}
-	fmt.Fprintf(a.GetOut(), "\n")
+	//ufsClient := ufsAPI.NewFleetPRPCClient(&prpc.Client{
+	//	C:       hc,
+	//	Host:    e.UFSService,
+	//	Options: site.DefaultPRPCOptions,
+	//})
+	//fmt.Fprintf(a.GetOut(), "####### TESTING with ufs service: %s #######\n", e.UFSService)
+	//if err := c.deleteFromUFS(ctx, ufsClient, hostnames); err != nil {
+	//	fmt.Fprintf(a.GetOut(), "%s\n", err.Error())
+	//	fmt.Fprintf(a.GetOut(), "####### The above error is NOT FATAL #######\n")
+	//} else {
+	//	fmt.Fprintf(a.GetOut(), "Successfully undeploy the following machines from UFS:\n")
+	//	for _, h := range hostnames {
+	//		fmt.Fprintf(a.GetOut(), "\t%s\n", h)
+	//	}
+	//	fmt.Fprintf(a.GetOut(), "####### Finish TESTING #######\n")
+	//}
+	//fmt.Fprintf(a.GetOut(), "\n")
 
 	ic := iv.NewInventoryClient(hc, e)
 	modified, err := ic.DeleteDUTs(ctx, c.Flags.Args(), &c.authFlags, c.removalReason, a.GetOut())
