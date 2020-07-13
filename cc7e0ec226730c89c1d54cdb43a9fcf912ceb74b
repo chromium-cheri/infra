@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9eec7561_a2e61efa",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-13T23:29:46Z",
+      "side": 1,
+      "message": "Yes, As I pointed out in the doc. BQ table lab is updated once a day and this job is run once every hour without this check we would update the same batch of devices 24 times everyday and move to new ones the next day",
+      "parentUuid": "bddd9af7_c641c13e",
+      "range": {
+        "startLine": 461,
+        "startChar": 21,
+        "endLine": 461,
+        "endChar": 76
+      },
+      "revId": "cc7e0ec226730c89c1d54cdb43a9fcf912ceb74b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e067a913_3d90c73b",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "cc7e0ec226730c89c1d54cdb43a9fcf912ceb74b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d4d4f71_e689d473",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-13T23:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e067a913_3d90c73b",
+      "range": {
+        "startLine": 467,
+        "startChar": 4,
+        "endLine": 469,
+        "endChar": 5
+      },
+      "revId": "cc7e0ec226730c89c1d54cdb43a9fcf912ceb74b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
