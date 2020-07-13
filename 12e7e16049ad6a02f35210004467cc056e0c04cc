@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "a1a5965a_3c5b2c6d",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-13T19:06:49Z",
+      "side": 1,
+      "message": "forgot to finish this before submitting.\nAlso decided I don\u0027t want type annotations for this.\nwhile there are a lot of parameters, the types should be obvious enough for testing purposed. And since the list is so long, I didn\u0027t find any readable way to add the annotations.",
+      "parentUuid": "aabeef41_6e07ab47",
+      "range": {
+        "startLine": 90,
+        "startChar": 11,
+        "endLine": 90,
+        "endChar": 58
+      },
+      "revId": "12e7e16049ad6a02f35210004467cc056e0c04cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1a2dd31_2aaf1247",
         "filename": "appengine/monorail/testing/fake.py",
         "patchSetId": 3
@@ -79,6 +103,30 @@
       "revId": "12e7e16049ad6a02f35210004467cc056e0c04cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06aa3a4b_3964640c",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-13T19:06:49Z",
+      "side": 1,
+      "message": "I didn\u0027t want to.\nI only added annotations to MakeTestFieldDef cause it\u0027ve very not obvious what each type could be.",
+      "parentUuid": "c1a2dd31_2aaf1247",
+      "range": {
+        "startLine": 1194,
+        "startChar": 0,
+        "endLine": 1194,
+        "endChar": 32
+      },
+      "revId": "12e7e16049ad6a02f35210004467cc056e0c04cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
