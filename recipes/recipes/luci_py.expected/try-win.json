@@ -3,6 +3,21 @@
     "cmd": [
       "vpython",
       "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]\\builder\\Luci_py_Windows"
+    ],
+    "infra_step": true,
+    "name": "ensure builder cache dir"
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
       "RECIPE_REPO[depot_tools]\\gerrit_client.py",
       "changes",
       "--host",
