@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "ee63678a_6ef93f6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-13T18:46:39Z",
+      "side": 1,
+      "message": "I didn\u0027t mean add it as a field, but keep the comment where we explain what expanded means.",
+      "parentUuid": "7aee17e5_355dd51f",
+      "revId": "447d75e22ae404566e43a20ea4f507f244199c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d70028b2_48e64f31",
         "filename": "go/src/infra/tools/dirmeta/mapping_test.go",
         "patchSetId": 21
