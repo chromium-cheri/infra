@@ -42,6 +42,53 @@
     },
     {
       "key": {
+        "uuid": "526cf547_b774b00f",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-13T18:09:05Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "cb06cbba_3b54709c",
+      "range": {
+        "startLine": 1704,
+        "startChar": 15,
+        "endLine": 1704,
+        "endChar": 34
+      },
+      "revId": "ca417e4033d3bd493ea44ea80fe4461166bb7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "888d38a6_c84cca21",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-13T18:09:05Z",
+      "side": 1,
+      "message": "Why uses services to fetch issue when issue is already in issue_delta_pair?\nI\u0027m approachin this review also with MakeIssueFromTemplate in mind where 1) issue_id will not exist, or be set to some special int like 0 and 2) it won\u0027t exist yet and therefore GetIssue() will not work.\n\nCan we simpy re-use the issue from issue_delta_pair?",
+      "range": {
+        "startLine": 1290,
+        "startChar": 0,
+        "endLine": 1290,
+        "endChar": 57
+      },
+      "revId": "ca417e4033d3bd493ea44ea80fe4461166bb7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e33e0ecc_59f1ceee",
         "filename": "appengine/monorail/tracker/tracker_helpers.py",
         "patchSetId": 10
