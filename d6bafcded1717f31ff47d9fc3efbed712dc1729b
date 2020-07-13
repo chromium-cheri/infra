@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6a832fd_9a81cf71",
+        "filename": "go/src/infra/unifiedfleet/app/controller/change.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-13T18:49:50Z",
+      "side": 1,
+      "message": "Do we want to log all field details or only the ones which changed?",
+      "revId": "d6bafcded1717f31ff47d9fc3efbed712dc1729b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ec18eea_9472aeef",
+        "filename": "go/src/infra/unifiedfleet/app/controller/change.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-13T18:49:50Z",
+      "side": 1,
+      "message": "Do we need deployment_ticket?",
+      "revId": "d6bafcded1717f31ff47d9fc3efbed712dc1729b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f695b101_7070388f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-13T18:49:50Z",
+      "side": 1,
+      "message": "nit:skip this line.",
+      "revId": "d6bafcded1717f31ff47d9fc3efbed712dc1729b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7465da0e_6eaa961d",
+        "filename": "go/src/infra/unifiedfleet/app/model/history/change.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-13T18:49:50Z",
+      "side": 1,
+      "message": "nit:ufsds",
+      "revId": "d6bafcded1717f31ff47d9fc3efbed712dc1729b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
