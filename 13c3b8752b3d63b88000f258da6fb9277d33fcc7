@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c66ad521_e179a0b1",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1375000
+      },
+      "writtenOn": "2020-07-13T05:57:58Z",
+      "side": 1,
+      "message": "I\u0027m not too familiar with this. But the presubmit actually used this `cwd` later around https://source.chromium.org/chromium/chromium/tools/build/+/master:scripts/slave/recipes/presubmit.py;l\u003d65-67;drc\u003d486b578a852ac7e64136a019c9eb8d8ab6be1452. Do we need that as well?",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 5
+      },
+      "revId": "13c3b8752b3d63b88000f258da6fb9277d33fcc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
