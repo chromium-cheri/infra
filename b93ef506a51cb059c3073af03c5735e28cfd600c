@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b8b3ce3f_97064e9a",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-13T22:40:06Z",
+      "side": 1,
+      "message": "Actually, can we just update the message raised in _AssertUserCanViewIssue to:\n\n\u0027User is not allowed to view issue: %s:%d.\u0027 % (\n              issue.project_name, issue.local_id)\n\nSo we can just take that message on here, with no changes?",
+      "parentUuid": "edb79aa4_3b503138",
+      "range": {
+        "startLine": 1337,
+        "startChar": 0,
+        "endLine": 1337,
+        "endChar": 53
+      },
+      "revId": "b93ef506a51cb059c3073af03c5735e28cfd600c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "084816bb_c157b933",
         "filename": "appengine/monorail/services/issue_svc.py",
         "patchSetId": 4
