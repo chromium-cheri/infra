@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "9ad1a0d7_76dd6f14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-13T18:53:09Z",
+      "side": 1,
+      "message": "will do",
+      "parentUuid": "ee63678a_6ef93f6c",
+      "revId": "447d75e22ae404566e43a20ea4f507f244199c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d70028b2_48e64f31",
         "filename": "go/src/infra/tools/dirmeta/mapping_test.go",
         "patchSetId": 21
