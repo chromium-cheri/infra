@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d93c6d9_10b07d8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-13T22:47:15Z",
+      "side": 1,
+      "message": "lgtm w/ optional suggestion.",
+      "revId": "75cf6c66ab535a4e898e133b542d5a2c37b2ed20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02602273_97b8ff76",
+        "filename": "go/src/infra/tools/dirmeta/read.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-13T22:47:15Z",
+      "side": 1,
+      "message": "What about something like this?\n\n  err :\u003d filepath.Walk(... {\n    ...\n    if form \u003d\u003d dirmetapb.MappingForm_FULL \u0026\u0026 meta \u003d\u003d nil {\n      r.Dirs[key] \u003d dirmetapb.Metadata{}\n    }\n    return nil\n  })\n  ...\n  switch form {\n  case dirmetapb.MappingForm_REDUCED:\n    r.Mapping.Reduce()\n  case dirmetapb.MappingForm_COMPUTED || dirmetapb.MappingForm_FULL:\n    r.Mapping.ComputeAll()\n  }",
+      "range": {
+        "startLine": 77,
+        "startChar": 5,
+        "endLine": 77,
+        "endChar": 39
+      },
+      "revId": "75cf6c66ab535a4e898e133b542d5a2c37b2ed20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
