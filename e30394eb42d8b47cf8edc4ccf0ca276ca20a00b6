@@ -416,6 +416,30 @@
       "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a42ad2e_5b0d5839",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-13T21:03:11Z",
+      "side": 1,
+      "message": "What does it mean? To me, get everything from bigquery table and delete the names which already in datastore labconfig table \u003d\u003d get everything from a bq table which already deletes these names from labconfig bq table?",
+      "parentUuid": "ca13a299_18d7962c",
+      "range": {
+        "startLine": 467,
+        "startChar": 4,
+        "endLine": 467,
+        "endChar": 28
+      },
+      "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
