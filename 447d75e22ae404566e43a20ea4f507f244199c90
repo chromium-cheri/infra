@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7aee17e5_355dd51f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-13T18:38:00Z",
+      "side": 1,
+      "message": "if we add such an enum, who will interpret it and how?",
+      "parentUuid": "8bfac09f_d3c0c3a4",
+      "revId": "447d75e22ae404566e43a20ea4f507f244199c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d70028b2_48e64f31",
         "filename": "go/src/infra/tools/dirmeta/mapping_test.go",
         "patchSetId": 21
@@ -57,6 +75,30 @@
       "revId": "447d75e22ae404566e43a20ea4f507f244199c90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "024c2c89_09002f44",
+        "filename": "go/src/infra/tools/dirmeta/mapping_test.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-13T18:38:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d70028b2_48e64f31",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 4
+      },
+      "revId": "447d75e22ae404566e43a20ea4f507f244199c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +125,30 @@
     },
     {
       "key": {
+        "uuid": "e3797bef_7ec35eeb",
+        "filename": "go/src/infra/tools/dirmeta/read.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-13T18:38:00Z",
+      "side": 1,
+      "message": "rephrased",
+      "parentUuid": "25a5ca32_9aa985a4",
+      "range": {
+        "startLine": 47,
+        "startChar": 49,
+        "endLine": 47,
+        "endChar": 57
+      },
+      "revId": "447d75e22ae404566e43a20ea4f507f244199c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04534794_da6f9eae",
         "filename": "go/src/infra/tools/dirmeta/reduce_test.go",
         "patchSetId": 21
@@ -103,6 +169,30 @@
       "revId": "447d75e22ae404566e43a20ea4f507f244199c90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fe4b1e0_7936a73f",
+        "filename": "go/src/infra/tools/dirmeta/reduce_test.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-13T18:38:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04534794_da6f9eae",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 8
+      },
+      "revId": "447d75e22ae404566e43a20ea4f507f244199c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
