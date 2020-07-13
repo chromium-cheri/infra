@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3da14f6a_7b667ddc",
+        "filename": "go/src/infra/tools/dirmeta/cli/cmd_export.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-13T21:57:10Z",
+      "side": 1,
+      "message": "It feels weird to handle only FULL here and REDUCED/COMPUTED separately.\nWhy not have ReadAll take form as argument and return a mapping with the proper form.",
+      "range": {
+        "startLine": 66,
+        "startChar": 21,
+        "endLine": 66,
+        "endChar": 55
+      },
+      "revId": "fb36f3028d541bef91dc2bec33c7ffd808d9aeac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
