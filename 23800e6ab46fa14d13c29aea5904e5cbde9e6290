@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "09626eaa_bb2dbe77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-13T22:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8237302_7fe475b7",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 42
+      },
+      "revId": "23800e6ab46fa14d13c29aea5904e5cbde9e6290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e48fc58_06db5a4b",
         "filename": "go/src/infra/tools/dirmeta/read.go",
         "patchSetId": 25
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "\u003e Why do COMPUTED and REDUCED too as we go along?\nWhy not do COMPUTED and REDUCED too as we go along?",
       "parentUuid": "0e48fc58_06db5a4b",
+      "range": {
+        "startLine": 77,
+        "startChar": 23,
+        "endLine": 77,
+        "endChar": 39
+      },
+      "revId": "23800e6ab46fa14d13c29aea5904e5cbde9e6290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1be56a14_91c8f411",
+        "filename": "go/src/infra/tools/dirmeta/read.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-13T22:38:02Z",
+      "side": 1,
+      "message": "to avoid reimplementing it again here.\n\nif we ever introduce another form, it would be in L92.\nIt is FULL that is special compared to others, so we make an exception here.\nIt is special because it depends on the file structure, while others don\u0027t.",
+      "parentUuid": "31d0be75_58492475",
       "range": {
         "startLine": 77,
         "startChar": 23,
