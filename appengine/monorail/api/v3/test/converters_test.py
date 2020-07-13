@@ -546,7 +546,7 @@ class ConverterFunctionsTest(unittest.TestCase):
         commenter='users/111',
         create_time=timestamp_pb2.Timestamp(seconds=self.PAST_TIME),
         attachments=[
-            issue_objects_pb2.Comment.Attachment(
+            issue_objects_pb2.Attachment(
                 filename='example.png',
                 state=issue_objects_pb2.IssueContentState.Value('ACTIVE'),
                 size=12345,
@@ -554,7 +554,7 @@ class ConverterFunctionsTest(unittest.TestCase):
                 thumbnail_uri='attachment?aid=1&signed_aid=2&inline=1&thumb=1',
                 view_uri='attachment?aid=1&signed_aid=2&inline=1',
                 download_uri='attachment?aid=1&signed_aid=2'),
-            issue_objects_pb2.Comment.Attachment(
+            issue_objects_pb2.Attachment(
                 filename='deleted_example.png',
                 state=issue_objects_pb2.IssueContentState.Value('DELETED'),
                 media_type='image/png')

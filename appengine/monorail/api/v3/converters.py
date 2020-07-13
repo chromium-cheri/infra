@@ -220,7 +220,7 @@ class Converter(object):
             attach, download_uri, project_name)
         thumbnail_uri = attachment_helpers.GetThumbnailURL(attach, download_uri)
       results.append(
-          issue_objects_pb2.Comment.Attachment(
+          issue_objects_pb2.Attachment(
               filename=attach.filename,
               state=state,
               size=size,
