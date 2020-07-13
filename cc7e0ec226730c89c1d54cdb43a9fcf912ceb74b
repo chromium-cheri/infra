@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bddd9af7_c641c13e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-13T23:10:30Z",
+      "side": 1,
+      "message": "do we still need this check?",
+      "range": {
+        "startLine": 461,
+        "startChar": 21,
+        "endLine": 461,
+        "endChar": 76
+      },
+      "revId": "cc7e0ec226730c89c1d54cdb43a9fcf912ceb74b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e067a913_3d90c73b",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-13T23:10:30Z",
+      "side": 1,
+      "message": "plus do we need this? the \"for batchSize \u003e 0 {\" is not needed?",
+      "range": {
+        "startLine": 467,
+        "startChar": 4,
+        "endLine": 469,
+        "endChar": 5
+      },
+      "revId": "cc7e0ec226730c89c1d54cdb43a9fcf912ceb74b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
