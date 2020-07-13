@@ -16,6 +16,69 @@
       "revId": "12e7e16049ad6a02f35210004467cc056e0c04cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61246073_89ac1fe6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-13T18:08:07Z",
+      "side": 1,
+      "message": "This looks like a great idea to me.",
+      "revId": "12e7e16049ad6a02f35210004467cc056e0c04cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aabeef41_6e07ab47",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-13T18:08:07Z",
+      "side": 1,
+      "message": "there are a bunch more optional args, right?\n\nI would say for these test methods, using # type: (...) -\u003e tracker_pb2.FieldDef might be nice, so that we reduce the effort required to create these.\n\n(I just noticed the option for this in pep 484)",
+      "range": {
+        "startLine": 90,
+        "startChar": 11,
+        "endLine": 90,
+        "endChar": 58
+      },
+      "revId": "12e7e16049ad6a02f35210004467cc056e0c04cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1a2dd31_2aaf1247",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-13T18:08:07Z",
+      "side": 1,
+      "message": "Do we want to also require type comments on new test code like this?\n\nI don\u0027t feel strongly either way.",
+      "range": {
+        "startLine": 1194,
+        "startChar": 0,
+        "endLine": 1194,
+        "endChar": 32
+      },
+      "revId": "12e7e16049ad6a02f35210004467cc056e0c04cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
