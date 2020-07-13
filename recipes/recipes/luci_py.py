@@ -8,6 +8,7 @@ DEPS = [
   'depot_tools/git',
   'recipe_engine/buildbucket',
   'recipe_engine/context',
+  'recipe_engine/file',
   'recipe_engine/path',
   'recipe_engine/platform',
   'recipe_engine/properties',
@@ -22,6 +23,7 @@ ASSETS_DIFF_FAILURE_MESSAGE = '''
 
 def RunSteps(api):
   api.gclient.set_config('luci_py')
+  _ensure_biulder_cache_dir(api)
   api.bot_update.ensure_checkout()
   api.gclient.runhooks()
 
@@ -68,6 +70,13 @@ def RunSteps(api):
     # swarming ui
     if api.platform.is_linux:
       _step_swarming_ui_tests(api)
+
+
+def _ensure_biulder_cache_dir(api):
+  safe_buildername = ''.join(
+      c if c.isalnum() else '_' for c in api.buildbucket.builder_name)
+  cwd = api.path['cache'].join('builder', safe_buildername)
+  api.file.ensure_directory('ensure builder cache dir', cwd)
 
 
 def _step_run_py_tests(api, cwd, python3=False, timeout=None, ok_ret=(0,)):
