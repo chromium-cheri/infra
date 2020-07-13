@@ -440,6 +440,30 @@
       "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77dc46f3_00e9534f",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-13T21:20:32Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I don\u0027t think I understand. Could we have a chat about this?",
+      "parentUuid": "4a42ad2e_5b0d5839",
+      "range": {
+        "startLine": 467,
+        "startChar": 4,
+        "endLine": 467,
+        "endChar": 28
+      },
+      "revId": "e30394eb42d8b47cf8edc4ccf0ca276ca20a00b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
