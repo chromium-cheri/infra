@@ -46,6 +46,52 @@
       "revId": "4e2b2419316aa67621de98cf5abf3d07d7b5115e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2fd2dd92_d659b63c",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-13T17:46:30Z",
+      "side": 1,
+      "message": "I\u0027m not clear what this means. It looks from the test that this is already happening",
+      "range": {
+        "startLine": 1150,
+        "startChar": 0,
+        "endLine": 1150,
+        "endChar": 68
+      },
+      "revId": "4e2b2419316aa67621de98cf5abf3d07d7b5115e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "927c9cdb_7782eeac",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-13T17:46:30Z",
+      "side": 1,
+      "message": "I know for Issues the resource_name_converter handles the existence check. I\u0027m assuming we\u0027ll do the same for components.\n\n@jojwang - thoughts?",
+      "range": {
+        "startLine": 1016,
+        "startChar": 0,
+        "endLine": 1016,
+        "endChar": 61
+      },
+      "revId": "4e2b2419316aa67621de98cf5abf3d07d7b5115e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
