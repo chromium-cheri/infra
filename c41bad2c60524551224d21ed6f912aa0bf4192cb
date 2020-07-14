@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "3c1495c7_1c129154",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-14T15:09:59Z",
+      "side": 1,
+      "message": "Code looks good, but looks like a couple of design questions come up around this.",
+      "revId": "c41bad2c60524551224d21ed6f912aa0bf4192cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9541c70_fcce21a7",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 1
@@ -18,6 +35,116 @@
         "startChar": 29,
         "endLine": 75,
         "endChar": 41
+      },
+      "revId": "c41bad2c60524551224d21ed6f912aa0bf4192cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c785eed7_9be255ad",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-14T15:09:59Z",
+      "side": 1,
+      "message": "So we would use a string like Foo\u003eFoo2?\n\nI would rather we get to a world where we get rid of user facing names in resource names. Since that\u0027s out of scope for v3, it seems fine to me.\n\n- We\u0027d update ComponentValue to be a string?\n- In the ingest method below we\u0027d use `path` rather than `component_id`?",
+      "parentUuid": "a9541c70_fcce21a7",
+      "range": {
+        "startLine": 75,
+        "startChar": 29,
+        "endLine": 75,
+        "endChar": 41
+      },
+      "revId": "c41bad2c60524551224d21ed6f912aa0bf4192cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8560909_a120b6f7",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-14T15:09:59Z",
+      "side": 1,
+      "message": "Thank you for cleaning these up!",
+      "revId": "c41bad2c60524551224d21ed6f912aa0bf4192cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b47e8567_36edca6a",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-14T15:09:59Z",
+      "side": 1,
+      "message": "For error aggregation we now need to decide the pattern we want to use for resource_name_converters\n\nShould we \n- Pass in an error aggregator\n- Expect callers to only call this one name at a time?\n- Change the resource_name_converters pattern to have it only return InputException, which may itself be aggregated?\n\n(This is the same problem I\u0027ll need to deal with for IngestIssueNames in my next change)",
+      "range": {
+        "startLine": 684,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 51
+      },
+      "revId": "c41bad2c60524551224d21ed6f912aa0bf4192cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "145e2234_f0f3a4ef",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-14T15:09:59Z",
+      "side": 1,
+      "message": "Although I don\u0027t personally prefer the \u0027pythonic\u0027 style, this would be a case where I think it would be recommended that we use try/except IndexError\n\nhttps://stackoverflow.com/questions/1835756/using-try-vs-if-in-python\nhttps://docs.python.org/3.6/glossary.html#term-eafp\n\n@jojwang - do we have a general pattern we\u0027re already using in Monorail that should supersede this?",
+      "range": {
+        "startLine": 711,
+        "startChar": 0,
+        "endLine": 711,
+        "endChar": 26
+      },
+      "revId": "c41bad2c60524551224d21ed6f912aa0bf4192cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ca600b6_03bbc51a",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-14T15:09:59Z",
+      "side": 1,
+      "message": "I believe the inner list is unnecessary.",
+      "range": {
+        "startLine": 719,
+        "startChar": 10,
+        "endLine": 719,
+        "endChar": 11
       },
       "revId": "c41bad2c60524551224d21ed6f912aa0bf4192cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
