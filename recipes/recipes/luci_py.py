@@ -12,13 +12,13 @@ DEPS = [
     'recipe_engine/path',
     'recipe_engine/platform',
     'recipe_engine/python',
+    'recipe_engine/raw_io',
     'recipe_engine/step',
 ]
 
 ASSETS_DIFF_FAILURE_MESSAGE = '''
 - Please check the diffs in the previous step
 - Please run `make release` to update assets '''
-
 
 def RunSteps(api):
   co = api.infra_checkout.checkout('luci_py', patch_root='infra/luci')
@@ -27,6 +27,9 @@ def RunSteps(api):
   luci_dir = api.path['checkout'].join('luci')
   with api.context(cwd=luci_dir):
     appeng_dir = luci_dir.join('appengine')
+
+    with api.step.nest('check changes') as presentation:
+      presentation.logs['changes'] = _check_changes(api)
 
     if api.platform.is_linux:
       with api.step.nest('auth_service'):
@@ -69,7 +72,45 @@ def RunSteps(api):
       _step_swarming_ui_tests(api)
 
 
+def _check_changes(api):
+  return {
+      'client':
+          _has_changed_files(api, 'client'),
+      'auth_service':
+          _has_changed_files(api, 'appengine/auth_service'),
+      'config_service':
+          _has_changed_files(api, 'appengine/config_service'),
+      'components':
+          _has_changed_files(api, 'appengine/components'),
+      'isolate':
+          _has_changed_files(api, 'appengine/isolate'),
+      'swarming':
+          _has_changed_files(
+              api,
+              'appengine/swarming',
+              exclude_dirs=['appengine/swarming/ui2']),
+      'swarming_ui':
+          _has_changed_files(api, 'appengine/swarming/ui2'),
+  }
+
+
+def _has_changed_files(api, subdir, exclude_dirs=None):
+  cmd = ['diff', '--name-only', 'HEAD', 'HEAD~', subdir]
+  if exclude_dirs:
+    for d in exclude_dirs:
+      cmd += ['|', 'grep', '-v', d]
+  result = api.m.git(
+      *cmd, name='get change list on %s' % subdir, stdout=api.m.raw_io.output())
+  files = result.stdout.splitlines()
+  result.presentation.logs['change list'] = sorted(files)
+  return len(files) > 0
+
+
 def _step_run_py_tests(api, cwd, python3=False, timeout=None, ok_ret=(0,)):
+  # skip tests when no changes on this directory.
+  if not _has_changed_files(api, cwd):
+    return
+
   luci_dir = api.context.cwd
   with api.context(cwd=cwd):
     cfg = api.context.cwd.join('unittest.cfg')
@@ -89,6 +130,11 @@ def _step_run_py_tests(api, cwd, python3=False, timeout=None, ok_ret=(0,)):
 def _step_swarming_ui_tests(api):
   with api.step.nest('swarming-ui'):
     ui_dir = api.path['checkout'].join('luci', 'appengine', 'swarming', 'ui2')
+
+    # skip tests when no changes on this directory.
+    if not _has_changed_files(api, ui_dir):
+      return
+
     node_path = ui_dir.join('nodejs', 'bin')
     paths_to_add = [api.path.pathsep.join([str(node_path)])]
     env_prefixes = {'PATH': paths_to_add}
