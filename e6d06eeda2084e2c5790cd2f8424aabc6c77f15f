@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e06efa91_b9e637d0",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-14T00:33:37Z",
+      "side": 1,
+      "message": "This was previously represented in the opposite way with `kept_attachments`.",
+      "range": {
+        "startLine": 216,
+        "startChar": 18,
+        "endLine": 216,
+        "endChar": 48
+      },
+      "revId": "e6d06eeda2084e2c5790cd2f8424aabc6c77f15f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
