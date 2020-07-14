@@ -226,6 +226,30 @@
     },
     {
       "key": {
+        "uuid": "58a9614a_38ac48f9",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-14T21:20:01Z",
+      "side": 1,
+      "message": "Thanks for all the thoughtful discussion!\nIf I\u0027m understanding the discussion correctly, y\u0027all prefer RNC Ingest* methods to only raise accumulated InputExceptions, and that any other errors like NoSuchProject or NoSuchComponent exceptions would simply be raised without aggregation?",
+      "parentUuid": "1b8f2726_5646a634",
+      "range": {
+        "startLine": 684,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 51
+      },
+      "revId": "c41bad2c60524551224d21ed6f912aa0bf4192cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "145e2234_f0f3a4ef",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 1
