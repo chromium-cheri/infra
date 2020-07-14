@@ -20,7 +20,9 @@ from go.chromium.org.luci.buildbucket.proto import common_pb2
 from go.chromium.org.luci.buildbucket.proto import project_config_pb2
 import bbutil
 import buildtags
+import config
 import model
+import user
 
 
 def ununicode(jsonish):  # pragma: no cover
@@ -194,3 +196,26 @@ def create_struct(props):  # pragma: no cover
   s = struct_pb2.Struct()
   s.update(props)
   return s
+
+
+def mock_permissions(test):  # pragma: no cover
+  """Mocks results of user.has_perm_async calls.
+
+  Args:
+    test: a test case instance.
+
+  Returns:
+    A mutable dict {bucket id => set of permissions}. Mutate it to add/remove
+    mocked permissions.
+  """
+  bucket_to_perms = {}
+
+  def mocked(perm, bucket_id):
+    assert isinstance(perm, auth.Permission), perm
+    assert perm in user.PERM_TO_MIN_ROLE, perm
+    config.validate_bucket_id(bucket_id)
+    return perm in bucket_to_perms.get(bucket_id, [])
+
+  mock = test.patch('user.has_perm_async', autospec=True)
+  mock.side_effect = lambda perm, bucket_id: future(mocked(perm, bucket_id))
+  return bucket_to_perms
