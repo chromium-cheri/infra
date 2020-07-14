@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d7eb21e0_e0aeacb6",
+        "filename": "recipes/recipes/luci_py.expected/try.json",
+        "patchSetId": 12
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-14T09:31:23Z",
+      "side": 1,
+      "message": "This change shouldn\u0027t show up in the swarming step.\nI fixed the bug.",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 70
+      },
+      "revId": "416986e8ab5d652ed556086be4b23cec80c42d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f030123a_d5f76de3",
         "filename": "recipes/recipes/luci_py.py",
         "patchSetId": 12
@@ -91,6 +114,47 @@
     },
     {
       "key": {
+        "uuid": "3e67761b_018515e6",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-14T09:31:23Z",
+      "side": 1,
+      "message": "I added DEPS.",
+      "parentUuid": "779f7e7c_971f3437",
+      "revId": "416986e8ab5d652ed556086be4b23cec80c42d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f0d2b9d_280bba0a",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-14T09:31:23Z",
+      "side": 1,
+      "message": "I realized that the changes aren\u0027t committed.\nSo changed this to \u0027--cached\u0027.",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 14
+      },
+      "revId": "416986e8ab5d652ed556086be4b23cec80c42d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44597fb9_20570fbb",
         "filename": "recipes/recipes/luci_py.py",
         "patchSetId": 12
@@ -135,6 +199,29 @@
       "revId": "416986e8ab5d652ed556086be4b23cec80c42d07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72e63cd7_1c88ad4e",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-14T09:31:23Z",
+      "side": 1,
+      "message": "This logic doesn\u0027t work at all... I fixed it.",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 24
+      },
+      "revId": "416986e8ab5d652ed556086be4b23cec80c42d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
