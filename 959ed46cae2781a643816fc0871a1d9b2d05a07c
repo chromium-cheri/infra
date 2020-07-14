@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "052fea4a_200c2f48",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/config/unkept_gatekeeper.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-07-14T04:07:32Z",
+      "side": 1,
+      "message": "I think we\u0027d better separate the deletion of unkept_gatekeeper.json and unkept_gatekeeper_trees.json in another CL.\n\nThe reason is suppose we land this CL as-is, after we land, and SoM is not deploy, the current SoM still tries to read the 2 files, and failed.\n\nIf we separate the CLs, we can land this CL -\u003e deploy SoM staging/prod -\u003e make sure things are OK and the alerts are expected -\u003e land the CL to remove the 2 json files.",
+      "revId": "959ed46cae2781a643816fc0871a1d9b2d05a07c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
