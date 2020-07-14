@@ -16,6 +16,24 @@
       "revId": "55998554facf90ec595ec06ca3498030e91b8739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ab55e05_43e10b82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-14T00:17:19Z",
+      "side": 1,
+      "message": "infra_checkout.checkout() checkouts the code under the `infra_gclient_with_go` dir, which will be cached.",
+      "parentUuid": "1d1e46b9_6a139f67",
+      "revId": "55998554facf90ec595ec06ca3498030e91b8739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
