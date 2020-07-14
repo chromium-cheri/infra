@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c70c2337_86c022e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-14T14:47:56Z",
+      "side": 1,
+      "message": "We currently don\u0027t allow bulk changing description, I wonder if it should be a different RPC?\n\nThe same could be true for uploading attachments, but that is less confusing (to me at least).\n\nUpsides\n1. ModifyIssues is already complicated and it\u0027s probably going to be one of our most used API methods.\n\nDownsides\n1. Requires another RPC for full parity.\n\nWhat do you think?",
+      "revId": "5346668e17d56a0e99cf6681cceaf4a6d26722fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
