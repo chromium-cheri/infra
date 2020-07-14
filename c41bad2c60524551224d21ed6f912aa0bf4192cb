@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "e56ee771_f09170fd",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-14T18:25:08Z",
+      "side": 1,
+      "message": "In the long run, I also prefer to remove as much string names as possible, but like Jessan said, it\u0027s not an absolute must for now.\n\nWhat is the motivation for using user-friendly component path as component\u0027s resource name (identifier)?\n\nExamining our existing uses:\nEndpoints API uses ID for identification in issues.* methods, though it uses path for identification in components.* methods.\nSPA client uses component path for ComponentRef everywhere.\nSo what we currently have is inconsistent.\n\nConsidering whether path or ID is easier for ourselves:\nSPA client should not be impacted much as componentRef\u0027s path \u003d current v3 componentDef.path, or componentDef.resource_name (roughly equal)\nAPI work: extra layer of conversion needed to go from component path to backend identifier of ID, already exists in v0 API layer and some work_env. (slightly easier to stay with ID for v3)\n\nI don\u0027t have a strong argument for either path or ID. I tend to prefer ID over user-facing strings.",
+      "parentUuid": "c785eed7_9be255ad",
+      "range": {
+        "startLine": 75,
+        "startChar": 29,
+        "endLine": 75,
+        "endChar": 41
+      },
+      "revId": "c41bad2c60524551224d21ed6f912aa0bf4192cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8560909_a120b6f7",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 1
@@ -117,6 +141,30 @@
       "writtenOn": "2020-07-14T15:09:59Z",
       "side": 1,
       "message": "Although I don\u0027t personally prefer the \u0027pythonic\u0027 style, this would be a case where I think it would be recommended that we use try/except IndexError\n\nhttps://stackoverflow.com/questions/1835756/using-try-vs-if-in-python\nhttps://docs.python.org/3.6/glossary.html#term-eafp\n\n@jojwang - do we have a general pattern we\u0027re already using in Monorail that should supersede this?",
+      "range": {
+        "startLine": 711,
+        "startChar": 0,
+        "endLine": 711,
+        "endChar": 26
+      },
+      "revId": "c41bad2c60524551224d21ed6f912aa0bf4192cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbec53fd_5f6efe8e",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-14T18:25:08Z",
+      "side": 1,
+      "message": "In _IssueIdsFromLocalIds we actually do use KeyError (EAFP) instead of checking if first. I\u0027ll update that.",
+      "parentUuid": "145e2234_f0f3a4ef",
       "range": {
         "startLine": 711,
         "startChar": 0,
