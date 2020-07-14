@@ -109,6 +109,24 @@
     },
     {
       "key": {
+        "uuid": "f45ca3f2_d591cf39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-07-14T02:32:06Z",
+      "side": 1,
+      "message": "\u003e \u003e \u003e I did, and put the links in this comment.\n\u003e \u003e \u003e https://crrev.com/c/2293816/7#message-c460438ec0a65a70e350f4c94558e975d9a21360\n\u003e \u003e \u003e \n\u003e \u003e \n\u003e \u003e That doesn\u0027t link to any comment?\n\u003e \u003e \n\u003e Looks the shortened link didn\u0027t work.\n\u003e https://chromium-review.googlesource.com/c/infra/infra/+/2293816/7#message-c460438ec0a65a70e350f4c94558e975d9a21360\n\u003e \n\nAh, I see. But I think it is better to include that in description.\n\n\u003e \u003e \u003e By the way,\n\u003e \u003e \u003e I checked a bot that run a led task.\n\u003e \u003e \u003e Does this bot have the highlighted build cache as expected? or Does the \u00270\u0027 mean the cache is empty?\n\u003e \u003e \u003e https://screenshot.googleplex.com/34Q7RJwwwMi\n\u003e \u003e \n\u003e \u003e \u00270\u0027 means the cache is empty. But infra_gclient_with_go has some capacity.\n\u003e \n\u003e Does it mean the cache is included in infra_gclient_with_go, but not in the build cache?\n\nYes, I think cache for gclient runhooks is in infra_gclient_with_go, but no step used builder cache in the build.",
+      "parentUuid": "d5bbdd38_44fcf171",
+      "revId": "13c3b8752b3d63b88000f258da6fb9277d33fcc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c66ad521_e179a0b1",
         "filename": "recipes/recipes/luci_py.py",
         "patchSetId": 3
