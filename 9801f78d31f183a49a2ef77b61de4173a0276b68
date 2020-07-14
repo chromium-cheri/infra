@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dbde3b89_f39e6f7a",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-14T19:15:09Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s useful for other modules. We can move it should it be necessary",
+      "parentUuid": "de95ab6e_1558e63a",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 29
+      },
+      "revId": "9801f78d31f183a49a2ef77b61de4173a0276b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "950572a6_5d547137",
         "filename": "go/src/infra/appengine/cr-rev/frontend/redirect.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0b07e102_4d842cbd",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-14T19:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "950572a6_5d547137",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 11
+      },
+      "revId": "9801f78d31f183a49a2ef77b61de4173a0276b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afb88461_fb8660e2",
         "filename": "go/src/infra/appengine/cr-rev/frontend/redirect.go",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "9801f78d31f183a49a2ef77b61de4173a0276b68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5b66713_ac7fa52b",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-14T19:15:09Z",
+      "side": 1,
+      "message": "Should be used in transition period once we decide we want to shift traffic to Codesearch. We could also extend cr-rev to allow users to opt into redirecting to Codesearch (or even Gerrit)",
+      "parentUuid": "afb88461_fb8660e2",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "9801f78d31f183a49a2ef77b61de4173a0276b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
