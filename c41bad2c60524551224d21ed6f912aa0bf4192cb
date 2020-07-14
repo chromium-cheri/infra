@@ -130,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "5df9735a_2fe428f4",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-14T19:55:23Z",
+      "side": 1,
+      "message": "I don\u0027t like (2) so for me it\u0027s either (1) or (3).\n\nWorkEnv.Assert methods are doing (3) because I think it makes sense to have each Assert method raise its own exception and it\u0027s more likely that a method would only call one Assert method rather than many.\n\nI am leaning towards (3) for IngestFoos as well because\n(a) I prefer the methods raise their own exceptions\n(b) I prefer that IngestFooName() can be called in any way and not require always having to wrap it in a ErrorAggregator context.\n(c) IngestFooNames() currently may raise more than one type of exception. e.g.\n(NoSuchFooException, InputException(badly formed ...).\nI think neither (1) or (3) allow us to accumulate more than one type of exception. But\nWith (1), we\u0027d have pick which type of exception we\u0027d want to accumulate with the passed in accumulator. Whereas with (3), the caller can pick.\n\nSending this in early just to get my thoughts to people sooner. I still want to do more thinking and also see if there\u0027s a way we could possibly accumulate and raise all exception types.\nAlso i don\u0027t feel strongly at all about (a), (b).",
+      "parentUuid": "b47e8567_36edca6a",
+      "range": {
+        "startLine": 684,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 51
+      },
+      "revId": "c41bad2c60524551224d21ed6f912aa0bf4192cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "145e2234_f0f3a4ef",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 1
@@ -177,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "145cdd65_0154b2fc",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-14T19:55:23Z",
+      "side": 1,
+      "message": "there\u0027s no defined consistent pattern.\nAnd I do see IndexError -\u003e raise NoSuchFooException in some old code places already.\nSo I would go with the recommended way.",
+      "parentUuid": "dbec53fd_5f6efe8e",
+      "range": {
+        "startLine": 711,
+        "startChar": 0,
+        "endLine": 711,
+        "endChar": 26
+      },
+      "revId": "c41bad2c60524551224d21ed6f912aa0bf4192cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ca600b6_03bbc51a",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 1
@@ -188,6 +236,30 @@
       "writtenOn": "2020-07-14T15:09:59Z",
       "side": 1,
       "message": "I believe the inner list is unnecessary.",
+      "range": {
+        "startLine": 719,
+        "startChar": 10,
+        "endLine": 719,
+        "endChar": 11
+      },
+      "revId": "c41bad2c60524551224d21ed6f912aa0bf4192cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5c23727_14a04029",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-14T19:55:23Z",
+      "side": 1,
+      "message": "can also use curly brackets to define a non-empty set\nhttps://docs.python.org/3.3/tutorial/datastructures.html#sets",
+      "parentUuid": "3ca600b6_03bbc51a",
       "range": {
         "startLine": 719,
         "startChar": 10,
