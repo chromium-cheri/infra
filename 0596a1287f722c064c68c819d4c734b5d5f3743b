@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b843854f_e8b94ef0",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-14T23:32:20Z",
+      "side": 1,
+      "message": "I didn\u0027t end up coming up with a better pattern here.\n\nI don\u0027t love what I have. I\u0027m open to suggestions if you want me to rewrite.",
+      "range": {
+        "startLine": 510,
+        "startChar": 0,
+        "endLine": 510,
+        "endChar": 39
+      },
+      "revId": "0596a1287f722c064c68c819d4c734b5d5f3743b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
