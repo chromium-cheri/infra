@@ -63,6 +63,30 @@
       "revId": "40688b3a5b9ae84d5b187e20af5bad658fdd75f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93198244_20abc63c",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-07-14T09:36:48Z",
+      "side": 1,
+      "message": "I prefer to defer such implementation when it is necessary.",
+      "parentUuid": "f86a1238_8232dc9d",
+      "range": {
+        "startLine": 95,
+        "startChar": 14,
+        "endLine": 95,
+        "endChar": 26
+      },
+      "revId": "40688b3a5b9ae84d5b187e20af5bad658fdd75f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
