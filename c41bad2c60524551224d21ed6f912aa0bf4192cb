@@ -274,6 +274,30 @@
     },
     {
       "key": {
+        "uuid": "382522b2_929e3a32",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-14T21:33:28Z",
+      "side": 1,
+      "message": "Aggregating at each stage would be ideal, but we could also wait to do this until after dogfood.\n\nI\u0027d say it\u0027s your call.",
+      "parentUuid": "58a9614a_38ac48f9",
+      "range": {
+        "startLine": 684,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 51
+      },
+      "revId": "c41bad2c60524551224d21ed6f912aa0bf4192cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "145e2234_f0f3a4ef",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 1
