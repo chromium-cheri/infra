@@ -90,6 +90,30 @@
     },
     {
       "key": {
+        "uuid": "f01a9069_c617e844",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-14T22:04:19Z",
+      "side": 1,
+      "message": "Sounds like we\u0027re sticking to ID for component. Please reopen comment if I misinterpreted.",
+      "parentUuid": "e56ee771_f09170fd",
+      "range": {
+        "startLine": 75,
+        "startChar": 29,
+        "endLine": 75,
+        "endChar": 41
+      },
+      "revId": "c41bad2c60524551224d21ed6f912aa0bf4192cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8560909_a120b6f7",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 1
