@@ -16,6 +16,24 @@
       "revId": "5346668e17d56a0e99cf6681cceaf4a6d26722fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50d9df42_81e32faf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-14T23:01:09Z",
+      "side": 1,
+      "message": "I think i had similar debates w/ myself before doing this CL but landed on what I have with info I found.\n\n`ModifyIssues is already complicated and it\u0027s probably going to be one of our most used API methods.`\nDo you mean it may be complicated for people to understand? or make it more complicated to implement.\n\nThe argument I originally had for splitting things up into ModifyIssues and ChangeIssueDescription was I thought our backend couldn\u0027t handle a change that includes a description change and a change to other field values at the same time.\n\nSo having just ModifyIssues that can only change the description OR add a normal comment + other value changes would \nrequire explaining that if comment.state\u003ddescription everything except issuedelta.issue.name is ignored etc. And I wanted to avoid that.\n\nBut I looked into things yesterday and found we can actually handle description changes and other field changes just fine: https://monorail-dev.appspot.com/p/monorail/issues/detail?id\u003d576#c21\nThat comment was made with the endpoints API but the planned v3 ModifyIssues shares the code that makes that possible. So other than having to deal with description attachments, ModifyIssues would not extra work to process descriptions.\nAnd since description changes and other field changes can be made at the same time, we don\u0027t need extra documentation to explain special behavior. \n\nSo in the context of when someone who wants to change the description and update ccs for one issue why not let them do both with once call to ModifyIssues, since it\u0027s no extra work on our end.\n\nI do feel iffy about the fact that ModifyIssues would allow someone to update the description of many issues to the same thing. But I feel it would be pretty hard to do that accidentally if we made comment_type REQUIRED.",
+      "parentUuid": "c70c2337_86c022e1",
+      "revId": "5346668e17d56a0e99cf6681cceaf4a6d26722fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
