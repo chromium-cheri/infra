@@ -178,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "fca98d12_afb66c20",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-14T20:14:04Z",
+      "side": 1,
+      "message": "3) sounds great. Thanks for thinking it through. Let\u0027s plan on this\n\nRe: your further thoughts... some unfinished thoughts I\u0027ve also been kicking around.\nI\u0027ve been feeling like we should potentially introduce an AggregatedInputException which can have a list of child exceptions. (Alternatively, allow InputException to have an optional list of child exceptions).\n\nWe would then have ErrorAggregator store exceptions rather than messages (or we could also allow it to be passed in a message and store it as an InputException)\n\n\n- May make testing cleaner\n- May make debugging easier (e.g. we could log stacktraces or something, rather than swallowing them)\n- Gives more control to the API/servicer layer about how to translate exceptions into user facing errors.",
+      "parentUuid": "5df9735a_2fe428f4",
+      "range": {
+        "startLine": 684,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 51
+      },
+      "revId": "c41bad2c60524551224d21ed6f912aa0bf4192cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "145e2234_f0f3a4ef",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 1
