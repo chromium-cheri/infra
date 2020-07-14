@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "c14c0cca_df918240",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-07-14T07:15:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df501c84_99abb733",
+      "range": {
+        "startLine": 684,
+        "startChar": 75,
+        "endLine": 684,
+        "endChar": 117
+      },
+      "revId": "ff0e823ba6959365e41c816ad388fa15132730d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdc8ed5a_f169146e",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
         "patchSetId": 6
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "fe6f07ad_af3bffb7",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-07-14T07:15:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdc8ed5a_f169146e",
+      "range": {
+        "startLine": 689,
+        "startChar": 54,
+        "endLine": 689,
+        "endChar": 96
+      },
+      "revId": "ff0e823ba6959365e41c816ad388fa15132730d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfbd26d0_1977b346",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
         "patchSetId": 6
@@ -85,6 +133,30 @@
       "revId": "ff0e823ba6959365e41c816ad388fa15132730d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2765d0bc_8f56cb8c",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-07-14T07:15:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfbd26d0_1977b346",
+      "range": {
+        "startLine": 694,
+        "startChar": 77,
+        "endLine": 694,
+        "endChar": 119
+      },
+      "revId": "ff0e823ba6959365e41c816ad388fa15132730d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
