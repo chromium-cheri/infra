@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39626831_b9cea426",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-14T23:53:48Z",
+      "side": 1,
+      "message": "Is there a non-legacy version of this command?",
+      "revId": "cee02c52efcfae56597e13451c860f5a62165a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7329a7e_316954dd",
+        "filename": "go/src/infra/tools/dirmd/cli/updater/legacy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-14T23:53:48Z",
+      "side": 1,
+      "message": "Nit: bug number instead of name?",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 15
+      },
+      "revId": "cee02c52efcfae56597e13451c860f5a62165a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34ed4c17_f485ea7e",
+        "filename": "go/src/infra/tools/dirmd/cli/updater/legacy_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-14T23:53:48Z",
+      "side": 1,
+      "message": "Is this intended?",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 50
+      },
+      "revId": "cee02c52efcfae56597e13451c860f5a62165a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
