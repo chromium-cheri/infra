@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6acce1f2_2356ae01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-14T19:03:15Z",
+      "side": 1,
+      "message": "As I mentioned in the bug, there are other bits of buildbucket that assume that this pairing is unique. I\u0027m not comfortable with this change without looking at what other bits of buildbucket it will cause to rot. I pointed out at least one such place that needs to be updated, too.",
+      "revId": "da11d43480a221d8d63e35b047659e69dd8d16df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
