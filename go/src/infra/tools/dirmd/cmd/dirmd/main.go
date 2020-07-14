@@ -2,14 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package main
+package dirmd
 
 import (
 	"os"
 
 	"go.chromium.org/luci/common/data/rand/mathrand"
 
-	"infra/tools/dirmeta/cli"
+	"infra/tools/dirmd/cli"
 )
 
 func main() {
