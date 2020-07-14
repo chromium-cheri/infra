@@ -202,6 +202,30 @@
     },
     {
       "key": {
+        "uuid": "1b8f2726_5646a634",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-14T21:00:32Z",
+      "side": 1,
+      "message": "re chat with Jessan:\nmy only hesitance with (3) was having to do a bunch of try-excepts.\n\n\nWhatever happens in the backend, i\u0027d like it so that the API ultimately returns an  HTTP response status code that is accurate for the situation.\n\nWe could look into some ErrorAggregator that accumulates exception types to allow for us accumulating error messages for more than one exceptions. but\n- I felt like that could complicate things where if there\u0027s some error in an early stage, that we accumulate rather than raise, the next stage wouldn\u0027t really make sense.\n- In the end, the API can only return one status code anyways, not several.\n\nI also don\u0027t feel that bothered if we don\u0027t aggregate ALL exceptions. By aggregating with the model that we have, we\u0027ve already significantly*10 reduced the number of roundtrips a user would have to make to fix all their errors. \nI\u0027m not convinced that further work to optimize the max error-fixing roundtrips to 1 is worth the effort. \n\nI\u0027d prefer to go back to (3)",
+      "parentUuid": "fca98d12_afb66c20",
+      "range": {
+        "startLine": 684,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 51
+      },
+      "revId": "c41bad2c60524551224d21ed6f912aa0bf4192cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "145e2234_f0f3a4ef",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 1
