@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "60db40b1_56396f17",
+        "filename": "appengine/cr-buildbucket/legacy/test/swarmbucket_api_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-14T05:51:04Z",
+      "side": 1,
+      "message": "Done, but I plan to implement this TODO in the next CL.",
+      "parentUuid": "01fa1899_f3f3a272",
+      "revId": "2734deb49fa38ab11ce0b7a1669e9846b729debe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d28bc20_b12eac49",
         "filename": "appengine/cr-buildbucket/user.py",
         "patchSetId": 2
@@ -56,6 +74,30 @@
       "revId": "2734deb49fa38ab11ce0b7a1669e9846b729debe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4232169_8d971fb5",
+        "filename": "appengine/cr-buildbucket/user.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-14T05:51:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d28bc20_b12eac49",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 14
+      },
+      "revId": "2734deb49fa38ab11ce0b7a1669e9846b729debe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
