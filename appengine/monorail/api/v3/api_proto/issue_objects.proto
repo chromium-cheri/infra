@@ -16,6 +16,7 @@ import "google_proto/google/api/field_behavior.proto";
 import "google_proto/google/api/resource.proto";
 import "google/protobuf/timestamp.proto";
 
+
 // Represents a comment and any associated changes to an Issue.
 //
 // Comments cannot be Created or Updated through standard methods. The

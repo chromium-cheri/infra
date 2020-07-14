@@ -512,7 +512,8 @@ type Issue struct {
 	Status *Issue_StatusValue `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"`
 	// The user who created the issue.
 	Reporter string `protobuf:"bytes,5,opt,name=reporter,proto3" json:"reporter,omitempty"`
-	// The user currently responsible for the issue.
+	// The user currently responsible for the issue. This user must be a member of
+	// the Project.
 	Owner *Issue_UserValue `protobuf:"bytes,6,opt,name=owner,proto3" json:"owner,omitempty"`
 	// Additional users receiving notifications on the issue.
 	CcUsers []*Issue_UserValue `protobuf:"bytes,7,rep,name=cc_users,json=ccUsers,proto3" json:"cc_users,omitempty"`
@@ -787,7 +788,8 @@ func (x *IssuesListColumn) GetColumn() string {
 }
 
 // Refers to an issue that may or may not be tracked in Monorail.
-// Only one of `issue` and `ext_identifier` should be set.
+// At least one of `issue` and `ext_identifier` MUST be set; they MUST NOT both
+// be set.
 // Next available tag: 3
 type IssueRef struct {
 	state         protoimpl.MessageState
