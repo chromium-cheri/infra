@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6e971af_e46bac40",
+        "filename": "appengine/monorail/api/v3/api_proto/issue_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-14T21:20:07Z",
+      "side": 1,
+      "message": "Just to make sure I understand, even though the aip.dev/203 says REQUIRED fields may be omitted when updating the resource, because we have a ModifyIssues rather than an UpdateIssue that aip bullet point does not apply?",
+      "range": {
+        "startLine": 206,
+        "startChar": 24,
+        "endLine": 206,
+        "endChar": 25
+      },
+      "revId": "a720ffabffac8d15cdae0207f6ae5a5ac166552b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
