@@ -51,6 +51,24 @@
       "revId": "652fd60df6c6f3c1d123bc62b220e5ac4265e026",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c1a64c7_4ab8ceba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-14T00:48:07Z",
+      "side": 1,
+      "message": "oh yeah, we seems don\u0027t parse any audio config yet. I downloaded this CL and tested it, no test is affected. we\u0027re good to go!",
+      "parentUuid": "ce9a2fe3_3c184d00",
+      "revId": "652fd60df6c6f3c1d123bc62b220e5ac4265e026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
