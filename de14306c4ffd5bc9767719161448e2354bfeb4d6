@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8143e66b_f99e919d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-14T19:39:53Z",
+      "side": 1,
+      "message": "Awesome, LGTM though one high level question: \n\n- Monorail previously included six by symlinking into a shared version of six used by other Chops infra (is: ts_mon.py). Have we verified that this change still allows Monorail to work with those othe dependencies? \n\nie: IIUC, ts_mon.py, used by Monorail, would still be importing the version of six that Monorail previously symlinked. In that model, does Monorail end up having any problems with potentially having two separate versions of six? ",
+      "revId": "de14306c4ffd5bc9767719161448e2354bfeb4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
