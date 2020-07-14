@@ -250,6 +250,30 @@
     },
     {
       "key": {
+        "uuid": "5e5f26d0_6e375c1e",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-14T21:30:13Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I was careless with referring to (3)\n\nI think rnci should not be passed an err_agg and \nthat an rnci() should aggregate exceptions of the same type NOT force all errors into an InputException error.\ne.g. \n\n```\nwith exceptions.ErrorAggregator(exceptions.NoSuchProjectException) as err_agg:\n    for project_name, local_id in project_local_id_pairs:\n      try:\n        project_id \u003d project_ids_by_name[project_name]\n        project_id_local_ids.append((project_id, local_id))\n      except KeyError:\n        err_agg.AddErrorMessage(\u0027Project %s not found.\u0027 % project_name)\n\nwith exceptions.ErrorAggregator(exceptions.NoSuchIssueException) as err_agg:\n  for issue in issues:\n  if issue not found:\n    err_agg(\u0027Issue(s) %r not found\u0027 % misses)\n```",
+      "parentUuid": "58a9614a_38ac48f9",
+      "range": {
+        "startLine": 684,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 51
+      },
+      "revId": "c41bad2c60524551224d21ed6f912aa0bf4192cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "145e2234_f0f3a4ef",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 1
