@@ -154,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "db709047_dc1478ac",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-14T20:13:28Z",
+      "side": 1,
+      "message": "changed my mind.\nI think all IngestFooNames() should take in an err_agg for InputExceptions since those are most likely the only thing that can be accumulated outside of the method anyways. \ne.g. nosuchissuefound or nosuchproject raised in some IngestIssueNames are most likely unique to IngestIssueNames() it\u0027s unlikely that another thing would be called that raises nosuchissuefound or nosuchproject etc.\nBut it\u0027s very likely that we\u0027ll be doing a lot of other checks like \"is a Required field given?\" that should result in an InputException.\n\n\nAlso even though we\u0027re not passing in an err_agg to aggregate NoSuchFoo in IngestFooNames, I still think IngestFooNames() should create its own NoSuchFoo aggregator to aggregate messages for all missing Foos.",
+      "parentUuid": "5df9735a_2fe428f4",
+      "range": {
+        "startLine": 684,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 51
+      },
+      "revId": "c41bad2c60524551224d21ed6f912aa0bf4192cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "145e2234_f0f3a4ef",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 1
