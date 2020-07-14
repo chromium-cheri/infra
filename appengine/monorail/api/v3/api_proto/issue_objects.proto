@@ -16,6 +16,30 @@ import "google_proto/google/api/field_behavior.proto";
 import "google_proto/google/api/resource.proto";
 import "google/protobuf/timestamp.proto";
 
+
+// A file attached to a comment.
+// Next available tag: 8
+message Attachment {
+  // The name of the attached file.
+  string filename = 1;
+  // It is possible for attachments to be deleted (and undeleted) by the
+  // uploader. The name of deleted attachments are still shown, but the
+  // content is not available.
+  IssueContentState state = 2;
+  // Size of the attached file in bytes.
+  uint64 size = 3;
+  // The type of content contained in the file, using the IANA's media type
+  // https://www.iana.org/assignments/media-types/media-types.xhtml.
+  string media_type = 4;
+  // The URI used for a preview of the attachment (when relelvant).
+  string thumbnail_uri = 5;
+  // The URI used to view the content of the attachment.
+  string view_uri = 6;
+  // The URI used to download the content of the attachment.
+  string download_uri = 7;
+}
+
+
 // Represents a comment and any associated changes to an Issue.
 //
 // Comments cannot be Created or Updated through standard methods. The
@@ -33,28 +57,6 @@ message Comment {
     COMMENT = 1;
     // A comment representing a new description for the issue.
     DESCRIPTION = 2;
-  }
-
-  // A file attached to a comment.
-  // Next available tag: 8
-  message Attachment {
-    // The name of the attached file.
-    string filename = 1;
-    // It is possible for attachments to be deleted (and undeleted) by the
-    // uploader. The name of deleted attachments are still shown, but the
-    // content is not available.
-    IssueContentState state = 2;
-    // Size of the attached file in bytes.
-    uint64 size = 3;
-    // The type of content contained in the file, using the IANA's media type
-    // https://www.iana.org/assignments/media-types/media-types.xhtml.
-    string media_type = 4;
-    // The URI used for a preview of the attachment (when relelvant).
-    string thumbnail_uri = 5;
-    // The URI used to view the content of the attachment.
-    string view_uri = 6;
-    // The URI used to download the content of the attachment.
-    string download_uri = 7;
   }
 
   // This message is only suitable for displaying the amendment to users.
