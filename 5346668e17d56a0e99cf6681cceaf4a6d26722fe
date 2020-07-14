@@ -34,6 +34,24 @@
       "revId": "5346668e17d56a0e99cf6681cceaf4a6d26722fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1ce8a2c_e8e44534",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-14T23:07:56Z",
+      "side": 1,
+      "message": "(maybe we don\u0027t have to make comment_type REQUIRED. We could also just process any Comment.Type.UNSPECIFIED or Comment.Type.Comment as normal comments. i don\u0027t feel strongly about this part)",
+      "parentUuid": "50d9df42_81e32faf",
+      "revId": "5346668e17d56a0e99cf6681cceaf4a6d26722fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
