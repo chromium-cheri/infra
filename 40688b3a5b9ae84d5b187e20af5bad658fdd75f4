@@ -39,6 +39,30 @@
       "revId": "40688b3a5b9ae84d5b187e20af5bad658fdd75f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f86a1238_8232dc9d",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-14T09:34:55Z",
+      "side": 1,
+      "message": "Not necessary at this moment.\nI just thought we might exclude more.",
+      "parentUuid": "63d3bb73_01fa8fc2",
+      "range": {
+        "startLine": 95,
+        "startChar": 14,
+        "endLine": 95,
+        "endChar": 26
+      },
+      "revId": "40688b3a5b9ae84d5b187e20af5bad658fdd75f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
