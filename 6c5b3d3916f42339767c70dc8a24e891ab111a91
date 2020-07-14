@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "18a69fd2_5a894116",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-14T18:46:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "889b761b_b612ab95",
+      "range": {
+        "startLine": 29,
+        "startChar": 40,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "6c5b3d3916f42339767c70dc8a24e891ab111a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8995f35_c1539e1c",
         "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
         "patchSetId": 1
@@ -53,6 +77,30 @@
       "writtenOn": "2020-07-13T19:24:55Z",
       "side": 1,
       "message": "Should function names be verbs?",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "6c5b3d3916f42339767c70dc8a24e891ab111a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "133b4693_af4f860b",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-14T18:46:16Z",
+      "side": 1,
+      "message": "Yup, done.",
+      "parentUuid": "b8995f35_c1539e1c",
       "range": {
         "startLine": 30,
         "startChar": 20,
@@ -89,6 +137,30 @@
     },
     {
       "key": {
+        "uuid": "ed6990ca_862952bc",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-14T18:46:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf00068_25bdfd78",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "6c5b3d3916f42339767c70dc8a24e891ab111a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3881d5fa_ff3c5787",
         "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
         "patchSetId": 1
@@ -100,6 +172,30 @@
       "writtenOn": "2020-07-13T19:24:55Z",
       "side": 1,
       "message": "Is this idiomatic, or is it better to return (int, err)?",
+      "range": {
+        "startLine": 49,
+        "startChar": 37,
+        "endLine": 49,
+        "endChar": 41
+      },
+      "revId": "6c5b3d3916f42339767c70dc8a24e891ab111a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17f38fdb_c55547dd",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-14T18:46:16Z",
+      "side": 1,
+      "message": "I think it\u0027s the latter so I updated the code.",
+      "parentUuid": "3881d5fa_ff3c5787",
       "range": {
         "startLine": 49,
         "startChar": 37,
@@ -135,6 +231,30 @@
     },
     {
       "key": {
+        "uuid": "f28336b7_89beaa8d",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-14T18:46:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc2bb864_0447afba",
+      "range": {
+        "startLine": 50,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "6c5b3d3916f42339767c70dc8a24e891ab111a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b44277bf_95531cb1",
         "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
         "patchSetId": 1
@@ -155,6 +275,30 @@
       "revId": "6c5b3d3916f42339767c70dc8a24e891ab111a91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac796091_1b93f9e5",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-14T18:46:16Z",
+      "side": 1,
+      "message": "Good catch, we should use the last entry\n\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/cr_rev/appengine_module/cr_rev/controller.py;l\u003d143L",
+      "parentUuid": "b44277bf_95531cb1",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 28
+      },
+      "revId": "6c5b3d3916f42339767c70dc8a24e891ab111a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
