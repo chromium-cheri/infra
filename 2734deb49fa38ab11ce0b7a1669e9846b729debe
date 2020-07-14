@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0249477e_ed99c0fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-14T03:28:59Z",
+      "side": 1,
+      "message": "PTAL.\n\nThe idea is to switch everything (including tests) to use user.has_perm_async, initially implemented via legacy Buildbucket roles. And then switch user.has_perm_async implementation to use Realms API.\n\nThis CL changes almost all user.can_X to be use.has_perm. More difficult cases of can_update_build_async, permitted_actions_async and get_accessible_buckets_async are left for separate follow up CLs.",
+      "revId": "2734deb49fa38ab11ce0b7a1669e9846b729debe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

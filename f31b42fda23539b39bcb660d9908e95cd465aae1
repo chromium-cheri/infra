@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85d29c3d_a72bc617",
+        "filename": "appengine/cr-buildbucket/legacy/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-14T03:28:59Z",
+      "side": 1,
+      "message": "There\u0027s no direct equivalent of this check in v2 APIs. I was struggling how to name this permission. I decided to name it \"buildbucket.buckets.get\", but declare it deprecated, since Go code won\u0027t be using it (just like v2 API doesn\u0027t use it).",
+      "range": {
+        "startLine": 418,
+        "startChar": 26,
+        "endLine": 418,
+        "endChar": 73
+      },
+      "revId": "f31b42fda23539b39bcb660d9908e95cd465aae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
