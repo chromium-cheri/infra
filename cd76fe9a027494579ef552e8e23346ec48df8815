@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c4cbe82_b62ef7a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-14T02:37:10Z",
+      "side": 1,
+      "message": "I don\u0027t fully understand how the caches work...\nBut let me submit this CL as it reduces the CQ time, anyway.",
+      "revId": "cd76fe9a027494579ef552e8e23346ec48df8815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

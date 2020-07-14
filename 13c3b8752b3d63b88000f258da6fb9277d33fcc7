@@ -127,6 +127,24 @@
     },
     {
       "key": {
+        "uuid": "ae400048_a2344899",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-14T02:37:10Z",
+      "side": 1,
+      "message": "\u003e Ah, I see. But I think it is better to include that in description.\n\nUpdated the description.\n\n\u003e Yes, I think cache for gclient runhooks is in infra_gclient_with_go, but no step used builder cache in the build.\n\nAck.",
+      "parentUuid": "f45ca3f2_d591cf39",
+      "revId": "13c3b8752b3d63b88000f258da6fb9277d33fcc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c66ad521_e179a0b1",
         "filename": "recipes/recipes/luci_py.py",
         "patchSetId": 3
