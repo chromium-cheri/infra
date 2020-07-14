@@ -175,7 +175,7 @@ message ListCommentsResponse {
 
 
 // Holds changes to one issue, used in ModifyIssuesRequest.
-// Next available tag: 9
+// Next available tag: 11
 message IssueDelta {
   // The issue's `name` field is used to identify the issue to be
   // updated. `issue.name` must always be filled.
@@ -204,7 +204,15 @@ message IssueDelta {
   // FieldValues to remove.
   repeated FieldValue field_vals_remove = 8;
 
-  // TODO(crbug.com/monorail/7657): add Attachment uploading and removing.
+  // Attachments to be uploaded and associated with the issue comment
+  // created with this change.
+  repeated Attachment attachments_add = 9;
+
+  // Filenames of attachments associated with the current description
+  // that should be removed from the description.
+  // Description attachments removed here are still visible when
+  // viewing old descriptions.
+  repeated string description_attachments_remove = 10;
 }
 
 // The differences to an approval field. Used to update or make issue.
