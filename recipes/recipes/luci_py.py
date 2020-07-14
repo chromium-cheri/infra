@@ -12,6 +12,7 @@ DEPS = [
     'recipe_engine/path',
     'recipe_engine/platform',
     'recipe_engine/python',
+    'recipe_engine/raw_io',
     'recipe_engine/step',
 ]
 
@@ -69,7 +70,24 @@ def RunSteps(api):
       _step_swarming_ui_tests(api)
 
 
+def _has_changed_files(api, dir_path):
+  with api.context(cwd=dir_path):
+    result = api.m.git(
+        'diff',
+        '--name-only',
+        'HEAD',
+        'HEAD~',
+        name='get change list',
+        stdout=api.m.raw_io.output())
+  files = result.stdout.splitlines()
+  return len(files) > 0
+
+
 def _step_run_py_tests(api, cwd, python3=False, timeout=None, ok_ret=(0,)):
+  # skip tests when no changes on this directory.
+  if not _has_changed_files(api, cwd):
+    return
+
   luci_dir = api.context.cwd
   with api.context(cwd=cwd):
     cfg = api.context.cwd.join('unittest.cfg')
@@ -89,6 +107,11 @@ def _step_run_py_tests(api, cwd, python3=False, timeout=None, ok_ret=(0,)):
 def _step_swarming_ui_tests(api):
   with api.step.nest('swarming-ui'):
     ui_dir = api.path['checkout'].join('luci', 'appengine', 'swarming', 'ui2')
+
+    # skip tests when no changes on this directory.
+    if not _has_changed_files(api, ui_dir):
+      return
+
     node_path = ui_dir.join('nodejs', 'bin')
     paths_to_add = [api.path.pathsep.join([str(node_path)])]
     env_prefixes = {'PATH': paths_to_add}
