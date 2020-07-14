@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1472427_a0993ecf",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-14T19:02:24Z",
+      "side": 1,
+      "message": "Old code used to return all numberings found, whereas this function only returns one.\nWhat happens with the rest?",
+      "range": {
+        "startLine": 55,
+        "startChar": 20,
+        "endLine": 55,
+        "endChar": 37
+      },
+      "revId": "3dd61999ecb9e1eb11a16956b9b6afd9b4768599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bad44b98_2837c3f4",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-14T19:02:24Z",
+      "side": 1,
+      "message": "Would it be better to get all footers in a map first?\nNo strong opinions either way.",
+      "range": {
+        "startLine": 56,
+        "startChar": 14,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "3dd61999ecb9e1eb11a16956b9b6afd9b4768599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a7ddab6_f48fe03e",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-14T19:02:24Z",
+      "side": 1,
+      "message": "Aren\u0027t you missing nil?\n\n  return ..., nil",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 32
+      },
+      "revId": "3dd61999ecb9e1eb11a16956b9b6afd9b4768599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bfd0634_839cf4ce",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-14T19:02:24Z",
+      "side": 1,
+      "message": "Obsolete.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 28
+      },
+      "revId": "3dd61999ecb9e1eb11a16956b9b6afd9b4768599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a95f8ff5_bcaa15df",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-14T19:02:24Z",
+      "side": 1,
+      "message": "return ..., nil",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "3dd61999ecb9e1eb11a16956b9b6afd9b4768599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
