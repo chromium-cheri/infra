@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "5e91a9d5_c907e193",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-14T09:08:41Z",
+      "side": 1,
+      "message": "I see. It\u0027s niche, though.\nHow about adding \u0027DEPS\u0027: _has_changed_files(api, \u0027DEPS\u0027) so that we can define dependencies separately?",
+      "parentUuid": "ac7a7bf0_9d565a69",
+      "revId": "416986e8ab5d652ed556086be4b23cec80c42d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44597fb9_20570fbb",
         "filename": "recipes/recipes/luci_py.py",
         "patchSetId": 12
