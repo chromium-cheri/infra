@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eea2791b_ab65cddb",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-14T21:27:53Z",
+      "side": 1,
+      "message": "I looked into crrev and I wasn\u0027t able to find any commit that has two different branch names. I don\u0027t know why it was originally implemented. I did notice I\u0027m missing branch name, which is necessary for proper redirect.",
+      "parentUuid": "d1472427_a0993ecf",
+      "range": {
+        "startLine": 55,
+        "startChar": 20,
+        "endLine": 55,
+        "endChar": 37
+      },
+      "revId": "3dd61999ecb9e1eb11a16956b9b6afd9b4768599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bad44b98_2837c3f4",
         "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-07-14T19:02:24Z",
       "side": 1,
       "message": "Would it be better to get all footers in a map first?\nNo strong opinions either way.",
+      "range": {
+        "startLine": 56,
+        "startChar": 14,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "3dd61999ecb9e1eb11a16956b9b6afd9b4768599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4cad7e87_07409fd1",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-14T21:27:53Z",
+      "side": 1,
+      "message": "Refactored it so it not duplicated.",
+      "parentUuid": "bad44b98_2837c3f4",
       "range": {
         "startLine": 56,
         "startChar": 14,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "30c15195_ef629a54",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-14T21:27:53Z",
+      "side": 1,
+      "message": "strconv returns (int, error) so it wasn\u0027t necessary.",
+      "parentUuid": "5a7ddab6_f48fe03e",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 32
+      },
+      "revId": "3dd61999ecb9e1eb11a16956b9b6afd9b4768599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7bfd0634_839cf4ce",
         "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "36c083fc_62a5137d",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-14T21:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bfd0634_839cf4ce",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 28
+      },
+      "revId": "3dd61999ecb9e1eb11a16956b9b6afd9b4768599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a95f8ff5_bcaa15df",
         "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "3dd61999ecb9e1eb11a16956b9b6afd9b4768599",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46e97904_6ac4441c",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-14T21:27:53Z",
+      "side": 1,
+      "message": "Refactored code, obsolete.",
+      "parentUuid": "a95f8ff5_bcaa15df",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "3dd61999ecb9e1eb11a16956b9b6afd9b4768599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
