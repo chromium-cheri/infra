@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ac7a7bf0_9d565a69",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-07-14T09:05:08Z",
+      "side": 1,
+      "message": "As DEPS has nodejs, ui2 has dependency to there too?",
+      "parentUuid": "8feec771_c8f9afa8",
+      "revId": "416986e8ab5d652ed556086be4b23cec80c42d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44597fb9_20570fbb",
         "filename": "recipes/recipes/luci_py.py",
         "patchSetId": 12
