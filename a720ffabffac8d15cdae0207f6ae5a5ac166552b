@@ -22,6 +22,30 @@
       "revId": "a720ffabffac8d15cdae0207f6ae5a5ac166552b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cc21ba29_303da46b",
+        "filename": "appengine/monorail/api/v3/api_proto/issue_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-14T21:28:03Z",
+      "side": 1,
+      "message": "Ah, thank you for catching that. REQUIRED is appropriate, I think. Will update CL.",
+      "parentUuid": "a6e971af_e46bac40",
+      "range": {
+        "startLine": 206,
+        "startChar": 24,
+        "endLine": 206,
+        "endChar": 25
+      },
+      "revId": "a720ffabffac8d15cdae0207f6ae5a5ac166552b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
