@@ -154,17 +154,15 @@
   },
   {
     "cmd": [
-      "vpython",
-      "-vpython-spec",
-      "[CACHE]/infra_gclient_with_go/infra/luci/.vpython",
-      "-u",
-      "test.py",
-      "-v",
-      "--conf",
-      "[CACHE]/infra_gclient_with_go/infra/luci/appengine/auth_service/unittest.cfg"
+      "git",
+      "diff",
+      "--name-only",
+      "HEAD",
+      "HEAD~"
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci/appengine/auth_service",
-    "name": "auth_service.run tests python2",
+    "infra_step": true,
+    "name": "auth_service.get change list",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -175,17 +173,15 @@
   },
   {
     "cmd": [
-      "vpython",
-      "-vpython-spec",
-      "[CACHE]/infra_gclient_with_go/infra/luci/.vpython",
-      "-u",
-      "test.py",
-      "-v",
-      "--conf",
-      "[CACHE]/infra_gclient_with_go/infra/luci/appengine/config_service/unittest.cfg"
+      "git",
+      "diff",
+      "--name-only",
+      "HEAD",
+      "HEAD~"
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci/appengine/config_service",
-    "name": "config_service.run tests python2",
+    "infra_step": true,
+    "name": "config_service.get change list",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -196,34 +192,30 @@
   },
   {
     "cmd": [
-      "vpython",
-      "-vpython-spec",
-      "[CACHE]/infra_gclient_with_go/infra/luci/.vpython",
-      "-u",
-      "test.py",
-      "-v",
-      "--conf",
-      "[CACHE]/infra_gclient_with_go/infra/luci/appengine/components/unittest.cfg"
+      "git",
+      "diff",
+      "--name-only",
+      "HEAD",
+      "HEAD~"
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci/appengine/components",
-    "name": "components.run tests python2",
+    "infra_step": true,
+    "name": "components.get change list",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
   },
   {
     "cmd": [
-      "vpython",
-      "-vpython-spec",
-      "[CACHE]/infra_gclient_with_go/infra/luci/.vpython3",
-      "-u",
-      "test.py",
-      "-v",
-      "--conf",
-      "[CACHE]/infra_gclient_with_go/infra/luci/appengine/components/unittest.cfg"
+      "git",
+      "diff",
+      "--name-only",
+      "HEAD",
+      "HEAD~"
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci/appengine/components",
-    "name": "components.run tests python3",
+    "infra_step": true,
+    "name": "components.get change list (2)",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -234,17 +226,15 @@
   },
   {
     "cmd": [
-      "vpython",
-      "-vpython-spec",
-      "[CACHE]/infra_gclient_with_go/infra/luci/.vpython",
-      "-u",
-      "test.py",
-      "-v",
-      "--conf",
-      "[CACHE]/infra_gclient_with_go/infra/luci/appengine/isolate/unittest.cfg"
+      "git",
+      "diff",
+      "--name-only",
+      "HEAD",
+      "HEAD~"
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci/appengine/isolate",
-    "name": "isolate.run tests python2",
+    "infra_step": true,
+    "name": "isolate.get change list",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -255,34 +245,30 @@
   },
   {
     "cmd": [
-      "vpython",
-      "-vpython-spec",
-      "[CACHE]/infra_gclient_with_go/infra/luci/.vpython",
-      "-u",
-      "test.py",
-      "-v",
-      "--conf",
-      "[CACHE]/infra_gclient_with_go/infra/luci/client/unittest.cfg"
+      "git",
+      "diff",
+      "--name-only",
+      "HEAD",
+      "HEAD~"
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci/client",
-    "name": "client.run tests python2",
+    "infra_step": true,
+    "name": "client.get change list",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
   },
   {
     "cmd": [
-      "vpython",
-      "-vpython-spec",
-      "[CACHE]/infra_gclient_with_go/infra/luci/.vpython3",
-      "-u",
-      "test.py",
-      "-v",
-      "--conf",
-      "[CACHE]/infra_gclient_with_go/infra/luci/client/unittest.cfg"
+      "git",
+      "diff",
+      "--name-only",
+      "HEAD",
+      "HEAD~"
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci/client",
-    "name": "client.run tests python3",
+    "infra_step": true,
+    "name": "client.get change list (2)",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -293,34 +279,30 @@
   },
   {
     "cmd": [
-      "vpython",
-      "-vpython-spec",
-      "[CACHE]/infra_gclient_with_go/infra/luci/.vpython",
-      "-u",
-      "test.py",
-      "-v",
-      "--conf",
-      "[CACHE]/infra_gclient_with_go/infra/luci/appengine/swarming/swarming_bot/unittest.cfg"
+      "git",
+      "diff",
+      "--name-only",
+      "HEAD",
+      "HEAD~"
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci/appengine/swarming/swarming_bot",
-    "name": "swarming bot.run tests python2",
+    "infra_step": true,
+    "name": "swarming bot.get change list",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
   },
   {
     "cmd": [
-      "vpython",
-      "-vpython-spec",
-      "[CACHE]/infra_gclient_with_go/infra/luci/.vpython3",
-      "-u",
-      "test.py",
-      "-v",
-      "--conf",
-      "[CACHE]/infra_gclient_with_go/infra/luci/appengine/swarming/swarming_bot/unittest.cfg"
+      "git",
+      "diff",
+      "--name-only",
+      "HEAD",
+      "HEAD~"
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci/appengine/swarming/swarming_bot",
-    "name": "swarming bot.run tests python3",
+    "infra_step": true,
+    "name": "swarming bot.get change list (2)",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -331,87 +313,39 @@
   },
   {
     "cmd": [
-      "vpython",
-      "-vpython-spec",
-      "[CACHE]/infra_gclient_with_go/infra/luci/.vpython",
-      "-u",
-      "test.py",
-      "-v",
-      "--conf",
-      "[CACHE]/infra_gclient_with_go/infra/luci/appengine/swarming/unittest.cfg"
+      "git",
+      "diff",
+      "--name-only",
+      "HEAD",
+      "HEAD~"
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci/appengine/swarming",
-    "name": "swarming.run tests python2",
+    "infra_step": true,
+    "name": "swarming.get change list",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
   },
   {
     "cmd": [],
-    "name": "swarming-ui",
-    "~followup_annotations": [
-      "@@@STEP_FAILURE@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "make",
-      "release"
-    ],
-    "cwd": "[CACHE]/infra_gclient_with_go/infra/luci/appengine/swarming/ui2",
-    "env_prefixes": {
-      "PATH": [
-        "[CACHE]/infra_gclient_with_go/infra/luci/appengine/swarming/ui2/nodejs/bin"
-      ]
-    },
-    "name": "swarming-ui.build assets",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@"
-    ]
+    "name": "swarming-ui"
   },
   {
     "cmd": [
       "git",
       "diff",
-      "--exit-code"
+      "--name-only",
+      "HEAD",
+      "HEAD~"
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci/appengine/swarming/ui2",
-    "env_prefixes": {
-      "PATH": [
-        "[CACHE]/infra_gclient_with_go/infra/luci/appengine/swarming/ui2/nodejs/bin"
-      ]
-    },
     "infra_step": true,
-    "name": "swarming-ui.git diff",
+    "name": "swarming-ui.get change list",
     "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_FAILURE@@@"
+      "@@@STEP_NEST_LEVEL@1@@@"
     ]
   },
   {
-    "cmd": [
-      "python",
-      "-u",
-      "import sys; sys.exit(1)"
-    ],
-    "cwd": "[CACHE]/infra_gclient_with_go/infra/luci/appengine/swarming/ui2",
-    "env_prefixes": {
-      "PATH": [
-        "[CACHE]/infra_gclient_with_go/infra/luci/appengine/swarming/ui2/nodejs/bin"
-      ]
-    },
-    "name": "swarming-ui.ASSETS DIFF DETECTED",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@<br/>- Please check the diffs in the previous step<br/>- Please run `make release` to update assets @@@",
-      "@@@STEP_FAILURE@@@"
-    ]
-  },
-  {
-    "failure": {
-      "failure": {},
-      "humanReason": "Step('swarming-ui.ASSETS DIFF DETECTED') (retcode: 1)"
-    },
     "name": "$result"
   }
 ]
