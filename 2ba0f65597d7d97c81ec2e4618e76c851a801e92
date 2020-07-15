@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e48a1a8d_7c036e78",
+        "filename": "go/src/infra/unifiedfleet/app/controller/switch_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-15T01:03:22Z",
+      "side": 1,
+      "message": "Modified this line to call datastore func directly and not go through CreateNic in controller.",
+      "revId": "2ba0f65597d7d97c81ec2e4618e76c851a801e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
