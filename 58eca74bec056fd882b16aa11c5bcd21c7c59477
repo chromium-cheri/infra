@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe0580ba_21bb2bc2",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-15T05:41:51Z",
+      "side": 0,
+      "message": "looks like this code existed only for admins? not good",
+      "revId": "58eca74bec056fd882b16aa11c5bcd21c7c59477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
