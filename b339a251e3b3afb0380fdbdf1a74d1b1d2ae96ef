@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72ce5acf_eda91496",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-15T18:45:24Z",
+      "side": 1,
+      "message": "tag the codes.InvalidArgument for all errors so that they won\u0027t be interpreted as codes.Internal for anyone.\n\nerrors.Reason().Tag(***)...",
+      "range": {
+        "startLine": 695,
+        "startChar": 1,
+        "endLine": 708,
+        "endChar": 2
+      },
+      "revId": "b339a251e3b3afb0380fdbdf1a74d1b1d2ae96ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
