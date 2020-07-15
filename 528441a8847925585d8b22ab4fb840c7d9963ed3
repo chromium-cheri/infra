@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c69cf5d_49478a28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-15T16:01:56Z",
+      "side": 1,
+      "message": "PTAL, this refactor took me quite a while because it took a while for me to trace through FrontendSearchPipeline. But I tried to add more comments in places I thought were confusing to try to make the code easier to understand in the future. :)",
+      "revId": "528441a8847925585d8b22ab4fb840c7d9963ed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
