@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2fafbd3a_37d84949",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-15T19:09:24Z",
+      "side": 1,
+      "message": "yeah, that pattern is what i was thinking of",
+      "parentUuid": "12e5cade_648e2aae",
+      "revId": "f074dff85ca1422ecf06612016eb3ae31da1774b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "966a80fe_eb3ed233",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 2
@@ -195,6 +213,30 @@
       "side": 1,
       "message": "It\u0027s ~2x the code for no additional coverage\n\nIn general I want to keep our patterns with aggregation simple enough so that we\u0027re encouraged to do it",
       "parentUuid": "62d6e410_141a9b45",
+      "range": {
+        "startLine": 547,
+        "startChar": 0,
+        "endLine": 547,
+        "endChar": 63
+      },
+      "revId": "f074dff85ca1422ecf06612016eb3ae31da1774b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e594dfb5_6c414077",
+        "filename": "appengine/monorail/api/test/resource_name_converters_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-15T19:09:24Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "e0f3eb5c_d03a0d5c",
       "range": {
         "startLine": 547,
         "startChar": 0,
