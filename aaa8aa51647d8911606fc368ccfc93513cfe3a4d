@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "227c83c2_7cd2d727",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-15T09:13:41Z",
+      "side": 1,
+      "message": "nic name needs to be modified internally to avoid duplication:\n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/util/crimson_to_ufs.go;l\u003d262?q\u003dgetNic\u0026sq\u003dpackage:%5Echromium_infra$",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "aaa8aa51647d8911606fc368ccfc93513cfe3a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3334b989_00c5f783",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-15T09:13:41Z",
+      "side": 1,
+      "message": "add comment that must use this function as it\u0027s designed to be called inside transaction",
+      "range": {
+        "startLine": 58,
+        "startChar": 24,
+        "endLine": 58,
+        "endChar": 39
+      },
+      "revId": "aaa8aa51647d8911606fc368ccfc93513cfe3a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46db830e_78f915c9",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-15T09:13:41Z",
+      "side": 1,
+      "message": "this check should happen at the very beginning? e.g. validateNic(), so that if user specify a non-existing machine or a OS machine, we reject it directly",
+      "range": {
+        "startLine": 168,
+        "startChar": 1,
+        "endLine": 176,
+        "endChar": 2
+      },
+      "revId": "aaa8aa51647d8911606fc368ccfc93513cfe3a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfcbdeea_36b84dd4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-15T09:13:41Z",
+      "side": 1,
+      "message": "if it\u0027s not, we should reject it?",
+      "range": {
+        "startLine": 178,
+        "startChar": 4,
+        "endLine": 178,
+        "endChar": 46
+      },
+      "revId": "aaa8aa51647d8911606fc368ccfc93513cfe3a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39a89273_7f1682ea",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-15T09:13:41Z",
+      "side": 1,
+      "message": "nics :\u003d []string{nicName}\n\nand remove the else?",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 19
+      },
+      "revId": "aaa8aa51647d8911606fc368ccfc93513cfe3a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5709512_adc43c02",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-15T09:13:41Z",
+      "side": 1,
+      "message": "add comment about transaction stuff",
+      "range": {
+        "startLine": 188,
+        "startChar": 25,
+        "endLine": 188,
+        "endChar": 44
+      },
+      "revId": "aaa8aa51647d8911606fc368ccfc93513cfe3a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
