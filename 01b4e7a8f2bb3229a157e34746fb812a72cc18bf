@@ -135,6 +135,30 @@
       "revId": "01b4e7a8f2bb3229a157e34746fb812a72cc18bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fa22784_b3a7732f",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-15T08:28:50Z",
+      "side": 1,
+      "message": "\u003e I guess static functions for test are only come from\nhttps://source.chromium.org/chromium/infra/infra/+/master:recipes-py/recipe_modules/path/test_api.py?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n?\n\nI think PathApi itself also doesn\u0027t have \u0027join\u0027.\nBut as Robbie commented, api.path[\u0027cache\u0027] returns \u0027recipe_engine.config_types.Path\u0027 which has \u0027join\u0027.",
+      "parentUuid": "f555eec2_e4ad054c",
+      "range": {
+        "startLine": 166,
+        "startChar": 9,
+        "endLine": 166,
+        "endChar": 11
+      },
+      "revId": "01b4e7a8f2bb3229a157e34746fb812a72cc18bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
