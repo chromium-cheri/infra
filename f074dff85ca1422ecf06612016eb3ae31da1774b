@@ -73,6 +73,29 @@
       "revId": "f074dff85ca1422ecf06612016eb3ae31da1774b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f5cf8b3_a3ecf2fb",
+        "filename": "appengine/monorail/api/test/resource_name_converters_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-15T18:05:42Z",
+      "side": 1,
+      "message": "I\u0027d prefer us to not have to write separate tests for single + aggregate going forward.\n\nThoughts?",
+      "range": {
+        "startLine": 547,
+        "startChar": 0,
+        "endLine": 547,
+        "endChar": 63
+      },
+      "revId": "f074dff85ca1422ecf06612016eb3ae31da1774b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
