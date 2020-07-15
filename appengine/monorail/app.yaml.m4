@@ -108,4 +108,4 @@ skip_files:
 - ^(.*/)?.*\.py[co]$
 - ^(.*/)?.*/RCS/.*$
 - ^(.*/)?\..*$
-- node_modules/
+- .*node_modules\/
