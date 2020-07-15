@@ -32,12 +32,12 @@ func InitServer(srv *server.Server, opts Options) {
 		}
 		run(ctx, minInterval)
 	})
-	srv.RunInBackground("ufs.cros_inventory.dump", func(ctx context.Context) {
-		cron.Run(ctx, 60*time.Minute, dumpCrosInvcentory)
-	})
-	srv.RunInBackground("ufs.cros_network.dump", func(ctx context.Context) {
-		cron.Run(ctx, 60*time.Minute, dumpCrosNetwork)
-	})
+	//srv.RunInBackground("ufs.cros_inventory.dump", func(ctx context.Context) {
+	//	cron.Run(ctx, 60*time.Minute, dumpCrosInvcentory)
+	//})
+	//srv.RunInBackground("ufs.cros_network.dump", func(ctx context.Context) {
+	//	cron.Run(ctx, 60*time.Minute, dumpCrosNetwork)
+	//})
 }
 
 func run(ctx context.Context, minInterval time.Duration) {
@@ -55,6 +55,7 @@ func dump(ctx context.Context) error {
 }
 
 func dumpToBQ(ctx context.Context) (err error) {
+	return nil
 	defer func() {
 		dumpToBQTick.Add(ctx, 1, err == nil)
 	}()

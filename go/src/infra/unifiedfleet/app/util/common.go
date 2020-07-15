@@ -8,6 +8,8 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+
+	ufspb "infra/unifiedfleet/api/v1/proto"
 )
 
 // message for filtering
@@ -81,4 +83,23 @@ func Min(a, b int) int {
 // Int64ToStr converts the int64 to string
 func Int64ToStr(v int64) string {
 	return strconv.Itoa(int(v))
+}
+
+// RemoveDatacenterPrefix removes the datacenter prefix for a lab enum
+func RemoveDatacenterPrefix(l ufspb.Lab) string {
+	ln := l.String()
+	if strings.HasPrefix(ln, "LAB_DATACENTER_") {
+		return ln[len("LAB_DATACENTER_"):]
+	}
+	return ""
+}
+
+// GetNicName returns a unique nic name.
+func GetNicName(nicName, machineName string) string {
+	return fmt.Sprintf("%s-%s", machineName, nicName)
+}
+
+// GetVMHostname return a unique vm hostname
+func GetVMHostname(phisicalHost, vmName string) string {
+	return fmt.Sprintf("%s:%s", phisicalHost, vmName)
 }

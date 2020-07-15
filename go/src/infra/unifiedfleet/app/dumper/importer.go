@@ -7,16 +7,20 @@ package dumper
 import (
 	"context"
 
+	"go.chromium.org/luci/common/logging"
+
 	api "infra/unifiedfleet/api/v1/rpc"
 	frontend "infra/unifiedfleet/app/frontend"
-
-	"go.chromium.org/luci/common/logging"
 )
 
 const machineDBHost = "machine-db.appspot.com"
 const crosInventoryHost = "cros-lab-inventory.appspot.com"
 
 func importCrimson(ctx context.Context) error {
+	//logging.Debugf(ctx, "Comparing crimson with UFS")
+	//compareCrimson(ctx)
+	//return
+	
 	sv := &frontend.FleetServerImpl{}
 	logging.Debugf(ctx, "Importing chrome platforms")
 	respCP, err := sv.ImportChromePlatforms(ctx, &api.ImportChromePlatformsRequest{

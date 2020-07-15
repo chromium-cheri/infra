@@ -5,7 +5,6 @@
 package util
 
 import (
-	"fmt"
 	"strings"
 
 	fleet "infra/unifiedfleet/api/v1/proto"
@@ -141,7 +140,7 @@ func ProcessNics(nics []*crimson.NIC) ([]*fleet.Nic, []*fleet.Drac, []*fleet.DHC
 	newDracs := make([]*fleet.Drac, 0)
 	dhcps := make([]*fleet.DHCPConfig, 0)
 	for _, nic := range nics {
-		name := getNicName(nic)
+		name := GetNicName(nic.GetName(), nic.GetMachine())
 		switch nic.GetName() {
 		case "drac":
 			d := &fleet.Drac{
@@ -191,7 +190,7 @@ func ToMachineLSEs(hosts []*crimson.PhysicalHost, vms []*crimson.VM) ([]*fleet.M
 			OsVersion: &fleet.OSVersion{
 				Value: vm.GetOs(),
 			},
-			Hostname: getVMHostname(vm.GetHost(), vm.GetName()),
+			Hostname: GetVMHostname(vm.GetHost(), vm.GetName()),
 		}
 		hostToVMs[vm.GetHost()] = append(hostToVMs[vm.GetHost()], v)
 		ip := FormatIP(vm.GetVlan(), vm.GetIpv4(), true)
@@ -259,11 +258,21 @@ func ToState(state crimsoncommon.State) fleet.State {
 	return fleet.State_STATE_UNSPECIFIED
 }
 
-func getNicName(nic *crimson.NIC) string {
-	return fmt.Sprintf("%s-%s", nic.GetMachine(), nic.GetName())
-}
-
-// getVMHostname return a vm hostname
-func getVMHostname(phisicalHost, vmName string) string {
-	return fmt.Sprintf("%s:%s", phisicalHost, vmName)
+// ToCrimsonState converts UFS state to crimson state.
+func ToCrimsonState(s fleet.State) crimsoncommon.State {
+	switch s {
+	case fleet.State_STATE_SERVING:
+		return crimsoncommon.State_SERVING
+	case fleet.State_STATE_DECOMMISSIONED:
+		return crimsoncommon.State_DECOMMISSIONED
+	case fleet.State_STATE_NEEDS_REPAIR:
+		return crimsoncommon.State_REPAIR
+	case fleet.State_STATE_DEPLOYED_TESTING:
+		return crimsoncommon.State_TEST
+	case fleet.State_STATE_DEPLOYED_PRE_SERVING:
+		return crimsoncommon.State_PRERELEASE
+	case fleet.State_STATE_REGISTERED:
+		return crimsoncommon.State_FREE
+	}
+	return crimsoncommon.State_STATE_UNSPECIFIED
 }
