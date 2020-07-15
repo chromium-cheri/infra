@@ -974,6 +974,7 @@ class WorkEnv(object):
 
     Raises:
       FilterRuleException if creation violates any filter rule that shows error.
+      InputException: The comment content is too long.
       PermissionException if user lacks sufficient permissions.
     """
     project = self.GetProject(project_id)
@@ -1140,6 +1141,7 @@ class WorkEnv(object):
     return issue
 
   def MoveIssue(self, issue, target_project):
+    # type: (...) -> proto.tracker_pb2.Issue
     """Move issue to the target_project.
 
     The current user needs to have permission to delete the current issue, and
@@ -1150,6 +1152,9 @@ class WorkEnv(object):
       target_project: the project PB where the issue should be moved to.
     Returns:
       The issue PB of the new issue on the target project.
+
+    Raises:
+      InputException: The comment content is too long.
     """
     self._AssertPermInIssue(issue, permissions.DELETE_ISSUE)
     self._AssertPermInProject(permissions.EDIT_ISSUE, target_project)
@@ -1183,6 +1188,7 @@ class WorkEnv(object):
     return issue
 
   def CopyIssue(self, issue, target_project):
+    # type: (...) -> proto.tracker_pb2.Issue
     """Copy issue to the target_project.
 
     The current user needs to have permission to delete the current issue, and
@@ -1193,6 +1199,9 @@ class WorkEnv(object):
       target_project: the project PB where the issue should be copied to.
     Returns:
       The issue PB of the new issue on the target project.
+
+    Raises:
+      InputException: The comment content is too long.
     """
     self._AssertPermInIssue(issue, permissions.DELETE_ISSUE)
     self._AssertPermInProject(permissions.EDIT_ISSUE, target_project)
@@ -1493,7 +1502,15 @@ class WorkEnv(object):
   def UpdateIssueApproval(self, issue_id, approval_id, approval_delta,
                           comment_content, is_description, attachments=None,
                           send_email=True, kept_attachments=None):
-    """Update an issue's approval."""
+    # type: (int, int, proto.tracker_pb2.ApprovalValue, str, Boolean,
+    #     Optional[Sequence[proto.tracker_pb2.Attachment]], Optional[Boolean],
+    #     Optional[Sequence[int]]) -> (proto.tracker_pb2.ApprovalValue,
+    #     proto.tracker_pb2.IssueComment)
+    """Update an issue's approval.
+
+    Raises:
+      InputException: The comment content is too long.
+    """
 
     issue, approval_value = self.services.issue.GetIssueApproval(
         self.mc.cnxn, issue_id, approval_id, use_cache=False)
@@ -1569,6 +1586,7 @@ class WorkEnv(object):
   def UpdateIssue(
       self, issue, delta, comment_content, attachments=None, send_email=True,
       is_description=False, kept_attachments=None, inbound_message=None):
+    # type: (...) => None
     """Update an issue with a set of changes and add a comment.
 
     Args:
@@ -1586,6 +1604,9 @@ class WorkEnv(object):
 
     Returns:
       Nothing.
+
+    Raises:
+      InputException: The comment content is too long.
     """
     if not self._UserCanUsePermInIssue(issue, permissions.EDIT_ISSUE):
       # We're editing the issue description. Only users with EditIssue

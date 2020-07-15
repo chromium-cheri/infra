@@ -42,6 +42,7 @@ from proto import tracker_pb2
 from services import caches
 from services import tracker_fulltext
 from tracker import tracker_bizobj
+from tracker import tracker_constants
 from tracker import tracker_helpers
 
 # TODO(jojwang): monorail:4693, remove this after all 'stable-full'
@@ -670,6 +671,7 @@ class IssueService(object):
       attachments=None,
       index_now=False,
       importer_id=None):
+    # type: (...) -> (proto.tracker_pb2.Issue, proto.tracker_pb2.IssueComment)
     """Create and store a new issue with all the given information.
 
     Args:
@@ -685,6 +687,9 @@ class IssueService(object):
     Returns:
       A tuple (the newly created Issue PB and Comment PB for the
       issue description).
+
+    Raises:
+      InputException: The comment content is too long.
     """
     project_id = issue.project_id
     reporter_id = issue.reporter_id
@@ -1335,8 +1340,16 @@ class IssueService(object):
 
   def UpdateIssueStructure(self, cnxn, config, issue, template, reporter_id,
                             comment_content, commit=True, invalidate=True):
+    # type: (MonorailConnection, proto.tracker_pb2.ProjectIssueConfig,
+    #     proto.tracker_pb2.Issue, proto.tracker_pb2.TemplateDef, int, str,
+    #     Optional[Boolean], Optional[Boolean]) ->
+    #     proto.tracker_pb2.IssueComment
     """Converts the phases and approvals structure of the issue into the
-       structure of the given template."""
+       structure of the given template.
+
+    Raises:
+      InputException: The comment content is too long.
+    """
     # TODO(jojwang): Remove Field defs that belong to any removed approvals.
     approval_defs_by_id = {ad.approval_id: ad for ad in config.approval_defs}
     issue_avs_by_id = {av.approval_id: av for av in issue.approval_values}
@@ -1470,7 +1483,12 @@ class IssueService(object):
       A tuple (amendments, comment_pb) with a list of Amendment PBs that
       describe the set of metadata updates that the user made, and the
       resulting IssueComment (or None if no comment was created).
+
+    Raises:
+      InputException: The comment content is too long.
     """
+    # type: (...) -> (Sequence[proto.tracker_pb2.Amendment],
+    #     proto.tracker_pb2.IssueComment)
     timestamp = timestamp or int(time.time())
     old_effective_owner = tracker_bizobj.GetOwnerId(issue)
     old_effective_status = tracker_bizobj.GetStatus(issue)
@@ -2281,6 +2299,7 @@ class IssueService(object):
       amendments=None, attachments=None, kept_attachments=None, timestamp=None,
       is_spam=False, is_description=False, approval_id=None, commit=True,
       importer_id=None):
+    # type: (...) -> proto.tracker_pb2.IssueComment
     """Create and store a new comment on the specified issue.
 
     Args:
@@ -2308,10 +2327,16 @@ class IssueService(object):
     Returns:
       The new IssueComment protocol buffer.
 
+    Raises:
+      InputException: The comment content is too long.
+
     Note that we assume that the content is safe to echo out
     again. The content may have some markup done during input
     processing.
     """
+    if len(content) > tracker_constants.MAX_COMMENT_CHARS:
+      raise exceptions.InputException('Comment is too long')
+
     if is_description:
       kept_attachments = self.GetAttachmentsByID(cnxn, kept_attachments)
     else:
@@ -2384,7 +2409,16 @@ class IssueService(object):
       self, cnxn, modifier_id, config, issue, approval, approval_delta,
       comment_content=None, is_description=False, attachments=None,
       commit=True, kept_attachments=None):
-    """Update the issue's approval in the database."""
+    # type: (MonorailConnection, int, proto.tracker_pb2.ProjectIssueConfig,
+    #     proto.tracker_pb2.Issue, proto.tracker_pb2.ApprovalValue,
+    #     proto.tracker_pb2.ApprovalDelta, Optional[str], Optional[Boolean],
+    #     Optional[Sequence[proto.tracker_pb2.Attachment]], Optional[Boolean],
+    #     Optional[Sequence[int]]) -> proto.tracker_pb2.IssueComment
+    """Update the issue's approval in the database.
+
+    Raises:
+      InputException: The comment content is too long.
+    """
     amendments = []
 
     # Update status in RAM and DB and create status amendment.

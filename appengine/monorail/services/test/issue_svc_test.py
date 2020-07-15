@@ -34,6 +34,7 @@ from services import tracker_fulltext
 from testing import fake
 from testing import testing_helpers
 from tracker import tracker_bizobj
+from tracker import tracker_constants
 
 
 class MockIndex(object):
@@ -2160,6 +2161,16 @@ class IssueServiceTest(unittest.TestCase):
     self.mox.VerifyAll()
     self.assertEqual('content', comment.content)
     self.assertTrue(comment.is_spam)
+
+  def testCreateIssueComment_TooMuchContent(self):
+    issue_1, _issue_2 = self.SetUpGetIssues()
+    self.services.issue.issue_id_2lc.CacheItem((789, 1), 78901)
+    self.SetUpInsertComment(7890101, approval_id=24)
+    content = '   ' + 'c' * tracker_constants.MAX_COMMENT_CHARS + '  '
+    with self.assertRaisesRegexp(exceptions.InputException,
+                                 'Comment is too long'):
+      self.services.issue.CreateIssueComment(
+          self.cnxn, issue_1, 111, content, timestamp=self.now, approval_id=24)
 
   def testSoftDeleteComment(self):
     """Deleting a comment with an attachment marks it and updates count."""
