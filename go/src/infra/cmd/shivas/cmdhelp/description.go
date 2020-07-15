@@ -166,6 +166,43 @@ Example drac:
 The protobuf definition of drac is part of
 https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto`
 
+	// RegisterNicLongDesc long description for RegisterNicCmd
+	RegisterNicLongDesc string = `Register a nic by name.
+
+Examples:
+shivas register nic -f nic.json
+Register a nic by reading a JSON file input.
+
+shivas register nic -i
+Register a nic by reading input through interactive mode.`
+
+	// ReregisterNicLongDesc long description for ReregisterNicCmd
+	ReregisterNicLongDesc string = `Reregister/Update a nic by name.
+
+Examples:
+shivas reregister nic -f nic.json
+Reregister/Update a nic by reading a JSON file input.
+
+shivas reregister nic -i
+Reregister/Update a nic by reading input through interactive mode.`
+
+	// NicFileText description for nic file input
+	NicFileText string = `Path to a file containing nic specification in JSON format.
+This file must contain one nic JSON message
+
+Example nic:
+{
+	"name": "nic-23",
+	"macAddress": "00:0d:5d:10:64:8d",
+	"switchInterface": {
+		"switch": "switch-12",
+		"port": 15
+	}
+}
+
+The protobuf definition of nic is part of
+https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto`
+
 	// RegisterMachineLongDesc long description for RegisterMachineCmd
 	RegisterMachineLongDesc string = `Register a machine(ChromeBook, Bare metal server, Macbook.) by name.
 
