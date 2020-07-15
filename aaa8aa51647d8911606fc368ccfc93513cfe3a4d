@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5964994d_faaa7379",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-15T20:23:45Z",
+      "side": 1,
+      "message": "How will getNic() work? \n\n1. Query the machine to which this nic is associated\n2. getNic by \"machine+nic\" name on Nic table.\n\n?\n\nWont this complicate the primary key name?\nIn BQ the primary key will be \"machine+nic\", but through command line the user sees only \"nic\" as the primary key.",
+      "parentUuid": "227c83c2_7cd2d727",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "aaa8aa51647d8911606fc368ccfc93513cfe3a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3334b989_00c5f783",
         "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "aaa8aa51647d8911606fc368ccfc93513cfe3a4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48524d53_afb8cdcd",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-15T20:23:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3334b989_00c5f783",
+      "range": {
+        "startLine": 58,
+        "startChar": 24,
+        "endLine": 58,
+        "endChar": 39
+      },
+      "revId": "aaa8aa51647d8911606fc368ccfc93513cfe3a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "203613b7_eaf78b33",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-15T20:23:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46db830e_78f915c9",
+      "range": {
+        "startLine": 168,
+        "startChar": 1,
+        "endLine": 176,
+        "endChar": 2
+      },
+      "revId": "aaa8aa51647d8911606fc368ccfc93513cfe3a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfcbdeea_36b84dd4",
         "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "aaa8aa51647d8911606fc368ccfc93513cfe3a4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "070c216e_77c3da4f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-15T20:23:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfcbdeea_36b84dd4",
+      "range": {
+        "startLine": 178,
+        "startChar": 4,
+        "endLine": 178,
+        "endChar": 46
+      },
+      "revId": "aaa8aa51647d8911606fc368ccfc93513cfe3a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "62bceac1_50276c76",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-15T20:23:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39a89273_7f1682ea",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 19
+      },
+      "revId": "aaa8aa51647d8911606fc368ccfc93513cfe3a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5709512_adc43c02",
         "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
         "patchSetId": 5
@@ -137,6 +257,30 @@
       "revId": "aaa8aa51647d8911606fc368ccfc93513cfe3a4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9f77138_d8185621",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-15T20:23:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5709512_adc43c02",
+      "range": {
+        "startLine": 188,
+        "startChar": 25,
+        "endLine": 188,
+        "endChar": 44
+      },
+      "revId": "aaa8aa51647d8911606fc368ccfc93513cfe3a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
