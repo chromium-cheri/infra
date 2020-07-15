@@ -93,6 +93,23 @@ Example kvm:
 The protobuf definition of kvm is part of
 https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto`
 
+	// ListKVMLongDesc long description for ListKVMCmd
+	ListKVMLongDesc string = `List all kvms
+
+Examples:
+shivas ls kvm
+Fetches all kvms and prints the output in table format
+
+shivas ls kvm -n 50
+Fetches 50 kvms and prints the output in table format
+
+shivas ls kvm -json
+Fetches all kvms and prints the output in JSON format
+
+shivas ls kvm -n 50 -json
+Fetches 50 kvms and prints the output in JSON format
+`
+
 	// RegisterRPMLongDesc long description for RegisterRPMCmd
 	RegisterRPMLongDesc string = `Register a rpm by name.
 
