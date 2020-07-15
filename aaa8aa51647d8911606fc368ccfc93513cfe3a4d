@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "79448342_f4475850",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-15T21:22:10Z",
+      "side": 1,
+      "message": "drac has a special name, e.g. build116-b4-drac",
+      "parentUuid": "0e9e5285_8016309e",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "aaa8aa51647d8911606fc368ccfc93513cfe3a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3334b989_00c5f783",
         "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
         "patchSetId": 5
