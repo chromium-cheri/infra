@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "19b786b6_6e1410ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-15T06:20:32Z",
+      "side": 1,
+      "message": "no. it would be one command that does both, because we probably don\u0027t want two separate builders that do very related things.",
+      "parentUuid": "39626831_b9cea426",
+      "revId": "cee02c52efcfae56597e13451c860f5a62165a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7329a7e_316954dd",
         "filename": "go/src/infra/tools/dirmd/cli/updater/legacy.go",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "ee10f36c_1b84e0e5",
+        "filename": "go/src/infra/tools/dirmd/cli/updater/legacy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-15T06:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7329a7e_316954dd",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 15
+      },
+      "revId": "cee02c52efcfae56597e13451c860f5a62165a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34ed4c17_f485ea7e",
         "filename": "go/src/infra/tools/dirmd/cli/updater/legacy_test.go",
         "patchSetId": 4
@@ -62,6 +104,30 @@
       "revId": "cee02c52efcfae56597e13451c860f5a62165a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a93ccb4f_de65a335",
+        "filename": "go/src/infra/tools/dirmd/cli/updater/legacy_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-15T06:20:32Z",
+      "side": 1,
+      "message": "yes. That\u0027s the correct escaping of \"\u003e\" in JSON, unlike what Python does",
+      "parentUuid": "34ed4c17_f485ea7e",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 50
+      },
+      "revId": "cee02c52efcfae56597e13451c860f5a62165a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
