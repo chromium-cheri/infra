@@ -183,6 +183,30 @@
       "revId": "01b4e7a8f2bb3229a157e34746fb812a72cc18bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55623aff_9b362ac1",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-15T17:04:27Z",
+      "side": 1,
+      "message": "So the problem is that os.pathsep is incorrect in GenTests; If anyone runs the recipe train on a windows machine, they\u0027ll get tons of errors because the slashes will be \u0027\\\\\u0027.\n\nUnfortunately, due to the way simulations work, the separator isn\u0027t available in GenTests; it\u0027s only available within the running (simulated) recipe.\n\nI looked at making a helper to generate a (fake) BasePath which produces relative paths within the running recipe... however this won\u0027t help you because you\u0027re trying to simulate a raw string output :(.\n\nI think your two best choice is to hard-code this in GenTests using \u0027/\u0027.join(...) or \u0027\\\\\u0027.join(...) for the *nix/windows tests, respectively :(.",
+      "parentUuid": "7ca56a03_84525cd7",
+      "range": {
+        "startLine": 166,
+        "startChar": 9,
+        "endLine": 166,
+        "endChar": 11
+      },
+      "revId": "01b4e7a8f2bb3229a157e34746fb812a72cc18bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
