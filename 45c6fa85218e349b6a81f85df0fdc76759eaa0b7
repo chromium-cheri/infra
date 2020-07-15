@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b386b529_d4a7e4bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-15T07:59:55Z",
+      "side": 1,
+      "message": "PTAL. This code uploaded https://storage.cloud.google.com/staging.nodir-test.appspot.com/component_map_subdirs.json \nand gs://staging.nodir-test.appspot.com/component_map_subdirs.json",
+      "revId": "45c6fa85218e349b6a81f85df0fdc76759eaa0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
