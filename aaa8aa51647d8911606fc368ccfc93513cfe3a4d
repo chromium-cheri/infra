@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "42af21e2_6d945b85",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-15T20:29:40Z",
+      "side": 1,
+      "message": "nic name in crimson is eth0, eth1, sth like this. I guess users will never query nic by this name. They have to specify a machine (or mac_address) so that they can query the nic, but purely by name I think it\u0027s impossible..",
+      "parentUuid": "5964994d_faaa7379",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "aaa8aa51647d8911606fc368ccfc93513cfe3a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3334b989_00c5f783",
         "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
         "patchSetId": 5
