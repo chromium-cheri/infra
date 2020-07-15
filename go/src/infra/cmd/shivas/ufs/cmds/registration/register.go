@@ -8,6 +8,7 @@ import (
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/cli"
 
+	"infra/cmd/shivas/ufs/subcmds/drac"
 	"infra/cmd/shivas/ufs/subcmds/kvm"
 	"infra/cmd/shivas/ufs/subcmds/machine"
 	"infra/cmd/shivas/ufs/subcmds/rpm"
@@ -44,9 +45,10 @@ func (c registerApp) GetCommands() []*subcommands.Command {
 	return []*subcommands.Command{
 		subcommands.CmdHelp,
 		machine.RegisterMachineCmd,
-		switches.RegisterSwitchCmd,
 		kvm.RegisterKVMCmd,
 		rpm.RegisterRPMCmd,
+		switches.RegisterSwitchCmd,
+		drac.RegisterDracCmd,
 	}
 }
 
