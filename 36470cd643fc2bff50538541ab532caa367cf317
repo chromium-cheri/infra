@@ -16,6 +16,52 @@
       "revId": "36470cd643fc2bff50538541ab532caa367cf317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7eae3b69_259da15b",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_update.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-15T18:31:26Z",
+      "side": 1,
+      "message": "nit: We don\u0027t need to do this if only -out-dir is present.",
+      "range": {
+        "startLine": 55,
+        "startChar": 15,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "36470cd643fc2bff50538541ab532caa367cf317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "047b3760_b0b8e31a",
+        "filename": "go/src/infra/tools/dirmd/cli/updater/updater.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-15T18:31:26Z",
+      "side": 1,
+      "message": "question: `if contents, err :\u003d protojson.Marshal(...); err !\u003d nil {...}` doesn\u0027t work?",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 15
+      },
+      "revId": "36470cd643fc2bff50538541ab532caa367cf317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
