@@ -9,46 +9,197 @@ import (
 	"fmt"
 	"strings"
 
+	"go.chromium.org/gae/service/datastore"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	fleet "infra/unifiedfleet/api/v1/proto"
-	fleetds "infra/unifiedfleet/app/model/datastore"
+	ufspb "infra/unifiedfleet/api/v1/proto"
+	ufsds "infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/registration"
+	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // CreateNic creates a new nic in datastore.
 //
 // Checks if the resources referenced by the Nic input already exists
 // in the system before creating a new Nic
-func CreateNic(ctx context.Context, nic *fleet.Nic) (*fleet.Nic, error) {
-	err := validateNic(ctx, nic)
-	if err != nil {
+func CreateNic(ctx context.Context, nic *ufspb.Nic, machineName string) (*ufspb.Nic, error) {
+	f := func(ctx context.Context) error {
+		// 1. Check if Nic already exists
+		entity := &registration.NicEntity{
+			ID: nic.Name,
+		}
+		existsResults, err := datastore.Exists(ctx, entity)
+		if err == nil {
+			if existsResults.All() {
+				errorMsg := fmt.Sprintf("Nic %s already exists in the system.\n", nic.Name)
+				return status.Errorf(codes.AlreadyExists, errorMsg)
+			}
+		} else {
+			logging.Errorf(ctx, "Failed to check existence: %s", err)
+			return status.Errorf(codes.Internal, ufsds.InternalError)
+		}
+
+		// 2. Validate if given switch exists in the system
+		err = validateNic(ctx, nic)
+		if err != nil {
+			return err
+		}
+
+		// 3. Update the machine with new nic information
+		err = addNicToMachine(ctx, machineName, nic.Name)
+		if err != nil {
+			return err
+		}
+
+		// 4. Create a nic entry
+		_, err = registration.BatchUpdateNics(ctx, []*ufspb.Nic{nic})
+		if err != nil {
+			return errors.Annotate(err, "Unable to create nic %s", nic.Name).Err()
+		}
+		return nil
+	}
+
+	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
+		logging.Errorf(ctx, "Failed to create entity in datastore: %s", err)
 		return nil, err
 	}
-	return registration.CreateNic(ctx, nic)
+	return nic, nil
 }
 
 // UpdateNic updates nic in datastore.
 //
 // Checks if the resources referenced by the Nic input already exists
 // in the system before updating a Nic
-func UpdateNic(ctx context.Context, nic *fleet.Nic) (*fleet.Nic, error) {
-	err := validateNic(ctx, nic)
-	if err != nil {
+func UpdateNic(ctx context.Context, nic *ufspb.Nic, machineName string) (*ufspb.Nic, error) {
+	f := func(ctx context.Context) error {
+		// 1. Check if nic is not found
+		entity := &registration.NicEntity{
+			ID: nic.Name,
+		}
+		existsResults, err := datastore.Exists(ctx, entity)
+		if err == nil {
+			if !existsResults.All() {
+				errorMsg := fmt.Sprintf("Nic %s does not exist in the system.\n", nic.Name)
+				return status.Errorf(codes.NotFound, errorMsg)
+			}
+		} else {
+			logging.Errorf(ctx, "Failed to check existence: %s", err)
+			return status.Errorf(codes.Internal, ufsds.InternalError)
+		}
+
+		// 2. Validate if given switch exists in the system
+		err = validateNic(ctx, nic)
+		if err != nil {
+			return err
+		}
+
+		// 3. Get the old machine associated with nic
+		oldMachine, err := getMachineForNic(ctx, nic.Name)
+		if err != nil {
+			return err
+		}
+
+		// User is trying to associate this nic with a different machine.
+		if !strings.EqualFold(oldMachine.Name, machineName) {
+			// 4. Remove the association between old Machine and this nic.
+			err := removeNicFromMachines(ctx, []*ufspb.Machine{oldMachine}, nic.Name)
+			if err != nil {
+				return err
+			}
+
+			// 5. validate and update the machine with new nic information
+			err = addNicToMachine(ctx, machineName, nic.Name)
+			if err != nil {
+				return err
+			}
+		}
+
+		// 6. Update nic entry
+		_, err = registration.BatchUpdateNics(ctx, []*ufspb.Nic{nic})
+		if err != nil {
+			return errors.Annotate(err, "Unable to create nic %s", nic.Name).Err()
+		}
+		return nil
+	}
+
+	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
+		logging.Errorf(ctx, "Failed to create entity in datastore: %s", err)
 		return nil, err
 	}
-	return registration.UpdateNic(ctx, nic)
+	return nic, nil
+}
+
+// getMachineForNic return machine associated with the nic.
+func getMachineForNic(ctx context.Context, id string) (*ufspb.Machine, error) {
+	machines, err := registration.QueryMachineByPropertyName(ctx, "nic_ids", id, false)
+	if err != nil {
+		return nil, errors.Annotate(err, "Unable to query machine for nic %s", id).Err()
+	}
+	if machines == nil || len(machines) == 0 {
+		errorMsg := fmt.Sprintf("No machine associated with the nic %s. Data discrepancy error.\n", id)
+		return nil, status.Errorf(codes.Internal, errorMsg)
+	}
+	if len(machines) > 1 {
+		errorMsg := fmt.Sprintf("More than one machine associated the nic %s. Data discrepancy error.\n", id)
+		return nil, status.Errorf(codes.Internal, errorMsg)
+	}
+	return machines[0], nil
+}
+
+// removeNicFromMachines removes the nic info from machines and updates the machines in datastore.
+func removeNicFromMachines(ctx context.Context, machines []*ufspb.Machine, id string) error {
+	for _, machine := range machines {
+		nics := machine.GetChromeBrowserMachine().GetNics()
+		nics = ufsUtil.RemoveStringEntry(nics, id)
+		machine.GetChromeBrowserMachine().Nics = nics
+	}
+	_, err := registration.BatchUpdateMachines(ctx, machines)
+	if err != nil {
+		return errors.Annotate(err, "Unable to remove nic information %s from machine", id).Err()
+	}
+	return nil
+}
+
+// addNicToMachine adds the nic info to the machine and updates the machine in datastore.
+func addNicToMachine(ctx context.Context, machineName, nicName string) error {
+	machine, err := registration.GetMachine(ctx, machineName)
+	if err != nil {
+		return errors.Annotate(err, "Unable to get machine %s for nic %s", machineName, nicName).Err()
+	}
+	if machine == nil {
+		errorMsg := fmt.Sprintf("Machine %s does not exist in the system. "+
+			"Please register the machine or give a valid machine name.", machineName)
+		return status.Errorf(codes.FailedPrecondition, errorMsg)
+	}
+	// Update machine with nic info only for browser machine
+	if machine.GetChromeBrowserMachine() != nil {
+		var nics []string
+		if machine.GetChromeBrowserMachine().GetNics() != nil {
+			nics = machine.GetChromeBrowserMachine().GetNics()
+			nics = append(nics, nicName)
+		} else {
+			nics = []string{nicName}
+		}
+		machine.GetChromeBrowserMachine().Nics = nics
+
+		_, err := registration.BatchUpdateMachines(ctx, []*ufspb.Machine{machine})
+		if err != nil {
+			return errors.Annotate(err, "Unable to update machine %s with nic %s information", machineName, nicName).Err()
+		}
+	}
+	return nil
 }
 
 // GetNic returns nic for the given id from datastore.
-func GetNic(ctx context.Context, id string) (*fleet.Nic, error) {
+func GetNic(ctx context.Context, id string) (*ufspb.Nic, error) {
 	return registration.GetNic(ctx, id)
 }
 
 // ListNics lists the nics
-func ListNics(ctx context.Context, pageSize int32, pageToken string) ([]*fleet.Nic, string, error) {
+func ListNics(ctx context.Context, pageSize int32, pageToken string) ([]*ufspb.Nic, string, error) {
 	return registration.ListNics(ctx, pageSize, pageToken)
 }
 
@@ -66,7 +217,7 @@ func DeleteNic(ctx context.Context, id string) error {
 }
 
 // ImportNics creates or updates a batch of nics in datastore
-func ImportNics(ctx context.Context, nics []*fleet.Nic) (*fleetds.OpResults, error) {
+func ImportNics(ctx context.Context, nics []*ufspb.Nic) (*ufsds.OpResults, error) {
 	return registration.ImportNics(ctx, nics)
 }
 
@@ -80,7 +231,7 @@ func ImportNics(ctx context.Context, nics []*fleet.Nic) (*fleetds.OpResults, err
 // Deletes the old Nic.
 // Creates the new Nic.
 // This will preserve data integrity in the system.
-func ReplaceNic(ctx context.Context, oldNic *fleet.Nic, newNic *fleet.Nic) (*fleet.Nic, error) {
+func ReplaceNic(ctx context.Context, oldNic *ufspb.Nic, newNic *ufspb.Nic) (*ufspb.Nic, error) {
 	// TODO(eshwarn) : implement replace after user testing the tool
 	return nil, nil
 }
@@ -90,7 +241,7 @@ func ReplaceNic(ctx context.Context, oldNic *fleet.Nic, newNic *fleet.Nic) (*fle
 // Checks if the resources referenced by the given Nic input already exists
 // in the system. Returns an error if any resource referenced by the Nic input
 // does not exist in the system.
-func validateNic(ctx context.Context, nic *fleet.Nic) error {
+func validateNic(ctx context.Context, nic *ufspb.Nic) error {
 	var resources []*Resource
 	var errorMsg strings.Builder
 	errorMsg.WriteString(fmt.Sprintf("Cannot create Nic %s:\n", nic.Name))
@@ -115,7 +266,7 @@ func validateDeleteNic(ctx context.Context, id string) error {
 	if len(machines) > 0 {
 		var errorMsg strings.Builder
 		errorMsg.WriteString(fmt.Sprintf("Nic %s cannot be deleted because there are other resources which are referring this Nic.", id))
-		errorMsg.WriteString(fmt.Sprintf("\nMachines referring the Nic:\n"))
+		errorMsg.WriteString(fmt.Sprintf("\nMachine referring the Nic:\n"))
 		for _, machine := range machines {
 			errorMsg.WriteString(machine.Name + ", ")
 		}
