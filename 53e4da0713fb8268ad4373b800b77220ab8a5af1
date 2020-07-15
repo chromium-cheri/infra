@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "623879ba_05572274",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-07-15T02:25:52Z",
+      "side": 1,
+      "message": "High level question: have you considered a different approach, for example run a separate cron job to export disabled tests in datastore to bigquery?",
+      "revId": "53e4da0713fb8268ad4373b800b77220ab8a5af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ab8df3f_0ec3eec4",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-07-15T02:25:52Z",
+      "side": 1,
+      "message": "remove? Or log it after the for loop?",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "53e4da0713fb8268ad4373b800b77220ab8a5af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
