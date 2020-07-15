@@ -11,8 +11,8 @@ import (
 	"github.com/golang/mock/gomock"
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/appengine/gaetesting"
-	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/common/logging/gologger"
+	//"go.chromium.org/luci/common/logging"
+	//"go.chromium.org/luci/common/logging/gologger"
 	luciconfig "go.chromium.org/luci/config"
 	"go.chromium.org/luci/machine-db/api/common/v1"
 	crimson "go.chromium.org/luci/machine-db/api/crimson/v1"
@@ -49,8 +49,8 @@ func newTestFixtureWithContext(ctx context.Context, t *testing.T) (testFixture, 
 
 func testingContext() context.Context {
 	c := gaetesting.TestingContextWithAppID("dev~infra-unified-fleet-system")
-	c = gologger.StdConfig.Use(c)
-	c = logging.SetLevel(c, logging.Debug)
+	//c = gologger.StdConfig.Use(c)
+	//c = logging.SetLevel(c, logging.Debug)
 	c = config.Use(c, &config.Config{
 		CrosNetworkConfig: &config.OSNetworkConfig{
 			GitilesHost: "test_gitiles",
