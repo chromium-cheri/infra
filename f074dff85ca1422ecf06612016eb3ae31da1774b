@@ -16,6 +16,63 @@
       "revId": "f074dff85ca1422ecf06612016eb3ae31da1774b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb5674a2_841f7743",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-15T17:34:13Z",
+      "side": 1,
+      "message": "two comments to consider",
+      "revId": "f074dff85ca1422ecf06612016eb3ae31da1774b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ebbd89f_ed184339",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-15T17:34:13Z",
+      "side": 1,
+      "message": "I don\u0027t agree with going too out of our way to make these small improvements, but in cases where it\u0027s easy to do, I would lean towards doing it.\n\nThe LookupProjectIDs and GetProjectConfig calls done in the for loops could be done just once right before the loop.\nBest case scenario everything would be found in cache and it wouldn\u0027t matter, but worst case some things can\u0027t be found in cache or things invalidated between each loop and we have to make calls to the DB many times.\n\nWe\u0027re also creating a dictionary each time in 731, which may result in creating more components_by_project_id dicts than there are projects. So we could also be organizing that info outside of the loop.\n\n```\nconfigs_by_pid \u003d GetProjectConfigs(project_ids)\ncomp_by_pid \u003d {}\nfor config, pid in configs_by_pid.items():\n  comp_by_pid[pid] \u003d [comp.component_id for comp in configs.component_defs]\n```",
+      "revId": "f074dff85ca1422ecf06612016eb3ae31da1774b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "966a80fe_eb3ed233",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-15T17:34:13Z",
+      "side": 1,
+      "message": "I think we could also do this:\n```\nif not any(cd.component_id \u003d\u003d component_id for cd in config.component_defs):\n  err_agg.AddErrorMessage(\u0027Component not found: %d.\u0027 % component_id)\n```",
+      "range": {
+        "startLine": 732,
+        "startChar": 8,
+        "endLine": 736,
+        "endChar": 74
+      },
+      "revId": "f074dff85ca1422ecf06612016eb3ae31da1774b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
