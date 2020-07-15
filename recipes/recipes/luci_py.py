@@ -2,6 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import os
+
 DEPS = [
     'infra_checkout',
     'depot_tools/bot_update',
@@ -171,26 +173,21 @@ def GenTests(api):
       )
   )
 
-  yield (api.test('try') + api.buildbucket.try_build(
-      'infra',
-      'try',
-      'Luci-py Linux',
-      git_repo='https://chromium.googlesource.com/infra/luci/luci-py',
-  ) + api.step_data(
-      'check changes.get change list on appengine/swarming',
-      api.raw_io.stream_output(
-          '\n'.join([
-              'appengine/swarming/foo.py',
-              'appengine/swarming/ui2/bar.js',
-          ]),
-          stream='stdout'),
-  ) + api.step_data(
-      'check changes.get change list on appengine/swarming/ui2',
-      api.raw_io.stream_output(
-          '\n'.join([
-              'appengine/swarming/ui2/bar.js',
-          ]), stream='stdout'),
-  ))
+  def _step_data_changed_files(directory, files):
+    return api.step_data(
+        'check changes.get change list on %s' % directory,
+        api.raw_io.stream_output('\n'.join(
+            [os.path.join(directory, f) for f in files])),
+        stream='stdout')
+
+  yield (
+      api.test('try') + api.buildbucket.try_build(
+          'infra',
+          'try',
+          'Luci-py Linux',
+          git_repo='https://chromium.googlesource.com/infra/luci/luci-py') +
+      _step_data_changed_files('appengine/swarming', ['foo.py', 'ui2/bar.js']) +
+      _step_data_changed_files('appengine/swarming/ui2', ['bar.js']))
 
   yield (api.test('try-mac') + api.platform.name('mac') +
          api.buildbucket.try_build(
@@ -214,11 +211,6 @@ def GenTests(api):
       'infra',
       'try',
       'Luci-py Presubmit',
-      git_repo='https://chromium.googlesource.com/infra/luci/luci-py',
-  ) + api.step_data(
-      'check changes.get change list on appengine/swarming/ui2',
-      api.raw_io.stream_output(
-          '\n'.join([
-              'appengine/swarming/ui2/bar.js',
-          ]), stream='stdout'),
-  ) + api.step_data('swarming-ui.git diff', retcode=1))
+      git_repo='https://chromium.googlesource.com/infra/luci/luci-py') +
+         _step_data_changed_files('appengine/swarming/ui2', ['bar.js']) +
+         api.step_data('swarming-ui.git diff', retcode=1))
