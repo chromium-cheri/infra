@@ -87,6 +87,30 @@
       "revId": "01b4e7a8f2bb3229a157e34746fb812a72cc18bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ef8ca9d_33cc89d8",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-15T08:16:23Z",
+      "side": 1,
+      "message": "Thank you for your confirmation.\n\n\u003e `api.path[\u0027cache\u0027].join(\u0027infra_gclient_with_go\u0027, \u0027infra\u0027, \u0027luci\u0027, \u0027appengine\u0027, \u0027swarming\u0027, \u0027ui2\u0027)` or something like that. The object returned by `api.path[..]` behaves the same way in the tests as it does in RunSteps.\n\nI see. Thanks.\nBy the way, the test needs relative paths since they are used at line 181 to mock step data of \"git diff --name-only\".\nDoes it still need to use the path module?\n\n\u003e You can wrap the result of `join` with `str(...)` to get a string, if that\u0027s the expected type.\n\nI got NotImplementedError. the Path doesn\u0027t implement __str__?\nhttps://source.chromium.org/chromium/infra/infra/+/master:recipes-py/recipe_engine/config_types.py;l\u003d141?q\u003df:recipe_engine%2Fconfig\u0026ss\u003dchromium\u0026originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F",
+      "parentUuid": "8a07dc5e_0ade3f85",
+      "range": {
+        "startLine": 166,
+        "startChar": 9,
+        "endLine": 166,
+        "endChar": 11
+      },
+      "revId": "01b4e7a8f2bb3229a157e34746fb812a72cc18bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
