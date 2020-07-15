@@ -104,6 +104,30 @@
       "revId": "ac1e86d57c549d6e5f488ddd42f4df4f6faacf6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec0feeb4_38bf8b52",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-15T04:28:49Z",
+      "side": 1,
+      "message": "RecipeTestAPI has different APIs like \u0027step_data()\u0027, \u0027test()\u0027.\nIIUC, it\u0027s a different thing from RecipeApi.",
+      "parentUuid": "205f9bd0_4610ee50",
+      "range": {
+        "startLine": 182,
+        "startChar": 21,
+        "endLine": 182,
+        "endChar": 25
+      },
+      "revId": "ac1e86d57c549d6e5f488ddd42f4df4f6faacf6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
