@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "62ce4db7_c1b3b8e1",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_update.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-15T18:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eae3b69_259da15b",
+      "range": {
+        "startLine": 55,
+        "startChar": 15,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "36470cd643fc2bff50538541ab532caa367cf317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "047b3760_b0b8e31a",
         "filename": "go/src/infra/tools/dirmd/cli/updater/updater.go",
         "patchSetId": 8
@@ -62,6 +86,30 @@
       "revId": "36470cd643fc2bff50538541ab532caa367cf317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5719d54c_1d603528",
+        "filename": "go/src/infra/tools/dirmd/cli/updater/updater.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-15T18:40:05Z",
+      "side": 1,
+      "message": "no, because it would redefine (shadow) the \u0027contents\u0027 variable defined above",
+      "parentUuid": "047b3760_b0b8e31a",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 15
+      },
+      "revId": "36470cd643fc2bff50538541ab532caa367cf317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
