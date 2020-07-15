@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "28ac0570_502fdbac",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-15T19:21:39Z",
+      "side": 1,
+      "message": "Sure I can do that.\nFYI, in the current implementation we save one or two loops through requested component_resource_names and request project_name for config.\nThe pasted sketch iterates an additional loop to get projects, and another additional loop to get configs.",
+      "parentUuid": "2fafbd3a_37d84949",
+      "revId": "f074dff85ca1422ecf06612016eb3ae31da1774b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "966a80fe_eb3ed233",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 2
