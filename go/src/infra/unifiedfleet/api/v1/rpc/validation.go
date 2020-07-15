@@ -532,6 +532,9 @@ func (r *CreateDracRequest) Validate() error {
 	if !IDRegex.MatchString(id) {
 		return status.Errorf(codes.InvalidArgument, InvalidCharacters)
 	}
+	if r.Machine == "" {
+		return status.Errorf(codes.InvalidArgument, EmptyMachineName)
+	}
 	return nil
 }
 
@@ -539,6 +542,9 @@ func (r *CreateDracRequest) Validate() error {
 func (r *UpdateDracRequest) Validate() error {
 	if r.Drac == nil {
 		return status.Errorf(codes.InvalidArgument, NilEntity)
+	}
+	if r.Machine == "" {
+		return status.Errorf(codes.InvalidArgument, EmptyMachineName)
 	}
 	return validateResourceName(dracRegex, DracNameFormat, r.Drac.GetName())
 }
