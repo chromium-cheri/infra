@@ -87,6 +87,46 @@
       "revId": "5346668e17d56a0e99cf6681cceaf4a6d26722fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7557b3e_35065f99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-15T19:17:09Z",
+      "side": 1,
+      "message": "Belated review. One comment about attachment file names but otherwise LGTM",
+      "revId": "5346668e17d56a0e99cf6681cceaf4a6d26722fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8a6dd65_8ab4aa06",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-15T19:17:09Z",
+      "side": 1,
+      "message": "Does it make sense to use file names for reference attachments or should we consider using IDs/resource names for attachments as well? \n\nHere are some thoughts:\n\n- Someone could upload two attachments with the same file name. \n- I think the old API/EZT page used IDs for attachments if I remember correctly? \n- Attachment names could theoretically include weird characters (ie: non-ASCII), different cases, etc, which might cause problems for identifying files by name.",
+      "range": {
+        "startLine": 211,
+        "startChar": 5,
+        "endLine": 211,
+        "endChar": 15
+      },
+      "revId": "5346668e17d56a0e99cf6681cceaf4a6d26722fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
