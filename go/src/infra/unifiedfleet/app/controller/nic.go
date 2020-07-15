@@ -43,7 +43,7 @@ func CreateNic(ctx context.Context, nic *ufspb.Nic, machineName string) (*ufspb.
 		}
 
 		// 2. Validate if given switch exists in the system
-		err = validateNic(ctx, nic)
+		err = ValidateNic(ctx, nic)
 		if err != nil {
 			return err
 		}
@@ -91,7 +91,7 @@ func UpdateNic(ctx context.Context, nic *ufspb.Nic, machineName string) (*ufspb.
 		}
 
 		// 2. Validate if given switch exists in the system
-		err = validateNic(ctx, nic)
+		err = ValidateNic(ctx, nic)
 		if err != nil {
 			return err
 		}
@@ -266,12 +266,12 @@ func ReplaceNic(ctx context.Context, oldNic *ufspb.Nic, newNic *ufspb.Nic) (*ufs
 	return nil, nil
 }
 
-// validateNic validates if a nic can be created/updated in the datastore.
+// ValidateNic validates if a nic can be created/updated in the datastore.
 //
 // Checks if the resources referenced by the given Nic input already exists
 // in the system. Returns an error if any resource referenced by the Nic input
 // does not exist in the system.
-func validateNic(ctx context.Context, nic *ufspb.Nic) error {
+func ValidateNic(ctx context.Context, nic *ufspb.Nic) error {
 	var resources []*Resource
 	var errorMsg strings.Builder
 	errorMsg.WriteString(fmt.Sprintf("Cannot create Nic %s:\n", nic.Name))
