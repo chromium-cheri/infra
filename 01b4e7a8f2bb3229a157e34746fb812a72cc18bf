@@ -159,6 +159,30 @@
       "revId": "01b4e7a8f2bb3229a157e34746fb812a72cc18bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ca56a03_84525cd7",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-15T08:43:41Z",
+      "side": 1,
+      "message": "\u003e\u003e `api.path[\u0027cache\u0027].join(\u0027infra_gclient_with_go\u0027, \u0027infra\u0027, \u0027luci\u0027, \u0027appengine\u0027, \u0027swarming\u0027, \u0027ui2\u0027)` or something like that. The object returned by `api.path[..]` behaves the same way in the tests as it does in RunSteps.\n\n\u003e I see. Thanks.\n\u003e By the way, the test needs relative paths since they are used at line 181 to mock step data of \"git diff --name-only\".\nDoes it still need to use the path module?\n\nI think I should use recipe_engine.config_types.Path directly to generate relative paths? like\n\nfrom recipe_engine.config_types import Path, BasePath\npath \u003d Path(BasePath(), (\u0027appengine\u0027, \u0027swarming\u0027))\npath.join(\u0027ui2\u0027)\n...\n\nBut, note that Path doesn\u0027t implement __str__(). \nIs it ok to implement __str__() using os.path.join()? like\n\ndef __str__(self):\n  return os.path.join(*self.pieces)",
+      "parentUuid": "9fa22784_b3a7732f",
+      "range": {
+        "startLine": 166,
+        "startChar": 9,
+        "endLine": 166,
+        "endChar": 11
+      },
+      "revId": "01b4e7a8f2bb3229a157e34746fb812a72cc18bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
