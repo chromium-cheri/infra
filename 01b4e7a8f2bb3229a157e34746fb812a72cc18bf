@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "824445cf_908d7ade",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-15T08:03:55Z",
+      "side": 1,
+      "message": "Sorry for the late reply on this; hopefully this helps",
+      "revId": "01b4e7a8f2bb3229a157e34746fb812a72cc18bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a07dc5e_0ade3f85",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-15T08:03:55Z",
+      "side": 1,
+      "message": "Do not do this, instead use api.path[basename].join(sub, tokens)\n\nI think in this case it would be `api.path[\u0027cache\u0027].join(\u0027infra_gclient_with_go\u0027, \u0027infra\u0027, \u0027luci\u0027, \u0027appengine\u0027, \u0027swarming\u0027, \u0027ui2\u0027)` or something like that. The object returned by `api.path[..]` behaves the same way in the tests as it does in RunSteps.\n\nYou can wrap the result of `join` with `str(...)` to get a string, if that\u0027s the expected type.",
+      "range": {
+        "startLine": 166,
+        "startChar": 9,
+        "endLine": 166,
+        "endChar": 11
+      },
+      "revId": "01b4e7a8f2bb3229a157e34746fb812a72cc18bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
