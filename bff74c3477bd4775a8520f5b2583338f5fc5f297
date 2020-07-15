@@ -22,6 +22,30 @@
       "revId": "bff74c3477bd4775a8520f5b2583338f5fc5f297",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ba21e3e_99e1775f",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-15T02:16:57Z",
+      "side": 1,
+      "message": "I copied it from the above lines 181-186.\nI will refactor it in next CL.",
+      "parentUuid": "e7d87eeb_b4ba69dd",
+      "range": {
+        "startLine": 191,
+        "startChar": 14,
+        "endLine": 191,
+        "endChar": 46
+      },
+      "revId": "bff74c3477bd4775a8520f5b2583338f5fc5f297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
