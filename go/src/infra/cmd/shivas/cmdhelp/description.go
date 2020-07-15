@@ -58,6 +58,168 @@ Example switch:
 The protobuf definition of switch is part of
 https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto#71`
 
+	// RegisterKVMLongDesc long description for RegisterKVMCmd
+	RegisterKVMLongDesc string = `Register a kvm by name.
+
+Examples:
+shivas register kvm -f kvm.json
+Register a kvm by reading a JSON file input.
+
+shivas register kvm -i
+Register a kvm by reading input through interactive mode.`
+
+	// ReregisterKVMLongDesc long description for ReregisterKVMCmd
+	ReregisterKVMLongDesc string = `Reregister/Update a kvm by name.
+
+Examples:
+shivas reregister kvm -f kvm.json
+Reregister/Update a kvm by reading a JSON file input.
+
+shivas reregister kvm -i
+Reregister/Update a kvm by reading input through interactive mode.`
+
+	// KVMFileText description for kvm file input
+	KVMFileText string = `Path to a file containing kvm specification in JSON format.
+This file must contain one kvm JSON message
+
+Example kvm:
+{
+	"name": "kvm-23",
+	"macAddress": "00:0d:5d:10:64:8d",
+	"chromePlatform": "Gigabyte R181-T92",
+	"capacityPort": 48
+}
+
+The protobuf definition of kvm is part of
+https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto`
+
+	// ListKVMLongDesc long description for ListKVMCmd
+	ListKVMLongDesc string = `List all kvms
+
+Examples:
+shivas ls kvm
+Fetches all kvms and prints the output in table format
+
+shivas ls kvm -n 50
+Fetches 50 kvms and prints the output in table format
+
+shivas ls kvm -json
+Fetches all kvms and prints the output in JSON format
+
+shivas ls kvm -n 50 -json
+Fetches 50 kvms and prints the output in JSON format
+`
+
+	// RegisterRPMLongDesc long description for RegisterRPMCmd
+	RegisterRPMLongDesc string = `Register a rpm by name.
+
+Examples:
+shivas register rpm -f rpm.json
+Register a rpm by reading a JSON file input.
+
+shivas register rpm -i
+Register a rpm by reading input through interactive mode.`
+
+	// ReregisterRPMLongDesc long description for ReregisterRPMCmd
+	ReregisterRPMLongDesc string = `Reregister/Update a rpm by name.
+
+Examples:
+shivas reregister rpm -f rpm.json
+Reregister/Update a rpm by reading a JSON file input.
+
+shivas reregister rpm -i
+Reregister/Update a rpm by reading input through interactive mode.`
+
+	// RPMFileText description for rpm file input
+	RPMFileText string = `Path to a file containing rpm specification in JSON format.
+This file must contain one rpm JSON message
+
+Example rpm:
+{
+	"name": "rpm-23",
+	"macAddress": "00:0d:5d:10:64:8d",
+	"capacityPort": 48
+}
+
+The protobuf definition of rpm is part of
+https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto`
+
+	// RegisterDracLongDesc long description for RegisterDracCmd
+	RegisterDracLongDesc string = `Register a drac by name.
+
+Examples:
+shivas register drac -f drac.json
+Register a drac by reading a JSON file input.
+
+shivas register drac -i
+Register a drac by reading input through interactive mode.`
+
+	// ReregisterDracLongDesc long description for ReregisterDracCmd
+	ReregisterDracLongDesc string = `Reregister/Update a drac by name.
+
+Examples:
+shivas reregister drac -f drac.json
+Reregister/Update a drac by reading a JSON file input.
+
+shivas reregister drac -i
+Reregister/Update a drac by reading input through interactive mode.`
+
+	// DracFileText description for drac file input
+	DracFileText string = `Path to a file containing drac specification in JSON format.
+This file must contain one drac JSON message
+
+Example drac:
+{
+	"name": "drac-23",
+	"displayName": "Cisco Drac",
+	"macAddress": "00:0d:5d:10:64:8d",
+	"switchInterface": {
+		"switch": "switch-12",
+		"port": 15
+	},
+	"password": "WelcomeDrac***"
+}
+
+The protobuf definition of drac is part of
+https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto`
+
+	// RegisterNicLongDesc long description for RegisterNicCmd
+	RegisterNicLongDesc string = `Register a nic by name.
+
+Examples:
+shivas register nic -f nic.json
+Register a nic by reading a JSON file input.
+
+shivas register nic -i
+Register a nic by reading input through interactive mode.`
+
+	// ReregisterNicLongDesc long description for ReregisterNicCmd
+	ReregisterNicLongDesc string = `Reregister/Update a nic by name.
+
+Examples:
+shivas reregister nic -f nic.json
+Reregister/Update a nic by reading a JSON file input.
+
+shivas reregister nic -i
+Reregister/Update a nic by reading input through interactive mode.`
+
+	// NicFileText description for nic file input
+	NicFileText string = `Path to a file containing nic specification in JSON format.
+This file must contain one nic JSON message
+
+Example nic:
+{
+	"name": "nic-23",
+	"macAddress": "00:0d:5d:10:64:8d",
+	"switchInterface": {
+		"switch": "switch-12",
+		"port": 15
+	}
+}
+
+The protobuf definition of nic is part of
+https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto`
+
 	// RegisterMachineLongDesc long description for RegisterMachineCmd
 	RegisterMachineLongDesc string = `Register a machine(ChromeBook, Bare metal server, Macbook.) by name.
 

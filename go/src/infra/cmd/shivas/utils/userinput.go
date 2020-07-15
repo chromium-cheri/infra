@@ -140,6 +140,303 @@ func GetSwitchInteractiveInput(ctx context.Context, ic UfleetAPI.FleetClient, s 
 	}
 }
 
+// GetKVMInteractiveInput get kvm input in interactive mode
+//
+// Name(string) -> MAC Address(string) -> ChromePlatform(string, resource) ->
+// -> CapacityPort(int)
+func GetKVMInteractiveInput(ctx context.Context, ic UfleetAPI.FleetClient, kvm *fleet.KVM, update bool) {
+	input := &Input{
+		Key:      "Name",
+		Desc:     UfleetAPI.ValidName,
+		Required: true,
+	}
+	chromePlatforms := getAllChromePlatforms(ctx, ic)
+	scanner := bufio.NewScanner(os.Stdin)
+	fmt.Println(InputDetails)
+	for input != nil {
+		if input.Desc != "" {
+			fmt.Println(input.Desc)
+		}
+		fmt.Print(input.Key, ": ")
+		for scanner.Scan() {
+			value := scanner.Text()
+			if value == "" && input.Required {
+				fmt.Println(input.Key, RequiredField)
+				fmt.Print(input.Key, ": ")
+				continue
+			}
+			switch input.Key {
+			case "Name":
+				if !UfleetAPI.IDRegex.MatchString(value) {
+					break
+				}
+				if !update && KVMExists(ctx, ic, value) {
+					input.Desc = fmt.Sprintf("%s%s", value, AlreadyExists)
+					break
+				} else if update && !KVMExists(ctx, ic, value) {
+					input.Desc = fmt.Sprintf("%s%s", value, DoesNotExist)
+					break
+				}
+				kvm.Name = value
+				input = &Input{
+					Key: "MAC Address",
+				}
+			case "MAC Address":
+				kvm.MacAddress = value
+				input = &Input{
+					Key:  "ChromePlatform",
+					Desc: fmt.Sprintf("%s%s", ChooseChromePlatform, createKeyValuePairs(chromePlatforms)),
+				}
+			case "ChromePlatform":
+				if value != "" {
+					option := getSelectionInput(value, chromePlatforms, input)
+					if option == -1 {
+						break
+					}
+					kvm.ChromePlatform = chromePlatforms[option]
+				}
+				input = &Input{
+					Key: "CapacityPort",
+				}
+			case "CapacityPort":
+				if value != "" {
+					port := getIntInput(value, input)
+					if port == -1 {
+						break
+					}
+					kvm.CapacityPort = port
+				}
+				input = nil
+			}
+			break
+		}
+	}
+}
+
+// GetRPMInteractiveInput get rpm input in interactive mode
+//
+// Name(string) -> MAC Address(string) -> CapacityPort(int)
+func GetRPMInteractiveInput(ctx context.Context, ic UfleetAPI.FleetClient, rpm *fleet.RPM, update bool) {
+	input := &Input{
+		Key:      "Name",
+		Desc:     UfleetAPI.ValidName,
+		Required: true,
+	}
+	scanner := bufio.NewScanner(os.Stdin)
+	fmt.Println(InputDetails)
+	for input != nil {
+		if input.Desc != "" {
+			fmt.Println(input.Desc)
+		}
+		fmt.Print(input.Key, ": ")
+		for scanner.Scan() {
+			value := scanner.Text()
+			if value == "" && input.Required {
+				fmt.Println(input.Key, RequiredField)
+				fmt.Print(input.Key, ": ")
+				continue
+			}
+			switch input.Key {
+			case "Name":
+				if !UfleetAPI.IDRegex.MatchString(value) {
+					break
+				}
+				if !update && RPMExists(ctx, ic, value) {
+					input.Desc = fmt.Sprintf("%s%s", value, AlreadyExists)
+					break
+				} else if update && !RPMExists(ctx, ic, value) {
+					input.Desc = fmt.Sprintf("%s%s", value, DoesNotExist)
+					break
+				}
+				rpm.Name = value
+				input = &Input{
+					Key: "MAC Address",
+				}
+			case "MAC Address":
+				rpm.MacAddress = value
+				input = &Input{
+					Key: "CapacityPort",
+				}
+			case "CapacityPort":
+				if value != "" {
+					port := getIntInput(value, input)
+					if port == -1 {
+						break
+					}
+					rpm.CapacityPort = port
+				}
+				input = nil
+			}
+			break
+		}
+	}
+}
+
+// GetDracInteractiveInput get drac input in interactive mode
+//
+// Name(string) -> Display name(string) -> MAC Address(string) ->
+// -> SwitchInterface[Switch(string, resource) -> Switch Port(int)] ->
+// -> Password(string)
+func GetDracInteractiveInput(ctx context.Context, ic UfleetAPI.FleetClient, drac *fleet.Drac, update bool) {
+	input := &Input{
+		Key:      "Name",
+		Desc:     UfleetAPI.ValidName,
+		Required: true,
+	}
+	scanner := bufio.NewScanner(os.Stdin)
+	fmt.Println(InputDetails)
+	for input != nil {
+		if input.Desc != "" {
+			fmt.Println(input.Desc)
+		}
+		fmt.Print(input.Key, ": ")
+		for scanner.Scan() {
+			value := scanner.Text()
+			if value == "" && input.Required {
+				fmt.Println(input.Key, RequiredField)
+				fmt.Print(input.Key, ": ")
+				continue
+			}
+			switch input.Key {
+			case "Name":
+				if !UfleetAPI.IDRegex.MatchString(value) {
+					break
+				}
+				if !update && DracExists(ctx, ic, value) {
+					input.Desc = fmt.Sprintf("%s%s", value, AlreadyExists)
+					break
+				} else if update && !DracExists(ctx, ic, value) {
+					input.Desc = fmt.Sprintf("%s%s", value, DoesNotExist)
+					break
+				}
+				drac.Name = value
+				input = &Input{
+					Key: "Display name",
+				}
+			case "Display name":
+				drac.DisplayName = value
+				input = &Input{
+					Key: "MAC Address",
+				}
+			case "MAC Address":
+				drac.MacAddress = value
+				input = &Input{
+					Key: "Switch",
+				}
+			// SwitchInterface
+			case "Switch":
+				if value != "" && !SwitchExists(ctx, ic, value) {
+					input.Desc = fmt.Sprintf("%s%s", value, DoesNotExist)
+					break
+				}
+				drac.SwitchInterface = &fleet.SwitchInterface{
+					Switch: value,
+				}
+				if value != "" {
+					input = &Input{
+						Key: "Switch Port",
+					}
+				} else {
+					input = &Input{
+						Key: "Password",
+					}
+				}
+			case "Switch Port":
+				if value != "" {
+					port := getIntInput(value, input)
+					if port == -1 {
+						break
+					}
+					drac.GetSwitchInterface().Port = port
+				}
+				input = &Input{
+					Key: "Password",
+				}
+			case "Password":
+				drac.Password = value
+				input = nil
+			}
+			break
+		}
+	}
+}
+
+// GetNicInteractiveInput get nic input in interactive mode
+//
+// Name(string) -> MAC Address(string) ->
+// -> SwitchInterface[Switch(string, resource) -> Switch Port(int)]
+func GetNicInteractiveInput(ctx context.Context, ic UfleetAPI.FleetClient, nic *fleet.Nic, update bool) {
+	input := &Input{
+		Key:      "Name",
+		Desc:     UfleetAPI.ValidName,
+		Required: true,
+	}
+	scanner := bufio.NewScanner(os.Stdin)
+	fmt.Println(InputDetails)
+	for input != nil {
+		if input.Desc != "" {
+			fmt.Println(input.Desc)
+		}
+		fmt.Print(input.Key, ": ")
+		for scanner.Scan() {
+			value := scanner.Text()
+			if value == "" && input.Required {
+				fmt.Println(input.Key, RequiredField)
+				fmt.Print(input.Key, ": ")
+				continue
+			}
+			switch input.Key {
+			case "Name":
+				if !UfleetAPI.IDRegex.MatchString(value) {
+					break
+				}
+				if !update && NicExists(ctx, ic, value) {
+					input.Desc = fmt.Sprintf("%s%s", value, AlreadyExists)
+					break
+				} else if update && !NicExists(ctx, ic, value) {
+					input.Desc = fmt.Sprintf("%s%s", value, DoesNotExist)
+					break
+				}
+				nic.Name = value
+				input = &Input{
+					Key: "MAC Address",
+				}
+			case "MAC Address":
+				nic.MacAddress = value
+				input = &Input{
+					Key: "Switch",
+				}
+			// SwitchInterface
+			case "Switch":
+				if value != "" && !SwitchExists(ctx, ic, value) {
+					input.Desc = fmt.Sprintf("%s%s", value, DoesNotExist)
+					break
+				}
+				nic.SwitchInterface = &fleet.SwitchInterface{
+					Switch: value,
+				}
+				if value != "" {
+					input = &Input{
+						Key: "Switch Port",
+					}
+				} else {
+					input = nil
+				}
+			case "Switch Port":
+				if value != "" {
+					port := getIntInput(value, input)
+					if port == -1 {
+						break
+					}
+					nic.GetSwitchInterface().Port = port
+				}
+				input = nil
+			}
+			break
+		}
+	}
+}
+
 // GetMachineInteractiveInput get Machine input in interactive mode
 //
 // Name(string) -> Lab(enum) -> Browser/OS LAB(choice to branch) ->
@@ -308,8 +605,8 @@ func getOSMachine(ctx context.Context, ic UfleetAPI.FleetClient, scanner *bufio.
 // Rack(string, resource) -> DisplayName(string) ->
 // -> ChromePlatform(string, resource) -> Nics(repeated string, resource) ->
 // -> KVM(string, resource) -> KVM Port(int) -> RPM(string, resource) ->
-// -> RPM Port(int) -> Switch(string, resource) -> Switch Port(int) ->
-// -> Drac(string, resource) -> DeploymentTicket(string) -> Description(string)
+// -> RPM Port(int) -> Drac(string, resource) -> DeploymentTicket(string) ->
+// -> Description(string)
 func getBrowserMachine(ctx context.Context, ic UfleetAPI.FleetClient, scanner *bufio.Scanner, machine *fleet.Machine) {
 	browserMachine := &fleet.ChromeBrowserMachine{}
 	machine.Device = &fleet.Machine_ChromeBrowserMachine{
