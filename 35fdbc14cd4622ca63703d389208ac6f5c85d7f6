@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc978930_cf422c00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-15T06:09:55Z",
+      "side": 1,
+      "message": "This CL depends on https://crrev.com/c/2297169 and https://crrev.com/c/2297169.\nBut it\u0027s ready for review. PTAL.",
+      "revId": "35fdbc14cd4622ca63703d389208ac6f5c85d7f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
