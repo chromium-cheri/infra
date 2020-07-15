@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7daf9fce_6fd04263",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-15T23:37:40Z",
+      "side": 1,
+      "message": "Could be a variety of reasons, see https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/tracker/tracker_helpers.py;l\u003d1399?q\u003dtracker_helpers.py\u0026ss\u003dchromium%2Finfra%2Finfra\nThis already checks comment length",
+      "range": {
+        "startLine": 977,
+        "startChar": 22,
+        "endLine": 977,
+        "endChar": 54
+      },
+      "revId": "594e5912a4f3346ea268fb4a785f888ad8edb22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
