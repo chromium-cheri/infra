@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "84c62a65_45ef326f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-15T23:16:58Z",
+      "side": 1,
+      "message": "Nit: \"Bug: monorail:8031\"?",
+      "revId": "33fce15b3f3f1b8da9c08c9c5631490756c3ec64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "97f30027_33dbe361",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
