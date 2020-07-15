@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebcfd532_c6834c1b",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1375000
+      },
+      "writtenOn": "2020-07-15T05:25:20Z",
+      "side": 1,
+      "message": "nit: [changes.get(d, False) for d in deps]\n\n?",
+      "range": {
+        "startLine": 136,
+        "startChar": 14,
+        "endLine": 136,
+        "endChar": 68
+      },
+      "revId": "855efd199a63494ad8ce57391925b19c099bb0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
