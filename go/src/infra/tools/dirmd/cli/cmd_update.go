@@ -5,23 +5,28 @@
 package cli
 
 import (
+	"context"
+
+	"cloud.google.com/go/storage"
 	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
+	"google.golang.org/api/option"
 
 	"infra/tools/dirmd/cli/updater"
 )
 
-func cmdChromiumUpdate() *subcommands.Command {
+func cmdChromiumUpdate(p *Params) *subcommands.Command {
 	return &subcommands.Command{
 		UsageLine: `chromium-update`,
 		ShortDesc: "INTERNAL tool. Do not use it unless you know what you are doing.",
 		Advanced:  true,
 		CommandRun: func() subcommands.CommandRun {
-			r := &chromiumUpdateRun{}
-			r.Flags.StringVar(&r.OutDir, "out-dir", "", "Path to a directory where to write output files")
+			r := &chromiumUpdateRun{params: p}
 			r.Flags.StringVar(&r.ChromiumCheckout, "chromium-checkout", "", "Path to the chromium/src.git checkout")
-			r.Flags.BoolVar(&r.Prod, "prod", false, "Whether to make production side effects")
+			r.Flags.StringVar(&r.OutDir, "out-dir", "", "Path to a directory where to write output files")
+			r.Flags.StringVar(&r.legacyBucket, "legacy-bucket", "", "Name of the legacy bucket")
 			return r
 		},
 	}
@@ -30,6 +35,8 @@ func cmdChromiumUpdate() *subcommands.Command {
 type chromiumUpdateRun struct {
 	baseCommandRun
 	updater.Updater
+	legacyBucket string
+	params       *Params
 }
 
 func (r *chromiumUpdateRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -39,5 +46,22 @@ func (r *chromiumUpdateRun) Run(a subcommands.Application, args []string, env su
 		r.done(ctx, errors.Reason("-chromium-checkout is required").Err())
 	}
 
+	gcs, err := r.newGCSClient(ctx)
+	if err != nil {
+		return r.done(ctx, errors.Annotate(err, "failed to create a GCS client").Err())
+	}
+	if r.legacyBucket != "" {
+		r.LegacyGCSBucket = gcs.Bucket(r.legacyBucket)
+	}
+
 	return r.done(ctx, r.Updater.Run(ctx))
+}
+
+func (r *chromiumUpdateRun) newGCSClient(ctx context.Context) (*storage.Client, error) {
+	authenticator := auth.NewAuthenticator(ctx, auth.SilentLogin, r.params.Auth)
+	ts, err := authenticator.TokenSource()
+	if err != nil {
+		return nil, err
+	}
+	return storage.NewClient(ctx, option.WithTokenSource(ts))
 }
