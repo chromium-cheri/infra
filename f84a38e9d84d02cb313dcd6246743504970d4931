@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e28bcff_00193a40",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-15T22:09:15Z",
+      "side": 1,
+      "message": "Not allowed to update by the user by this API? \n\nfinally they\u0027re updated by \"users\" right?",
+      "range": {
+        "startLine": 45,
+        "startChar": 35,
+        "endLine": 45,
+        "endChar": 69
+      },
+      "revId": "f84a38e9d84d02cb313dcd6246743504970d4931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60f9d4dd_466cf974",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-15T22:09:15Z",
+      "side": 1,
+      "message": "does this also verify the existence of machine? a better name?",
+      "range": {
+        "startLine": 51,
+        "startChar": 7,
+        "endLine": 51,
+        "endChar": 37
+      },
+      "revId": "f84a38e9d84d02cb313dcd6246743504970d4931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "278e1faa_91345cc7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-15T22:09:15Z",
+      "side": 1,
+      "message": "comment on transaction",
+      "range": {
+        "startLine": 57,
+        "startChar": 24,
+        "endLine": 57,
+        "endChar": 43
+      },
+      "revId": "f84a38e9d84d02cb313dcd6246743504970d4931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94017338_75aa28df",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-15T22:09:15Z",
+      "side": 1,
+      "message": "similar comments as above",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 18
+      },
+      "revId": "f84a38e9d84d02cb313dcd6246743504970d4931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
