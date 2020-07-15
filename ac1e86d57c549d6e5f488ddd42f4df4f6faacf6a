@@ -128,6 +128,30 @@
       "revId": "ac1e86d57c549d6e5f488ddd42f4df4f6faacf6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a58630c0_ef76a462",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-07-15T04:37:53Z",
+      "side": 1,
+      "message": "Then I think it is better to pass hardcoded path here.",
+      "parentUuid": "ec0feeb4_38bf8b52",
+      "range": {
+        "startLine": 182,
+        "startChar": 21,
+        "endLine": 182,
+        "endChar": 25
+      },
+      "revId": "ac1e86d57c549d6e5f488ddd42f4df4f6faacf6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
