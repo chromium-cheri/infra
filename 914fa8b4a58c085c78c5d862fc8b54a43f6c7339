@@ -56,6 +56,30 @@
       "revId": "914fa8b4a58c085c78c5d862fc8b54a43f6c7339",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acbc2944_7492c908",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-15T19:13:30Z",
+      "side": 1,
+      "message": "I don\u0027t feel strongly about the wording of the error looks like. But our app is inconsistent across how we word them and I saw jojwang recently made a change where the problematic id was first and so I followed that style.\n\nI wondered if showing the problematic ID first meant that it wouldn\u0027t get truncated from an error message. For example, Chrome\u0027s console truncates the later part of a message.",
+      "parentUuid": "f06dd0a2_7b4ced06",
+      "range": {
+        "startLine": 1328,
+        "startChar": 43,
+        "endLine": 1328,
+        "endChar": 60
+      },
+      "revId": "914fa8b4a58c085c78c5d862fc8b54a43f6c7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
