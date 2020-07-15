@@ -70,6 +70,23 @@
       "revId": "5346668e17d56a0e99cf6681cceaf4a6d26722fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "534260a0_8c6648a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-15T17:54:58Z",
+      "side": 1,
+      "message": "Because I don\u0027t think either of these are dogfood blocking (do we have any clients lined up who are planning to modify attachments?), I\u0027d recommend we hold off on this change and come back to it when we have less time pressure.",
+      "revId": "5346668e17d56a0e99cf6681cceaf4a6d26722fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
