@@ -22,6 +22,30 @@
       "revId": "855efd199a63494ad8ce57391925b19c099bb0b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e18c196_b1c24215",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-15T05:33:35Z",
+      "side": 1,
+      "message": "looks simpler, thanks.\nchanged it to \"[changes[d] for d in deps]\" to not forget changing the keys here when we modify _check_changes().",
+      "parentUuid": "ebcfd532_c6834c1b",
+      "range": {
+        "startLine": 136,
+        "startChar": 14,
+        "endLine": 136,
+        "endChar": 68
+      },
+      "revId": "855efd199a63494ad8ce57391925b19c099bb0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
