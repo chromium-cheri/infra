@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "27e2f697_c2bcfd20",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-15T19:15:11Z",
+      "side": 1,
+      "message": "I had to break the line somewhere, but gofmt doesn\u0027t complain (indentation is enforced by gofmt).",
+      "parentUuid": "55181a0a_d6a9ca97",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 27
+      },
+      "revId": "b57fe51c520c7bcd38ce30909c49e505f5f48346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f690cad_d56f720d",
         "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2020-07-14T21:54:15Z",
       "side": 1,
       "message": "nit: something like errInvalidPositionFooter that shows the footer might come handy when debugging stuff.",
+      "range": {
+        "startLine": 77,
+        "startChar": 15,
+        "endLine": 77,
+        "endChar": 34
+      },
+      "revId": "b57fe51c520c7bcd38ce30909c49e505f5f48346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e769984_897a225a",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-15T19:15:11Z",
+      "side": 1,
+      "message": "Done. I ended up changing logic below to only check SVN if there is no position footer",
+      "parentUuid": "0f690cad_d56f720d",
       "range": {
         "startLine": 77,
         "startChar": 15,
