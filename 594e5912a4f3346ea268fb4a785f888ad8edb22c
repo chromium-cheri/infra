@@ -45,6 +45,30 @@
       "revId": "594e5912a4f3346ea268fb4a785f888ad8edb22c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb9a7f0a_649eb103",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-16T01:34:10Z",
+      "side": 1,
+      "message": "I agree.\nI don\u0027t think it\u0027s safe for CreateIssueComment to raise an exception like this.\n\nIt\u0027s likely that we\u0027ve got some \ncalls to update issues before calls to CreateIssueComment that aren\u0027t done in the same commit.\nSo if this is raised here, it would result in changes to the issue being made without the accompanying comment.\n\nSo I\u0027d prefer we check higher up the chain which will be a hassle now, because we\u0027v got a lot of \"entrypoints\u0027 right now.",
+      "parentUuid": "960c3527_b09c11cb",
+      "range": {
+        "startLine": 2337,
+        "startChar": 0,
+        "endLine": 2337,
+        "endChar": 58
+      },
+      "revId": "594e5912a4f3346ea268fb4a785f888ad8edb22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
