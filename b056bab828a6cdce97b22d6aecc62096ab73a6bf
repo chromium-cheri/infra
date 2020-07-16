@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77ed41c4_200f330c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-16T19:08:08Z",
+      "side": 1,
+      "message": "generally I\u0027m not sure if it\u0027s a good idea that we do validation then write to datastore and then do validation. Vaidation is easy to break but cheap to check, so I\u0027m afraid that it will cause many transaction rollback then it should?",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 41
+      },
+      "revId": "b056bab828a6cdce97b22d6aecc62096ab73a6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80984bf9_65ca6ec6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-16T19:08:08Z",
+      "side": 1,
+      "message": "where\u0027s this function?",
+      "range": {
+        "startLine": 49,
+        "startChar": 10,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "b056bab828a6cdce97b22d6aecc62096ab73a6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84ef6543_13db8ddf",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-16T19:08:08Z",
+      "side": 1,
+      "message": "where\u0027s it?",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 33
+      },
+      "revId": "b056bab828a6cdce97b22d6aecc62096ab73a6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bb1b096_baf63087",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-16T19:08:08Z",
+      "side": 1,
+      "message": "not used?\n\nI feel all validation can be moved here and called in advance:\n\n1. if resourceName already exists;\n2. if their references already exists;\n3. if the machine is a browser machine.",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 32
+      },
+      "revId": "b056bab828a6cdce97b22d6aecc62096ab73a6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
