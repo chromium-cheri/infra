@@ -69,3 +69,11 @@ func ParseIPv4(ipAddress string) (uint32, error) {
 	}
 	return binary.BigEndian.Uint32(ip), nil
 }
+
+// GetNicName returns the name for a nic in a given format
+//
+// Nic name needs to have the machine name as nic name alone
+// is not unique across machines.
+func GetNicName(machineName, nicName string) string {
+	return fmt.Sprintf("%s-%s", machineName, nicName)
+}
