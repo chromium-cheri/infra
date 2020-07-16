@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29059499_c94888f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-16T18:44:53Z",
+      "side": 1,
+      "message": "Previous commit would have omitted deployed_node_modules in deployment.\n\nPTAL",
+      "revId": "965ed20e9239d0503ae89ebd2557c16063de2de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
