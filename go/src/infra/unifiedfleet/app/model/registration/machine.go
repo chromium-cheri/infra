@@ -172,6 +172,17 @@ func DeleteMachine(ctx context.Context, id string) error {
 	return fleetds.Delete(ctx, &fleet.Machine{Name: id}, newMachineEntity)
 }
 
+// DeleteMachines deletes a batch of machines
+func DeleteMachines(ctx context.Context, resourceNames []string) *fleetds.OpResults {
+	protos := make([]proto.Message, len(resourceNames))
+	for i, m := range resourceNames {
+		protos[i] = &fleet.Machine{
+			Name: m,
+		}
+	}
+	return fleetds.BatchDelete(ctx, protos, newMachineEntity)
+}
+
 // ImportMachines creates or updates a batch of machines in datastore
 func ImportMachines(ctx context.Context, machines []*fleet.Machine) (*fleetds.OpResults, error) {
 	protos := make([]proto.Message, len(machines))

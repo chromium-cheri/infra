@@ -444,7 +444,7 @@ func TestImportMachines(t *testing.T) {
 				switch m.GetName() {
 				case "machine1":
 					So(bm.GetNics(), ShouldResemble, []string{"machine1-eth0", "machine1-eth1"})
-					So(bm.GetDrac(), ShouldEqual, "machine1-drac")
+					So(bm.GetDrac(), ShouldEqual, "drac-hostname")
 					So(bm.GetChromePlatform(), ShouldEqual, "fake_platform")
 				case "machine2":
 					So(bm.GetNics(), ShouldResemble, []string{"machine2-eth0"})
@@ -1221,7 +1221,7 @@ func TestImportNics(t *testing.T) {
 			})
 			dracs, _, err := registration.ListDracs(ctx, 100, "")
 			So(err, ShouldBeNil)
-			So(api.ParseResources(dracs, "Name"), ShouldResemble, []string{"machine1-drac"})
+			So(api.ParseResources(dracs, "Name"), ShouldResemble, []string{"drac-hostname"})
 			dhcps, _, err := configuration.ListDHCPConfigs(ctx, 100, "")
 			So(err, ShouldBeNil)
 			So(api.ParseResources(dhcps, "Ip"), ShouldResemble, []string{"ip1.1", "ip1.2", "ip1.3", "ip2", "ip3"})
@@ -1256,6 +1256,13 @@ func TestImportDatacenters(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(racks, ShouldHaveLength, 2)
 			So(api.ParseResources(racks, "Name"), ShouldResemble, []string{"cr20", "cr22"})
+			for _, r := range racks {
+				switch r.GetName() {
+				case "cr20":
+					So(r.GetChromeBrowserRack().GetKvms(), ShouldResemble, []string{"cr20-kvm1"})
+					So(r.GetChromeBrowserRack().GetSwitches(), ShouldResemble, []string{"eq017.atl97"})
+				}
+			}
 			kvms, _, err := registration.ListKVMs(ctx, 100, "")
 			So(err, ShouldBeNil)
 			So(kvms, ShouldHaveLength, 3)
@@ -1272,22 +1279,6 @@ func TestImportDatacenters(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(rlse, ShouldHaveLength, 1)
 			So(rlse[0].GetRackLsePrototype(), ShouldEqual, "browser-lab:normal")
-			So(rlse[0].GetChromeBrowserRackLse().GetKvms(), ShouldResemble, []string{"cr20-kvm1"})
-			So(rlse[0].GetChromeBrowserRackLse().GetSwitches(), ShouldResemble, []string{"eq017.atl97"})
-		})
-	})
-}
-
-func TestImportDatacenterConfigs(t *testing.T) {
-	t.Parallel()
-	ctx := testingContext()
-	tf, validate := newTestFixtureWithContext(ctx, t)
-	defer validate()
-	Convey("Import datacenter configs", t, func() {
-		Convey("happy path", func() {
-			dcs, err := tf.Fleet.ImportDatacenterConfigs(ctx)
-			So(err, ShouldBeNil)
-			So(dcs, ShouldResemble, []string{"dc1", "dc2", "dc3"})
 		})
 	})
 }

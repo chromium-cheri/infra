@@ -90,6 +90,17 @@ var testMachines = []*crimson.Machine{
 	},
 }
 
+var testDracs = []*crimson.DRAC{
+	{
+		Name:       "drac-hostname",
+		Machine:    "machine1",
+		MacAddress: "machine1-mac1",
+		Switch:     "eq017.atl97",
+		Switchport: 1,
+		Ipv4:       "ip1.1",
+	},
+}
+
 var testNics = []*crimson.NIC{
 	{
 		Name:       "drac",
@@ -172,6 +183,7 @@ func fakeMachineDBInterface(ctx context.Context, host string) (crimson.CrimsonCl
 		Nics:          testNics,
 		PhysicalHosts: testPhysicalHosts,
 		Vms:           testVMs,
+		Dracs:         testDracs,
 	}, nil
 }
 

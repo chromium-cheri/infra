@@ -7,16 +7,21 @@ package dumper
 import (
 	"context"
 
+	"go.chromium.org/luci/common/logging"
+
 	api "infra/unifiedfleet/api/v1/rpc"
 	frontend "infra/unifiedfleet/app/frontend"
-
-	"go.chromium.org/luci/common/logging"
 )
 
 const machineDBHost = "machine-db.appspot.com"
 const crosInventoryHost = "cros-lab-inventory.appspot.com"
 
 func importCrimson(ctx context.Context) error {
+	logging.Debugf(ctx, "Comparing crimson with UFS")
+	compareCrimson(ctx)
+	logging.Debugf(ctx, "Finish exporting diff from crimson to UFS to Google Storage")
+	return nil
+
 	sv := &frontend.FleetServerImpl{}
 	logging.Debugf(ctx, "Importing chrome platforms")
 	respCP, err := sv.ImportChromePlatforms(ctx, &api.ImportChromePlatformsRequest{
@@ -46,14 +51,19 @@ func importCrimson(ctx context.Context) error {
 		logging.Debugf(ctx, "Fail to importing vlans: %s", string(respVlan.GetDetails()[0].GetValue()))
 		return err
 	}
-	logging.Debugf(ctx, "Finish importing vlans: %#v", respVlan)
 
-	logging.Debugf(ctx, "Reading datacenter configs")
-	dcs, err := sv.ImportDatacenterConfigs(ctx)
-	for _, dc := range dcs {
-		if err := importDCHelper(ctx, sv, dc); err != nil {
-			return err
-		}
+	logging.Debugf(ctx, "Reading datacenters")
+	respDC, err := sv.ImportDatacenters(ctx, &api.ImportDatacentersRequest{
+		Source: &api.ImportDatacentersRequest_ConfigSource{
+			ConfigSource: &api.ConfigSource{
+				ConfigServiceName: frontend.DefaultMachineDBService,
+				FileName:          "datacenters.cfg",
+			},
+		},
+	})
+	if err != nil {
+		logging.Debugf(ctx, "Fail to importing datacenters: %s", string(respDC.GetDetails()[0].GetValue()))
+		return err
 	}
 
 	logging.Debugf(ctx, "Importing machines")

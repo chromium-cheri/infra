@@ -627,6 +627,9 @@ func ValidateMachineDBSource(machinedb *MachineDBSource) error {
 func ValidateResourceKey(resources interface{}, k string) error {
 	vs := ParseResources(resources, k)
 	for _, v := range vs {
+		if strings.Contains(v, " ") {
+			continue
+		}
 		if !IDRegex.MatchString(v) {
 			return status.Errorf(codes.InvalidArgument, fmt.Sprintf("%s ('%s')", InvalidCharacters, v))
 		}

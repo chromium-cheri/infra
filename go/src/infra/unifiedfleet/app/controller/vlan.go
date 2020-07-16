@@ -65,7 +65,7 @@ func DeleteVlan(ctx context.Context, id string) error {
 //
 // The function will stop at the very first error.
 func ImportVlans(ctx context.Context, vlans []*crimsonconfig.VLAN, pageSize int) (*datastore.OpResults, error) {
-	logging.Debugf(ctx, "processing vlans")
+	logging.Debugf(ctx, "Importing the vlans for browser lab")
 	IPs := make([]*fleet.IP, 0)
 	vs := make([]*fleet.Vlan, len(vlans))
 	for i, vlan := range vlans {
@@ -86,10 +86,10 @@ func ImportVlans(ctx context.Context, vlans []*crimsonconfig.VLAN, pageSize int)
 		}
 	}
 	allRes := make(datastore.OpResults, 0)
+
 	logging.Debugf(ctx, "Importing %d vlans", len(vs))
 	for i := 0; ; i += pageSize {
 		end := util.Min(i+pageSize, len(vs))
-		logging.Debugf(ctx, "importing vlan %dth - %dth", i, end-1)
 		res, err := configuration.ImportVlans(ctx, vs[i:end])
 		allRes = append(allRes, *res...)
 		if err != nil {
@@ -103,7 +103,6 @@ func ImportVlans(ctx context.Context, vlans []*crimsonconfig.VLAN, pageSize int)
 	logging.Debugf(ctx, "Importing %d ips", len(IPs))
 	for i := 0; ; i += pageSize {
 		end := util.Min(i+pageSize, len(IPs))
-		logging.Debugf(ctx, "importing ip %dth - %dth", i, end-1)
 		res, err := configuration.ImportIPs(ctx, IPs[i:end])
 		allRes = append(allRes, *res...)
 		if err != nil {
@@ -114,6 +113,37 @@ func ImportVlans(ctx context.Context, vlans []*crimsonconfig.VLAN, pageSize int)
 		}
 	}
 	return &allRes, nil
+}
+
+func deleteNonExistingVlans(ctx context.Context, vlans []*fleet.Vlan, pageSize int) (*datastore.OpResults, error) {
+	resMap := make(map[string]bool)
+	for _, r := range vlans {
+		resMap[r.GetName()] = true
+	}
+	resp, err := configuration.GetAllVlans(ctx)
+	if err != nil {
+		return nil, err
+	}
+	var toDelete []string
+	var toDeleteIP []string
+	for _, sr := range resp.Passed() {
+		s := sr.Data.(*fleet.Vlan)
+		if _, ok := resMap[s.GetName()]; !ok {
+			toDelete = append(toDelete, s.GetName())
+			ips, err := configuration.QueryIPByPropertyName(ctx, "vlan", s.GetName())
+			if err != nil {
+				return nil, err
+			}
+			for _, ip := range ips {
+				toDeleteIP = append(toDeleteIP, ip.GetId())
+			}
+		}
+	}
+
+	logging.Debugf(ctx, "Deleting %d non-existing ips ", len(toDeleteIP))
+	deleteByPage(ctx, toDeleteIP, pageSize, configuration.DeleteIPs)
+	logging.Debugf(ctx, "Deleting %d non-existing vlans ", len(toDelete))
+	return deleteByPage(ctx, toDelete, pageSize, configuration.DeleteVlans), nil
 }
 
 // ImportOSVlans imports the logic of parse and save network infos.
