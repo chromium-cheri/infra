@@ -79,6 +79,30 @@
       "revId": "965ed20e9239d0503ae89ebd2557c16063de2de7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecfd40cf_1ef4305f",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-16T19:54:15Z",
+      "side": 1,
+      "message": "Note that this might change in Python 3, not sure if we\u0027ll continue using the devserver or switch to the Flask dev server. skip_files is also different in Python 3, it uses a .gcloudignore file that follows the format of .gitignore.",
+      "parentUuid": "a8b6df85_46060e08",
+      "range": {
+        "startLine": 14,
+        "startChar": 23,
+        "endLine": 14,
+        "endChar": 42
+      },
+      "revId": "965ed20e9239d0503ae89ebd2557c16063de2de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
