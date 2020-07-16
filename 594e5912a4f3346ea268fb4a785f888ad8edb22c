@@ -22,6 +22,29 @@
       "revId": "594e5912a4f3346ea268fb4a785f888ad8edb22c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "960c3527_b09c11cb",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-16T00:23:12Z",
+      "side": 1,
+      "message": "I noticed that CreateIssue is used in several locations and I wondered whether we should do this check at a different level or if we would be fine with a method like DeltaUpdateIssueApproval having this exception.\n\nAlthough I don\u0027t know the situation in which DeltaUpdateIssueApproval would cause this. Like if that method somehow appended content? ¯\\_(ツ)_/¯",
+      "range": {
+        "startLine": 2337,
+        "startChar": 0,
+        "endLine": 2337,
+        "endChar": 58
+      },
+      "revId": "594e5912a4f3346ea268fb4a785f888ad8edb22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
