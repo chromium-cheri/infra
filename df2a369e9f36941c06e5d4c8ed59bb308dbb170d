@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e404670a_2db9ec3c",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-07-16T20:40:21Z",
+      "side": 1,
+      "message": "I don\u0027t think it could happen. I had it just in case. I\u0027ll remove.",
+      "parentUuid": "bcee3f0f_f6a8b40e",
+      "range": {
+        "startLine": 744,
+        "startChar": 11,
+        "endLine": 744,
+        "endChar": 59
+      },
+      "revId": "df2a369e9f36941c06e5d4c8ed59bb308dbb170d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42d87aa5_2fee1fa6",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "df2a369e9f36941c06e5d4c8ed59bb308dbb170d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "820fe9a2_d18ca977",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-07-16T20:40:21Z",
+      "side": 1,
+      "message": "The user will provide the fields needed for the repair record, including repair state. Here I\u0027m anticipating a user creating a fully completed record right away i.e. they do the repair completely before entering it into the system.",
+      "parentUuid": "42d87aa5_2fee1fa6",
+      "range": {
+        "startLine": 756,
+        "startChar": 1,
+        "endLine": 758,
+        "endChar": 2
+      },
+      "revId": "df2a369e9f36941c06e5d4c8ed59bb308dbb170d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,54 @@
     },
     {
       "key": {
+        "uuid": "1bb1e722_52fd8185",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-07-16T20:40:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfe67293_72714d5c",
+      "range": {
+        "startLine": 762,
+        "startChar": 1,
+        "endLine": 762,
+        "endChar": 12
+      },
+      "revId": "df2a369e9f36941c06e5d4c8ed59bb308dbb170d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87559721_23827886",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-07-16T20:40:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fce6d49_96d2377d",
+      "range": {
+        "startLine": 762,
+        "startChar": 57,
+        "endLine": 762,
+        "endChar": 63
+      },
+      "revId": "df2a369e9f36941c06e5d4c8ed59bb308dbb170d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccbc891c_ceb50224",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
         "patchSetId": 3
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "78439ed6_8b29055d",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-07-16T20:40:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccbc891c_ceb50224",
+      "range": {
+        "startLine": 767,
+        "startChar": 1,
+        "endLine": 769,
+        "endChar": 2
+      },
+      "revId": "df2a369e9f36941c06e5d4c8ed59bb308dbb170d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae2cf43a_6c863869",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
         "patchSetId": 3
@@ -128,6 +248,30 @@
       "writtenOn": "2020-07-16T19:44:20Z",
       "side": 1,
       "message": "what\u0027s these for? sounds liek they\u0027re not related to this unittest. similar for other unittests.",
+      "range": {
+        "startLine": 1332,
+        "startChar": 3,
+        "endLine": 1334,
+        "endChar": 34
+      },
+      "revId": "df2a369e9f36941c06e5d4c8ed59bb308dbb170d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07b15559_3a1016f9",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-07-16T20:40:21Z",
+      "side": 1,
+      "message": "I had this to make sure the record is not already in the datastore. Do you think this is not needed? It does make the tests a lot longer.",
+      "parentUuid": "ae2cf43a_6c863869",
       "range": {
         "startLine": 1332,
         "startChar": 3,
