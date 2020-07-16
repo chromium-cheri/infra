@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "f443c24e_50a81419",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-16T00:51:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79448342_f4475850",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "aaa8aa51647d8911606fc368ccfc93513cfe3a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3334b989_00c5f783",
         "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
         "patchSetId": 5
