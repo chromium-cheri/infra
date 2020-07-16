@@ -255,6 +255,30 @@
       "revId": "01b4e7a8f2bb3229a157e34746fb812a72cc18bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a149a080_c33244da",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-16T18:19:02Z",
+      "side": 1,
+      "message": "Oh yes, you\u0027re right! I didn\u0027t even realize this #facepalm",
+      "parentUuid": "c994711e_9b61c3cb",
+      "range": {
+        "startLine": 166,
+        "startChar": 9,
+        "endLine": 166,
+        "endChar": 11
+      },
+      "revId": "01b4e7a8f2bb3229a157e34746fb812a72cc18bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
