@@ -22,6 +22,30 @@
       "revId": "c89770483c25a687b8226cf24dd1a889686c997c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96cc143c_0aab3aea",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-16T02:26:20Z",
+      "side": 1,
+      "message": "should i be throwing the error and not delete the drac?\nsame case for len(machines) \u003e 1.\n\nIf i throw error, it will block the user from deleting the drac. There is no way for the user to delete it. \n\nWhat im doing here is, just logging that there was a drac in the system which was not associated with any machine but continue to delete the drac. This wont cause any bad state to the DB. It may rectify the datastore state to good as well by deleting unassociated drac.\n\nfor len(machines) \u003e 1, im just logging a warning message, proceeding with deleting the drac and its references will all machines.\n\n\nIdeally both of the above cases(machines\u003d\u003dnil and len(machines) \u003e 1) should not happen. But in case it happens we atleast try to rectify the state of db.\n\nIf user gave a wrong drac name, the registration.Delete call in line 152 will throw an error as entity not found.",
+      "parentUuid": "6b7281e3_5293e6a3",
+      "range": {
+        "startLine": 163,
+        "startChar": 3,
+        "endLine": 163,
+        "endChar": 97
+      },
+      "revId": "c89770483c25a687b8226cf24dd1a889686c997c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
