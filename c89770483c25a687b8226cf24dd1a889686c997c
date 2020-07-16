@@ -46,6 +46,30 @@
       "revId": "c89770483c25a687b8226cf24dd1a889686c997c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72e332ec_d70b99bb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-16T19:18:15Z",
+      "side": 1,
+      "message": "Ack, make sense",
+      "parentUuid": "96cc143c_0aab3aea",
+      "range": {
+        "startLine": 163,
+        "startChar": 3,
+        "endLine": 163,
+        "endChar": 97
+      },
+      "revId": "c89770483c25a687b8226cf24dd1a889686c997c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
