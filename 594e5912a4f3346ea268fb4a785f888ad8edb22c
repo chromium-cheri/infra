@@ -69,6 +69,30 @@
       "revId": "594e5912a4f3346ea268fb4a785f888ad8edb22c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bd86c2c_49a462ed",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-16T01:44:35Z",
+      "side": 1,
+      "message": "Actually I looked through the code and didn\u0027t find any cases of CreateIssueComment getting committed separately from other updates.\n\nBut in the process also found that it\u0027s not that many files to check this higher up in the \"business logic\" layer:\nhttps://docs.google.com/document/d/1XEbrv7_N2IOEhSTIBC6x4oSH_kBem75a-wNnRbigXdg/edit",
+      "parentUuid": "eb9a7f0a_649eb103",
+      "range": {
+        "startLine": 2337,
+        "startChar": 0,
+        "endLine": 2337,
+        "endChar": 58
+      },
+      "revId": "594e5912a4f3346ea268fb4a785f888ad8edb22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
