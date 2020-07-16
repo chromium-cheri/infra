@@ -261,7 +261,7 @@ func ToState(state crimsoncommon.State) fleet.State {
 }
 
 func getNicName(nic *crimson.NIC) string {
-	return fmt.Sprintf("%s-%s", nic.GetMachine(), nic.GetName())
+	return GetNicName(nic.GetMachine(), nic.GetName())
 }
 
 // getVMHostname return a vm hostname

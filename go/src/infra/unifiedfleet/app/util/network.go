@@ -84,3 +84,11 @@ func parseCidrBlock(subnet, mask string) (string, int) {
 	ones, sz := net.IPv4Mask(maskAddr[0], maskAddr[1], maskAddr[2], maskAddr[3]).Size()
 	return fmt.Sprintf("%s/%d", subnet, ones), 1 << uint32(sz-ones)
 }
+
+// GetNicName returns the name for a nic in a given format
+//
+// Nic name needs to have the machine name as nic name alone
+// is not unique across machines.
+func GetNicName(machineName, nicName string) string {
+	return fmt.Sprintf("%s-%s", machineName, nicName)
+}
