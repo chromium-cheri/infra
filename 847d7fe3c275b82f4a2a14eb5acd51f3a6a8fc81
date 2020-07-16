@@ -16,6 +16,46 @@
       "revId": "847d7fe3c275b82f4a2a14eb5acd51f3a6a8fc81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2386be3a_b330cd30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-16T22:54:03Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "847d7fe3c275b82f4a2a14eb5acd51f3a6a8fc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "640cac8f_7404e602",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-16T22:54:03Z",
+      "side": 1,
+      "message": "[]string{record.Hostname}",
+      "range": {
+        "startLine": 740,
+        "startChar": 49,
+        "endLine": 740,
+        "endChar": 58
+      },
+      "revId": "847d7fe3c275b82f4a2a14eb5acd51f3a6a8fc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

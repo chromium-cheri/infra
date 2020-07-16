@@ -281,6 +281,30 @@
       "revId": "df2a369e9f36941c06e5d4c8ed59bb308dbb170d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38dc4968_ea8b9bc3",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-16T22:54:03Z",
+      "side": 1,
+      "message": "no need i think, I don\u0027t find if the record already exists, how it affect the test.",
+      "parentUuid": "07b15559_3a1016f9",
+      "range": {
+        "startLine": 1332,
+        "startChar": 3,
+        "endLine": 1334,
+        "endChar": 34
+      },
+      "revId": "df2a369e9f36941c06e5d4c8ed59bb308dbb170d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
