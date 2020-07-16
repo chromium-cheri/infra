@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcee3f0f_f6a8b40e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-16T19:44:20Z",
+      "side": 1,
+      "message": "is this ever possible? I feel you can use string(devices[0].Entity.ID) directly\n\nFor now either string(devices[0].Entity.ID) is a UUID, either it\u0027s an asset tag?",
+      "range": {
+        "startLine": 744,
+        "startChar": 11,
+        "endLine": 744,
+        "endChar": 59
+      },
+      "revId": "df2a369e9f36941c06e5d4c8ed59bb308dbb170d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d87aa5_2fee1fa6",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-16T19:44:20Z",
+      "side": 1,
+      "message": "how is this API called? e.g. who will set the repair state for this record? Is the frontend logic detecting if the record is completed and set it?",
+      "range": {
+        "startLine": 756,
+        "startChar": 1,
+        "endLine": 758,
+        "endChar": 2
+      },
+      "revId": "df2a369e9f36941c06e5d4c8ed59bb308dbb170d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfe67293_72714d5c",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-16T19:44:20Z",
+      "side": 1,
+      "message": "resp, err :\u003d ***\n\nNo need to initialize resp in line 760",
+      "range": {
+        "startLine": 762,
+        "startChar": 1,
+        "endLine": 762,
+        "endChar": 12
+      },
+      "revId": "df2a369e9f36941c06e5d4c8ed59bb308dbb170d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fce6d49_96d2377d",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-16T19:44:20Z",
+      "side": 1,
+      "message": "[]*api.DeviceManualRepairRecord{record}, suggest not to use variable for only one reference. Make it in-line is more recommended unless it makes code too long or sth..",
+      "range": {
+        "startLine": 762,
+        "startChar": 57,
+        "endLine": 762,
+        "endChar": 63
+      },
+      "revId": "df2a369e9f36941c06e5d4c8ed59bb308dbb170d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccbc891c_ceb50224",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-16T19:44:20Z",
+      "side": 1,
+      "message": "should this be if len(resp.Failed()) \u003e 0 return resp.Failed()[0].Err\n\n(finally) return ***, nil\n\nLogically it\u0027s correct, but it makes users feel the function returns err all the time, or they need extra knowledge to understand what\u0027s in resp.",
+      "range": {
+        "startLine": 767,
+        "startChar": 1,
+        "endLine": 769,
+        "endChar": 2
+      },
+      "revId": "df2a369e9f36941c06e5d4c8ed59bb308dbb170d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae2cf43a_6c863869",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-16T19:44:20Z",
+      "side": 1,
+      "message": "what\u0027s these for? sounds liek they\u0027re not related to this unittest. similar for other unittests.",
+      "range": {
+        "startLine": 1332,
+        "startChar": 3,
+        "endLine": 1334,
+        "endChar": 34
+      },
+      "revId": "df2a369e9f36941c06e5d4c8ed59bb308dbb170d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
