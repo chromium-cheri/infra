@@ -207,6 +207,30 @@
       "revId": "01b4e7a8f2bb3229a157e34746fb812a72cc18bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "745e2af6_119e8c18",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-16T02:53:26Z",
+      "side": 1,
+      "message": "I realized that \"git.exe diff --name-only\" outputs \u0027foo/bar.py\u0027 strings rather than \u0027foo\\\\bar.py\u0027. So I will use the same strings for all tests.\n\nhttps://logs.chromium.org/logs/infra/led/jwata_google.com/b0bcf7e182de44cf073ac8be087cad1ea57f6f06609f055472d9e145449a3e0f/+/u/check_changes/get_change_list_on_client/change_list",
+      "parentUuid": "55623aff_9b362ac1",
+      "range": {
+        "startLine": 166,
+        "startChar": 9,
+        "endLine": 166,
+        "endChar": 11
+      },
+      "revId": "01b4e7a8f2bb3229a157e34746fb812a72cc18bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
