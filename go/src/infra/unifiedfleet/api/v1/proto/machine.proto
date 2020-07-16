@@ -67,7 +67,7 @@ message ChromeBrowserMachine {
     KVMInterface kvm_interface = 4;
     RPMInterface rpm_interface = 5;
     SwitchInterface network_device_interface = 6 [deprecated = true];
-    // Refers to Drac name
+    // Refers to Drac name, it's also used as the hostname in dhcp configs.
     string drac = 7 [(google.api.resource_reference) = {
         type: "unified-fleet-system.appspot.com/Drac"
     }];

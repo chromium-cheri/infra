@@ -240,7 +240,7 @@ type ChromeBrowserMachine struct {
 	RpmInterface *RPMInterface `protobuf:"bytes,5,opt,name=rpm_interface,json=rpmInterface,proto3" json:"rpm_interface,omitempty"`
 	// Deprecated: Do not use.
 	NetworkDeviceInterface *SwitchInterface `protobuf:"bytes,6,opt,name=network_device_interface,json=networkDeviceInterface,proto3" json:"network_device_interface,omitempty"`
-	// Refers to Drac name
+	// Refers to Drac name, it's also used as the hostname in dhcp configs.
 	Drac string `protobuf:"bytes,7,opt,name=drac,proto3" json:"drac,omitempty"`
 	// Usually it's a buganizer bug.
 	DeploymentTicket string `protobuf:"bytes,8,opt,name=deployment_ticket,json=deploymentTicket,proto3" json:"deployment_ticket,omitempty"`
