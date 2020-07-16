@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6e8d2188_ff1e678c",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-16T21:27:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7daf9fce_6fd04263",
+      "range": {
+        "startLine": 977,
+        "startChar": 22,
+        "endLine": 977,
+        "endChar": 54
+      },
+      "revId": "594e5912a4f3346ea268fb4a785f888ad8edb22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "960c3527_b09c11cb",
         "filename": "appengine/monorail/services/issue_svc.py",
         "patchSetId": 1
@@ -93,6 +117,30 @@
       "revId": "594e5912a4f3346ea268fb4a785f888ad8edb22c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d35ee72_cca8d6c6",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-16T21:27:51Z",
+      "side": 1,
+      "message": "Done.\n\nThanks for that guide! I ended up not modifying the call to CreateIssue in https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/services/api_svc_v1.py;l\u003d944?q\u003d%22.CreateIssue(%22\u0026ss\u003dchromium%2Finfra%2Finfra because issue_svc.CreateIssue does validate the Issue input.",
+      "parentUuid": "4bd86c2c_49a462ed",
+      "range": {
+        "startLine": 2337,
+        "startChar": 0,
+        "endLine": 2337,
+        "endChar": 58
+      },
+      "revId": "594e5912a4f3346ea268fb4a785f888ad8edb22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
