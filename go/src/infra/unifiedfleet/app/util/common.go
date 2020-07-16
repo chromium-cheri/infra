@@ -8,6 +8,8 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+
+	ufspb "infra/unifiedfleet/api/v1/proto"
 )
 
 // message for filtering
@@ -55,6 +57,15 @@ func GetLabPrefix(filter string) string {
 	}
 }
 
+// IsInBrowserLab check if a given resource name indicates it's in browser lab.
+func IsInBrowserLab(name string) bool {
+	s := strings.Split(name, FilterConditionSeparator)
+	if len(s) >= 2 && s[0] == BrowserLab {
+		return true
+	}
+	return false
+}
+
 // FormatLabFilter returns a lab filter based on user-specified string name
 func FormatLabFilter(userFilter string) string {
 	return Lab + FilterConditionSeparator + userFilter
@@ -86,4 +97,23 @@ func Min(a, b int) int {
 // Int64ToStr converts the int64 to string
 func Int64ToStr(v int64) string {
 	return strconv.Itoa(int(v))
+}
+
+// RemoveDatacenterPrefix removes the datacenter prefix for a lab enum
+func RemoveDatacenterPrefix(l ufspb.Lab) string {
+	ln := l.String()
+	if strings.HasPrefix(ln, "LAB_DATACENTER_") {
+		return ln[len("LAB_DATACENTER_"):]
+	}
+	return ""
+}
+
+// GetNicName returns a unique nic name.
+func GetNicName(nicName, machineName string) string {
+	return fmt.Sprintf("%s-%s", machineName, nicName)
+}
+
+// GetVMHostname return a unique vm hostname
+func GetVMHostname(phisicalHost, vmName string) string {
+	return fmt.Sprintf("%s:%s", phisicalHost, vmName)
 }

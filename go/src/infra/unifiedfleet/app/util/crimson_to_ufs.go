@@ -116,15 +116,18 @@ func ProcessDatacenters(dc *crimsonconfig.Datacenter) ([]*fleet.Rack, []*fleet.R
 		r := &fleet.Rack{
 			Name:     rackName,
 			Location: toLocation(rackName, dcName),
+			Rack: &fleet.Rack_ChromeBrowserRack{
+				ChromeBrowserRack: &fleet.ChromeBrowserRack{
+					Kvms:     rackToKvms[rackName],
+					Switches: switchNames,
+				},
+			},
 		}
 		rlse := &fleet.RackLSE{
 			Name:             GetRackHostname(rackName),
 			RackLsePrototype: "browser-lab:normal",
 			Lse: &fleet.RackLSE_ChromeBrowserRackLse{
-				ChromeBrowserRackLse: &fleet.ChromeBrowserRackLSE{
-					Kvms:     rackToKvms[rackName],
-					Switches: switchNames,
-				},
+				ChromeBrowserRackLse: &fleet.ChromeBrowserRackLSE{},
 			},
 			Racks: []string{rackName},
 		}
@@ -134,28 +137,18 @@ func ProcessDatacenters(dc *crimsonconfig.Datacenter) ([]*fleet.Rack, []*fleet.R
 	return racks, rackLSEs, kvms, switches, dhcps
 }
 
-// ProcessNics converts nics to several UFS formats for further importing
-func ProcessNics(nics []*crimson.NIC) ([]*fleet.Nic, []*fleet.Drac, []*fleet.DHCPConfig, map[string][]string, map[string]string) {
+// ProcessNetworkInterfaces converts nics and dracs to several UFS formats for further importing
+func ProcessNetworkInterfaces(nics []*crimson.NIC, dracs []*crimson.DRAC) ([]*fleet.Nic, []*fleet.Drac, []*fleet.DHCPConfig, map[string][]string, map[string]string) {
 	machineToNics := make(map[string][]string, 0)
 	machineToDracs := make(map[string]string, 0)
 	newNics := make([]*fleet.Nic, 0)
 	newDracs := make([]*fleet.Drac, 0)
 	dhcps := make([]*fleet.DHCPConfig, 0)
 	for _, nic := range nics {
-		name := getNicName(nic)
+		name := GetNicName(nic.GetName(), nic.GetMachine())
 		switch nic.GetName() {
 		case "drac":
-			d := &fleet.Drac{
-				Name:        name,
-				DisplayName: name,
-				MacAddress:  nic.GetMacAddress(),
-				SwitchInterface: &fleet.SwitchInterface{
-					Switch: nic.GetSwitch(),
-					Port:   nic.GetSwitchport(),
-				},
-			}
-			newDracs = append(newDracs, d)
-			machineToDracs[nic.GetMachine()] = name
+			continue
 		default:
 			// Multiple nic names, e.g. eth0, eth1, bmc
 			newNic := &fleet.Nic{
@@ -177,6 +170,28 @@ func ProcessNics(nics []*crimson.NIC) ([]*fleet.Nic, []*fleet.Drac, []*fleet.DHC
 			})
 		}
 	}
+	fmt.Println("populate dracs")
+	for _, drac := range dracs {
+		hostname := FormatResourceName(drac.GetName())
+		d := &fleet.Drac{
+			Name:        hostname,
+			DisplayName: GetNicName("drac", drac.GetMachine()),
+			MacAddress:  drac.GetMacAddress(),
+			SwitchInterface: &fleet.SwitchInterface{
+				Switch: drac.GetSwitch(),
+				Port:   drac.GetSwitchport(),
+			},
+		}
+		newDracs = append(newDracs, d)
+		machineToDracs[drac.GetMachine()] = hostname
+		if ip := drac.GetIpv4(); ip != "" {
+			dhcps = append(dhcps, &fleet.DHCPConfig{
+				MacAddress: drac.GetMacAddress(),
+				Hostname:   hostname,
+				Ip:         drac.GetIpv4(),
+			})
+		}
+	}
 	return newNics, newDracs, dhcps, machineToNics, machineToDracs
 }
 
@@ -192,7 +207,7 @@ func ToMachineLSEs(hosts []*crimson.PhysicalHost, vms []*crimson.VM) ([]*fleet.M
 			OsVersion: &fleet.OSVersion{
 				Value: vm.GetOs(),
 			},
-			Hostname: getVMHostname(vm.GetHost(), vm.GetName()),
+			Hostname: GetVMHostname(vm.GetHost(), vm.GetName()),
 		}
 		hostToVMs[vm.GetHost()] = append(hostToVMs[vm.GetHost()], v)
 		ip := FormatIP(vm.GetVlan(), vm.GetIpv4(), true)
@@ -224,6 +239,9 @@ func ToMachineLSEs(hosts []*crimson.PhysicalHost, vms []*crimson.VM) ([]*fleet.M
 				ChromeBrowserMachineLse: &fleet.ChromeBrowserMachineLSE{
 					Vms:        vms,
 					VmCapacity: h.GetVmSlots(),
+					OsVersion: &fleet.OSVersion{
+						Value: h.GetOs(),
+					},
 				},
 			},
 		}
@@ -260,11 +278,39 @@ func ToState(state crimsoncommon.State) fleet.State {
 	return fleet.State_STATE_UNSPECIFIED
 }
 
-func getNicName(nic *crimson.NIC) string {
-	return fmt.Sprintf("%s-%s", nic.GetMachine(), nic.GetName())
+// ToCrimsonState converts UFS state to crimson state.
+func ToCrimsonState(s fleet.State) crimsoncommon.State {
+	switch s {
+	case fleet.State_STATE_SERVING:
+		return crimsoncommon.State_SERVING
+	case fleet.State_STATE_DECOMMISSIONED:
+		return crimsoncommon.State_DECOMMISSIONED
+	case fleet.State_STATE_NEEDS_REPAIR:
+		return crimsoncommon.State_REPAIR
+	case fleet.State_STATE_DEPLOYED_TESTING:
+		return crimsoncommon.State_TEST
+	case fleet.State_STATE_DEPLOYED_PRE_SERVING:
+		return crimsoncommon.State_PRERELEASE
+	case fleet.State_STATE_REGISTERED:
+		return crimsoncommon.State_FREE
+	}
+	return crimsoncommon.State_STATE_UNSPECIFIED
 }
 
-// getVMHostname return a vm hostname
-func getVMHostname(phisicalHost, vmName string) string {
-	return fmt.Sprintf("%s:%s", phisicalHost, vmName)
+// ToUFSLab converts crimson datacenters to UFS lab enum.
+func ToUFSLab(l string) fleet.Lab {
+	switch strings.ToLower(l) {
+	case "atl97":
+		return fleet.Lab_LAB_DATACENTER_ATL97
+	case "iad97":
+		return fleet.Lab_LAB_DATACENTER_IAD97
+	case "mtv96":
+		return fleet.Lab_LAB_DATACENTER_MTV96
+	case "mtv97":
+		return fleet.Lab_LAB_DATACENTER_MTV97
+	case "lab01":
+		return fleet.Lab_LAB_DATACENTER_FUCHSIA
+	default:
+		return fleet.Lab_LAB_UNSPECIFIED
+	}
 }

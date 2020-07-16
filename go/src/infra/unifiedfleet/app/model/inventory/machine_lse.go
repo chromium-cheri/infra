@@ -158,6 +158,17 @@ func DeleteMachineLSE(ctx context.Context, id string) error {
 	return fleetds.Delete(ctx, &fleet.MachineLSE{Name: id}, newMachineLSEEntity)
 }
 
+// DeleteMachineLSEs deletes a batch of machine LSEs
+func DeleteMachineLSEs(ctx context.Context, resourceNames []string) *fleetds.OpResults {
+	protos := make([]proto.Message, len(resourceNames))
+	for i, m := range resourceNames {
+		protos[i] = &fleet.MachineLSE{
+			Name: m,
+		}
+	}
+	return fleetds.BatchDelete(ctx, protos, newMachineLSEEntity)
+}
+
 // BatchUpdateMachineLSEs updates machineLSEs in datastore.
 // This is a non-atomic operation and doesnt check if the object already exists before
 // update. Must be used within a Transaction where objects are checked before update.
@@ -200,4 +211,22 @@ func ImportMachineLSEs(ctx context.Context, lses []*fleet.MachineLSE) (*fleetds.
 		protos[i] = m
 	}
 	return fleetds.Insert(ctx, protos, newMachineLSEEntity, true, true)
+}
+
+func queryAllMachineLSE(ctx context.Context) ([]fleetds.FleetEntity, error) {
+	var entities []*MachineLSEEntity
+	q := datastore.NewQuery(MachineLSEKind)
+	if err := datastore.GetAll(ctx, q, &entities); err != nil {
+		return nil, err
+	}
+	fe := make([]fleetds.FleetEntity, len(entities))
+	for i, e := range entities {
+		fe[i] = e
+	}
+	return fe, nil
+}
+
+// GetAllMachineLSEs returns all machine lses in datastore.
+func GetAllMachineLSEs(ctx context.Context) (*fleetds.OpResults, error) {
+	return fleetds.GetAll(ctx, queryAllMachineLSE)
 }

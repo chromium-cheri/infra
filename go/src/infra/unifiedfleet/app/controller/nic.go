@@ -10,12 +10,15 @@ import (
 	"strings"
 
 	"go.chromium.org/luci/common/logging"
+	crimson "go.chromium.org/luci/machine-db/api/crimson/v1"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
 	fleet "infra/unifiedfleet/api/v1/proto"
+	"infra/unifiedfleet/app/model/configuration"
 	fleetds "infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/registration"
+	"infra/unifiedfleet/app/util"
 )
 
 // CreateNic creates a new nic in datastore.
@@ -65,9 +68,96 @@ func DeleteNic(ctx context.Context, id string) error {
 	return registration.DeleteNic(ctx, id)
 }
 
-// ImportNics creates or updates a batch of nics in datastore
-func ImportNics(ctx context.Context, nics []*fleet.Nic) (*fleetds.OpResults, error) {
-	return registration.ImportNics(ctx, nics)
+// ImportNetworkInterfaces creates or updates a batch of nics, dracs, and dhcps in datastore
+func ImportNetworkInterfaces(ctx context.Context, nics []*crimson.NIC, dracs []*crimson.DRAC, pageSize int) (*fleetds.OpResults, error) {
+	var allRes fleetds.OpResults
+	newNics, newDracs, dhcps, _, _ := util.ProcessNetworkInterfaces(nics, dracs)
+	// Please note that the importing here is not in one transaction, which
+	// actually may cause data incompleteness. But as the importing job
+	// will be triggered periodically, such incompleteness that's caused by
+	// potential failure will be ignored.
+	deleteNonExistingNics(ctx, newNics, pageSize)
+	logging.Debugf(ctx, "Importing %d nics", len(newNics))
+	for i := 0; ; i += pageSize {
+		end := util.Min(i+pageSize, len(newNics))
+		res, err := registration.ImportNics(ctx, newNics[i:end])
+		allRes = append(allRes, *res...)
+		if err != nil {
+			return &allRes, err
+		}
+		if i+pageSize >= len(newNics) {
+			break
+		}
+	}
+	deleteNonExistingDracs(ctx, newDracs, pageSize)
+	logging.Debugf(ctx, "Importing %d dracs", len(newDracs))
+	for i := 0; ; i += pageSize {
+		end := util.Min(i+pageSize, len(newDracs))
+		res, err := registration.ImportDracs(ctx, newDracs[i:end])
+		allRes = append(allRes, *res...)
+		if err != nil {
+			return &allRes, err
+		}
+		if i+pageSize >= len(newDracs) {
+			break
+		}
+	}
+	logging.Debugf(ctx, "Importing %d dhcps", len(dhcps))
+	for i := 0; ; i += pageSize {
+		end := util.Min(i+pageSize, len(dhcps))
+		res, err := configuration.ImportDHCPConfigs(ctx, dhcps[i:end])
+		allRes = append(allRes, *res...)
+		if err != nil {
+			return &allRes, err
+		}
+		if i+pageSize >= len(dhcps) {
+			break
+		}
+	}
+	return &allRes, nil
+}
+
+func deleteNonExistingNics(ctx context.Context, nics []*fleet.Nic, pageSize int) (*fleetds.OpResults, error) {
+	resMap := make(map[string]bool)
+	for _, r := range nics {
+		resMap[r.GetName()] = true
+	}
+	resp, err := registration.GetAllNics(ctx)
+	if err != nil {
+		return nil, err
+	}
+	var toDelete []string
+	for _, sr := range resp.Passed() {
+		s := sr.Data.(*fleet.Nic)
+		if _, ok := resMap[s.GetName()]; !ok {
+			toDelete = append(toDelete, s.GetName())
+		}
+	}
+	logging.Debugf(ctx, "Deleting %d non-existing nics", len(toDelete))
+	return deleteByPage(ctx, toDelete, pageSize, registration.DeleteNics), nil
+}
+
+func deleteNonExistingDracs(ctx context.Context, dracs []*fleet.Drac, pageSize int) (*fleetds.OpResults, error) {
+	resMap := make(map[string]bool)
+	for _, r := range dracs {
+		resMap[r.GetName()] = true
+	}
+	resp, err := registration.GetAllDracs(ctx)
+	if err != nil {
+		return nil, err
+	}
+	var toDelete []string
+	for _, sr := range resp.Passed() {
+		s := sr.Data.(*fleet.Drac)
+		if _, ok := resMap[s.GetName()]; !ok {
+			toDelete = append(toDelete, s.GetName())
+		}
+	}
+	logging.Debugf(ctx, "Deleting %d non-existing dracs", len(toDelete))
+	logging.Debugf(ctx, "Deleting %d non-existing drac-related dhcps", len(toDelete))
+	allRes := *deleteByPage(ctx, toDelete, pageSize, registration.DeleteDracs)
+	allRes = append(allRes, *deleteByPage(ctx, toDelete, pageSize, configuration.DeleteDHCPs)...)
+	return &allRes, nil
 }
 
 // ReplaceNic replaces an old Nic with new Nic in datastore
