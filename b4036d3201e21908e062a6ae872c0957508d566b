@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "08eb7475_7dd2081e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-16T01:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e0a0755_5596b9d4",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 170,
+        "endChar": 2
+      },
+      "revId": "b4036d3201e21908e062a6ae872c0957508d566b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a471f5cb_fa791583",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7d7add83_04ce576a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-16T01:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a471f5cb_fa791583",
+      "range": {
+        "startLine": 23,
+        "startChar": 9,
+        "endLine": 23,
+        "endChar": 36
+      },
+      "revId": "b4036d3201e21908e062a6ae872c0957508d566b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0912a746_88f6f7a2",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2020-07-15T21:29:57Z",
       "side": 1,
       "message": "can we put all validation at the very beginning?",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "b4036d3201e21908e062a6ae872c0957508d566b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed902b49_f5538d0b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-16T01:25:52Z",
+      "side": 1,
+      "message": "Feel having validation for nic and drac before their creation is better.",
+      "parentUuid": "0912a746_88f6f7a2",
       "range": {
         "startLine": 38,
         "startChar": 9,
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "b263eb2b_32731a44",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-16T01:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0374f80f_b910ed60",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 39
+      },
+      "revId": "b4036d3201e21908e062a6ae872c0957508d566b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "033abbd8_160203f0",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
         "patchSetId": 1
@@ -137,6 +233,30 @@
       "revId": "b4036d3201e21908e062a6ae872c0957508d566b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb427679_d903663f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-16T01:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "033abbd8_160203f0",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 24
+      },
+      "revId": "b4036d3201e21908e062a6ae872c0957508d566b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
