@@ -16,6 +16,23 @@
       "revId": "61a99fc1b2239f50d70e756ea8ad438567bdbe2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec6730c7_cd59caab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-16T04:27:34Z",
+      "side": 1,
+      "message": "\u003e Missing LGTM from an OWNER.\ntikuta, PTAL.",
+      "revId": "61a99fc1b2239f50d70e756ea8ad438567bdbe2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
