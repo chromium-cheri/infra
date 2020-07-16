@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "2f6ea2da_4dc3d8ab",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-16T19:11:47Z",
+      "side": 1,
+      "message": "Make sense. Will aggregate the validations.",
+      "parentUuid": "77ed41c4_200f330c",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 41
+      },
+      "revId": "b056bab828a6cdce97b22d6aecc62096ab73a6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98d27af0_eff00874",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-16T19:11:47Z",
+      "side": 1,
+      "message": "its under controller/nic.go. added in previous CL.",
+      "parentUuid": "80984bf9_65ca6ec6",
+      "range": {
+        "startLine": 49,
+        "startChar": 10,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "b056bab828a6cdce97b22d6aecc62096ab73a6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84ef6543_13db8ddf",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2020-07-16T19:08:08Z",
       "side": 1,
       "message": "where\u0027s it?",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 33
+      },
+      "revId": "b056bab828a6cdce97b22d6aecc62096ab73a6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd02d721_f0808879",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-16T19:11:47Z",
+      "side": 1,
+      "message": "controller/machine.go",
+      "parentUuid": "84ef6543_13db8ddf",
       "range": {
         "startLine": 90,
         "startChar": 8,
@@ -91,6 +163,30 @@
       "revId": "b056bab828a6cdce97b22d6aecc62096ab73a6bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e630330c_30e16ae6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-16T19:11:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1bb1b096_baf63087",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 32
+      },
+      "revId": "b056bab828a6cdce97b22d6aecc62096ab73a6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
