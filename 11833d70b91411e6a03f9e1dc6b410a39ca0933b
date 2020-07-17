@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "19a1fb15_2312e7d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-17T18:46:52Z",
+      "side": 1,
+      "message": "Mostly good",
+      "revId": "11833d70b91411e6a03f9e1dc6b410a39ca0933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "517a1755_98674199",
         "filename": "appengine/monorail/services/caches.py",
         "patchSetId": 14
@@ -253,6 +270,52 @@
         "startChar": 7,
         "endLine": 421,
         "endChar": 65
+      },
+      "revId": "11833d70b91411e6a03f9e1dc6b410a39ca0933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "831a86f7_c347f5c3",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-17T18:46:52Z",
+      "side": 1,
+      "message": "Nit on style:\nif not self.pb_class:\n  if self.use_redis:\n    return json.dumps(value)\n  else:\n    return value",
+      "range": {
+        "startLine": 503,
+        "startChar": 4,
+        "endLine": 506,
+        "endChar": 18
+      },
+      "revId": "11833d70b91411e6a03f9e1dc6b410a39ca0933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e15b79fa_38ed9403",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-17T18:46:52Z",
+      "side": 1,
+      "message": "Does this read easier?\n\"Deserialize L2 cache string into application proto, string, or int\"",
+      "range": {
+        "startLine": 513,
+        "startChar": 7,
+        "endLine": 513,
+        "endChar": 69
       },
       "revId": "11833d70b91411e6a03f9e1dc6b410a39ca0933b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
