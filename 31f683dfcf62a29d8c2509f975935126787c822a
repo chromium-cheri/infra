@@ -70,6 +70,30 @@
       "revId": "31f683dfcf62a29d8c2509f975935126787c822a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b088a36_694f4c1b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-17T21:34:31Z",
+      "side": 1,
+      "message": "Done. Oh God!! i need to take a break.",
+      "parentUuid": "782f570a_d38f95c7",
+      "range": {
+        "startLine": 94,
+        "startChar": 1,
+        "endLine": 94,
+        "endChar": 20
+      },
+      "revId": "31f683dfcf62a29d8c2509f975935126787c822a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
