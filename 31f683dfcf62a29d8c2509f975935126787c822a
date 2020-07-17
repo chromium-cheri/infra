@@ -94,6 +94,30 @@
       "revId": "31f683dfcf62a29d8c2509f975935126787c822a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "454568eb_1eb63fde",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-17T23:49:30Z",
+      "side": 1,
+      "message": "😄",
+      "parentUuid": "6b088a36_694f4c1b",
+      "range": {
+        "startLine": 94,
+        "startChar": 1,
+        "endLine": 94,
+        "endChar": 20
+      },
+      "revId": "31f683dfcf62a29d8c2509f975935126787c822a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
