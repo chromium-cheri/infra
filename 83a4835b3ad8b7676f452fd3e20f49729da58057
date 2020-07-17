@@ -50,6 +50,24 @@
       "revId": "83a4835b3ad8b7676f452fd3e20f49729da58057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a66e29a_e1bba3f0",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-17T20:27:59Z",
+      "side": 1,
+      "message": "Whoops. I now have the setting that removes whitespace on save enabled, so hopefully that mistake will stop happening. Thanks for all the feedback!",
+      "parentUuid": "33b3644a_aae83f09",
+      "revId": "83a4835b3ad8b7676f452fd3e20f49729da58057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
