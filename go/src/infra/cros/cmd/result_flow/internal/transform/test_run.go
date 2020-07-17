@@ -7,6 +7,8 @@ package transform
 import (
 	"context"
 	"fmt"
+	"infra/cros/cmd/result_flow/internal/inventory"
+	"regexp"
 
 	structpb "github.com/golang/protobuf/ptypes/struct"
 	"github.com/golang/protobuf/ptypes/timestamp"
@@ -32,13 +34,16 @@ type testRunner struct {
 	createTime *timestamp.Timestamp
 	startTime  *timestamp.Timestamp
 	endTime    *timestamp.Timestamp
+	botID      string
 
 	req *runner.Request
 	res *runner.Result
+
+	invC inventory.Client
 }
 
 // LoadTestRunnerBuildBucketResp loads a Test Runner build from Buildbucket response.
-func LoadTestRunnerBuildBucketResp(ctx context.Context, parentUID string, b *bbpb.Build, bb *result_flow.BuildbucketConfig) (TestRunResult, error) {
+func LoadTestRunnerBuildBucketResp(ctx context.Context, parentUID string, b *bbpb.Build, bb *result_flow.BuildbucketConfig, invC inventory.Client) (TestRunResult, error) {
 	if b == nil {
 		return nil, fmt.Errorf("empty build")
 	}
@@ -50,6 +55,7 @@ func LoadTestRunnerBuildBucketResp(ctx context.Context, parentUID string, b *bbp
 		createTime: b.GetCreateTime(),
 		startTime:  b.GetStartTime(),
 		endTime:    b.GetEndTime(),
+		invC:       invC,
 	}
 	var err error
 	prop := b.GetInput().GetProperties()
@@ -68,6 +74,11 @@ func LoadTestRunnerBuildBucketResp(ctx context.Context, parentUID string, b *bbp
 		logging.Infof(ctx, "Build has no output properties yet, %d", b.GetId())
 		return c, nil
 	}
+	botID, ok := getOutputPropertiesValue(b, "bot_id")
+	if !ok {
+		logging.Infof(ctx, "Build has no bot ID attached, %d", b.GetId())
+	}
+	c.botID = botID.GetStringValue()
 	setDefaultStructValues(b.GetOutput().GetProperties())
 	c.res, err = extractTestRunnerResult(v)
 	return c, err
@@ -101,8 +112,8 @@ func extractTestRunnerResult(rs *structpb.Value) (*runner.Result, error) {
 }
 
 // ToTestRun derives a TestRun entity from a test runner build.
-// TODO(lxn@): Figure out how to get Model from ChromeOS Inventory.
-func (c *testRunner) ToTestRun(context.Context) *analytics.TestRun {
+func (c *testRunner) ToTestRun(ctx context.Context) *analytics.TestRun {
+	var err error
 	r := &analytics.TestRun{
 		BuildId:      c.id,
 		DisplayName:  c.req.GetTest().GetAutotest().GetDisplayName(),
@@ -119,6 +130,9 @@ func (c *testRunner) ToTestRun(context.Context) *analytics.TestRun {
 		r.Verdict = inferTestRunVerdict(c.status, c.res)
 		r.FullLogUrl = c.res.GetAutotestResult().GetSynchronousLogDataUrl()
 		r.Prejob = inferPrejobVerdict(c.res)
+		if r.Model, err = fetchModel(ctx, c.invC, c.botID); err != nil {
+			logging.Errorf(ctx, "Failed to fetch model name, err: %v", err)
+		}
 	}
 	return r
 }
@@ -196,4 +210,25 @@ func (c *testRunner) ToTestCaseResults(context.Context) []*analytics.TestCaseRes
 		})
 	}
 	return r
+}
+
+func fetchModel(ctx context.Context, c inventory.Client, bot string) (string, error) {
+	dutHostName, err := botNameToDut(bot)
+	if err != nil {
+		return "", err
+	}
+	dut, err := c.GetDutInfoFromHostname(ctx, dutHostName)
+	if err != nil {
+		return "", err
+	}
+	return dut.GetCommon().GetLabels().GetModel(), nil
+}
+
+func botNameToDut(bot string) (string, error) {
+	re := regexp.MustCompile("crossk-([a-z,0-9,-]*)")
+	match := re.FindStringSubmatch(bot)
+	if len(match) != 2 {
+		return "", fmt.Errorf("failed to extract DUT name from %s", bot)
+	}
+	return match[1], nil
 }
