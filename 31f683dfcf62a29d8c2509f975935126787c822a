@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2f15876_afc7f9b4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-17T10:18:53Z",
+      "side": 1,
+      "message": "should it return failure if machine\u003d\u003dnil?, seems line91 will be broken immediately.",
+      "range": {
+        "startLine": 94,
+        "startChar": 1,
+        "endLine": 94,
+        "endChar": 20
+      },
+      "revId": "31f683dfcf62a29d8c2509f975935126787c822a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
