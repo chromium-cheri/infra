@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7531f95_c6a36e36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T14:43:43Z",
+      "side": 1,
+      "message": "LGTM, thanks for taking this on!",
+      "revId": "7e774daaaf10f0552e95b1a08955887e8ef99323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cde32aa4_0b4613bb",
+        "filename": "appengine/monorail/api/features_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T14:43:43Z",
+      "side": 1,
+      "message": "FYI, as is, I think any external user could add any other member as an editor to a hotlist, so this is circumventable. \n\nIt will definitely make things better than they currently are, though. We can always restrict more or make additional changes as needed in the future.",
+      "range": {
+        "startLine": 80,
+        "startChar": 45,
+        "endLine": 80,
+        "endChar": 63
+      },
+      "revId": "7e774daaaf10f0552e95b1a08955887e8ef99323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eae13fbe_8fd55b0a",
+        "filename": "appengine/monorail/api/features_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T14:43:43Z",
+      "side": 1,
+      "message": "Neat! Logging this result is a cool idea.",
+      "range": {
+        "startLine": 85,
+        "startChar": 11,
+        "endLine": 85,
+        "endChar": 44
+      },
+      "revId": "7e774daaaf10f0552e95b1a08955887e8ef99323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
