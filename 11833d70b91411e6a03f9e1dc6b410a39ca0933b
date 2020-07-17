@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "446db360_fbaea61a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T17:58:16Z",
+      "side": 1,
+      "message": "Nit: We should probably rename this to something like \" Redis function parity with Memcache for TwoLevelCache\" or something since there are other Memcache uses we know about as well.",
+      "revId": "11833d70b91411e6a03f9e1dc6b410a39ca0933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5872a10_69573889",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 14
@@ -16,6 +33,299 @@
       "revId": "11833d70b91411e6a03f9e1dc6b410a39ca0933b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be878f74_472f413e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T17:58:16Z",
+      "side": 1,
+      "message": "This LGTM - I added some comments that mostly nits and comments on the comments. I would be happy with having this submitted after those are resolved. ",
+      "revId": "11833d70b91411e6a03f9e1dc6b410a39ca0933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "517a1755_98674199",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T17:58:16Z",
+      "side": 1,
+      "message": "This seems like it\u0027s not necessary a PB_Class_type since it could also be a generic Python object, depending on what\u0027s stored in the cache. \n\nIf so, we could use \"Any\" here.",
+      "range": {
+        "startLine": 314,
+        "startChar": 41,
+        "endLine": 314,
+        "endChar": 54
+      },
+      "revId": "11833d70b91411e6a03f9e1dc6b410a39ca0933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d204915_32b0de96",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T17:58:16Z",
+      "side": 1,
+      "message": "I think a format like \"Reads a set of keys from the cache\" might make more sense as a comment. Ultimately, whether the function uses Redis or Memcache is an implementation detail rather than the defining trait of the function. ie: from the perspective of an outside caller using this function, the fact that it reads data from a cache is more important than the fact that it decided between Memcache and Redis.",
+      "range": {
+        "startLine": 315,
+        "startChar": 8,
+        "endLine": 315,
+        "endChar": 42
+      },
+      "revId": "11833d70b91411e6a03f9e1dc6b410a39ca0933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af003f99_ae2015ce",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T17:58:16Z",
+      "side": 1,
+      "message": "Nit: In addition, # type, we usually also add string docs on \"Args\" and \"Returns\". ie: here\u0027s an example: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/features/features_bizobj.py;l\u003d62",
+      "range": {
+        "startLine": 315,
+        "startChar": 41,
+        "endLine": 315,
+        "endChar": 45
+      },
+      "revId": "11833d70b91411e6a03f9e1dc6b410a39ca0933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d90eb28_2ab11a43",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T17:58:16Z",
+      "side": 1,
+      "message": "Nit: No space, to match style of other docs.",
+      "range": {
+        "startLine": 315,
+        "startChar": 7,
+        "endLine": 315,
+        "endChar": 8
+      },
+      "revId": "11833d70b91411e6a03f9e1dc6b410a39ca0933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b56fbc8_092873ac",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T17:58:16Z",
+      "side": 1,
+      "message": "Nit: I think we should use \"Mapping\", not \"Dict\"",
+      "range": {
+        "startLine": 322,
+        "startChar": 13,
+        "endLine": 322,
+        "endChar": 17
+      },
+      "revId": "11833d70b91411e6a03f9e1dc6b410a39ca0933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12930aff_ef5bfec8",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T17:58:16Z",
+      "side": 1,
+      "message": "Same comment as above. Probably \"Any\".",
+      "range": {
+        "startLine": 338,
+        "startChar": 41,
+        "endLine": 338,
+        "endChar": 54
+      },
+      "revId": "11833d70b91411e6a03f9e1dc6b410a39ca0933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "628ae3cd_7da540c3",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T17:58:16Z",
+      "side": 1,
+      "message": "Nit: Should this be \"Sequence[str]\"?",
+      "range": {
+        "startLine": 383,
+        "startChar": 13,
+        "endLine": 383,
+        "endChar": 16
+      },
+      "revId": "11833d70b91411e6a03f9e1dc6b410a39ca0933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acbcd4b5_bb0e60b8",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T17:58:16Z",
+      "side": 1,
+      "message": "Nit: type",
+      "range": {
+        "startLine": 419,
+        "startChar": 6,
+        "endLine": 419,
+        "endChar": 10
+      },
+      "revId": "11833d70b91411e6a03f9e1dc6b410a39ca0933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "933280d1_c71ed1f6",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T17:58:16Z",
+      "side": 1,
+      "message": "It would be better to put this under a \"Returns\" comment than the main description for the function.",
+      "range": {
+        "startLine": 420,
+        "startChar": 7,
+        "endLine": 421,
+        "endChar": 65
+      },
+      "revId": "11833d70b91411e6a03f9e1dc6b410a39ca0933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "275d58f1_6cc1f8d3",
+        "filename": "appengine/monorail/services/test/caches_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T17:58:16Z",
+      "side": 1,
+      "message": "Nit: WDYT about AbstractTwoLevelCacheTest_Memcache and AbstractTwoLevelCacheTest_Redis? Reading \"MemcacheAbstractTwoLevelCacheTest\" kind of makes me think there\u0027s a class named \"MemcacheAbstractTwoLevelCache\" out there.",
+      "range": {
+        "startLine": 170,
+        "startChar": 6,
+        "endLine": 170,
+        "endChar": 39
+      },
+      "revId": "11833d70b91411e6a03f9e1dc6b410a39ca0933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c7a91e2_fa015cd3",
+        "filename": "appengine/monorail/services/test/caches_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T17:58:16Z",
+      "side": 1,
+      "message": "Thanks for adding these test cases for both Memcache and Redis! \n\nOptional nit: To stick with the naming conventions used by other test functions, could it make sense to name these tests something more like: \"testWriteToMemcache_String\", \"testWriteToMemcache_ProtobufInt\", \"testWriteToMemcache_List\"?\n\nWhen thinking of test names, I usually try to lean towards human readable names (ie: use case focused) over names that describe data used by the test. ie: \"testWriteToMemcache_HugeValue\" below is sort of an example of this naming style applied to data types.",
+      "range": {
+        "startLine": 202,
+        "startChar": 26,
+        "endLine": 202,
+        "endChar": 29
+      },
+      "revId": "11833d70b91411e6a03f9e1dc6b410a39ca0933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d381fb3b_56e98638",
+        "filename": "appengine/monorail/services/test/caches_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T17:58:16Z",
+      "side": 1,
+      "message": "Should we also add a test case with a dict as well?",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 219,
+        "endChar": 37
+      },
+      "revId": "11833d70b91411e6a03f9e1dc6b410a39ca0933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
