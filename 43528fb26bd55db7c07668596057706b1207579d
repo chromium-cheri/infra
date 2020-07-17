@@ -693,6 +693,24 @@
     },
     {
       "key": {
+        "uuid": "c73a605c_1ff0b63a",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-17T17:40:49Z",
+      "side": 1,
+      "message": "FYI, I did consider improving this with Redis pub-sub to make a MESI coherency protocol. I did not finish the details, and I don\u0027t think this work could be finished in my tenure, but if you want to talk about this sometime, we should GVC.",
+      "parentUuid": "5e9de026_27938531",
+      "revId": "43528fb26bd55db7c07668596057706b1207579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5c67428_15a704b8",
         "filename": "appengine/monorail/services/caches.py",
         "patchSetId": 4

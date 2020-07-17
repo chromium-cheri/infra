@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5872a10_69573889",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-17T17:40:49Z",
+      "side": 1,
+      "message": "Hi everyone, this CL is ready for another round of review. Since last time: (1) Redis matches the Memcache outputs exactly, (2) Test uses FakeRedis and do not require a local Redis-server, (3) improved readability with separated test cases and functions that only have one function.\n\nThanks for the review and feedback! I will be online until 3pm pst today to respond to comments. ",
+      "revId": "11833d70b91411e6a03f9e1dc6b410a39ca0933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

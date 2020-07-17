@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "1ad093c4_38a17fbd",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-17T17:40:49Z",
+      "side": 1,
+      "message": "Deployed on dev! No errors when no caches are enabling Redis. Caches that do not have additional memcache functionality can enable Redis and they work. This CL is looking good and I am confident that it could be merged.",
+      "parentUuid": "2b5d19d1_1884f8b3",
+      "revId": "c8c5755db6d675a81b1f01abc6cfafa970e25d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91431683_7006e1d4",
         "filename": "appengine/monorail/services/caches.py",
         "patchSetId": 3
