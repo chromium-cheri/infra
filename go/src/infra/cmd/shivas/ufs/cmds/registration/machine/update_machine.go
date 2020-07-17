@@ -21,13 +21,13 @@ import (
 	ufsUtil "infra/unifiedfleet/app/util"
 )
 
-// ReregisterMachineCmd update Machine by given name.
-var ReregisterMachineCmd = &subcommands.Command{
-	UsageLine: "machine [Options...]",
-	ShortDesc: "Reregister/Update a machine(ChromeBook, Bare metal server, Macbook.) by name",
-	LongDesc:  cmdhelp.ReregisterMachineLongDesc,
+// UpdateMachineCmd update Machine by given name.
+var UpdateMachineCmd = &subcommands.Command{
+	UsageLine: "update-machine [Options...]",
+	ShortDesc: "Update a machine(Hardware asset: ChromeBook, Bare metal server, Macbook.) by name",
+	LongDesc:  cmdhelp.UpdateMachineLongDesc,
 	CommandRun: func() subcommands.CommandRun {
-		c := &reregisterMachine{}
+		c := &updateMachine{}
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.Flags.StringVar(&c.newSpecsFile, "f", "", cmdhelp.MachineFileText)
@@ -36,7 +36,7 @@ var ReregisterMachineCmd = &subcommands.Command{
 	},
 }
 
-type reregisterMachine struct {
+type updateMachine struct {
 	subcommands.CommandRunBase
 	authFlags    authcli.Flags
 	envFlags     site.EnvFlags
@@ -44,7 +44,7 @@ type reregisterMachine struct {
 	interactive  bool
 }
 
-func (c *reregisterMachine) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+func (c *updateMachine) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
 		cmdlib.PrintError(a, err)
 		return 1
@@ -52,7 +52,7 @@ func (c *reregisterMachine) Run(a subcommands.Application, args []string, env su
 	return 0
 }
 
-func (c *reregisterMachine) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
+func (c *updateMachine) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
 	if err := c.validateArgs(); err != nil {
 		return err
 	}
@@ -63,7 +63,6 @@ func (c *reregisterMachine) innerRun(a subcommands.Application, args []string, e
 		return err
 	}
 	e := c.envFlags.Env()
-	fmt.Printf("Using UnifiedFleet service %s\n", e.UnifiedFleetService)
 	ic := ufsAPI.NewFleetPRPCClient(&prpc.Client{
 		C:       hc,
 		Host:    e.UnifiedFleetService,
@@ -91,7 +90,7 @@ func (c *reregisterMachine) innerRun(a subcommands.Application, args []string, e
 	return nil
 }
 
-func (c *reregisterMachine) validateArgs() error {
+func (c *updateMachine) validateArgs() error {
 	if !c.interactive && c.newSpecsFile == "" {
 		return cmdlib.NewUsageError(c.Flags, "Wrong usage!!\nNeither JSON input file specified nor in interactive mode to accept input.")
 	}
