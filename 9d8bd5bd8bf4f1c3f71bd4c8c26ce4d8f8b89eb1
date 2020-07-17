@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fc29f18_d3980506",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-07-17T01:31:26Z",
+      "side": 1,
+      "message": "Thank you for pointing this out! I didn\u0027t realize that removing login element in app.yaml will cause user authentication problems. I\u0027ve uploaded a new patchset which remove the \"view/status\" route. I will solve this problem in next CL.",
+      "revId": "9d8bd5bd8bf4f1c3f71bd4c8c26ce4d8f8b89eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

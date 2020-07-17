@@ -22,6 +22,30 @@
       "revId": "bbcb0983a77f35a052ccaf702f4d388bce8334ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "384ee0e1_55a73ccb",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/app.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-07-17T01:31:26Z",
+      "side": 1,
+      "message": "I will temporarily remove this route and after supporting user authentication, it will be moved back. Track this issue in bug 1106565.",
+      "parentUuid": "14f35eeb_74474ec9",
+      "range": {
+        "startLine": 33,
+        "startChar": 18,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "revId": "bbcb0983a77f35a052ccaf702f4d388bce8334ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
