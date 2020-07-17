@@ -22,6 +22,30 @@
       "revId": "31f683dfcf62a29d8c2509f975935126787c822a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e4b36aa_74921e1b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-17T15:11:46Z",
+      "side": 1,
+      "message": "We check machine !\u003d nil and return error in the frontend registration layer.\nThis check is to avoid any null pointer exception when i get machine.Name on line 96.\n\nActually append works on nil slices (realized it now :) )\nhttps://tour.golang.org/moretypes/15\n\t// append works on nil slices.",
+      "parentUuid": "b2f15876_afc7f9b4",
+      "range": {
+        "startLine": 94,
+        "startChar": 1,
+        "endLine": 94,
+        "endChar": 20
+      },
+      "revId": "31f683dfcf62a29d8c2509f975935126787c822a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
