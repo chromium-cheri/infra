@@ -19,7 +19,6 @@ import (
 	proto "infra/unifiedfleet/api/v1/proto"
 	api "infra/unifiedfleet/api/v1/rpc"
 	"infra/unifiedfleet/app/controller"
-	"infra/unifiedfleet/app/model/configuration"
 	"infra/unifiedfleet/app/util"
 )
 
@@ -139,26 +138,25 @@ func (fs *FleetServerImpl) ImportMachines(ctx context.Context, req *api.ImportMa
 	if err := api.ValidateResourceKey(nics.Nics, "Name"); err != nil {
 		return nil, errors.Annotate(err, "nic has invalid chars").Err()
 	}
-	_, _, _, machineToNics, machineToDracs := util.ProcessNics(nics.Nics)
-	logging.Debugf(ctx, "Importing %d machines", len(resp.Machines))
-	pageSize := fs.getImportPageSize()
+	logging.Debugf(ctx, "Querying machine-db to get the list of dracs")
+	dracs, err := mdbClient.ListDRACs(ctx, &crimson.ListDRACsRequest{})
+	if err != nil {
+		return nil, machineDBServiceFailureStatus("ListDRACs").Err()
+	}
+	if err := api.ValidateResourceKey(dracs.Dracs, "Name"); err != nil {
+		return nil, errors.Annotate(err, "drac has invalid chars").Err()
+	}
+	logging.Debugf(ctx, "Parsing nic and drac")
+	_, _, _, machineToNics, machineToDracs := util.ProcessNetworkInterfaces(nics.Nics, dracs.Dracs)
 	machines := util.ToChromeMachines(resp.GetMachines(), machineToNics, machineToDracs)
 	if err := api.ValidateResourceKey(machines, "Name"); err != nil {
 		return nil, errors.Annotate(err, "machines has invalid chars").Err()
 	}
-	for i := 0; ; i += pageSize {
-		end := util.Min(i+pageSize, len(machines))
-		logging.Debugf(ctx, "importing %dth - %dth", i, end-1)
-		res, err := controller.ImportMachines(ctx, machines[i:end])
-		s := processImportDatastoreRes(res, err)
-		if s.Err() != nil {
-			return s.Proto(), s.Err()
-		}
-		if i+pageSize >= len(machines) {
-			break
-		}
+	res, err := controller.ImportMachines(ctx, machines, fs.getImportPageSize())
+	s := processImportDatastoreRes(res, err)
+	if s.Err() != nil {
+		return s.Proto(), s.Err()
 	}
-
 	return successStatus.Proto(), nil
 }
 
@@ -356,58 +354,25 @@ func (fs *FleetServerImpl) ImportNics(ctx context.Context, req *api.ImportNicsRe
 		return nil, machineDBConnectionFailureStatus.Err()
 	}
 	logging.Debugf(ctx, "Querying machine-db to get the list of nics")
-	resp, err := mdbClient.ListNICs(ctx, &crimson.ListNICsRequest{})
+	nics, err := mdbClient.ListNICs(ctx, &crimson.ListNICsRequest{})
 	if err != nil {
-		return nil, machineDBServiceFailureStatus("ListMachines").Err()
+		return nil, machineDBServiceFailureStatus("ListNICs").Err()
 	}
-	if err := api.ValidateResourceKey(resp.Nics, "Name"); err != nil {
+	if err := api.ValidateResourceKey(nics.Nics, "Name"); err != nil {
 		return nil, errors.Annotate(err, "nic has invalid chars").Err()
 	}
+	dracs, err := mdbClient.ListDRACs(ctx, &crimson.ListDRACsRequest{})
+	if err != nil {
+		return nil, machineDBServiceFailureStatus("ListDRACs").Err()
+	}
+	if err := api.ValidateResourceKey(dracs.Dracs, "Name"); err != nil {
+		return nil, errors.Annotate(err, "drac has invalid chars").Err()
+	}
 
-	pageSize := fs.getImportPageSize()
-	newNics, newDracs, dhcps, _, _ := util.ProcessNics(resp.Nics)
-	// Please note that the importing here is not in one transaction, which
-	// actually may cause data incompleteness. But as the importing job
-	// will be triggered periodically, such incompleteness that's caused by
-	// potential failure will be ignored.
-	logging.Debugf(ctx, "Importing %d nics", len(newNics))
-	for i := 0; ; i += pageSize {
-		end := util.Min(i+pageSize, len(newNics))
-		logging.Debugf(ctx, "importing nics %dth - %dth", i, end-1)
-		res, err := controller.ImportNics(ctx, newNics[i:end])
-		s := processImportDatastoreRes(res, err)
-		if s.Err() != nil {
-			return s.Proto(), s.Err()
-		}
-		if i+pageSize >= len(newNics) {
-			break
-		}
-	}
-	logging.Debugf(ctx, "Importing %d dracs", len(newDracs))
-	for i := 0; ; i += pageSize {
-		end := util.Min(i+pageSize, len(newDracs))
-		logging.Debugf(ctx, "importing dracs %dth - %dth", i, end-1)
-		res, err := controller.ImportDracs(ctx, newDracs[i:end])
-		s := processImportDatastoreRes(res, err)
-		if s.Err() != nil {
-			return s.Proto(), s.Err()
-		}
-		if i+pageSize >= len(newDracs) {
-			break
-		}
-	}
-	logging.Debugf(ctx, "Importing %d dhcps", len(dhcps))
-	for i := 0; ; i += pageSize {
-		end := util.Min(i+pageSize, len(dhcps))
-		logging.Debugf(ctx, "importing dhcps %dth - %dth", i, end-1)
-		res, err := configuration.ImportDHCPConfigs(ctx, dhcps[i:end])
-		s := processImportDatastoreRes(res, err)
-		if s.Err() != nil {
-			return s.Proto(), s.Err()
-		}
-		if i+pageSize >= len(dhcps) {
-			break
-		}
+	res, err := controller.ImportNetworkInterfaces(ctx, nics.Nics, dracs.Dracs, fs.getImportPageSize())
+	s := processImportDatastoreRes(res, err)
+	if s.Err() != nil {
+		return s.Proto(), s.Err()
 	}
 	return successStatus.Proto(), nil
 }
@@ -425,43 +390,36 @@ func (fs *FleetServerImpl) ImportDatacenters(ctx context.Context, req *api.Impor
 		return nil, invalidConfigServiceName.Err()
 	}
 
-	logging.Debugf(ctx, "Importing datacenters from luci-config: %s", configSource.FileName)
+	logging.Debugf(ctx, "Importing the datacenter config file from luci-config: %s", configSource.FileName)
 	cfgInterface := fs.newCfgInterface(ctx)
-	fetchedConfigs, err := cfgInterface.GetConfig(ctx, luciconfig.ServiceSet(configSource.ConfigServiceName), configSource.FileName, false)
+	c, err := cfgInterface.GetConfig(ctx, luciconfig.ServiceSet(configSource.ConfigServiceName), datacenterConfigFile, false)
 	if err != nil {
-		return nil, configServiceFailureStatus.Err()
+		return nil, err
 	}
-	dc := &crimsonconfig.Datacenter{}
-	if err := luciproto.UnmarshalTextML(fetchedConfigs.Content, dc); err != nil {
-		return nil, invalidConfigFileContentStatus.Err()
+	dcs := &crimsonconfig.Datacenters{}
+	if err := luciproto.UnmarshalTextML(c.Content, dcs); err != nil {
+		return nil, err
 	}
-	logging.Debugf(ctx, "processing datacenter: %s", dc.GetName())
+	datacenters := make([]*crimsonconfig.Datacenter, 0)
+	for _, dc := range dcs.GetDatacenter() {
+		logging.Debugf(ctx, "Importing datacenters from luci-config: %s", dc)
+		fetchedConfigs, err := cfgInterface.GetConfig(ctx, luciconfig.ServiceSet(configSource.ConfigServiceName), dc, false)
+		if err != nil {
+			return nil, configServiceFailureStatus.Err()
+		}
+		cdc := &crimsonconfig.Datacenter{}
+		if err := luciproto.UnmarshalTextML(fetchedConfigs.Content, cdc); err != nil {
+			return nil, invalidConfigFileContentStatus.Err()
+		}
+		datacenters = append(datacenters, cdc)
+	}
 
-	pageSize := fs.getImportPageSize()
-	res, err := controller.ImportDatacenter(ctx, dc, pageSize)
+	res, err := controller.ImportDatacenter(ctx, datacenters, fs.getImportPageSize())
 	s := processImportDatastoreRes(res, err)
 	if s.Err() != nil {
 		return s.Proto(), s.Err()
 	}
 	return successStatus.Proto(), nil
-}
-
-// ImportDatacenterConfigs imports the datacenter configs
-//
-// It's not an exposed RPC.
-func (fs *FleetServerImpl) ImportDatacenterConfigs(ctx context.Context) ([]string, error) {
-	logging.Debugf(ctx, "Importing the default datacenter config file from luci-config: %s", datacenterConfigFile)
-	cfgInterface := fs.newCfgInterface(ctx)
-	c, err := cfgInterface.GetConfig(ctx, luciconfig.ServiceSet(DefaultMachineDBService), datacenterConfigFile, false)
-	if err != nil {
-		return nil, err
-	}
-	dcs := &crimsonconfig.Datacenters{}
-	logging.Debugf(ctx, "%#v", c)
-	if err := luciproto.UnmarshalTextML(c.Content, dcs); err != nil {
-		return nil, err
-	}
-	return dcs.GetDatacenter(), nil
 }
 
 // CreateKVM creates kvm entry in database.
