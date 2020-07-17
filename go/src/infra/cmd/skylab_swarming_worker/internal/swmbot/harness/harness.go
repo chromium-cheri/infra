@@ -80,7 +80,7 @@ func Open(ctx context.Context, b *swmbot.Info, o ...Option) (i *Info, err error)
 	for _, o := range o {
 		o(i)
 	}
-	i.BotInfo = i.loadBotInfo(b)
+	i.BotInfo = i.loadBotInfo(ctx, b)
 	d, sv := i.loadDUTInfo(ctx, b)
 	i.DUTName = d.GetCommon().GetHostname()
 
@@ -103,11 +103,11 @@ func (i *Info) ParserArgs() parser.Args {
 	}
 }
 
-func (i *Info) loadBotInfo(b *swmbot.Info) *swmbot.LocalState {
+func (i *Info) loadBotInfo(ctx context.Context, b *swmbot.Info) *swmbot.LocalState {
 	if i.err != nil {
 		return nil
 	}
-	bi, err := botinfo.Open(b)
+	bi, err := botinfo.Open(ctx, i.DUTName, b)
 	if err != nil {
 		i.err = err
 		return nil

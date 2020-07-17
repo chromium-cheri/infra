@@ -24,6 +24,7 @@ type Info struct {
 	LuciferBinDir    string
 	ParserPath       string
 	SwarmingService  string
+	UFSService       string
 	Task             Task
 }
 
@@ -39,6 +40,7 @@ type Info struct {
 //   PARSER_PATH: Path to the autotest_status_parser installation.
 //   SKYLAB_DUT_ID: skylab_inventory id of the DUT that belongs to this bot.
 //   SWARMING_SERVICE: Swarming service host, e.g. https://foo.appspot.com.
+//   UFS_SERVICE: UFS service host, e.g. https://foo.appspot.com.
 //
 // Per-task variables:
 //
@@ -52,6 +54,7 @@ func GetInfo() *Info {
 		LuciferBinDir:    os.Getenv("LUCIFER_TOOLS_DIR"),
 		ParserPath:       os.Getenv("PARSER_PATH"),
 		SwarmingService:  os.Getenv("SWARMING_SERVICE"),
+		UFSService:       os.Getenv("UFS_SERVICE"),
 		Task: Task{
 			RunID: os.Getenv("SWARMING_TASK_ID"),
 		},
