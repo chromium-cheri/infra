@@ -6,6 +6,8 @@ package swmbot
 
 import (
 	"encoding/json"
+
+	ufsProto "infra/unifiedfleet/api/v1/proto"
 )
 
 // LocalState contains persistent bot information that is cached on the
@@ -68,4 +70,25 @@ func Unmarshal(data []byte, bi *LocalState) error {
 		bi.ProvisionableAttributes = make(map[string]string)
 	}
 	return nil
+}
+
+var ufsStateMap = map[HostState]ufsProto.State{
+	HostReady:             ufsProto.State_STATE_SERVING,
+	HostNeedsReset:        ufsProto.State_STATE_NEEDS_RESET,
+	HostNeedsRepair:       ufsProto.State_STATE_NEEDS_REPAIR,
+	HostRepairFailed:      ufsProto.State_STATE_REPAIR_FAILED,
+	HostNeedsDeploy:       ufsProto.State_STATE_REGISTERED,
+	HostNeedsManualRepair: ufsProto.State_STATE_DISABLED,
+	HostManualRepair:      ufsProto.State_STATE_DEPLOYED_TESTING,
+	HostNeedsReplacement:  ufsProto.State_STATE_DECOMMISSIONED,
+	HostReserved:          ufsProto.State_STATE_RESERVED,
+}
+
+// UFSState converts HostState to UFS state.
+func (s HostState) UFSState() ufsProto.State {
+	state, ok := ufsStateMap[s]
+	if ok {
+		return state
+	}
+	return ufsProto.State_STATE_UNSPECIFIED
 }

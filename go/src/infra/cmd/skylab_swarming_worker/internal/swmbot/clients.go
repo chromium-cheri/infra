@@ -14,6 +14,7 @@ import (
 	invV2 "infra/appengine/cros/lab_inventory/api/v1"
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/cmd/skylab_swarming_worker/internal/admin"
+	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 )
 
 // WithTaskAccount returns a context using the Swarming task service
@@ -63,6 +64,25 @@ func InventoryV2Client(ctx context.Context, b *Info) (invV2.InventoryClient, err
 	c := invV2.NewInventoryPRPCClient(pc)
 	if err != nil {
 		return nil, errors.Annotate(err, "create inventory V2 client").Err()
+	}
+	return c, nil
+}
+
+// UFSClient returns an FleetClient for the current UFS service. The context
+// should use an explicit service account using WithTaskAccount or
+// WithSystemAccount; otherwise the default service account is used.
+func UFSClient(ctx context.Context, b *Info) (ufsAPI.FleetClient, error) {
+	o := auth.Options{
+		Method: auth.LUCIContextMethod,
+		Scopes: []string{
+			auth.OAuthScopeEmail,
+			"https://www.googleapis.com/auth/cloud-platform",
+		},
+	}
+	pc, err := admin.NewPrpcClient(ctx, b.UFSService, o)
+	c := ufsAPI.NewFleetPRPCClient(pc)
+	if err != nil {
+		return nil, errors.Annotate(err, "create UFS client").Err()
 	}
 	return c, nil
 }

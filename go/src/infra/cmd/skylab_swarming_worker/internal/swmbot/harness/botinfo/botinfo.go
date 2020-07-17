@@ -7,19 +7,25 @@
 package botinfo
 
 import (
+	"context"
 	"fmt"
 	"io/ioutil"
+	"log"
 	"path/filepath"
 
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cmd/skylab_swarming_worker/internal/swmbot"
+	ufsProto "infra/unifiedfleet/api/v1/proto"
+	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 )
 
 // Store holds a bot's botinfo and adds a Close method.
 type Store struct {
+	ctx context.Context
 	swmbot.LocalState
-	bot *swmbot.Info
+	bot     *swmbot.Info
+	dutName string
 }
 
 // Close writes the BotInfo back to disk.  This method does nothing on
@@ -30,6 +36,10 @@ func (s *Store) Close() error {
 	}
 	if s.bot == nil {
 		return nil
+	}
+	err := s.updateDutState()
+	if err != nil {
+		log.Printf("Fail to update state in UFS")
 	}
 	data, err := swmbot.Marshal(&s.LocalState)
 	if err != nil {
@@ -44,8 +54,12 @@ func (s *Store) Close() error {
 
 // Open loads the BotInfo for the Bot.  The BotInfo should be closed
 // afterward to write it back.
-func Open(b *swmbot.Info) (*Store, error) {
-	s := Store{bot: b}
+func Open(ctx context.Context, dutName string, b *swmbot.Info) (*Store, error) {
+	s := Store{
+		ctx:     ctx,
+		bot:     b,
+		dutName: dutName,
+	}
 	data, err := ioutil.ReadFile(botinfoFilePath(b))
 	if err != nil {
 		return nil, errors.Annotate(err, "open botinfo").Err()
@@ -53,7 +67,34 @@ func Open(b *swmbot.Info) (*Store, error) {
 	if err := swmbot.Unmarshal(data, &s.LocalState); err != nil {
 		return nil, errors.Annotate(err, "open botinfo").Err()
 	}
+
 	return &s, nil
+}
+
+// updateDutState send bot state to the UFS service.
+func (s *Store) updateDutState() error {
+	if s.dutName == "" {
+		return errors.New("DUT name is empty")
+	}
+
+	log.Printf("Try to update state on UFS %s: %s", s.dutName, s.LocalState.HostState)
+
+	ufsClient, err := swmbot.UFSClient(s.ctx, s.bot)
+	if err != nil {
+		return errors.Annotate(err, "Fail to create UFS client").Err()
+	}
+
+	resourceName := "hosts/" + s.dutName
+	_, err = ufsClient.UpdateState(s.ctx, &ufsAPI.UpdateStateRequest{
+		State: &ufsProto.StateRecord{
+			ResourceName: resourceName,
+			State:        s.LocalState.HostState.UFSState(),
+		},
+	})
+	if err != nil {
+		return errors.Annotate(err, "Fail update state on UFS").Err()
+	}
+	return nil
 }
 
 // botinfoFilePath returns the path for caching dimensions for the given bot.
