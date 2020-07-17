@@ -22,6 +22,29 @@
       "revId": "31c7f64835ba48148df8d1fc9975e552b61d5a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa8c8464_5e41a0a6",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-17T06:42:18Z",
+      "side": 1,
+      "message": "please adjust the order, put #274 in front of #273, also resolve the comment.",
+      "range": {
+        "startLine": 273,
+        "startChar": 1,
+        "endLine": 273,
+        "endChar": 16
+      },
+      "revId": "31c7f64835ba48148df8d1fc9975e552b61d5a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
