@@ -22,6 +22,30 @@
       "revId": "ca9b463b2dde840eab80ea479145026615e58293",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "004c1da6_9f746805",
+        "filename": "go/src/infra/tools/dirmd/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-17T17:51:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5231c13_9b002b91",
+      "range": {
+        "startLine": 72,
+        "startChar": 32,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "revId": "ca9b463b2dde840eab80ea479145026615e58293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
