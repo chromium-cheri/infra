@@ -46,6 +46,30 @@
       "revId": "31f683dfcf62a29d8c2509f975935126787c822a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "782f570a_d38f95c7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-17T18:31:44Z",
+      "side": 1,
+      "message": "but you already get machine.Name in line 92? if machine\u003dnil, it will break at line 92 without steping into this line?",
+      "parentUuid": "8e4b36aa_74921e1b",
+      "range": {
+        "startLine": 94,
+        "startChar": 1,
+        "endLine": 94,
+        "endChar": 20
+      },
+      "revId": "31f683dfcf62a29d8c2509f975935126787c822a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
