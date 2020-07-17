@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cc92a34_ded4a831",
+        "filename": "go/src/infra/cmd/skylab/internal/site/site.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-07-17T18:40:57Z",
+      "side": 1,
+      "message": "ayatane@: In particular, I decided to add an accessor directly to the struct here.",
+      "range": {
+        "startLine": 43,
+        "startChar": 21,
+        "endLine": 43,
+        "endChar": 41
+      },
+      "revId": "7306778c56569ae68f8c9cff9f7fe5cb1f536a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
