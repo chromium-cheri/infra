@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f982c2a_b7e38dbd",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-17T03:56:01Z",
+      "side": 1,
+      "message": "Do we need the ip of the host machine as well?",
+      "revId": "be7c861549ba66d2cb27f45bacb54f6ad434eb3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
