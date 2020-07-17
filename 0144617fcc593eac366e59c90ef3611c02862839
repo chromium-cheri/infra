@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5ec7c20_bcfda22a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T19:59:12Z",
+      "side": 1,
+      "message": "Awesome, looking good! :) Just a few last tiny nits related to comments, but feels like it should be ready to submit soon. :D",
+      "revId": "0144617fcc593eac366e59c90ef3611c02862839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "741ac18a_e18a2ac8",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T19:59:12Z",
+      "side": 1,
+      "message": "Nit: The main summary of a Python docstring should fit in one line. Maybe we could shorten this to something like: \"Get values for the given keys from RAM, the L2 cache, or the DB.\"",
+      "revId": "0144617fcc593eac366e59c90ef3611c02862839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ad42f0_2bdd8ab1",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T19:59:12Z",
+      "side": 1,
+      "message": "Nit: Lowercase c?",
+      "range": {
+        "startLine": 306,
+        "startChar": 68,
+        "endLine": 306,
+        "endChar": 69
+      },
+      "revId": "0144617fcc593eac366e59c90ef3611c02862839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68bfa7e6_0c557d4a",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T19:59:12Z",
+      "side": 1,
+      "message": "Nit: Line break between the first line of comments and this additional description.",
+      "range": {
+        "startLine": 334,
+        "startChar": 4,
+        "endLine": 334,
+        "endChar": 6
+      },
+      "revId": "0144617fcc593eac366e59c90ef3611c02862839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffe424a3_06707ad5",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T19:59:12Z",
+      "side": 1,
+      "message": "Nit: trailing whitespace. \n\nIf you haven\u0027t yet, I recommend configuring your code editor to automatically remove trailing whitespace, so that you don\u0027t have to worry about it. :)",
+      "range": {
+        "startLine": 335,
+        "startChar": 37,
+        "endLine": 335,
+        "endChar": 38
+      },
+      "revId": "0144617fcc593eac366e59c90ef3611c02862839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "139a4e04_6e9563ca",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T19:59:12Z",
+      "side": 1,
+      "message": "Nit: omit \"Returns:\"",
+      "revId": "0144617fcc593eac366e59c90ef3611c02862839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1624014b_3015bf0c",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T19:59:12Z",
+      "side": 1,
+      "message": "Nit: Line break",
+      "range": {
+        "startLine": 351,
+        "startChar": 0,
+        "endLine": 351,
+        "endChar": 9
+      },
+      "revId": "0144617fcc593eac366e59c90ef3611c02862839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17ef3ce0_8edfc0ef",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T19:59:12Z",
+      "side": 1,
+      "message": "Nit: omit \"Returns:\"",
+      "revId": "0144617fcc593eac366e59c90ef3611c02862839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa96d20f_b5a9d505",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T19:59:12Z",
+      "side": 1,
+      "message": "Nit: Dict -\u003e Mapping here too.",
+      "range": {
+        "startLine": 366,
+        "startChar": 31,
+        "endLine": 366,
+        "endChar": 35
+      },
+      "revId": "0144617fcc593eac366e59c90ef3611c02862839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ad14ae6_ec4a6def",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T19:59:12Z",
+      "side": 1,
+      "message": "Nit: I think it\u0027s more standard to omit \"Args:\" entirely if there\u0027s no Args.",
+      "range": {
+        "startLine": 457,
+        "startChar": 0,
+        "endLine": 458,
+        "endChar": 11
+      },
+      "revId": "0144617fcc593eac366e59c90ef3611c02862839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b950db1_5969cdbf",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T19:59:12Z",
+      "side": 1,
+      "message": "Nit: Can omit: \"Returns:\" here",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 482,
+        "endChar": 11
+      },
+      "revId": "0144617fcc593eac366e59c90ef3611c02862839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "889a9e07_0f2580e8",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T19:59:12Z",
+      "side": 1,
+      "message": "Nit: trailing space.",
+      "range": {
+        "startLine": 554,
+        "startChar": 65,
+        "endLine": 554,
+        "endChar": 66
+      },
+      "revId": "0144617fcc593eac366e59c90ef3611c02862839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
