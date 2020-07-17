@@ -96,6 +96,54 @@
     },
     {
       "key": {
+        "uuid": "d8b2ff0b_1aa82c2f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-17T03:36:41Z",
+      "side": 1,
+      "message": "Removed it and aggregated all validations.",
+      "parentUuid": "98d27af0_eff00874",
+      "range": {
+        "startLine": 49,
+        "startChar": 10,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "b056bab828a6cdce97b22d6aecc62096ab73a6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53e60241_43b4d15b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-17T03:36:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f6ea2da_4dc3d8ab",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 41
+      },
+      "revId": "b056bab828a6cdce97b22d6aecc62096ab73a6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84ef6543_13db8ddf",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
         "patchSetId": 4
@@ -131,6 +179,30 @@
       "side": 1,
       "message": "controller/machine.go",
       "parentUuid": "84ef6543_13db8ddf",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 33
+      },
+      "revId": "b056bab828a6cdce97b22d6aecc62096ab73a6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f12653e2_2d50f2db",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-17T03:36:41Z",
+      "side": 1,
+      "message": "Removed it and aggregated all validations.",
+      "parentUuid": "cd02d721_f0808879",
       "range": {
         "startLine": 90,
         "startChar": 8,
