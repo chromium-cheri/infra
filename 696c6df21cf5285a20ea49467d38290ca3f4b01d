@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44cd619b_250a4b4c",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1666,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-17T10:20:55Z",
+      "side": 1,
+      "message": "You said that browser lab won\u0027t use any interactive mode? If so we can skip interactive mode for resources which don\u0027t exist in OS lab yet.",
+      "range": {
+        "startLine": 1666,
+        "startChar": 5,
+        "endLine": 1666,
+        "endChar": 27
+      },
+      "revId": "696c6df21cf5285a20ea49467d38290ca3f4b01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
