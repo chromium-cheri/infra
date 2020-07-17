@@ -33,6 +33,24 @@
       "revId": "be7c861549ba66d2cb27f45bacb54f6ad434eb3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53dda677_02178a4e",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/rack_lse.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-17T05:42:00Z",
+      "side": 1,
+      "message": "yes. They\u0027re the same as what\u0027s saved in the Rack",
+      "parentUuid": "cc236bb7_cb8c6be9",
+      "revId": "be7c861549ba66d2cb27f45bacb54f6ad434eb3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
