@@ -270,7 +270,8 @@ message CreateDeviceManualRepairRecordRequest {
 message CreateDeviceManualRepairRecordResponse {}
 
 message UpdateDeviceManualRepairRecordRequest {
-  DeviceManualRepairRecord device_repair_record = 1;
+  string id = 1;
+  DeviceManualRepairRecord device_repair_record = 2;
 }
 
 message UpdateDeviceManualRepairRecordResponse {}
