@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2e0571e0_238796bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-07-17T09:02:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83926aa0_bc4cc7fc",
+      "revId": "ffe6c225b1ae7a7881b9c9ccccd60dff8c2a765d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad3693aa_205c0e56",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "ffe6c225b1ae7a7881b9c9ccccd60dff8c2a765d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c12a697_f8b27040",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-07-17T09:02:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad3693aa_205c0e56",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 52
+      },
+      "revId": "ffe6c225b1ae7a7881b9c9ccccd60dff8c2a765d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
