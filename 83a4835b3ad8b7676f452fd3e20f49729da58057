@@ -16,6 +16,40 @@
       "revId": "83a4835b3ad8b7676f452fd3e20f49729da58057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cea1ad45_30af8752",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T20:24:30Z",
+      "side": 1,
+      "message": "LGTM with one final nit to fix before submitting (just some new trailing whitespace that got added in the latest patchset)",
+      "revId": "83a4835b3ad8b7676f452fd3e20f49729da58057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33b3644a_aae83f09",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-17T20:24:30Z",
+      "side": 1,
+      "message": "Nit: Looks like some trailing whitespace got added here and below.",
+      "revId": "83a4835b3ad8b7676f452fd3e20f49729da58057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
