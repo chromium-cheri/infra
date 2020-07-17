@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0ecd194_1ab2f59b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-17T21:36:42Z",
+      "side": 1,
+      "message": "Mostly style stuff but one bug that I\u0027m a bit worried about around possibly ack\u0027ing messages that shouldn\u0027t be acked.",
+      "revId": "799439173d5e4e5a4a5f2f1f7bc6d5934e36e84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "032d3355_616bf925",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/test_runner.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-17T21:36:42Z",
+      "side": 1,
+      "message": "Generally commands should probably start with verbs (and I think most commands in CTP use dashes instead of underscores)\n\nMaybe upload-test-data?  or even upload-test-runner-data.  We don\u0027t need brevity.",
+      "revId": "799439173d5e4e5a4a5f2f1f7bc6d5934e36e84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5deb20f1_492bd23f",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/test_runner.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-17T21:36:42Z",
+      "side": 1,
+      "message": "overriding the context can be confusing and lead to strange bugs.  Would suggest either:\n1) Naming the deadline context something else\n2) Only ever creating the deadline context, i.e. ctx, cancel :\u003d context.WithDeadline(cli.GetContext(a, c, env), c.deadline)",
+      "revId": "799439173d5e4e5a4a5f2f1f7bc6d5934e36e84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cd7c16e_70c91501",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/test_runner.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-17T21:36:42Z",
+      "side": 1,
+      "message": "Curious why these initializations are here whereas things like httpClient are initialized in innerRun.  What\u0027s the reason for the difference?",
+      "revId": "799439173d5e4e5a4a5f2f1f7bc6d5934e36e84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2fb8750_783d18c6",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/test_runner.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-17T21:36:42Z",
+      "side": 1,
+      "message": "Its confusing to have mClient and mBuildID even through one is really messageClient and the other is buildIDMap.  Would recommend renaming this to buildIDMap or buildIDs.",
+      "revId": "799439173d5e4e5a4a5f2f1f7bc6d5934e36e84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f9b1ab6_2600bf2a",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/test_runner.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-17T21:36:42Z",
+      "side": 1,
+      "message": "Looking at the implementation for GetTargetBuilds, it looks like it\u0027s possible to feed in, say, 3 Build IDs and get 2 good responses and 1 error response back.  In that case, it seems to drop the error response.  Then, looking below at the AckMessages part, it will then ack all the messages even though one message might have failed to process.  That seems bad.",
+      "revId": "799439173d5e4e5a4a5f2f1f7bc6d5934e36e84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cb5fa17_d98b2613",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/test_runner.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-17T21:36:42Z",
+      "side": 1,
+      "message": "Where do errors go for failed inserts?",
+      "revId": "799439173d5e4e5a4a5f2f1f7bc6d5934e36e84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "396139f1_e93573d0",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/message/message.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-17T21:36:42Z",
+      "side": 1,
+      "message": "Would suggest calling this something like ExtractBuildIDMap.",
+      "revId": "799439173d5e4e5a4a5f2f1f7bc6d5934e36e84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
