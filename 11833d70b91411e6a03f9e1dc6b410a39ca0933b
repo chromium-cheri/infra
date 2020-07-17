@@ -277,6 +277,30 @@
     },
     {
       "key": {
+        "uuid": "f0f990d0_4f60dfdd",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-17T18:49:16Z",
+      "side": 1,
+      "message": "Also should be one line\n\"A docstring should be organized as a summary line (one physical line) terminated by a period, question mark, or exclamation point, followed by a blank line, followed by the rest of the docstring starting at the same cursor position as the first quote of the first line.\"\nhttps://g3doc.corp.google.com/eng/doc/devguide/py/style/index.md?cl\u003dhead#documentation",
+      "parentUuid": "933280d1_c71ed1f6",
+      "range": {
+        "startLine": 420,
+        "startChar": 7,
+        "endLine": 421,
+        "endChar": 65
+      },
+      "revId": "11833d70b91411e6a03f9e1dc6b410a39ca0933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "831a86f7_c347f5c3",
         "filename": "appengine/monorail/services/caches.py",
         "patchSetId": 14
