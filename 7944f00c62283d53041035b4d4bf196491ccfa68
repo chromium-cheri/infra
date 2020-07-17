@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c63f0a32_c62ccddb",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1405,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-07-17T09:11:17Z",
+      "side": 1,
+      "message": "The ID is created during datastore.AddDeviceManualRepairRecords(ctx, records) This creates a timestamp when called so I\u0027m not sure how to use a constant here unless I directly call the entity operations. What do you think? I may be thinking about this too narrowly.",
+      "parentUuid": "bae2bcfe_db981da7",
+      "range": {
+        "startLine": 1405,
+        "startChar": 24,
+        "endLine": 1405,
+        "endChar": 43
+      },
+      "revId": "7944f00c62283d53041035b4d4bf196491ccfa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "866dc278_a3d8aa6b",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "7944f00c62283d53041035b4d4bf196491ccfa68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5050caee_80acf74a",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1422,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-07-17T09:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "866dc278_a3d8aa6b",
+      "range": {
+        "startLine": 1422,
+        "startChar": 3,
+        "endLine": 1422,
+        "endChar": 74
+      },
+      "revId": "7944f00c62283d53041035b4d4bf196491ccfa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2f821483_fdadc173",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1433,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-07-17T09:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81a3ebd0_76dc6996",
+      "range": {
+        "startLine": 1433,
+        "startChar": 62,
+        "endLine": 1433,
+        "endChar": 72
+      },
+      "revId": "7944f00c62283d53041035b4d4bf196491ccfa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "955848f3_0665242b",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2020-07-17T06:48:23Z",
       "side": 1,
       "message": "can you set the ID as constant? it\u0027s also testing Get now.",
+      "range": {
+        "startLine": 1444,
+        "startChar": 23,
+        "endLine": 1444,
+        "endChar": 43
+      },
+      "revId": "7944f00c62283d53041035b4d4bf196491ccfa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bf30710_4c8f1480",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-07-17T09:11:17Z",
+      "side": 1,
+      "message": "See above comment.",
+      "parentUuid": "955848f3_0665242b",
       "range": {
         "startLine": 1444,
         "startChar": 23,
