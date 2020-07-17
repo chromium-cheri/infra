@@ -39,6 +39,7 @@ func getApplication() *cli.Application {
 			// TODO(lxn): The subcommands will be added in following CLs.
 			cmd.Publish,
 			cmd.CTP,
+			cmd.TestRunner,
 		},
 	}
 }
