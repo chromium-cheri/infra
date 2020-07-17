@@ -24,6 +24,7 @@ import (
 	"infra/cmdsupport/cmdlib"
 	"infra/cros/cmd/result_flow/internal/bb"
 	"infra/cros/cmd/result_flow/internal/bq"
+	"infra/cros/cmd/result_flow/internal/inventory"
 	"infra/cros/cmd/result_flow/internal/message"
 	"infra/cros/cmd/result_flow/internal/site"
 	"infra/cros/cmd/result_flow/internal/transform"
@@ -162,7 +163,12 @@ func (c *testRunnerFlowRun) pipelineRun(ctx context.Context, ch chan state) {
 	defer bqTestCaseClient.Close()
 
 	for _, build := range builds {
-		runner, err := transform.LoadTestRunnerBuildBucketResp(ctx, mBuildID[build.Id], build, c.source.GetBb())
+		runner, err := transform.LoadTestRunnerBuildBucketResp(
+			ctx,
+			mBuildID[build.Id],
+			build, c.source.GetBb(),
+			inventory.NewInventoryClient(c.httpClient, site.InvHostName),
+		)
 		if err != nil {
 			logging.Errorf(ctx, "failed to extract data from build: %v", err)
 			continue
