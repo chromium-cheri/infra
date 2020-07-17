@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbda1f16_aa7628c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-17T06:41:36Z",
+      "side": 1,
+      "message": "I\u0027m a little bit confused, what\u0027s the ID? how does the client know the ID as it\u0027s a combination of some timestamp? Is this what getXXX will return to users?",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "31c7f64835ba48148df8d1fc9975e552b61d5a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
