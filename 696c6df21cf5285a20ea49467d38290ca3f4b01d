@@ -22,6 +22,30 @@
       "revId": "696c6df21cf5285a20ea49467d38290ca3f4b01d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7c89518_c7f3857e",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1666,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-17T15:14:18Z",
+      "side": 1,
+      "message": "I had this code written a week back. Checked it in. Maybe we ll slowly add interactive input to all commands in the future.",
+      "parentUuid": "44cd619b_250a4b4c",
+      "range": {
+        "startLine": 1666,
+        "startChar": 5,
+        "endLine": 1666,
+        "endChar": 27
+      },
+      "revId": "696c6df21cf5285a20ea49467d38290ca3f4b01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
