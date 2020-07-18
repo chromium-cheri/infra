@@ -30,7 +30,11 @@ func CreateMachine(ctx context.Context, machine *fleet.Machine) (*fleet.Machine,
 	if err != nil {
 		return nil, err
 	}
-	return registration.CreateMachine(ctx, machine)
+	m, err := registration.CreateMachine(ctx, machine)
+	if err == nil {
+		SaveChangeEvents(ctx, LogMachineChanges(nil, machine))
+	}
+	return m, err
 }
 
 // UpdateMachine updates machine in datastore.
@@ -42,7 +46,12 @@ func UpdateMachine(ctx context.Context, machine *fleet.Machine) (*fleet.Machine,
 	if err != nil {
 		return nil, err
 	}
-	return registration.UpdateMachine(ctx, machine)
+	oldM, _ := registration.GetMachine(ctx, machine.GetName())
+	m, err := registration.UpdateMachine(ctx, machine)
+	if err == nil {
+		SaveChangeEvents(ctx, LogMachineChanges(oldM, machine))
+	}
+	return m, err
 }
 
 // GetMachine returns machine for the given id from datastore.
@@ -70,7 +79,12 @@ func DeleteMachine(ctx context.Context, id string) error {
 	if err != nil {
 		return err
 	}
-	return registration.DeleteMachine(ctx, id)
+	oldM, _ := registration.GetMachine(ctx, id)
+	err = registration.DeleteMachine(ctx, id)
+	if err == nil {
+		SaveChangeEvents(ctx, LogMachineChanges(oldM, nil))
+	}
+	return err
 }
 
 // ImportMachines creates or updates a batch of machines in datastore
@@ -144,6 +158,10 @@ func ReplaceMachine(ctx context.Context, oldMachine *fleet.Machine, newMachine *
 		logging.Errorf(ctx, "Failed to replace entity in datastore: %s", err)
 		return nil, err
 	}
+
+	changes := LogMachineChanges(oldMachine, nil)
+	changes = append(changes, LogMachineChanges(nil, newMachine)...)
+	SaveChangeEvents(ctx, changes)
 	return newMachine, nil
 }
 
