@@ -16,6 +16,9 @@ import (
 // DefaultDeadlineSeconds is the default command deadline in seconds.
 const DefaultDeadlineSeconds = 60
 
+// InvHostName is the inventory service endpoint.
+const InvHostName = "cros-lab-inventory.appspot.com"
+
 const (
 	authScopeBigquery = "https://www.googleapis.com/auth/bigquery"
 	authScopePubsub   = "https://www.googleapis.com/auth/pubsub"

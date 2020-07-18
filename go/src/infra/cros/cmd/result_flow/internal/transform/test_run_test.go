@@ -7,7 +7,9 @@ package transform_test
 import (
 	"context"
 	"fmt"
+	"infra/cros/cmd/result_flow/internal/inventory"
 	"infra/cros/cmd/result_flow/internal/transform"
+	"net/http"
 	"sort"
 	"testing"
 
@@ -18,6 +20,8 @@ import (
 	structpb "github.com/golang/protobuf/ptypes/struct"
 	. "github.com/smartystreets/goconvey/convey"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+
+	libInv "infra/libs/skylab/inventory"
 )
 
 var (
@@ -26,6 +30,7 @@ var (
 	fakeTestRunName             = "cheets_CTS_P.9.0_r12.arm-%s"
 	fakeTestCaseNameBase        = "bvt/cheets_CTS_P.9.0_r12.arm.CtsAccelerationTestCases"
 	fakeReadableSummary         = "some summary for %s"
+	fakeModel                   = "foo-model"
 	fakeTestRunnerSource        = &result_flow.Source{
 		Bb: &result_flow.BuildbucketConfig{
 			Host:    "cr-buildbucket.appspot.com",
@@ -36,6 +41,24 @@ var (
 	}
 	fakeLogURL = "gs://chromeos-autotest-results/swarming-4d2ed35f3d799b10"
 )
+
+type fakeInvClient struct {
+	model *string
+}
+
+func newFakeInventoryClient(_ *http.Client, _ string) inventory.Client {
+	return &fakeInvClient{&fakeModel}
+}
+
+func (f *fakeInvClient) GetDutInfoFromHostname(ctx context.Context, h string) (*libInv.DeviceUnderTest, error) {
+	return &libInv.DeviceUnderTest{
+		Common: &libInv.CommonDeviceSpecs{
+			Labels: &libInv.SchedulableLabels{
+				Model: f.model,
+			},
+		},
+	}, nil
+}
 
 func TestRunnerOutputToTestRun(t *testing.T) {
 	cases := []struct {
@@ -73,7 +96,7 @@ func TestRunnerOutputToTestRun(t *testing.T) {
 	for _, c := range cases {
 		Convey(c.description, t, func() {
 			Convey("then CTP build is correctly converted to TestPlanRun.", func() {
-				build, _ := transform.LoadTestRunnerBuildBucketResp(ctx, fakeTestRunUID, c.in, fakeTestRunnerSource.Bb)
+				build, _ := transform.LoadTestRunnerBuildBucketResp(ctx, fakeTestRunUID, c.in, fakeTestRunnerSource.Bb, newFakeInventoryClient(nil, ""))
 				got := build.ToTestRun(ctx)
 				So(got, ShouldNotBeNil)
 				checkTestRunEquality(got, c.wantTestRun)
@@ -206,6 +229,7 @@ func checkTestRunEquality(want, got *analytics.TestRun) {
 	So(got.DisplayName, ShouldEqual, want.DisplayName)
 	So(got.ExecutionUrl, ShouldEqual, want.ExecutionUrl)
 	So(got.ParentUid, ShouldEqual, want.ParentUid)
+	So(got.Model, ShouldEqual, want.Model)
 	So(got.GetVerdict().GetValue(), ShouldEqual, want.GetVerdict().GetValue())
 	So(got.GetStatus().GetValue(), ShouldResemble, want.GetStatus().GetValue())
 	So(got.Timeline, ShouldResemble, want.Timeline)
