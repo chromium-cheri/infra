@@ -24,7 +24,7 @@ const IPKind string = "IP"
 // IPEntity is a datastore entity that tracks IP.
 type IPEntity struct {
 	_kind string `gae:"$kind,IP"`
-	// The internal reference ID for IP: vlan/IPv4
+	// To avoid duplication, the internal reference ID for IP: vlanName/IPv4_str, e.g. browser-lab:120/192.168.0.1
 	ID       string `gae:"$id"`
 	IPv4     uint32 `gae:"ipv4"`
 	Vlan     string `gae:"vlan"`
