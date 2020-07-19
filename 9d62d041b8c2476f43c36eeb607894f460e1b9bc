@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b6d8469_6108cf29",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-19T17:29:15Z",
+      "side": 1,
+      "message": "Should we move savechangevent inside a transaction? There are chances that getoldrack info maybe stale. Browser lab folks use lot of scripting and call UFS apis many times. \n\nAlso this is just logging, so it should fine i guess. Thoughts?",
+      "revId": "9d62d041b8c2476f43c36eeb607894f460e1b9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
