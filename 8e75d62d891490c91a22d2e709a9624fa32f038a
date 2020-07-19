@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1d6379d_1cc0ebe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-19T19:22:57Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "8e75d62d891490c91a22d2e709a9624fa32f038a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "599d0562_b6275a71",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/compare.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-19T19:22:57Z",
+      "side": 1,
+      "message": "nit: should this go to the above block?",
+      "revId": "8e75d62d891490c91a22d2e709a9624fa32f038a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cd86903_f761aaa8",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/compare.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-19T19:22:57Z",
+      "side": 1,
+      "message": "Can you read it from config?",
+      "revId": "8e75d62d891490c91a22d2e709a9624fa32f038a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
