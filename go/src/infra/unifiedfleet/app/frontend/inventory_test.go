@@ -741,6 +741,7 @@ func TestImportMachineLSEs(t *testing.T) {
 			So(ips, ShouldHaveLength, 1)
 			So(ips[0].GetOccupied(), ShouldBeTrue)
 			So(ips[0].GetVlan(), ShouldEqual, "browser-lab:40")
+			So(ips[0].GetId(), ShouldEqual, "browser-lab:40/192.168.40.60")
 		})
 	})
 }
