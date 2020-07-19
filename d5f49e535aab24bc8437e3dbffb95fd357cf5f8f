@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fafddaf_fb70b733",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-19T18:14:25Z",
+      "side": 1,
+      "message": "Since we have relation between 2 MachineLSEs(DutMachineLSE and LabstationMachineLSE) We change labstationMachineLSE by removing servo entry in it. We need to log these changes as well.",
+      "revId": "d5f49e535aab24bc8437e3dbffb95fd357cf5f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "249cbf83_2c1d1b6b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-19T18:14:25Z",
+      "side": 1,
+      "message": "Same here. We are changing a different LabstationMachineLSE. Needs logging here.",
+      "revId": "d5f49e535aab24bc8437e3dbffb95fd357cf5f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "350107d7_a97f5824",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-19T18:14:25Z",
+      "side": 1,
+      "message": "Same here. We are changing a different LabstationMachineLSE. Needs logging here.",
+      "revId": "d5f49e535aab24bc8437e3dbffb95fd357cf5f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bea0edd_0a40a66f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-19T18:14:25Z",
+      "side": 1,
+      "message": "Same here. We are changing a different LabstationMachineLSE. Needs logging here for extra 2 LabstationMachineLSEs(Old and new). Its kinda confusing!! :(",
+      "revId": "d5f49e535aab24bc8437e3dbffb95fd357cf5f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
