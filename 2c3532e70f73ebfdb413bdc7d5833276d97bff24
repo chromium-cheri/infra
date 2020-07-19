@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f710a20_bb57a7ff",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-19T19:11:32Z",
+      "side": 1,
+      "message": "We do indexing and have relation between machine/nics, machine/drac... thinking if we are going to lose any data and create any data discrepancy??\n\nSimilarly for machine/machinelse and others\n\n\nLike:\n1. When we delete the drac with drac-id - drac-1\n2. Shouldnt we update the machine-1 which has a drac index drac-1?\n\nWill overwriting all machine and drac data take care of this or should we worry about it?",
+      "revId": "2c3532e70f73ebfdb413bdc7d5833276d97bff24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
