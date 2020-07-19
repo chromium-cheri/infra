@@ -16,6 +16,24 @@
       "revId": "3b1e515038f0cca54eafacf6b62bcd50d9bdbb0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24f59a8b_541b0e4e",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/chrome_platform.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-19T18:43:24Z",
+      "side": 1,
+      "message": "I made some changes to my CL so that it doesnt break your CL. Though your CL needs some minor changes.\nI added a new function DeleteAll(This is the old BatchDelete) which you can use instead of BatchDelete.\n\nThe new BatchDelete func in my CL is a non-atomoic operation to be used in a transaction.\n\nBatchDelete and BatchUpdate i want to keep them as non-atomic operations to be used inside a transaction in nic.go/kvm.go .. etc. The BatchDelete func in nic.go will call BatchDelete in datastore. Similar to BatchUpdate calling putAll.\n\nThe DeleteNics/Deletekvm..etc call can call DeleteAll.",
+      "parentUuid": "71be0027_a41c870e",
+      "revId": "3b1e515038f0cca54eafacf6b62bcd50d9bdbb0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
