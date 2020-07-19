@@ -32,7 +32,7 @@ func ParseVlan(vlan *crimsonconfig.VLAN) ([]*ufspb.IP, int, error) {
 	startIP := binary.BigEndian.Uint32(ipv4)
 	for i := 0; i < length; i++ {
 		ips[i] = &ufspb.IP{
-			Id:   getIPName(vlan.GetId(), startIP),
+			Id:   GetIPName(GetBrowserLabName(Int64ToStr(vlan.GetId())), IPv4IntToStr(startIP)),
 			Ipv4: startIP,
 		}
 		startIP++
@@ -47,15 +47,11 @@ func FormatIP(vlan int64, ipAddress string, occupied bool) *ufspb.IP {
 		return nil
 	}
 	return &ufspb.IP{
-		Id:       getIPName(vlan, ipv4),
+		Id:       GetIPName(GetBrowserLabName(Int64ToStr(vlan)), IPv4IntToStr(ipv4)),
 		Ipv4:     ipv4,
 		Vlan:     GetBrowserLabName(Int64ToStr(vlan)),
 		Occupied: occupied,
 	}
-}
-
-func getIPName(vlan int64, ipv4 uint32) string {
-	return fmt.Sprintf("vlan-%d/%d", vlan, ipv4)
 }
 
 // IPv4StrToInt returns an uint32 address from the given ip address string.
