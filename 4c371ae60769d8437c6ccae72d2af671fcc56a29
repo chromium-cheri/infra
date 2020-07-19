@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7f060c0_f686150d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-19T18:15:02Z",
+      "side": 1,
+      "message": "Need to add logging for MachineRegistration API as well.",
+      "revId": "4c371ae60769d8437c6ccae72d2af671fcc56a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
