@@ -19,6 +19,162 @@
     },
     {
       "key": {
+        "uuid": "60017c83_75282125",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-20T22:00:25Z",
+      "side": 1,
+      "message": "Nice to see quick progress on this! :D Did an initial review. :)",
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4abf3ed9_2a047cf7",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-20T22:00:25Z",
+      "side": 1,
+      "message": "\u003e Incorrect copyright statement.\n\u003e Use the following for BSD:\n\u003e Copyright \u003cyear\u003e The \u003cgroup\u003e Authors. All rights reserved.\n\u003e Use of this source code is governed by a BSD-style license that can be\n\u003e found in the LICENSE file.\n\u003e \n\u003e See: https://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++.md#file-headers\n\u003e \n\u003e Or the following for MIT: Copyright \u003cyear\u003e The \u003cgroup\u003e Authors\n\u003e \n\u003e Use of this source code is governed by a MIT-style\n\u003e license that can be found in the LICENSE file or at\n\u003e https://opensource.org/licenses/MIT.\n\nPlease fix.",
+      "parentUuid": "bf4f5a36_cd7bbabd",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31d3b2c4_18c7978a",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-20T22:00:25Z",
+      "side": 1,
+      "message": "Nit: 2020? :)",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd2c3a18_6d500044",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-20T22:00:25Z",
+      "side": 1,
+      "message": "Supernit: I don\u0027t know if it matters, but I think in our codebase it\u0027s been more standard to far to do:\n\n\"import json\"\n\nthen \"json.dumps\", \"json.loads\", etc. I think it\u0027s done that way because \"json.dumps\" is a bit easier to read/understand immediately than \"dumps\".",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5b0762b_d0ccfd19",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-20T22:00:25Z",
+      "side": 1,
+      "message": "Nit: RedisUtils to match the filename of the file?",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8ffc3ac_eb28fa8c",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-20T22:00:25Z",
+      "side": 1,
+      "message": "It seems like having a class is only really used here for the purpose of storing a single class instance variable (redis_cnxn_pool)\n\nCould we accomplish the same thing by having a set of a helper methods (not attached to a class) without having a class at all? For example, redis_cnxn_pool could be a global variable that gets directly edited, and FormatRedisKey, SerializeValue, DeserializeValue could be standalone methods. \n\nRationale is that classes can add unnecessary mental overhead if they\u0027re not needed (ie: reasoning about instance-specific state in addition to function parameters).",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ff22dea_92f8b0a8",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-20T22:00:25Z",
+      "side": 1,
+      "message": "See comment in settings.py",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ed5f499_45e391f6",
         "filename": "appengine/monorail/framework/test/redis_utils_test.py",
         "patchSetId": 1
@@ -30,6 +186,70 @@
       "writtenOn": "2020-07-20T21:36:28Z",
       "side": 1,
       "message": "I am aware this is a terrible test. Any advice on making it better would be great!",
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8468a486_8846a2a8",
+        "filename": "appengine/monorail/framework/test/redis_utils_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-20T22:00:25Z",
+      "side": 1,
+      "message": "The core functionality here seems to be creating a new Redis connection if one doesn\u0027t already exist. \n\nWhat if we tested that a new connection isn\u0027t created if this function is called twice? ie: maybe you could call this function twice and verify that it returns the same Redis client each time or similar.",
+      "parentUuid": "2ed5f499_45e391f6",
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7afb1287_54f83b6e",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-20T22:00:25Z",
+      "side": 1,
+      "message": "For consistency with other settings that vary between local, prod, and dev, we could add a \"redis_host\" variable that gets set (in settings.py) to the value of either redis_prod_host or redis_dev_host based on what environment we\u0027re in. That would allow code using this configuration to not worry about environment. \n\nAlso, make sure to account for Monorail-staging as well - that\u0027s a separate instance also.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 33
+      },
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22b037c9_408c792f",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-20T22:00:25Z",
+      "side": 1,
+      "message": "FYI, this is the section of settings.py where most existing settings check if we\u0027re on Monorail staging, dev, or prod.",
+      "range": {
+        "startLine": 316,
+        "startChar": 1,
+        "endLine": 332,
+        "endChar": 33
+      },
       "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
