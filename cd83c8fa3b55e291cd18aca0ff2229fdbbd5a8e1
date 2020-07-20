@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ca949822_b8abf196",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-20T18:52:04Z",
+      "side": 1,
+      "message": "haven\u0027t added any logic to log nic/drac changes. so hold it for here.",
+      "parentUuid": "0293eb0d_7c1b9ac2",
+      "revId": "cd83c8fa3b55e291cd18aca0ff2229fdbbd5a8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6cccb80b_36653ec5",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
         "patchSetId": 5
