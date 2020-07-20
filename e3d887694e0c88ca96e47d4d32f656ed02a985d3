@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57e210c7_bc85842c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-07-20T06:44:59Z",
+      "side": 1,
+      "message": "Looks like you\u0027ve removed all the uses of config.EnableAutoGrouping - can it be removed now too?\n\nAlso if you haven\u0027t already it\u0027s probably worth running the staticcheck tool Joey mentioned in https://crrev.com/c/2283473, to see if there\u0027s any newly dead code following these deletions.",
+      "revId": "e3d887694e0c88ca96e47d4d32f656ed02a985d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
