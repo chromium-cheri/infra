@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0293eb0d_7c1b9ac2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-20T16:28:13Z",
+      "side": 1,
+      "message": "Need to log for nic here.",
+      "revId": "cd83c8fa3b55e291cd18aca0ff2229fdbbd5a8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cccb80b_36653ec5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-20T16:28:13Z",
+      "side": 1,
+      "message": "Log drac.",
+      "revId": "cd83c8fa3b55e291cd18aca0ff2229fdbbd5a8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
