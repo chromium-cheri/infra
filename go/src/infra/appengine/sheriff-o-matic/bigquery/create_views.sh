@@ -4,7 +4,7 @@
 # found in the LICENSE file.
 
 # Change these values as required to set up new views.
-APP_ID=sheriff-o-matic-staging
+APP_ID=sheriff-o-matic
 project_names_with_test_results=("chrome" "chromium")
 project_names_without_test_results=("chromeos" "fuchsia")
 
