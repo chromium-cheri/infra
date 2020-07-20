@@ -16,6 +16,24 @@
       "revId": "4c371ae60769d8437c6ccae72d2af671fcc56a29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b1772c1_b1530927",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-20T20:22:14Z",
+      "side": 0,
+      "message": "I\u0027m not sure... the returned machinelse is still correct, perhaps we just don\u0027t check the returned err in unittest.",
+      "parentUuid": "a9cc3d37_b51481c2",
+      "revId": "4c371ae60769d8437c6ccae72d2af671fcc56a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
