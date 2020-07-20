@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d679d10a_d0ad398a",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-07-20T22:30:57Z",
+      "side": 1,
+      "message": "Done: ID -\u003e buildID\n\nID is a (weird) acronym so use capitals.\n\nWe seem to be split on this. fwiw, ID is more prevalent in this codebase than Id.\nOTOH, protobuf generated code uses Id.\n \nhttps://source.chromium.org/search?q\u003dfile:go%2Fsrc%20%5CbID%5Cb%20case:yes\u0026ss\u003dchromium%2Finfra%2Finfra\u0026originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\nvs\nhttps://source.chromium.org/search?q\u003dfile:go%2Fsrc%20%5CbId%5Cb%20case:yes\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra\u0026originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n\nEDIT: I went back to ID because the underlying buildbucket API uses \"builder\" vs \"id\". Want to stay consistent with that. Users are likely to refer to the buildbucket API documentation when working with this package.",
+      "parentUuid": "b36be04f_897b8a45",
+      "revId": "7306778c56569ae68f8c9cff9f7fe5cb1f536a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec7dd269_016aa204",
         "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "7306778c56569ae68f8c9cff9f7fe5cb1f536a44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12b149f9_9beef0c9",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-07-20T22:30:57Z",
+      "side": 1,
+      "message": "Err... yeah, about that.",
+      "parentUuid": "ec7dd269_016aa204",
+      "revId": "7306778c56569ae68f8c9cff9f7fe5cb1f536a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
