@@ -16,6 +16,24 @@
       "revId": "4c371ae60769d8437c6ccae72d2af671fcc56a29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48b75e93_65745e52",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-20T09:01:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7f060c0_f686150d",
+      "revId": "4c371ae60769d8437c6ccae72d2af671fcc56a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
