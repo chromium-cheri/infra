@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83392d57_68262bb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-20T18:24:16Z",
+      "side": 1,
+      "message": "Reducing the scope in which we log errors. We were logging every instance of an empty array for any field value, but at this point, we probably only care about UPDATE statements in accordance with the bug and post mortem.\n\nOnce this is deployed, I think that we\u0027ll be able to detect any remaining problematic statements.",
+      "revId": "3aeccd4522ed9ca4ff1c3371e4cfdb3b4b1f35b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
