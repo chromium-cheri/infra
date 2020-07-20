@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a064f04_35905e0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-20T22:45:21Z",
+      "side": 1,
+      "message": "Partial review (still looking)",
+      "revId": "77fb83dd5da691510396adad0bd07c7825e9805c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b5d90cf_17d311c1",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-20T22:45:21Z",
+      "side": 1,
+      "message": "This sounds ambiguous - it\u0027s unclear how this is different from analytics.TestRun. Perhaps, call it TestRunnerBuild to be in line with LoadTestRunnerBuildBucketResp and the fact that under the hood it contains misc build info.",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "77fb83dd5da691510396adad0bd07c7825e9805c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d144e2b0_6367fa75",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-20T22:45:21Z",
+      "side": 1,
+      "message": "ditto: ambigous. \"testRunnerBuild\"?",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "77fb83dd5da691510396adad0bd07c7825e9805c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0205b268_462f853a",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-20T22:45:21Z",
+      "side": 1,
+      "message": "nit: IMO LoadTestRunnerBuild",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "77fb83dd5da691510396adad0bd07c7825e9805c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "411b5119_70dd6bad",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-20T22:45:21Z",
+      "side": 1,
+      "message": "The comment describes the implementation immediately below it.  It would be more useful to describe why it\u0027s doing what it\u0027s doing, e.g.\n// analytics.Status is agnostic of whether the task was successful - that information is contained in analytics.Verdict.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 42
+      },
+      "revId": "77fb83dd5da691510396adad0bd07c7825e9805c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8becba58_8102e2be",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-20T22:45:21Z",
+      "side": 1,
+      "message": "nit: Since we\u0027re presenting this to end users, IMO \"UNKNOWN\" (or \"UNDEFINED\") is more intuitive.",
+      "range": {
+        "startLine": 131,
+        "startChar": 35,
+        "endLine": 131,
+        "endChar": 46
+      },
+      "revId": "77fb83dd5da691510396adad0bd07c7825e9805c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c347f86b_7d391942",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-20T22:45:21Z",
+      "side": 1,
+      "message": "\"NO_VERDICT\" is a final verdict that means that the test is irrelevant; throwing running tasks into the mix makes it ambiguous. I would use the default value (i.e. an empty string) for unfinished tasks.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 24
+      },
+      "revId": "77fb83dd5da691510396adad0bd07c7825e9805c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d8740c6_c30e81e7",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-20T22:45:21Z",
+      "side": 1,
+      "message": "Again, the comment describes the implementation immediately below it. It would be more useful to describe why it\u0027s doing what it\u0027s doing, e.g.\n// The tasks that ran no test cases do not have a definite verdict.",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 46
+      },
+      "revId": "77fb83dd5da691510396adad0bd07c7825e9805c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4013bee4_d3b9c3b6",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-20T22:45:21Z",
+      "side": 1,
+      "message": "The complete story is more complicated due to test harness crashes: a test run can emit a bunch of successful test cases and crash before having a chance to emit a failed test case. This is captured by res.GetAutotestResult().GetIncomplete(), see https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/cmd/cros_test_platform/internal/execution/skylab/skylab.go;l\u003d83;drc\u003d30512dfb30ceba0e6bfc02ed39cbf220802366eb",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 53
+      },
+      "revId": "77fb83dd5da691510396adad0bd07c7825e9805c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
