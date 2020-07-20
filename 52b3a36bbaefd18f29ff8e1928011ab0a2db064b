@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3da88ef_30f96de1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-20T16:30:25Z",
+      "side": 1,
+      "message": "this isn\u0027t surprising; Is it 32bit arm? IIRC a bunch of these are broken. I think arm64 should mostly work though?",
+      "range": {
+        "startLine": 11,
+        "startChar": 47,
+        "endLine": 11,
+        "endChar": 50
+      },
+      "revId": "52b3a36bbaefd18f29ff8e1928011ab0a2db064b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
