@@ -193,8 +193,9 @@ user_cache_max_size = 150 * 1000
 memcache_namespace = None  # Should be None when committed.
 redis_namespace = None
 
-# IP address for Redis instance
-redis_host = '10.150.170.251'
+# IP address for Redis instances
+redis_prod_host = None  # This will be changed once there is a prod server
+redis_dev_host = '10.150.170.251'
 # Port for Redis instance
 redis_port = '6379'
 
