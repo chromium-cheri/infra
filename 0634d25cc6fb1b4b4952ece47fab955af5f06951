@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9be2643_48f60654",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-20T19:34:24Z",
+      "side": 1,
+      "message": "lgtm w/ a suggestion, i may be missing something",
+      "revId": "0634d25cc6fb1b4b4952ece47fab955af5f06951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ae94541_a0d0dd8f",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-20T19:34:24Z",
+      "side": 1,
+      "message": "consider, at the very beginning\n```\nif not iids:\n  return\n```\nto avoid unnecessary work with delta and inside InvalidateIIDs()",
+      "revId": "0634d25cc6fb1b4b4952ece47fab955af5f06951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
