@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4d430bd_a97b4b98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-20T21:35:00Z",
+      "side": 1,
+      "message": "Hi everyone, This is the CL for a helper class that will be used for Redis functionality outside of the TwoLevelCaches. \n\nThanks for the feedback! ",
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
