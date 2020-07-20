@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "3aedac31_1553f277",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/test_runner.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-20T19:42:02Z",
+      "side": 1,
+      "message": "I was just noticing that the actual logic of the function is fairly straightforward, but what makes it hard to read is all the client init stuff happening in the middle.  If you do all of the client init up front group together all of your logic, it would be much easier to read.",
+      "parentUuid": "6493580a_b22472f9",
+      "revId": "799439173d5e4e5a4a5f2f1f7bc6d5934e36e84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2fb8750_783d18c6",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/test_runner.go",
         "patchSetId": 5
@@ -188,6 +206,24 @@
       "side": 1,
       "message": "Yes, this is WAI and I don\u0027t think we have a better measure. There is the justification.\n\n1. the GetTargetBuilds runs a batch BB call to fetch all builds at once. So if a transient error happens, I\u0027d expect the whole rpc failed and no build returned. \n\n2. if 2 passed and 1 error back, it should be some deeper bug inside Buildbucket, say the build failed due to some weird infra error and no build data can be extracted. For such case, rerun could not help, so we raise a log and ack the message because no need to re-fetch that build.",
       "parentUuid": "5f9b1ab6_2600bf2a",
+      "revId": "799439173d5e4e5a4a5f2f1f7bc6d5934e36e84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47128ced_bdfb0606",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/test_runner.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-20T19:42:02Z",
+      "side": 1,
+      "message": "How do we keep track of these errors in #2?",
+      "parentUuid": "719459a2_07fda73e",
       "revId": "799439173d5e4e5a4a5f2f1f7bc6d5934e36e84e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
