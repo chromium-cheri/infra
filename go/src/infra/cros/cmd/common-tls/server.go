@@ -160,24 +160,25 @@ func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 
 	resp.ExitInfo.Started = true
 
-	switch err := err.(type) {
-	case *ssh.ExitError:
-		clientOk = true
-		resp.ExitInfo.Status = int32(err.Waitmsg.ExitStatus())
-		if err.Waitmsg.Signal() != "" {
-			resp.ExitInfo.Signaled = true
-		}
-		resp.ExitInfo.ErrorMessage = err.Error()
-	case *ssh.ExitMissingError:
-		clientOk = true
-		resp.ExitInfo.ErrorMessage = err.Error()
-	default:
-		if err != nil {
+	if err == nil {
+		resp.ExitInfo.Status = 0
+	} else {
+		switch err := err.(type) {
+		case *ssh.ExitError:
+			clientOk = true
+			resp.ExitInfo.Status = int32(err.Waitmsg.ExitStatus())
+			if err.Waitmsg.Signal() != "" {
+				resp.ExitInfo.Signaled = true
+			}
+			resp.ExitInfo.ErrorMessage = err.Error()
+		case *ssh.ExitMissingError:
+			clientOk = true
+			resp.ExitInfo.ErrorMessage = err.Error()
+		default:
 			resp.ExitInfo.ErrorMessage = err.Error()
 		}
 	}
 
-	resp.ExitInfo.Status = 0
 	_ = stream.Send(resp)
 
 	return nil
