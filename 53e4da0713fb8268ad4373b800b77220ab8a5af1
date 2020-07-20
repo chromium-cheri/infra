@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5858b464_d39f835a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-07-20T16:41:01Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I understand your comment. *This* is the cron job which exports disabled tests to bigquery",
+      "parentUuid": "623879ba_05572274",
+      "revId": "53e4da0713fb8268ad4373b800b77220ab8a5af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ab8df3f_0ec3eec4",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 4
