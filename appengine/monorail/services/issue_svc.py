@@ -1317,7 +1317,8 @@ class IssueService(object):
       self, cnxn, iids, modified_timestamp=None, invalidate=True):
     """Store a modified timestamp for each of the specified issues."""
     delta = {'modified': modified_timestamp or int(time.time())}
-    self.issue_tbl.Update(cnxn, delta, id=iids, commit=False)
+    if iids:
+      self.issue_tbl.Update(cnxn, delta, id=iids, commit=False)
     if invalidate:
       self.InvalidateIIDs(cnxn, iids)
 
