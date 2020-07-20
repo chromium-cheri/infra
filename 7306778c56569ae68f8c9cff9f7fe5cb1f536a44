@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "76def1b3_5d33d052",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-07-20T22:31:48Z",
+      "side": 1,
+      "message": "Not auto-submitting.\n\nChanges to `skylab` immediately go live for `cbuildbot`.\nWill verify `wait-tasks` is sane before sending to CQ.",
+      "revId": "7306778c56569ae68f8c9cff9f7fe5cb1f536a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b36be04f_897b8a45",
         "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
         "patchSetId": 1
