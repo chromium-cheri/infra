@@ -52,6 +52,24 @@
       "revId": "3b6f23a0d793973de0d63c168fbd7ca7b38c9b0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bae3a819_d9a5824d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1402747
+      },
+      "writtenOn": "2020-07-21T02:24:26Z",
+      "side": 1,
+      "message": "And these errors (permission denied) for running go generate ./ ... in libs/skylab: \nhttps://paste.googleplex.com/6153157748981760",
+      "parentUuid": "41f0c792_190f4136",
+      "revId": "3b6f23a0d793973de0d63c168fbd7ca7b38c9b0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
