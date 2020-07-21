@@ -99,7 +99,7 @@ class FrontendSearchPipeline(object):
     self.can = can
     self.items_per_page = items_per_page
     self.paginate_start = paginate_start
-    self.subqueries = query.split(' OR ')
+    self.subqueries = _QueryToSubQueries(query)
     self.group_by_spec = group_by_spec
     self.sort_spec = sort_spec
     self.warnings = warnings
@@ -1224,3 +1224,25 @@ def _SortIssues(issues, config, users_by_id, group_by_spec, sort_spec):
       tracker_helpers.SORTABLE_FIELDS_POSTPROCESSORS, group_by_spec,
       sort_spec, users_by_id=users_by_id)
   return issues
+
+
+def _QueryToSubQueries(query):
+  # type (str) -> Sequence[str]
+  """Splits a query into smaller queries based on Monorail's search syntax.
+
+  Args:
+    query: The initial query that was sent to the search.
+
+  Returns:
+    List of query fragments to be independently processed as search terms.
+  """
+  groups = []
+  depth = 0
+
+  for ch in query:
+    if char == '(':
+      depth += 1
+    elif char == ')':
+      depth -= 1
+
+  return query.split(' OR ')

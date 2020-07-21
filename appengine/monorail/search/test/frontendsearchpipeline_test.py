@@ -1345,3 +1345,62 @@ class FrontendSearchPipelineShardMethodsTest(unittest.TestCase):
        (40, (0, 'p:v'), 3),
        (81, (1, 'p:v'), 3)],
       frontendsearchpipeline._CalcSamplePositions(self.sharded_iids, samples))
+
+  def testQueryToSubQueries_NoParsingNeeded(self):
+    self.assertEqual(
+        ['owner:me'], frontendsearchpipeline._QueryToSubQueries('owner:me'))
+
+  def testQueryToSubQueries_IgnoresUnmatchedParentheses(self):
+    self.assertEqual(
+        ['owner:me)'], frontendsearchpipeline._QueryToSubQueries('owner:me)'))
+
+    self.assertEqual(
+        ['(owner:me'], frontendsearchpipeline._QueryToSubQueries('(owner:me'))
+
+    self.assertEqual(
+        ['(owner:me'],
+        frontendsearchpipeline._QueryToSubQueries('((((owner:me)))'))
+
+  def testQueryToSubQueries_IgnoresEmptyGroups(self):
+    self.assertEqual(
+        ['owner:me'],
+        frontendsearchpipeline._QueryToSubQueries('()(()owner:me)()()'))
+
+  def testQueryToSubQueries_BasicOr(self):
+    self.assertEqual(
+        ['owner:me', 'status:New', 'Pri=1'],
+        frontendsearchpipeline._QueryToSubQueries(
+            'owner:me OR status:New OR Pri=1'))
+
+  def testQueryToSubQueries_BasicParentheses(self):
+    self.assertEqual(
+        ['owner:me status:New'],
+        frontendsearchpipeline._QueryToSubQueries('owner:me (status:New)'))
+
+    self.assertEqual(
+        ['owner:me status:New'],
+        frontendsearchpipeline._QueryToSubQueries('(owner:me) status:New'))
+
+    self.assertEqual(
+        ['owner:me status:New'],
+        frontendsearchpipeline._QueryToSubQueries('((owner:me) (status:New))'))
+
+  def testQueryToSubQueries_ParenthesesWithOr(self):
+    self.assertEqual(
+        ['Pri=1 owner:me', 'Pri=1 status:New'],
+        frontendsearchpipeline._QueryToSubQueries(
+            'Pri=1 (owner:me OR status:New)'))
+
+    self.assertEqual(
+        ['owner:me component:OhNo', 'status:New component:OhNo'],
+        frontendsearchpipeline._QueryToSubQueries(
+            '(owner:me OR status:New) component:OhNo'))
+
+  def testQueryToSubQueries_ParenthesesWithOr_Multiple(self):
+    self.assertEqual(
+        [
+            'Pri=1 test owner:me', 'Pri=1 test status:New', 'Pri=2 test owner:me',
+            'Pri=2 test status:New'
+        ],
+        frontendsearchpipeline._QueryToSubQueries(
+            '(Pri=1 OR Pri=2)(test (owner:me OR status:New))'))
