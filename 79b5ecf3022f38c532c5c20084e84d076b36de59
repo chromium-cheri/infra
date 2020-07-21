@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5963cd88_865f82a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-21T17:37:24Z",
+      "side": 1,
+      "message": "Sure things. More CLs that will use this are on the way.",
+      "parentUuid": "3dce4b45_f6037b6f",
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4d430bd_a97b4b98",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -100,6 +118,54 @@
     },
     {
       "key": {
+        "uuid": "9b0c5c0f_77f84f9a",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-21T17:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31d3b2c4_18c7978a",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0134ed5d_5b183e5b",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-21T17:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4abf3ed9_2a047cf7",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd2c3a18_6d500044",
         "filename": "appengine/monorail/framework/redis_utils.py",
         "patchSetId": 1
@@ -147,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "d057ec05_ba7b630c",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-21T17:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd2c3a18_6d500044",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5b0762b_d0ccfd19",
         "filename": "appengine/monorail/framework/redis_utils.py",
         "patchSetId": 1
@@ -170,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "784934f9_eaa16df8",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-21T17:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5b0762b_d0ccfd19",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aba675d3_dd88ba37",
         "filename": "appengine/monorail/framework/redis_utils.py",
         "patchSetId": 1
@@ -184,6 +298,24 @@
       "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aec02c45_cf2adc9e",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-21T17:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aba675d3_dd88ba37",
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -234,6 +366,30 @@
     },
     {
       "key": {
+        "uuid": "ccf5a545_79f79fd6",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-21T17:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0746a310_4e3c0eab",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ff22dea_92f8b0a8",
         "filename": "appengine/monorail/framework/redis_utils.py",
         "patchSetId": 1
@@ -257,6 +413,47 @@
     },
     {
       "key": {
+        "uuid": "1219a3cc_1d01d0f4",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-21T17:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ff22dea_92f8b0a8",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "816d867c_828a7d62",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-21T17:37:24Z",
+      "side": 1,
+      "message": "Turns out neither of these functions raise an exception. \nhttps://redis-py.readthedocs.io/en/stable/_modules/redis/client.html#Redis\nhttps://redis-py.readthedocs.io/en/stable/_modules/redis/connection.html#BlockingConnectionPool\n\nI removed the try/except here.",
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14ee53b4_527248cd",
         "filename": "appengine/monorail/framework/redis_utils.py",
         "patchSetId": 1
@@ -271,6 +468,24 @@
       "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65ca0af0_315a4fd3",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-21T17:37:24Z",
+      "side": 1,
+      "message": "I am not exactly sure about the reasoning for using the namespace. In fact, the memcache and Redis namespace are both set to None in settings.py. Also, callers never modifies the namespace so it is never used. The only reason I kept it as a parameter was for simplified testing.  \n\nI propose completely removing the cache namespace from everywhere in the codebase as a part of the migration process. Lmk what you think of that proposal. For the next patch, I removed the namespace parameter so Redis is incapable of adding a namespace to a key.",
+      "parentUuid": "14ee53b4_527248cd",
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -291,6 +506,24 @@
     },
     {
       "key": {
+        "uuid": "c2173265_01ebc512",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-21T17:37:24Z",
+      "side": 1,
+      "message": "This is how it is currently written (i.e. memcache does not append a colon if one is not present). In the next patch I added logic to add a colon if it\u0027s not present.",
+      "parentUuid": "b1bb1c48_7c2b50f5",
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd8ca966_4d8bfb53",
         "filename": "appengine/monorail/framework/redis_utils.py",
         "patchSetId": 1
@@ -302,6 +535,30 @@
       "writtenOn": "2020-07-21T01:42:29Z",
       "side": 1,
       "message": "Should serializing and deserializing also include the other cases from _ValueToStr and _StrToValue? https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/services/caches.py;l\u003d558?q\u003dAbstractTwoLevelCache\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F \n\nIt seems that we would want serialization and deserialization to behave consistently for all objects across our codebase, regardless of whether it\u0027s done in AbstractTwoLevelCache or elsewhere.",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 62
+      },
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc712b2a_0badc114",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-21T17:37:24Z",
+      "side": 1,
+      "message": "The other cases in _ValueToStr and _StrToValue are only relevant when a protocol buffer is cached. The only place that happens is in the TwoLevelCaches. For all other cases, serializing the object to a JSON string is all that is required. \n\nThe disadvantage of including the PB logic in _ValueToStr and _StrToValue in these methods is that it will only be instanced during calls from a TwoLevelCache object. It will also require adding a parameter, which takes in the PB type for use in the protobuf.decode_message function.  \n\nIf you think this utility class should handle serializing protocol buffers, please confirm and I will add an optional parameter for setting a PB class. It\u0027s not a problem at all, just want to confirm you are aware of the use cases.",
+      "parentUuid": "dd8ca966_4d8bfb53",
       "range": {
         "startLine": 74,
         "startChar": 4,
@@ -367,6 +624,24 @@
     },
     {
       "key": {
+        "uuid": "9be15dc9_3de325cf",
+        "filename": "appengine/monorail/framework/test/redis_utils_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-21T17:37:24Z",
+      "side": 1,
+      "message": "I improved this test by:\n1. Checking that the connection_pool is None before the creating the first client.\n2. Checking that the value of the connection_pool is not none after creating the first client.\n3. Create a second client and check that they are not the same instance. \n\nI removed the try/except block since it will never happen.\n\nLet me know how else this could be improved.",
+      "parentUuid": "95e7ec20_912157a7",
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7afb1287_54f83b6e",
         "filename": "appengine/monorail/settings.py",
         "patchSetId": 1
@@ -390,6 +665,30 @@
     },
     {
       "key": {
+        "uuid": "00524cb4_f41d47e1",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-21T17:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7afb1287_54f83b6e",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 33
+      },
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22b037c9_408c792f",
         "filename": "appengine/monorail/settings.py",
         "patchSetId": 1
@@ -410,6 +709,30 @@
       "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5932eed7_6f6babfa",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-21T17:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22b037c9_408c792f",
+      "range": {
+        "startLine": 316,
+        "startChar": 1,
+        "endLine": 332,
+        "endChar": 33
+      },
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
