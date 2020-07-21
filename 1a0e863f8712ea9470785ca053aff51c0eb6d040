@@ -16,6 +16,23 @@
       "revId": "1a0e863f8712ea9470785ca053aff51c0eb6d040",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c81df61c_68ace5d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-21T20:02:12Z",
+      "side": 1,
+      "message": "lgtm, though probably want to make sure that this isn\u0027t generating the binary for `linux-amd64` (which is the platform used for generating universal wheels)",
+      "revId": "1a0e863f8712ea9470785ca053aff51c0eb6d040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
