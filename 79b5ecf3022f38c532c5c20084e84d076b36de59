@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "3dce4b45_f6037b6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-21T00:12:53Z",
+      "side": 1,
+      "message": "I think I\u0027d have to see in a future CL what the callers look like to see whether the level of indirection is worth it.",
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4d430bd_a97b4b98",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -106,6 +123,30 @@
     },
     {
       "key": {
+        "uuid": "d9c14786_572e11ae",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-21T00:12:53Z",
+      "side": 1,
+      "message": "It\u0027s Google Python style.\nhttps://google.github.io/styleguide/pyguide.html#22-imports",
+      "parentUuid": "dd2c3a18_6d500044",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5b0762b_d0ccfd19",
         "filename": "appengine/monorail/framework/redis_utils.py",
         "patchSetId": 1
@@ -129,6 +170,23 @@
     },
     {
       "key": {
+        "uuid": "aba675d3_dd88ba37",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-21T00:12:53Z",
+      "side": 1,
+      "message": "Nit: don\u0027t abbreviate. Also `redis` is redundant in this context.",
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8ffc3ac_eb28fa8c",
         "filename": "appengine/monorail/framework/redis_utils.py",
         "patchSetId": 1
@@ -140,6 +198,30 @@
       "writtenOn": "2020-07-20T22:00:25Z",
       "side": 1,
       "message": "It seems like having a class is only really used here for the purpose of storing a single class instance variable (redis_cnxn_pool)\n\nCould we accomplish the same thing by having a set of a helper methods (not attached to a class) without having a class at all? For example, redis_cnxn_pool could be a global variable that gets directly edited, and FormatRedisKey, SerializeValue, DeserializeValue could be standalone methods. \n\nRationale is that classes can add unnecessary mental overhead if they\u0027re not needed (ie: reasoning about instance-specific state in addition to function parameters).",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0746a310_4e3c0eab",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-21T00:12:53Z",
+      "side": 1,
+      "message": "Agree, in Python specifically it\u0027s fair to have module-level variables.",
+      "parentUuid": "f8ffc3ac_eb28fa8c",
       "range": {
         "startLine": 25,
         "startChar": 2,
@@ -175,6 +257,40 @@
     },
     {
       "key": {
+        "uuid": "14ee53b4_527248cd",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-21T00:12:53Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with what all the callers look like, would it be possible to simplify to only have prefix or namespace and not both?",
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1bb1c48_7c2b50f5",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-21T00:12:53Z",
+      "side": 1,
+      "message": "I find it a little awkward API-wise to require the caller to include the colon in the prefix and namespace.",
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ed5f499_45e391f6",
         "filename": "appengine/monorail/framework/test/redis_utils_test.py",
         "patchSetId": 1
@@ -204,6 +320,24 @@
       "side": 1,
       "message": "The core functionality here seems to be creating a new Redis connection if one doesn\u0027t already exist. \n\nWhat if we tested that a new connection isn\u0027t created if this function is called twice? ie: maybe you could call this function twice and verify that it returns the same Redis client each time or similar.",
       "parentUuid": "2ed5f499_45e391f6",
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95e7ec20_912157a7",
+        "filename": "appengine/monorail/framework/test/redis_utils_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-07-21T00:12:53Z",
+      "side": 1,
+      "message": "I think it\u0027s sometimes okay to have a test that just runs through the code and makes sure it doesn\u0027t throw any errors. Make sure that it uses a fake Redis and doesn\u0027t rely on having a Redis instance running.\n\nThis test by itself doesn\u0027t cover all the logic branches in the function. You\u0027ll also want a test for the RedisError case (and maybe dev/local dev/prod as well).",
+      "parentUuid": "8468a486_8846a2a8",
       "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
