@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ebb42628_659cad44",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-21T23:33:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4d520f7_b437896c",
+      "revId": "20c07794cca317871af618430f14103bdb9ab8cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0bc944f_e0201459",
         "filename": "go/src/infra/cmd/shivas/ufs/cmds/labsetup/delete_vm.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "20c07794cca317871af618430f14103bdb9ab8cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec0775a6_58a15cd6",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/labsetup/delete_vm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-21T23:33:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0bc944f_e0201459",
+      "revId": "20c07794cca317871af618430f14103bdb9ab8cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
