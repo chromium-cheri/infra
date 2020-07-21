@@ -98,6 +98,24 @@
       "revId": "1d6c18860ed4444f4a5beb3ce56fffb39d0e2de8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df349ae4_0e2a30cb",
+        "filename": "appengine/monorail/framework/test/redis_utils_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-21T19:14:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a2f7040_cb4c817e",
+      "revId": "1d6c18860ed4444f4a5beb3ce56fffb39d0e2de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

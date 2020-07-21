@@ -595,6 +595,30 @@
     },
     {
       "key": {
+        "uuid": "dc6288c9_d334857f",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-21T19:14:30Z",
+      "side": 1,
+      "message": "SGTM, thanks for the response. The point about having a good abstraction layer makes perfect sense to me.\n\nThe only way I could think about implementing this required adding a parameter to the functions. Please see my implementation in the next patch and tell if I should update it. \n\nI am working on adding testing for this but while I am doing that I will publish patchset 3.",
+      "parentUuid": "2b9cd29a_0f08347b",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 62
+      },
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ed5f499_45e391f6",
         "filename": "appengine/monorail/framework/test/redis_utils_test.py",
         "patchSetId": 1
