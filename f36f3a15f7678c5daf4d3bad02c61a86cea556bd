@@ -63,6 +63,30 @@
       "revId": "f36f3a15f7678c5daf4d3bad02c61a86cea556bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5a0a041_f28774dd",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/osutil/impl_linux.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-07-21T18:41:52Z",
+      "side": 1,
+      "message": "LGTM!",
+      "parentUuid": "9bb954a4_da310327",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 21
+      },
+      "revId": "f36f3a15f7678c5daf4d3bad02c61a86cea556bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
