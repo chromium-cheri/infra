@@ -402,6 +402,14 @@ message Peripherals {
   }
   optional CameraboxFacing camerabox_facing = 18;
 
+  // External light source in the camerabox, LED or NOLED.
+  // NEXT TAG: 3
+  enum CameraboxLight {
+    CAMERABOX_LIGHT_UNKNOWN = 0;
+    CAMERABOX_LIGHT_LED = 1;
+    CAMERABOX_LIGHT_NOLED = 2;
+  }
+
   optional HardwareState storage_state = 19;
   optional HardwareState servo_usb_state = 20;
 }
