@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c17070f3_e4c012db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-21T17:24:44Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "8409d9d83f4d159ea9c5731704fa338796b46e7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02f35d8e_603e310a",
         "filename": "go/src/infra/unifiedfleet/app/util/crimson_to_ufs.go",
         "patchSetId": 1
