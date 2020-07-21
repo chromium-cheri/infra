@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "8d85f9b1_d383add2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-21T23:28:33Z",
+      "side": 1,
+      "message": "LGTM, thanks for working through this! :)",
+      "revId": "5f862f95fe6559954dfb29cd6fb19bd4c78f92f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a660bfab_7d5bf374",
         "filename": "appengine/monorail/settings.py",
         "patchSetId": 6
