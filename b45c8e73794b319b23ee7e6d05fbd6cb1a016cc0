@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23476a25_930063f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-21T17:52:45Z",
+      "side": 1,
+      "message": "- Add ssl needed for v3 auth to cloud and non-cloud yaml files for services where the v3 api can be accessed\n- remove version from cloud yaml files since Spinnaker environment does not like that\n\ncan confirm that removing \u0027version\u0027 from non-cloud files is ok in a follow-up deployment",
+      "revId": "b45c8e73794b319b23ee7e6d05fbd6cb1a016cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
