@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "355c65be_b7ed5f3a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/cmdlib/cmdlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-21T06:13:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84fb77df_7c833a3a",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "bca149dc116209ade81b679660e2986d35800882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c174a1f7_a795a8f6",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/add-dut.go",
         "patchSetId": 1
@@ -59,6 +83,24 @@
     },
     {
       "key": {
+        "uuid": "5f3b9c6b_49de9120",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/add-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-21T06:13:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c174a1f7_a795a8f6",
+      "revId": "bca149dc116209ade81b679660e2986d35800882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31e87d75_f1f2b718",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/add-dut.go",
         "patchSetId": 1
@@ -70,6 +112,24 @@
       "writtenOn": "2020-07-21T03:03:44Z",
       "side": 1,
       "message": "please use %q.",
+      "revId": "bca149dc116209ade81b679660e2986d35800882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "237c7b5e_dcf21211",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/add-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-21T06:13:47Z",
+      "side": 1,
+      "message": "not sure I understand why the service name needs to be quoted. It\u0027s a const string.",
+      "parentUuid": "31e87d75_f1f2b718",
       "revId": "bca149dc116209ade81b679660e2986d35800882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -93,6 +153,24 @@
     },
     {
       "key": {
+        "uuid": "426fe4f6_0f88ae9f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/add-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-21T06:13:47Z",
+      "side": 1,
+      "message": "same, why to quote hostname here instead of simply printing it for every line?",
+      "parentUuid": "9cba8c87_9db15613",
+      "revId": "bca149dc116209ade81b679660e2986d35800882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "878766fc_7ef18215",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/remove-duts.go",
         "patchSetId": 1
@@ -104,6 +182,24 @@
       "writtenOn": "2020-07-21T03:03:44Z",
       "side": 1,
       "message": "I think the changes to the remove-duts command are separate from the changes to the add-dut.go command. Please split this CL.",
+      "revId": "bca149dc116209ade81b679660e2986d35800882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22984a34_23df6822",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/remove-duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-21T06:13:47Z",
+      "side": 1,
+      "message": "They basically share the same args, and the change is pretty simple. it\u0027s even more related and clear to have all of them changed together so that users know for sure that every call is covered. So I don\u0027t see the need to separate them.",
+      "parentUuid": "878766fc_7ef18215",
       "revId": "bca149dc116209ade81b679660e2986d35800882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
