@@ -47,6 +47,23 @@
       "revId": "52b3a36bbaefd18f29ff8e1928011ab0a2db064b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35bcff15_8b7c6eea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-21T03:03:05Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1:\n\u003e \n\u003e (1 comment)\n\u003e \n\u003e The numpy failure was also on arm64.\n\u003e \n\u003e Are both of these wheels that we need to have building on that platform? If so I will file bugs and follow up. If not, it would be nice to at least exclude them somehow so you can run a \"build everything\" without dancing around the broken combinations.\n\nIt looks like cryptography shows up at least here (https://source.chromium.org/chromium/infra/infra/+/master:recipes-py/.vpython;l\u003d23?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F) which I think does run on linux-arm64.\n\nHaving a way to audit all vpython specs would definitely be at least part of the answer to this question. ",
+      "revId": "52b3a36bbaefd18f29ff8e1928011ab0a2db064b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
