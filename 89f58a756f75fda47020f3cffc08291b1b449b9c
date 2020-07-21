@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c318ba1c_16cd1160",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-07-21T23:45:14Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "89f58a756f75fda47020f3cffc08291b1b449b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb964c85_cbeae807",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-07-21T23:45:14Z",
+      "side": 1,
+      "message": "Were you planning to fix ID -\u003e buildID in this CL?",
+      "range": {
+        "startLine": 145,
+        "startChar": 86,
+        "endLine": 145,
+        "endChar": 88
+      },
+      "revId": "89f58a756f75fda47020f3cffc08291b1b449b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
