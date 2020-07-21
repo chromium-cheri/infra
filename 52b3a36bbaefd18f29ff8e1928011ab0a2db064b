@@ -64,6 +64,23 @@
       "revId": "52b3a36bbaefd18f29ff8e1928011ab0a2db064b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "537d61fe_841a068c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-07-21T03:23:29Z",
+      "side": 1,
+      "message": "Uploaded new Docker images.",
+      "revId": "52b3a36bbaefd18f29ff8e1928011ab0a2db064b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
