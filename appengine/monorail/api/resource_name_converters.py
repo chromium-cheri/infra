@@ -315,6 +315,9 @@ def IngestIssueNames(cnxn, names, services):
         err_agg.AddErrorMessage(e.message)
   return _IssueIdsFromLocalIds(cnxn, project_local_id_pairs, services)
 
+def IngestProjectFromIssue(issue_name):
+  match = _GetResourceNameMatch(issue_name, ISSUE_NAME_RE)
+  return match.group('project')
 
 def ConvertIssueName(cnxn, issue_id, services):
   # MonorailConnection, int, Services -> str
