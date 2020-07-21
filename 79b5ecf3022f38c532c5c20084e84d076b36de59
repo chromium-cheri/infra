@@ -571,6 +571,30 @@
     },
     {
       "key": {
+        "uuid": "2b9cd29a_0f08347b",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-21T17:59:24Z",
+      "side": 1,
+      "message": "I understand that other callers may not currently serialize protocol buffers, but Protocol Buffers are not a concept that\u0027s specific to AbsractTwoLevelCache. \n\nMy thinking here is that if we were to eventually serialize or deserialize Protocol Buffers outside of AbstractTwoLevelCache, then we would want to do it consistently. This suggestion is more about setting up good abstraction layers than about designing to code to be specific to how we use it currently. \n\nAlso, I don\u0027t think a parameter would be needed for this case. ie: Is there a reason why we would want a protocol buffer to sometimes be serialized using its serialize method and other times serialized using JSON? \n\nIn the future, I think we could also consider removing _ValueToStr and _StrToValue entirely, once we migrate AbsractTwoLevelCache entirely to Redis.",
+      "parentUuid": "dc712b2a_0badc114",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 62
+      },
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ed5f499_45e391f6",
         "filename": "appengine/monorail/framework/test/redis_utils_test.py",
         "patchSetId": 1
