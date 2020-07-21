@@ -291,6 +291,29 @@
     },
     {
       "key": {
+        "uuid": "dd8ca966_4d8bfb53",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-21T01:42:29Z",
+      "side": 1,
+      "message": "Should serializing and deserializing also include the other cases from _ValueToStr and _StrToValue? https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/services/caches.py;l\u003d558?q\u003dAbstractTwoLevelCache\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F \n\nIt seems that we would want serialization and deserialization to behave consistently for all objects across our codebase, regardless of whether it\u0027s done in AbstractTwoLevelCache or elsewhere.",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 62
+      },
+      "revId": "79b5ecf3022f38c532c5c20084e84d076b36de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ed5f499_45e391f6",
         "filename": "appengine/monorail/framework/test/redis_utils_test.py",
         "patchSetId": 1
