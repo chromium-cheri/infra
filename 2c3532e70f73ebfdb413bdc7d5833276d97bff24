@@ -34,6 +34,24 @@
       "revId": "2c3532e70f73ebfdb413bdc7d5833276d97bff24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2a8b300_5adbfdf9",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-21T00:20:59Z",
+      "side": 1,
+      "message": "if importing succeeds, we won\u0027t lose any data.\nIf importing fails in the middle, next successful import will fix the issue.\n\nWe\u0027re similar to: drop non-existing entities, overwrite all new data in crimson. So if the data in crimson is consistent, after importing UFS is consistent.",
+      "parentUuid": "fd4c6c80_9dcab1d8",
+      "revId": "2c3532e70f73ebfdb413bdc7d5833276d97bff24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
