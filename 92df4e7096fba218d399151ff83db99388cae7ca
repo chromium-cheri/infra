@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b311953_97482380",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-21T19:30:36Z",
+      "side": 1,
+      "message": "LGTM after resolving pending comments. :)",
+      "revId": "92df4e7096fba218d399151ff83db99388cae7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90e818e9_3c64be76",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-21T19:30:36Z",
+      "side": 1,
+      "message": "I was going to suggest that we could handle the int case here as well, but it looks like the only place pb_class is ever set to an int right now is in tests: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/services/test/caches_test.py;l\u003d211?q\u003dpb_class\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nLater on, we should probably delete the pb_class \u003d\u003d int case - it seems unnecessary and JSON should already encode ints as strings.",
+      "revId": "92df4e7096fba218d399151ff83db99388cae7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43ecea65_ccce6069",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-21T19:30:36Z",
+      "side": 1,
+      "message": "I think you\u0027re right that we need a class to be passed in here to decode/encode. With encoding, I think we could just check the type of value, but for decoding, we can\u0027t decode unless we know the type.",
+      "revId": "92df4e7096fba218d399151ff83db99388cae7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51150124_1b36ab55",
+        "filename": "appengine/monorail/framework/test/redis_utils_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-21T19:30:36Z",
+      "side": 1,
+      "message": "(Resolve once tests are added for Serialize and Deserialize)",
+      "revId": "92df4e7096fba218d399151ff83db99388cae7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
