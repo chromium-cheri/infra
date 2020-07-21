@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31569d84_6b8d0360",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-07-21T23:23:42Z",
+      "side": 1,
+      "message": "This is the functional change.\n\nThe setup still feels too clunky to me. It\u0027s over-engineered because lucifer (which phosphorus is a fork of) was intended to support multiple clients. For phosphorus, we\u0027re the only client. We should aggressively delete flags / abstractions that are no longer useful to us.",
+      "revId": "db38536d9f510a11b09daed7b32a957137a09a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
