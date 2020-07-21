@@ -16,6 +16,24 @@
       "revId": "9915655316f7194f142010620d28774d81236691",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1461d0d4_bb456ace",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1402747
+      },
+      "writtenOn": "2020-07-21T20:51:47Z",
+      "side": 1,
+      "message": "Hi Rohit, Inker@ is out on Vacation for this week. I am conceptually confident on the changes I am making (Adding attribute to existing struct of Camerabox), so my higher priority of +1 was from Infra team on this CL as well as: https://chromium-review.googlesource.com/c/chromiumos/infra/proto/+/2305250 \n\nI will have it post submit reviewed by Inker@",
+      "parentUuid": "a6e25dda_f85f7634",
+      "revId": "9915655316f7194f142010620d28774d81236691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
