@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "db8f7d76_11f664e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-21T17:24:00Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "8e75d62d891490c91a22d2e709a9624fa32f038a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "599d0562_b6275a71",
         "filename": "go/src/infra/unifiedfleet/app/dumper/compare.go",
         "patchSetId": 1
