@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "31fe4d77_8b57667c",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-21T22:22:09Z",
+      "side": 1,
+      "message": "I agree that JSON will handle this so the pb_class \u003d\u003d int case is basically useless.\n\nHowever there are more uses of setting pb_class to an integer. Please see:\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/services/issue_svc.py;drc\u003de3343c8ce2c3450774e0c2813d1a19b3d7380ea1;l\u003d137\n\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/services/features_svc.py;drc\u003d149de8197ea15f903915c98f2213357a5c9ed112;l\u003d154\n\nThere are more too.",
+      "parentUuid": "90e818e9_3c64be76",
+      "revId": "92df4e7096fba218d399151ff83db99388cae7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43ecea65_ccce6069",
         "filename": "appengine/monorail/framework/redis_utils.py",
         "patchSetId": 3
@@ -47,6 +65,24 @@
       "writtenOn": "2020-07-21T19:30:36Z",
       "side": 1,
       "message": "I think you\u0027re right that we need a class to be passed in here to decode/encode. With encoding, I think we could just check the type of value, but for decoding, we can\u0027t decode unless we know the type.",
+      "revId": "92df4e7096fba218d399151ff83db99388cae7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2c01ebd2_4da3935b",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-21T22:22:09Z",
+      "side": 1,
+      "message": "True, I am going to leave the encoding function the way it is to simplify the logic for checking the type and then determining if the function should be serialized with protobuf or JSON.",
+      "parentUuid": "43ecea65_ccce6069",
       "revId": "92df4e7096fba218d399151ff83db99388cae7ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -67,6 +103,24 @@
       "revId": "92df4e7096fba218d399151ff83db99388cae7ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef49243b_429cadbd",
+        "filename": "appengine/monorail/framework/test/redis_utils_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-21T22:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51150124_1b36ab55",
+      "revId": "92df4e7096fba218d399151ff83db99388cae7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
