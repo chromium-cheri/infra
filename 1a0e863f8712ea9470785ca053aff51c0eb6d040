@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90c40010_3b0f918c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-07-21T07:18:19Z",
+      "side": 1,
+      "message": "Tested with \"import yaml\" executing under this vpython config;\n\npython_version: \"3.8\"\nwheel: \u003c\n  name: \"infra/python/wheels/pyyaml-py3\"\n  version: \"version:5.3.1\"\n\u003e\n\nI don\u0027t think this will interfere with anyone using the old py2 version, which is non-universal.\n",
+      "revId": "1a0e863f8712ea9470785ca053aff51c0eb6d040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
