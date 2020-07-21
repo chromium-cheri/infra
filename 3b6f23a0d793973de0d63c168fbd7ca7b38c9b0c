@@ -34,6 +34,24 @@
       "revId": "3b6f23a0d793973de0d63c168fbd7ca7b38c9b0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41f0c792_190f4136",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1402747
+      },
+      "writtenOn": "2020-07-21T02:19:42Z",
+      "side": 1,
+      "message": "I Installed Go but now I get this error on running make gen:\n\napi/v1/proto/gen.go:8: running \"cproto\": exec: \"cproto\": executable file not found in $PATH\napi/v1/proto/bigquery/gen.go:8: running \"cproto\": exec: \"cproto\": executable file not found in $PATH",
+      "parentUuid": "12aaddd0_6ba4d353",
+      "revId": "3b6f23a0d793973de0d63c168fbd7ca7b38c9b0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
