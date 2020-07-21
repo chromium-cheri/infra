@@ -70,6 +70,24 @@
       "revId": "3b6f23a0d793973de0d63c168fbd7ca7b38c9b0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d50f7c1_34b66952",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-21T06:19:26Z",
+      "side": 1,
+      "message": "in chops go repo, you can set the go chops pre-defined go environment by\n1) go to the root path of chops-go: ~/chrome_infra/.../go\n2) run `eval `./env.py``, it will automatically setup the go environment needed for the entire chops go repo, not only install the go package, but also install all related third-party tools in go/.vendor/..\n\nAfter that, you can easily run `make gen` and `go generate ./...`\n\nDetails is here: https://chromium.git.corp.google.com/infra/infra//+/master/go#Bootstrap",
+      "parentUuid": "bae3a819_d9a5824d",
+      "revId": "3b6f23a0d793973de0d63c168fbd7ca7b38c9b0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
