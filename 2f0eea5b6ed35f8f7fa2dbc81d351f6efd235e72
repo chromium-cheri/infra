@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8c733be_946b7cde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-21T23:42:06Z",
+      "side": 1,
+      "message": "Looks great. Once you\u0027ve added tests, it will be ready for a wider review.",
+      "revId": "2f0eea5b6ed35f8f7fa2dbc81d351f6efd235e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c26a6612_f5b6c3d0",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-21T23:42:06Z",
+      "side": 1,
+      "message": "nit: This will be overridden either in L243 or L246. so why bother setting it as the step name is clearly telling what this step is doing?",
+      "revId": "2f0eea5b6ed35f8f7fa2dbc81d351f6efd235e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a9c78f3_dd97ec86",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-21T23:42:06Z",
+      "side": 1,
+      "message": "As discussed, setting the presentation status to `FAILURE` won\u0027t abort the recipe execution. You should raise `api.step.StepFailure(\u0027...\u0027)` explicitly.",
+      "range": {
+        "startLine": 241,
+        "startChar": 38,
+        "endLine": 241,
+        "endChar": 47
+      },
+      "revId": "2f0eea5b6ed35f8f7fa2dbc81d351f6efd235e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed271ae9_d53ce079",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-21T23:42:06Z",
+      "side": 1,
+      "message": "nit: I think it\u0027s ideal to include more debug information. E.g. \n\n  \u0027external source at version: %s has moved from SHA: %s to SHA: %s , please verify.\u0027 % (version, tags.get[\u0027external_hash\u0027], sha)",
+      "range": {
+        "startLine": 243,
+        "startChar": 31,
+        "endLine": 243,
+        "endChar": 35
+      },
+      "revId": "2f0eea5b6ed35f8f7fa2dbc81d351f6efd235e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82688e18_4246cd27",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-21T23:42:06Z",
+      "side": 1,
+      "message": "nit: not necessary; the no-op step has `SUCCESS` status by default.",
+      "revId": "2f0eea5b6ed35f8f7fa2dbc81d351f6efd235e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d2d50fa_0088f6c5",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-21T23:42:06Z",
+      "side": 1,
+      "message": "I think it\u0027s likely referring to the result of no-op step now. It would be ideal if you limit the try scope. i.e\n\n```\ntry:\n    # Looking for source file in source cache before anything\n    source_cache \u003d api.cipd.describe(pkg_name,\n                                     \u0027version:%s\u0027 % version,\n                                     test_data_tags\u003d(),\n                                     test_data_refs\u003d())\nexcept api.step.StepFailure:\n    api.step.active_result.presentation.status \u003d api.step.SUCCESS\n\n\ntags \u003d source_cache.get(\u0027tags\u0027, ()) \n...\n```",
+      "range": {
+        "startLine": 249,
+        "startChar": 4,
+        "endLine": 249,
+        "endChar": 26
+      },
+      "revId": "2f0eea5b6ed35f8f7fa2dbc81d351f6efd235e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50220175_f5c4406e",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-21T23:42:06Z",
+      "side": 1,
+      "message": "I don\u0027t see where checksum is defined? Maybe you mean `sha`?",
+      "range": {
+        "startLine": 299,
+        "startChar": 17,
+        "endLine": 299,
+        "endChar": 25
+      },
+      "revId": "2f0eea5b6ed35f8f7fa2dbc81d351f6efd235e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f89f730_9a111862",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-21T23:42:06Z",
+      "side": 1,
+      "message": "Maybe just `platform`, `tool_platform` is meaning something else within the 3pp context.",
+      "range": {
+        "startLine": 357,
+        "startChar": 6,
+        "endLine": 357,
+        "endChar": 19
+      },
+      "revId": "2f0eea5b6ed35f8f7fa2dbc81d351f6efd235e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
