@@ -95,14 +95,14 @@
     <template is="dom-if" if="[[_checkedAlerts.length]]">
       <div id="bulkAlertActions">
         You have selected [[_checkedAlerts.length]] alerts.
-        (<small class="link" on-tap="_uncheckAll">Unselect all?</small>)
-        <button on-tap="_handleLinkBugBulk">Link Bug to All</button>
-        <button on-tap="_handleSnoozeBulk">Snooze All</button>
+        (<small class="link" on-tap="_uncheckAll">Unselect selected?</small>)
+        <button on-tap="_handleLinkBugBulk">Link Bug to Selected</button>
+        <button on-tap="_handleSnoozeBulk">Snooze Selected</button>
         <button on-tap="_handleUngroupBulk" hidden$="[[!_hasUngroupAll(_checkedAlerts)]]">
-          Ungroup All</button>
+          Ungroup</button>
         <button on-tap="_handleGroupBulk" hidden$="[[!_hasGroupAll(_checkedAlerts)]]">
-          Group All</button>
-        <button on-tap="_handleResolveBulk" hidden>Resolve All</button>
+          Group Selected</button>
+        <button on-tap="_handleResolveBulk" hidden>Resolve Selected</button>
       </div>
     </template>
     <iron-pages attr-for-selected="id" selected="[[_currentAlertView]]">
