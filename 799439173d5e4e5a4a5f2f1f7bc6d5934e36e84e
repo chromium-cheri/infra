@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "bec7bfde_d6108517",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/test_runner.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-07-22T23:43:10Z",
+      "side": 1,
+      "message": "I have thought that pubsub/bb/bigquery clients are working in a cascade manner. Say if pubsub failed, then no need to create bb and bigquery client because the pipeline already failed.\n\nBut thinking in a reversed way, w/o those clients, the pipeline can not run, so maybe it is better to just create all clients in the innerRun.\n\nFollowed your suggestion, I bring all the clients to the init.",
+      "parentUuid": "3aedac31_1553f277",
+      "revId": "799439173d5e4e5a4a5f2f1f7bc6d5934e36e84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2fb8750_783d18c6",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/test_runner.go",
         "patchSetId": 5
@@ -224,6 +242,24 @@
       "side": 1,
       "message": "How do we keep track of these errors in #2?",
       "parentUuid": "719459a2_07fda73e",
+      "revId": "799439173d5e4e5a4a5f2f1f7bc6d5934e36e84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c34cf181_a9743f61",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/test_runner.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-07-22T23:43:10Z",
+      "side": 1,
+      "message": "To be practical, we may monitor the logs for a while and see if indeed we can catch this kind of error. I expect no, but if yes, probably loop in luci team to have a look, because it is more like a Buildbucket issue to me.",
+      "parentUuid": "47128ced_bdfb0606",
       "revId": "799439173d5e4e5a4a5f2f1f7bc6d5934e36e84e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
