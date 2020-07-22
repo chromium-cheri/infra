@@ -15,9 +15,6 @@ github.com/maruel/subcommands
 
 # Google-related github packages
 github.com/GoogleCloudPlatform/
-github.com/bazelbuild/buildtools
-github.com/bazelbuild/remote-apis
-github.com/bazelbuild/remote-apis-sdks
 github.com/bradfitz/gomemcache/memcache
 github.com/docker/
 github.com/golang/mock/gomock
@@ -26,7 +23,6 @@ github.com/google/cel-go
 github.com/google/uuid
 github.com/googleapis/gax-go
 github.com/pkg/errors
-github.com/protocolbuffers/txtpbfmt/
 
 # Microsoft related github packages
 github.com/microsoft/go-winio
@@ -49,11 +45,9 @@ github.com/gomodule/redigo/redis
 github.com/google/go-cmp/cmp
 github.com/gorhill/cronexpr
 github.com/julienschmidt/httprouter
-github.com/klauspost/compress/zstd
 github.com/kr/pretty
 github.com/kylelemons/godebug/pretty
 github.com/mattes/migrate
-github.com/mattn/go-tty
 github.com/mgutz/ansi
 github.com/mitchellh/go-homedir
 github.com/op/go-logging
@@ -66,7 +60,5 @@ github.com/xtgo/set
 github.com/yosuke-furukawa/json5/encoding/json5
 
 # Other stuff
-contrib.go.opencensus.io/exporter
-go.opencensus.io/exporter
 go.opencensus.io/trace
 howett.net/plist
