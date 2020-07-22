@@ -33,6 +33,24 @@
       "revId": "1a0e863f8712ea9470785ca053aff51c0eb6d040",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85b3eab9_028af3ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-07-22T05:14:43Z",
+      "side": 1,
+      "message": "Confirmed that the built wheel contains only python files.",
+      "parentUuid": "c81df61c_68ace5d6",
+      "revId": "1a0e863f8712ea9470785ca053aff51c0eb6d040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
