@@ -200,6 +200,121 @@
       "revId": "77fb83dd5da691510396adad0bd07c7825e9805c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "643fbc35_7b5d0800",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-22T18:41:57Z",
+      "side": 1,
+      "message": "nit: This can be made more readable using Go syntactic sugar, e.g.\nif s :\u003d res.GetPrejob().GetStep(); len(s) \u003e 0 {\n  verdict \u003d m[s[0].GetVerdict()]\n}",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 40
+      },
+      "revId": "77fb83dd5da691510396adad0bd07c7825e9805c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4866e872_1994a9d2",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-22T18:41:57Z",
+      "side": 1,
+      "message": "nit: The tests never use this as a result_flow.Source object, but rather the result_flow.BuildbucketConfig inside it, so making result_flow.BuildbucketConfig would remove some boilerplate.",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "77fb83dd5da691510396adad0bd07c7825e9805c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02c9ea9d_720d7bbc",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-22T18:41:57Z",
+      "side": 1,
+      "message": "I would rather use fake values here to test that the code uses the values from the config rather than hard coded real values (e.g. the way the Stainless logs link is hard coded in CTP binary).\n\nMoreover, I would just inline the non-object constants with self-explanatory values (e.g. \"TestPlanRuns/foo-build-id/foo-test-run\", \"foo-test-case\" etc.). go/tott/598 is somewhat related.",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 39
+      },
+      "revId": "77fb83dd5da691510396adad0bd07c7825e9805c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53e6475f_a6f57fc5",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-22T18:41:57Z",
+      "side": 1,
+      "message": "nit: Where is the start of each corresponding sentence? Convey framework will combine the description strings of all nested Convey calls when presenting each leaf test case, e.g. in this case \"an ongoing test runner build then CTP build is correctly converted to TestPlanRun.\"",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "77fb83dd5da691510396adad0bd07c7825e9805c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef3c4c51_36a3f877",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-22T18:41:57Z",
+      "side": 1,
+      "message": "nit: This is only used once. Inlining it would remove indirection and make the code more readable.",
+      "range": {
+        "startLine": 114,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 25
+      },
+      "revId": "77fb83dd5da691510396adad0bd07c7825e9805c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
