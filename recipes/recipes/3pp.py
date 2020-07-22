@@ -119,8 +119,28 @@ def RunSteps(api, package_locations, to_build, platform, force_build,
         api.file.rmtree('rm %s' % (hash_name,),
                         package_repos.join(hash_name))
 
+    with api.context(cwd=checkout_path):
+      infra_3pp_revision = None
+      try:
+        rev_step = api.git('rev-parse', 'HEAD:3pp',
+                           name='read 3pp revision',
+                           stdout=api.raw_io.output(),
+                           can_fail_build=False,
+                           step_test_data=lambda:
+                              self.m.raw_io.test_api.stream_output('deadbeef'))
+        matches = re.match(
+            '(?P<revision>[a-fA-f0-9]{40})',
+             rev_step.stdout.strip())
+        if matches:
+          infra_3pp_revision = matches.group('revision')
+          rev_step.presentation.properties[
+              'infra_3pp_hash'] = infra_3pp_revision
+      except (api.step.StepFailure, OSError):
+        # This is expected if the directory or the git repo do not exist.
+        pass
+
     _, unsupported = api.support_3pp.ensure_uploaded(
-      to_build, platform, force_build)
+      to_build, platform, infra_3pp_revision, force_build)
 
     if unsupported:
       api.python.succeeding_step(

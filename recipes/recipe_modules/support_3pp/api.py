@@ -506,20 +506,23 @@ class Support3ppApi(recipe_api.RecipeApi):
     self._resolved_packages[key] = ret
     return ret
 
-  def _build_resolved_spec(self, spec, version, force_build):
+  def _build_resolved_spec(self, spec, version,
+                           infra_3pp_revision,
+                           force_build):
     """Builds the resolved spec. All dependencies for this spec must already be
     built.
 
     Args:
       * spec (ResolvedSpec) - The spec to build.
       * version (str) - The symver of the package that we want to build.
+      * infra_3pp_revision (str) - infra/3pp git revision used.
       * force_build (bool) - If True, ignore remote server checks.
 
     Returns CIPDSpec for the built package.
     """
     return create.build_resolved_spec(
       self.m, self._resolve_for, self._built_packages, force_build,
-      spec, version)
+      spec, version, infra_3pp_revision)
 
   def load_packages_from_path(self, path):
     """Loads all package definitions from the given path.
@@ -571,7 +574,8 @@ class Support3ppApi(recipe_api.RecipeApi):
 
     return discovered
 
-  def ensure_uploaded(self, packages=(), platform='', force_build=False):
+  def ensure_uploaded(self, packages=(), platform='', infra_3pp_revision=None,
+                      force_build=False):
     """Executes entire {fetch,build,package,verify,upload} pipeline for all the
     packages listed, targeting the given platform.
 
@@ -582,6 +586,8 @@ class Support3ppApi(recipe_api.RecipeApi):
       * platform (str) - If specified, the CIPD ${platform} to build for.
         If unspecified, this will be the appropriate CIPD ${platform} for the
         current host machine.
+      * infra_3pp_revision(str) - If specified, depicts 3pp revision used for
+        this build.
 
     Returns (list[(cipd_pkg, cipd_version)], set[str]) of built CIPD packages
     and their tagged versions, as well as a list of unsupported packages.
@@ -611,5 +617,6 @@ class Support3ppApi(recipe_api.RecipeApi):
     ret = []
     with self.m.step.defer_results():
       for spec, version in sorted(expanded_build_plan):
-        ret.append(self._build_resolved_spec(spec, version, force_build))
+        ret.append(self._build_resolved_spec(spec, version, infra_3pp_revision,
+                                             force_build))
     return ret, unsupported
