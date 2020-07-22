@@ -140,6 +140,7 @@ def IngestFieldDefName(cnxn, name, services):
     NoSuchProjectException if the given project name does not exists.
     NoSuchFieldDefException if the given field name does not exists.
   """
+  #XTODO: Move to field id.
   match = _GetResourceNameMatch(name, FIELD_DEF_NAME_RE)
   field_name = match.group('field_def')
   project_name = match.group('project_name')
@@ -504,7 +505,7 @@ def ConvertProjectStarName(cnxn, user_id, project_id, services):
 # Projects
 
 
-def IngestProjectName(cnxn, name, services):
+def IngestProjectName(name):
   # str -> int
   """Takes a Project resource name and returns the project id.
 
@@ -516,14 +517,9 @@ def IngestProjectName(cnxn, name, services):
 
   Raises:
     InputException if the given name does not have a valid format.
-    NoSuchProjectException if no project exists with the given name.
   """
   match = _GetResourceNameMatch(name, PROJECT_NAME_RE)
-  project_name = match.group('project_name')
-
-  id_dict = services.project.LookupProjectIDs(cnxn, [project_name])
-
-  return id_dict.get(project_name)
+  return match.group('project_name')
 
 
 def ConvertTemplateNames(cnxn, project_id, template_ids, services):
@@ -681,7 +677,7 @@ def ConvertComponentDefNames(cnxn, component_ids, project_id, services):
   return id_dict
 
 
-def IngestComponentDefNames(cnxn, names, services):
+def IngestComponentDefNames(names):
   # type: (MonorailConnection, Sequence[str], Service) -> Sequence[int]
   """Takes a list of component resource names and returns their IDs.
 
@@ -695,46 +691,16 @@ def IngestComponentDefNames(cnxn, names, services):
 
   Raises:
     InputException if a resource name does not have a valid format.
-    NoSuchProjectException if no project exists with given id.
-    NoSuchComponentException if a component is not found.
   """
-  # Parse as many (component id, project name) pairs as possible.
-  parsed_compid_projectnames = []
+  component_ids = []
   with exceptions.ErrorAggregator(exceptions.InputException) as err_agg:
     for name in names:
       try:
         match = _GetResourceNameMatch(name, COMPONENT_DEF_RE)
-        component_id = int(match.group('component_id'))
-        project_name = match.group('project_name')
-        parsed_compid_projectnames.append((component_id, project_name))
+        component_ids.append(int(match.group('component_id')))
       except exceptions.InputException as e:
         err_agg.AddErrorMessage(e.message)
 
-  # Validate as many projects as possible.
-  project_names = {
-      project_name for _, project_name in parsed_compid_projectnames
-  }
-  project_ids_by_name = services.project.LookupProjectIDs(cnxn, project_names)
-  with exceptions.ErrorAggregator(exceptions.NoSuchProjectException) as err_agg:
-    for _, project_name in parsed_compid_projectnames:
-      if project_name not in project_ids_by_name:
-        err_agg.AddErrorMessage('Project not found: %s.' % project_name)
-
-  configs_by_pid = services.config.GetProjectConfigs(
-      cnxn, project_ids_by_name.values())
-  compid_by_pid = {}
-  for pid, config in configs_by_pid.items():
-    compid_by_pid[pid] = {comp.component_id for comp in config.component_defs}
-
-  # Find as many components as possible
-  component_ids = []
-  with exceptions.ErrorAggregator(
-      exceptions.NoSuchComponentException) as err_agg:
-    for compid, pname in parsed_compid_projectnames:
-      pid = project_ids_by_name[pname]
-      if compid not in compid_by_pid[pid]:
-        err_agg.AddErrorMessage('Component not found: %d.' % compid)
-      component_ids.append(compid)
 
   return component_ids
 
