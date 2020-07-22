@@ -22,6 +22,7 @@ import (
 	"infra/cmdsupport/cmdlib"
 	"infra/cros/cmd/result_flow/internal/bb"
 	"infra/cros/cmd/result_flow/internal/bq"
+	"infra/cros/cmd/result_flow/internal/inventory"
 	"infra/cros/cmd/result_flow/internal/message"
 	"infra/cros/cmd/result_flow/internal/site"
 	"infra/cros/cmd/result_flow/internal/transform"
@@ -61,6 +62,7 @@ type pipeTestRunnerDataRun struct {
 	bbClient         bb.Client
 	bqTestRunClient  bq.Inserter
 	bqTestCaseClient bq.Inserter
+	invClient        inventory.Client
 }
 
 func (c *pipeTestRunnerDataRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -122,6 +124,9 @@ func (c *pipeTestRunnerDataRun) innerRun(a subcommands.Application, args []strin
 	}
 	defer c.bqTestRunClient.Close()
 
+	// Inventory client
+	c.invClient = inventory.NewInventoryClient(httpClient, site.InvHostName)
+
 	// Bigquery inserter for TestCaseResult.
 	c.bqTestCaseClient, err = bq.NewInserter(ctx,
 		bq.Options{
@@ -164,7 +169,12 @@ func (c *pipeTestRunnerDataRun) pipelineRun(ctx context.Context, ch chan state) 
 	}
 
 	for _, build := range builds {
-		runner, err := transform.LoadTestRunnerBuild(ctx, buildIDMap[build.Id], build, c.source.GetBb())
+		runner, err := transform.LoadTestRunnerBuild(
+			ctx,
+			buildIDMap[build.Id],
+			build, c.source.GetBb(),
+			c.invClient,
+		)
 		if err != nil {
 			logging.Errorf(ctx, "failed to extract data from build: %v", err)
 			continue

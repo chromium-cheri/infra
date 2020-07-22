@@ -7,7 +7,9 @@ package transform_test
 import (
 	"context"
 	"fmt"
+	"infra/cros/cmd/result_flow/internal/inventory"
 	"infra/cros/cmd/result_flow/internal/transform"
+	"net/http"
 	"sort"
 	"testing"
 
@@ -18,6 +20,8 @@ import (
 	structpb "github.com/golang/protobuf/ptypes/struct"
 	. "github.com/smartystreets/goconvey/convey"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+
+	libInv "infra/libs/skylab/inventory"
 )
 
 var (
@@ -29,6 +33,24 @@ var (
 		Builder: "fakeBuilder",
 	}
 )
+
+type fakeInvClient struct {
+	model *string
+}
+
+func newFakeInventoryClient(_ *http.Client, _ string) inventory.Client {
+	return &fakeInvClient{&fakeModel}
+}
+
+func (f *fakeInvClient) GetDutInfoFromHostname(ctx context.Context, h string) (*libInv.DeviceUnderTest, error) {
+	return &libInv.DeviceUnderTest{
+		Common: &libInv.CommonDeviceSpecs{
+			Labels: &libInv.SchedulableLabels{
+				Model: f.model,
+			},
+		},
+	}, nil
+}
 
 func TestRunnerOutputToTestRun(t *testing.T) {
 	cases := []struct {
@@ -206,6 +228,7 @@ func checkTestRunEquality(want, got *analytics.TestRun) {
 	So(got.DisplayName, ShouldEqual, want.DisplayName)
 	So(got.ExecutionUrl, ShouldEqual, want.ExecutionUrl)
 	So(got.ParentUid, ShouldEqual, want.ParentUid)
+	So(got.Model, ShouldEqual, want.Model)
 	So(got.GetVerdict().GetValue(), ShouldEqual, want.GetVerdict().GetValue())
 	So(got.GetStatus().GetValue(), ShouldEqual, want.GetStatus().GetValue())
 	So(got.GetPrejob().GetVerdict().GetValue(), ShouldEqual, want.GetPrejob().GetVerdict().GetValue())
