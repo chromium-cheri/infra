@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "644bbe89_c1665a8d",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-07-22T21:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c26a6612_f5b6c3d0",
+      "revId": "2f0eea5b6ed35f8f7fa2dbc81d351f6efd235e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a9c78f3_dd97ec86",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 3
@@ -56,6 +74,30 @@
       "revId": "2f0eea5b6ed35f8f7fa2dbc81d351f6efd235e72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55cefac0_4b14a511",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-07-22T21:06:19Z",
+      "side": 1,
+      "message": "Right, I put it now to see if it goes alright. Will turn to raise exception once verified on step results?",
+      "parentUuid": "3a9c78f3_dd97ec86",
+      "range": {
+        "startLine": 241,
+        "startChar": 38,
+        "endLine": 241,
+        "endChar": 47
+      },
+      "revId": "2f0eea5b6ed35f8f7fa2dbc81d351f6efd235e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +124,30 @@
     },
     {
       "key": {
+        "uuid": "c76497ab_2e65330d",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-07-22T21:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed271ae9_d53ce079",
+      "range": {
+        "startLine": 243,
+        "startChar": 31,
+        "endLine": 243,
+        "endChar": 35
+      },
+      "revId": "2f0eea5b6ed35f8f7fa2dbc81d351f6efd235e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82688e18_4246cd27",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 3
@@ -96,6 +162,24 @@
       "revId": "2f0eea5b6ed35f8f7fa2dbc81d351f6efd235e72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0648eb3c_1164a8e7",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-07-22T21:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82688e18_4246cd27",
+      "revId": "2f0eea5b6ed35f8f7fa2dbc81d351f6efd235e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +206,30 @@
     },
     {
       "key": {
+        "uuid": "21d3b175_797dcc13",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-07-22T21:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d2d50fa_0088f6c5",
+      "range": {
+        "startLine": 249,
+        "startChar": 4,
+        "endLine": 249,
+        "endChar": 26
+      },
+      "revId": "2f0eea5b6ed35f8f7fa2dbc81d351f6efd235e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50220175_f5c4406e",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 3
@@ -145,6 +253,30 @@
     },
     {
       "key": {
+        "uuid": "d708b734_88375170",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-07-22T21:06:19Z",
+      "side": 1,
+      "message": "Right, nice catch! I renamed the variable on second patchset :p",
+      "parentUuid": "50220175_f5c4406e",
+      "range": {
+        "startLine": 299,
+        "startChar": 17,
+        "endLine": 299,
+        "endChar": 25
+      },
+      "revId": "2f0eea5b6ed35f8f7fa2dbc81d351f6efd235e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f89f730_9a111862",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 3
@@ -165,6 +297,30 @@
       "revId": "2f0eea5b6ed35f8f7fa2dbc81d351f6efd235e72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d06df74_e525a799",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-07-22T21:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f89f730_9a111862",
+      "range": {
+        "startLine": 357,
+        "startChar": 6,
+        "endLine": 357,
+        "endChar": 19
+      },
+      "revId": "2f0eea5b6ed35f8f7fa2dbc81d351f6efd235e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
