@@ -99,7 +99,7 @@ class FrontendSearchPipeline(object):
     self.can = can
     self.items_per_page = items_per_page
     self.paginate_start = paginate_start
-    self.subqueries = _QueryToSubQueries(query)
+    self.subqueries = _QueryToSubqueries(query)
     self.group_by_spec = group_by_spec
     self.sort_spec = sort_spec
     self.warnings = warnings
@@ -1226,7 +1226,7 @@ def _SortIssues(issues, config, users_by_id, group_by_spec, sort_spec):
   return issues
 
 
-def _QueryToSubQueries(query):
+def _QueryToSubqueries(query):
   # type (str) -> Sequence[str]
   """Splits a query into smaller queries based on Monorail's search syntax.
 
@@ -1236,13 +1236,83 @@ def _QueryToSubQueries(query):
   Returns:
     List of query fragments to be independently processed as search terms.
   """
-  groups = []
-  depth = 0
+  groups = _QueryToSubqueriesHelper(iter(query))
 
-  for ch in query:
-    if char == '(':
-      depth += 1
-    elif char == ')':
-      depth -= 1
+  return groups
 
+
+def _QueryToSubqueriesHelper(query_iter, depth=0):
+  # type (Sequence[char], int) -> Sequence[str]
+  """Helper to recurse through query fragments.
+
+  Args:
+    query_iter: An iterator over the query.
+    depth: How deeply nested the parentheses we're currently in are.
+
+  Returns:
+    List of query fragments to be independently processed as search terms.
+  """
+  subqueries = []
+  s = ''
+
+  for ch in query_iter:
+    if ch == '(':
+      res = _QueryToSubqueriesHelper(query_iter, depth=depth + 1)
+
+      or_fragments = []
+      if s != '':
+        or_fragments = _OrFragments(s)
+      subqueries = _MultiplySubqueries(subqueries, or_fragments)
+      subqueries = _MultiplySubqueries(subqueries, res)
+
+      # Clear running query fragment since it's been saved to result.
+      s = ''
+    elif ch == ')':
+      # Ignore closing parentheses if there are no open parentheses.
+      if depth > 0:
+        or_fragments = []
+        if s != '':
+          or_fragments = _OrFragments(s)
+        return _MultiplySubqueries(subqueries, or_fragments)
+    else:
+      # If we're not looking at a parentheses, build the query fragment we're
+      # looking at.
+      s += ch
+  return _MultiplySubqueries(subqueries, _OrFragments(s))
+
+
+def _MultiplySubqueries(a, b):
+  # type (Sequence[str], Sequence[str]) -> Sequence[str]
+  """Helper to AND subqueries from two separate lists.
+
+  Args:
+    a: First list of subqueries.
+    b: Second list of subqueries.
+
+  Returns:
+    List with n x m subqueries.
+  """
+  if not len(a):
+    return b
+  if not len(b):
+    return a
+  res = []
+  for q1 in a:
+    for q2 in b:
+      # AND two subqueries together by concatenating them.
+      query = (q1.strip() + ' ' + q2.strip()).strip()
+      res.append(query)
+  return res
+
+
+def _OrFragments(query):
+  # type (str) -> Sequence[str]
+  """Helper to split an OR statement into a list of subqueries.
+
+  Args:
+    query: The query to split.
+
+  Returns:
+    List of subqueries.
+  """
   return query.split(' OR ')
