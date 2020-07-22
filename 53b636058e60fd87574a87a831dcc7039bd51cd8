@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c94eed7_3d11473d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-07-22T04:23:45Z",
+      "side": 1,
+      "message": "We always return \"nil\" as the second return value, so it seems unnecessary.",
+      "range": {
+        "startLine": 239,
+        "startChar": 79,
+        "endLine": 239,
+        "endChar": 84
+      },
+      "revId": "53b636058e60fd87574a87a831dcc7039bd51cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
