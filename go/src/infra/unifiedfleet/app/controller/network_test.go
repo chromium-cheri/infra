@@ -5,6 +5,7 @@
 package controller
 
 import (
+	"fmt"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -43,6 +44,7 @@ func TestGetFreeIP(t *testing.T) {
 		ipStrs := make([]string, len(newIPs))
 		for i, ip := range newIPs {
 			ipStrs[i] = util.IPv4IntToStr(ip.GetIpv4())
+			fmt.Println(ipStrs[i])
 		}
 		So(ipStrs, ShouldNotContain, "192.168.40.3")
 		So(ipStrs, ShouldNotContain, "192.168.40.5")
