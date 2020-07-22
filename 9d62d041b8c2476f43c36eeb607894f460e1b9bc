@@ -68,6 +68,24 @@
       "revId": "9d62d041b8c2476f43c36eeb607894f460e1b9bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0244667_1474af2e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-22T00:54:40Z",
+      "side": 1,
+      "message": "I generally feel it\u0027s ok as 1) the possibility of frequently update one rack multiple times in ~10 seconds is low 2) it\u0027s for logging the difference, as later you may put registration.UpdateRack to a transaction, (same as UpdateMachine: https://screenshot.googleplex.com/B5mqRVHLGWp), I can change here correspondingly to use the oldrack you achieve in the transaction instead of getting it here by myself.",
+      "parentUuid": "3b6d8469_6108cf29",
+      "revId": "9d62d041b8c2476f43c36eeb607894f460e1b9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
