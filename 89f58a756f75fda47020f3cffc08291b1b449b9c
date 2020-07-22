@@ -39,6 +39,30 @@
       "revId": "89f58a756f75fda47020f3cffc08291b1b449b9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ec052bc_35aa2a7a",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-07-22T16:35:17Z",
+      "side": 1,
+      "message": "Nack.\n\nI commented below that I\u0027m using builder vs. ID to stay consistent with the buildbucket API this is wrapping, which has real documentation as opposed to this API.\nStaying consistent there is likely to make this wrapper easier to use.",
+      "parentUuid": "bb964c85_cbeae807",
+      "range": {
+        "startLine": 145,
+        "startChar": 86,
+        "endLine": 145,
+        "endChar": 88
+      },
+      "revId": "89f58a756f75fda47020f3cffc08291b1b449b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

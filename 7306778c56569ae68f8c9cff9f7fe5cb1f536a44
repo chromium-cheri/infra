@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "76692d1d_b669b348",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-07-22T16:35:17Z",
+      "side": 1,
+      "message": "Ack.\nI want to say that code-review guideline is why I do this... even though I\u0027d forgotten where I picked it up.",
+      "parentUuid": "2b5e544b_e8fee56d",
+      "revId": "7306778c56569ae68f8c9cff9f7fe5cb1f536a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec7dd269_016aa204",
         "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
         "patchSetId": 1
