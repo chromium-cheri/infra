@@ -16,6 +16,69 @@
       "revId": "f99efcb3e6e314567e042801e932681f070c9673",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59d324f3_38191edf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-22T23:22:56Z",
+      "side": 1,
+      "message": "Woohoo! Nice to have this done.",
+      "revId": "f99efcb3e6e314567e042801e932681f070c9673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20cdb6b4_e34f3c45",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-22T23:22:56Z",
+      "side": 1,
+      "message": "nit: do",
+      "range": {
+        "startLine": 178,
+        "startChar": 40,
+        "endLine": 178,
+        "endChar": 44
+      },
+      "revId": "f99efcb3e6e314567e042801e932681f070c9673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2d3b4cd_d461608b",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-07-22T23:22:56Z",
+      "side": 1,
+      "message": "Created issue will have star count of 0.\n\nI don\u0027t know if it\u0027s worth doing something to increment it in memory before returning or just ignoring. \n\nI guess incrementing star_count is something the work_env method could do and mark as a side effect.\n\nI defer to whatever you and Joanna decide is best here.",
+      "range": {
+        "startLine": 199,
+        "startChar": 38,
+        "endLine": 199,
+        "endChar": 53
+      },
+      "revId": "f99efcb3e6e314567e042801e932681f070c9673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
