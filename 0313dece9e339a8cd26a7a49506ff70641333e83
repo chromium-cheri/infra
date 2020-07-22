@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f8128a6_4c89c97d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2020-07-22T01:13:56Z",
+      "side": 1,
+      "message": "Hmm, it looks like these are not unused. But, I do get a presubmit warning complaining about them, at least when I upload a CL from within the \u0027tricium/functions/metrics\u0027 directory. Maybe the presubmit script expects me to be at the repo root when I run `git cl upload`?\n\nI don\u0027t have bandwidth to dig deeper at the moment, so will just abandon this CL.",
+      "revId": "0313dece9e339a8cd26a7a49506ff70641333e83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
