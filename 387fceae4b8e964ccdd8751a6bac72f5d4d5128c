@@ -33,6 +33,29 @@
       "revId": "387fceae4b8e964ccdd8751a6bac72f5d4d5128c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31ed5297_6ea40ce1",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-22T19:25:15Z",
+      "side": 1,
+      "message": "I thought for ID-based resource names, the RNC ingestor should guarantee its existence?",
+      "range": {
+        "startLine": 591,
+        "startChar": 9,
+        "endLine": 591,
+        "endChar": 23
+      },
+      "revId": "387fceae4b8e964ccdd8751a6bac72f5d4d5128c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
