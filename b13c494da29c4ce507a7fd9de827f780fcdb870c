@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d13117fd_8f2e6691",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-22T02:29:57Z",
+      "side": 1,
+      "message": "I assume auth_service also depends on components.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 39
+      },
+      "revId": "b13c494da29c4ce507a7fd9de827f780fcdb870c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b1c99c1a_a4cf9f91",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-22T02:29:57Z",
+      "side": 1,
+      "message": "I assume config_service also depends on components.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 41
+      },
+      "revId": "b13c494da29c4ce507a7fd9de827f780fcdb870c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
