@@ -22,6 +22,30 @@
       "revId": "e7cd6c3b7a6178dec2605736c51023f752283708",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a860a91_41cf97fa",
+        "filename": "infra/config/subprojects/codesearch.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1115906
+      },
+      "writtenOn": "2020-07-22T01:12:36Z",
+      "side": 1,
+      "message": "oops, good catch",
+      "parentUuid": "36da6828_402f74b2",
+      "range": {
+        "startLine": 176,
+        "startChar": 19,
+        "endLine": 176,
+        "endChar": 22
+      },
+      "revId": "e7cd6c3b7a6178dec2605736c51023f752283708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
