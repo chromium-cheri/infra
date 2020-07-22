@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e855000_a791d69b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-22T22:00:06Z",
+      "side": 1,
+      "message": "PTAL, this CL adds parentheses parsing support to Monorail\u0027s search syntax, to allow distributing query terms across OR operators. Demo here: https://33512-8812f90-tainted-zhangtiff-search-dot-monorail-dev.uc.r.appspot.com/p/monorail/issues/list?q\u003dPriority%3DHigh%20OR%20Priority%3DCritical%20%28Status%3DNew%20OR%20Status%3DAccepted%29\u0026can\u003d2 \n\nThis change unblocks removing the concept of canned queries from our backend search feature, because canned queries were previously the only way to distribute query terms across ORs. ",
+      "revId": "0bfc6cee56ebf80c61a2323da6c10827657440c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
