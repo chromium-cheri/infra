@@ -16,6 +16,29 @@
       "revId": "0bfc6cee56ebf80c61a2323da6c10827657440c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30ac3e21_b76fdc10",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-22T22:15:06Z",
+      "side": 1,
+      "message": "Looks like you\u0027re making a recursive parenthesis parser. I would strongly recommend using a stack instead; it\u0027s easier, less prone to error, and uses less memory.",
+      "range": {
+        "startLine": 1246,
+        "startChar": 0,
+        "endLine": 1246,
+        "endChar": 47
+      },
+      "revId": "0bfc6cee56ebf80c61a2323da6c10827657440c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
