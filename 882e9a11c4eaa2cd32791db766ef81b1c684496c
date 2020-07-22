@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a9debdd_81ef3468",
+        "filename": "go/src/infra/unifiedfleet/app/controller/switch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-22T06:00:22Z",
+      "side": 1,
+      "message": "nits: format of todo is `TODO(@xxx): ...`",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 10
+      },
+      "revId": "882e9a11c4eaa2cd32791db766ef81b1c684496c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
