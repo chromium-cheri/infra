@@ -50,6 +50,24 @@
       "revId": "5f862f95fe6559954dfb29cd6fb19bd4c78f92f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ae0a7b1_4bb984e4",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-22T00:22:47Z",
+      "side": 1,
+      "message": "You seem to be setting redis_host twice, once for unit_test_mdoe and once for local_mode.\nWhy not start with redis_host \u003d localhost and update in the necessary conditions?",
+      "parentUuid": "a660bfab_7d5bf374",
+      "revId": "5f862f95fe6559954dfb29cd6fb19bd4c78f92f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
