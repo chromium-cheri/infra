@@ -1061,6 +1061,8 @@ class ProjectService(object):
       raise exceptions.NoSuchProjectException()
     return project_id_dict[project_id]
 
+# TODO(andrewjc): Delete this?
+
   @staticmethod
   def IsValidProjectName(string):
     """Return true if the given string is a valid project name."""
