@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c11bda1_792d0f51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-22T23:16:19Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "e42e9225d412f2bec95a5a99b038dcd667fc93c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d02f2be1_d59b9210",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-22T23:16:19Z",
+      "side": 1,
+      "message": "Also add a test case for incomplete run (makes sense to do in a separate CL).",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 6
+      },
+      "revId": "e42e9225d412f2bec95a5a99b038dcd667fc93c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66f711ff_b9a20048",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-22T23:16:19Z",
+      "side": 1,
+      "message": "nit: Sorry, I wasn\u0027t clear about how Convey works. From convey\u0027s perspective, these three test cases are completely independent and will be displayed separately with the following descriptions (each description followed by the results of the test case):\n- \"Given an ongoing test runner build then test runner build is correctly converted to TestRun and TestCaseResult.\" (good)\n- \"and given a test runner build with failed prejob then test runner build is correctly converted to TestRun and TestCaseResult.\" (nope)\n- \"and given a completed test runner build\" (nope)\n\nStarting the 2nd and 3rd test case description with \"Given\" instead of \"and given\" should fix this UX weirdness.",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "e42e9225d412f2bec95a5a99b038dcd667fc93c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b99c7f98_51377a21",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-22T23:16:19Z",
+      "side": 1,
+      "message": "nit: In this case it can be just fakeBuildbucketConfig.Project etc (which is shorter) because fakeBuildbucketConfig is known to be non-nil.",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 91,
+        "endChar": 37
+      },
+      "revId": "e42e9225d412f2bec95a5a99b038dcd667fc93c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b02ed594_1821992e",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-22T23:16:19Z",
+      "side": 1,
+      "message": "nit: Again, using the fields directly (got.Verdict.Value) is slightly more readable. The getter functions are often preferred in the prod code due to the real possibility of underlying objects being nil.",
+      "range": {
+        "startLine": 209,
+        "startChar": 8,
+        "endLine": 209,
+        "endChar": 18
+      },
+      "revId": "e42e9225d412f2bec95a5a99b038dcd667fc93c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
