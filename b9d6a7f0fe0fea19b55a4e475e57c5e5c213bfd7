@@ -34,6 +34,24 @@
       "revId": "b9d6a7f0fe0fea19b55a4e475e57c5e5c213bfd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32c27aee_b595e371",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-22T01:19:25Z",
+      "side": 1,
+      "message": "My change has landed. Now update_depot_tools (to pick up freshest lucicfg version), rebase, ./main.star and reupload. Thanks :)",
+      "parentUuid": "10a13df4_0246a0ce",
+      "revId": "b9d6a7f0fe0fea19b55a4e475e57c5e5c213bfd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
