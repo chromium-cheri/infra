@@ -63,10 +63,6 @@ class ProjectTwoLevelCache(caches.AbstractTwoLevelCache):
         cachemanager, 'project', 'project:', project_pb2.Project)
     self.project_service = project_service
 
-  # TODO(ehmaldonado): Remove after next release.
-  def _CheckCompatibility(self, project):
-    return project.extra_perms_are_sorted
-
   def _DeserializeProjects(
       self, project_rows, role_rows, extraperm_rows):
     """Convert database rows into a dictionary of Project PB keyed by ID."""
