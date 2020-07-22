@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35796920_0446a0d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-22T00:57:36Z",
+      "side": 1,
+      "message": "I assign it back to FYI that I changed it a little bit from last patch. switch back to use the int IP as ID instead of using ipv4-string so that when we get free IP, we can get nearby IPs. Instead I add an ipv4-string field for bq analysis.",
+      "revId": "d5bc3e9f24ff2328086a73b3e2d183387e526d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
