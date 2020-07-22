@@ -22,6 +22,30 @@
       "revId": "53b636058e60fd87574a87a831dcc7039bd51cd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4464d953_4c45801e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-07-22T04:40:35Z",
+      "side": 1,
+      "message": "My bad. I should return an error otherwise",
+      "parentUuid": "6c94eed7_3d11473d",
+      "range": {
+        "startLine": 239,
+        "startChar": 79,
+        "endLine": 239,
+        "endChar": 84
+      },
+      "revId": "53b636058e60fd87574a87a831dcc7039bd51cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
