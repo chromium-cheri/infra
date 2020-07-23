@@ -1,0 +1,183 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8772a49c_4ee308b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-23T20:39:28Z",
+      "side": 1,
+      "message": "I\u0027m leaving nits and questions, but since this is not \"production\" code, and there\u0027s a lot more CLs, feel free to ignore my nits as long as I also set CR+1. If I find something I absolutely disagree with, I won\u0027t set CR+1 :)",
+      "revId": "b05d9f3c920f1cf554ef6e6d136ac175de337049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96563c58_10cce3bb",
+        "filename": "go/src/infra/tools/migrator/project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-23T20:39:28Z",
+      "side": 1,
+      "message": "\u003e \"explaination\" is a possible misspelling of \"explanation\".\n\nPlease fix.",
+      "parentUuid": "1fc5fb12_5b95caed",
+      "range": {
+        "startLine": 20,
+        "startChar": 45,
+        "endLine": 20,
+        "endChar": 57
+      },
+      "revId": "b05d9f3c920f1cf554ef6e6d136ac175de337049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fbb483b_e1534f3d",
+        "filename": "go/src/infra/tools/migrator/project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-23T20:39:28Z",
+      "side": 1,
+      "message": "If it was a \"production\" could I\u0027d ask you to add context.Context for deadlines and stuff. Not important here though, unless it follows led footsteps and becomes production code too...",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 39
+      },
+      "revId": "b05d9f3c920f1cf554ef6e6d136ac175de337049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35e1a46f_fa70cd3b",
+        "filename": "go/src/infra/tools/migrator/repo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-23T20:39:28Z",
+      "side": 1,
+      "message": "What does this mean?",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 70
+      },
+      "revId": "b05d9f3c920f1cf554ef6e6d136ac175de337049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "410e99d5_01447e23",
+        "filename": "go/src/infra/tools/migrator/report.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-23T20:39:28Z",
+      "side": 1,
+      "message": "pedantic oop nit: This looks like a constructor for Report, it should be a function, not a method of ReportID. ID is a chunk of data, it\u0027s odd it has \"behavior\".",
+      "range": {
+        "startLine": 29,
+        "startChar": 18,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "b05d9f3c920f1cf554ef6e6d136ac175de337049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c224653e_8940528f",
+        "filename": "go/src/infra/tools/migrator/shell.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-23T20:39:28Z",
+      "side": 1,
+      "message": "I guess this is what is meant by \"\u0027absolute-style\u0027 path rooted in this repo\u0027s root\"...",
+      "range": {
+        "startLine": 20,
+        "startChar": 7,
+        "endLine": 20,
+        "endChar": 71
+      },
+      "revId": "b05d9f3c920f1cf554ef6e6d136ac175de337049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1371ad7c_a17f26c3",
+        "filename": "go/src/infra/tools/migrator/shell.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-23T20:39:28Z",
+      "side": 1,
+      "message": "Looks like someone give up propagating errors as Go grandfathers bequeathed...",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 46
+      },
+      "revId": "b05d9f3c920f1cf554ef6e6d136ac175de337049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f18db7a_2297cb9e",
+        "filename": "go/src/infra/tools/migrator/symbols.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-23T20:39:28Z",
+      "side": 1,
+      "message": "Is it instantiate once per project? once per the whole run? Are FindProblms and ApplyFix always called in succession using same instance?\n\nIf it is once per project it might be cleaner to remove `proj` from FindProblems and pass it in InstantiateAPI instead to \"force\" API implementors to latch to a particular project.",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 8
+      },
+      "revId": "b05d9f3c920f1cf554ef6e6d136ac175de337049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
