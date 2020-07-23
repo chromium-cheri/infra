@@ -34,6 +34,23 @@
       "revId": "3f90e82ee49a36e2a03b7973b3bd2eb4f580f9dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "743935ac_16eff522",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-23T21:58:38Z",
+      "side": 1,
+      "message": "Would you mind doing this for luci-go and luci-py, too?",
+      "revId": "3f90e82ee49a36e2a03b7973b3bd2eb4f580f9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
