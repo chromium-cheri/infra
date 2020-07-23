@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdafadaf_2b9e70e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-23T17:46:02Z",
+      "side": 1,
+      "message": "This CL is a patch that changes the behavior of the Redis connections. \nThis CL is not ready for CQ since it should eventually contain logic about setting a VPC connector for prod. \nAt the moment, staging is not working, so further testing is required to determine the cause of the errors. It is likely that settings that were changed in this CL will have to be changed again.",
+      "revId": "383c953b077d361158bff46de3fa23dc9733453c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
