@@ -208,6 +208,30 @@
     },
     {
       "key": {
+        "uuid": "507c0d14_2dfe3a13",
+        "filename": "go/src/infra/tools/migrator/report.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-23T21:34:30Z",
+      "side": 1,
+      "message": "fixed here: https://chromium-review.googlesource.com/c/infra/infra/+/2316746",
+      "parentUuid": "bd8d8e0d_aab63bea",
+      "range": {
+        "startLine": 29,
+        "startChar": 18,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "b05d9f3c920f1cf554ef6e6d136ac175de337049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c224653e_8940528f",
         "filename": "go/src/infra/tools/migrator/shell.go",
         "patchSetId": 1
