@@ -25,9 +25,9 @@ def CreateRedisClient():
     connection_pool = redis.BlockingConnectionPool(
         host=settings.redis_host,
         port=settings.redis_port,
-        max_connections=1,
-        timeout=2)
-  return redis.Redis(connection_pool=connection_pool)
+        max_connections=256,
+        timeout=2.5)
+  return redis.Redis(connection_pool=connection_pool, retry_on_timeout=True)
 
 
 def FormatRedisKey(key, prefix=None):
