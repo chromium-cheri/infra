@@ -83,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "c81f36ea_80ab0056",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-23T18:29:45Z",
+      "side": 1,
+      "message": "the ModifyIssues default will be send_email \u003d True\nUnless there\u0027s strong reason for some particular action to have send_email \u003d False, I strongly prefer the default value of NOTIFY_TYPE is the same for the entire API. And I strongly prefer that we make it clear in the code that the default is the same by not offering this `default\u003dTrue` option and just have\n```\n# default behavior of NOTIFY_TYPE is to send an email\nreturn true\n```\non line 650\n\nThe advantages of enum\u0027s having *_UNSPECIFIED is the ability to easily change the default value without breaking things for existing users.\nenum NOTIFY_TYPE {\n  EMAIL \u003d 0;\n  NO_NOTIFICATION \u003d 1;\n}\nresults in EMAIL being the default value, so if users don\u0027t supply an explicit value it defaults to EMAIL. So we would not be able to make any other value the default w/out changing behavior for some existing API users. THat\u0027s why we have *_UNSPECIFIED \u003d 0; for all enums.",
+      "parentUuid": "c6c28f44_4db0deb3",
+      "range": {
+        "startLine": 646,
+        "startChar": 37,
+        "endLine": 646,
+        "endChar": 49
+      },
+      "revId": "f99efcb3e6e314567e042801e932681f070c9673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6fffb99_6d32b826",
         "filename": "appengine/monorail/api/v3/converters.py",
         "patchSetId": 2
