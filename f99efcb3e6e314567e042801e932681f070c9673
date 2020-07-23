@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "c6c28f44_4db0deb3",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-23T17:42:27Z",
+      "side": 1,
+      "message": "Made it this way because the default notification behavior might differ between methods. Fortunately Endpoint\u0027s issues.insert and issueentry both currently defaults to notifying, and their intended replacements will be the same. Not sure what ModifyIssue\u0027s default notification behavior will be, so I figured this is the most flexible.\n\nThis was also my instinct possibly because we\u0027ve discussed bool vs enums in the past and one of the advantages of enum is the ability to easily change default value in code.",
+      "parentUuid": "921d7210_e00dcff8",
+      "range": {
+        "startLine": 646,
+        "startChar": 37,
+        "endLine": 646,
+        "endChar": 49
+      },
+      "revId": "f99efcb3e6e314567e042801e932681f070c9673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6fffb99_6d32b826",
         "filename": "appengine/monorail/api/v3/converters.py",
         "patchSetId": 2
@@ -82,6 +106,30 @@
     },
     {
       "key": {
+        "uuid": "0696e3c9_fd206e6d",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-23T17:42:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6fffb99_6d32b826",
+      "range": {
+        "startLine": 647,
+        "startChar": 34,
+        "endLine": 647,
+        "endChar": 38
+      },
+      "revId": "f99efcb3e6e314567e042801e932681f070c9673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20cdb6b4_e34f3c45",
         "filename": "appengine/monorail/api/v3/issues_servicer.py",
         "patchSetId": 2
@@ -102,6 +150,30 @@
       "revId": "f99efcb3e6e314567e042801e932681f070c9673",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f818a58_d44e0d3b",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-23T17:42:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20cdb6b4_e34f3c45",
+      "range": {
+        "startLine": 178,
+        "startChar": 40,
+        "endLine": 178,
+        "endChar": 44
+      },
+      "revId": "f99efcb3e6e314567e042801e932681f070c9673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -149,6 +221,30 @@
       "revId": "f99efcb3e6e314567e042801e932681f070c9673",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df9cce0a_babb94c2",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-23T17:42:27Z",
+      "side": 1,
+      "message": "2) sounds like a good plan. Tracking: crbug/monorail/8059\nAdded TODOs here and will work on the TODOs in separate CL",
+      "parentUuid": "ae5d9eee_919157da",
+      "range": {
+        "startLine": 199,
+        "startChar": 38,
+        "endLine": 199,
+        "endChar": 53
+      },
+      "revId": "f99efcb3e6e314567e042801e932681f070c9673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
