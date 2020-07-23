@@ -5,12 +5,15 @@ import (
 
 	"cloud.google.com/go/bigquery"
 	"cloud.google.com/go/datastore"
+	"github.com/google/go-cmp/cmp"
 	"go.chromium.org/luci/common/logging"
 	"google.golang.org/api/iterator"
+	"google.golang.org/protobuf/testing/protocmp"
 
 	iv2ds "infra/libs/cros/lab_inventory/datastore"
 	iv2pr "infra/libs/fleet/protos"
 	iv2pr2 "infra/libs/fleet/protos/go"
+	fleet "infra/unifiedfleet/api/v1/proto"
 )
 
 // GetAllAssets retrieves all the asset data from inventory-V2
@@ -88,4 +91,56 @@ func GetAssetToHostnameMap(ctx context.Context, client *bigquery.Client) (map[st
 	}
 	logging.Debugf(ctx, "Found hostnames for %v devices", len(assetsToHostname))
 	return assetsToHostname, nil
+}
+
+// Compare does protobuf comparison between both inputs
+func Compare(iv2Machine, ufsMachine *fleet.Machine) bool {
+	return cmp.Equal(iv2Machine, ufsMachine, protocmp.Transform())
+}
+
+// GetMachineFromAssets returns Machine proto constructed from ChopsAsset
+// and AssetInfo
+//
+// Machine object is constructed by directly assigning most of the data. Lab in
+// Location is converted from string to enum using a switch case and
+// hostname is used for BarcodeName. If hostname is empty, Lab name is used for
+// BarcodeName
+func GetMachineFromAssets(asset *iv2pr.ChopsAsset, assetInfo *iv2pr2.AssetInfo, hostname string) *fleet.Machine {
+	machine := &fleet.Machine{
+		Name:         asset.GetId(),
+		SerialNumber: assetInfo.GetSerialNumber(),
+		Location: &fleet.Location{
+			Aisle:       asset.GetLocation().GetAisle(),
+			Row:         asset.GetLocation().GetRow(),
+			Rack:        asset.GetLocation().GetRack(),
+			Shelf:       asset.GetLocation().GetShelf(),
+			Position:    asset.GetLocation().GetPosition(),
+			BarcodeName: hostname,
+		},
+		Device: &fleet.Machine_ChromeosMachine{
+			ChromeosMachine: &fleet.ChromeOSMachine{
+				ReferenceBoard: assetInfo.GetReferenceBoard(),
+				BuildTarget:    assetInfo.GetBuildTarget(),
+				Model:          assetInfo.GetModel(),
+				GoogleCodeName: assetInfo.GetGoogleCodeName(),
+				MacAddress:     assetInfo.GetEthernetMacAddress(),
+				Sku:            assetInfo.GetSku(),
+				Phase:          assetInfo.GetPhase(),
+				CostCenter:     assetInfo.GetCostCenter(),
+			},
+		},
+	}
+	if machine.Location.BarcodeName == "" {
+		// If the hostname for the device is not
+		// available then use the lab name
+		if hostname == "" {
+			machine.Location.BarcodeName = asset.GetLocation().GetLab()
+		}
+	}
+	switch asset.GetLocation().GetLab() {
+	//TODO(anushruth): Add switch cases to convert to lab enum
+	default:
+		machine.Location.Lab = fleet.Lab_LAB_UNSPECIFIED
+	}
+	return machine
 }
