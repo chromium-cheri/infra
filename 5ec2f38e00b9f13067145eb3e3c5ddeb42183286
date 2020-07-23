@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf9c229f_689b5c3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-23T17:47:34Z",
+      "side": 1,
+      "message": "CL for enabling Redus for the User Service.\n\nWaiting for Redis-server on prod and staging before ready for CQ. ",
+      "revId": "5ec2f38e00b9f13067145eb3e3c5ddeb42183286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
