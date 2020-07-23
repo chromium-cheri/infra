@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c06c0e8_d5a5d93c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-23T20:50:38Z",
+      "side": 1,
+      "message": "lgtm but I don\u0027t understand how it is supposed to be used yet",
+      "revId": "78f342472b33f428f411bfbd5d7eaaae67c2a35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc5d7001_76298bda",
+        "filename": "go/src/infra/tools/migrator/plugsupport/templates/_plugin/plugin_main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-23T20:50:38Z",
+      "side": 1,
+      "message": "do we really want to keep it in the basic example?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "78f342472b33f428f411bfbd5d7eaaae67c2a35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e5bc2ef_91d49900",
+        "filename": "go/src/infra/tools/migrator/plugsupport/templates/_plugin/plugin_main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-23T20:50:38Z",
+      "side": 1,
+      "message": "If users had outdated cr-buildbucket.cfg with some since-delete fields, this tool will fail to even load them :(",
+      "range": {
+        "startLine": 43,
+        "startChar": 13,
+        "endLine": 43,
+        "endChar": 35
+      },
+      "revId": "78f342472b33f428f411bfbd5d7eaaae67c2a35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20d952ae_79524143",
+        "filename": "go/src/infra/tools/migrator/plugsupport/templates/_plugin/plugin_main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-23T20:50:38Z",
+      "side": 1,
+      "message": "have you considered having a stdlib of some sort for e.g. \"cfg, ok :\u003d luci.BuildbucketCfg(proj)\", so that implementors don\u0027t need to remember where all protos are?",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 25
+      },
+      "revId": "78f342472b33f428f411bfbd5d7eaaae67c2a35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2441eacd_a341ff53",
+        "filename": "go/src/infra/tools/migrator/plugsupport/templates/_plugin/plugin_main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-23T20:50:38Z",
+      "side": 1,
+      "message": "Oh wow, when you said \"plugin\" you really meant real Go \"DLLs\"? I though they\u0027ll be small executables with some file based RPCs. Ok, cool.",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 73
+      },
+      "revId": "78f342472b33f428f411bfbd5d7eaaae67c2a35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
