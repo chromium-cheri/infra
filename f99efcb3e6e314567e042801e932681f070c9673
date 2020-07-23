@@ -36,6 +36,52 @@
     },
     {
       "key": {
+        "uuid": "921d7210_e00dcff8",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-23T02:28:47Z",
+      "side": 1,
+      "message": "What\u0027s the benefit of letting the default be chosen by whoever calls IngestNotifyType.\nDo we expect the default to vary in certain situations?\nI feel like for enums we should be consistent on the default value whenever the user supplies *_UNSPECIFIED and have that default stored/determined in one place so it\u0027s easy to know what the default is and easy to change the default if we ever have to(which is the benefit of having *_UNSPECIFIED to begin with).\nlmk if there was a design consideration here that I\u0027m missing.",
+      "range": {
+        "startLine": 646,
+        "startChar": 37,
+        "endLine": 646,
+        "endChar": 49
+      },
+      "revId": "f99efcb3e6e314567e042801e932681f070c9673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6fffb99_6d32b826",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-23T02:28:47Z",
+      "side": 1,
+      "message": "`Optional[bool]`",
+      "range": {
+        "startLine": 647,
+        "startChar": 34,
+        "endLine": 647,
+        "endChar": 38
+      },
+      "revId": "f99efcb3e6e314567e042801e932681f070c9673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20cdb6b4_e34f3c45",
         "filename": "appengine/monorail/api/v3/issues_servicer.py",
         "patchSetId": 2
@@ -70,6 +116,30 @@
       "writtenOn": "2020-07-22T23:22:56Z",
       "side": 1,
       "message": "Created issue will have star count of 0.\n\nI don\u0027t know if it\u0027s worth doing something to increment it in memory before returning or just ignoring. \n\nI guess incrementing star_count is something the work_env method could do and mark as a side effect.\n\nI defer to whatever you and Joanna decide is best here.",
+      "range": {
+        "startLine": 199,
+        "startChar": 38,
+        "endLine": 199,
+        "endChar": 53
+      },
+      "revId": "f99efcb3e6e314567e042801e932681f070c9673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae5d9eee_919157da",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-23T02:28:47Z",
+      "side": 1,
+      "message": "I think we.StarIssue should either \n1)increment star_count in `create_issue` as a side_effect\n2) or return the updated issue.\nI\u0027m leaning towards two since I don\u0027t think i like side-effects in these main methods.",
+      "parentUuid": "c2d3b4cd_d461608b",
       "range": {
         "startLine": 199,
         "startChar": 38,
