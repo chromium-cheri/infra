@@ -203,7 +203,7 @@ class AbstractTwoLevelCache(object):
     if use_redis:
       self.redis_client = redis_client or redis_utils.CreateRedisClient()
       self.use_redis = redis_utils.VerifyRedisConnection(
-          self.redis_client, msg=kind)
+          self.redis_client, msg=self.prefix)
     else:
       self.redis_client = None
       self.use_redis = False
