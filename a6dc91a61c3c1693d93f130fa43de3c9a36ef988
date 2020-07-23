@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d84ddf8f_171c5eec",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/message/message.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-23T21:25:16Z",
+      "side": 1,
+      "message": "nit: messages",
+      "range": {
+        "startLine": 118,
+        "startChar": 39,
+        "endLine": 118,
+        "endChar": 46
+      },
+      "revId": "a6dc91a61c3c1693d93f130fa43de3c9a36ef988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
