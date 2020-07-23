@@ -22,6 +22,30 @@
       "revId": "4a140e8803d6398c1fd60b1365a26398e24bc46e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3bf6668_cd45e00b",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1320,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-23T23:18:21Z",
+      "side": 1,
+      "message": "If I\u0027m reading this right it seems like you assume ) is followed by AND, but ) can be followed by OR. I\u0027ve verified that this test will break:\n\nself.assertEqual(\n        [\u0027A\u0027, \u0027B\u0027],\n        frontendsearchpipeline._QueryToSubqueries(\u0027(A) OR (B)\u0027))\n\nIt actually spits out [\u0027A B\u0027]",
+      "parentUuid": "61c5ea4a_e03ad11b",
+      "range": {
+        "startLine": 1320,
+        "startChar": 0,
+        "endLine": 1320,
+        "endChar": 28
+      },
+      "revId": "4a140e8803d6398c1fd60b1365a26398e24bc46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
