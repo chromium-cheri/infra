@@ -16,6 +16,23 @@
       "revId": "5ec2f38e00b9f13067145eb3e3c5ddeb42183286",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d599d2a_26ba903d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-23T21:09:04Z",
+      "side": 1,
+      "message": "Same comment as the other CL:\nThis cannot be merged until it\u0027s ready to be deployed, which requires staging and prod to be set up with Redis, which they aren\u0027t",
+      "revId": "5ec2f38e00b9f13067145eb3e3c5ddeb42183286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
