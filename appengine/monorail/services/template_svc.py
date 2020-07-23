@@ -55,7 +55,11 @@ class TemplateSetTwoLevelCache(caches.AbstractTwoLevelCache):
 
   def __init__(self, cache_manager, template_service):
     super(TemplateSetTwoLevelCache, self).__init__(
-        cache_manager, 'project', prefix='templateset:', pb_class=None)
+        cache_manager,
+        'project',
+        prefix='templateset:',
+        pb_class=None,
+        use_redis=True)
     self.template_service = template_service
 
   def _MakeCache(self, cache_manager, kind, max_size=None):
@@ -90,7 +94,8 @@ class TemplateDefTwoLevelCache(caches.AbstractTwoLevelCache):
         cache_manager,
         'template',
         prefix='templatedef:',
-        pb_class=tracker_pb2.TemplateDef)
+        pb_class=tracker_pb2.TemplateDef,
+        use_redis=True)
     self.template_service = template_service
 
   def _MakeCache(self, cache_manager, kind, max_size=None):
