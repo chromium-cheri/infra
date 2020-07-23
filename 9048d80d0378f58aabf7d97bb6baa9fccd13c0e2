@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c0f25c3_a10f77cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-23T00:39:02Z",
+      "side": 1,
+      "message": "LGTM\n\nAt some point we have to look into something like https://godoc.org/go.chromium.org/luci/common/logging for this",
+      "revId": "9048d80d0378f58aabf7d97bb6baa9fccd13c0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
