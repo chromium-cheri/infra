@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6a77a5f_2ac70c40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-23T04:57:16Z",
+      "side": 1,
+      "message": "PTAL. I\u0027m adding new code to Buildbucket and very much prefer the coverage to be enforced at 100%, since otherwise I need to manually figure out what tests I\u0027m missing.",
+      "revId": "780a51be1319a32fece82b0ea1ef756a461835b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
