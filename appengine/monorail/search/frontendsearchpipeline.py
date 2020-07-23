@@ -99,7 +99,7 @@ class FrontendSearchPipeline(object):
     self.can = can
     self.items_per_page = items_per_page
     self.paginate_start = paginate_start
-    self.subqueries = query.split(' OR ')
+    self.subqueries = _QueryToSubqueries(query)
     self.group_by_spec = group_by_spec
     self.sort_spec = sort_spec
     self.warnings = warnings
@@ -1224,3 +1224,97 @@ def _SortIssues(issues, config, users_by_id, group_by_spec, sort_spec):
       tracker_helpers.SORTABLE_FIELDS_POSTPROCESSORS, group_by_spec,
       sort_spec, users_by_id=users_by_id)
   return issues
+
+
+def _QueryToSubqueries(query):
+  # type (str) -> Sequence[str]
+  """Splits a query into smaller queries based on Monorail's search syntax.
+
+  Args:
+    query: The initial query that was sent to the search.
+
+  Returns:
+    List of query fragments to be independently processed as search terms.
+  """
+  stack = []
+  subqueries = []
+  s = ''
+
+  for ch in query:
+    if ch == '(':
+      # Process ORs in the string fragments we've looked at so far.
+      or_fragments = []
+      if s != '':
+        or_fragments = _OrFragments(s)
+
+      # Save state from before we hit this parenthesis for use once we hit
+      # a closing parenthesis.
+      stack.append(_MultiplySubqueries(subqueries, or_fragments))
+
+      # Clear state going forward. We want subqueries and s to represent
+      # the innermost parentheses set we're iterating within.
+      subqueries = []
+      s = ''
+    elif ch == ')':
+      # Ignore closing parentheses if there are no open parentheses.
+      if len(stack) > 0:
+        # Process ORs in the string fragments we've looked at so far.
+        or_fragments = []
+        if s != '':
+          or_fragments = _OrFragments(s)
+        subqueries = _MultiplySubqueries(subqueries, or_fragments)
+
+        # Combine with state from before we entered this set of parentheses.
+        last_subqueries = stack.pop()
+        subqueries = _MultiplySubqueries(last_subqueries, subqueries)
+
+        # Clear running string fragment after saving it into subqueries.
+        s = ''
+    else:
+      # If we're not looking at a parenthesis, build the query fragment we're
+      # looking at.
+      s += ch
+
+  # Handle any state for open parentheses that were never closed.
+  while len(stack) > 0:
+    last_subqueries = stack.pop()
+    subqueries = _MultiplySubqueries(last_subqueries, subqueries)
+
+  return _MultiplySubqueries(subqueries, _OrFragments(s))
+
+
+def _MultiplySubqueries(a, b):
+  # type (Sequence[str], Sequence[str]) -> Sequence[str]
+  """Helper to AND subqueries from two separate lists.
+
+  Args:
+    a: First list of subqueries.
+    b: Second list of subqueries.
+
+  Returns:
+    List with n x m subqueries.
+  """
+  if not len(a):
+    return b
+  if not len(b):
+    return a
+  res = []
+  for q1 in a:
+    for q2 in b:
+      # AND two subqueries together by concatenating them.
+      query = (q1.strip() + ' ' + q2.strip()).strip()
+      res.append(query)
+  return res
+
+
+def _OrFragments(query):
+  # type (str) -> Sequence[str]
+  """Helper to split an OR statement into a list of subqueries.
+
+  Args:
+    query: The query to split.
+
+  Returns:
+    List of subqueries.
+  """
+  return query.split(' OR ')
