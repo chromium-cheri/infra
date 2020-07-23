@@ -8,6 +8,7 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
+import fakeredis
 import unittest
 
 import mock
@@ -36,8 +37,8 @@ def SetUpGetUsers(user_service, cnxn):
       or_where_conds=True).AndReturn([])
 
 
-def MakeUserService(cache_manager, my_mox):
-  user_service = user_svc.UserService(cache_manager)
+def MakeUserService(cache_manager, my_mox, redis_client):
+  user_service = user_svc.UserService(cache_manager, redis_client=redis_client)
   user_service.user_tbl = my_mox.CreateMock(sql.SQLTableManager)
   user_service.hotlistvisithistory_tbl = my_mox.CreateMock(sql.SQLTableManager)
   user_service.linkedaccount_tbl = my_mox.CreateMock(sql.SQLTableManager)
@@ -48,17 +49,15 @@ def MakeUserService(cache_manager, my_mox):
 class UserTwoLevelCacheTest(unittest.TestCase):
 
   def setUp(self):
-    self.testbed = testbed.Testbed()
-    self.testbed.activate()
-    self.testbed.init_memcache_stub()
-
     self.mox = mox.Mox()
     self.cnxn = fake.MonorailConnection()
     self.cache_manager = fake.CacheManager()
-    self.user_service = MakeUserService(self.cache_manager, self.mox)
+    self.redis_client = fakeredis.FakeRedis()
+    self.user_service = MakeUserService(
+        self.cache_manager, self.mox, self.redis_client)
 
   def tearDown(self):
-    self.testbed.deactivate()
+    self.redis_client.flushall()
 
   def testDeserializeUsersByID(self):
     user_rows = [
@@ -109,17 +108,15 @@ class UserTwoLevelCacheTest(unittest.TestCase):
 class UserServiceTest(unittest.TestCase):
 
   def setUp(self):
-    self.testbed = testbed.Testbed()
-    self.testbed.activate()
-    self.testbed.init_memcache_stub()
-
     self.mox = mox.Mox()
     self.cnxn = fake.MonorailConnection()
     self.cache_manager = fake.CacheManager()
-    self.user_service = MakeUserService(self.cache_manager, self.mox)
+    self.redis_client = fakeredis.FakeRedis()
+    self.user_service = MakeUserService(
+        self.cache_manager, self.mox, self.redis_client)
 
   def tearDown(self):
-    self.testbed.deactivate()
+    self.redis_client.flushall()
     self.mox.UnsetStubs()
     self.mox.ResetAll()
 
