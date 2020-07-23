@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f32b8b88_ec7607c4",
+        "filename": "go/src/infra/tools/migrator/cmd/migrator/cmd_init.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-23T21:18:53Z",
+      "side": 1,
+      "message": "Mixed tabs and spaces! Blasphemy!",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "b126485fc081b6b481ad85f8780a7002ea22feb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
