@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1636592f_0cd765c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-07-23T16:40:10Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "86915213_84a51ef6",
+      "revId": "35052dc7b311bed293ab172f6e078f838b9b2def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edc4805c_b2d3989e",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/botinfo/botinfo.go",
         "patchSetId": 1
@@ -63,6 +81,30 @@
       "revId": "35052dc7b311bed293ab172f6e078f838b9b2def",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98b47884_d3ea9b77",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/botinfo/botinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-07-23T16:40:10Z",
+      "side": 1,
+      "message": "(resolved by later comment from Prathmesh; adding comment to dutName field)",
+      "parentUuid": "22deeaea_8c8c8a90",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 8
+      },
+      "revId": "35052dc7b311bed293ab172f6e078f838b9b2def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
