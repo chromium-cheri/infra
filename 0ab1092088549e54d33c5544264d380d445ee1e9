@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09179989_759ab072",
+        "filename": "go/src/infra/unifiedfleet/.gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-23T22:17:33Z",
+      "side": 1,
+      "message": "Don\u0027t ignore directories, because dumper is the name of binary and a directory",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 3
+      },
+      "revId": "0ab1092088549e54d33c5544264d380d445ee1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
