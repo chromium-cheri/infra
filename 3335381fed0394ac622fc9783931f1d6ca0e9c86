@@ -16,6 +16,23 @@
       "revId": "3335381fed0394ac622fc9783931f1d6ca0e9c86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f13a6b32_3fac9fa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-23T21:08:17Z",
+      "side": 1,
+      "message": "If this were merged can it be deployed in our next scheduled deployment?\nMight be good to call out that this cannot be deployed until staging and prod have redis set up and tested.",
+      "revId": "3335381fed0394ac622fc9783931f1d6ca0e9c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
