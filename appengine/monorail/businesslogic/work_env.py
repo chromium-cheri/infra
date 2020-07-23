@@ -2089,6 +2089,7 @@ class WorkEnv(object):
 
   def StarIssue(self, issue, starred):
     """Set or clear a star on the given issue for the signed in user."""
+    # TODO(crbug/monorail/8059): Return updated issue with fresh star_count.
     if not self.mc.auth.user_id:
       raise permissions.PermissionException('Anon cannot star issues')
     self._AssertPermInIssue(issue, permissions.SET_STAR)
