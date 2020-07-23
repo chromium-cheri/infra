@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4fb94b0f_3a08c68a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-23T17:49:19Z",
+      "side": 1,
+      "message": "Enables Redis for Template service.\n\nWaiting for Redis-server on prod and staging before this can be approved for CQ. ",
+      "revId": "3335381fed0394ac622fc9783931f1d6ca0e9c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
