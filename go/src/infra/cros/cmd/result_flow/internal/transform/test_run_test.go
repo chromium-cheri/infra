@@ -7,7 +7,9 @@ package transform_test
 import (
 	"context"
 	"fmt"
+	"infra/cros/cmd/result_flow/internal/inventory"
 	"infra/cros/cmd/result_flow/internal/transform"
+	"net/http"
 	"sort"
 	"testing"
 
@@ -18,6 +20,8 @@ import (
 	structpb "github.com/golang/protobuf/ptypes/struct"
 	. "github.com/smartystreets/goconvey/convey"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+
+	libInv "infra/libs/skylab/inventory"
 )
 
 var (
@@ -30,6 +34,25 @@ var (
 	}
 )
 
+type fakeInvClient struct {
+	model *string
+}
+
+func newFakeInventoryClient(_ *http.Client) inventory.Client {
+	model := "fake-model"
+	return &fakeInvClient{&model}
+}
+
+func (f *fakeInvClient) GetDutInfoFromHostname(ctx context.Context, h string) (*libInv.DeviceUnderTest, error) {
+	return &libInv.DeviceUnderTest{
+		Common: &libInv.CommonDeviceSpecs{
+			Labels: &libInv.SchedulableLabels{
+				Model: f.model,
+			},
+		},
+	}, nil
+}
+
 func TestRunnerOutputToTestRun(t *testing.T) {
 	cases := []struct {
 		description   string
@@ -40,13 +63,13 @@ func TestRunnerOutputToTestRun(t *testing.T) {
 		{
 			"Given an ongoing test runner build",
 			genFakeTestRunnerBuild("foo", bbpb.Status_STARTED, runner.Result_Prejob_Step_VERDICT_UNDEFINED, false),
-			genFakeTestRun("foo", "", "RUNNING", ""),
+			genFakeTestRun("foo", "", "RUNNING", "", ""),
 			[]*analytics.TestCaseResult{},
 		},
 		{
 			"Given a test runner build with failed prejob",
 			genFakeTestRunnerBuild("foo", bbpb.Status_FAILURE, runner.Result_Prejob_Step_VERDICT_FAIL, false),
-			genFakeTestRun("foo", "FAILED", "COMPLETED", "NO_VERDICT"),
+			genFakeTestRun("foo", "FAILED", "COMPLETED", "NO_VERDICT", "fake-model"),
 			[]*analytics.TestCaseResult{},
 		},
 		{
@@ -55,7 +78,7 @@ func TestRunnerOutputToTestRun(t *testing.T) {
 				genFakeAutotestTestCase("foo", runner.Result_Autotest_TestCase_VERDICT_PASS),
 				genFakeAutotestTestCase("hoo", runner.Result_Autotest_TestCase_VERDICT_FAIL),
 			),
-			genFakeTestRun("hoo", "PASSED", "COMPLETED", "FAILED"),
+			genFakeTestRun("hoo", "PASSED", "COMPLETED", "FAILED", "fake-model"),
 			[]*analytics.TestCaseResult{
 				genFakeTestCaseResult("foo", "VERDICT_PASS"),
 				genFakeTestCaseResult("hoo", "VERDICT_FAIL"),
@@ -66,7 +89,7 @@ func TestRunnerOutputToTestRun(t *testing.T) {
 			genFakeTestRunnerBuild("hoo", bbpb.Status_SUCCESS, runner.Result_Prejob_Step_VERDICT_PASS, true,
 				genFakeAutotestTestCase("foo", runner.Result_Autotest_TestCase_VERDICT_PASS),
 			),
-			genFakeTestRun("hoo", "PASSED", "COMPLETED", "FAILED"),
+			genFakeTestRun("hoo", "PASSED", "COMPLETED", "FAILED", "fake-model"),
 			[]*analytics.TestCaseResult{
 				genFakeTestCaseResult("foo", "VERDICT_PASS"),
 			},
@@ -76,8 +99,8 @@ func TestRunnerOutputToTestRun(t *testing.T) {
 	for _, c := range cases {
 		Convey(c.description, t, func() {
 			Convey("then test runner build is correctly converted to TestRun and TestCaseResult.", func() {
-				build, _ := transform.LoadTestRunnerBuild(ctx, "TestPlanRuns/fake-build-id/fake-test-run", c.in, fakeBuildbucketConfig)
-				got := build.ToTestRun()
+				build, _ := transform.LoadTestRunnerBuild(ctx, "TestPlanRuns/fake-build-id/fake-test-run", c.in, fakeBuildbucketConfig, newFakeInventoryClient(nil))
+				got := build.ToTestRun(ctx)
 				So(got, ShouldNotBeNil)
 				checkTestRunEquality(got, c.wantTestRun)
 				if c.wantTestCases != nil {
@@ -92,7 +115,7 @@ func TestRunnerOutputToTestRun(t *testing.T) {
 	}
 }
 
-func genFakeTestRun(label, prejobVerdict, lifeCycle, verdict string) *analytics.TestRun {
+func genFakeTestRun(label, prejobVerdict, lifeCycle, verdict, model string) *analytics.TestRun {
 	return &analytics.TestRun{
 		BuildId:     fakeTestRunnerBuildID,
 		DisplayName: fmt.Sprintf("fake-test-run-%s", label),
@@ -103,6 +126,7 @@ func genFakeTestRun(label, prejobVerdict, lifeCycle, verdict string) *analytics.
 			fakeBuildbucketConfig.Builder,
 			fakeTestRunnerBuildID,
 		),
+		Model:      model,
 		ParentUid:  "TestPlanRuns/fake-build-id/fake-test-run",
 		Timeline:   genAnalyticTimeline(),
 		FullLogUrl: "gs://fakeLogURL",
@@ -158,6 +182,12 @@ func genFakeTestRunnerBuild(label string, status bbpb.Status, prejobVerdict runn
 			genFakeTestRunnerResult(prejobVerdict, incomplete, cs...),
 			"compressed_result",
 		)
+		res.Output.Properties.Fields["bot_id"] = &structpb.Value{
+			Kind: &structpb.Value_StringValue{
+				StringValue: "crossk-fake-bot",
+			},
+		}
+
 	}
 	return res
 }
@@ -216,6 +246,7 @@ func checkTestRunEquality(want, got *analytics.TestRun) {
 	So(got.DisplayName, ShouldEqual, want.DisplayName)
 	So(got.ExecutionUrl, ShouldEqual, want.ExecutionUrl)
 	So(got.ParentUid, ShouldEqual, want.ParentUid)
+	So(got.Model, ShouldEqual, want.Model)
 	So(got.GetVerdict().GetValue(), ShouldEqual, want.GetVerdict().GetValue())
 	So(got.GetStatus().GetValue(), ShouldEqual, want.GetStatus().GetValue())
 	So(got.GetPrejob().GetVerdict().GetValue(), ShouldEqual, want.GetPrejob().GetVerdict().GetValue())
