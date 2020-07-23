@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68483acb_e99d6ec3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-07-23T20:26:14Z",
+      "side": 1,
+      "message": "Hey all,\n\nI have added the source_cache to catch moving git tags feature as discussed in go/chops-verified-3pp.\n\nRobbie,\nSince you\u0027re most familiar with the code base, PTAL.\n\nBrian and Jason,\nAdded you as well since we discussed about this on the design doc. Point to highlight, adding infra_3pp hash to output package tag, one concern was it might trigger unnecessary rebuilds which won\u0027t be the case, as cipd.describe looks for symver before kicking off a new build. As long as symver is unchanged, changing unrelated files in 3pp repository won\u0027t trigger a build. Robbie, please correct me if I am wrong here.\n\nThanks,\nAkash",
+      "revId": "3d890ce07e235b95b4effbd74a828bf58689fa6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
