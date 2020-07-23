@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61c5ea4a_e03ad11b",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1320,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-23T21:05:13Z",
+      "side": 1,
+      "message": "I think you need to trim the first entry in the result if it\u0027s an empty string.\n\nA (B (C OR D) OR E) should expand out to:\n[ABC, ABE, AE]\nBut testing that gets: [\u0027A B C\u0027, \u0027A B C E\u0027, \u0027A B D\u0027, \u0027A B D E\u0027]\n\nI believe that comes the `or_fragments \u003d _OrFragments(s)` in `if char\u003d\u0027)\u0027` when it reaches ) after E\nAt that point s \u003d \u0027 OR E\u0027, so _OrFragments(\u0027 OR E\u0027) returns [\u0027\u0027, \u0027E\u0027]B; instead we need it to return [\u0027E\u0027]\n\n[\u0027\u0027, \u0027E\u0027] multiplied with [BC, BD] is the problem I believe, because it produces [BC, BD, BCE, BDE], which if multiplied with A produces the test output",
+      "range": {
+        "startLine": 1320,
+        "startChar": 0,
+        "endLine": 1320,
+        "endChar": 28
+      },
+      "revId": "4a140e8803d6398c1fd60b1365a26398e24bc46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
