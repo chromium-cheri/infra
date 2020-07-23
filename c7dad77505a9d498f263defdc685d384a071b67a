@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "365bc144_43236c4f",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-23T02:36:22Z",
+      "side": 1,
+      "message": "Junji, FYI. I believe Swarming doesn\u0027t use realm permissions in \"/cancel\" yet?",
+      "range": {
+        "startLine": 669,
+        "startChar": 0,
+        "endLine": 671,
+        "endChar": 25
+      },
+      "revId": "c7dad77505a9d498f263defdc685d384a071b67a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63526656_63860ca4",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-23T02:36:22Z",
+      "side": 1,
+      "message": "Junji, same concert here.",
+      "range": {
+        "startLine": 729,
+        "startChar": 2,
+        "endLine": 731,
+        "endChar": 25
+      },
+      "revId": "c7dad77505a9d498f263defdc685d384a071b67a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

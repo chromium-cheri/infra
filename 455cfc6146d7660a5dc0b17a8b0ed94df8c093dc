@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc5ecf55_e85eb4cc",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-23T02:36:22Z",
+      "side": 0,
+      "message": "I don\u0027t think this is true anymore, there\u0027s `kill_running: True` below.",
+      "range": {
+        "startLine": 667,
+        "startChar": 2,
+        "endLine": 667,
+        "endChar": 35
+      },
+      "revId": "455cfc6146d7660a5dc0b17a8b0ed94df8c093dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
