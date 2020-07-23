@@ -33,6 +33,24 @@
       "revId": "30b98ba08d3f75e83fe4cbf10362216c4cf050de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4005dbec_00ea9ba9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-07-23T03:00:54Z",
+      "side": 1,
+      "message": "I opened it to do so, but README.md is so sparse that it seemed strange to add such a specific note there. Really we need to add a full description of what\u0027s going on with Buildbucket development and deployment (https://crbug.com/1095848), and these yaml files being located elsewhere is a subset of that, I think.",
+      "parentUuid": "f6fdd8d7_e04878d2",
+      "revId": "30b98ba08d3f75e83fe4cbf10362216c4cf050de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

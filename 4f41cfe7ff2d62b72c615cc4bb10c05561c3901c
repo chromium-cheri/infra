@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3197926c_376dabd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-07-23T03:00:54Z",
+      "side": 1,
+      "message": "For the time being I disabled a few tests that rely on reading the real queues.yaml file.",
+      "revId": "4f41cfe7ff2d62b72c615cc4bb10c05561c3901c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
