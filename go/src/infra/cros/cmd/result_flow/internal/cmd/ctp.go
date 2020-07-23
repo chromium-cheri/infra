@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"cloud.google.com/go/bigquery"
+	pubsubpb "google.golang.org/genproto/googleapis/pubsub/v1"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/result_flow"
@@ -143,14 +144,15 @@ func (c *pipeCTPDataRun) pipelineRun(ctx context.Context, ch chan state) {
 		ch <- state{result_flow.State_FAILED, err}
 		return
 	}
-	bIDs := message.ToBuildIDs(ctx, msgs)
+	buildIDMap := message.ExtractBuildIDMap(ctx, msgs)
 
-	builds, err := c.bbClient.GetTargetBuilds(ctx, bIDs)
+	builds, err := c.bbClient.GetTargetBuilds(ctx, toBuildIDs(buildIDMap))
 	if err != nil {
 		ch <- state{result_flow.State_FAILED, err}
 		return
 	}
 
+	var processed []*pubsubpb.ReceivedMessage
 	for _, build := range builds {
 		cBuild, err := transform.LoadCTPBuildBucketResp(ctx, build, c.source.GetBb())
 		if err != nil {
@@ -160,9 +162,12 @@ func (c *pipeCTPDataRun) pipelineRun(ctx context.Context, ch chan state) {
 		if err = c.bqClient.Insert(ctx, toRows(ctx, cBuild)...); err != nil {
 			logging.Errorf(ctx, "failed to upload build data to Bigquery: %v", err)
 		}
+		processed = append(processed, buildIDMap[build.Id])
 	}
 	c.bqClient.CloseAndDrain(ctx)
-	if err = c.mClient.AckMessages(ctx, msgs); err != nil {
+
+	logging.Infof(ctx, "processed %d messages of %d total fetched", len(processed), len(msgs))
+	if err = c.mClient.AckMessages(ctx, processed); err != nil {
 		ch <- state{result_flow.State_FAILED, err}
 		return
 	}

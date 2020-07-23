@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"cloud.google.com/go/bigquery"
+	pubsubpb "google.golang.org/genproto/googleapis/pubsub/v1"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/result_flow"
@@ -161,18 +162,20 @@ func (c *pipeTestRunnerDataRun) pipelineRun(ctx context.Context, ch chan state) 
 	}
 	buildIDMap := message.ExtractBuildIDMap(ctx, msgs)
 
-	builds, err := c.bbClient.GetTargetBuilds(ctx, getBuildIDs(buildIDMap))
+	builds, err := c.bbClient.GetTargetBuilds(ctx, toBuildIDs(buildIDMap))
 	if err != nil {
 		ch <- state{result_flow.State_FAILED, err}
 		return
 	}
 
+	var processed []*pubsubpb.ReceivedMessage
 	for _, build := range builds {
+		p, err := message.ExtractParentUID(buildIDMap[build.Id])
+		if err != nil {
+			logging.Errorf(ctx, "Failed to extract parent TestPlanRun UID, err: %v", err)
+		}
 		runner, err := transform.LoadTestRunnerBuild(
-			ctx,
-			buildIDMap[build.Id],
-			build, c.source.GetBb(),
-			c.invClient,
+			ctx, p, build, c.source.GetBb(), c.invClient,
 		)
 		if err != nil {
 			logging.Errorf(ctx, "failed to extract data from build: %v", err)
@@ -184,10 +187,13 @@ func (c *pipeTestRunnerDataRun) pipelineRun(ctx context.Context, ch chan state) 
 		if err = c.bqTestCaseClient.Insert(ctx, toTestCaseRows(runner)...); err != nil {
 			logging.Errorf(ctx, "failed to upload TestCaseResult data to Bigquery: %v", err)
 		}
+		processed = append(processed, buildIDMap[build.Id])
 	}
 	c.bqTestRunClient.CloseAndDrain(ctx)
 	c.bqTestCaseClient.CloseAndDrain(ctx)
-	if err = c.mClient.AckMessages(ctx, msgs); err != nil {
+
+	logging.Infof(ctx, "processed %d messages of %d total fetched", len(processed), len(msgs))
+	if err = c.mClient.AckMessages(ctx, processed); err != nil {
 		ch <- state{result_flow.State_FAILED, err}
 		return
 	}
@@ -213,14 +219,6 @@ func (c *pipeTestRunnerDataRun) loadTestRunnerRequest() error {
 	}
 	c.deadline = getDeadline(r.GetDeadline(), site.DefaultDeadlineSeconds)
 	return nil
-}
-
-func getBuildIDs(m map[int64]string) []int64 {
-	var res []int64
-	for b := range m {
-		res = append(res, b)
-	}
-	return res
 }
 
 func toTestRunRow(ctx context.Context, b transform.TestRunnerBuild) bigquery.ValueSaver {

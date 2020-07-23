@@ -22,6 +22,8 @@ import (
 	"go.chromium.org/luci/common/proto/google"
 	"google.golang.org/api/option"
 	"google.golang.org/grpc"
+
+	pubsubpb "google.golang.org/genproto/googleapis/pubsub/v1"
 )
 
 type state struct {
@@ -166,4 +168,12 @@ func newGRPCClientOptions(ctx context.Context, a auth.Options) (option.ClientOpt
 		return nil, err
 	}
 	return option.WithGRPCDialOption(grpc.WithPerRPCCredentials(grpcCreds)), nil
+}
+
+func toBuildIDs(m map[int64]*pubsubpb.ReceivedMessage) []int64 {
+	var res []int64
+	for b := range m {
+		res = append(res, b)
+	}
+	return res
 }
