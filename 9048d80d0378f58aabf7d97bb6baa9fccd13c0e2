@@ -16,6 +16,24 @@
       "revId": "9048d80d0378f58aabf7d97bb6baa9fccd13c0e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e85719_7b01b817",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-23T01:09:50Z",
+      "side": 1,
+      "message": "yeah, probably this needs to be attached to logging.LEVEL",
+      "parentUuid": "9c0f25c3_a10f77cd",
+      "revId": "9048d80d0378f58aabf7d97bb6baa9fccd13c0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
