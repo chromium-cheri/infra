@@ -1236,48 +1236,50 @@ def _QueryToSubqueries(query):
   Returns:
     List of query fragments to be independently processed as search terms.
   """
-  groups = _QueryToSubqueriesHelper(iter(query))
-
-  return groups
-
-
-def _QueryToSubqueriesHelper(query_iter, depth=0):
-  # type (Sequence[char], int) -> Sequence[str]
-  """Helper to recurse through query fragments.
-
-  Args:
-    query_iter: An iterator over the query.
-    depth: How deeply nested the parentheses we're currently in are.
-
-  Returns:
-    List of query fragments to be independently processed as search terms.
-  """
+  stack = []
   subqueries = []
   s = ''
 
-  for ch in query_iter:
+  for ch in query:
     if ch == '(':
-      res = _QueryToSubqueriesHelper(query_iter, depth=depth + 1)
-
+      # Process ORs in the string fragments we've looked at so far.
       or_fragments = []
       if s != '':
         or_fragments = _OrFragments(s)
-      subqueries = _MultiplySubqueries(subqueries, or_fragments)
-      subqueries = _MultiplySubqueries(subqueries, res)
 
-      # Clear running query fragment since it's been saved to result.
+      # Save state from before we hit this parenthesis for use once we hit
+      # a closing parenthesis.
+      stack.append(_MultiplySubqueries(subqueries, or_fragments))
+
+      # Clear state going forward. We want subqueries and s to represent
+      # the innermost parentheses set we're iterating within.
+      subqueries = []
       s = ''
     elif ch == ')':
       # Ignore closing parentheses if there are no open parentheses.
-      if depth > 0:
+      if len(stack) > 0:
+        # Process ORs in the string fragments we've looked at so far.
         or_fragments = []
         if s != '':
           or_fragments = _OrFragments(s)
-        return _MultiplySubqueries(subqueries, or_fragments)
+        subqueries = _MultiplySubqueries(subqueries, or_fragments)
+
+        # Combine with state from before we entered this set of parentheses.
+        last_subqueries = stack.pop()
+        subqueries = _MultiplySubqueries(last_subqueries, subqueries)
+
+        # Clear running string fragment after saving it into subqueries.
+        s = ''
     else:
-      # If we're not looking at a parentheses, build the query fragment we're
+      # If we're not looking at a parenthesis, build the query fragment we're
       # looking at.
       s += ch
+
+  # Handle any state for open parentheses that were never closed.
+  while len(stack) > 0:
+    last_subqueries = stack.pop()
+    subqueries = _MultiplySubqueries(last_subqueries, subqueries)
+
   return _MultiplySubqueries(subqueries, _OrFragments(s))
 
 
