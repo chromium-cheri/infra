@@ -266,6 +266,24 @@
     },
     {
       "key": {
+        "uuid": "89870fe9_7573882c",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/test_runner.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-23T16:26:32Z",
+      "side": 1,
+      "message": "I would say the danger is more long-term.  At the start everything will work fine, but what if half a year down the line something in Luci changes (i.e. the assumption we\u0027re making here that transient errors will fail the entire batch request) and we start missing data in the pipeline?  Those are the errors that need catching.\n\nI don\u0027t want to draw this out so maybe just merge what you have, but it\u0027s something to keep in mind in future work.",
+      "parentUuid": "c34cf181_a9743f61",
+      "revId": "799439173d5e4e5a4a5f2f1f7bc6d5934e36e84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cb5fa17_d98b2613",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/test_runner.go",
         "patchSetId": 5

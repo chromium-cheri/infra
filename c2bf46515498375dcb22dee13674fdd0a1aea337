@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fb61c5b_84be7702",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-23T16:26:32Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "c2bf46515498375dcb22dee13674fdd0a1aea337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb70f58_655a2e84",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/test_runner.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-23T16:26:32Z",
+      "side": 1,
+      "message": "I like this function so much better.  It\u0027s very clear what the core logic loop is and what it\u0027s doing.  Much, much cleaner.",
+      "revId": "c2bf46515498375dcb22dee13674fdd0a1aea337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
