@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "19f45305_f8e35657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-23T00:18:31Z",
+      "side": 1,
+      "message": "Updated to use a stack instead of recursion per kweng@\u0027s feedback. Updated demo at: https://33512-8812f90-tainted-zhangtiff-search-dot-monorail-dev.uc.r.appspot.com",
+      "revId": "0bfc6cee56ebf80c61a2323da6c10827657440c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30ac3e21_b76fdc10",
         "filename": "appengine/monorail/search/frontendsearchpipeline.py",
         "patchSetId": 2
@@ -39,6 +56,30 @@
       "revId": "0bfc6cee56ebf80c61a2323da6c10827657440c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23b2494b_25b932b6",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-23T00:18:31Z",
+      "side": 1,
+      "message": "Thanks! I changed this to use a stack instead.  The code is a bit longer/more verbose this way, but it\u0027s a bit more explicit about what\u0027s happening, which hopefully will make it easier to trace through.",
+      "parentUuid": "30ac3e21_b76fdc10",
+      "range": {
+        "startLine": 1246,
+        "startChar": 0,
+        "endLine": 1246,
+        "endChar": 47
+      },
+      "revId": "0bfc6cee56ebf80c61a2323da6c10827657440c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
