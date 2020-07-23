@@ -188,17 +188,21 @@ class CIPDSpec(object):
     self._api.file.move(
       'mv built cipd pkg to cache', tmpfile, local_path)
 
-  def ensure_uploaded(self, latest=False):
+  def ensure_uploaded(self, latest=False, infra_3pp_revision=None):
     """Uploads, registers and tags the copy of this package we have on the
     local machine to the CIPD server.
 
     Args:
       * latest (bool) - If True, will also set the `latest` ref for the package
         we upload.
+      * infra_3pp_revision(str) - If specified, points to infra/3pp git rev
+        used for this build.
     """
     pkg_path = self.local_pkg_path()
     assert pkg_path
     tags = {'version': self._symver}
+    if infra_3pp_revision:
+      tags['3pp_version'] = infra_3pp_revision
     if self._api.buildbucket.build.id:
       tags['build_id'] = str(self._api.buildbucket.build.id)
     tags.update(self._extra_tags)

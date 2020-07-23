@@ -47,8 +47,9 @@ def RunSteps(api, GOOS, GOARCH, load_dupe):
       api.support_3pp.load_packages_from_path(
         builder.join('dup_repo'))
 
+    infra_3pp_revision = 'deadbeef'
     _, unsupported = api.support_3pp.ensure_uploaded(
-      pkgs, '%s-%s' % (GOOS, GOARCH))
+      pkgs, '%s-%s' % (GOOS, GOARCH), infra_3pp_revision)
 
     excluded = {'unsupported'}
     if api.platform.is_win:
@@ -56,7 +57,8 @@ def RunSteps(api, GOOS, GOARCH, load_dupe):
     assert unsupported == excluded, 'unexpected: %r' % (unsupported-excluded,)
 
     # doing it again should hit caches
-    api.support_3pp.ensure_uploaded(pkgs, '%s-%s' % (GOOS, GOARCH))
+    api.support_3pp.ensure_uploaded(pkgs, '%s-%s' % (GOOS, GOARCH),
+                                    infra_3pp_revision)
 
 
 def GenTests(api):

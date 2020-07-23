@@ -185,6 +185,22 @@
     ]
   },
   {
+    "cmd": [
+      "git",
+      "rev-parse",
+      "HEAD:3pp"
+    ],
+    "cwd": "[CACHE]/builder/63dc52509fb3f064956e6d7c3a3446c6fe74309a/support_3pp",
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1"
+    },
+    "infra_step": true,
+    "name": "read 3pp revision",
+    "~followup_annotations": [
+      "@@@SET_BUILD_PROPERTY@infra_3pp_hash@\"abcdef0123456789abcdef0123456789abcdef01\"@@@"
+    ]
+  },
+  {
     "name": "$result"
   }
 ]
