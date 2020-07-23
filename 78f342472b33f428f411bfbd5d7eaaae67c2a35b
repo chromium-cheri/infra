@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "9980cd95_321aa673",
+        "filename": "go/src/infra/tools/migrator/plugsupport/templates/_plugin/plugin_main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-23T21:43:56Z",
+      "side": 1,
+      "message": "changed the wording, but I wanted to show that you could single out a set of known projects if you wanted to.",
+      "parentUuid": "bc5d7001_76298bda",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "78f342472b33f428f411bfbd5d7eaaae67c2a35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e5bc2ef_91d49900",
         "filename": "go/src/infra/tools/migrator/plugsupport/templates/_plugin/plugin_main.go",
         "patchSetId": 1
@@ -53,6 +77,30 @@
       "writtenOn": "2020-07-23T20:50:38Z",
       "side": 1,
       "message": "If users had outdated cr-buildbucket.cfg with some since-delete fields, this tool will fail to even load them :(",
+      "range": {
+        "startLine": 43,
+        "startChar": 13,
+        "endLine": 43,
+        "endChar": 35
+      },
+      "revId": "78f342472b33f428f411bfbd5d7eaaae67c2a35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cea989d_3fe3bf12",
+        "filename": "go/src/infra/tools/migrator/plugsupport/templates/_plugin/plugin_main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-23T21:43:56Z",
+      "side": 1,
+      "message": "It\u0027s true, however with this tool we should identify those projects and migrate them _first_. Panic\u0027ing here means that we\u0027ll check out the repo by default anyway.",
+      "parentUuid": "7e5bc2ef_91d49900",
       "range": {
         "startLine": 43,
         "startChar": 13,
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "f382072a_7447298e",
+        "filename": "go/src/infra/tools/migrator/plugsupport/templates/_plugin/plugin_main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-23T21:43:56Z",
+      "side": 1,
+      "message": "I did consider it, but I was hoping we could do things like that after a few of us have actually used the tool.",
+      "parentUuid": "20d952ae_79524143",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 25
+      },
+      "revId": "78f342472b33f428f411bfbd5d7eaaae67c2a35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2441eacd_a341ff53",
         "filename": "go/src/infra/tools/migrator/plugsupport/templates/_plugin/plugin_main.go",
         "patchSetId": 1
@@ -99,6 +171,30 @@
       "writtenOn": "2020-07-23T20:50:38Z",
       "side": 1,
       "message": "Oh wow, when you said \"plugin\" you really meant real Go \"DLLs\"? I though they\u0027ll be small executables with some file based RPCs. Ok, cool.",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 73
+      },
+      "revId": "78f342472b33f428f411bfbd5d7eaaae67c2a35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64f09f8f_666f86ff",
+        "filename": "go/src/infra/tools/migrator/plugsupport/templates/_plugin/plugin_main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-23T21:43:56Z",
+      "side": 1,
+      "message": ":)",
+      "parentUuid": "2441eacd_a341ff53",
       "range": {
         "startLine": 88,
         "startChar": 1,
