@@ -1271,17 +1271,11 @@ def _QueryToSubqueries(query):
     raise query2ast.InvalidQueryError(
         'Search query has unbalanced parentheses.')
 
-  logging.info('INPUT QUERY: %r\n\n', query)
-
   stack = []
   subqueries = []
   s = ''
 
   for ch in query:
-    logging.info('\nch: %r', ch)
-    logging.info('stack: %r', stack)
-    logging.info('subqueries: %r', subqueries)
-    logging.info('s: %r', s)
     if ch == '(':
       # Process ORs in the string fragments we've looked at so far.
       or_fragments = []
@@ -1393,7 +1387,7 @@ def _OrFragments(query):
   visited = set()
   result = []
   for s in subqueries:
-    if s != '' and not s in visited:
+    if not s in visited:
       result.append(s)
     visited.add(s)
   return result
