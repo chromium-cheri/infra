@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "befe94da_cba54107",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-24T20:30:53Z",
+      "side": 1,
+      "message": "LGTM, small nits",
+      "revId": "185a9adefe80ba21f7ffc8c29fd816820d5eadd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76a8dd36_42362d3f",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-24T20:30:53Z",
+      "side": 1,
+      "message": "Very minor nit here.  You may end up re-allocating your slice multiple times.  Would suggest:\nres :\u003d make([]int64, 0, len(m))",
+      "revId": "185a9adefe80ba21f7ffc8c29fd816820d5eadd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a43522f_50f42213",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-07-24T20:30:53Z",
+      "side": 1,
+      "message": "I would call this variable msgsByBuildID",
+      "revId": "185a9adefe80ba21f7ffc8c29fd816820d5eadd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
