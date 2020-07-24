@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39ca442f_9c8442ae",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-24T18:14:33Z",
+      "side": 1,
+      "message": "Why is this needed? I thought go switches break by default.",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 7
+      },
+      "revId": "593bed6bfd143bf30f523d5f4f0b462b9dd1b324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffe8be90_f58b9b6f",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-24T18:14:33Z",
+      "side": 1,
+      "message": "Why not combine these two into one?\n\n  type redirectRule interface {\n    getRedirect(url string) (string, error)\n  }\n\nWhy would users want to call them separately?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 51
+      },
+      "revId": "593bed6bfd143bf30f523d5f4f0b462b9dd1b324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "673e5ebe_0e2c2be0",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-24T18:14:33Z",
+      "side": 1,
+      "message": "Nit: Go has no max line length, and I think it would be clearer to keep this in one line.",
+      "range": {
+        "startLine": 29,
+        "startChar": 64,
+        "endLine": 30,
+        "endChar": 9
+      },
+      "revId": "593bed6bfd143bf30f523d5f4f0b462b9dd1b324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e84e1f3_37e0ff7f",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-24T18:14:33Z",
+      "side": 1,
+      "message": "Nit: Use bug instead of username here and below.",
+      "range": {
+        "startLine": 31,
+        "startChar": 9,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "593bed6bfd143bf30f523d5f4f0b462b9dd1b324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "798413a1_8202e2ef",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-24T18:14:33Z",
+      "side": 1,
+      "message": "Nit: I think this would be clearer in one line.",
+      "range": {
+        "startLine": 41,
+        "startChar": 64,
+        "endLine": 42,
+        "endChar": 9
+      },
+      "revId": "593bed6bfd143bf30f523d5f4f0b462b9dd1b324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "609e09ca_d390a9e6",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-24T18:14:33Z",
+      "side": 1,
+      "message": "Nit: I think this would be clearer in one line.\nThese all are optional btw.",
+      "range": {
+        "startLine": 63,
+        "startChar": 50,
+        "endLine": 64,
+        "endChar": 7
+      },
+      "revId": "593bed6bfd143bf30f523d5f4f0b462b9dd1b324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
