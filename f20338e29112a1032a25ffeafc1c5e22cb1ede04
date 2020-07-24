@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58bb3adc_e6ae5c1a",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/machine/get_machine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-24T06:56:44Z",
+      "side": 1,
+      "message": "needs ACL check for this function before pushing. It will leak host info to HwOps.",
+      "range": {
+        "startLine": 87,
+        "startChar": 26,
+        "endLine": 87,
+        "endChar": 53
+      },
+      "revId": "f20338e29112a1032a25ffeafc1c5e22cb1ede04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f3062a8_237f6dc6",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/machine/get_machine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-24T06:56:44Z",
+      "side": 1,
+      "message": "if it\u0027s permission error, no need to return as we can just show the machine.",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 14
+      },
+      "revId": "f20338e29112a1032a25ffeafc1c5e22cb1ede04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
