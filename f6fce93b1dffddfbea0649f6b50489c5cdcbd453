@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ab39345_375691ba",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/chromeos/lab/servo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2020-07-24T01:13:07Z",
+      "side": 1,
+      "message": "Didn\u0027t notice this CL beforehand, but is there any reason we don\u0027t want to use bool here?",
+      "revId": "f6fce93b1dffddfbea0649f6b50489c5cdcbd453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
