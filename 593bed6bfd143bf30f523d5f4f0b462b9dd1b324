@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "09c932f1_6fb89e39",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-24T20:50:17Z",
+      "side": 1,
+      "message": "I\u0027m working with too many languages, hard to keep track :)",
+      "parentUuid": "39ca442f_9c8442ae",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 7
+      },
+      "revId": "593bed6bfd143bf30f523d5f4f0b462b9dd1b324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ffe8be90_f58b9b6f",
         "filename": "go/src/infra/appengine/cr-rev/frontend/redirect_rules.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "593bed6bfd143bf30f523d5f4f0b462b9dd1b324",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0298dd2d_6b77459e",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-24T20:50:17Z",
+      "side": 1,
+      "message": "You are right. I wanted to avoid duplicating code, but it\u0027s not that much of code anyways, and this provides more flexibility should we need it in the future.",
+      "parentUuid": "ffe8be90_f58b9b6f",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 51
+      },
+      "revId": "593bed6bfd143bf30f523d5f4f0b462b9dd1b324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2e11fa00_5d05f924",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-24T20:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "673e5ebe_0e2c2be0",
+      "range": {
+        "startLine": 29,
+        "startChar": 64,
+        "endLine": 30,
+        "endChar": 9
+      },
+      "revId": "593bed6bfd143bf30f523d5f4f0b462b9dd1b324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e84e1f3_37e0ff7f",
         "filename": "go/src/infra/appengine/cr-rev/frontend/redirect_rules.go",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "593bed6bfd143bf30f523d5f4f0b462b9dd1b324",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b862267_ab02c322",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-24T20:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e84e1f3_37e0ff7f",
+      "range": {
+        "startLine": 31,
+        "startChar": 9,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "593bed6bfd143bf30f523d5f4f0b462b9dd1b324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "29cb4e28_a19ea028",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-24T20:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "798413a1_8202e2ef",
+      "range": {
+        "startLine": 41,
+        "startChar": 64,
+        "endLine": 42,
+        "endChar": 9
+      },
+      "revId": "593bed6bfd143bf30f523d5f4f0b462b9dd1b324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "609e09ca_d390a9e6",
         "filename": "go/src/infra/appengine/cr-rev/frontend/redirect_rules.go",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "593bed6bfd143bf30f523d5f4f0b462b9dd1b324",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56f06c4a_a2e708ea",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-24T20:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "609e09ca_d390a9e6",
+      "range": {
+        "startLine": 63,
+        "startChar": 50,
+        "endLine": 64,
+        "endChar": 7
+      },
+      "revId": "593bed6bfd143bf30f523d5f4f0b462b9dd1b324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
