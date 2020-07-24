@@ -16,6 +16,52 @@
       "revId": "845714ba7e5e2fee5de275f8413d601ef00e2e47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56efadb1_0028db5c",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-24T18:27:47Z",
+      "side": 1,
+      "message": "why optional?",
+      "range": {
+        "startLine": 578,
+        "startChar": 41,
+        "endLine": 578,
+        "endChar": 45
+      },
+      "revId": "845714ba7e5e2fee5de275f8413d601ef00e2e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe5f1815_f046f007",
+        "filename": "recipes/recipes/3pp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-24T18:27:47Z",
+      "side": 1,
+      "message": "Note: 3pp package definitions are provided via `package_locations`. The code here incorrectly assumes that:\n  1) there is only one package location\n  2) it is infra.git/3pp\n\nThe hash you want to capture here should have:\n  * The hash of this file (3pp.py)\n  * The hash of the support_3pp recipe module\n  * The hash of the dockerbuild script directory\n  * The hashes of all package_location(s) (i.e. the checked out repo / subdir)\n\nThe first three points I would build as part of the support_3pp module itself (i.e. \"support_3pp.self_hash\", which would use:\n  * os.path.dirname(__file__) to get the path to the module directory then os.walk to hash the directory contents - `os` and `__file__` should be OK here because in all contexts (production, simulation) the recipe module files exist. You want os.walk because the recipe on the bots is NOT a git repo, but a CIPD package derived from the git repo.\n  * self.repo_resource (https://source.chromium.org/chromium/infra/infra/+/master:recipes-py/recipe_engine/recipe_api.py;l\u003d791?q\u003dclass%20recipeapi\u0026ss\u003dchromium\u0026originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F) to get the path of `3pp.py` and `infra/tools/dockerbuild` - You can similarly use direct reads/os.walk for these for the same reason.\n\nFor package_locations, you\u0027ll need to iterate over each after they\u0027ve been checked out, and then use git rev-parse (as you have here) to get the tree object ids for all of them.\n\nFinally compose the cumulative hash like:\n  \n  SHA256(\"\\n\".join([support_3pp.self_hash] + package_hashes))\n\nWhere self_hash and package_hashes are hex-encoded (so that \u0027\\n\u0027 cannot be a character in the hashes)\n\nThis should cover all of the relevant inputs to the 3pp package construction process. You could also include more things (like the recipe engine and all recipe modules) but I don\u0027t expect those to substantially change the outputs (though I guess if you could sneak bad code into the \u0027cipd\u0027 api you could just replace some of the outputs). If you want to cover all of the recipe ecosystem, include the hash of \u0027repo_resource(\u0027infra\u0027, \u0027config\u0027, \u0027recipes.cfg\u0027)\u0027 which contains the git hashes of the recipe engine as well as the git hashes for all other recipe dependency repos. Note that this changes VERY frequently.",
+      "range": {
+        "startLine": 128,
+        "startChar": 45,
+        "endLine": 128,
+        "endChar": 46
+      },
+      "revId": "845714ba7e5e2fee5de275f8413d601ef00e2e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
