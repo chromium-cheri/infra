@@ -714,3 +714,31 @@ func validateDeleteMachineLSE(ctx context.Context, id string) error {
 	}
 	return nil
 }
+
+// QueryMachineLSEByPropertyName query the machinelse entity by property name
+func QueryMachineLSEByPropertyName(ctx context.Context, propertyMap map[string]string, keysOnly bool) ([]*ufspb.MachineLSE, error) {
+	machinelses := make([]*ufspb.MachineLSE, 0, 0)
+	var pName string
+	for propertyName, id := range propertyMap {
+		switch strings.ToLower(propertyName) {
+		case "switch":
+		case "rpm":
+		case "vlan":
+		case "servo":
+		case "datacenter":
+			pName = strings.ToLower(propertyName) + "_id"
+		case "machine":
+			pName = "machine_ids"
+		case "machinelseprotoyype":
+			pName = "machinelse_prototype_id"
+		default:
+			return nil, status.Errorf(codes.InvalidArgument, "Invalid property name - properties for host are machine/machineLSEProtoType/rpm/vlan/servo/datacenter/switch")
+		}
+		res, err := inventory.QueryMachineLSEByPropertyName(ctx, pName, id, keysOnly)
+		if err != nil {
+			return nil, errors.Annotate(err, "failed to query host by property name %s %s", propertyName, id).Err()
+		}
+		machinelses = append(machinelses, res...)
+	}
+	return machinelses, nil
+}
