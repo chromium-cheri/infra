@@ -14,7 +14,62 @@ import (
 	iv2pr "infra/libs/fleet/protos"
 	iv2pr2 "infra/libs/fleet/protos/go"
 	ufspb "infra/unifiedfleet/api/v1/proto"
+	"infra/unifiedfleet/app/controller"
 )
+
+// SyncMachinesFromIV2 update machines table in UFS with data from IV2.
+//
+// Gathering data from Asset and AssetInfo entities in inventory DB to get
+// location and ChromeOSMachine data. Also uses assets_in_swarming BQ table
+// to estimate barcode_name.
+func SyncMachinesFromIV2(ctx context.Context) error {
+	logging.Infof(ctx, "SyncMachinesFromIV2")
+
+	//TODO(anushruth): Get the project name from config
+	client, err := datastore.NewClient(ctx, "cros-lab-inventory")
+	if err != nil {
+		return err
+	}
+	// BQ Client to get asset tag to hostname mapping
+	bqClient := ctx.Value(contextKey).(*bigquery.Client)
+
+	assets, err := GetAllAssets(ctx, client)
+	if err != nil {
+		return err
+	}
+	assetInfos, err := GetAllAssetInfo(ctx, client)
+	if err != nil {
+		return err
+	}
+	assetsToHostname, err := GetAssetToHostnameMap(ctx, bqClient)
+	if err != nil {
+		logging.Warningf(ctx, "Unable to get hostnames, will continue update ignoring hostnames")
+	}
+
+	for _, asset := range assets {
+		if assetInfos[asset.GetId()] != nil {
+			iv2Machine := GetMachineFromAssets(asset, assetInfos[asset.GetId()], assetsToHostname[asset.GetId()])
+			ufsMachine, err := controller.GetMachine(ctx, asset.GetId())
+			if err == nil && ufsMachine == nil {
+				//controller.CreateMachine(ctx, iv2Machine)
+				continue
+			}
+			if err == nil && ufsMachine != nil && Compare(iv2Machine, ufsMachine) {
+				//controller.UpdateMachine(ctx, iv2Machine)
+				continue
+			}
+			if err != nil {
+				logging.Warningf(ctx, "Error retriving machine: %v", err)
+			}
+			logging.Infof(ctx, "Mcahine: %v", iv2Machine)
+		}
+	}
+
+	logging.Infof(ctx, "Complete???")
+
+	return nil
+
+}
 
 // GetAllAssets retrieves all the asset data from inventory-V2
 func GetAllAssets(ctx context.Context, client *datastore.Client) ([]*iv2pr.ChopsAsset, error) {
