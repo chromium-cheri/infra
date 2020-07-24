@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "6739959b_1edb09e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-24T07:07:01Z",
+      "side": 1,
+      "message": "LGTM, will defer to @xianuowang for the logic here.",
+      "revId": "260b907f0579da637c9243ad197c53bb640a44ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d003e9dd_213208d0",
         "filename": "go/src/infra/unifiedfleet/api/v1/proto/chromeos/lab/servo.proto",
         "patchSetId": 2
