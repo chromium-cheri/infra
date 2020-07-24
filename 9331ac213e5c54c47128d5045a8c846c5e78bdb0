@@ -39,6 +39,69 @@
       "revId": "9331ac213e5c54c47128d5045a8c846c5e78bdb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acd2bd8d_9b0238eb",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-07-24T04:57:13Z",
+      "side": 1,
+      "message": "user",
+      "range": {
+        "startLine": 571,
+        "startChar": 30,
+        "endLine": 571,
+        "endChar": 33
+      },
+      "revId": "9331ac213e5c54c47128d5045a8c846c5e78bdb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd2486e1_18c3e495",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-07-24T04:57:13Z",
+      "side": 1,
+      "message": "Tell Swarming? I\u0027m not insisting though.",
+      "range": {
+        "startLine": 574,
+        "startChar": 10,
+        "endLine": 574,
+        "endChar": 28
+      },
+      "revId": "9331ac213e5c54c47128d5045a8c846c5e78bdb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9aa718f1_d6362451",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-07-24T04:57:13Z",
+      "side": 1,
+      "message": "In other words case 2 is really \"impersonate \u003d True and act_as_project \u003d\u003d None\"? Can you write that above? And for 3 I\u0027d write explicitly \"impersonate \u003d\u003d False and act_as_project !\u003d None\" then change this line to \"all other combinations are forbidden\", something like that. This way case 2 is immediately understood instead of taking until this last line to understand.",
+      "revId": "9331ac213e5c54c47128d5045a8c846c5e78bdb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
