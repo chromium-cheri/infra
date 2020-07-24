@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "21f64a02_7926a104",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-24T07:41:40Z",
+      "side": 1,
+      "message": "not sure about what\u0027s result_flow, if only for model, does it make sense to call swarming to get model?",
+      "revId": "9cd8088ebac1dc3de1ac15bf8d8e71b8400b6921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0d050f1_9f46d821",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/test_runner.go",
         "patchSetId": 7
