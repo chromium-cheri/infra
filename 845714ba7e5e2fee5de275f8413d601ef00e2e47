@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0374ca9_432b5738",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-07-24T07:00:40Z",
+      "side": 1,
+      "message": "Hey all,\n\nI have moved tagging output package with 3pp hash out of the previous CL.\n\nRobbie and Yiwei,\nSince you\u0027re most familiar with the code base, PTAL.\n\nBrian and Jason,\nAdded you as well since we discussed about this on the design doc. Point to highlight, adding infra_3pp hash to output package tag, one concern was it might trigger unnecessary rebuilds which won\u0027t be the case, as cipd.describe looks for symver before kicking off a new build. As long as symver is unchanged, changing unrelated files in 3pp repository won\u0027t trigger a build. Robbie, please correct me if I am wrong here.\n\nThanks,\nAkash",
+      "revId": "845714ba7e5e2fee5de275f8413d601ef00e2e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
