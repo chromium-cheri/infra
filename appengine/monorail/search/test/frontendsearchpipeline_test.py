@@ -25,6 +25,7 @@ from proto import project_pb2
 from proto import tracker_pb2
 from search import frontendsearchpipeline
 from search import searchpipeline
+from search import query2ast
 from services import service_manager
 from testing import fake
 from testing import testing_helpers
@@ -700,15 +701,6 @@ class FrontendSearchPipelineMethodsTest(unittest.TestCase):
 
     warnings = []
     msg = frontendsearchpipeline._CheckQuery(
-        'cnxn', self.services, 'foo (bar)', self.default_config,
-        [self.project_id], True, warnings=warnings)
-    self.assertIsNone(msg)
-    self.assertEqual(
-        ['Parentheses are ignored in user queries.'],
-        warnings)
-
-    warnings = []
-    msg = frontendsearchpipeline._CheckQuery(
         'cnxn', self.services, 'blocking:3.14', self.default_config,
         [self.project_id], True, warnings=warnings)
     self.assertEqual(
@@ -1345,3 +1337,144 @@ class FrontendSearchPipelineShardMethodsTest(unittest.TestCase):
        (40, (0, 'p:v'), 3),
        (81, (1, 'p:v'), 3)],
       frontendsearchpipeline._CalcSamplePositions(self.sharded_iids, samples))
+
+  def testAreParenthesesBalanced_Balanced(self):
+    self.assertTrue(frontendsearchpipeline._AreParenthesesBalanced('owner:me'))
+    self.assertTrue(
+        frontendsearchpipeline._AreParenthesesBalanced('(owner:me)'))
+    self.assertTrue(
+        frontendsearchpipeline._AreParenthesesBalanced(
+            '(owner:me (Hello world))((Pri=1 OR Pri=2))()()'))
+
+  def testAreParenthesesBalanced_Unbalanced(self):
+    self.assertFalse(
+        frontendsearchpipeline._AreParenthesesBalanced('(owner:me))'))
+    self.assertFalse(
+        frontendsearchpipeline._AreParenthesesBalanced('((owner:me)'))
+    self.assertFalse(
+        frontendsearchpipeline._AreParenthesesBalanced('()(test))(()'))
+    self.assertFalse(frontendsearchpipeline._AreParenthesesBalanced(')('))
+    self.assertFalse(
+        frontendsearchpipeline._AreParenthesesBalanced('((((hello) world))))'))
+
+  def testQueryToSubqueries_BasicQuery(self):
+    self.assertEqual(
+        ['owner:me'], frontendsearchpipeline._QueryToSubqueries('owner:me'))
+
+  def testQueryToSubqueries_EmptyQuery(self):
+    self.assertEqual([''], frontendsearchpipeline._QueryToSubqueries(''))
+
+  def testQueryToSubqueries_UnmatchedParenthesesThrowsError(self):
+    with self.assertRaises(query2ast.InvalidQueryError):
+      self.assertEqual(
+          ['Pri=1'], frontendsearchpipeline._QueryToSubqueries('Pri=1))'))
+    with self.assertRaises(query2ast.InvalidQueryError):
+      self.assertEqual(
+          ['label:Hello'],
+          frontendsearchpipeline._QueryToSubqueries('((label:Hello'))
+
+    with self.assertRaises(query2ast.InvalidQueryError):
+      self.assertEqual(
+          ['owner:me'],
+          frontendsearchpipeline._QueryToSubqueries('((((owner:me)))'))
+
+    with self.assertRaises(query2ast.InvalidQueryError):
+      self.assertEqual(
+          ['test=What'],
+          frontendsearchpipeline._QueryToSubqueries('(((test=What))))'))
+
+  def testQueryToSubqueries_IgnoresEmptyGroups(self):
+    self.assertEqual(
+        [''], frontendsearchpipeline._QueryToSubqueries('()(()(()))()()'))
+
+    self.assertEqual(
+        ['owner:me'],
+        frontendsearchpipeline._QueryToSubqueries('()(()owner:me)()()'))
+
+  def testQueryToSubqueries_BasicOr(self):
+    self.assertEqual(
+        ['owner:me', 'status:New', 'Pri=1'],
+        frontendsearchpipeline._QueryToSubqueries(
+            'owner:me OR status:New OR Pri=1'))
+
+  def testQueryToSubqueries_OrAtStartOrEnd(self):
+    self.assertEqual(
+        ['owner:me OR'],
+        frontendsearchpipeline._QueryToSubqueries('owner:me OR'))
+
+    self.assertEqual(
+        ['OR owner:me'],
+        frontendsearchpipeline._QueryToSubqueries('OR owner:me'))
+
+  def testQueryToSubqueries_BasicParentheses(self):
+    self.assertEqual(
+        ['owner:me status:New'],
+        frontendsearchpipeline._QueryToSubqueries('owner:me (status:New)'))
+
+    self.assertEqual(
+        ['owner:me status:New'],
+        frontendsearchpipeline._QueryToSubqueries('(owner:me) status:New'))
+
+    self.assertEqual(
+        ['owner:me status:New'],
+        frontendsearchpipeline._QueryToSubqueries('((owner:me) (status:New))'))
+
+  def testQueryToSubqueries_ParenthesesWithOr(self):
+    self.assertEqual(
+        ['Pri=1 owner:me', 'Pri=1 status:New'],
+        frontendsearchpipeline._QueryToSubqueries(
+            'Pri=1 (owner:me OR status:New)'))
+
+    self.assertEqual(
+        ['owner:me component:OhNo', 'status:New component:OhNo'],
+        frontendsearchpipeline._QueryToSubqueries(
+            '(owner:me OR status:New) component:OhNo'))
+
+  def testQueryToSubqueries_ParenthesesWithOr_Multiple(self):
+    self.assertEqual(
+        [
+            'Pri=1 test owner:me', 'Pri=1 test status:New',
+            'Pri=2 test owner:me', 'Pri=2 test status:New'
+        ],
+        frontendsearchpipeline._QueryToSubqueries(
+            '(Pri=1 OR Pri=2)(test (owner:me OR status:New))'))
+
+  def testQueryToSubqueries_OrNextToParentheses(self):
+    self.assertEqual(
+        ['A', 'B'], frontendsearchpipeline._QueryToSubqueries('(A) OR (B)'))
+
+    self.assertEqual(
+        ['A B', 'A C E', 'A D E'],
+        frontendsearchpipeline._QueryToSubqueries('A (B OR (C OR D) E)'))
+
+    self.assertEqual(
+        ['A B C', 'A B D', 'A E'],
+        frontendsearchpipeline._QueryToSubqueries('A (B (C OR D) OR E)'))
+
+  def testQueryToSubqueries_OrAtEndOfParentheses(self):
+    self.assertEqual(
+        ['A B'], frontendsearchpipeline._QueryToSubqueries('(A OR )(B)'))
+    self.assertEqual(
+        ['A B', 'A C'],
+        frontendsearchpipeline._QueryToSubqueries('( OR A)(B OR C)'))
+
+  def testMultiplySubqueries_Basic(self):
+    self.assertEqual(
+        ['owner:me Pri=1', 'owner:me Pri=2', 'test Pri=1', 'test Pri=2'],
+        frontendsearchpipeline._MultiplySubqueries(
+            ['owner:me', 'test'], ['Pri=1', 'Pri=2']))
+
+  def testMultiplySubqueries_OneEmpty(self):
+    self.assertEqual(
+        ['Pri=1', 'Pri=2'],
+        frontendsearchpipeline._MultiplySubqueries([], ['Pri=1', 'Pri=2']))
+    self.assertEqual(
+        ['Pri=1', 'Pri=2'],
+        frontendsearchpipeline._MultiplySubqueries([''], ['Pri=1', 'Pri=2']))
+
+    self.assertEqual(
+        ['Pri=1', 'Pri=2'],
+        frontendsearchpipeline._MultiplySubqueries(['Pri=1', 'Pri=2'], []))
+    self.assertEqual(
+        ['Pri=1', 'Pri=2'],
+        frontendsearchpipeline._MultiplySubqueries(['Pri=1', 'Pri=2'], ['']))

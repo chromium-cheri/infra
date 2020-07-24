@@ -216,11 +216,6 @@ def ParseUserQuery(
   """
   if warnings is None:
     warnings = []
-  if _HasParens(query):
-    warnings.append('Parentheses are ignored in user queries.')
-
-  if _HasParens(scope):
-    warnings.append('Parentheses are ignored in saved queries.')
 
   # Convert the overall query into one or more OR'd subqueries.
   subqueries = query.split(' OR ')
@@ -241,14 +236,6 @@ def ParseUserQuery(
       _ParseConjunction(sq, scope, combined_fields, warnings, now=now)
       for sq in subqueries]
   return ast_pb2.QueryAST(conjunctions=conjunctions)
-
-
-def _HasParens(s):
-  """Return True if there are parentheses in the given string."""
-  # Monorail cannot handle parenthesized expressions, so we tell the
-  # user that immediately.  Even inside a quoted string, the GAE search
-  # engine will not handle parens in TEXT-type fields.
-  return '(' in s or ')' in s
 
 
 def _ParseConjunction(subquery, scope, fields, warnings, now=None):
