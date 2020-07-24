@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30065a23_2b855973",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-24T02:10:07Z",
+      "side": 1,
+      "message": "I added it here (and not in swarming.py) since user.can_update_build_async() replacement will need to check this experiment too. We\u0027ll use builder accounts to call UpdateBuild in realms mode.",
+      "range": {
+        "startLine": 362,
+        "startChar": 6,
+        "endLine": 362,
+        "endChar": 17
+      },
+      "revId": "7dde26877e84cb58f27a68520043b131a7b820a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
