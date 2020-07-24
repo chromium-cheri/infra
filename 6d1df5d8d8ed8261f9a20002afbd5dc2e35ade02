@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3dde6e4_742930ec",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-24T06:52:50Z",
+      "side": 1,
+      "message": "is it used for list XXX?  can we add comment on this?",
+      "range": {
+        "startLine": 271,
+        "startChar": 5,
+        "endLine": 271,
+        "endChar": 58
+      },
+      "revId": "6d1df5d8d8ed8261f9a20002afbd5dc2e35ade02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
