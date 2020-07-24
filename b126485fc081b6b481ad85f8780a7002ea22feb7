@@ -22,6 +22,30 @@
       "revId": "b126485fc081b6b481ad85f8780a7002ea22feb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f31a515_822fba94",
+        "filename": "go/src/infra/tools/migrator/cmd/migrator/cmd_init.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-24T01:15:10Z",
+      "side": 1,
+      "message": "eep!",
+      "parentUuid": "f32b8b88_ec7607c4",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "b126485fc081b6b481ad85f8780a7002ea22feb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
