@@ -404,3 +404,33 @@ func validateUpdateMachine(ctx context.Context, machine *ufspb.Machine) error {
 	// check if resources does not exist
 	return ResourceExist(ctx, resourcesNotfound, &errorMsg)
 }
+
+// QueryMachineByPropertyName query the machine entity by property name
+func QueryMachineByPropertyName(ctx context.Context, propertyMap map[string]string, keysOnly bool) ([]*ufspb.Machine, error) {
+	machines := make([]*ufspb.Machine, 0, 0)
+	var pName string
+	for propertyName, id := range propertyMap {
+		switch strings.ToLower(propertyName) {
+		case "kvm":
+		case "rpm":
+		case "drac":
+		case "rack":
+		case "datacenter":
+			pName = strings.ToLower(propertyName) + "_id"
+		case "nic":
+			pName = "nic_ids"
+		case "chromeplatform":
+			pName = "chrome_platform_id"
+		case "switch":
+			pName = "switch_ids"
+		default:
+			return nil, status.Errorf(codes.InvalidArgument, "Invalid property name - properties for machine are kvm/rpm/nic/drac/chromeplatform/rack/datacenter/switch")
+		}
+		res, err := registration.QueryMachineByPropertyName(ctx, pName, id, keysOnly)
+		if err != nil {
+			return nil, errors.Annotate(err, "failed to query machine by property name %s %s", propertyName, id).Err()
+		}
+		machines = append(machines, res...)
+	}
+	return machines, nil
+}
