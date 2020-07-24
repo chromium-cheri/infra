@@ -1265,6 +1265,8 @@
       "pkg-register",
       "[CACHE]/3pp_cipd/3pp/pkg/tool/linux-amd64/40-chars-fake-of-the-package-instance_id",
       "-tag",
+      "3pp_version:deadbeef",
+      "-tag",
       "version:1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
@@ -1867,6 +1869,8 @@
       "[CACHE]/3pp_cipd/3pp/pkg/tool/linux-amd64/40-chars-fake-of-the-package-instance_id",
       "-ref",
       "latest",
+      "-tag",
+      "3pp_version:deadbeef",
       "-tag",
       "version:v1.4.1",
       "-json-output",
