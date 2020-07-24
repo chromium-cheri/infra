@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "1813404c_6c47a7ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-07-24T17:17:10Z",
+      "side": 1,
+      "message": "What is the difference? I most followed the code from skylab command[1]. \n\n[1] https://cs.chromium.org/chromium/infra/go/src/infra/cmd/skylab/internal/cmd/inventory/dut-info.go",
+      "parentUuid": "21f64a02_7926a104",
+      "revId": "9cd8088ebac1dc3de1ac15bf8d8e71b8400b6921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0d050f1_9f46d821",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/test_runner.go",
         "patchSetId": 7
