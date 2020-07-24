@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cb3ac92_24413071",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-24T05:56:13Z",
+      "side": 1,
+      "message": "LGTM to the CTP-specific pieces (% comments).\n+ Eshwar (or Xixuan) to verify that inventory V2 is used correctly",
+      "revId": "9cd8088ebac1dc3de1ac15bf8d8e71b8400b6921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0d050f1_9f46d821",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/test_runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-24T05:56:13Z",
+      "side": 1,
+      "message": "nit: Is this what gofmt wants? Seems a little odd.",
+      "range": {
+        "startLine": 174,
+        "startChar": 10,
+        "endLine": 174,
+        "endChar": 27
+      },
+      "revId": "9cd8088ebac1dc3de1ac15bf8d8e71b8400b6921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1d56cb6_8392b6bc",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/inventory/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-24T05:56:13Z",
+      "side": 1,
+      "message": "To easier identify where each level of the error message is coming from, our convention is to have the same(ish) annotation for all errors coming from a function.\nFor this raw error, this could be something like\n\"get dutinfo for %s: %s\"",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 56
+      },
+      "revId": "9cd8088ebac1dc3de1ac15bf8d8e71b8400b6921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b349c27_df394603",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/inventory/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-24T05:56:13Z",
+      "side": 1,
+      "message": "Though less likely, this could also be due to len(rsp.Data) \u003e 1 in which case the error message would be totally wrong and can lead to major debugging confusion. I would treat the two cases separately.",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "9cd8088ebac1dc3de1ac15bf8d8e71b8400b6921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9afaf218_f51356f3",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/inventory/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-24T05:56:13Z",
+      "side": 1,
+      "message": "(continued)\nFor this error it would be \"get dut info for %s: empty info\".",
+      "revId": "9cd8088ebac1dc3de1ac15bf8d8e71b8400b6921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36a84a80_4238fcdc",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-24T05:56:13Z",
+      "side": 1,
+      "message": "This is making assumption about the host name that other parts of the code base don\u0027t. Even if the character assumption holds for the for current host names but may break in the future. I would just follow what is done in other places (e.g. https://source.chromium.org/chromiumos/chromiumos/codesearch/+/master:infra/recipes/recipes/test_platform/test_runner.py;l\u003d268;drc\u003d7efdad6d20b0d6150941a1faf101cd3df88fe4a1):\n1. Check that the bot starts with \"crossk-\"\n2. Remove the initial \"crossk-\"",
+      "range": {
+        "startLine": 230,
+        "startChar": 1,
+        "endLine": 230,
+        "endChar": 50
+      },
+      "revId": "9cd8088ebac1dc3de1ac15bf8d8e71b8400b6921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37f23f23_ea387edf",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-24T05:56:13Z",
+      "side": 1,
+      "message": "The current test does not exercise the code that parses the bot name which is potentially error prone.\n\nIt would help to make this a \"real fake\" of the inventory service by making its return a function of the input.\n\nE.g. \n\ntype fakeInvClient struct {\n  hostToModel map[string]string\n}\n\nfunc newFakeInventoryClient() inventory.Client {\n  return \u0026fakeInvClient{\n    hostToModel: make(map[string]string)\n  }\n}\n\nfunc (f *fakeInvClient) setModel(host string, model string) inventory.Client {\n  f.hostToModel[host]\u003dmodel\n}\n\nIn this set up setModel would be called from the test itself making it very explicit where \"fake-model\" came from.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "9cd8088ebac1dc3de1ac15bf8d8e71b8400b6921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1bb9988_97be0704",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-24T05:56:13Z",
+      "side": 1,
+      "message": "Why do we want the fake method to take in an http.Client?",
+      "range": {
+        "startLine": 41,
+        "startChar": 28,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "9cd8088ebac1dc3de1ac15bf8d8e71b8400b6921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
