@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5b4363e_cd7eff52",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-24T19:12:38Z",
+      "side": 1,
+      "message": "Cont\u0027d comment thread here: https://chromium-review.googlesource.com/c/infra/infra/+/2306738/3/recipes/recipe_modules/support_3pp/source.py#241\n\n\n\u003e  If cipd.describe fails (when we are building a new version), I am catching it here, and setting step status to SUCCESS, as it does not say if anything\u0027s wrong. It just means, we are building a new package.\n\nThis is fine. I\u0027m actually talking about the `Verify External Hash` Step. Currently, when you figure out that the existing external hash value doesn\u0027t match the one you parse from git ls-remote, you only set the status of `Verify External Hash` Step to FAILURE. However, it is not enough because setting the presentation status doesn\u0027t mean stop the recipe execution. Recipe will continue to do the checkout, build and upload. I assume you do want to abort the recipe execution at this stage to prevent new version to be built when external hash moves. So that\u0027s why I think you should explicitly raise an exception here to stop the recipe.",
+      "range": {
+        "startLine": 255,
+        "startChar": 8,
+        "endLine": 255,
+        "endChar": 49
+      },
+      "revId": "655dc65b71c5b1e150f5e9d916854bececc4ff66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
