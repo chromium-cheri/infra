@@ -16,6 +16,253 @@
       "revId": "3d890ce07e235b95b4effbd74a828bf58689fa6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cbe7d468_e1e6a815",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-24T04:34:40Z",
+      "side": 1,
+      "message": "Good job! nit: I think you can move the functionality of adding infra_3pp hash to output package tag to a separate CL so that the commit message will clearly defined what has been changed. It is also recommended to send small CLs for faster iteration. See go/small-cls .",
+      "revId": "3d890ce07e235b95b4effbd74a828bf58689fa6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "740dbbc2_07fb57da",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-24T04:34:40Z",
+      "side": 1,
+      "message": "Change to \u0027str|None\u0027. Same for L518.\n\nIf git rev-parse command is failing, this arg will be None.",
+      "range": {
+        "startLine": 589,
+        "startChar": 27,
+        "endLine": 589,
+        "endChar": 30
+      },
+      "revId": "3d890ce07e235b95b4effbd74a828bf58689fa6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eaf63b6_5b57769f",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-24T04:34:40Z",
+      "side": 1,
+      "message": "nit: unnecessary parentheses",
+      "range": {
+        "startLine": 155,
+        "startChar": 19,
+        "endLine": 155,
+        "endChar": 20
+      },
+      "revId": "3d890ce07e235b95b4effbd74a828bf58689fa6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d102e257_12a66208",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-24T04:34:40Z",
+      "side": 1,
+      "message": "nit: I would move these inside `_get_git_sha` then since these variables are only needed to find git sha.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 69
+      },
+      "revId": "3d890ce07e235b95b4effbd74a828bf58689fa6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "508cd013_7926b57a",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-24T04:34:40Z",
+      "side": 1,
+      "message": "nit: unnecessary parentheses",
+      "range": {
+        "startLine": 236,
+        "startChar": 52,
+        "endLine": 236,
+        "endChar": 53
+      },
+      "revId": "3d890ce07e235b95b4effbd74a828bf58689fa6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d283aa8_0eb76c6e",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-24T04:34:40Z",
+      "side": 1,
+      "message": "nit: This is not needed. Python will anyway concatenate the string as they are inside parentheses.",
+      "range": {
+        "startLine": 255,
+        "startChar": 78,
+        "endLine": 255,
+        "endChar": 80
+      },
+      "revId": "3d890ce07e235b95b4effbd74a828bf58689fa6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3122aab9_00bce546",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-24T04:34:40Z",
+      "side": 1,
+      "message": "nit: space after %",
+      "range": {
+        "startLine": 383,
+        "startChar": 24,
+        "endLine": 383,
+        "endChar": 25
+      },
+      "revId": "3d890ce07e235b95b4effbd74a828bf58689fa6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c20f53a_089453a0",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-24T04:34:40Z",
+      "side": 1,
+      "message": "It should be \u0027version:%s\u0027 % version here. Otherwise, I think you will always attempt to upload a new package.",
+      "range": {
+        "startLine": 386,
+        "startChar": 32,
+        "endLine": 386,
+        "endChar": 39
+      },
+      "revId": "3d890ce07e235b95b4effbd74a828bf58689fa6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "494cde13_2e63a2c8",
+        "filename": "recipes/recipes/3pp.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-24T04:34:40Z",
+      "side": 1,
+      "message": "This is contradicting with the try..except block since the step will never fail if this kwarg is set to false. I think you can remove this kwarg.",
+      "range": {
+        "startLine": 131,
+        "startChar": 27,
+        "endLine": 131,
+        "endChar": 47
+      },
+      "revId": "3d890ce07e235b95b4effbd74a828bf58689fa6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1222ecad_afa13b10",
+        "filename": "recipes/recipes/3pp.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-24T04:34:40Z",
+      "side": 1,
+      "message": "Remove? This is not a valid character set for git hash.",
+      "range": {
+        "startLine": 137,
+        "startChar": 30,
+        "endLine": 137,
+        "endChar": 33
+      },
+      "revId": "3d890ce07e235b95b4effbd74a828bf58689fa6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f9afdce_637ea5f2",
+        "filename": "recipes/recipes/3pp.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-07-24T04:34:40Z",
+      "side": 1,
+      "message": "I don\u0027t think OSError will be raised. If step is failing, only `StepFailure` or `InfraFailure` (which is a subclass of `StepFailure` as well) will be raised.",
+      "range": {
+        "startLine": 143,
+        "startChar": 36,
+        "endLine": 143,
+        "endChar": 43
+      },
+      "revId": "3d890ce07e235b95b4effbd74a828bf58689fa6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
