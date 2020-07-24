@@ -121,6 +121,24 @@
       "revId": "260b907f0579da637c9243ad197c53bb640a44ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "189fea23_6119ecbf",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/chromeos/lab/servo.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2020-07-24T17:21:45Z",
+      "side": 1,
+      "message": "Let\u0027s make regular setup as default then, given that:\n1. if a DUT have servo we expected it choice one of valid \"servo setup\".\n2. I expect regular setup cover \u003e 95% of DUTs.",
+      "parentUuid": "44545579_2efc2017",
+      "revId": "260b907f0579da637c9243ad197c53bb640a44ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
