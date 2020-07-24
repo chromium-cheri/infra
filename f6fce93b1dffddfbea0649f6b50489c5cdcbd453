@@ -34,6 +34,24 @@
       "revId": "f6fce93b1dffddfbea0649f6b50489c5cdcbd453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f2dde2a_ff94b494",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/chromeos/lab/servo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2020-07-24T02:35:43Z",
+      "side": 1,
+      "message": "I see, then I think we probably want rename this field to something like servo_setup? and example value can be \u0027REGULAR\u0027 or \u0027DUAL_V4\u0027. And probably enum instead of string to prevent potential human error(typo)?",
+      "parentUuid": "51ace542_caec7178",
+      "revId": "f6fce93b1dffddfbea0649f6b50489c5cdcbd453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
