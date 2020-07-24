@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "ff93dbd2_dc84a410",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/chromeos/lab/servo.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-07-24T16:54:04Z",
+      "side": 1,
+      "message": "My opinion is that since the old change was merged, we should follow the procedure for removing a field.",
+      "parentUuid": "5db7a39d_7a65b64b",
+      "revId": "260b907f0579da637c9243ad197c53bb640a44ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ae853bb_e1fbe081",
         "filename": "go/src/infra/unifiedfleet/api/v1/proto/chromeos/lab/servo.proto",
         "patchSetId": 2
@@ -82,6 +100,24 @@
       "writtenOn": "2020-07-24T03:09:00Z",
       "side": 1,
       "message": "Do we need to use Regular as default? Otherwise does that means we need to back fill?",
+      "revId": "260b907f0579da637c9243ad197c53bb640a44ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44545579_2efc2017",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/chromeos/lab/servo.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-07-24T16:54:04Z",
+      "side": 1,
+      "message": "In general, I would prefer it if things are invalid by default, but I don\u0027t know what the cost is for backfilling the inventory.\n\nRegular servos seem much more common than dual_v4 servos, so I think this is okay.",
+      "parentUuid": "4ae853bb_e1fbe081",
       "revId": "260b907f0579da637c9243ad197c53bb640a44ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
