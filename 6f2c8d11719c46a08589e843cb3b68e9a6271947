@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a366f0ff_76530daf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-24T19:00:05Z",
+      "side": 1,
+      "message": "It\u0027s alright. Thank you",
+      "parentUuid": "a76a3c40_2ff6b9c4",
+      "revId": "6f2c8d11719c46a08589e843cb3b68e9a6271947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "942cd4f1_4bfd422c",
         "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "429450b7_8fedca2e",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-24T19:00:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "942cd4f1_4bfd422c",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 6
+      },
+      "revId": "6f2c8d11719c46a08589e843cb3b68e9a6271947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "359bfdd9_99a93b20",
         "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2020-07-24T06:50:00Z",
       "side": 1,
       "message": "not used",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 1
+      },
+      "revId": "6f2c8d11719c46a08589e843cb3b68e9a6271947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "714f2203_6a9b5fd3",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-24T19:00:05Z",
+      "side": 1,
+      "message": "To be used in the cron job. The job compares each asset data to the ones that are already in UFS to determine if anything was updated. This way if we need to correct some data in UFS because it was updated in IV2 [Which seems to be happening quite often] it is automatically replicated in UFS. To be used until UFS becomes the source of truth. This would also help us to smoothly switch over to UFS being source of truth.",
+      "parentUuid": "359bfdd9_99a93b20",
       "range": {
         "startLine": 96,
         "startChar": 0,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "b47fa20c_e49096b3",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-24T19:00:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdf41035_f11b8d0a",
+      "range": {
+        "startLine": 133,
+        "startChar": 39,
+        "endLine": 136,
+        "endChar": 21
+      },
+      "revId": "6f2c8d11719c46a08589e843cb3b68e9a6271947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4d51909_aaaf2d19",
         "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
         "patchSetId": 2
@@ -99,6 +189,30 @@
       "writtenOn": "2020-07-24T06:50:00Z",
       "side": 1,
       "message": "can we add it now \u0026 add it to go/src/infra/unifiedfleet/app/util/ to make it sharable?",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 59
+      },
+      "revId": "6f2c8d11719c46a08589e843cb3b68e9a6271947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dbba397_c899c259",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-24T19:00:05Z",
+      "side": 1,
+      "message": "Should I move all the functions to util?. I\u0027d prefer all of them here because  most of them have to do with IV2 data and structures, which will probably not be used anywhere else in the UFS. And this makes the cleanup easier once we declare UFS to be source of truth",
+      "parentUuid": "a4d51909_aaaf2d19",
       "range": {
         "startLine": 141,
         "startChar": 1,
