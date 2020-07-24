@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c67d73f_5e4da4dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-24T21:44:14Z",
+      "side": 1,
+      "message": "This CL cannot be merged until the Redis-server issues on staging and prod are resolved.\n\nUploaded for convenience of cherry-picking and keeping CLs organized and consistent. ",
+      "revId": "88db93e716b64bc6a6028dac74b43dc479947532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
