@@ -69,6 +69,24 @@
       "revId": "0a7bc5bb0d4c58eeb88f6aeb92696908bbe38142",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dacd89a7_48ec77c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-24T22:00:29Z",
+      "side": 1,
+      "message": "It seems to work fine when I try it on the bots:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2318367",
+      "parentUuid": "faa920aa_159a3b0a",
+      "revId": "0a7bc5bb0d4c58eeb88f6aeb92696908bbe38142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
