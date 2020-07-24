@@ -59,6 +59,29 @@
     },
     {
       "key": {
+        "uuid": "d410f470_852b3234",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-07-24T05:00:51Z",
+      "side": 1,
+      "message": "Was worried about this but apparently Git has committed that this output is stable so this seems fine.",
+      "range": {
+        "startLine": 40,
+        "startChar": 46,
+        "endLine": 40,
+        "endChar": 55
+      },
+      "revId": "3d890ce07e235b95b4effbd74a828bf58689fa6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eaf63b6_5b57769f",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 5
@@ -144,6 +167,52 @@
         "startChar": 78,
         "endLine": 255,
         "endChar": 80
+      },
+      "revId": "3d890ce07e235b95b4effbd74a828bf58689fa6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2af3da8c_d07fda49",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-07-24T05:00:51Z",
+      "side": 1,
+      "message": "nit: Git is transitioning to SHA2 so don\u0027t leave this here lest it confuse someone in the future.",
+      "range": {
+        "startLine": 289,
+        "startChar": 70,
+        "endLine": 289,
+        "endChar": 74
+      },
+      "revId": "3d890ce07e235b95b4effbd74a828bf58689fa6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ad03f01_048defaf",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-07-24T05:00:51Z",
+      "side": 1,
+      "message": "This will be long-running so we probably need a UI step for this so users know why minutes were added to the recipe execution.",
+      "range": {
+        "startLine": 307,
+        "startChar": 2,
+        "endLine": 307,
+        "endChar": 16
       },
       "revId": "3d890ce07e235b95b4effbd74a828bf58689fa6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
