@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cda2c9f3_de8dbe58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2020-07-24T03:09:00Z",
+      "side": 1,
+      "message": "logic seems good to me % comments, and I\u0027d like xixuan to review this as well.",
+      "revId": "260b907f0579da637c9243ad197c53bb640a44ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d003e9dd_213208d0",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/chromeos/lab/servo.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2020-07-24T03:09:00Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this is needed as we don\u0027t have any DUT with this field yet?(inventory not deployed and also not backfilled from autotest) I\u0027ll let you guys decide that as I\u0027m a proto newbie.",
+      "revId": "260b907f0579da637c9243ad197c53bb640a44ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ae853bb_e1fbe081",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/chromeos/lab/servo.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2020-07-24T03:09:00Z",
+      "side": 1,
+      "message": "Do we need to use Regular as default? Otherwise does that means we need to back fill?",
+      "revId": "260b907f0579da637c9243ad197c53bb640a44ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
