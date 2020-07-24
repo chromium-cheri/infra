@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1bbabef_8e2a4810",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-24T21:54:24Z",
+      "side": 1,
+      "message": "i",
+      "range": {
+        "startLine": 10,
+        "startChar": 15,
+        "endLine": 10,
+        "endChar": 17
+      },
+      "revId": "1fcd12876bbb0f763d8e2f8d059762993f40d082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db105b1b_d537c028",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-24T21:54:24Z",
+      "side": 1,
+      "message": "This is a bit hard to parse for me.\nMaybe something like\n\n  url :\u003d fmt.Sprintf(\"https://%s/%s/+/%s...%s\", c1.Host, c1.Repository, c1.Sha1, c2.Sha1)\n  return url, nil",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 10
+      },
+      "revId": "1fcd12876bbb0f763d8e2f8d059762993f40d082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
