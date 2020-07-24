@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a15c76ea_3b3e340e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-24T22:14:41Z",
+      "side": 1,
+      "message": "Update for reviewers from conversations kweng@ and I had over GVC and chat: \n\n- kweng@ implemented a working implementation of this functionality as well: https://chromium-review.googlesource.com/c/infra/infra/+/2317095 - It\u0027s easier to read though requires a few more iterations over the query string. \n- I updated the version of the code in this CL to partially handle the edge case with ORs. However, the code becomes even less readable after this update. So for the sake of maintainability, I\u0027m thinking we should drop the solution in PatchSets 2-4. \n- I\u0027m going to try updating this CL with a new PatchSet that tries implementing recursive descent, but generates an AST instead of trying to run operations at the same time as parsing. My hope is that this approach will ultimately end up more readable because the data structures/division of labor will be clearer, but we can see once it\u0027s implemented. \n- If we don\u0027t like the AST-based approach, my proposal is that we go with kweng@\u0027s implementation instead, as a more readable alternative. ",
+      "revId": "cd117ab371bb396774733b1b148125a09b315476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
