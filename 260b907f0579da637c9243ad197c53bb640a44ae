@@ -139,6 +139,24 @@
       "revId": "260b907f0579da637c9243ad197c53bb640a44ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "496f6365_72868500",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/chromeos/lab/servo.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-07-24T17:23:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "189fea23_6119ecbf",
+      "revId": "260b907f0579da637c9243ad197c53bb640a44ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
