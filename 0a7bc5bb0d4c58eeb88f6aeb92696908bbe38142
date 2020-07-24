@@ -33,6 +33,24 @@
       "revId": "0a7bc5bb0d4c58eeb88f6aeb92696908bbe38142",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe1290df_9b0f2f62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-24T21:31:50Z",
+      "side": 1,
+      "message": "On this line: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/framework/test/profiler_test.py;drc\u003d6b3d13f78c97682cb828e07362a1e0ecd4e98bc4;l\u003d101?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n\nAssertionError: False is not True.\n\nI am not sure why removing the \u0027extra_perms_are_sorted\u0027 from project_pb2.py causes that to happen. I would be interested if you find out!",
+      "parentUuid": "b2c5cc08_d813f394",
+      "revId": "0a7bc5bb0d4c58eeb88f6aeb92696908bbe38142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
