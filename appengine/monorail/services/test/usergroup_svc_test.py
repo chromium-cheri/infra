@@ -9,12 +9,11 @@ from __future__ import division
 from __future__ import absolute_import
 
 import collections
+import fakeredis
 import mock
 import unittest
 
 import mox
-
-from google.appengine.ext import testbed
 
 from framework import exceptions
 from framework import permissions
@@ -25,8 +24,9 @@ from services import usergroup_svc
 from testing import fake
 
 
-def MakeUserGroupService(cache_manager, my_mox):
-  usergroup_service = usergroup_svc.UserGroupService(cache_manager)
+def MakeUserGroupService(cache_manager, my_mox, redis_client):
+  usergroup_service = usergroup_svc.UserGroupService(
+      cache_manager, redis_client=redis_client)
   usergroup_service.usergroup_tbl = my_mox.CreateMock(sql.SQLTableManager)
   usergroup_service.usergroupsettings_tbl = my_mox.CreateMock(
       sql.SQLTableManager)
@@ -40,7 +40,9 @@ class MembershipTwoLevelCacheTest(unittest.TestCase):
   def setUp(self):
     self.mox = mox.Mox()
     self.cache_manager = fake.CacheManager()
-    self.usergroup_service = MakeUserGroupService(self.cache_manager, self.mox)
+    self.redis_client = fakeredis.FakeRedis()
+    self.usergroup_service = MakeUserGroupService(
+        self.cache_manager, self.mox, self.redis_client)
 
   def testDeserializeMemberships(self):
     memberships_rows = [(111, 777), (111, 888), (222, 888)]
@@ -54,21 +56,19 @@ class MembershipTwoLevelCacheTest(unittest.TestCase):
 class UserGroupServiceTest(unittest.TestCase):
 
   def setUp(self):
-    self.testbed = testbed.Testbed()
-    self.testbed.activate()
-    self.testbed.init_memcache_stub()
-
     self.mox = mox.Mox()
     self.cnxn = 'fake connection'
     self.cache_manager = fake.CacheManager()
-    self.usergroup_service = MakeUserGroupService(self.cache_manager, self.mox)
+    self.redis_client = fakeredis.FakeRedis()
+    self.usergroup_service = MakeUserGroupService(
+        self.cache_manager, self.mox, self.redis_client)
     self.services = service_manager.Services(
         user=fake.UserService(),
         usergroup=self.usergroup_service,
         project=fake.ProjectService())
 
   def tearDown(self):
-    self.testbed.deactivate()
+    self.redis_client.flushall()
     self.mox.UnsetStubs()
     self.mox.ResetAll()
 
