@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3548502_c0f05d03",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-24T06:40:21Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me how this is used. Can you merge this CL to the one that actually using it?",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 26
+      },
+      "revId": "3ccd2e30a40cb6652eb50c5c716b5c2cd6c9ae27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
