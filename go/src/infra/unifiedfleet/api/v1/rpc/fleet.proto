@@ -748,6 +748,13 @@ message ListMachineLSEsRequest {
   // When paginating, all other parameters provided to `ListMachineLSEs` must match
   // the call that provided the page token.
   string page_token = 2;
+
+  // filter takes the filtering condition
+  string filter = 3;
+
+  // if this is true, only keys will be returned 
+  // else the entire object will be returned
+  bool keysOnly = 4;
 }
 
 message ListMachineLSEsResponse {

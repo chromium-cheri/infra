@@ -81,6 +81,11 @@ var (
 	HostResource    string = "Host" // This is similar to MachineLSE
 )
 
+// Filter names
+var (
+	MachineFilter string = "machine"
+)
+
 // Validate validates input requests of MachineRegistration.
 func (r *MachineRegistrationRequest) Validate() error {
 	if r.Machine == nil {

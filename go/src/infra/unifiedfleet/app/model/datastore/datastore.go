@@ -156,6 +156,28 @@ func ListQuery(ctx context.Context, entityKind string, pageSize int32, pageToken
 	return q, nil
 }
 
+// ListQueryWithFilter constructs a query to list entities with pagination
+func ListQueryWithFilter(ctx context.Context, entityKind string, pageSize int32, pageToken string, filterMap map[string][]interface{}) (q *datastore.Query, err error) {
+	var cursor datastore.Cursor
+	if pageToken != "" {
+		cursor, err = datastore.DecodeCursor(ctx, pageToken)
+		if err != nil {
+			logging.Errorf(ctx, "Failed to DecodeCursor from pageToken: %s", err)
+			return nil, status.Errorf(codes.InvalidArgument, "%s: %s", InvalidPageToken, err.Error())
+		}
+	}
+	q = datastore.NewQuery(entityKind).Limit(pageSize)
+	for field, values := range filterMap {
+		for _, id := range values {
+			q = q.Eq(field, id)
+		}
+	}
+	if cursor != nil {
+		q = q.Start(cursor)
+	}
+	return q, nil
+}
+
 // Delete deletes the entity from the datastore.
 func Delete(ctx context.Context, pm proto.Message, nf NewFunc) error {
 	entity, err := nf(ctx, pm)

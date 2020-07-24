@@ -100,6 +100,38 @@ func QueryMachineLSEByPropertyName(ctx context.Context, propertyName, id string,
 	return machineLSEs, nil
 }
 
+// QueryMachineLSE queries MachineLSE Entity in the datastore
+// If keysOnly is true, then only key field is populated in returned machinelses
+func QueryMachineLSE(ctx context.Context, propertyName, id string, keysOnly bool) ([]*fleet.MachineLSE, error) {
+	q := datastore.NewQuery(MachineLSEKind).KeysOnly(keysOnly).FirestoreMode(true)
+	var entities []*MachineLSEEntity
+	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
+		logging.Errorf(ctx, "Failed to query from datastore: %s", err)
+		return nil, status.Errorf(codes.Internal, fleetds.InternalError)
+	}
+	if len(entities) == 0 {
+		logging.Infof(ctx, "No machineLSEs found for the query: %s=%s", propertyName, id)
+		return nil, nil
+	}
+	machineLSEs := make([]*fleet.MachineLSE, 0, len(entities))
+	for _, entity := range entities {
+		if keysOnly {
+			machineLSE := &fleet.MachineLSE{
+				Name: entity.ID,
+			}
+			machineLSEs = append(machineLSEs, machineLSE)
+		} else {
+			pm, perr := entity.GetProto()
+			if perr != nil {
+				logging.Errorf(ctx, "Failed to unmarshal proto: %s", perr)
+				continue
+			}
+			machineLSEs = append(machineLSEs, pm.(*fleet.MachineLSE))
+		}
+	}
+	return machineLSEs, nil
+}
+
 // CreateMachineLSE creates a new machineLSE in datastore.
 func CreateMachineLSE(ctx context.Context, machineLSE *fleet.MachineLSE) (*fleet.MachineLSE, error) {
 	return putMachineLSE(ctx, machineLSE, false)
@@ -124,6 +156,39 @@ func GetMachineLSE(ctx context.Context, id string) (*fleet.MachineLSE, error) {
 // there are more results). pageSize must be positive.
 func ListMachineLSEs(ctx context.Context, pageSize int32, pageToken string) (res []*fleet.MachineLSE, nextPageToken string, err error) {
 	q, err := fleetds.ListQuery(ctx, MachineLSEKind, pageSize, pageToken)
+	if err != nil {
+		return nil, "", err
+	}
+	var nextCur datastore.Cursor
+	err = datastore.Run(ctx, q, func(ent *MachineLSEEntity, cb datastore.CursorCB) error {
+		pm, err := ent.GetProto()
+		if err != nil {
+			logging.Errorf(ctx, "Failed to UnMarshal: %s", err)
+			return nil
+		}
+		res = append(res, pm.(*fleet.MachineLSE))
+		if len(res) >= int(pageSize) {
+			if nextCur, err = cb(); err != nil {
+				return err
+			}
+			return datastore.Stop
+		}
+		return nil
+	})
+	if err != nil {
+		logging.Errorf(ctx, "Failed to List MachineLSEs %s", err)
+		return nil, "", status.Errorf(codes.Internal, fleetds.InternalError)
+	}
+	if nextCur != nil {
+		nextPageToken = nextCur.String()
+	}
+	return
+}
+
+// ListMachineLSEWithFilters lists the machines
+//func ListMachineLSEsWithFilter(ctx context.Context, pageSize int32, pageToken, field string, values ...interface{}) (res []*fleet.MachineLSE, nextPageToken string, err error) {
+func ListMachineLSEsWithFilter(ctx context.Context, pageSize int32, pageToken string, filterMap map[string][]interface{}) (res []*fleet.MachineLSE, nextPageToken string, err error) {
+	q, err := fleetds.ListQueryWithFilter(ctx, MachineLSEKind, pageSize, pageToken, filterMap)
 	if err != nil {
 		return nil, "", err
 	}

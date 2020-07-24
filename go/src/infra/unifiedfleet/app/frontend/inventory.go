@@ -83,7 +83,8 @@ func (fs *FleetServerImpl) ListMachineLSEs(ctx context.Context, req *api.ListMac
 		return nil, err
 	}
 	pageSize := util.GetPageSize(req.PageSize)
-	result, nextPageToken, err := controller.ListMachineLSEs(ctx, pageSize, req.PageToken)
+	//result, nextPageToken, err := controller.ListMachineLSEs(ctx, pageSize, req.PageToken)
+	result, nextPageToken, err := controller.ListMachineLSEsWithFilter(ctx, pageSize, req.PageToken, req.Filter)
 	if err != nil {
 		return nil, err
 	}

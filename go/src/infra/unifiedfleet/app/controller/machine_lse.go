@@ -19,6 +19,7 @@ import (
 	invV2Api "infra/appengine/cros/lab_inventory/api/v1"
 	ufspb "infra/unifiedfleet/api/v1/proto"
 	chromeosLab "infra/unifiedfleet/api/v1/proto/chromeos/lab"
+	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	"infra/unifiedfleet/app/model/configuration"
 	ufsds "infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/inventory"
@@ -146,6 +147,78 @@ func GetMachineLSE(ctx context.Context, id string) (*ufspb.MachineLSE, error) {
 // ListMachineLSEs lists the machinelses
 func ListMachineLSEs(ctx context.Context, pageSize int32, pageToken string) ([]*ufspb.MachineLSE, string, error) {
 	return inventory.ListMachineLSEs(ctx, pageSize, pageToken)
+}
+
+// ListMachineLSEsWithFilters lists the machinelses
+func ListMachineLSEsWithFilter(ctx context.Context, pageSize int32, pageToken, filter string) ([]*ufspb.MachineLSE, string, error) {
+	var filterMap map[string][]interface{}
+	var err error
+	if filter != "" {
+		filterMap, err = getFilterMap(filter, getMachineLSEIndexedFieldName)
+		if err != nil {
+			return nil, "", errors.Annotate(err, "Failed to read filter for listing Hosts").Err()
+		}
+	}
+	/*m := make(map[string][]interface{})
+	if filter != "" {
+		conditions := strings.Split(filter, "&")
+		if len(conditions) == 0 {
+			return nil, "", status.Errorf(codes.InvalidArgument, "Invalid filter format- Filter Egs: \"machine=cx-1,cx-2 & machinelseprototype=mx-1\"")
+		}
+		for _, condition := range conditions {
+			keyValue := strings.Split(condition, "=")
+			if len(s) < 2 {
+				return nil, "", status.Errorf(codes.InvalidArgument, "Invalid filter name format %s - Filter Egs: \"machine=1,2,3\"", condition)
+			}
+			field := getFieldName(keyValue[0])
+			field := strings.ToLower(keyValue[0])
+			switch field {
+			case "switch":
+			case "rpm":
+			case "vlan":
+			case "servo":
+			case "datacenter":
+			case "rack":
+				field = field + "_id"
+			case ufsAPI.MachineFilter:
+				field = field + "_ids"
+			case "machinelseprototype":
+				field = "machinelse_prototype_id"
+			default:
+				return nil, "", status.Errorf(codes.InvalidArgument, "Invalid filter name %s - filter name for host are machine/machinelseprototype/rpm/vlan/servo/datacenter/rack/switch", field)
+			}
+			s = strings.Split(keyValue[1], ",")
+			if len(s) == 0 {
+				return nil, "", status.Errorf(codes.InvalidArgument, "Invalid filter value format %s- Filter Egs: \"machine=1,2,3\"", keyValue[1])
+			}
+			values := make([]interface{}, len(s))
+			for i, v := range s {
+				values[i] = v
+			}
+			m[field] = values
+		}
+	}*/
+	return inventory.ListMachineLSEsWithFilter(ctx, pageSize, pageToken, filterMap)
+}
+
+func getMachineLSEIndexedFieldName(input string) (string, error) {
+	input = strings.TrimSpace(input)
+	switch strings.ToLower(input) {
+	case "switch",
+		"rpm",
+		"vlan",
+		"servo",
+		"datacenter",
+		"rack":
+		return input + "_id", nil
+	case ufsAPI.MachineFilter:
+		return input + "_ids", nil
+	case "machinelseprototype":
+		return "machinelse_prototype_id", nil
+	default:
+		return "", status.Errorf(codes.InvalidArgument, "Invalid filter name %s - filter name for host are machine/machinelseprototype/rpm/vlan/servo/datacenter/rack/switch", input)
+	}
+	return "", status.Errorf(codes.InvalidArgument, "Invalid filter name %s - filter name for host are machine/machinelseprototype/rpm/vlan/servo/datacenter/rack/switch", input)
 }
 
 // DeleteMachineLSE deletes the machinelse in datastore
