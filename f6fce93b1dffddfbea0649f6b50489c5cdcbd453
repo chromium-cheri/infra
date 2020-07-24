@@ -52,6 +52,24 @@
       "revId": "f6fce93b1dffddfbea0649f6b50489c5cdcbd453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd4bcf2b_d3a45625",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/chromeos/lab/servo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-07-24T02:59:35Z",
+      "side": 1,
+      "message": "I agree. I made the change in a new CL here.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2317088",
+      "parentUuid": "8f2dde2a_ff94b494",
+      "revId": "f6fce93b1dffddfbea0649f6b50489c5cdcbd453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
