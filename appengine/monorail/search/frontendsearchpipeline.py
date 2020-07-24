@@ -1289,8 +1289,8 @@ def _QueryToSubqueries(query):
       stack.append(
           {
               'subqueries': _MultiplySubqueries(subqueries, or_fragments),
-              # Record whether the last string fragment ended in an OR or not, to
-              # handle the case when a OR is next to a prentheses group.
+              # Record whether the last string fragment ended in an OR or not,
+              # to handle the case when a OR is next to a prentheses group.
               'use_or': ends_with_or,
           })
 
