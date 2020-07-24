@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "694c55ae_030db648",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-24T17:20:31Z",
+      "side": 1,
+      "message": "We are trying to divorce our systems from Swarming labels and go directly to the source of truth directly, as the F20 scheduler will make Swarming labels other than host name obsolete.\n\n+Prathmesh to provide more context.",
+      "parentUuid": "1813404c_6c47a7ba",
+      "revId": "9cd8088ebac1dc3de1ac15bf8d8e71b8400b6921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0d050f1_9f46d821",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/test_runner.go",
         "patchSetId": 7
