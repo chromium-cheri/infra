@@ -267,6 +267,43 @@ service Fleet {
 
   // GetState retrieves the state of a resource.
   rpc GetState(GetStateRequest) returns (proto.StateRecord);
+
+  // QueryResourceByPropertyName queries a resource/entity
+  rpc QueryResourceByPropertyName(QueryResourceByPropertyNameRequest) returns (QueryResourceByPropertyNameResponse);
+}
+
+// QueryResourceByPropertyNameRequest contains the query parameters
+message QueryResourceByPropertyNameRequest {
+  // Resource or Entity that needs to be queried
+  string resource_name = 1;
+  // Property name and value pair
+  // Map is used to support composite index querying in the future.
+  map<string, string> propertyMap = 2;
+  // Specify if you only want keys in the response
+  // By default the entire object of the resource is returned
+  bool keysOnly = 3;
+}
+
+// QueryResourceByPropertyNameResponse contians the query response
+message QueryResourceByPropertyNameResponse {
+	oneof result {
+    MachineResult machineResult = 1;
+    MachineLSEResult machineLSEResult = 2;
+  }
+}
+
+// MachineResult wrapper for machines from the query
+// We cannot use repeated field inside oneof, so we are wrapping the
+// repeated field in this wrapper
+message MachineResult {
+  repeated proto.Machine machines = 1;
+}
+
+// MachineLSEResult wrapper for machineLSEs from the query
+// We cannot use repeated field inside oneof, so we are wrapping the
+// repeated field in this wrapper
+message MachineLSEResult {
+  repeated proto.MachineLSE machineLSEs = 1;
 }
 
 // Contains the required information for creating a ChromePlatform represented in

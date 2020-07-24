@@ -40,6 +40,7 @@ var (
 	ResourceFormat                string = "Invalid input - Entity Name pattern should be in a format of resource_names/XXX, resource_names includes machines/racks/vms/hosts/vlans."
 	EmptyMachineName              string = "Invalid input - Machine name cannot be empty."
 	EmptyRackName                 string = "Invalid input - Rack name cannot be empty."
+	ResourceName                  string = "Invalid input - Reosurce name can only be Machine/Nic/Drac/Host/Vm/Rack/KVM/RPM/Switch/Chromeplatform"
 )
 
 var (
@@ -73,6 +74,12 @@ var resourceRegexs = []*regexp.Regexp{
 	hostRegex,
 	vmRegex,
 }
+
+// Resource Names for querying
+var (
+	MachineResource string = "Machine"
+	HostResource    string = "Host" // This is similar to MachineLSE
+)
 
 // Validate validates input requests of MachineRegistration.
 func (r *MachineRegistrationRequest) Validate() error {
@@ -701,6 +708,17 @@ func (r *ListVlansRequest) Validate() error {
 // Validate validates input requests of DeleteVlan.
 func (r *DeleteVlanRequest) Validate() error {
 	return validateResourceName(vlanRegex, VlanNameFormat, r.Name)
+}
+
+// Validate validates input requests of QueryResourceByPropertyName.
+func (r *QueryResourceByPropertyNameRequest) Validate() error {
+	resourceName := r.GetResourceName()
+	switch resourceName {
+	case MachineResource:
+	case HostResource:
+		return nil
+	}
+	return status.Errorf(codes.InvalidArgument, ResourceName)
 }
 
 func validateResourceName(resourceRegex *regexp.Regexp, resourceNameFormat, name string) error {
