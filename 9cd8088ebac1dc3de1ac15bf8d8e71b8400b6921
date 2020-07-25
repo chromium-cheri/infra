@@ -148,6 +148,30 @@
     },
     {
       "key": {
+        "uuid": "15295910_f9a9c4ef",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/test_runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-07-25T00:17:30Z",
+      "side": 1,
+      "message": "Weird. I tried gofmt but seems it does not output any diff against this.\nManually bring it a new line.",
+      "parentUuid": "d0d050f1_9f46d821",
+      "range": {
+        "startLine": 174,
+        "startChar": 10,
+        "endLine": 174,
+        "endChar": 27
+      },
+      "revId": "9cd8088ebac1dc3de1ac15bf8d8e71b8400b6921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1d56cb6_8392b6bc",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/inventory/inventory.go",
         "patchSetId": 7
@@ -168,6 +192,30 @@
       "revId": "9cd8088ebac1dc3de1ac15bf8d8e71b8400b6921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf5c8658_5ae18345",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/inventory/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-07-25T00:17:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1d56cb6_8392b6bc",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 56
+      },
+      "revId": "9cd8088ebac1dc3de1ac15bf8d8e71b8400b6921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -194,6 +242,30 @@
     },
     {
       "key": {
+        "uuid": "afc62a98_48017f43",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/inventory/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-07-25T00:17:30Z",
+      "side": 1,
+      "message": "I copied the code from [1]. Leave a TODO here. Raise different error once I figure out in what case inventory service could respond multiple DUT data.\n[1] https://cs.chromium.org/chromium/infra/go/src/infra/cmd/skylab/internal/inventory/inventoryclient.go?g\u003d0\u0026l\u003d140",
+      "parentUuid": "4b349c27_df394603",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "9cd8088ebac1dc3de1ac15bf8d8e71b8400b6921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9afaf218_f51356f3",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/inventory/inventory.go",
         "patchSetId": 7
@@ -208,6 +280,24 @@
       "revId": "9cd8088ebac1dc3de1ac15bf8d8e71b8400b6921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dd62285_340a5929",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/inventory/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-07-25T00:17:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9afaf218_f51356f3",
+      "revId": "9cd8088ebac1dc3de1ac15bf8d8e71b8400b6921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -234,6 +324,30 @@
     },
     {
       "key": {
+        "uuid": "c4cb0c90_00b67384",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-07-25T00:17:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36a84a80_4238fcdc",
+      "range": {
+        "startLine": 230,
+        "startChar": 1,
+        "endLine": 230,
+        "endChar": 50
+      },
+      "revId": "9cd8088ebac1dc3de1ac15bf8d8e71b8400b6921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37f23f23_ea387edf",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run_test.go",
         "patchSetId": 7
@@ -257,6 +371,30 @@
     },
     {
       "key": {
+        "uuid": "00f0b71a_2d7b0793",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-07-25T00:17:30Z",
+      "side": 1,
+      "message": "Ack. But this will bring too many parameters. I add a wrapper struct to improve the readability.\n\n```\nfunc (f *fakeInvClient) setModel(host string, model string) inventory.Client {\n  f.hostToModel[host]\u003dmodel\n}\n```\nThis does not work because newFakeInventoryClient() returns an interface which does not have this private method.\nInstead, just feed the map hostToModel from newFakeInventoryClient().",
+      "parentUuid": "37f23f23_ea387edf",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "9cd8088ebac1dc3de1ac15bf8d8e71b8400b6921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1bb9988_97be0704",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run_test.go",
         "patchSetId": 7
@@ -277,6 +415,30 @@
       "revId": "9cd8088ebac1dc3de1ac15bf8d8e71b8400b6921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71a262ba_d4b8d94d",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-07-25T00:17:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1bb9988_97be0704",
+      "range": {
+        "startLine": 41,
+        "startChar": 28,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "9cd8088ebac1dc3de1ac15bf8d8e71b8400b6921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
