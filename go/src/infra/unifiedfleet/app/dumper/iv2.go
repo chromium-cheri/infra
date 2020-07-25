@@ -16,9 +16,72 @@ import (
 	iv2pr "infra/libs/fleet/protos"
 	iv2pr2 "infra/libs/fleet/protos/go"
 	ufspb "infra/unifiedfleet/api/v1/proto"
+	"infra/unifiedfleet/app/controller"
 )
 
 var macAddress = regexp.MustCompile(`^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$`)
+
+// SyncMachinesFromIV2 update machines table in UFS with data from IV2.
+//
+// Gathering data from Asset and AssetInfo entities in inventory DB to get
+// location and ChromeOSMachine data. Also uses assets_in_swarming BQ table
+// to estimate barcode_name.
+func SyncMachinesFromIV2(ctx context.Context) error {
+	logging.Infof(ctx, "SyncMachinesFromIV2")
+
+	//TODO(anushruth): Get the project name from config
+	client, err := datastore.NewClient(ctx, "cros-lab-inventory")
+	if err != nil {
+		return err
+	}
+	// BQ Client to get asset tag to hostname mapping
+	bqClient := ctx.Value(contextKey).(*bigquery.Client)
+
+	assets, err := GetAllAssets(ctx, client)
+	if err != nil {
+		return err
+	}
+	assetInfos, err := GetAllAssetInfo(ctx, client)
+	if err != nil {
+		return err
+	}
+	assetsToHostname, err := GetAssetToHostnameMap(ctx, bqClient)
+	if err != nil {
+		logging.Warningf(ctx, "Unable to get hostnames [%v], will"+
+			"continue sync ignoring hostnames", err)
+	}
+
+	for _, asset := range assets {
+		if assetInfos[asset.GetId()] != nil {
+			iv2Machine := GetMachineFromAssets(asset,
+				assetInfos[asset.GetId()], assetsToHostname[asset.GetId()])
+			ufsMachine, err := controller.GetMachine(ctx, asset.GetId())
+			if err == nil && assetsToHostname == nil && ufsMachine.Location != nil {
+				// If we failed to read from BQ ignore
+				// updating the hostname
+				iv2Machine.Location.BarcodeName = ufsMachine.Location.BarcodeName
+			}
+			if err != nil && strings.Contains(err.Error(), "Entity not found") &&
+				ufsMachine == nil {
+				// Machine doesn't exist, create a new one
+				logging.Debugf(ctx, "Adding %v [%v] to machines data",
+					iv2Machine.Name, iv2Machine.Location.BarcodeName)
+				controller.CreateMachine(ctx, iv2Machine)
+				continue
+			}
+			if err == nil && ufsMachine != nil && Compare(iv2Machine, ufsMachine) {
+				// Machine exists, but was updated in IV2
+				controller.UpdateMachine(ctx, iv2Machine)
+				continue
+			}
+			if err != nil {
+				logging.Warningf(ctx, "Error retriving machine: %v", err)
+			}
+		}
+	}
+
+	return nil
+}
 
 // GetAllAssets retrieves all the asset data from inventory-V2
 func GetAllAssets(ctx context.Context, client *datastore.Client) ([]*iv2pr.ChopsAsset, error) {
