@@ -62,6 +62,30 @@
       "revId": "845714ba7e5e2fee5de275f8413d601ef00e2e47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa206d9d_da308d58",
+        "filename": "recipes/recipes/3pp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-07-25T23:58:51Z",
+      "side": 1,
+      "message": "Thanks for the context. I was only including current revision of 3pp subdir passed into the 3pp recipe as input property (https://screenshot.googleplex.com/VKvtPN6KtsG).\n\nI have added other files to compute a combined hash, also thanks for the method name: `self_hash`, would not name it any other way.",
+      "parentUuid": "fe5f1815_f046f007",
+      "range": {
+        "startLine": 128,
+        "startChar": 45,
+        "endLine": 128,
+        "endChar": 46
+      },
+      "revId": "845714ba7e5e2fee5de275f8413d601ef00e2e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
