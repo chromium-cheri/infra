@@ -47,6 +47,29 @@ var (
 	invalidHostInMachineDBSourceStatus = status.New(codes.InvalidArgument, "Invalid argument - Host in MachineDB source is empty/invalid")
 )
 
+// Filter names for indexed properties in datastore for different entities
+var (
+	DatacenterFilterName       string = "datacenter"
+	RackFilterName             string = "rack"
+	MachineFilterName          string = "machine"
+	HostFilterName             string = "host"
+	NicFilterName              string = "nic"
+	DracFilterName             string = "drac"
+	KVMFilterName              string = "kvm"
+	RPMFilterName              string = "rpm"
+	SwitchFilterName           string = "switch"
+	ServoFilterName            string = "servo"
+	TagFilterName              string = "tag"
+	ChromeplatformFilterName   string = "chromeplatform"
+	MachinePrototypeFilterName string = "machineprototype"
+	RackPrototypeFilterName    string = "rackprototype"
+	VlanFilterName             string = "vlan"
+	ResourceFilterName         string = "resource"
+	IPV4FilterName             string = "ipv4"
+	IPV4StringFilterName       string = "ipv4str"
+	OccupiedFilterName         string = "occupied"
+)
+
 // IDRegex regular expression for checking resource Name/ID
 var IDRegex = regexp.MustCompile(`^[a-zA-Z0-9-)(,_:.]{3,63}$`)
 var chromePlatformRegex = regexp.MustCompile(`chromeplatforms\.*`)

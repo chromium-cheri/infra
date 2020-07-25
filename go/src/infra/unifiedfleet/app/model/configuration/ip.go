@@ -6,8 +6,6 @@ package configuration
 
 import (
 	"context"
-	fleet "infra/unifiedfleet/api/v1/proto"
-	fleetds "infra/unifiedfleet/app/model/datastore"
 	"strconv"
 
 	"github.com/golang/protobuf/proto"
@@ -16,6 +14,10 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+
+	fleet "infra/unifiedfleet/api/v1/proto"
+	ufsAPI "infra/unifiedfleet/api/v1/rpc"
+	fleetds "infra/unifiedfleet/app/model/datastore"
 )
 
 // IPKind is the datastore entity kind for IP record
@@ -111,8 +113,8 @@ func QueryIPByPropertyName(ctx context.Context, propertyMap map[string]string) (
 //
 // Does a query over ip entities. Returns up to pageSize entities, plus non-nil cursor (if
 // there are more results). pageSize must be positive.
-func ListIPs(ctx context.Context, pageSize int32, pageToken string) (res []*fleet.IP, nextPageToken string, err error) {
-	q, err := fleetds.ListQuery(ctx, IPKind, pageSize, pageToken)
+func ListIPs(ctx context.Context, pageSize int32, pageToken string, filterMap map[string][]interface{}, keysOnly bool) (res []*fleet.IP, nextPageToken string, err error) {
+	q, err := fleetds.ListQuery(ctx, IPKind, pageSize, pageToken, filterMap, keysOnly)
 	if err != nil {
 		return nil, "", err
 	}
@@ -160,4 +162,20 @@ func DeleteIPs(ctx context.Context, resourceNames []string) *fleetds.OpResults {
 		}
 	}
 	return fleetds.DeleteAll(ctx, protos, newIPEntity)
+}
+
+func getIPIndexedFieldName(input string) (string, error) {
+	input = strings.TrimSpace(input)
+	switch strings.ToLower(input) {
+	case ufsAPI.IPV4FilterName:
+		return "ipv4", nil
+	case ufsAPI.IPV4StringFilterName:
+		return "ipv4_str", nil
+	case ufsAPI.IPV4VlanFilterName:
+		return "vlan", nil
+	case ufsAPI.OccupiedFilterName:
+		return "occupied", nil
+	default:
+		return "", status.Errorf(codes.InvalidArgument, "Invalid field name %s - field name for IP are ipv4/ipv4str/vlan/occupied", input)
+	}
 }

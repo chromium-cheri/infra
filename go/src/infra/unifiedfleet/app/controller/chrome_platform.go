@@ -35,8 +35,16 @@ func GetChromePlatform(ctx context.Context, id string) (*fleet.ChromePlatform, e
 }
 
 // ListChromePlatforms lists the chromeplatforms
-func ListChromePlatforms(ctx context.Context, pageSize int32, pageToken string) ([]*fleet.ChromePlatform, string, error) {
-	return configuration.ListChromePlatforms(ctx, pageSize, pageToken)
+func ListChromePlatforms(ctx context.Context, pageSize int32, pageToken, filter string, keyOnly bool) ([]*fleet.ChromePlatform, string, error) {
+	var filterMap map[string][]interface{}
+	var err error
+	if filter != "" {
+		filterMap, err = getFilterMap(filter, configuration.GetChromePlatformIndexedFieldName)
+		if err != nil {
+			return nil, "", errors.Annotate(err, "Failed to read filter for listing chromeplatforms").Err()
+		}
+	}
+	return configuration.ListChromePlatforms(ctx, pageSize, pageToken, filterMap, keysOnly)
 }
 
 // DeleteChromePlatform deletes the chromeplatform in datastore

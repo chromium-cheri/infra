@@ -128,36 +128,30 @@ func TestListMachineLSEPrototypes(t *testing.T) {
 			machineLSEPrototypes = append(machineLSEPrototypes, resp)
 		}
 		Convey("List machineLSEPrototypes - page_token invalid", func() {
-			resp, nextPageToken, err := ListMachineLSEPrototypes(ctx, 5, "abc", "")
+			resp, nextPageToken, err := ListMachineLSEPrototypes(ctx, 5, "abc", nil, false)
 			So(resp, ShouldBeNil)
 			So(nextPageToken, ShouldBeEmpty)
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, InvalidPageToken)
 		})
 		Convey("List machineLSEPrototypes - Full listing with no pagination", func() {
-			resp, nextPageToken, err := ListMachineLSEPrototypes(ctx, 4, "", "")
+			resp, nextPageToken, err := ListMachineLSEPrototypes(ctx, 4, "", nil, false)
 			So(resp, ShouldNotBeNil)
 			So(nextPageToken, ShouldNotBeEmpty)
 			So(err, ShouldBeNil)
 			So(resp, ShouldResembleProto, machineLSEPrototypes)
 		})
 		Convey("List machineLSEPrototypes - listing with pagination", func() {
-			resp, nextPageToken, err := ListMachineLSEPrototypes(ctx, 3, "", "")
+			resp, nextPageToken, err := ListMachineLSEPrototypes(ctx, 3, "", nil, false)
 			So(resp, ShouldNotBeNil)
 			So(nextPageToken, ShouldNotBeEmpty)
 			So(err, ShouldBeNil)
 			So(resp, ShouldResembleProto, machineLSEPrototypes[:3])
 
-			resp, _, err = ListMachineLSEPrototypes(ctx, 2, nextPageToken, "")
+			resp, _, err = ListMachineLSEPrototypes(ctx, 2, nextPageToken, nil, false)
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
 			So(resp, ShouldResembleProto, machineLSEPrototypes[3:])
-		})
-		Convey("List machineLSEPrototypes - filter only browser lab prototypes", func() {
-			resp, _, err := ListMachineLSEPrototypes(ctx, 10, "", "lab:browser")
-			So(resp, ShouldNotBeNil)
-			So(err, ShouldBeNil)
-			So(resp, ShouldResembleProto, machineLSEPrototypes[:1])
 		})
 	})
 }

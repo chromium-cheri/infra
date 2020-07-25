@@ -28,7 +28,7 @@ func TestImportDHCPConfigs(t *testing.T) {
 			resp, err := ImportDHCPConfigs(ctx, dhcps)
 			So(err, ShouldBeNil)
 			So(resp.Passed(), ShouldHaveLength, len(dhcps))
-			getRes, _, err := ListDHCPConfigs(ctx, 100, "")
+			getRes, _, err := ListDHCPConfigs(ctx, 100, "", nil, false)
 			So(err, ShouldBeNil)
 			So(getRes, ShouldResembleProto, dhcps)
 		})

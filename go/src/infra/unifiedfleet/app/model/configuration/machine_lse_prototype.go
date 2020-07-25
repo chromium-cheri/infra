@@ -79,9 +79,9 @@ func GetMachineLSEPrototype(ctx context.Context, id string) (*fleet.MachineLSEPr
 //
 // Does a query over MachineLSEPrototype entities. Returns up to pageSize entities, plus non-nil cursor (if
 // there are more results). pageSize must be positive.
-func ListMachineLSEPrototypes(ctx context.Context, pageSize int32, pageToken, filter string) (res []*fleet.MachineLSEPrototype, nextPageToken string, err error) {
+func ListMachineLSEPrototypes(ctx context.Context, pageSize int32, pageToken, filter string, , filterMap map[string][]interface{}, keysOnly bool) (res []*fleet.MachineLSEPrototype, nextPageToken string, err error) {
 	// Passing -1 for query limit fetches all the entities from the datastore
-	q, err := fleetds.ListQuery(ctx, MachineLSEPrototypeKind, -1, pageToken)
+	q, err := fleetds.ListQuery(ctx, MachineLSEPrototypeKind, -1, pageToken, filterMap, keysOnly)
 	if err != nil {
 		return nil, "", err
 	}
@@ -141,4 +141,8 @@ func ImportMachineLSEPrototypes(ctx context.Context, lps []*fleet.MachineLSEProt
 		protos[i] = m
 	}
 	return fleetds.Insert(ctx, protos, newMachineLSEPrototypeEntity, true, true)
+}
+
+func getMachineLSEPrototypeIndexedFieldName(input string) (string, error) {
+	return "", status.Errorf(codes.InvalidArgument, "Invalid field - No indexes available for MachineLSEPrototype", input)
 }

@@ -89,8 +89,8 @@ func GetChromePlatform(ctx context.Context, id string) (*fleet.ChromePlatform, e
 // ListChromePlatforms lists the chromePlatforms
 // Does a query over ChromePlatform entities. Returns up to pageSize entities, plus non-nil cursor (if
 // there are more results). pageSize must be positive.
-func ListChromePlatforms(ctx context.Context, pageSize int32, pageToken string) (res []*fleet.ChromePlatform, nextPageToken string, err error) {
-	q, err := fleetds.ListQuery(ctx, ChromePlatformKind, pageSize, pageToken)
+func ListChromePlatforms(ctx context.Context, pageSize int32, pageToken string, filterMap map[string][]interface{}, keysOnly bool) (res []*fleet.ChromePlatform, nextPageToken string, err error) {
+	q, err := fleetds.ListQuery(ctx, ChromePlatformKind, pageSize, pageToken, filterMap, keysOnly)
 	if err != nil {
 		return nil, "", err
 	}
@@ -159,4 +159,8 @@ func putChromePlatform(ctx context.Context, chromePlatform *fleet.ChromePlatform
 		return pm.(*fleet.ChromePlatform), err
 	}
 	return nil, err
+}
+
+func getChromePlatformIndexedFieldName(input string) (string, error) {
+	return "", status.Errorf(codes.InvalidArgument, "Invalid field - No indexes available for ChromePlatform", input)
 }

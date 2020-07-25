@@ -115,7 +115,7 @@ func (fs *FleetServerImpl) ListChromePlatforms(ctx context.Context, req *api.Lis
 		return nil, err
 	}
 	pageSize := util.GetPageSize(req.PageSize)
-	result, nextPageToken, err := controller.ListChromePlatforms(ctx, pageSize, req.PageToken)
+	result, nextPageToken, err := controller.ListChromePlatforms(ctx, pageSize, req.PageToken, req.Filter, req.KeysOnly)
 	if err != nil {
 		return nil, err
 	}
@@ -279,7 +279,7 @@ func (fs *FleetServerImpl) ListMachineLSEPrototypes(ctx context.Context, req *ap
 		return nil, err
 	}
 	pageSize := util.GetPageSize(req.PageSize)
-	result, nextPageToken, err := controller.ListMachineLSEPrototypes(ctx, pageSize, req.PageToken, req.Filter)
+	result, nextPageToken, err := controller.ListMachineLSEPrototypes(ctx, pageSize, req.PageToken, req.Filter, req.KeysOnly)
 	if err != nil {
 		return nil, err
 	}
@@ -369,7 +369,7 @@ func (fs *FleetServerImpl) ListRackLSEPrototypes(ctx context.Context, req *api.L
 		return nil, err
 	}
 	pageSize := util.GetPageSize(req.PageSize)
-	result, nextPageToken, err := controller.ListRackLSEPrototypes(ctx, pageSize, req.PageToken, req.Filter)
+	result, nextPageToken, err := controller.ListRackLSEPrototypes(ctx, pageSize, req.PageToken, req.Filter, req.KeysOnly)
 	if err != nil {
 		return nil, err
 	}
@@ -459,7 +459,7 @@ func (fs *FleetServerImpl) ListVlans(ctx context.Context, req *api.ListVlansRequ
 		return nil, err
 	}
 	pageSize := util.GetPageSize(req.PageSize)
-	result, nextPageToken, err := controller.ListVlans(ctx, pageSize, req.PageToken)
+	result, nextPageToken, err := controller.ListVlans(ctx, pageSize, req.PageToken, req.Filter, req.KeysOnly)
 	if err != nil {
 		return nil, err
 	}

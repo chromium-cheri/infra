@@ -124,7 +124,7 @@ func TestListChromePlatforms(t *testing.T) {
 			chromePlatforms = append(chromePlatforms, resp)
 		}
 		Convey("List chromePlatforms - page_token invalid", func() {
-			resp, nextPageToken, err := ListChromePlatforms(ctx, 5, "abc")
+			resp, nextPageToken, err := ListChromePlatforms(ctx, 5, "abc", nil, false)
 			So(resp, ShouldBeNil)
 			So(nextPageToken, ShouldBeEmpty)
 			So(err, ShouldNotBeNil)
@@ -132,7 +132,7 @@ func TestListChromePlatforms(t *testing.T) {
 		})
 
 		Convey("List chromePlatforms - Full listing with no pagination", func() {
-			resp, nextPageToken, err := ListChromePlatforms(ctx, 4, "")
+			resp, nextPageToken, err := ListChromePlatforms(ctx, 4, "", nil, false)
 			So(resp, ShouldNotBeNil)
 			So(nextPageToken, ShouldNotBeEmpty)
 			So(err, ShouldBeNil)
@@ -140,13 +140,13 @@ func TestListChromePlatforms(t *testing.T) {
 		})
 
 		Convey("List chromePlatforms - listing with pagination", func() {
-			resp, nextPageToken, err := ListChromePlatforms(ctx, 3, "")
+			resp, nextPageToken, err := ListChromePlatforms(ctx, 3, "", nil, false)
 			So(resp, ShouldNotBeNil)
 			So(nextPageToken, ShouldNotBeEmpty)
 			So(err, ShouldBeNil)
 			So(resp, ShouldResembleProto, chromePlatforms[:3])
 
-			resp, _, err = ListChromePlatforms(ctx, 2, nextPageToken)
+			resp, _, err = ListChromePlatforms(ctx, 2, nextPageToken, nil, false)
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
 			So(resp, ShouldResembleProto, chromePlatforms[3:])

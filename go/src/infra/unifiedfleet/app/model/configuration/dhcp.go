@@ -6,8 +6,6 @@ package configuration
 
 import (
 	"context"
-	fleet "infra/unifiedfleet/api/v1/proto"
-	fleetds "infra/unifiedfleet/app/model/datastore"
 
 	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes"
@@ -16,6 +14,10 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+
+	fleet "infra/unifiedfleet/api/v1/proto"
+	ufsAPI "infra/unifiedfleet/api/v1/rpc"
+	fleetds "infra/unifiedfleet/app/model/datastore"
 )
 
 // DHCPKind is the datastore entity kind dhcp.
@@ -93,8 +95,8 @@ func QueryDHCPConfigByPropertyName(ctx context.Context, propertyName, id string)
 //
 // Does a query over dhcp config entities. Returns up to pageSize entities, plus non-nil cursor (if
 // there are more results). pageSize must be positive.
-func ListDHCPConfigs(ctx context.Context, pageSize int32, pageToken string) (res []*fleet.DHCPConfig, nextPageToken string, err error) {
-	q, err := fleetds.ListQuery(ctx, DHCPKind, pageSize, pageToken)
+func ListDHCPConfigs(ctx context.Context, pageSize int32, pageToken string, filterMap map[string][]interface{}, keysOnly bool) (res []*fleet.DHCPConfig, nextPageToken string, err error) {
+	q, err := fleetds.ListQuery(ctx, DHCPKind, pageSize, pageToken, filterMap, keysOnly)
 	if err != nil {
 		return nil, "", err
 	}
@@ -162,4 +164,14 @@ func DeleteDHCPs(ctx context.Context, resourceNames []string) *fleetds.OpResults
 		}
 	}
 	return fleetds.DeleteAll(ctx, protos, newDHCPEntity)
+}
+
+func getDHCPIndexedFieldName(input string) (string, error) {
+	input = strings.TrimSpace(input)
+	switch strings.ToLower(input) {
+	case ufsAPI.IPV4FilterName:
+		return "ipv4", nil
+	default:
+		return "", status.Errorf(codes.InvalidArgument, "Invalid field name %s - field name for DHCP are ipv4", input)
+	}
 }
