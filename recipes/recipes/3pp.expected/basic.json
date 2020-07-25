@@ -116,6 +116,23 @@
   },
   {
     "cmd": [
+      "git",
+      "rev-parse",
+      "HEAD:support_3pp"
+    ],
+    "cwd": "[CACHE]/builder/63dc52509fb3f064956e6d7c3a3446c6fe74309a",
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1"
+    },
+    "infra_step": true,
+    "name": "load packages from desired repos.read {'repo': 'https://example.repo', 'subdir': 'support_3pp'} revision",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@SET_BUILD_PROPERTY@{'repo': 'https://example.repo', 'subdir': 'support_3pp'} revision@\"abcdef0123456789abcdef0123456789abcdef01\"@@@"
+    ]
+  },
+  {
+    "cmd": [
       "vpython",
       "-u",
       "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",

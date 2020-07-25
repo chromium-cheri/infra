@@ -294,6 +294,9 @@ This module uses the following named caches:
   * `windows_sdk` - Cache for `depot_tools/windows_sdk`. Only on Windows.
 """
 
+import hashlib
+import logging
+import os
 import re
 
 from google.protobuf import json_format as jsonpb
@@ -506,20 +509,23 @@ class Support3ppApi(recipe_api.RecipeApi):
     self._resolved_packages[key] = ret
     return ret
 
-  def _build_resolved_spec(self, spec, version, force_build):
+  def _build_resolved_spec(self, spec, version,
+                           infra_3pp_revision,
+                           force_build):
     """Builds the resolved spec. All dependencies for this spec must already be
     built.
 
     Args:
       * spec (ResolvedSpec) - The spec to build.
       * version (str) - The symver of the package that we want to build.
+      * infra_3pp_revision (str) - infra/3pp git revision used.
       * force_build (bool) - If True, ignore remote server checks.
 
     Returns CIPDSpec for the built package.
     """
     return create.build_resolved_spec(
       self.m, self._resolve_for, self._built_packages, force_build,
-      spec, version)
+      spec, version, infra_3pp_revision)
 
   def load_packages_from_path(self, path):
     """Loads all package definitions from the given path.
@@ -571,7 +577,82 @@ class Support3ppApi(recipe_api.RecipeApi):
 
     return discovered
 
-  def ensure_uploaded(self, packages=(), platform='', force_build=False):
+  def get_directory_hash(self, directory):
+    """Computes and returns SHA hash of a directory contents by iterating over
+    with os.walk provided directory path.
+
+    Args:
+      * dir(str): directory for which hash is computed.
+
+    Returns:
+      Returns SHA hash of contents in the directory.
+    """
+    sha = hashlib.sha256()
+    try:
+      for root, _dir, files in os.walk(directory):
+        for f_name in files:
+          f_path = os.path.join(root, f_name)
+          try:
+            f = open(f_path, 'rb')
+          except IOError as e:  # pragma: no cover
+            # If cannot open file for some reason.
+            logging.warning('Cannot open %s because %s' % (f_path, e))
+            continue
+          while True:
+            f_stream = f.read(4096)
+            if not f_stream:
+              break
+            sha.update(hashlib.sha256(f_stream).hexdigest())
+          f.close()
+
+    except Exception:  # pragma: no cover
+      logging.warning('Could not get hash for support_3pp module.')
+      return
+
+    return sha.hexdigest()
+
+  def self_hash(self):
+    """Calculates SHA256 hash for support_3pp module and recipe.
+
+    This includes:
+      * The hash of this file (3pp.py)
+      * The hash of the support_3pp recipe module
+      * The hash of the dockerbuild script directory
+
+    Returns:
+      A list[str] of 3 hashes computed.
+    """
+    # Hash of support_3pp recipe module.
+    recipe_module_path = os.path.dirname(os.path.abspath(__file__))
+    module_hash = self.get_directory_hash(recipe_module_path)
+
+    # Hash of 3pp.py file.
+    recipe_hash = hashlib.sha256()
+    recipe_file_path = str(self.repo_resource('3pp.py'))
+    try:
+      f = open(recipe_file_path, 'rb')
+      # TODO(akashmukherjee): Add test coverage for this case.
+      while True:  # pragma: no cover
+        f_stream = f.read(4096)
+        if not f_stream:
+          break
+        recipe_hash.update(hashlib.sha256(f_stream).hexdigest())
+      f.close()  # pragma: no cover
+    except IOError as e:  # pragma: no cover
+      # If cannot open file for some reason.
+      logging.warning('Cannot open 3pp.py because %s' % e)
+    recipe_hash = recipe_hash.hexdigest()
+
+    # Hash of infra/tools/dockerbuild.
+    dockerbuild_path = str(self.repo_resource('infra/tools/dockerbuild'))
+    dockerbuild_hash = self.get_directory_hash(dockerbuild_path)
+
+    return [module_hash, recipe_hash, dockerbuild_hash]
+
+
+  def ensure_uploaded(self, packages=(), platform='',
+                      infra_3pp_revision=None,
+                      force_build=False):
     """Executes entire {fetch,build,package,verify,upload} pipeline for all the
     packages listed, targeting the given platform.
 
@@ -582,6 +663,8 @@ class Support3ppApi(recipe_api.RecipeApi):
       * platform (str) - If specified, the CIPD ${platform} to build for.
         If unspecified, this will be the appropriate CIPD ${platform} for the
         current host machine.
+      * infra_3pp_revision(str|None) - If specified, depicts 3pp revision used
+        for this build.
 
     Returns (list[(cipd_pkg, cipd_version)], set[str]) of built CIPD packages
     and their tagged versions, as well as a list of unsupported packages.
@@ -611,5 +694,6 @@ class Support3ppApi(recipe_api.RecipeApi):
     ret = []
     with self.m.step.defer_results():
       for spec, version in sorted(expanded_build_plan):
-        ret.append(self._build_resolved_spec(spec, version, force_build))
+        ret.append(self._build_resolved_spec(spec, version, infra_3pp_revision,
+                   force_build))
     return ret, unsupported

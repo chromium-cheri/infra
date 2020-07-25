@@ -5,6 +5,7 @@
 """This recipe builds and packages third party software, such as Git."""
 
 import hashlib
+import re
 
 from recipe_engine.recipe_api import Property
 from recipe_engine.config import ConfigList, ConfigGroup, Single, List
@@ -12,10 +13,12 @@ from recipe_engine.config import ConfigList, ConfigGroup, Single, List
 
 DEPS = [
   'recipe_engine/cipd',
+  'recipe_engine/context',
   'recipe_engine/file',
   'recipe_engine/path',
   'recipe_engine/properties',
   'recipe_engine/python',
+  'recipe_engine/raw_io',
   'recipe_engine/runtime',
   'recipe_engine/step',
 
@@ -97,6 +100,7 @@ def RunSteps(api, package_locations, to_build, platform, force_build,
 
     actual_repos = set()
     with api.step.nest('load packages from desired repos'):
+      package_hashes = []
       for pl in package_locations:
         repo = pl['repo']
         ref = pl.get('ref', 'refs/heads/master')
@@ -110,6 +114,30 @@ def RunSteps(api, package_locations, to_build, platform, force_build,
           repo, ref, checkout_path, submodules=False)
 
         if subdir:
+          package_head = 'HEAD:%s' % subdir
+        else:  # pragma: no cover
+          package_head = 'HEAD'
+
+        try:
+          rev_step = api.git('rev-parse', package_head,
+                             name='read %s revision' % pl,
+                             stdout=api.raw_io.output(),
+                             step_test_data=lambda:
+                                api.raw_io.test_api.stream_output(
+                                  'abcdef0123456789abcdef0123456789abcdef01'))
+          # TODO(akashmukherjee): Move logic to SHA2 when Git moves to SHA2.
+          matches = re.match(
+              '(?P<revision>[a-f0-9]{40})',
+               rev_step.stdout.strip())
+          if matches:
+            package_hashes.append(matches.group('revision'))
+            rev_step.presentation.properties[
+                '%s revision' % pl] = package_hashes[-1]
+        except api.step.StepFailure:  # pragma: no cover
+          # This is expected if the directory or the git repo do not exist.
+          pass
+
+        if subdir:
           checkout_path = checkout_path.join(*subdir.split('/'))
         api.support_3pp.load_packages_from_path(checkout_path)
 
@@ -119,8 +147,10 @@ def RunSteps(api, package_locations, to_build, platform, force_build,
         api.file.rmtree('rm %s' % (hash_name,),
                         package_repos.join(hash_name))
 
+    combined_3pp_hash = '\n'.join(api.support_3pp.self_hash() + package_hashes)
+    infra_3pp_revision = hashlib.sha256(combined_3pp_hash).hexdigest()
     _, unsupported = api.support_3pp.ensure_uploaded(
-      to_build, platform, force_build)
+      to_build, platform, infra_3pp_revision, force_build)
 
     if unsupported:
       api.python.succeeding_step(

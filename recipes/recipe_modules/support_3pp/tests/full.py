@@ -2,6 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import hashlib
+
 from recipe_engine.recipe_api import Property
 
 DEPS = [
@@ -47,8 +49,12 @@ def RunSteps(api, GOOS, GOARCH, load_dupe):
       api.support_3pp.load_packages_from_path(
         builder.join('dup_repo'))
 
+    package_hashes = ['deadbeef']
+    _combined_3pp_hash = '\n'.join(api.support_3pp.self_hash() + package_hashes)
+    # infra_3pp_revision = hashlib.sha256(combined_3pp_hash).hexdigest()
+    infra_3pp_revision = 'deadbeef'
     _, unsupported = api.support_3pp.ensure_uploaded(
-      pkgs, '%s-%s' % (GOOS, GOARCH))
+      pkgs, '%s-%s' % (GOOS, GOARCH), infra_3pp_revision)
 
     excluded = {'unsupported'}
     if api.platform.is_win:
@@ -56,7 +62,8 @@ def RunSteps(api, GOOS, GOARCH, load_dupe):
     assert unsupported == excluded, 'unexpected: %r' % (unsupported-excluded,)
 
     # doing it again should hit caches
-    api.support_3pp.ensure_uploaded(pkgs, '%s-%s' % (GOOS, GOARCH))
+    api.support_3pp.ensure_uploaded(pkgs, '%s-%s' % (GOOS, GOARCH),
+                                    infra_3pp_revision)
 
 
 def GenTests(api):
