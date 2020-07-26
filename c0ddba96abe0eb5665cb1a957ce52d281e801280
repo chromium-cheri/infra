@@ -16,6 +16,23 @@
       "revId": "c0ddba96abe0eb5665cb1a957ce52d281e801280",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd0aafc8_b29ba50b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-07-26T00:13:50Z",
+      "side": 1,
+      "message": "I do have a doubt here though, test cannot locate `3pp.py` file, which is making a bit confused. Repo root is infra, so it should be in `recipes/recipes/` path? Not found there either.",
+      "revId": "c0ddba96abe0eb5665cb1a957ce52d281e801280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
