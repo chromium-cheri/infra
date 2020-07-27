@@ -17,6 +17,7 @@ import (
 	"infra/cros/cmd/lucifer/internal/api"
 	"infra/cros/cmd/lucifer/internal/autotest"
 	"infra/cros/cmd/lucifer/internal/event"
+	"infra/cros/cmd/lucifer/internal/files"
 	"infra/cros/cmd/lucifer/internal/flagx"
 	"infra/cros/cmd/lucifer/internal/osutil"
 )
@@ -78,9 +79,14 @@ func (c *auditTaskCmd) innerExecute(ctx context.Context, f *flag.FlagSet, _ ...i
 	ac := res.apiClient()
 	var errors []error
 	for _, a := range c.actions {
-		if err := c.runAction(ctx, ac, a); err != nil {
+		if e, err := c.runAction(ctx, ac, a); err != nil {
 			// Allows to run all actions and collect errors.
 			errors = append(errors, err)
+			if e != "" {
+				// stop execution of the actions if we detected special DUT state
+				sendHostStatus(ctx, ac, []string{c.host}, e)
+				return fmt.Errorf("errors %s", errors)
+			}
 		}
 	}
 	if len(errors) > 0 {
@@ -90,7 +96,7 @@ func (c *auditTaskCmd) innerExecute(ctx context.Context, f *flag.FlagSet, _ ...i
 	return nil
 }
 
-func (c *auditTaskCmd) runAction(ctx context.Context, ac *api.Client, a string) error {
+func (c *auditTaskCmd) runAction(ctx context.Context, ac *api.Client, a string) (e event.Event, err error) {
 	s := ac.Logger().Step(a)
 	defer s.Close()
 
@@ -98,7 +104,7 @@ func (c *auditTaskCmd) runAction(ctx context.Context, ac *api.Client, a string) 
 	if err := os.MkdirAll(resultsDir, 0777); err != nil {
 		s.Printf("Run action %s: %s", a, err)
 		s.Exception()
-		return errors.Errorf("audit run action %s: %s", a, err)
+		return "", errors.Errorf("audit run action %s: %s", a, err)
 	}
 
 	args := autotest.AuditTaskArgs{
@@ -111,12 +117,16 @@ func (c *auditTaskCmd) runAction(ctx context.Context, ac *api.Client, a string) 
 	cmd.Stdout = ac.Logger().RawWriter()
 	cmd.Stderr = ac.Logger().RawWriter()
 
-	if err := wrapRunError(osutil.RunWithAbort(ctx, cmd)); err != nil {
+	err = wrapRunError(osutil.RunWithAbort(ctx, cmd))
+	// read the dut_state file only after executing the action
+	// file creating in the result directory of the action
+	e = files.ReadDUTStateFile(resultsDir)
+	if err != nil {
 		s.Printf("Error running %#v command: %s", a, err)
 		s.Exception()
-		return errors.Errorf("audit run action %s: %s", a, err)
+		return e, errors.Errorf("audit run action %s: %s", a, err)
 	}
-	return nil
+	return e, nil
 }
 
 func (c *auditTaskCmd) validateFlags() error {
