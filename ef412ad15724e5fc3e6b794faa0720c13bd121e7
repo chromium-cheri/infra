@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d40e7785_793a1973",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-27T23:18:44Z",
+      "side": 0,
+      "message": "discussed online, remove lab from json file for better error reporting",
+      "parentUuid": "578ad911_2bfb5a4f",
+      "revId": "ef412ad15724e5fc3e6b794faa0720c13bd121e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "839f6be2_1bafc11c",
         "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "ef412ad15724e5fc3e6b794faa0720c13bd121e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff35d455_b4c307b3",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-27T23:18:44Z",
+      "side": 0,
+      "message": "add back.",
+      "parentUuid": "839f6be2_1bafc11c",
+      "revId": "ef412ad15724e5fc3e6b794faa0720c13bd121e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

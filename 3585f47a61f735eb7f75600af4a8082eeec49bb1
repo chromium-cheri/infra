@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a2d5beeb_31dcbe4d",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-27T23:18:44Z",
+      "side": 1,
+      "message": "discussed online, keep lab separate here.",
+      "parentUuid": "29d7af6c_733d2116",
+      "revId": "3585f47a61f735eb7f75600af4a8082eeec49bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c7bb44f_5c5fabd1",
         "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "bc40b862_0a0d57b9",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-27T23:18:44Z",
+      "side": 1,
+      "message": "discussed online, as they don\u0027t exist in crimson yet, skip setting kvm here.",
+      "parentUuid": "4c7bb44f_5c5fabd1",
+      "revId": "3585f47a61f735eb7f75600af4a8082eeec49bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7c857ab_50098b90",
         "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
         "patchSetId": 3
@@ -50,6 +86,24 @@
       "revId": "3585f47a61f735eb7f75600af4a8082eeec49bb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e4fae25_790241ce",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-27T23:18:44Z",
+      "side": 1,
+      "message": "same as above.",
+      "parentUuid": "b7c857ab_50098b90",
+      "revId": "3585f47a61f735eb7f75600af4a8082eeec49bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
