@@ -70,6 +70,30 @@
       "revId": "9e982bb29d3136a2bb4a66e32d6713b92f97fe3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e40a1747_13190388",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/labstation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-07-27T23:11:33Z",
+      "side": 1,
+      "message": "Then getServoHost is putting the labstation to the \u0027r\u0027 which will be saved.",
+      "parentUuid": "662cb283_74dbfc5c",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 16
+      },
+      "revId": "9e982bb29d3136a2bb4a66e32d6713b92f97fe3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
