@@ -2,16 +2,31 @@ package dumper
 
 import (
 	"context"
+	"regexp"
+	"strings"
 
 	"cloud.google.com/go/bigquery"
 	"cloud.google.com/go/datastore"
+	"github.com/golang/protobuf/ptypes"
+	"github.com/google/go-cmp/cmp"
 	"go.chromium.org/luci/common/logging"
 	"google.golang.org/api/iterator"
+	"google.golang.org/protobuf/reflect/protoreflect"
+	"google.golang.org/protobuf/testing/protocmp"
 
 	iv2ds "infra/libs/cros/lab_inventory/datastore"
 	iv2pr "infra/libs/fleet/protos"
 	iv2pr2 "infra/libs/fleet/protos/go"
+	ufspb "infra/unifiedfleet/api/v1/proto"
 )
+
+var macAddress = regexp.MustCompile(`^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$`)
+
+// List of fields to be ignored when comparing a machine object to another
+// Field names here should reflect *.proto not generated *.pb.go
+var machineCmpIgnoreFields = []protoreflect.Name{
+	protoreflect.Name("update_time"),
+}
 
 // GetAllAssets retrieves all the asset data from inventory-V2
 func GetAllAssets(ctx context.Context, client *datastore.Client) ([]*iv2pr.ChopsAsset, error) {
@@ -88,4 +103,90 @@ func GetAssetToHostnameMap(ctx context.Context, client *bigquery.Client) (map[st
 	}
 	logging.Debugf(ctx, "Found hostnames for %v devices", len(assetsToHostname))
 	return assetsToHostname, nil
+}
+
+// Compare does protobuf comparison between both inputs
+func Compare(iv2Machine, ufsMachine *ufspb.Machine) bool {
+	// Ignoring fields not required for comparison
+	opts1 := protocmp.IgnoreFields(iv2Machine, machineCmpIgnoreFields...)
+	// See: https://developers.google.com/protocol-buffers/docs/reference/go/faq#deepequa
+	opts2 := protocmp.Transform()
+	return cmp.Equal(iv2Machine, ufsMachine, opts1, opts2)
+}
+
+// GetMachineFromAssets returns Machine proto constructed from ChopsAsset
+// and AssetInfo
+//
+// Machine object is constructed by directly assigning most of the data. Lab in
+// Location is converted from string to enum using a switch case and
+// hostname is used for BarcodeName. If hostname is empty, Lab name is used for
+// BarcodeName
+func GetMachineFromAssets(asset *iv2pr.ChopsAsset, assetInfo *iv2pr2.AssetInfo, hostname string) *ufspb.Machine {
+	device := &ufspb.ChromeOSMachine{
+		ReferenceBoard: assetInfo.GetReferenceBoard(),
+		BuildTarget:    assetInfo.GetBuildTarget(),
+		Model:          assetInfo.GetModel(),
+		GoogleCodeName: assetInfo.GetGoogleCodeName(),
+		MacAddress:     assetInfo.GetEthernetMacAddress(),
+		Sku:            assetInfo.GetSku(),
+		Phase:          assetInfo.GetPhase(),
+		CostCenter:     assetInfo.GetCostCenter(),
+	}
+	if strings.Contains(hostname, "labstation") ||
+		strings.Contains(device.GoogleCodeName, "Labstation") {
+		device.DeviceType = ufspb.ChromeOSDeviceType_DEVICE_LABSTATION
+	} else if strings.Contains(device.GoogleCodeName, "Servo") ||
+		macAddress.MatchString(asset.GetId()) {
+		device.DeviceType = ufspb.ChromeOSDeviceType_DEVICE_SERVO
+	} else {
+		// TODO(anushruth): Default cannot be chromebook, But currently
+		// we don't have data to determine this.
+		device.DeviceType = ufspb.ChromeOSDeviceType_DEVICE_CHROMEBOOK
+	}
+	machine := &ufspb.Machine{
+		Name:         asset.GetId(),
+		SerialNumber: assetInfo.GetSerialNumber(),
+		Location: &ufspb.Location{
+			Aisle:       asset.GetLocation().GetAisle(),
+			Row:         asset.GetLocation().GetRow(),
+			Rack:        asset.GetLocation().GetRack(),
+			Shelf:       asset.GetLocation().GetShelf(),
+			Position:    asset.GetLocation().GetPosition(),
+			BarcodeName: hostname,
+		},
+		Device: &ufspb.Machine_ChromeosMachine{
+			ChromeosMachine: device,
+		},
+		UpdateTime: ptypes.TimestampNow(),
+	}
+	if hostname == "" {
+		machine.Location.BarcodeName = asset.GetLocation().GetLab()
+	}
+	// Mapping: chromeos1 => Santiam; chromeos2 => Atlantis;
+	// chromeos4 => Destiny; chromeos6 => Prometheus;
+	// chromeos{3,5,7,9,15} => Linda Vista
+	switch asset.GetLocation().GetLab() {
+	case "chromeos1":
+		machine.Location.Lab = ufspb.Lab_LAB_CHROMEOS_SANTIAM
+	case "chromeos2":
+		machine.Location.Lab = ufspb.Lab_LAB_CHROMEOS_ATLANTIS
+	case "chromeos3":
+		machine.Location.Lab = ufspb.Lab_LAB_CHROMEOS_LINDAVISTA
+	case "chromeos4":
+		machine.Location.Lab = ufspb.Lab_LAB_CHROMEOS_DESTINY
+	case "chromeos5":
+		machine.Location.Lab = ufspb.Lab_LAB_CHROMEOS_LINDAVISTA
+	case "chromeos6":
+		machine.Location.Lab = ufspb.Lab_LAB_CHROMEOS_PROMETHEUS
+	case "chromeos7":
+		machine.Location.Lab = ufspb.Lab_LAB_CHROMEOS_LINDAVISTA
+	case "chromeos9":
+		machine.Location.Lab = ufspb.Lab_LAB_CHROMEOS_LINDAVISTA
+	case "chromeos15":
+		machine.Location.Lab = ufspb.Lab_LAB_CHROMEOS_LINDAVISTA
+	default:
+		machine.Location.Lab = ufspb.Lab_LAB_UNSPECIFIED
+	}
+
+	return machine
 }
