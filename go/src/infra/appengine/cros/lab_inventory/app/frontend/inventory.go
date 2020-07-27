@@ -454,14 +454,14 @@ func (is *InventoryServerImpl) UpdateCrosDevicesSetup(ctx context.Context, req *
 		case *datastore.LabstationNotDeployedError:
 			return nil, errors.Annotate(e, "update device setup").Tag(grpcutil.InvalidArgumentTag).Err()
 		default:
-			return nil, e
+			return nil, errors.Annotate(e, "update device setup").Tag(grpcutil.InvalidArgumentTag).Err()
 		}
 	}
 
 	updatedDevices := getPassedResults(ctx, updatingResults)
 	// Update dronecfg datastore in case there are any DUTs get renamed.
 	if err := updateDroneCfg(ctx, updatedDevices, true); err != nil {
-		return nil, errors.Annotate(err, "update cros device setup").Err()
+		return nil, errors.Annotate(err, "update cros device setup").Tag(grpcutil.InvalidArgumentTag).Err()
 	}
 
 	failedDevices := getFailedResults(ctx, updatingResults, false)
