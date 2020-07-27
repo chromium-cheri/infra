@@ -21,6 +21,18 @@ func mockMachineLSEPrototype(id string) *fleet.MachineLSEPrototype {
 	}
 }
 
+func TestListMachineLSEPrototypes(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	Convey("ListMachineLSEPrototypes", t, func() {
+		Convey("List MachineLSEPrototypes - filter invalid", func() {
+			_, _, err := ListMachineLSEPrototypes(ctx, 5, "", "machine=mx-1", false)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "Failed to read filter for listing machinelseprototypes")
+		})
+	})
+}
+
 func TestDeleteMachineLSEPrototype(t *testing.T) {
 	t.Parallel()
 	ctx := testingContext()

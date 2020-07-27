@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"strings"
 
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -34,8 +35,16 @@ func GetMachineLSEPrototype(ctx context.Context, id string) (*fleet.MachineLSEPr
 }
 
 // ListMachineLSEPrototypes lists the machinelseprototypes
-func ListMachineLSEPrototypes(ctx context.Context, pageSize int32, pageToken, filter string) ([]*fleet.MachineLSEPrototype, string, error) {
-	return configuration.ListMachineLSEPrototypes(ctx, pageSize, pageToken, filter)
+func ListMachineLSEPrototypes(ctx context.Context, pageSize int32, pageToken, filter string, keysOnly bool) ([]*fleet.MachineLSEPrototype, string, error) {
+	var filterMap map[string][]interface{}
+	var err error
+	if filter != "" {
+		filterMap, err = getFilterMap(filter, configuration.GetMachineLSEPrototypeIndexedFieldName)
+		if err != nil {
+			return nil, "", errors.Annotate(err, "Failed to read filter for listing machinelseprototypes").Err()
+		}
+	}
+	return configuration.ListMachineLSEPrototypes(ctx, pageSize, pageToken, filterMap, keysOnly)
 }
 
 // DeleteMachineLSEPrototype deletes the machinelseprototype in datastore

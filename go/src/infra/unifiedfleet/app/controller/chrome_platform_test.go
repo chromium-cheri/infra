@@ -9,17 +9,30 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
-	fleet "infra/unifiedfleet/api/v1/proto"
+
+	ufspb "infra/unifiedfleet/api/v1/proto"
 	"infra/unifiedfleet/app/model/configuration"
 	. "infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/registration"
 )
 
-func mockChromePlatform(id, desc string) *fleet.ChromePlatform {
-	return &fleet.ChromePlatform{
+func mockChromePlatform(id, desc string) *ufspb.ChromePlatform {
+	return &ufspb.ChromePlatform{
 		Name:        id,
 		Description: desc,
 	}
+}
+
+func TestListChromePlatforms(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	Convey("ListChromePlatforms", t, func() {
+		Convey("List chromePlatforms - filter invalid", func() {
+			_, _, err := ListChromePlatforms(ctx, 5, "", "machine=mx-1", false)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "Failed to read filter for listing chromeplatforms")
+		})
+	})
 }
 
 func TestDeleteChromePlatform(t *testing.T) {
@@ -34,10 +47,10 @@ func TestDeleteChromePlatform(t *testing.T) {
 			So(cerr, ShouldBeNil)
 			So(resp, ShouldResembleProto, chromePlatform1)
 
-			chromeBrowserMachine1 := &fleet.Machine{
+			chromeBrowserMachine1 := &ufspb.Machine{
 				Name: "machine-1",
-				Device: &fleet.Machine_ChromeBrowserMachine{
-					ChromeBrowserMachine: &fleet.ChromeBrowserMachine{
+				Device: &ufspb.Machine_ChromeBrowserMachine{
+					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{
 						ChromePlatform: "chromePlatform-1",
 					},
 				},
@@ -60,7 +73,7 @@ func TestDeleteChromePlatform(t *testing.T) {
 			So(cerr, ShouldBeNil)
 			So(resp, ShouldResembleProto, chromePlatform3)
 
-			kvm1 := &fleet.KVM{
+			kvm1 := &ufspb.KVM{
 				Name:           "kvm-1",
 				ChromePlatform: "chromePlatform-3",
 			}

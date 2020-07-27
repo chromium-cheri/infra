@@ -23,6 +23,18 @@ func mockVlan(id string) *proto.Vlan {
 	}
 }
 
+func TestListVlans(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	Convey("ListVlans", t, func() {
+		Convey("List Vlans - filter invalid", func() {
+			_, _, err := ListVlans(ctx, 5, "", "machine=mx-1", false)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "Failed to read filter for listing vlans")
+		})
+	})
+}
+
 func TestDeleteVlan(t *testing.T) {
 	t.Parallel()
 	ctx := gaetesting.TestingContextWithAppID("go-test")
