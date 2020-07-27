@@ -533,7 +533,8 @@ class UserService(object):
     self.linked_account_rows = []  # (parent_id, child_id)
     self.prefs_dict = {}  # {user_id: UserPrefs}
 
-  def TestAddUser(self, email, user_id, add_user=True, banned=False):
+  def TestAddUser(
+      self, email, user_id, add_user=True, banned=False, obscure_email=True):
     """Add a user to the fake UserService instance.
 
     Args:
@@ -542,6 +543,7 @@ class UserService(object):
       add_user: Flag whether user pb should be created, i.e. whether a
           Monorail account should be created
       banned: Boolean to set the user as banned
+      obscure_email: Boolean to determine whether to obscure the user's email.
 
     Returns:
       The User PB that was added, or None.
@@ -554,7 +556,7 @@ class UserService(object):
       user = user_pb2.MakeUser(user_id)
       user.is_site_admin = False
       user.email = email
-      user.obscure_email = True
+      user.obscure_email = obscure_email
       if banned:
         user.banned = 'is banned'
       self.test_users[user_id] = user
@@ -1060,11 +1062,6 @@ class ProjectService(object):
     if project_id not in project_id_dict:
       raise exceptions.NoSuchProjectException()
     return project_id_dict[project_id]
-
-  @staticmethod
-  def IsValidProjectName(string):
-    """Return true if the given string is a valid project name."""
-    return project_svc.RE_PROJECT_NAME.match(string)
 
   def GetProjectCommitments(self, _cnxn, project_id):
     if project_id in self.project_commitments:
