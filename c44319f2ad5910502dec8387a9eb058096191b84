@@ -105,6 +105,78 @@
     },
     {
       "key": {
+        "uuid": "40e1350c_ef96898b",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-27T23:31:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b09bcd6_739a2b5f",
+      "range": {
+        "startLine": 34,
+        "startChar": 44,
+        "endLine": 34,
+        "endChar": 52
+      },
+      "revId": "c44319f2ad5910502dec8387a9eb058096191b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f2c73ff_ceb9ea76",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-27T23:31:55Z",
+      "side": 1,
+      "message": "Done.\n\nI chose Ids originally because the ids might include Group ids which might not really be a User. This was a confusing thing in one of the tests I ran into, renamed and added a comment.",
+      "parentUuid": "646fc2fc_a1210e45",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 9
+      },
+      "revId": "c44319f2ad5910502dec8387a9eb058096191b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "efd6b9f4_60bb0acf",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-27T23:31:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07de3f9c_03a29a75",
+      "range": {
+        "startLine": 34,
+        "startChar": 54,
+        "endLine": 34,
+        "endChar": 61
+      },
+      "revId": "c44319f2ad5910502dec8387a9eb058096191b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b76f29f2_c6b32f1b",
         "filename": "appengine/monorail/framework/framework_bizobj.py",
         "patchSetId": 5
@@ -116,6 +188,30 @@
       "writtenOn": "2020-07-27T20:57:39Z",
       "side": 1,
       "message": "It might make sense to get effective_ids the way it\u0027s done here:\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/businesslogic/work_env.py;l\u003d582?q\u003d%22effective_ids%20%3D%22\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nwhich ultimately calls\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/framework/authdata.py;l\u003d141?q\u003dfromuserid\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nwhich does a lot of things that aren\u0027t covered here and maybe it\u0027s best to keep this logic in the same place. \ne.g. for now we can just do\n`authdata.AuthData.FromUserID(...).effective_ids`\nand maybe in the future we can easily pull the logic of _FinishInitializeation() into some helper getEffectiveIDs(user_id) method so we don\u0027t always have to go through the AuthData class to get to this effective ID computing logic.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 44
+      },
+      "revId": "c44319f2ad5910502dec8387a9eb058096191b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f3398dc_d65756cd",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-27T23:31:55Z",
+      "side": 1,
+      "message": "It looks like authdata imports framework_views which imports framework_bizobj which is then not allowed to import authdata.\n\nI may need to pull the logic from _FinishInitialization into some helper getEffectiveIDs before I can proceed in this CL. 😞\n\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/framework/authdata.py;l\u003d15\n\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/framework/framework_views.py;l\u003d16",
+      "parentUuid": "b76f29f2_c6b32f1b",
       "range": {
         "startLine": 54,
         "startChar": 2,
@@ -151,6 +247,30 @@
     },
     {
       "key": {
+        "uuid": "aa6e7d81_ff71b6b8",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-27T23:31:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56083420_a3c3c259",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 79
+      },
+      "revId": "c44319f2ad5910502dec8387a9eb058096191b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d48cb67c_5dd3f748",
         "filename": "appengine/monorail/framework/framework_views.py",
         "patchSetId": 5
@@ -171,6 +291,30 @@
       "revId": "c44319f2ad5910502dec8387a9eb058096191b84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "494397dc_4e6c15b5",
+        "filename": "appengine/monorail/framework/framework_views.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-27T23:31:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d48cb67c_5dd3f748",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 53
+      },
+      "revId": "c44319f2ad5910502dec8387a9eb058096191b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
