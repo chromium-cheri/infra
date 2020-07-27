@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd9d3250_334ed1dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-27T19:18:05Z",
+      "side": 1,
+      "message": "Points of interest include:\n- api/v3/converters.py has had an interface change.\n- framework_bizobj had some of its project-only code moved out into project_helpers and project_constants.\n- framework_bizobj DoIdsShareAProject replaces a call to UserIsInProject by verifying that users (in)directly share Project membership\n- framework_bizobj ShouldRevealEmail updates the order of cases in which we reveal emails\n- Question: Is it worth updating api/issues_servicer.py to rely less on _GetProjectIssueAndConfig because we no longer require the Project object as often?",
+      "revId": "0eba1983eeb347c0732fc0257891aaf7d0711bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
