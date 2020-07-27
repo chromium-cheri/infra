@@ -143,15 +143,18 @@ def StuffUserView(user_id, email, obscure_email):
   return UserView(user)
 
 
-def RevealAllEmailsToMembers(auth, project, users_by_id):
+def RevealAllEmailsToMembers(cnxn, services, auth, users_by_id):
+  # type: (MonorailConnection, Services, AuthData,
+  #     Collection[user_pb2.User] -> None)
   """Allow project members to see unobscured email addresses in that project.
 
   Non project member addresses will be obscured.
   Site admins can see all email addresses unobscured.
 
   Args:
-    auth: AuthInfo object for the signed in user.
-    project: Project PB for the current project.
+    cnxn: MonorailConnection to the database.
+    services: Services object for connections to backend services.
+    auth: AuthData object that identifies the logged in user.
     users_by_id: dictionary of UserView's that will be displayed.
 
   Returns:
@@ -159,7 +162,7 @@ def RevealAllEmailsToMembers(auth, project, users_by_id):
     publish email address.
   """
   for user_view in users_by_id.values():
-    if framework_bizobj.ShouldRevealEmail(auth, project, user_view.email):
+    if framework_bizobj.ShouldRevealEmail(cnxn, services, auth, user_view):
       user_view.RevealEmail()
 
 
