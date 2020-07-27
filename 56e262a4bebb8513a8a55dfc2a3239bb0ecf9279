@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "186c27bf_1efdff0b",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-27T21:12:30Z",
+      "side": 1,
+      "message": "does this also need .Tag(grpcutil.InvalidArgumentTag)? otherwise it will be hidden.",
+      "range": {
+        "startLine": 457,
+        "startChar": 56,
+        "endLine": 457,
+        "endChar": 62
+      },
+      "revId": "56e262a4bebb8513a8a55dfc2a3239bb0ecf9279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
