@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "989d4985_4230a3ae",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-27T21:15:47Z",
+      "side": 1,
+      "message": "can we move this to the CL of cron job to make this CL self-contained?",
+      "parentUuid": "714f2203_6a9b5fd3",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 1
+      },
+      "revId": "6f2c8d11719c46a08589e843cb3b68e9a6271947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fdf41035_f11b8d0a",
         "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
         "patchSetId": 2
@@ -222,6 +246,30 @@
       "revId": "6f2c8d11719c46a08589e843cb3b68e9a6271947",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "118e9c24_0a27cb02",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-27T21:15:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9dbba397_c899c259",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 59
+      },
+      "revId": "6f2c8d11719c46a08589e843cb3b68e9a6271947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
