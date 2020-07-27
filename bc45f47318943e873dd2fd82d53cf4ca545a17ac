@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8206c9d7_83df9279",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/rack/delete_rack.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-27T18:32:30Z",
+      "side": 1,
+      "message": "Is -dev and -verbose required? They come in the options.\nOther delete commands are missing this desc.",
+      "revId": "bc45f47318943e873dd2fd82d53cf4ca545a17ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
