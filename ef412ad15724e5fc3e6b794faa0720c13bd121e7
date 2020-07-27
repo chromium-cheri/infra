@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3bf29e32_8def9cf8",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-27T19:47:06Z",
+      "side": 1,
+      "message": "There is no capacity port info rightnow.",
+      "parentUuid": "e2b9e2a8_6bacb8b7",
+      "revId": "ef412ad15724e5fc3e6b794faa0720c13bd121e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c7d997c_a2558af9",
         "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/switches/add_switch.go",
         "patchSetId": 1
