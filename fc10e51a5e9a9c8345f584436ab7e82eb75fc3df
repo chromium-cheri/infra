@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "178ed09f_1237f325",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-27T18:41:21Z",
+      "side": 1,
+      "message": "should we name it as switchport. instead of port?",
+      "revId": "fc10e51a5e9a9c8345f584436ab7e82eb75fc3df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5392a16f_790feda4",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-27T18:41:21Z",
+      "side": 1,
+      "message": "switchport? password?",
+      "revId": "fc10e51a5e9a9c8345f584436ab7e82eb75fc3df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1ba04da_65ee59b8",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/drac/add_drac.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-27T18:41:21Z",
+      "side": 1,
+      "message": "Cant they come back and update?",
+      "revId": "fc10e51a5e9a9c8345f584436ab7e82eb75fc3df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adb9e84f_db5969cc",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/nic/add_nic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-27T18:41:21Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "fc10e51a5e9a9c8345f584436ab7e82eb75fc3df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
