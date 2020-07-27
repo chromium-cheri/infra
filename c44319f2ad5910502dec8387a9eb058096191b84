@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c5ba5a4_9e1cc4fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-27T20:57:39Z",
+      "side": 1,
+      "message": "Thanks for dealing with this",
+      "revId": "c44319f2ad5910502dec8387a9eb058096191b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b09bcd6_739a2b5f",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-27T20:57:39Z",
+      "side": 1,
+      "message": "nit: I\u0027d prefer `*_effective_ids`  over `*_auth_ids` since throughout the codebase I think we mainly use effective_ids",
+      "range": {
+        "startLine": 34,
+        "startChar": 44,
+        "endLine": 34,
+        "endChar": 52
+      },
+      "revId": "c44319f2ad5910502dec8387a9eb058096191b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "646fc2fc_a1210e45",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-27T20:57:39Z",
+      "side": 1,
+      "message": "nit: DoUsersShareAProject?",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 9
+      },
+      "revId": "c44319f2ad5910502dec8387a9eb058096191b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07de3f9c_03a29a75",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-27T20:57:39Z",
+      "side": 1,
+      "message": "nit: `other_user_id` so it\u0027s obvious?",
+      "range": {
+        "startLine": 34,
+        "startChar": 54,
+        "endLine": 34,
+        "endChar": 61
+      },
+      "revId": "c44319f2ad5910502dec8387a9eb058096191b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b76f29f2_c6b32f1b",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-27T20:57:39Z",
+      "side": 1,
+      "message": "It might make sense to get effective_ids the way it\u0027s done here:\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/businesslogic/work_env.py;l\u003d582?q\u003d%22effective_ids%20%3D%22\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nwhich ultimately calls\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/framework/authdata.py;l\u003d141?q\u003dfromuserid\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nwhich does a lot of things that aren\u0027t covered here and maybe it\u0027s best to keep this logic in the same place. \ne.g. for now we can just do\n`authdata.AuthData.FromUserID(...).effective_ids`\nand maybe in the future we can easily pull the logic of _FinishInitializeation() into some helper getEffectiveIDs(user_id) method so we don\u0027t always have to go through the AuthData class to get to this effective ID computing logic.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 44
+      },
+      "revId": "c44319f2ad5910502dec8387a9eb058096191b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56083420_a3c3c259",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-27T20:57:39Z",
+      "side": 1,
+      "message": "would love to see this deleted in this CL!",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 79
+      },
+      "revId": "c44319f2ad5910502dec8387a9eb058096191b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d48cb67c_5dd3f748",
+        "filename": "appengine/monorail/framework/framework_views.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-27T20:57:39Z",
+      "side": 1,
+      "message": "With this change, this docstring and method name are not very accurate.\n\nI\u0027d prefer we don\u0027t spend time changing this method name because it\u0027s only used by code that we hope to deprecate.\nI think a note somewhere here would be sufficient to explain the situation.\ne.g. \"The actual behavior is this.. look at this bug for context.. this method should be deleted when endpoints and ezt pages are deprecated.\"",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 53
+      },
+      "revId": "c44319f2ad5910502dec8387a9eb058096191b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
