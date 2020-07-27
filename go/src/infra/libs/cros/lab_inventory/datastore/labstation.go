@@ -16,6 +16,7 @@ import (
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/grpc/grpcutil"
 
 	"infra/libs/cros/lab_inventory/changehistory"
 )
@@ -314,7 +315,7 @@ func checkDuplicatePort(newServo *lab.Servo, servos []*lab.Servo) error {
 	newPort := newServo.GetServoPort()
 	for _, s := range servos {
 		if newPort == s.GetServoPort() {
-			return errors.Reason("the servo port: '%d' is already used in %q", newPort, s.GetServoHostname()).Err()
+			return errors.Reason("the servo port: '%d' is already used in %q", newPort, s.GetServoHostname()).Tag(grpcutil.InvalidArgumentTag).Err()
 		}
 	}
 	return nil
@@ -325,7 +326,7 @@ func checkDuplicateSerial(newServo *lab.Servo, servos []*lab.Servo) error {
 	newSerial := newServo.GetServoSerial()
 	for _, s := range servos {
 		if newSerial == s.GetServoSerial() {
-			return errors.Reason("the servo with serial number: %q is already attached to %q", newSerial, s.GetServoHostname()).Err()
+			return errors.Reason("the servo with serial number: %q is already attached to %q", newSerial, s.GetServoHostname()).Tag(grpcutil.InvalidArgumentTag).Err()
 		}
 	}
 	return nil
