@@ -112,19 +112,17 @@ func TestGetMachineLSE(t *testing.T) {
 
 func TestListMachineLSEs(t *testing.T) {
 	t.Parallel()
+	ctx := gaetesting.TestingContextWithAppID("go-test")
+	datastore.GetTestable(ctx).Consistent(true)
+	machineLSEs := make([]*proto.MachineLSE, 0, 4)
+	for i := 0; i < 4; i++ {
+		machineLSE1 := mockMachineLSE(fmt.Sprintf("machineLSE-%d", i))
+		resp, _ := CreateMachineLSE(ctx, machineLSE1)
+		machineLSEs = append(machineLSEs, resp)
+	}
 	Convey("ListMachineLSEs", t, func() {
-		ctx := gaetesting.TestingContextWithAppID("go-test")
-		datastore.GetTestable(ctx).Consistent(true)
-		machineLSEs := make([]*proto.MachineLSE, 0, 4)
-		for i := 0; i < 4; i++ {
-			machineLSE1 := mockMachineLSE(fmt.Sprintf("machineLSE-%d", i))
-			resp, err := CreateMachineLSE(ctx, machineLSE1)
-			So(err, ShouldBeNil)
-			So(resp, ShouldResembleProto, machineLSE1)
-			machineLSEs = append(machineLSEs, resp)
-		}
 		Convey("List machineLSEs - page_token invalid", func() {
-			resp, nextPageToken, err := ListMachineLSEs(ctx, 5, "abc")
+			resp, nextPageToken, err := ListMachineLSEs(ctx, 5, "abc", nil, false)
 			So(resp, ShouldBeNil)
 			So(nextPageToken, ShouldBeEmpty)
 			So(err, ShouldNotBeNil)
@@ -132,7 +130,7 @@ func TestListMachineLSEs(t *testing.T) {
 		})
 
 		Convey("List machineLSEs - Full listing with no pagination", func() {
-			resp, nextPageToken, err := ListMachineLSEs(ctx, 4, "")
+			resp, nextPageToken, err := ListMachineLSEs(ctx, 4, "", nil, false)
 			So(resp, ShouldNotBeNil)
 			So(nextPageToken, ShouldNotBeEmpty)
 			So(err, ShouldBeNil)
@@ -140,13 +138,13 @@ func TestListMachineLSEs(t *testing.T) {
 		})
 
 		Convey("List machineLSEs - listing with pagination", func() {
-			resp, nextPageToken, err := ListMachineLSEs(ctx, 3, "")
+			resp, nextPageToken, err := ListMachineLSEs(ctx, 3, "", nil, false)
 			So(resp, ShouldNotBeNil)
 			So(nextPageToken, ShouldNotBeEmpty)
 			So(err, ShouldBeNil)
 			So(resp, ShouldResembleProto, machineLSEs[:3])
 
-			resp, _, err = ListMachineLSEs(ctx, 2, nextPageToken)
+			resp, _, err = ListMachineLSEs(ctx, 2, nextPageToken, nil, false)
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
 			So(resp, ShouldResembleProto, machineLSEs[3:])
