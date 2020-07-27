@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bcc6bc6_cc5c82e4",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-27T18:06:33Z",
+      "side": 1,
+      "message": "-f here. Do you want change it to different option?",
+      "revId": "6b6d0d8bfc796904d464d8afd20fae8eee9b18cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e9daeef_d55fae15",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/rack/add_rack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-27T18:06:33Z",
+      "side": 1,
+      "message": "\"new-json-file\"- isn\u0027t this option too big?",
+      "revId": "6b6d0d8bfc796904d464d8afd20fae8eee9b18cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd09469b_5fc74c98",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/rack/add_rack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-27T18:06:33Z",
+      "side": 1,
+      "message": "This can take in Rack,Switch,KVM and RPM in json format.\nAre we going to support only adding rack with parseargs?",
+      "revId": "6b6d0d8bfc796904d464d8afd20fae8eee9b18cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
