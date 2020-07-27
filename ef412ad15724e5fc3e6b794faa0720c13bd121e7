@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2b9e2a8_6bacb8b7",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-27T18:12:26Z",
+      "side": 1,
+      "message": "capcity_port is one more field.",
+      "revId": "ef412ad15724e5fc3e6b794faa0720c13bd121e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c7d997c_a2558af9",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/switches/add_switch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-27T18:12:26Z",
+      "side": 1,
+      "message": "isnt interactive too long? Why not just \"i\" ?",
+      "revId": "ef412ad15724e5fc3e6b794faa0720c13bd121e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
