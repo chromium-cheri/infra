@@ -111,19 +111,17 @@ func TestGetRackLSE(t *testing.T) {
 
 func TestListRackLSEs(t *testing.T) {
 	t.Parallel()
+	ctx := gaetesting.TestingContextWithAppID("go-test")
+	datastore.GetTestable(ctx).Consistent(true)
+	rackLSEs := make([]*proto.RackLSE, 0, 4)
+	for i := 0; i < 4; i++ {
+		rackLSE1 := mockRackLSE(fmt.Sprintf("rackLSE-%d", i))
+		resp, _ := CreateRackLSE(ctx, rackLSE1)
+		rackLSEs = append(rackLSEs, resp)
+	}
 	Convey("ListRackLSEs", t, func() {
-		ctx := gaetesting.TestingContextWithAppID("go-test")
-		datastore.GetTestable(ctx).Consistent(true)
-		rackLSEs := make([]*proto.RackLSE, 0, 4)
-		for i := 0; i < 4; i++ {
-			rackLSE1 := mockRackLSE(fmt.Sprintf("rackLSE-%d", i))
-			resp, err := CreateRackLSE(ctx, rackLSE1)
-			So(err, ShouldBeNil)
-			So(resp, ShouldResembleProto, rackLSE1)
-			rackLSEs = append(rackLSEs, resp)
-		}
 		Convey("List rackLSEs - page_token invalid", func() {
-			resp, nextPageToken, err := ListRackLSEs(ctx, 5, "abc")
+			resp, nextPageToken, err := ListRackLSEs(ctx, 5, "abc", nil, false)
 			So(resp, ShouldBeNil)
 			So(nextPageToken, ShouldBeEmpty)
 			So(err, ShouldNotBeNil)
@@ -131,7 +129,7 @@ func TestListRackLSEs(t *testing.T) {
 		})
 
 		Convey("List rackLSEs - Full listing with no pagination", func() {
-			resp, nextPageToken, err := ListRackLSEs(ctx, 4, "")
+			resp, nextPageToken, err := ListRackLSEs(ctx, 4, "", nil, false)
 			So(resp, ShouldNotBeNil)
 			So(nextPageToken, ShouldNotBeEmpty)
 			So(err, ShouldBeNil)
@@ -139,13 +137,13 @@ func TestListRackLSEs(t *testing.T) {
 		})
 
 		Convey("List rackLSEs - listing with pagination", func() {
-			resp, nextPageToken, err := ListRackLSEs(ctx, 3, "")
+			resp, nextPageToken, err := ListRackLSEs(ctx, 3, "", nil, false)
 			So(resp, ShouldNotBeNil)
 			So(nextPageToken, ShouldNotBeEmpty)
 			So(err, ShouldBeNil)
 			So(resp, ShouldResembleProto, rackLSEs[:3])
 
-			resp, _, err = ListRackLSEs(ctx, 2, nextPageToken)
+			resp, _, err = ListRackLSEs(ctx, 2, nextPageToken, nil, false)
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
 			So(resp, ShouldResembleProto, rackLSEs[3:])
