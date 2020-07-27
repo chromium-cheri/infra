@@ -22,6 +22,30 @@
       "revId": "98fed94c1932ac427f840771fb26b2397b86aab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "246d243b_b9a225db",
+        "filename": "infra/tools/dockerbuild/markdown.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-07-27T07:06:39Z",
+      "side": 1,
+      "message": "It\u0027s something we\u0027ll need to change. This CL just does the Spec refactor while retaining exactly the same behavior.",
+      "parentUuid": "81290c34_c57d784a",
+      "range": {
+        "startLine": 78,
+        "startChar": 17,
+        "endLine": 78,
+        "endChar": 79
+      },
+      "revId": "98fed94c1932ac427f840771fb26b2397b86aab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
