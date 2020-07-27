@@ -70,6 +70,30 @@
       "revId": "655dc65b71c5b1e150f5e9d916854bececc4ff66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c1d5596_9f357845",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-07-27T18:05:14Z",
+      "side": 1,
+      "message": "Done. Made the changes, will upload with next patch set, after Robbie takes a look?",
+      "parentUuid": "8d0954cd_4096a217",
+      "range": {
+        "startLine": 255,
+        "startChar": 8,
+        "endLine": 255,
+        "endChar": 49
+      },
+      "revId": "655dc65b71c5b1e150f5e9d916854bececc4ff66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
