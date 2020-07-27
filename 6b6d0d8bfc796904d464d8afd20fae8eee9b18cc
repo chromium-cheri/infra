@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "bdd110d2_7c2d6bda",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-27T21:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "527312b4_c1fa0155",
+      "revId": "6b6d0d8bfc796904d464d8afd20fae8eee9b18cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e9daeef_d55fae15",
         "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/rack/add_rack.go",
         "patchSetId": 3
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "e2ccdac9_157ef20a",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/rack/add_rack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-27T21:57:19Z",
+      "side": 1,
+      "message": "after discussion, change it back to \u0027-f\u0027",
+      "parentUuid": "6e9daeef_d55fae15",
+      "revId": "6b6d0d8bfc796904d464d8afd20fae8eee9b18cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd09469b_5fc74c98",
         "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/rack/add_rack.go",
         "patchSetId": 3
@@ -68,6 +104,24 @@
       "revId": "6b6d0d8bfc796904d464d8afd20fae8eee9b18cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f354a48_3d4403ea",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/rack/add_rack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-27T21:57:19Z",
+      "side": 1,
+      "message": "yes, if using args, only rack will be added. it\u0027s just a simple mode.",
+      "parentUuid": "bd09469b_5fc74c98",
+      "revId": "6b6d0d8bfc796904d464d8afd20fae8eee9b18cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

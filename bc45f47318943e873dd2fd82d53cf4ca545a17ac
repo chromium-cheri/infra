@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e06c7fd9_24d21ebe",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-27T21:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f81c6834_28e8cc1c",
+      "revId": "bc45f47318943e873dd2fd82d53cf4ca545a17ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8206c9d7_83df9279",
         "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/rack/delete_rack.go",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "bc45f47318943e873dd2fd82d53cf4ca545a17ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f3e7dca_62f1fbec",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/rack/delete_rack.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-27T21:57:19Z",
+      "side": 1,
+      "message": "they\u0027re optional.",
+      "parentUuid": "8206c9d7_83df9279",
+      "revId": "bc45f47318943e873dd2fd82d53cf4ca545a17ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
