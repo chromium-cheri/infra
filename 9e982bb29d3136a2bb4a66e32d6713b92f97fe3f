@@ -22,6 +22,30 @@
       "revId": "9e982bb29d3136a2bb4a66e32d6713b92f97fe3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edfa2651_e73b74ea",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/labstation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-07-27T22:51:35Z",
+      "side": 1,
+      "message": "i think no, when we do update we provide only DUT.\nthe GetServoHost is retrive it from datastore I think https://source.corp.google.com/chromium_infra/go/src/infra/libs/cros/lab_inventory/datastore/labstation.go;l\u003d132\n\nAm i understand correct? maybe i did not get you?",
+      "parentUuid": "78f1cbb9_19de330e",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 16
+      },
+      "revId": "9e982bb29d3136a2bb4a66e32d6713b92f97fe3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
