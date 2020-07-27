@@ -22,6 +22,30 @@
       "revId": "655dc65b71c5b1e150f5e9d916854bececc4ff66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb7493ec_b62cf48b",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-07-27T03:23:19Z",
+      "side": 1,
+      "message": "Agree with you, I was just being safe and not turn that switch on with this CL. Once I verify on the 3pp builder execution steps, that indeed everything is working as expected, I plan on making this small change with another CL.\n\nJust don\u0027t wanna cause recipe failure if there\u0027s some other concern at this stage 😊",
+      "parentUuid": "e5b4363e_cd7eff52",
+      "range": {
+        "startLine": 255,
+        "startChar": 8,
+        "endLine": 255,
+        "endChar": 49
+      },
+      "revId": "655dc65b71c5b1e150f5e9d916854bececc4ff66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
