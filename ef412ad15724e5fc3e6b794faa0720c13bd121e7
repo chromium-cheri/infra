@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "578ad911_2bfb5a4f",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-27T18:32:57Z",
+      "side": 0,
+      "message": "Why do we want to remove this? Instead giving in the command line, they can fill it here and then we can convert the lab name?",
+      "revId": "ef412ad15724e5fc3e6b794faa0720c13bd121e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "839f6be2_1bafc11c",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-27T18:32:57Z",
+      "side": 0,
+      "message": "Are you sure you want to delete these links? Feedback was it is useful.",
+      "revId": "ef412ad15724e5fc3e6b794faa0720c13bd121e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
