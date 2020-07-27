@@ -102,9 +102,9 @@ func (tsi *TrackerServerImpl) PushBotsForAdminAuditTasks(ctx context.Context, re
 		return nil, errors.Annotate(err, "failed to obtain Swarming client").Err()
 	}
 
-	// Schedule audit tasks to ready DUTs.
+	// Schedule audit tasks to ready|needs_repair|needs_reset|repair_failed DUTs.
 	dims := make(strpair.Map)
-	dims[clients.DutStateDimensionKey] = []string{"ready"}
+	dims[clients.DutStateDimensionKey] = []string{"ready|needs_repair|needs_reset|repair_failed"}
 	bots, err := sc.ListAliveBotsInPool(ctx, cfg.Swarming.BotPool, dims)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to list alive cros bots").Err()

@@ -201,11 +201,11 @@ func TestPushBotsForAdminAuditTasks(t *testing.T) {
 		tqt := taskqueue.GetTestable(tf.C)
 		tqt.CreateQueue(auditQ)
 
-		Convey("run only for ready DUTs", func() {
+		Convey("run only for ready|needs_repair|needs_reset|repair_failed DUTs", func() {
 			tqt.ResetTasks()
 			tf.MockSwarming.EXPECT().ListAliveBotsInPool(
 				gomock.Any(), gomock.Eq(config.Get(tf.C).Swarming.BotPool),
-				gomock.Eq(strpair.Map{clients.DutStateDimensionKey: {"ready"}}),
+				gomock.Eq(strpair.Map{clients.DutStateDimensionKey: {"ready|needs_repair|needs_reset|repair_failed"}}),
 			).AnyTimes().Return([]*swarming.SwarmingRpcsBotInfo{bot4, bot2LabStation}, nil)
 			expectDefaultPerBotRefresh(tf)
 
