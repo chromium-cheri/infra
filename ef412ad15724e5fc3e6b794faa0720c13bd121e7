@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e24ec130_bfe6a4e5",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-27T22:29:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3bf29e32_8def9cf8",
+      "revId": "ef412ad15724e5fc3e6b794faa0720c13bd121e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c7d997c_a2558af9",
         "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/switches/add_switch.go",
         "patchSetId": 1
@@ -51,6 +69,24 @@
       "revId": "ef412ad15724e5fc3e6b794faa0720c13bd121e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7be8565c_44bf6ccd",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/switches/add_switch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-27T22:29:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c7d997c_a2558af9",
+      "revId": "ef412ad15724e5fc3e6b794faa0720c13bd121e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
