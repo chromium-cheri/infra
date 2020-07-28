@@ -1,4 +1,4 @@
-# cr\_rev
+# cr-rev
 cr-rev is a service which provides short URLs that redirect to code reviews,
 individual commits and other useful items for the greater Chromium project.
 
