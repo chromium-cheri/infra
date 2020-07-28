@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38ebbd68_cba80a91",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-07-28T21:22:07Z",
+      "side": 1,
+      "message": "Wasn\u0027t sure if there is a better way to convert JSON to map[string]string?",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 41
+      },
+      "revId": "a2f3b16bad5b142b7b3da191faf1a3062b10b898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
