@@ -430,6 +430,99 @@
     ]
   },
   {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "listdir",
+      "RECIPE_REPO[infra]\\recipes\\recipe_modules\\support_3pp",
+      "--recursive"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1"
+    },
+    "infra_step": true,
+    "name": "os_walk",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@listdir@RECIPE_REPO[infra]\\recipes\\recipe_modules\\support_3pp\\file@@@",
+      "@@@STEP_LOG_END@listdir@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "RECIPE_REPO[infra]\\recipes\\recipe_modules\\support_3pp\\RECIPE_REPO[infra]\\recipes\\recipe_modules\\support_3pp\\file",
+      "/path/to/tmp/"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1"
+    },
+    "infra_step": true,
+    "name": "read RECIPE_REPO[infra]\\recipes\\recipe_modules\\support_3pp\\file"
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "RECIPE_REPO[infra]\\recipes\\recipes\\3pp.py",
+      "/path/to/tmp/"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1"
+    },
+    "infra_step": true,
+    "name": "read 3pp.py"
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "listdir",
+      "RECIPE_REPO[infra]\\infra\\tools\\dockerbuild",
+      "--recursive"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1"
+    },
+    "infra_step": true,
+    "name": "os_walk (2)",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@listdir@RECIPE_REPO[infra]\\infra\\tools\\dockerbuild\\file@@@",
+      "@@@STEP_LOG_END@listdir@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "RECIPE_REPO[infra]\\infra\\tools\\dockerbuild\\RECIPE_REPO[infra]\\infra\\tools\\dockerbuild\\file",
+      "/path/to/tmp/"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1"
+    },
+    "infra_step": true,
+    "name": "read RECIPE_REPO[infra]\\infra\\tools\\dockerbuild\\file"
+  },
+  {
     "cmd": [],
     "name": "building already_uploaded"
   },
@@ -962,6 +1055,8 @@
       "-ref",
       "latest",
       "-tag",
+      "3pp_version:40da17b7f021ab7d718c47c64b95d726894006f31dad2a06388a61caac79c6fa",
+      "-tag",
       "build_id:8945511751514863184",
       "-tag",
       "version:1.0",
@@ -1252,6 +1347,8 @@
       "[CACHE]\\3pp_cipd\\3pp\\deps\\deep_dep\\windows-amd64\\40-chars-fake-of-the-package-instance_id",
       "-ref",
       "latest",
+      "-tag",
+      "3pp_version:40da17b7f021ab7d718c47c64b95d726894006f31dad2a06388a61caac79c6fa",
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
@@ -1548,6 +1645,8 @@
       "[CACHE]\\3pp_cipd\\3pp\\tools\\fetch_and_package\\40-chars-fake-of-the-package-instance_id",
       "-ref",
       "latest",
+      "-tag",
+      "3pp_version:40da17b7f021ab7d718c47c64b95d726894006f31dad2a06388a61caac79c6fa",
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
@@ -2059,6 +2158,8 @@
       "[CACHE]\\3pp_cipd\\experimental\\3pp\\tools\\windows_experiment\\windows-amd64\\40-chars-fake-of-the-package-instance_id",
       "-ref",
       "latest",
+      "-tag",
+      "3pp_version:40da17b7f021ab7d718c47c64b95d726894006f31dad2a06388a61caac79c6fa",
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
@@ -3135,6 +3236,8 @@
       "pkg-register",
       "[CACHE]\\3pp_cipd\\3pp\\build_tools\\tool\\windows-amd64\\40-chars-fake-of-the-package-instance_id",
       "-tag",
+      "3pp_version:40da17b7f021ab7d718c47c64b95d726894006f31dad2a06388a61caac79c6fa",
+      "-tag",
       "build_id:8945511751514863184",
       "-tag",
       "version:1.5.0-rc1.chops.1",
@@ -3746,6 +3849,8 @@
       "[CACHE]\\3pp_cipd\\3pp\\deps\\dep\\windows-amd64\\40-chars-fake-of-the-package-instance_id",
       "-ref",
       "latest",
+      "-tag",
+      "3pp_version:40da17b7f021ab7d718c47c64b95d726894006f31dad2a06388a61caac79c6fa",
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
@@ -4365,6 +4470,8 @@
       "[CACHE]\\3pp_cipd\\3pp\\tools\\pkg\\windows-amd64\\40-chars-fake-of-the-package-instance_id",
       "-ref",
       "latest",
+      "-tag",
+      "3pp_version:40da17b7f021ab7d718c47c64b95d726894006f31dad2a06388a61caac79c6fa",
       "-tag",
       "build_id:8945511751514863184",
       "-tag",

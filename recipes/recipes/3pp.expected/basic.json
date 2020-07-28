@@ -116,6 +116,23 @@
   },
   {
     "cmd": [
+      "git",
+      "rev-parse",
+      "HEAD:support_3pp"
+    ],
+    "cwd": "[CACHE]/builder/63dc52509fb3f064956e6d7c3a3446c6fe74309a",
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1"
+    },
+    "infra_step": true,
+    "name": "load packages from desired repos.read {'repo': 'https://example.repo', 'subdir': 'support_3pp'} revision",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@SET_BUILD_PROPERTY@{'repo': 'https://example.repo', 'subdir': 'support_3pp'} revision@\"abcdef0123456789abcdef0123456789abcdef01\"@@@"
+    ]
+  },
+  {
+    "cmd": [
       "vpython",
       "-u",
       "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
@@ -183,6 +200,99 @@
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "listdir",
+      "RECIPE_REPO[infra]/recipes/recipe_modules/support_3pp",
+      "--recursive"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1"
+    },
+    "infra_step": true,
+    "name": "os_walk",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@listdir@RECIPE_REPO[infra]/recipes/recipe_modules/support_3pp/file@@@",
+      "@@@STEP_LOG_END@listdir@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "RECIPE_REPO[infra]/recipes/recipe_modules/support_3pp/RECIPE_REPO[infra]/recipes/recipe_modules/support_3pp/file",
+      "/path/to/tmp/"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1"
+    },
+    "infra_step": true,
+    "name": "read RECIPE_REPO[infra]/recipes/recipe_modules/support_3pp/file"
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "RECIPE_REPO[infra]/recipes/recipes/3pp.py",
+      "/path/to/tmp/"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1"
+    },
+    "infra_step": true,
+    "name": "read 3pp.py"
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "listdir",
+      "RECIPE_REPO[infra]/infra/tools/dockerbuild",
+      "--recursive"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1"
+    },
+    "infra_step": true,
+    "name": "os_walk (2)",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@listdir@RECIPE_REPO[infra]/infra/tools/dockerbuild/file@@@",
+      "@@@STEP_LOG_END@listdir@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "RECIPE_REPO[infra]/infra/tools/dockerbuild/RECIPE_REPO[infra]/infra/tools/dockerbuild/file",
+      "/path/to/tmp/"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1"
+    },
+    "infra_step": true,
+    "name": "read RECIPE_REPO[infra]/infra/tools/dockerbuild/file"
   },
   {
     "name": "$result"
