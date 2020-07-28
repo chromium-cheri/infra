@@ -970,7 +970,7 @@ func TestUpdateNic(t *testing.T) {
 		Name: "machine-1",
 		Device: &proto.Machine_ChromeBrowserMachine{
 			ChromeBrowserMachine: &proto.ChromeBrowserMachine{
-				Nics: []string{"nic-1"},
+				Nics: []string{"nic-1", "nic-2"},
 			},
 		},
 	}
@@ -993,7 +993,52 @@ func TestUpdateNic(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(resp, ShouldResembleProto, nic2)
 		})
+		Convey("Update existing nic with specifying vlan", func() {
+			_, err := inventory.CreateMachineLSE(tf.C, &proto.MachineLSE{
+				Name:     "host-1",
+				Hostname: "host-1",
+				Machines: []string{"machine-1"},
+			})
+			So(err, ShouldBeNil)
+			resp, err := registration.CreateNic(tf.C, &proto.Nic{
+				Name: "nic-2",
+			})
+			So(err, ShouldBeNil)
+			vlan := &proto.Vlan{
+				Name:        "vlan-1",
+				VlanAddress: "192.168.40.0/22",
+			}
+			_, err = configuration.CreateVlan(ctx, vlan)
+			ips, _, err := util.ParseVlan(vlan.GetName(), vlan.GetVlanAddress())
+			So(err, ShouldBeNil)
+			// Only import the first 20 as one single transaction cannot import all.
+			_, err = configuration.ImportIPs(ctx, ips[0:20])
+			So(err, ShouldBeNil)
 
+			nic2 := mockNic("nic-2")
+			nic2.SwitchInterface = nil
+			ureq := &api.UpdateNicRequest{
+				Nic:     nic2,
+				Machine: "machine-1",
+				NetworkOption: &api.NetworkOption{
+					Vlan: "vlan-1",
+				},
+			}
+			resp, err = tf.Fleet.UpdateNic(tf.C, ureq)
+			So(err, ShouldBeNil)
+			So(resp, ShouldResembleProto, nic2)
+
+			ip, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "192.168.40.0"})
+			So(err, ShouldBeNil)
+			So(ip, ShouldHaveLength, 1)
+			So(ip[0].GetOccupied(), ShouldBeTrue)
+			dhcp, err := configuration.GetDHCPConfig(ctx, "host-1")
+			So(err, ShouldBeNil)
+			So(dhcp.GetIp(), ShouldEqual, "192.168.40.0")
+			lse, err := inventory.GetMachineLSE(ctx, "host-1")
+			So(err, ShouldBeNil)
+			So(lse.GetNic(), ShouldEqual, "nic-2")
+		})
 		Convey("Update non-existing nic", func() {
 			nic := mockNic("nic-3")
 			ureq := &api.UpdateNicRequest{

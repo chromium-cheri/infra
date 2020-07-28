@@ -845,6 +845,19 @@ message UpdateNicRequest {
           type: "unified-fleet-system.appspot.com/Machine"
       }
   ];
+
+  networkOption network_option = 4;
+}
+
+message networkOption {
+  // The vlan to setup the network configurations
+  string vlan = 1 [
+      (google.api.resource_reference) = {
+          type: "unified-fleet-system.appspot.com/Vlan"
+      }
+  ];
+  // Delete the existing network configurations if existing
+  bool delete = 2;
 }
 
 message GetNicRequest {
@@ -939,6 +952,8 @@ message UpdateKVMRequest {
           type: "unified-fleet-system.appspot.com/Rack"
       }
   ];
+
+  networkOption network_option = 4;
 }
 
 message GetKVMRequest {
@@ -1081,6 +1096,8 @@ message UpdateDracRequest {
           type: "unified-fleet-system.appspot.com/Machine"
       }
   ];
+
+  networkOption network_option = 4;
 }
 
 message GetDracRequest {

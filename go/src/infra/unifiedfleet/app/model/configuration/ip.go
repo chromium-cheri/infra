@@ -54,6 +54,9 @@ func newIPEntity(ctx context.Context, pm proto.Message) (fleetds.FleetEntity, er
 	if p.GetIpv4() == 0 {
 		return nil, errors.Reason("Empty ipv4 in IP").Err()
 	}
+	if p.GetIpv4Str() == "" {
+		return nil, errors.Reason("Empty ipv4 str in IP").Err()
+	}
 	return &IPEntity{
 		ID:       p.GetId(),
 		IPv4:     p.GetIpv4(),
@@ -160,4 +163,19 @@ func DeleteIPs(ctx context.Context, resourceNames []string) *fleetds.OpResults {
 		}
 	}
 	return fleetds.DeleteAll(ctx, protos, newIPEntity)
+}
+
+// BatchUpdateIPs updates the ip entity to UFS.
+//
+// This can be used inside a transaction
+func BatchUpdateIPs(ctx context.Context, ips []*fleet.IP) ([]*fleet.IP, error) {
+	protos := make([]proto.Message, len(ips))
+	for i, ip := range ips {
+		protos[i] = ip
+	}
+	_, err := fleetds.PutAll(ctx, protos, newIPEntity, true)
+	if err == nil {
+		return ips, err
+	}
+	return nil, err
 }
