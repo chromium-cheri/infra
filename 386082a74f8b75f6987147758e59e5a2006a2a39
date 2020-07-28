@@ -70,6 +70,30 @@
       "revId": "386082a74f8b75f6987147758e59e5a2006a2a39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33ba2a5f_69447441",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-28T04:04:17Z",
+      "side": 1,
+      "message": "\u003e Looks like we are using a union of legacy ACLs and realm ACLs currently? i.e. an access is granted either if it is allowed by legacy ACLs or by realm ACLs? Based on https://chromium.googlesource.com/infra/luci/luci-py/+/a0422a79f8bbbb190aa7127ccf430237c1bbd7f2/appengine/swarming/server/realms.py#207\n\nAh, you\u0027re right.\nThe current logic is to check the legacy ACLs first, and check Realms ACLs.\nSo there is no enforcement control by enforced_permissions list.\n\n\u003e We may use enforced_permissions for tasks that do not have `realm` set if you think if will be helpful. TBH, I\u0027m not sure yet how exactly we are going to use enforced_permissions, if at all.\n\nIndeed, `enforced_permissions` is useless so far. Let\u0027s delete it if we don\u0027t find any use cases.\n\n\u003e Yes, we should check *only* realm ACLs for such tasks.\n\nShall we store the enforcement flag at task creation? \nhttps://source.chromium.org/chromium/infra/infra/+/master:luci/appengine/swarming/handlers_endpoints.py;l\u003d530?q\u003df:handlers_endpoints.py\u0026ss\u003dchromium\u0026originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n\nThis way, we can explicitly know if realm permission check is enabled or not, any time after task creation.",
+      "parentUuid": "5a40dcfd_70472041",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "386082a74f8b75f6987147758e59e5a2006a2a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
