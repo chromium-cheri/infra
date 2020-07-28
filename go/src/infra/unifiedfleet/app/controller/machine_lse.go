@@ -79,8 +79,7 @@ func CreateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, machine
 
 			// 2. Verify if the hostname is already set with IP. if yes, remove the current binding.
 			dhcp, err := configuration.GetDHCPConfig(ctx, machinelse.GetHostname())
-			s, ok := status.FromError(err)
-			if ok && s.Code() == codes.Internal {
+			if util.IsInternalError(err) {
 				return errors.Annotate(err, "Fail to query dhcpHost").Err()
 			}
 			if err == nil && dhcp != nil {
@@ -199,6 +198,36 @@ func GetMachineLSE(ctx context.Context, id string) (*ufspb.MachineLSE, error) {
 	return inventory.GetMachineLSE(ctx, id)
 }
 
+// GetMachineLSEFull returns a full knowledge for a given machine lse name from datastore.
+func GetMachineLSEFull(ctx context.Context, lseName string) (*ufspb.Machine, *ufspb.MachineLSE, *ufspb.Nic, *ufspb.DHCPConfig, error) {
+	lse, err := inventory.GetMachineLSE(ctx, lseName)
+	if err != nil {
+		return nil, nil, nil, nil, err
+	}
+	var nic *ufspb.Nic
+	if lse.GetNic() != "" {
+		nic, err = registration.GetNic(ctx, lse.GetNic())
+		if err != nil {
+			return nil, nil, nil, nil, err
+		}
+	}
+	var machine *ufspb.Machine
+	if len(lse.GetMachines()) >= 1 {
+		machine, err = registration.GetMachine(ctx, lse.GetMachines()[0])
+		if err != nil {
+			return nil, nil, nil, nil, err
+		}
+	}
+	dhcp, err := configuration.GetDHCPConfig(ctx, lse.GetHostname())
+	if util.IsNotFoundError(err) {
+		return machine, lse, nic, nil, nil
+	}
+	if err != nil {
+		return nil, nil, nil, nil, err
+	}
+	return machine, lse, nic, dhcp, nil
+}
+
 // ListMachineLSEs lists the machinelses
 func ListMachineLSEs(ctx context.Context, pageSize int32, pageToken, filter string, keysOnly bool) ([]*ufspb.MachineLSE, string, error) {
 	var filterMap map[string][]interface{}
@@ -249,8 +278,7 @@ func DeleteMachineLSE(ctx context.Context, id string) error {
 			}
 		}
 		dhcp, err := configuration.GetDHCPConfig(ctx, existingMachinelse.GetHostname())
-		s, ok := status.FromError(err)
-		if ok && s.Code() == codes.NotFound {
+		if util.IsNotFoundError(err) {
 			logging.Debugf(ctx, "no associated dhcp with host %s", existingMachinelse.GetHostname())
 			return inventory.DeleteMachineLSE(ctx, id)
 		}

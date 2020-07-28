@@ -267,6 +267,42 @@ service Fleet {
 
   // GetState retrieves the state of a resource.
   rpc GetState(GetStateRequest) returns (proto.StateRecord);
+
+  // GetMachineFull retrieves all related details in UFS for a machine 
+  rpc GetMachineFull(GetMachineFullRequest) returns (GetMachineFullResponse);
+
+  // GetMachineLSEFull retrieves all related details in UFS for a host
+  rpc GetMachineLSEFull(GetMachineLSEFullRequest) returns (GetMachineLSEFullResponse);
+}
+
+message GetMachineFullRequest {
+  // The name of the nic to retrieve.
+  string name = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = { type: "unified-fleet-system.appspot.com/Machine" }
+  ];
+}
+
+message GetMachineFullResponse {
+  proto.Machine machine = 1;
+  proto.MachineLSE machine_lse = 2;
+  repeated proto.Nic nics = 3;
+  proto.DHCPConfig nic_dhcp = 4;
+}
+
+message GetMachineLSEFullRequest {
+  // The name of the nic to retrieve.
+  string name = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = { type: "unified-fleet-system.appspot.com/MachineLSE" }
+  ];
+}
+
+message GetMachineLSEFullResponse {
+  proto.Machine machine = 1;
+  proto.MachineLSE machine_lse = 2;
+  proto.Nic nic = 3;
+  proto.DHCPConfig nic_dhcp = 4;
 }
 
 // Contains the required information for creating a ChromePlatform represented in

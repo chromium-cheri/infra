@@ -115,6 +115,29 @@ func (fs *FleetServerImpl) GetMachine(ctx context.Context, req *ufsAPI.GetMachin
 	return machine, err
 }
 
+// GetMachineFull gets all related info of the machine from database.
+func (fs *FleetServerImpl) GetMachineFull(ctx context.Context, req *ufsAPI.GetMachineFullRequest) (rsp *ufsAPI.GetMachineFullResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
+	name := util.RemovePrefix(req.Name)
+	machine, host, nics, dhcp, err := controller.GetMachineFull(ctx, name)
+	if err != nil {
+		return nil, err
+	}
+	// https://aip.dev/122 - as per AIP guideline
+	machine.Name = util.AddPrefix(util.MachineLSECollection, machine.Name)
+	return &ufsAPI.GetMachineFullResponse{
+		Machine:    machine,
+		MachineLse: host,
+		Nics:       nics,
+		NicDhcp:    dhcp,
+	}, nil
+}
+
 // ListMachines list the machines information from database.
 func (fs *FleetServerImpl) ListMachines(ctx context.Context, req *ufsAPI.ListMachinesRequest) (rsp *ufsAPI.ListMachinesResponse, err error) {
 	defer func() {

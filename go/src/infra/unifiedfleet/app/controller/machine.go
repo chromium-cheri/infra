@@ -16,6 +16,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	ufspb "infra/unifiedfleet/api/v1/proto"
+	"infra/unifiedfleet/app/model/configuration"
 	ufsds "infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
@@ -120,6 +121,38 @@ func UpdateMachine(ctx context.Context, machine *ufspb.Machine) (*ufspb.Machine,
 // GetMachine returns machine for the given id from datastore.
 func GetMachine(ctx context.Context, id string) (*ufspb.Machine, error) {
 	return registration.GetMachine(ctx, id)
+}
+
+// GetMachineFull returns a full knowledge for a given machine name from datastore.
+func GetMachineFull(ctx context.Context, machineName string) (*ufspb.Machine, *ufspb.MachineLSE, []*ufspb.Nic, *ufspb.DHCPConfig, error) {
+	machine, err := registration.GetMachine(ctx, machineName)
+	if err != nil {
+		return nil, nil, nil, nil, err
+	}
+	nics := make([]*ufspb.Nic, 0)
+	if machine.GetChromeBrowserMachine() != nil {
+		for _, nicName := range machine.GetChromeBrowserMachine().GetNics() {
+			nic, err := registration.GetNic(ctx, nicName)
+			if err != nil {
+				return nil, nil, nil, nil, err
+			}
+			nics = append(nics, nic)
+		}
+	}
+	machinelses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", machineName, false)
+	if err != nil {
+		return nil, nil, nil, nil, err
+	}
+	if machinelses == nil {
+		return machine, nil, nics, nil, nil
+	}
+
+	hostname := machinelses[0].GetHostname()
+	dhcp, err := configuration.GetDHCPConfig(ctx, hostname)
+	if err != nil {
+		return nil, nil, nil, nil, err
+	}
+	return machine, machinelses[0], nics, dhcp, nil
 }
 
 // ListMachines lists the machines

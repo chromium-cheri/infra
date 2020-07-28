@@ -332,6 +332,11 @@ func (r *GetMachineRequest) Validate() error {
 	return validateResourceName(machineRegex, MachineNameFormat, r.Name)
 }
 
+// Validate validates input requests of GetMachine.
+func (r *GetMachineFullRequest) Validate() error {
+	return validateResourceName(machineRegex, MachineNameFormat, r.Name)
+}
+
 // Validate validates input requests of ListMachines.
 func (r *ListMachinesRequest) Validate() error {
 	if err := ValidateFilter(r.Filter); err != nil {
@@ -419,6 +424,11 @@ func (r *UpdateMachineLSERequest) Validate() error {
 
 // Validate validates input requests of GetMachineLSE.
 func (r *GetMachineLSERequest) Validate() error {
+	return validateResourceName(machineLSERegex, MachineLSENameFormat, r.Name)
+}
+
+// Validate validates input requests of GetMachineLSE.
+func (r *GetMachineLSEFullRequest) Validate() error {
 	return validateResourceName(machineLSERegex, MachineLSENameFormat, r.Name)
 }
 

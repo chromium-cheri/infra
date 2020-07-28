@@ -1386,3 +1386,37 @@ func (s *DecoratedFleet) GetState(ctx context.Context, req *GetStateRequest) (rs
 	}
 	return
 }
+
+func (s *DecoratedFleet) GetMachineFull(ctx context.Context, req *GetMachineFullRequest) (rsp *GetMachineFullResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "GetMachineFull", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.GetMachineFull(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "GetMachineFull", rsp, err)
+	}
+	return
+}
+
+func (s *DecoratedFleet) GetMachineLSEFull(ctx context.Context, req *GetMachineLSEFullRequest) (rsp *GetMachineLSEFullResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "GetMachineLSEFull", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.GetMachineLSEFull(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "GetMachineLSEFull", rsp, err)
+	}
+	return
+}
