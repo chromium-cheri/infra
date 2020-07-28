@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "b4cc29a2_1dab48f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-07-28T05:58:52Z",
+      "side": 1,
+      "message": "\u003e Are you proposing to store the enforcement flag at task creation so we can keep using legacy ACLs for tasks of kind (3) after they have been created?\n\nYes, that\u0027s my proposal. But I realized a drawback after I wrote my comment.\nEven if the Realm ACLs are properly configured for NewTaskRequest, it doesn\u0027t mean other realm ACLs are configured properly.\n\nSo another option would be to have \u0027enable_realm\u0027 field in each API, which might be better than per pool enforcement using `enforced_permissions`.\n\n\u003e - We use `enforced_permissions` in pools.cfg to pick what ACLs to enforce during task creation.\n\nI\u0027m leaning to remove the list from our discussions, btw.",
+      "parentUuid": "40bcc486_25f47904",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "386082a74f8b75f6987147758e59e5a2006a2a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eeea54cb_8d43bd35",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
