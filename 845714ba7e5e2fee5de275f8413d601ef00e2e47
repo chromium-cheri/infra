@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "8a7e93e8_cf8ab73e",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-07-28T15:50:17Z",
+      "side": 1,
+      "message": "Plan is to turn this to required, once this CL is merged and changes are verified. Not to cause any recipe failure atm.\n\nDoes that sound okay?",
+      "parentUuid": "56efadb1_0028db5c",
+      "range": {
+        "startLine": 578,
+        "startChar": 41,
+        "endLine": 578,
+        "endChar": 45
+      },
+      "revId": "845714ba7e5e2fee5de275f8413d601ef00e2e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe5f1815_f046f007",
         "filename": "recipes/recipes/3pp.py",
         "patchSetId": 1
