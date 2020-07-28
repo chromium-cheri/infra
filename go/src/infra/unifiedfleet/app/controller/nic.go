@@ -19,6 +19,7 @@ import (
 	ufspb "infra/unifiedfleet/api/v1/proto"
 	"infra/unifiedfleet/app/model/configuration"
 	ufsds "infra/unifiedfleet/app/model/datastore"
+	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
 	ufsUtil "infra/unifiedfleet/app/util"
 )
@@ -128,6 +129,55 @@ func UpdateNic(ctx context.Context, nic *ufspb.Nic, machineName string) (*ufspb.
 	}
 	// Log the changes
 	SaveChangeEvents(ctx, changes)
+	return nic, nil
+}
+
+// DeleteNicHost updates the nic host in datastore.
+func DeleteNicHost(ctx context.Context, nic *ufspb.Nic) (*ufspb.Nic, error) {
+	f := func(ctx context.Context) error {
+		// 1. Get the corresponding machine of this nic.
+		machine, err := getBrowserMachineForNic(ctx, nic.Name)
+		if err != nil {
+			return err
+		}
+
+		// 2. Verify if there's host associated with the machine of the nic.
+		machinelses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", machine.Name, false)
+		if err != nil {
+			return errors.Annotate(err, "Fail to get the host of the machine that this nic is attached to").Err()
+		}
+		if machinelses == nil {
+			logging.Debugf(ctx, "no associated host with the given nic %s", nic.GetName())
+			return nil
+		}
+		machinelse := machinelses[0]
+		if machinelse.Nic != nic.GetName() {
+			return status.Errorf(codes.InvalidArgument, "Nic %s doesn't relate to any host (host %s is related to nic %s)", nic.GetName(), machinelse.GetHostname(), machinelse.Nic)
+		}
+
+		// 3. Verify if the hostname is already set with IP. if yes, remove the current binding.
+		dhcp, err := configuration.GetDHCPConfig(ctx, machinelse.GetHostname())
+		s, ok := status.FromError(err)
+		if ok && s.Code() == codes.NotFound {
+			logging.Debugf(ctx, "no associated dhcp with the given nic %s (%s)", nic.GetName(), machinelse.GetHostname())
+			return nil
+		}
+		if err != nil {
+			return errors.Annotate(err, "Fail to query dhcpHost").Err()
+		}
+
+		// 4. Update lse, dhcp and ip.
+		machinelse.Nic = ""
+		if _, err := inventory.BatchUpdateMachineLSEs(ctx, []*ufspb.MachineLSE{machinelse}); err != nil {
+			return errors.Annotate(err, "Failed to clean nic name to machine lse").Err()
+		}
+		return deleteHostHelper(ctx, dhcp)
+	}
+
+	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
+		logging.Errorf(ctx, "Failed to delete the nic host: %s", err)
+		return nil, err
+	}
 	return nic, nil
 }
 

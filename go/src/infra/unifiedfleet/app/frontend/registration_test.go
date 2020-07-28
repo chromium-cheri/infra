@@ -959,18 +959,6 @@ func TestUpdateNic(t *testing.T) {
 			So(resp, ShouldResembleProto, nic2)
 		})
 
-		Convey("Update non-existing nic", func() {
-			nic := mockNic("nic-3")
-			ureq := &ufsAPI.UpdateNicRequest{
-				Nic:     nic,
-				Machine: "machine-1",
-			}
-			resp, err := tf.Fleet.UpdateNic(tf.C, ureq)
-			So(resp, ShouldBeNil)
-			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, "There is no Nic with NicID nic-3 in the system")
-		})
-
 		Convey("Update nic - Invalid input nil", func() {
 			req := &ufsAPI.UpdateNicRequest{
 				Nic: nil,

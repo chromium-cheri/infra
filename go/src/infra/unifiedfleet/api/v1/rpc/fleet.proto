@@ -697,7 +697,7 @@ message CreateMachineLSERequest {
   //
   // This value should follow the regex "^[a-zA-Z0-9-_]{4,63}$" (4-63 characters,
   // contains only ASCII letters, numbers, dash and underscore.
-   string machineLSE_id = 2;
+  string machineLSE_id = 2;
 
   // A host/MachineLSE cannot be added without being associated with a Machine/s.
   // Refers to the machines to associate this host/MachineLSE.
@@ -707,6 +707,8 @@ message CreateMachineLSERequest {
       },
       (google.api.field_behavior) = REQUIRED
   ];
+
+  networkOption network_option = 4;
 }
 
 message UpdateMachineLSERequest {
@@ -895,6 +897,25 @@ message UpdateNicRequest {
           type: "unified-fleet-system.appspot.com/Machine"
       }
   ];
+
+  networkOption network_option = 4;
+}
+
+message networkOption {
+  // The vlan to setup the network configurations
+  string vlan = 1 [
+      (google.api.resource_reference) = {
+          type: "unified-fleet-system.appspot.com/Vlan"
+      }
+  ];
+  // Specifying nic name for automatically assign IP
+  string nic = 2 [
+    (google.api.resource_reference) = {
+        type: "unified-fleet-system.appspot.com/Nic"
+    }
+  ];
+  // Delete the existing network configurations if existing
+  bool delete = 3;
 }
 
 message GetNicRequest {
@@ -996,6 +1017,8 @@ message UpdateKVMRequest {
           type: "unified-fleet-system.appspot.com/Rack"
       }
   ];
+
+  networkOption network_option = 4;
 }
 
 message GetKVMRequest {
@@ -1152,6 +1175,8 @@ message UpdateDracRequest {
           type: "unified-fleet-system.appspot.com/Machine"
       }
   ];
+
+  networkOption network_option = 4;
 }
 
 message GetDracRequest {
