@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab2fa0a3_242d7500",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-28T00:57:50Z",
+      "side": 1,
+      "message": "ufsMachine could be nil here, its Location could be nil too. Need some additional check.",
+      "range": {
+        "startLine": 67,
+        "startChar": 47,
+        "endLine": 67,
+        "endChar": 57
+      },
+      "revId": "f4a4cdea60a0c7a665d30bd397d751c638da4590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "538b86fa_379ab8bf",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-28T00:57:50Z",
+      "side": 1,
+      "message": "merge to previous line",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 28
+      },
+      "revId": "f4a4cdea60a0c7a665d30bd397d751c638da4590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ef20e7e_47d4923d",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-28T00:57:50Z",
+      "side": 1,
+      "message": "GetLocation().GetBarcodeName()",
+      "range": {
+        "startLine": 70,
+        "startChar": 49,
+        "endLine": 70,
+        "endChar": 57
+      },
+      "revId": "f4a4cdea60a0c7a665d30bd397d751c638da4590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44e75f29_36eb79ef",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-28T00:57:50Z",
+      "side": 1,
+      "message": "need to add more detailed comment, e.g. in2Machine\u0027s hostname will be empty. Set the ufs machine\u0027s hostname back so that further creation/updating for ufsMachine won\u0027t change the its barcode name. It takes me some while to understand why we need this...",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 69
+      },
+      "revId": "f4a4cdea60a0c7a665d30bd397d751c638da4590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36f41756_e0890bda",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-28T00:57:50Z",
+      "side": 1,
+      "message": "this is sth pretty dangerous. if there\u0027s error let\u0027s just overwrite the machine by calling importMachines or add any upserting functions.",
+      "range": {
+        "startLine": 72,
+        "startChar": 20,
+        "endLine": 72,
+        "endChar": 69
+      },
+      "revId": "f4a4cdea60a0c7a665d30bd397d751c638da4590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "320f4bf2_86c300db",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-28T00:57:50Z",
+      "side": 1,
+      "message": "merge it to previous line. Go doesn\u0027t have a line length limitation. (or it\u0027s already in the same line but get wrapped by gerrit?)",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 23
+      },
+      "revId": "f4a4cdea60a0c7a665d30bd397d751c638da4590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4301349_2ff2a837",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-28T00:57:50Z",
+      "side": 1,
+      "message": "any unittest to verify this actually works as expected?",
+      "range": {
+        "startLine": 172,
+        "startChar": 5,
+        "endLine": 172,
+        "endChar": 12
+      },
+      "revId": "f4a4cdea60a0c7a665d30bd397d751c638da4590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
