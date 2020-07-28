@@ -45,6 +45,54 @@
       "revId": "0019d89cfb8c6fc461aae29cfc2db2a3dad44bb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52bd1751_4ce51dce",
+        "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-28T07:28:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90db2260_47f13d51",
+      "range": {
+        "startLine": 276,
+        "startChar": 33,
+        "endLine": 276,
+        "endChar": 34
+      },
+      "revId": "0019d89cfb8c6fc461aae29cfc2db2a3dad44bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f1bd9c7_f0a72dbf",
+        "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-28T07:28:43Z",
+      "side": 1,
+      "message": "Taken as a todo to change and put in a comment.\n// TODO(eshwarn) : Use pattern matching instead of strings.split and add unit test",
+      "parentUuid": "f1bc90ce_bc993488",
+      "range": {
+        "startLine": 276,
+        "startChar": 5,
+        "endLine": 276,
+        "endChar": 17
+      },
+      "revId": "0019d89cfb8c6fc461aae29cfc2db2a3dad44bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
