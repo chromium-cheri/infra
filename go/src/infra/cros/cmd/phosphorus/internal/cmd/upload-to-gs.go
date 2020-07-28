@@ -114,6 +114,9 @@ func runGSUploadStep(ctx context.Context, authFlags authcli.Flags, r phosphorus.
 			r.GetConfig().GetTask().GetSynchronousOffloadDir(),
 		)
 	}
+	if err := os.MkdirAll(localPath, os.ModeDir); err != nil {
+		return "", err
+	}
 	defer func() {
 		err := os.RemoveAll(localPath)
 		if err != nil {
