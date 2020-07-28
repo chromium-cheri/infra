@@ -24,7 +24,7 @@ const (
 	// BuildIDKeyName is the key name to store Build ID in message attributes.
 	BuildIDKeyName = "build_id"
 	// DefaultMaxReceivingMessage is default max message a single flow could handle.
-	DefaultMaxReceivingMessage = 15
+	DefaultMaxReceivingMessage = 150
 )
 
 // PublishBuildID publishes a Build ID to PubSub.
