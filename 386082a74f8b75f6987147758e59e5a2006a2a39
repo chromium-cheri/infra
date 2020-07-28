@@ -46,6 +46,30 @@
       "revId": "386082a74f8b75f6987147758e59e5a2006a2a39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a40dcfd_70472041",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-28T02:35:19Z",
+      "side": 1,
+      "message": "Err.. I meant based on https://chromium.googlesource.com/infra/luci/luci-py/+/a0422a79f8bbbb190aa7127ccf430237c1bbd7f2/appengine/swarming/server/realms.py#359",
+      "parentUuid": "a0cfb58b_7198cfe8",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "386082a74f8b75f6987147758e59e5a2006a2a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
