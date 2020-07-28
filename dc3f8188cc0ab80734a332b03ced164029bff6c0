@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fca945e_833220b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-07-28T07:25:39Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "dc3f8188cc0ab80734a332b03ced164029bff6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74339c2a_b8852b8b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-07-28T07:25:39Z",
+      "side": 1,
+      "message": "please replace this if with a switch case.",
+      "revId": "dc3f8188cc0ab80734a332b03ced164029bff6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
