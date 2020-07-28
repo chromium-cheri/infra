@@ -227,6 +227,121 @@ func TestGetMachineLSE(t *testing.T) {
 	})
 }
 
+func TestGetMachineLSEFull(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	tf, validate := newTestFixtureWithContext(ctx, t)
+	defer validate()
+	Convey("GetMachineLSE", t, func() {
+		Convey("Get full machineLSE by existing ID, normal lse", func() {
+			machineLSE1, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
+				Name:     "machineLSE-1",
+				Hostname: "machineLSE-1",
+			})
+			So(err, ShouldBeNil)
+			machineLSE1.Name = util.AddPrefix(util.MachineLSECollection, machineLSE1.Name)
+
+			req := &ufsAPI.GetMachineLSEFullRequest{
+				Name: util.AddPrefix(util.MachineLSECollection, "machineLSE-1"),
+			}
+			resp, err := tf.Fleet.GetMachineLSEFull(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp.GetMachineLse(), ShouldResembleProto, machineLSE1)
+			So(resp.GetMachine(), ShouldBeNil)
+			So(resp.GetNic(), ShouldBeNil)
+			So(resp.GetNicDhcp(), ShouldBeNil)
+		})
+		Convey("Get full machineLSE by existing ID, with nic", func() {
+			machineLSE2, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
+				Name:     "machineLSE-2",
+				Nic:      "machine2-eth0",
+				Hostname: "machineLSE-2",
+			})
+			So(err, ShouldBeNil)
+			nic2 := &ufspb.Nic{
+				Name:       "machine2-eth0",
+				MacAddress: "12:34:56",
+			}
+			registration.CreateNic(ctx, nic2)
+
+			req := &ufsAPI.GetMachineLSEFullRequest{
+				Name: util.AddPrefix(util.MachineLSECollection, "machineLSE-2"),
+			}
+			resp, err := tf.Fleet.GetMachineLSEFull(tf.C, req)
+			So(err, ShouldBeNil)
+			machineLSE2.Name = util.AddPrefix(util.MachineLSECollection, machineLSE2.Name)
+			So(resp.GetMachineLse(), ShouldResembleProto, machineLSE2)
+			So(resp.GetNic(), ShouldResembleProto, nic2)
+			So(resp.GetMachine(), ShouldBeNil)
+			So(resp.GetNicDhcp(), ShouldBeNil)
+		})
+		Convey("Get full machineLSE by existing ID, with nic & machine", func() {
+			machineLSE3, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
+				Name:     "machineLSE-3",
+				Nic:      "machine3-eth0",
+				Hostname: "machineLSE-3",
+				Machines: []string{"machine3"},
+			})
+			So(err, ShouldBeNil)
+			nic3 := &ufspb.Nic{
+				Name:       "machine3-eth0",
+				MacAddress: "12:34:56",
+			}
+			registration.CreateNic(ctx, nic3)
+			machine3 := &ufspb.Machine{
+				Name: "machine3",
+			}
+			registration.CreateMachine(ctx, machine3)
+
+			req := &ufsAPI.GetMachineLSEFullRequest{
+				Name: util.AddPrefix(util.MachineLSECollection, "machineLSE-3"),
+			}
+			resp, err := tf.Fleet.GetMachineLSEFull(tf.C, req)
+			So(err, ShouldBeNil)
+			machineLSE3.Name = util.AddPrefix(util.MachineLSECollection, machineLSE3.Name)
+			So(resp.GetMachineLse(), ShouldResembleProto, machineLSE3)
+			So(resp.GetNic(), ShouldResembleProto, nic3)
+			So(resp.GetMachine(), ShouldResembleProto, machine3)
+			So(resp.GetNicDhcp(), ShouldBeNil)
+		})
+		Convey("Get full machineLSE by existing ID, with nic & machine & dhcp", func() {
+			machineLSE4, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
+				Name:     "machineLSE-4",
+				Nic:      "machine4-eth0",
+				Hostname: "machineLSE-4",
+				Machines: []string{"machine4"},
+			})
+			So(err, ShouldBeNil)
+			nic4 := &ufspb.Nic{
+				Name:       "machine4-eth0",
+				MacAddress: "12:34:56",
+			}
+			registration.CreateNic(ctx, nic4)
+			machine4 := &ufspb.Machine{
+				Name: "machine4",
+			}
+			registration.CreateMachine(ctx, machine4)
+			dhcp4 := &ufspb.DHCPConfig{
+				Hostname:   "machineLSE-4",
+				MacAddress: "12:34:56",
+				Ip:         "1.2.3.4",
+			}
+			configuration.BatchUpdateDHCPs(ctx, []*ufspb.DHCPConfig{dhcp4})
+
+			req := &ufsAPI.GetMachineLSEFullRequest{
+				Name: util.AddPrefix(util.MachineLSECollection, "machineLSE-4"),
+			}
+			resp, err := tf.Fleet.GetMachineLSEFull(tf.C, req)
+			So(err, ShouldBeNil)
+			machineLSE4.Name = util.AddPrefix(util.MachineLSECollection, machineLSE4.Name)
+			So(resp.GetMachineLse(), ShouldResembleProto, machineLSE4)
+			So(resp.GetNic(), ShouldResembleProto, nic4)
+			So(resp.GetMachine(), ShouldResembleProto, machine4)
+			So(resp.GetNicDhcp(), ShouldResembleProto, dhcp4)
+		})
+	})
+}
+
 func TestListMachineLSEs(t *testing.T) {
 	t.Parallel()
 	ctx := testingContext()

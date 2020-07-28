@@ -5,8 +5,6 @@
 package host
 
 import (
-	"fmt"
-
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
@@ -33,6 +31,8 @@ Gets the host and prints the output in JSON format.`,
 		c := &getHost{}
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
+
+		c.Flags.BoolVar(&c.full, "full", false, "get the full information of a host")
 		return c
 	},
 }
@@ -41,6 +41,8 @@ type getHost struct {
 	subcommands.CommandRunBase
 	authFlags authcli.Flags
 	envFlags  site.EnvFlags
+
+	full bool
 }
 
 func (c *getHost) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -66,6 +68,28 @@ func (c *getHost) innerRun(a subcommands.Application, args []string, env subcomm
 		Host:    e.UnifiedFleetService,
 		Options: site.DefaultPRPCOptions,
 	})
+
+	if c.full {
+		res, err := ic.GetMachineLSEFull(ctx, &ufsAPI.GetMachineLSEFullRequest{
+			Name: ufsUtil.AddPrefix(ufsUtil.MachineLSECollection, args[0]),
+		})
+		if err != nil {
+			return err
+		}
+		res.MachineLse.Name = ufsUtil.RemovePrefix(res.GetMachineLse().Name)
+		utils.PrintProtoJSON(res.GetMachineLse())
+		if res.Machine != nil {
+			utils.PrintProtoJSON(res.Machine)
+		}
+		if res.Nic != nil {
+			utils.PrintProtoJSON(res.Nic)
+		}
+		if res.NicDhcp != nil {
+			utils.PrintProtoJSON(res.NicDhcp)
+		}
+		return nil
+	}
+
 	machinelse, err := ic.GetMachineLSE(ctx, &ufsAPI.GetMachineLSERequest{
 		Name: ufsUtil.AddPrefix(ufsUtil.MachineLSECollection, args[0]),
 	})
@@ -74,7 +98,6 @@ func (c *getHost) innerRun(a subcommands.Application, args []string, env subcomm
 	}
 	machinelse.Name = ufsUtil.RemovePrefix(machinelse.Name)
 	utils.PrintProtoJSON(machinelse)
-	fmt.Println()
 	return nil
 }
 
