@@ -22,6 +22,30 @@
       "revId": "386082a74f8b75f6987147758e59e5a2006a2a39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0cfb58b_7198cfe8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-28T02:34:39Z",
+      "side": 1,
+      "message": "\u003e Note that they aren\u0027t enforced yet.\n\nLooks like we are using a union of legacy ACLs and realm ACLs currently? i.e. an access is granted either if it is allowed by legacy ACLs or by realm ACLs? Based on https://chromium.googlesource.com/infra/luci/luci-py/+/a0422a79f8bbbb190aa7127ccf430237c1bbd7f2/appengine/swarming/server/realms.py#207\n\n\u003e If the task is created in realm mode, should the /cancel and /result also be checked in realm mode?\n\nYes, we should check *only* realm ACLs for such tasks.\n\n\u003e or we use enforced_permissions list to enforce permissions by pool.\n\nWe may use enforced_permissions for tasks that do not have `realm` set if you think if will be helpful. TBH, I\u0027m not sure yet how exactly we are going to use enforced_permissions, if at all.",
+      "parentUuid": "d144be86_a42a06aa",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "386082a74f8b75f6987147758e59e5a2006a2a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
