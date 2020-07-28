@@ -73,9 +73,14 @@ CONSEQUENCE_RE = re.compile(
 class HotlistTwoLevelCache(caches.AbstractTwoLevelCache):
   """Class to manage both RAM and memcache for Hotlist PBs."""
 
-  def __init__(self, cachemanager, features_service):
+  def __init__(self, cachemanager, features_service, redis_client):
     super(HotlistTwoLevelCache, self).__init__(
-        cachemanager, 'hotlist', 'hotlist:', features_pb2.Hotlist)
+        cachemanager,
+        'hotlist',
+        'hotlist:',
+        features_pb2.Hotlist,
+        use_redis=True,
+        redis_client=redis_client)
     self.features_service = features_service
 
   def _DeserializeHotlists(
@@ -149,10 +154,15 @@ class HotlistIDTwoLevelCache(caches.AbstractTwoLevelCache):
      hotlist_names in keys will always be in lowercase.
   """
 
-  def __init__(self, cachemanager, features_service):
+  def __init__(self, cachemanager, features_service, redis_client):
     super(HotlistIDTwoLevelCache, self).__init__(
-        cachemanager, 'hotlist_id', 'hotlist_id:', int,
-        max_size=settings.issue_cache_max_size)
+        cachemanager,
+        'hotlist_id',
+        'hotlist_id:',
+        int,
+        max_size=settings.issue_cache_max_size,
+        use_redis=True,
+        redis_client=redis_client)
     self.features_service = features_service
 
   def _MakeCache(self, cache_manager, kind, max_size=None):
@@ -245,7 +255,7 @@ class HotlistIDTwoLevelCache(caches.AbstractTwoLevelCache):
 class FeaturesService(object):
   """The persistence layer for servlets in the features directory."""
 
-  def __init__(self, cache_manager, config_service):
+  def __init__(self, cache_manager, config_service, redis_client=None):
     """Initialize this object so that it is ready to use.
 
     Args:
@@ -274,8 +284,9 @@ class FeaturesService(object):
     self.canned_query_cache = caches.RamCache(
         cache_manager, 'project', max_size=1000)
 
-    self.hotlist_2lc = HotlistTwoLevelCache(cache_manager, self)
-    self.hotlist_id_2lc = HotlistIDTwoLevelCache(cache_manager, self)
+    self.hotlist_2lc = HotlistTwoLevelCache(cache_manager, self, redis_client)
+    self.hotlist_id_2lc = HotlistIDTwoLevelCache(
+        cache_manager, self, redis_client)
     self.hotlist_user_to_ids = caches.RamCache(cache_manager, 'hotlist')
 
     self.config_service = config_service
