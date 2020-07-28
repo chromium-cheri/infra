@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d2f42f3_f0423668",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-28T04:59:44Z",
+      "side": 1,
+      "message": "PTAL, I\u0027m not super confident that this is correct; It\u0027s a bit difficult to trace the use of this feature through the code.",
+      "revId": "24125c9dc0ff67f7206b816666f98acb8007c22a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
