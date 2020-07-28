@@ -330,7 +330,7 @@ export function labelNameToLabelValue(label, fieldName) {
  * @return {string} The v3 FieldDef name, e.g. 'projects/proj/fieldDefs/field'
  */
 export function fieldDefToName(projectName, fieldDef) {
-  return `projects/${projectName}/fieldDefs/${fieldDef.fieldRef.fieldName}`;
+  return `projects/${projectName}/fieldDefs/${fieldDef.fieldRef.fieldId}`;
 }
 
 /**
