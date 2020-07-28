@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1e2b720_be5fc67d",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/files/dut_state_file.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-07-28T22:49:54Z",
+      "side": 1,
+      "message": "recommend naming this package dutstate\n\nso it is used like dutstate.Read() or dutstate.ReadFile().  That way the package name is better aligned with what it contains.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 13
+      },
+      "revId": "86eaf9521a47359c366ec974b2b45f39a7299dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
