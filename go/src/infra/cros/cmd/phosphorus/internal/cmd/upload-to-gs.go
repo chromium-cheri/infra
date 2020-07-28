@@ -114,6 +114,13 @@ func runGSUploadStep(ctx context.Context, authFlags authcli.Flags, r phosphorus.
 			r.GetConfig().GetTask().GetSynchronousOffloadDir(),
 		)
 	}
+	if _, err := os.Stat(localPath); err != nil {
+		if os.IsNotExist(err) {
+			fmt.Fprintf(errorFile, "No directory to upload at path %s", localPath)
+			return "", nil
+		}
+		return "", errors.Annotate(err, "offload path malformed").Err()
+	}
 	defer func() {
 		err := os.RemoveAll(localPath)
 		if err != nil {
