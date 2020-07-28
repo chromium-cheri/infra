@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "40bcc486_25f47904",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-07-28T04:58:36Z",
+      "side": 1,
+      "message": "\u003e Shall we store the enforcement flag at task creation? \n\nThere are 3 kinds of tasks right now:\n  1. 100% legacy: have no `realm` in NewTaskRequest, have no `realm` in datastore.\n  2. 0% legacy: have `realm` in NewTaskRequest and in datastore.\n  3. 50% legacy: have no `realm` in NewTaskRequest, but have `realm` in datastore by inheriting it from `default_task_realm` in pools.cfg.\n\nFor (1) we should never enforce new ACLs.\nFor (2) we should always enforce only new ACLs.\nFor (3) right now:\n  - We use `enforced_permissions` in pools.cfg to pick what ACLs to enforce during task creation.\n  - Once such task is created it is indistinguishable from case (2).\n\nAre you proposing to store the enforcement flag at task creation so we can keep using legacy ACLs for tasks of kind (3) after they have been created?",
+      "parentUuid": "33ba2a5f_69447441",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "386082a74f8b75f6987147758e59e5a2006a2a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eeea54cb_8d43bd35",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
