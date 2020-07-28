@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0e99654_9363fd83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-07-28T20:27:02Z",
+      "side": 1,
+      "message": "Removed some try-catch to fail execution of hash computation step if it cannot load a resource.",
+      "revId": "c74ee95679a58ad73f8d17f49991ce2b1cca5268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
