@@ -506,6 +506,11 @@ func (r *GetNicRequest) Validate() error {
 	return validateResourceName(nicRegex, NicNameFormat, r.Name)
 }
 
+// Validate validates input requests of GetNicFull.
+func (r *GetNicFullRequest) Validate() error {
+	return validateResourceName(nicRegex, NicNameFormat, r.Name)
+}
+
 // Validate validates input requests of ListNics.
 func (r *ListNicsRequest) Validate() error {
 	return validatePageSize(r.PageSize)

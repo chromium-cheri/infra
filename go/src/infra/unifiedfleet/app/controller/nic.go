@@ -19,6 +19,7 @@ import (
 	ufspb "infra/unifiedfleet/api/v1/proto"
 	"infra/unifiedfleet/app/model/configuration"
 	ufsds "infra/unifiedfleet/app/model/datastore"
+	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
 	ufsUtil "infra/unifiedfleet/app/util"
 )
@@ -65,6 +66,84 @@ func CreateNic(ctx context.Context, nic *ufspb.Nic, machineName string) (*ufspb.
 
 	// Log the changes
 	SaveChangeEvents(ctx, changes)
+	return nic, nil
+}
+
+// UpdateNicHost updates the nic host in datastore.
+func UpdateNicHost(ctx context.Context, nic *ufspb.Nic, vlanName string) (*ufspb.Nic, error) {
+	f := func(ctx context.Context) error {
+		// 1. Validate the input
+		if err := validateUpdateNicHost(ctx, nic, vlanName); err != nil {
+			return err
+		}
+
+		// 1. Get the corresponding machine and host of this nic.
+		machine, err := getBrowserMachineForNic(ctx, nic.Name)
+		if err != nil {
+			return err
+		}
+		machinelses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", machine.Name, false)
+		if err != nil {
+			return errors.Annotate(err, "Fail to get the host of the machine that this nic is attached to").Err()
+		}
+		machinelse := machinelses[0]
+
+		// 3. Verify if the hostname is already set with IP. if yes, remove the current binding.
+		dhcp, err := configuration.GetDHCPConfig(ctx, machinelse.GetHostname())
+		s, ok := status.FromError(err)
+		if ok && s.Code() == codes.Internal {
+			return errors.Annotate(err, "Fail to query dhcpHost").Err()
+		}
+		if err == nil {
+			logging.Debugf(ctx, "Found existing dhcp configs for host %s", dhcp.GetHostname())
+			logging.Debugf(ctx, "Deleting dhcp %s (%s)", dhcp.GetHostname(), dhcp.GetIp())
+			if err := configuration.DeleteDHCP(ctx, dhcp.GetHostname()); err != nil {
+				return errors.New(fmt.Sprintf("Fail to delete dhcp: hostname %q, ip %q", dhcp.GetHostname(), dhcp.GetIp()))
+			}
+			ips, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": dhcp.GetIp()})
+			if err != nil {
+				return errors.New(fmt.Sprintf("Fail to query ip by ipv4 str: %q", dhcp.GetIp()))
+			}
+			ips[0].Occupied = false
+			logging.Debugf(ctx, "Update ip %s to non-occupied", ips[0].GetIpv4Str())
+			if _, err := configuration.BatchUpdateIPs(ctx, ips); err != nil {
+				return errors.New(fmt.Sprintf("Fail to update ip: %q (ipv4: %q, vlan %q)", ips[0].GetId(), ips[0].GetIpv4Str(), ips[0].GetVlan()))
+			}
+		}
+
+		// 4. Set IP and DHCP configs
+		ips, err := getFreeIP(ctx, vlanName, 1)
+		if err != nil {
+			return errors.Annotate(err, "Failed to find new IP to for nic %s", nic.Name).Err()
+		}
+		if ips[0].GetIpv4Str() == "" {
+			return errors.New(fmt.Sprintf("No empty ip is found. Found ip: %q, vlan %q", ips[0].GetId(), ips[0].GetVlan()))
+		}
+		logging.Debugf(ctx, "Get free ip %s", ips[0].GetIpv4Str())
+		ips[0].Occupied = true
+		if _, err := configuration.BatchUpdateIPs(ctx, ips); err != nil {
+			return errors.Annotate(err, "Failed to update IP %s (%s)", ips[0].GetId(), ips[0].GetIpv4Str()).Err()
+		}
+		if _, err := configuration.BatchUpdateDHCPs(ctx, []*ufspb.DHCPConfig{
+			{
+				Hostname:   machinelse.GetHostname(),
+				Ip:         ips[0].GetIpv4Str(),
+				MacAddress: nic.GetMacAddress(),
+			},
+		}); err != nil {
+			return errors.Annotate(err, "Failed to update dhcp configs for host %s and mac address %s", machinelse.GetHostname(), nic.GetMacAddress()).Err()
+		}
+		machinelse.Nic = nic.Name
+		if _, err := inventory.BatchUpdateMachineLSEs(ctx, []*ufspb.MachineLSE{machinelse}); err != nil {
+			return errors.Annotate(err, "Failed to update the correlated nic name to machine lse").Err()
+		}
+		return nil
+	}
+
+	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
+		logging.Errorf(ctx, "Failed to assign IP to the nic: %s", err)
+		return nil, err
+	}
 	return nic, nil
 }
 
@@ -199,6 +278,28 @@ func addNicToBrowserMachine(ctx context.Context, machine *ufspb.Machine, nicName
 // GetNic returns nic for the given id from datastore.
 func GetNic(ctx context.Context, id string) (*ufspb.Nic, error) {
 	return registration.GetNic(ctx, id)
+}
+
+// GetNicFull returns nic for the given id from datastore.
+func GetNicFull(ctx context.Context, id string) (*ufspb.Nic, *ufspb.Machine, *ufspb.MachineLSE, *ufspb.DHCPConfig, error) {
+	nic, err := registration.GetNic(ctx, id)
+	if err != nil {
+		return nil, nil, nil, nil, err
+	}
+	machine, err := getBrowserMachineForNic(ctx, id)
+	if err != nil {
+		return nil, nil, nil, nil, err
+	}
+	machinelses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", machine.Name, false)
+	if err != nil {
+		return nil, nil, nil, nil, err
+	}
+	hostname := machinelses[0].GetHostname()
+	dhcp, err := configuration.GetDHCPConfig(ctx, hostname)
+	if err != nil {
+		return nil, nil, nil, nil, err
+	}
+	return nic, machine, machinelses[0], dhcp, nil
 }
 
 // ListNics lists the nics
@@ -394,4 +495,13 @@ func validateUpdateNic(ctx context.Context, nic *ufspb.Nic, machineName string) 
 
 	// Check if resources does not exist
 	return ResourceExist(ctx, resourcesNotFound, nil)
+}
+
+// validateUpdateNicHost validates if a nic host can be added
+func validateUpdateNicHost(ctx context.Context, nic *ufspb.Nic, vlanName string) error {
+	if nic.GetMacAddress() != "" {
+		return errors.New("mac address of nic hasn't been specified")
+	}
+	// Check if resources does not exist
+	return ResourceExist(ctx, []*Resource{GetNicResource(nic.Name), GetVlanResource(vlanName)}, nil)
 }

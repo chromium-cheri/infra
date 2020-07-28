@@ -711,7 +711,7 @@ Examples:
 shivas update-nic -f nic.json
 Update a nic by reading a JSON file input.
 
-shivas update-nic -f nic.json -m {Machine name}
+shivas update-nic -f nic.json -machine {Machine name}
 Update a nic by reading a JSON file input and associate the nic with a different machine.
 
 shivas update-nic -i
@@ -755,7 +755,7 @@ Examples:
 shivas update-drac -f drac.json
 Update a drac by reading a JSON file input.
 
-shivas update-drac -f drac.json -m {Machine name}
+shivas update-drac -f drac.json -machine {Machine name}
 Update a drac by reading a JSON file input and associate the drac with a different machine.
 
 shivas update-drac -i
@@ -800,7 +800,7 @@ Examples:
 shivas update-kvm -f kvm.json
 Update a kvm by reading a JSON file input.
 
-shivas update-kvm -f kvm.json -r {Rack name}
+shivas update-kvm -f kvm.json -rack {Rack name}
 Update a kvm by reading a JSON file input and associate the kvm with a different rack.
 
 shivas update-kvm -i

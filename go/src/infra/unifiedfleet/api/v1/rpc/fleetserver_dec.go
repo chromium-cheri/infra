@@ -1386,3 +1386,20 @@ func (s *DecoratedFleet) GetState(ctx context.Context, req *GetStateRequest) (rs
 	}
 	return
 }
+
+func (s *DecoratedFleet) GetNicFull(ctx context.Context, req *GetNicFullRequest) (rsp *GetNicFullResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "GetNicFull", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.GetNicFull(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "GetNicFull", rsp, err)
+	}
+	return
+}

@@ -156,6 +156,17 @@ func GetDracResource(dracID string) *Resource {
 	}
 }
 
+// GetDHCPResource returns a Resource with DHCPEntity
+func GetDHCPResource(dhcpID string) *Resource {
+	return &Resource{
+		Kind: configuration.DHCPKind,
+		ID:   dhcpID,
+		Entity: &configuration.DHCPEntity{
+			ID: dhcpID,
+		},
+	}
+}
+
 // GetVlanResource returns a Resource with VlanEntity
 func GetVlanResource(vlanID string) *Resource {
 	return &Resource{

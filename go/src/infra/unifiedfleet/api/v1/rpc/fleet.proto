@@ -165,6 +165,8 @@ service Fleet {
   // Get retrieves the details of the nic
   rpc GetNic(GetNicRequest) returns (proto.Nic);
 
+
+
   // List gets all the nics
   rpc ListNics(ListNicsRequest) returns (ListNicsResponse);
 
@@ -267,6 +269,24 @@ service Fleet {
 
   // GetState retrieves the state of a resource.
   rpc GetState(GetStateRequest) returns (proto.StateRecord);
+
+  // Get retrieves all related details in UFS for the nic
+  rpc GetNicFull(GetNicFullRequest) returns (GetNicFullResponse);
+}
+
+message GetNicFullRequest {
+  // The name of the nic to retrieve.
+  string name = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = { type: "unified-fleet-system.appspot.com/Nic" }
+  ];
+}
+
+message GetNicFullResponse {
+  proto.Nic nic = 1;
+  proto.Machine machine = 2;
+  proto.MachineLSE machine_lse = 3;
+  proto.DHCPConfig dhcp = 4;
 }
 
 // Contains the required information for creating a ChromePlatform represented in
@@ -845,6 +865,12 @@ message UpdateNicRequest {
           type: "unified-fleet-system.appspot.com/Machine"
       }
   ];
+
+  string vlan = 4 [
+      (google.api.resource_reference) = {
+          type: "unified-fleet-system.appspot.com/Vlan"
+      }
+  ];
 }
 
 message GetNicRequest {
@@ -937,6 +963,12 @@ message UpdateKVMRequest {
   string rack = 3 [
       (google.api.resource_reference) = {
           type: "unified-fleet-system.appspot.com/Rack"
+      }
+  ];
+
+  string vlan = 4 [
+      (google.api.resource_reference) = {
+          type: "unified-fleet-system.appspot.com/Vlan"
       }
   ];
 }
@@ -1079,6 +1111,12 @@ message UpdateDracRequest {
   string machine = 3 [
       (google.api.resource_reference) = {
           type: "unified-fleet-system.appspot.com/Machine"
+      }
+  ];
+
+  string vlan = 4 [
+      (google.api.resource_reference) = {
+          type: "unified-fleet-system.appspot.com/Vlan"
       }
   ];
 }

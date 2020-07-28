@@ -34,6 +34,7 @@ Gets the nic and prints the output in JSON format.`,
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.commonFlags.Register(&c.Flags)
+		c.Flags.BoolVar(&c.full, "full", false, "if get the full information for a nic")
 		return c
 	},
 }
@@ -43,6 +44,8 @@ type getNic struct {
 	authFlags   authcli.Flags
 	envFlags    site.EnvFlags
 	commonFlags site.CommonFlags
+
+	full bool
 }
 
 func (c *getNic) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -72,6 +75,20 @@ func (c *getNic) innerRun(a subcommands.Application, args []string, env subcomma
 		Host:    e.UnifiedFleetService,
 		Options: site.DefaultPRPCOptions,
 	})
+	if c.full {
+		res, err := ic.GetNicFull(ctx, &ufsAPI.GetNicFullRequest{
+			Name: ufsUtil.AddPrefix(ufsUtil.NicCollection, args[0]),
+		})
+		if err != nil {
+			return err
+		}
+		res.Nic.Name = ufsUtil.RemovePrefix(res.Nic.Name)
+		utils.PrintProtoJSON(res.Nic)
+		utils.PrintProtoJSON(res.Machine)
+		utils.PrintProtoJSON(res.MachineLse)
+		utils.PrintProtoJSON(res.Dhcp)
+		return nil
+	}
 	res, err := ic.GetNic(ctx, &ufsAPI.GetNicRequest{
 		Name: ufsUtil.AddPrefix(ufsUtil.NicCollection, args[0]),
 	})
@@ -80,7 +97,6 @@ func (c *getNic) innerRun(a subcommands.Application, args []string, env subcomma
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	utils.PrintProtoJSON(res)
-	fmt.Println()
 	return nil
 }
 

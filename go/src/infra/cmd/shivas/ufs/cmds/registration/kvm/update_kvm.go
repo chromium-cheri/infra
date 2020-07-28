@@ -31,19 +31,23 @@ var UpdateKVMCmd = &subcommands.Command{
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.Flags.StringVar(&c.newSpecsFile, "f", "", cmdhelp.KVMFileText)
-		c.Flags.StringVar(&c.rackName, "r", "", "name of the rack to associate the kvm")
 		c.Flags.BoolVar(&c.interactive, "i", false, "enable interactive mode for input")
+		c.Flags.StringVar(&c.rackName, "rack", "", "name of the rack to associate the kvm")
+		c.Flags.StringVar(&c.vlanName, "vlan", "", "name of the vlan to automatically assign the IP to the kvm")
 		return c
 	},
 }
 
 type updateKVM struct {
 	subcommands.CommandRunBase
-	authFlags    authcli.Flags
-	envFlags     site.EnvFlags
-	rackName     string
+	authFlags authcli.Flags
+	envFlags  site.EnvFlags
+
 	newSpecsFile string
 	interactive  bool
+
+	rackName string
+	vlanName string
 }
 
 func (c *updateKVM) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -81,6 +85,7 @@ func (c *updateKVM) innerRun(a subcommands.Application, args []string, env subco
 	res, err := ic.UpdateKVM(ctx, &ufsAPI.UpdateKVMRequest{
 		KVM:  &kvm,
 		Rack: c.rackName,
+		Vlan: c.vlanName,
 	})
 	if err != nil {
 		return err

@@ -33,19 +33,23 @@ var UpdateDracCmd = &subcommands.Command{
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.Flags.StringVar(&c.newSpecsFile, "f", "", cmdhelp.DracFileText)
-		c.Flags.StringVar(&c.machineName, "m", "", "name of the machine to update the association of the drac to a different machine")
 		c.Flags.BoolVar(&c.interactive, "i", false, "enable interactive mode for input")
+		c.Flags.StringVar(&c.machineName, "machine", "", "name of the machine to update the association of the drac to a different machine")
+		c.Flags.StringVar(&c.machineName, "vlan", "", "name of the vlan to automatically assign the IP to drac")
 		return c
 	},
 }
 
 type updateDrac struct {
 	subcommands.CommandRunBase
-	authFlags    authcli.Flags
-	envFlags     site.EnvFlags
-	machineName  string
+	authFlags authcli.Flags
+	envFlags  site.EnvFlags
+
 	newSpecsFile string
 	interactive  bool
+
+	machineName string
+	vlanName    string
 }
 
 func (c *updateDrac) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -105,6 +109,7 @@ func (c *updateDrac) innerRun(a subcommands.Application, args []string, env subc
 	res, err := ic.UpdateDrac(ctx, &ufsAPI.UpdateDracRequest{
 		Drac:    &drac,
 		Machine: c.machineName,
+		Vlan:    c.vlanName,
 	})
 	if err != nil {
 		return err

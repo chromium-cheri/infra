@@ -31,19 +31,25 @@ var UpdateNicCmd = &subcommands.Command{
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.Flags.StringVar(&c.newSpecsFile, "f", "", cmdhelp.NicFileText)
-		c.Flags.StringVar(&c.machineName, "m", "", "name of the machine to associate the nic")
 		c.Flags.BoolVar(&c.interactive, "i", false, "enable interactive mode for input")
+		c.Flags.StringVar(&c.machineName, "machine", "", "name of the machine to associate the nic")
+		c.Flags.StringVar(&c.vlanName, "vlan", "", "name of the vlan to automatically assign the IP to nic")
+		c.Flags.StringVar(&c.nicName, "name", "", "name of the nic to update")
 		return c
 	},
 }
 
 type updateNic struct {
 	subcommands.CommandRunBase
-	authFlags    authcli.Flags
-	envFlags     site.EnvFlags
-	machineName  string
+	authFlags authcli.Flags
+	envFlags  site.EnvFlags
+
 	newSpecsFile string
 	interactive  bool
+
+	machineName string
+	vlanName    string
+	nicName     string
 }
 
 func (c *updateNic) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -74,27 +80,54 @@ func (c *updateNic) innerRun(a subcommands.Application, args []string, env subco
 	if c.interactive {
 		c.machineName = utils.GetNicInteractiveInput(ctx, ic, &nic, true)
 	} else {
-		if err = utils.ParseJSONFile(c.newSpecsFile, &nic); err != nil {
-			return err
+		if c.newSpecsFile != "" {
+			if err = utils.ParseJSONFile(c.newSpecsFile, &nic); err != nil {
+				return err
+			}
+		} else {
+			c.parseArgs(&nic)
 		}
 	}
 	nic.Name = ufsUtil.AddPrefix(ufsUtil.NicCollection, nic.Name)
 	res, err := ic.UpdateNic(ctx, &ufsAPI.UpdateNicRequest{
 		Nic:     &nic,
 		Machine: c.machineName,
+		Vlan:    c.vlanName,
 	})
 	if err != nil {
 		return err
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	utils.PrintProtoJSON(res)
-	fmt.Println()
+	fmt.Printf("Successfully update nic %s\n", res.Name)
+	if c.vlanName != "" {
+		// Log the assigned IP
+		if resp, err := ic.GetNicFull(ctx, &ufsAPI.GetNicFullRequest{
+			Name: ufsUtil.AddPrefix(ufsUtil.NicCollection, res.Name),
+		}); err == nil {
+			fmt.Printf("Newly assigned ip for this nic is: %s\n", resp.GetDhcp().GetIp())
+		}
+	}
 	return nil
 }
 
+func (c *updateNic) parseArgs(nic *ufspb.Nic) {
+	nic.Name = c.nicName
+}
+
 func (c *updateNic) validateArgs() error {
-	if !c.interactive && c.newSpecsFile == "" {
-		return cmdlib.NewUsageError(c.Flags, "Wrong usage!!\nNeither JSON input file specified nor in interactive mode to accept input.")
+	if c.newSpecsFile != "" {
+		if c.interactive {
+			return cmdlib.NewUsageError(c.Flags, "Wrong usage!!\nThe interactive & JSON mode cannot be specified at the same time.")
+		}
+	}
+	if c.newSpecsFile == "" && !c.interactive {
+		if c.nicName == "" {
+			return cmdlib.NewUsageError(c.Flags, "Wrong usage!!\nNo mode ('-new-json-file' or '-interactive') is specified, so '-name' is required.")
+		}
+		if c.machineName == "" && c.vlanName == "" {
+			return cmdlib.NewUsageError(c.Flags, "Wrong usage!!\nNo mode ('-new-json-file' or '-interactive') is specified, so one of ['-machine', '-vlan'] is required.")
+		}
 	}
 	return nil
 }

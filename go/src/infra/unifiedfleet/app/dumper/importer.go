@@ -23,7 +23,7 @@ func importCrimson(ctx context.Context) error {
 	machineDBHost := fmt.Sprintf("%s.appspot.com", machineDBConfigService)
 	logging.Debugf(ctx, "Querying host %s", machineDBHost)
 	logging.Debugf(ctx, "Comparing crimson with UFS before importing")
-	compareCrimson(ctx, machineDBHost)
+	//compareCrimson(ctx, machineDBHost)
 	logging.Debugf(ctx, "Finish exporting diff from crimson to UFS to Google Storage")
 
 	sv := &frontend.FleetServerImpl{}
@@ -82,6 +82,7 @@ func importCrimson(ctx context.Context) error {
 		return err
 	}
 	logging.Debugf(ctx, "Finish importing vlans: %#v", respVlan)
+	return nil
 
 	logging.Debugf(ctx, "Reading datacenters")
 	respDC, err := sv.ImportDatacenters(ctx, &api.ImportDatacentersRequest{

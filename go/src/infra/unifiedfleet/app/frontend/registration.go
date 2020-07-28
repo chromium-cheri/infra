@@ -320,6 +320,16 @@ func (fs *FleetServerImpl) UpdateNic(ctx context.Context, req *api.UpdateNicRequ
 	if err != nil {
 		return nil, err
 	}
+	if req.GetVlan() != "" {
+		vlans, _, err := controller.ListVlans(ctx, 10, "")
+		for _, v := range vlans {
+			logging.Debugf(ctx, "vlan: %s, %s", v.GetName(), v.GetVlanAddress())
+		}
+		_, err = controller.UpdateNicHost(ctx, req.Nic, req.GetVlan())
+		if err != nil {
+			return nil, errors.Annotate(err, "").Tag(grpcutil.InvalidArgumentTag).Err()
+		}
+	}
 	// https://aip.dev/122 - as per AIP guideline
 	nic.Name = util.AddPrefix(util.NicCollection, nic.Name)
 	return nic, err
@@ -341,6 +351,29 @@ func (fs *FleetServerImpl) GetNic(ctx context.Context, req *api.GetNicRequest) (
 	// https://aip.dev/122 - as per AIP guideline
 	nic.Name = util.AddPrefix(util.NicCollection, nic.Name)
 	return nic, err
+}
+
+// GetNicFull gets all related info of the nic from database.
+func (fs *FleetServerImpl) GetNicFull(ctx context.Context, req *api.GetNicFullRequest) (rsp *api.GetNicFullResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
+	name := util.RemovePrefix(req.Name)
+	nic, machine, host, dhcp, err := controller.GetNicFull(ctx, name)
+	if err != nil {
+		return nil, err
+	}
+	// https://aip.dev/122 - as per AIP guideline
+	nic.Name = util.AddPrefix(util.NicCollection, nic.Name)
+	return &api.GetNicFullResponse{
+		Nic:        nic,
+		Machine:    machine,
+		MachineLse: host,
+		Dhcp:       dhcp,
+	}, nil
 }
 
 // ListNics list the nics information from database.
