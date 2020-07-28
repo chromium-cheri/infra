@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4ef97d9_5ae91613",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-28T05:07:38Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "ef709d24d7c13e5ff6363319208e01b64f2397e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c68c36d1_f7d335fc",
+        "filename": "infra/tools/dockerbuild/build_types.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-28T05:07:38Z",
+      "side": 1,
+      "message": "these should have a comment at least about what they mean/what data they have (they should have had such comments before, too... 😐)",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "ef709d24d7c13e5ff6363319208e01b64f2397e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
