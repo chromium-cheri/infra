@@ -70,6 +70,30 @@
       "revId": "c531f88890516b98e279a4f0d3bc3e6be3e6dfad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9631fbef_06ef3e94",
+        "filename": "go/src/infra/cmd/skylab/internal/inventory/inventoryclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-07-28T00:29:09Z",
+      "side": 1,
+      "message": "Before apply changes:\n[W2020-07-27T17:08:51.666127-07:00 1956509 0 client.go:292] RPC failed permanently: rpc error: code \u003d FailedPrecondition desc \u003d update device setup: the servo port: \u00279998\u0027 is already used in \"chromeos1-row4-rack4-labstation\" {\"error\":\"rpc error: code \u003d FailedPrecondition desc \u003d update device setup: the servo port: \u00279998\u0027 is already used in \\\"chromeos1-row4-rack4-labstation\\\"\", \"host\":\"cros-lab-inventory-dev.appspot.com\", \"method\":\"UpdateCrosDevicesSetup\", \"service\":\"inventory.Inventory\"}\nskylab: update DUT to inventory: update setup configs: rpc error: code \u003d FailedPrecondition desc \u003d update device setup: the servo port: \u00279998\u0027 is already used in \"chromeos1-row4-rack4-labstation\"\n\n-----\nAfter change\n\n[W2020-07-27T17:27:11.225262-07:00 1962327 0 client.go:292] RPC failed permanently: rpc error: code \u003d FailedPrecondition desc \u003d update device setup: the servo port: \u00279998\u0027 is already used in \"chromeos1-row4-rack4-labstation\" {\"error\":\"rpc error: code \u003d FailedPrecondition desc \u003d update device setup: the servo port: \u00279998\u0027 is already used in \\\"chromeos1-row4-rack4-labstation\\\"\", \"host\":\"cros-lab-inventory-dev.appspot.com\", \"method\":\"UpdateCrosDevicesSetup\", \"service\":\"inventory.Inventory\"}\nskylab: update DUT to inventory: update setup configs: update device setup: the servo port: \u00279998\u0027 is already used in \"chromeos1-row4-rack4-labstation\"\nexit status 1\n\nHonestly I ddid not. found how can we block the mesage of \"RPC failed\" which we need to show only in verbose mode",
+      "parentUuid": "5952f3e9_0111d723",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 3
+      },
+      "revId": "c531f88890516b98e279a4f0d3bc3e6be3e6dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
