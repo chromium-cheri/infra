@@ -10,3 +10,6 @@ class DuplicatePackage(Exception):
 
 class UnsupportedPackagePlatform(Exception):
   pass
+
+class BadDirectoryPermission(Exception):
+  pass

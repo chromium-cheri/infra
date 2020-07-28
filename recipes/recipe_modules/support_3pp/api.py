@@ -294,6 +294,9 @@ This module uses the following named caches:
   * `windows_sdk` - Cache for `depot_tools/windows_sdk`. Only on Windows.
 """
 
+import hashlib
+import logging
+import os
 import re
 
 from google.protobuf import json_format as jsonpb
@@ -304,6 +307,7 @@ from recipe_engine import recipe_api
 from .resolved_spec import ResolvedSpec, parse_name_version, tool_platform
 from .resolved_spec import platform_for_host
 from .exceptions import BadParse, DuplicatePackage, UnsupportedPackagePlatform
+from .exceptions import BadDirectoryPermission
 
 from . import create
 from . import cipd_spec
@@ -506,20 +510,23 @@ class Support3ppApi(recipe_api.RecipeApi):
     self._resolved_packages[key] = ret
     return ret
 
-  def _build_resolved_spec(self, spec, version, force_build):
+  def _build_resolved_spec(self, spec, version,
+                           infra_3pp_revision,
+                           force_build):
     """Builds the resolved spec. All dependencies for this spec must already be
     built.
 
     Args:
       * spec (ResolvedSpec) - The spec to build.
       * version (str) - The symver of the package that we want to build.
+      * infra_3pp_revision (str) - infra/3pp git revision used.
       * force_build (bool) - If True, ignore remote server checks.
 
     Returns CIPDSpec for the built package.
     """
     return create.build_resolved_spec(
       self.m, self._resolve_for, self._built_packages, force_build,
-      spec, version)
+      spec, version, infra_3pp_revision)
 
   def load_packages_from_path(self, path):
     """Loads all package definitions from the given path.
@@ -571,7 +578,83 @@ class Support3ppApi(recipe_api.RecipeApi):
 
     return discovered
 
-  def ensure_uploaded(self, packages=(), platform='', force_build=False):
+  BadDirectoryPermission = BadDirectoryPermission
+  def get_directory_hash(self, directory):
+    """Computes and returns SHA hash of a directory contents by iterating over
+    with os.walk provided directory path.
+
+    Args:
+      * directory(Path): directory for which hash is computed.
+
+    Returns:
+      Returns SHA hash of contents in the directory.
+
+    Raises a BadDirectoryPermission exception if cannot access a file in given
+    directory. This in turn might stop further recipe execution.
+    """
+    sha = hashlib.sha256()
+    for f_name in self.m.file.listdir(name='os_walk',
+                                      source=directory,
+                                      recursive=True,
+                                      test_data=['file']):
+      f_path = self.m.path.join(directory, f_name)
+      try:
+        f_stream = self.m.file.read_raw(name='read %s' % f_name,
+                                        source=f_path,
+                                        test_data='foobar')
+
+        sha.update(hashlib.sha256(f_stream).hexdigest())
+
+      except IOError as e:  # pragma: no cover
+        logging.warning('Cannot open %s because %s' % (f_path, e))
+        raise BadDirectoryPermission('Error computing hash for %s' % f_path)
+
+    return sha.hexdigest()
+
+  def self_hash(self):
+    """Calculates SHA256 hash for support_3pp module and recipe.
+
+    This includes:
+      * The hash of this file (3pp.py)
+      * The hash of the support_3pp recipe module
+      * The hash of the dockerbuild script directory
+
+    Returns:
+      A list[str] of 3 hashes computed.
+
+    Raises a BadDirectoryPermission exception if cannot access a file in given
+    directory. This in turn might stop further recipe execution.
+    """
+    # Hash of support_3pp recipe module.
+    recipe_module_path = self.repo_resource('recipes', 'recipe_modules',
+                                            'support_3pp')
+    module_hash = self.get_directory_hash(recipe_module_path)
+
+    # Hash of 3pp.py file.
+    recipe_hash = hashlib.sha256()
+    recipe_file_path = self.repo_resource('recipes', 'recipes', '3pp.py')
+    try:
+      f_stream = self.m.file.read_raw(name='read 3pp.py',
+                                      source=recipe_file_path,
+                                      test_data='foobar')
+
+      recipe_hash.update(hashlib.sha256(f_stream).hexdigest())
+      recipe_hash = recipe_hash.hexdigest()
+
+    except IOError as e:  # pragma: no cover
+      logging.warning('Cannot open 3pp.py because %s' % e)
+      raise BadDirectoryPermission('Error computing hash for 3pp.py')
+
+    # Hash of infra/tools/dockerbuild.
+    dockerbuild_path = self.repo_resource('infra', 'tools', 'dockerbuild')
+    dockerbuild_hash = self.get_directory_hash(dockerbuild_path)
+
+    return [module_hash, recipe_hash, dockerbuild_hash]
+
+
+  def ensure_uploaded(self, packages=(), platform='',
+                      infra_3pp_revision=None,
+                      force_build=False):
     """Executes entire {fetch,build,package,verify,upload} pipeline for all the
     packages listed, targeting the given platform.
 
@@ -582,6 +665,8 @@ class Support3ppApi(recipe_api.RecipeApi):
       * platform (str) - If specified, the CIPD ${platform} to build for.
         If unspecified, this will be the appropriate CIPD ${platform} for the
         current host machine.
+      * infra_3pp_revision(str|None) - If specified, depicts 3pp revision used
+        for this build.
 
     Returns (list[(cipd_pkg, cipd_version)], set[str]) of built CIPD packages
     and their tagged versions, as well as a list of unsupported packages.
@@ -611,5 +696,6 @@ class Support3ppApi(recipe_api.RecipeApi):
     ret = []
     with self.m.step.defer_results():
       for spec, version in sorted(expanded_build_plan):
-        ret.append(self._build_resolved_spec(spec, version, force_build))
+        ret.append(self._build_resolved_spec(spec, version, infra_3pp_revision,
+                   force_build))
     return ret, unsupported
