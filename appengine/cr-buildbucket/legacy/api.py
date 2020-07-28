@@ -344,9 +344,34 @@ def _override_builder_cfg_func(parameters):
   if not overrides_dict:
     return None
 
-  overrides = project_config_pb2.Builder()
-  protoutil.merge_dict(overrides_dict, overrides)
-  return lambda cfg: flatten_swarmingcfg.merge_builder(cfg, overrides)
+  base_overrides = project_config_pb2.Builder()
+  protoutil.merge_dict(overrides_dict, base_overrides)
+
+  def _merge(cfg):
+    overrides = project_config_pb2.Builder()
+    overrides.CopyFrom(base_overrides)
+
+    # handle the case where the caller is updating the old recipe message but
+    # the `cfg` uses the new `exe` field.
+    if cfg.HasField('exe') and overrides.HasField('recipe'):
+      exe, recipe = overrides.exe, overrides.recipe
+
+      if recipe.name:
+        overrides.input.properties['recipe'] = recipe.name
+      exe.cipd_package = recipe.cipd_package
+      exe.cipd_version = recipe.cipd_version
+      for prop in recipe.properties:
+        key, value = prop.split(':', 1)
+        overrides.input.properties[key] = value
+      for prop in recipe.properties_j:
+        key, value_json = prop.split(':', 1)
+        overrides.input.properties[key] = json.loads(value_json)
+
+      overrides.recipe.ClearField()
+
+    return flatten_swarmingcfg.merge_builder(cfg, overrides)
+
+  return _merge
 
 
 def builds_to_messages(builds, include_lease_key=False):
