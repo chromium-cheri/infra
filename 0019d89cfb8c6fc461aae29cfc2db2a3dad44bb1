@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90db2260_47f13d51",
+        "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-28T00:36:04Z",
+      "side": 1,
+      "message": "getFieldFunc",
+      "range": {
+        "startLine": 276,
+        "startChar": 33,
+        "endLine": 276,
+        "endChar": 34
+      },
+      "revId": "0019d89cfb8c6fc461aae29cfc2db2a3dad44bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1bc90ce_bc993488",
+        "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-28T00:36:04Z",
+      "side": 1,
+      "message": "this file needs unittest. Plus this function should be moved to the next CL as all its callers are added in next CL.",
+      "range": {
+        "startLine": 276,
+        "startChar": 5,
+        "endLine": 276,
+        "endChar": 17
+      },
+      "revId": "0019d89cfb8c6fc461aae29cfc2db2a3dad44bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
