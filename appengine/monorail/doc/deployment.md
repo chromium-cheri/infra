@@ -205,6 +205,8 @@ If any step below fails. Stop the deploy and ping
             ```
             git cherry-pick -x [*cherry-picked commit SHA*]
             ```
+            Note: you may need to `git fetch origin` if the cherry-pick
+            commit was merged after you created your branch.
     1.  Push your local branch to remote origin and tag it as
         <your_release_branch_name>:refs/releases/monorail/x, where x is your *deployment number*:
         ```
