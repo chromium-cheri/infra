@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "5a227ed3_06f1d0a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-07-28T16:32:42Z",
+      "side": 1,
+      "message": "I agree with your point, however at this CL, I am trying to get tagging started, not fail recipe execution due to any failure in hash calculations.\n\nThat\u0027s the reason have 3pp_revision as optional arg as well as failing hash calculation of any individual file does not fail hash calculation as a whole.\n\nHowever, if you think I turn it all at once, I don\u0027t see any issue there as well. WDYT?",
+      "revId": "da6671384d2c317e8155ee62f9b92daeccd1786c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6a76fdc_39706d18",
         "filename": "recipes/recipe_modules/support_3pp/api.py",
         "patchSetId": 4
@@ -65,6 +82,30 @@
     },
     {
       "key": {
+        "uuid": "930c6272_4f860d31",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-07-28T16:32:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb58bb88_41b40969",
+      "range": {
+        "startLine": 606,
+        "startChar": 11,
+        "endLine": 606,
+        "endChar": 12
+      },
+      "revId": "da6671384d2c317e8155ee62f9b92daeccd1786c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d53db87_82890c04",
         "filename": "recipes/recipe_modules/support_3pp/api.py",
         "patchSetId": 4
@@ -88,6 +129,30 @@
     },
     {
       "key": {
+        "uuid": "6ba0cff8_535fe304",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-07-28T16:32:42Z",
+      "side": 1,
+      "message": "It\u0027d be a design question. ATM, I am trying to be as lenient as possible, as tagging with 3pp revision is left optional. Once I turn that to be required, I plan on removing these overly catching exceptions.\n\nIn reality this should not happen. However, it is here, because if there\u0027s a directory where, recipe fails to read one file, do we generate hash from other files, atm we are doing so. Because not able to tag is not allowed to fail the recipe.",
+      "parentUuid": "0d53db87_82890c04",
+      "range": {
+        "startLine": 608,
+        "startChar": 10,
+        "endLine": 608,
+        "endChar": 18
+      },
+      "revId": "da6671384d2c317e8155ee62f9b92daeccd1786c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c72e302d_1c3212e6",
         "filename": "recipes/recipe_modules/support_3pp/api.py",
         "patchSetId": 4
@@ -99,6 +164,30 @@
       "writtenOn": "2020-07-28T16:23:18Z",
       "side": 1,
       "message": "capturing Exception is generally considered overly broad",
+      "range": {
+        "startLine": 610,
+        "startChar": 11,
+        "endLine": 610,
+        "endChar": 20
+      },
+      "revId": "da6671384d2c317e8155ee62f9b92daeccd1786c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ea9b858_57887d4a",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-07-28T16:32:42Z",
+      "side": 1,
+      "message": "Same reason as above, removing this try-catch wouldn\u0027t affect anything once we are confident.",
+      "parentUuid": "c72e302d_1c3212e6",
       "range": {
         "startLine": 610,
         "startChar": 11,
