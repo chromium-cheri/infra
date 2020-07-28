@@ -320,6 +320,16 @@ func (fs *FleetServerImpl) UpdateNic(ctx context.Context, req *api.UpdateNicRequ
 	if err != nil {
 		return nil, err
 	}
+	if req.GetNetworkOption() != nil {
+		if req.GetNetworkOption().GetDelete() {
+			_, err = controller.DeleteNicHost(ctx, req.Nic)
+		} else {
+			_, err = controller.UpdateNicHost(ctx, req.Nic, req.GetNetworkOption().GetVlan())
+		}
+		if err != nil {
+			return nil, util.UpdateHostError{Err: err}
+		}
+	}
 	// https://aip.dev/122 - as per AIP guideline
 	nic.Name = util.AddPrefix(util.NicCollection, nic.Name)
 	return nic, err
