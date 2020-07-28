@@ -16,6 +16,121 @@
       "revId": "da6671384d2c317e8155ee62f9b92daeccd1786c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6a76fdc_39706d18",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-07-28T16:23:18Z",
+      "side": 1,
+      "message": "die here, I think",
+      "range": {
+        "startLine": 602,
+        "startChar": 12,
+        "endLine": 602,
+        "endChar": 19
+      },
+      "revId": "da6671384d2c317e8155ee62f9b92daeccd1786c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb58bb88_41b40969",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-07-28T16:23:18Z",
+      "side": 1,
+      "message": "Nit: unneeded comment",
+      "range": {
+        "startLine": 606,
+        "startChar": 11,
+        "endLine": 606,
+        "endChar": 12
+      },
+      "revId": "da6671384d2c317e8155ee62f9b92daeccd1786c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d53db87_82890c04",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-07-28T16:23:18Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem right; we should die, I think",
+      "range": {
+        "startLine": 608,
+        "startChar": 10,
+        "endLine": 608,
+        "endChar": 18
+      },
+      "revId": "da6671384d2c317e8155ee62f9b92daeccd1786c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c72e302d_1c3212e6",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-07-28T16:23:18Z",
+      "side": 1,
+      "message": "capturing Exception is generally considered overly broad",
+      "range": {
+        "startLine": 610,
+        "startChar": 11,
+        "endLine": 610,
+        "endChar": 20
+      },
+      "revId": "da6671384d2c317e8155ee62f9b92daeccd1786c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4498cd8e_d3809074",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-07-28T16:23:18Z",
+      "side": 1,
+      "message": "die here too",
+      "range": {
+        "startLine": 646,
+        "startChar": 14,
+        "endLine": 646,
+        "endChar": 21
+      },
+      "revId": "da6671384d2c317e8155ee62f9b92daeccd1786c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
