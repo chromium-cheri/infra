@@ -16,6 +16,92 @@
       "revId": "c74ee95679a58ad73f8d17f49991ce2b1cca5268",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de52a3da_cb5392c9",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-28T21:14:46Z",
+      "side": 1,
+      "message": "imo I would consider having a single helper script which you invoke with a path and it returns the sha256. I don\u0027t think it\u0027s worth having this logic inside the recipe code itself.\n\nMaybe\n\n  compute_files_hash.py dirpath dirpath filepath\n\nor something like that.",
+      "revId": "c74ee95679a58ad73f8d17f49991ce2b1cca5268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2f7ecf3_324b4084",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-28T21:14:46Z",
+      "side": 1,
+      "message": "imo, just let the original exception fly; I think it should have enough context to debug.",
+      "range": {
+        "startLine": 608,
+        "startChar": 13,
+        "endLine": 608,
+        "endChar": 20
+      },
+      "revId": "c74ee95679a58ad73f8d17f49991ce2b1cca5268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2243fed_5ecc73e9",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-28T21:14:46Z",
+      "side": 1,
+      "message": "logging isn\u0027t supported in the recipe engine :(\n\nHave to finish killing annotator protocol for this to be added.",
+      "range": {
+        "startLine": 609,
+        "startChar": 8,
+        "endLine": 609,
+        "endChar": 15
+      },
+      "revId": "c74ee95679a58ad73f8d17f49991ce2b1cca5268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34227fc9_1296ea66",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-28T21:14:46Z",
+      "side": 1,
+      "message": "such a script would also be useful to compute package hashes. In fact, since we call `load_packages_from_path`, support_3pp could internally track this hash and update it for each loaded package set automatically.",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "c74ee95679a58ad73f8d17f49991ce2b1cca5268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
