@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "90b34165_64f50cfd",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-28T22:48:51Z",
+      "side": 1,
+      "message": "Can GetMachine return both err and ufsMachine as nil? I don\u0027t think so",
+      "parentUuid": "ab2fa0a3_242d7500",
+      "range": {
+        "startLine": 67,
+        "startChar": 47,
+        "endLine": 67,
+        "endChar": 57
+      },
+      "revId": "f4a4cdea60a0c7a665d30bd397d751c638da4590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "538b86fa_379ab8bf",
         "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "f4a4cdea60a0c7a665d30bd397d751c638da4590",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f81398d2_8aee0be3",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-28T22:48:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "538b86fa_379ab8bf",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 28
+      },
+      "revId": "f4a4cdea60a0c7a665d30bd397d751c638da4590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,54 @@
     },
     {
       "key": {
+        "uuid": "fe2ad94f_c677fed3",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-28T22:48:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ef20e7e_47d4923d",
+      "range": {
+        "startLine": 70,
+        "startChar": 49,
+        "endLine": 70,
+        "endChar": 57
+      },
+      "revId": "f4a4cdea60a0c7a665d30bd397d751c638da4590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8baaf5b_8ce7fbde",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-28T22:48:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44e75f29_36eb79ef",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 69
+      },
+      "revId": "f4a4cdea60a0c7a665d30bd397d751c638da4590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36f41756_e0890bda",
         "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
         "patchSetId": 8
@@ -105,6 +201,30 @@
       "writtenOn": "2020-07-28T00:57:50Z",
       "side": 1,
       "message": "this is sth pretty dangerous. if there\u0027s error let\u0027s just overwrite the machine by calling importMachines or add any upserting functions.",
+      "range": {
+        "startLine": 72,
+        "startChar": 20,
+        "endLine": 72,
+        "endChar": 69
+      },
+      "revId": "f4a4cdea60a0c7a665d30bd397d751c638da4590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5b3fd69_74969114",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-28T22:48:51Z",
+      "side": 1,
+      "message": "Agreed, I\u0027m not really comfortable with string compare in err. The reason why this is done is to avoid updating update_time for the machine (Which happens if we simply update it for all sort of errors).",
+      "parentUuid": "36f41756_e0890bda",
       "range": {
         "startLine": 72,
         "startChar": 20,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "f76af480_44f6d836",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-28T22:48:51Z",
+      "side": 1,
+      "message": "Will do. I think it was go fmt/human error 😞.",
+      "parentUuid": "320f4bf2_86c300db",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 23
+      },
+      "revId": "f4a4cdea60a0c7a665d30bd397d751c638da4590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4301349_2ff2a837",
         "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
         "patchSetId": 8
@@ -160,6 +304,30 @@
       "revId": "f4a4cdea60a0c7a665d30bd397d751c638da4590",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8f08607_e0d0f74b",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-07-28T22:48:51Z",
+      "side": 1,
+      "message": "Added unittest for Compare",
+      "parentUuid": "f4301349_2ff2a837",
+      "range": {
+        "startLine": 172,
+        "startChar": 5,
+        "endLine": 172,
+        "endChar": 12
+      },
+      "revId": "f4a4cdea60a0c7a665d30bd397d751c638da4590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
