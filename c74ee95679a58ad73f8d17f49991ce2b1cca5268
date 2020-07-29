@@ -82,6 +82,23 @@
     },
     {
       "key": {
+        "uuid": "7626ae6a_09573133",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-07-29T05:21:12Z",
+      "side": 1,
+      "message": "I think I\u0027m a bit confused on this parameter. The comments here say it\u0027s a git revision, but it\u0027s actually taking the hash?",
+      "revId": "c74ee95679a58ad73f8d17f49991ce2b1cca5268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34227fc9_1296ea66",
         "filename": "recipes/recipe_modules/support_3pp/tests/full.py",
         "patchSetId": 5
