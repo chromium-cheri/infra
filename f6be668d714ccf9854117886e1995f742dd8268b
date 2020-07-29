@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "609703e1_0b789fb3",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-29T15:25:51Z",
+      "side": 1,
+      "message": "nit: this may be nicer as a member of `spec`\n\n   spec.is_py3_only\n\n(may need to make spec a data class with e.g. the attrs library, or deriving a class from the named tuple:\n\n   class Spec(namedtuple(\u0027_Spec\u0027, \u0027field field field\u0027)):\n     @property\n     def is_py3_only(self):\n       return self.pyversions \u003d\u003d [\u0027py3\u0027]\n\n)",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "f6be668d714ccf9854117886e1995f742dd8268b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
