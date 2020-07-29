@@ -149,6 +149,11 @@ func DeleteRack(ctx context.Context, id string) error {
 		if rack.GetChromeBrowserRack() != nil {
 			// 3. Delete the switches
 			if switchIDs := rack.GetChromeBrowserRack().GetSwitches(); switchIDs != nil {
+				for _, switchID := range switchIDs {
+					if err := validateDeleteSwitch(ctx, switchID); err != nil {
+						return errors.Annotate(err, "validation failed - Unable to delete switch %s", switchID).Err()
+					}
+				}
 				// we use this func as it is a non-atomic operation and can be used to
 				// run within a transaction to make it atomic. Datastore doesnt allow
 				// nested transactions.
@@ -159,6 +164,11 @@ func DeleteRack(ctx context.Context, id string) error {
 
 			// 4. Delete the KVMs
 			if kvmIDs := rack.GetChromeBrowserRack().GetKvms(); kvmIDs != nil {
+				for _, kvmID := range kvmIDs {
+					if err := validateDeleteKVM(ctx, kvmID); err != nil {
+						return errors.Annotate(err, "validation failed - unable to delete kvm %s", kvmID).Err()
+					}
+				}
 				// we use this func as it is a non-atomic operation and can be used to
 				// run within a transaction to make it atomic. Datastore doesnt allow
 				// nested transactions.
@@ -169,12 +179,47 @@ func DeleteRack(ctx context.Context, id string) error {
 
 			// 5. Delete the RPMs
 			if rpmIDs := rack.GetChromeBrowserRack().GetRpms(); rpmIDs != nil {
+				for _, rpmID := range rpmIDs {
+					if err := validateDeleteRPM(ctx, rpmID); err != nil {
+						return errors.Annotate(err, "validation failed - unable to delete rpm %s", rpmID).Err()
+					}
+				}
 				// we use this func as it is a non-atomic operation and can be used to
 				// run within a transaction to make it atomic. Datastore doesnt allow
 				// nested transactions.
 				if err = registration.BatchDeleteRPMs(ctx, rpmIDs); err != nil {
 					return errors.Annotate(err, "Failed to delete associated RPMs %s", rpmIDs).Err()
 				}
+			}
+
+			// Update Nic table indexing for rack
+			nics, err := registration.QueryNicByPropertyName(ctx, "rack", id, false)
+			if err != nil {
+				return errors.Annotate(err, "Failed to query nics for rack %s", id).Err()
+			}
+			for _, nic := range nics {
+				// This is a output only field used for indexing nic table
+				nic.Rack = ""
+			}
+			// we use this func as it is a non-atomic operation and can be used to
+			// run within a transaction. Datastore doesnt allow nested transactions.
+			if _, err := registration.BatchUpdateNics(ctx, nics); err != nil {
+				return errors.Annotate(err, "Unable to update nic %s", nics).Err()
+			}
+
+			// Update Drac table indexing for rack
+			dracs, err := registration.QueryDracByPropertyName(ctx, "rack", id, false)
+			if err != nil {
+				return errors.Annotate(err, "Failed to query dracs for rack %s", id).Err()
+			}
+			for _, drac := range dracs {
+				// This is a output only field used for indexing drac table
+				drac.Rack = ""
+			}
+			// we use this func as it is a non-atomic operation and can be used to
+			// run within a transaction. Datastore doesnt allow nested transactions.
+			if _, err := registration.BatchUpdateDracs(ctx, dracs); err != nil {
+				return errors.Annotate(err, "Unable to update drac %s", dracs).Err()
 			}
 		}
 
