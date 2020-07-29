@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b776bf22_651d37d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-29T08:13:24Z",
+      "side": 1,
+      "message": "kk, I will use this later when I add more output format (json/csv)",
+      "parentUuid": "bc940cac_c613951a",
+      "revId": "875a11b7dd1332c6f111fe4e4c60c3e7257b2a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00de9cbe_69d09577",
         "filename": "go/src/infra/cmd/shivas/ufs/cmds/labsetup/host/add_host.go",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2020-07-29T04:23:40Z",
       "side": 1,
       "message": "with json input?",
+      "revId": "875a11b7dd1332c6f111fe4e4c60c3e7257b2a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7824b28_2ce2b520",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/labsetup/host/add_host.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-29T08:13:24Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "00de9cbe_69d09577",
       "revId": "875a11b7dd1332c6f111fe4e4c60c3e7257b2a10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "21d0d900_7c44f4e0",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/host/get_host.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-29T08:13:24Z",
+      "side": 1,
+      "message": "it\u0027s intentional to separate the special/mode/common flags",
+      "parentUuid": "c302ec10_0035908d",
+      "revId": "875a11b7dd1332c6f111fe4e4c60c3e7257b2a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e87423c_2b0e6d2b",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/host/get_host.go",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2020-07-29T04:23:40Z",
       "side": 1,
       "message": "extra line",
+      "revId": "875a11b7dd1332c6f111fe4e4c60c3e7257b2a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a9f746a_77b4e9dc",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/host/get_host.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-29T08:13:24Z",
+      "side": 1,
+      "message": "it\u0027s intentional to separate the special/mode/common parameters",
+      "parentUuid": "5e87423c_2b0e6d2b",
       "revId": "875a11b7dd1332c6f111fe4e4c60c3e7257b2a10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -84,6 +156,24 @@
       "revId": "875a11b7dd1332c6f111fe4e4c60c3e7257b2a10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92585308_76b00ae6",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/host/get_host.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-29T08:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc55a475_4fa31be7",
+      "revId": "875a11b7dd1332c6f111fe4e4c60c3e7257b2a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
