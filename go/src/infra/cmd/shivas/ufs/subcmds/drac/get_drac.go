@@ -37,7 +37,7 @@ Gets the drac and prints the output in JSON format.`,
 		c.envFlags.Register(&c.Flags)
 		c.commonFlags.Register(&c.Flags)
 
-		c.Flags.BoolVar(&c.full, "full", false, "get the full information of a drac")
+		c.Flags.BoolVar(&c.full, "full", false, "get the full information of a host")
 		return c
 	},
 }

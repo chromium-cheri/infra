@@ -36,7 +36,7 @@ var UpdateDracCmd = &subcommands.Command{
 		c.Flags.BoolVar(&c.interactive, "i", false, "enable interactive mode for input")
 
 		c.Flags.StringVar(&c.machineName, "machine", "", "name of the machine to update the association of the drac to a different machine")
-		c.Flags.StringVar(&c.dracName, "name", "", "name of the drac to update")
+		c.Flags.StringVar(&c.dracName, "name", "", "the vlan to assign the drac to")
 		c.Flags.StringVar(&c.vlanName, "vlan", "", "the vlan to assign the drac to")
 		c.Flags.BoolVar(&c.deleteVlan, "delete-vlan", false, "if deleting the ip assignment for the drac")
 		return c

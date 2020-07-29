@@ -198,7 +198,7 @@ func UpdateDracHost(ctx context.Context, drac *ufspb.Drac, vlanName string) erro
 	}
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		logging.Errorf(ctx, "Failed to assign IP to the drac: %s", err)
+		logging.Errorf(ctx, "Failed to assign IP to the nic: %s", err)
 		return err
 	}
 	return nil
