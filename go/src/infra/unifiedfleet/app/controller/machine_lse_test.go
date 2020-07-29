@@ -17,6 +17,7 @@ import (
 	"infra/unifiedfleet/app/model/history"
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
+	"infra/unifiedfleet/app/model/state"
 	"infra/unifiedfleet/app/util"
 )
 
@@ -183,8 +184,14 @@ func TestCreateMachineLSE(t *testing.T) {
 			dhcp, err := configuration.GetDHCPConfig(ctx, "machinelse-with-ip")
 			So(err, ShouldBeNil)
 			So(dhcp.GetIp(), ShouldEqual, "192.168.40.0")
+			s, err := state.GetStateRecord(ctx, "machineLSEs/machinelse-with-ip")
+			So(err, ShouldBeNil)
+			So(s.GetState(), ShouldEqual, ufspb.State_STATE_DEPLOYED_PRE_SERVING)
+			s, err = state.GetStateRecord(ctx, "machines/machine-with-ip")
+			So(err, ShouldBeNil)
+			So(s.GetState(), ShouldEqual, ufspb.State_STATE_SERVING)
 
-			// No changes are recorded as the creation fails
+			// verify changes
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "machineLSEs/machinelse-with-ip")
 			So(err, ShouldBeNil)
 			So(changes, ShouldHaveLength, 1)
@@ -636,6 +643,12 @@ func TestUpdateMachineLSE(t *testing.T) {
 			m, err := UpdateMachineLSE(ctx, machineLSE1, nil)
 			So(err, ShouldBeNil)
 			So(m.GetChromeBrowserMachineLse().GetVms(), ShouldHaveLength, 2)
+			s, err := state.GetStateRecord(ctx, "vms/vm1")
+			So(err, ShouldBeNil)
+			So(s.GetState(), ShouldEqual, ufspb.State_STATE_DEPLOYED_PRE_SERVING)
+			s, err = state.GetStateRecord(ctx, "vms/vm2")
+			So(err, ShouldBeNil)
+			So(s.GetState(), ShouldEqual, ufspb.State_STATE_DEPLOYED_PRE_SERVING)
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "machineLSEs/machinelse-update1")
 			So(err, ShouldBeNil)

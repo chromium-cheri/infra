@@ -23,6 +23,7 @@ import (
 	ufsds "infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
+	"infra/unifiedfleet/app/model/state"
 	"infra/unifiedfleet/app/util"
 )
 
@@ -124,6 +125,25 @@ func CreateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, machine
 		if _, err := inventory.BatchUpdateMachineLSEs(ctx, []*ufspb.MachineLSE{machinelse}); err != nil {
 			return errors.Annotate(err, "Failed to BatchUpdate MachineLSEs %s", machinelse.Name).Err()
 		}
+
+		// 7. Update states
+		stateRecords := make([]*ufspb.StateRecord, 0)
+		for _, m := range machinelse.Machines {
+			stateRecords = append(stateRecords, &ufspb.StateRecord{
+				State:        ufspb.State_STATE_SERVING,
+				ResourceName: util.AddPrefix(util.MachineCollection, m),
+				User:         util.CurrentUser(ctx),
+			})
+		}
+		stateRecords = append(stateRecords, &ufspb.StateRecord{
+			State:        ufspb.State_STATE_DEPLOYED_PRE_SERVING,
+			ResourceName: util.AddPrefix(util.MachineLSECollection, machinelse.GetName()),
+			User:         util.CurrentUser(ctx),
+		})
+		if _, err := state.BatchUpdateStates(ctx, stateRecords); err != nil {
+			return err
+		}
+
 		return nil
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
@@ -187,6 +207,21 @@ func UpdateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, machine
 		// run within a transaction. Datastore doesnt allow nested transactions.
 		if _, err = inventory.BatchUpdateMachineLSEs(ctx, []*ufspb.MachineLSE{machinelse}); err != nil {
 			return errors.Annotate(err, "Unable to create MachineLSE %s", machinelse.Name).Err()
+		}
+
+		// 5. Update states
+		stateRecords := make([]*ufspb.StateRecord, 0)
+		if browserLSE := machinelse.GetChromeBrowserMachineLse(); browserLSE != nil {
+			for _, vm := range browserLSE.GetVms() {
+				stateRecords = append(stateRecords, &ufspb.StateRecord{
+					State:        ufspb.State_STATE_DEPLOYED_PRE_SERVING,
+					ResourceName: util.AddPrefix(util.VMCollection, vm.GetName()),
+					User:         util.CurrentUser(ctx),
+				})
+			}
+			if _, err := state.BatchUpdateStates(ctx, stateRecords); err != nil {
+				return err
+			}
 		}
 		return nil
 	}
@@ -266,7 +301,32 @@ func DeleteMachineLSE(ctx context.Context, id string) error {
 				return err
 			}
 		}
-		return inventory.DeleteMachineLSE(ctx, id)
+
+		if err := inventory.DeleteMachineLSE(ctx, id); err != nil {
+			return err
+		}
+
+		// Update states
+		stateRecords := make([]*ufspb.StateRecord, 0)
+		for _, m := range existingMachinelse.Machines {
+			stateRecords = append(stateRecords, &ufspb.StateRecord{
+				State:        ufspb.State_STATE_REGISTERED,
+				ResourceName: util.AddPrefix(util.MachineCollection, m),
+				User:         util.CurrentUser(ctx),
+			})
+		}
+		if len(stateRecords) > 0 {
+			if _, err := state.BatchUpdateStates(ctx, stateRecords); err != nil {
+				return err
+			}
+		}
+		toDeleteResources := make([]string, 0)
+		for _, m := range existingMachinelse.GetChromeBrowserMachineLse().GetVms() {
+			toDeleteResources = append(toDeleteResources, util.AddPrefix(util.VMCollection, m.GetName()))
+		}
+		toDeleteResources = append(toDeleteResources, util.AddPrefix(util.MachineLSECollection, id))
+		state.DeleteStates(ctx, toDeleteResources)
+		return nil
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
 		logging.Errorf(ctx, "Failed to delete MachineLSE in datastore: %s", err)

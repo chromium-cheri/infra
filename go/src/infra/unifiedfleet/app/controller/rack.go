@@ -19,6 +19,7 @@ import (
 	ufsds "infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
+	"infra/unifiedfleet/app/model/state"
 	ufsUtil "infra/unifiedfleet/app/util"
 )
 
@@ -37,6 +38,13 @@ func CreateRack(ctx context.Context, rack *ufspb.Rack) (*ufspb.Rack, error) {
 	}
 	r, err := registration.CreateRack(ctx, rack)
 	if err == nil {
+		state.BatchUpdateStates(ctx, []*ufspb.StateRecord{
+			{
+				State:        ufspb.State_STATE_SERVING,
+				ResourceName: ufsUtil.AddPrefix(ufsUtil.RackCollection, rack.Name),
+				User:         ufsUtil.CurrentUser(ctx),
+			},
+		})
 		SaveChangeEvents(ctx, LogRackChanges(nil, rack))
 	}
 	return r, err
@@ -131,6 +139,8 @@ func DeleteRack(ctx context.Context, id string) error {
 	var rack *ufspb.Rack
 	var err error
 	f := func(ctx context.Context) error {
+		resourceNames := make([]string, 0)
+
 		// 1. Get the rack
 		rack, err = registration.GetRack(ctx, id)
 		if status.Code(err) == codes.Internal {
@@ -149,6 +159,9 @@ func DeleteRack(ctx context.Context, id string) error {
 		if rack.GetChromeBrowserRack() != nil {
 			// 3. Delete the switches
 			if switchIDs := rack.GetChromeBrowserRack().GetSwitches(); switchIDs != nil {
+				for _, s := range switchIDs {
+					resourceNames = append(resourceNames, ufsUtil.AddPrefix(ufsUtil.SwitchCollection, s))
+				}
 				// we use this func as it is a non-atomic operation and can be used to
 				// run within a transaction to make it atomic. Datastore doesnt allow
 				// nested transactions.
@@ -159,6 +172,9 @@ func DeleteRack(ctx context.Context, id string) error {
 
 			// 4. Delete the KVMs
 			if kvmIDs := rack.GetChromeBrowserRack().GetKvms(); kvmIDs != nil {
+				for _, s := range kvmIDs {
+					resourceNames = append(resourceNames, ufsUtil.AddPrefix(ufsUtil.KVMCollection, s))
+				}
 				// we use this func as it is a non-atomic operation and can be used to
 				// run within a transaction to make it atomic. Datastore doesnt allow
 				// nested transactions.
@@ -169,6 +185,9 @@ func DeleteRack(ctx context.Context, id string) error {
 
 			// 5. Delete the RPMs
 			if rpmIDs := rack.GetChromeBrowserRack().GetRpms(); rpmIDs != nil {
+				for _, s := range rpmIDs {
+					resourceNames = append(resourceNames, ufsUtil.AddPrefix(ufsUtil.RPMCollection, s))
+				}
 				// we use this func as it is a non-atomic operation and can be used to
 				// run within a transaction to make it atomic. Datastore doesnt allow
 				// nested transactions.
@@ -179,7 +198,13 @@ func DeleteRack(ctx context.Context, id string) error {
 		}
 
 		// 6. Delete the rack
-		return registration.DeleteRack(ctx, id)
+		if err := registration.DeleteRack(ctx, id); err != nil {
+			return err
+		}
+
+		resourceNames = append(resourceNames, ufsUtil.AddPrefix(ufsUtil.RackCollection, id))
+		state.DeleteStates(ctx, resourceNames)
+		return nil
 	}
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
