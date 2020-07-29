@@ -62,6 +62,7 @@ peripherals: {
   camerabox_facing: 1
   camerabox_light: 1
   audio_loopback_dongle: true
+  audio_cable: true
   audio_box: true
   audio_board: true
   router_802_11ax: true
@@ -115,6 +116,7 @@ var fullLabels = []string{
 	"atrus",
 	"audio_board",
 	"audio_box",
+	"audio_cable",
 	"audio_loopback_dongle",
 	"bluetooth",
 	"board:boardval",
