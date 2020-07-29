@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b94f468d_54d9de89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-29T22:59:12Z",
+      "side": 1,
+      "message": "LGTM % test readability",
+      "revId": "3f9e7db74bc38535b9d2f3d60f600a617ccd45c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e770eced_c0cd6adb",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-29T22:59:12Z",
+      "side": 1,
+      "message": "nit: The test cases are currently hard to read because the reader has to reference the signature of genFakeBuild to understand what each arg is referring to. It would be easier to read if the single *bbpb.Build input was replaced by explicit label, suite, legacySuite and finished inputs and genFakeBuild was called inside the test case execution code.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 48
+      },
+      "revId": "3f9e7db74bc38535b9d2f3d60f600a617ccd45c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d91be1cb_ba3931ff",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-29T22:59:12Z",
+      "side": 1,
+      "message": "nit: These are some clunky aux functions. It would be easier to do a single method that initializes the object and then modifier method for each particular piece of the object. Something like:\n\nctpReq :\u003d genFakeTestPlatformRequest(label)\nif suite !\u003d \"\" {\n  setSuite(ctpReq, suite)\n}\nif legacySuite !\u003d \"\" {\n  setLegacySuite(ctpReq, suite)\n}",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 49
+      },
+      "revId": "3f9e7db74bc38535b9d2f3d60f600a617ccd45c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
