@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43d1477b_28799a02",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-29T06:27:05Z",
+      "side": 1,
+      "message": "both hooks?\n\nif it was only _post_get_hook, then we could turn them into @properties and not store in datastore at all.\nwe cannot do that because these properties are used in search",
+      "range": {
+        "startLine": 248,
+        "startChar": 38,
+        "endLine": 248,
+        "endChar": 52
+      },
+      "revId": "3d08cf5dc04421eff60dd8d11daf0ac0f2b136ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
