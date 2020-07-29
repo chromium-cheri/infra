@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01cc79dd_4cb79c8a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-07-29T09:39:16Z",
+      "side": 1,
+      "message": "can we just remove w/o bumping unrelated packages?\njust manually removing bluemonday entry from deps.lock.",
+      "revId": "81c88448e2aa4bb207c512e94ac602272e52085a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e43db79_da3461da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-07-29T09:39:16Z",
+      "side": 1,
+      "message": "nit: ",
+      "revId": "81c88448e2aa4bb207c512e94ac602272e52085a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
