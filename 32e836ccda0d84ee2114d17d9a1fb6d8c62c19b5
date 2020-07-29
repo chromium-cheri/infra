@@ -46,6 +46,30 @@
       "revId": "32e836ccda0d84ee2114d17d9a1fb6d8c62c19b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d509d9e5_0f656c50",
+        "filename": "infra/tools/dockerbuild/build_types.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-29T03:13:56Z",
+      "side": 1,
+      "message": "Oh, heh. nvm me.",
+      "parentUuid": "1dfe5b68_e0a6c244",
+      "range": {
+        "startLine": 79,
+        "startChar": 12,
+        "endLine": 79,
+        "endChar": 14
+      },
+      "revId": "32e836ccda0d84ee2114d17d9a1fb6d8c62c19b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
