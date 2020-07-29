@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "500a3e9b_58702ffe",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/host/get_host.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-29T04:23:40Z",
+      "side": 0,
+      "message": "We need this, else the prompt comes on the same line as the json closure bracket.",
+      "revId": "a1b07af45684240ae974986a66a7d96f056d01d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00de9cbe_69d09577",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/labsetup/host/add_host.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-29T04:23:40Z",
+      "side": 1,
+      "message": "with json input?",
+      "revId": "875a11b7dd1332c6f111fe4e4c60c3e7257b2a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c302ec10_0035908d",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/host/get_host.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-29T04:23:40Z",
+      "side": 1,
+      "message": "extra line",
+      "revId": "875a11b7dd1332c6f111fe4e4c60c3e7257b2a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e87423c_2b0e6d2b",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/host/get_host.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-29T04:23:40Z",
+      "side": 1,
+      "message": "extra line",
+      "revId": "875a11b7dd1332c6f111fe4e4c60c3e7257b2a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc55a475_4fa31be7",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/host/get_host.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-29T04:23:40Z",
+      "side": 1,
+      "message": "Instead of adding a new rpc, its better to make 4 calls(GetMachineLSE/GetMachine/GetNic/GetDHCP) and combine the protos to one json. Not sure if we should keep on adding rpc for every command. Lets stick to one Get rpc for one resource.",
+      "revId": "875a11b7dd1332c6f111fe4e4c60c3e7257b2a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
