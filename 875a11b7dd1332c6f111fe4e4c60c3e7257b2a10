@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "bc940cac_c613951a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-29T04:27:06Z",
+      "side": 1,
+      "message": "I did this with getMachine (GetMachine+GetMachineLSE)\nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/cmd/shivas/ufs/subcmds/machine/get_machine.go#116\n\nYou can take a look for combining protos. Not sure the way i have done to combine to protos into one json is the optimal way.\n\n",
+      "revId": "875a11b7dd1332c6f111fe4e4c60c3e7257b2a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00de9cbe_69d09577",
         "filename": "go/src/infra/cmd/shivas/ufs/cmds/labsetup/host/add_host.go",
         "patchSetId": 3
