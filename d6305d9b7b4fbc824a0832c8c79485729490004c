@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "760dcf75_4570a7f9",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-29T22:45:00Z",
+      "side": 1,
+      "message": "Is the log for debugging or do we act on these logs in production?",
+      "range": {
+        "startLine": 1307,
+        "startChar": 2,
+        "endLine": 1307,
+        "endChar": 80
+      },
+      "revId": "d6305d9b7b4fbc824a0832c8c79485729490004c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
