@@ -16,6 +16,46 @@
       "revId": "51da220c2176050376666ff80367b1639daa05e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52890387_a152c17e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-29T17:56:15Z",
+      "side": 1,
+      "message": "main code looks good\none comment about the test",
+      "revId": "51da220c2176050376666ff80367b1639daa05e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56666057_6ce09295",
+        "filename": "appengine/monorail/framework/test/authdata_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-29T17:56:15Z",
+      "side": 1,
+      "message": "Sorry i forgot to note this in go/monorail-backend-dev (added now)\nbut we\u0027ve been trying to move away from mox for years and use the mock library instead\n\nAlso I think moving all mox usage to mock is required for python 3",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "51da220c2176050376666ff80367b1639daa05e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
