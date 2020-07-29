@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b583d231_8ae1a8ad",
+        "filename": "go/src/infra/tools/migrator/internal/plugsupport/repo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-07-29T09:50:13Z",
+      "side": 1,
+      "message": "I might be too late to the party, but why do we need `git cl` instead of raw `git push origin HEAD:refs/for...`?\n\noh, because you want OWNERS support?",
+      "revId": "ba670aad0c505c0092c8cea59823cd9618edf3d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9732fcc9_abb32ad2",
+        "filename": "go/src/infra/tools/migrator/internal/plugsupport/repo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-07-29T09:50:13Z",
+      "side": 1,
+      "message": "TIL that git.run(\"sparse-checkout\", \"add\", toAdd.ToSortedSlice()...) doesn\u0027t work 😞",
+      "range": {
+        "startLine": 136,
+        "startChar": 11,
+        "endLine": 136,
+        "endChar": 83
+      },
+      "revId": "ba670aad0c505c0092c8cea59823cd9618edf3d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
