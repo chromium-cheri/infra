@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9dd4b1f2_7ad791e9",
+        "filename": "go/src/infra/tools/migrator/internal/plugsupport/repo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-29T15:23:06Z",
+      "side": 1,
+      "message": "Yes, but also it\u0027s the tool that\u0027s in everyone\u0027s muscle memory. Trying to make this as easy to interact with as possible.",
+      "parentUuid": "b583d231_8ae1a8ad",
+      "revId": "ba670aad0c505c0092c8cea59823cd9618edf3d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9732fcc9_abb32ad2",
         "filename": "go/src/infra/tools/migrator/internal/plugsupport/repo.go",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2020-07-29T09:50:13Z",
       "side": 1,
       "message": "TIL that git.run(\"sparse-checkout\", \"add\", toAdd.ToSortedSlice()...) doesn\u0027t work 😞",
+      "range": {
+        "startLine": 136,
+        "startChar": 11,
+        "endLine": 136,
+        "endChar": 83
+      },
+      "revId": "ba670aad0c505c0092c8cea59823cd9618edf3d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57ba761f_1874381e",
+        "filename": "go/src/infra/tools/migrator/internal/plugsupport/repo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-29T15:23:06Z",
+      "side": 1,
+      "message": "yeah... I feel like Go could probably relax this in a future version.\n\nIt may also interest you: https://play.golang.org/p/zGSB3dWYIl2",
+      "parentUuid": "9732fcc9_abb32ad2",
       "range": {
         "startLine": 136,
         "startChar": 11,
