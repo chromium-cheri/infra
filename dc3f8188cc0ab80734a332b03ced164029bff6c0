@@ -33,6 +33,24 @@
       "revId": "dc3f8188cc0ab80734a332b03ced164029bff6c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d3969cb_847d9836",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-07-29T05:52:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74339c2a_b8852b8b",
+      "revId": "dc3f8188cc0ab80734a332b03ced164029bff6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
