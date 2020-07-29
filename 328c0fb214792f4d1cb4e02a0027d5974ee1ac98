@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "63769745_24d31ef8",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-29T06:44:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3025e21c_f7e005b2",
+      "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14b713e9_b64bb33b",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
         "patchSetId": 5
@@ -69,6 +87,24 @@
       "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "766b70f7_6fda8981",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-29T06:44:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "59dd0677_66e22280",
+      "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -107,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "e6bae616_04570216",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-29T06:44:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bd96d45a_3d87fe13",
+      "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a76fa135_88f28957",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
         "patchSetId": 5
@@ -139,6 +193,24 @@
       "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c1541a7_7e143ae7",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-29T06:44:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "25af2644_a1155fa8",
+      "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -177,6 +249,24 @@
     },
     {
       "key": {
+        "uuid": "b0bb6b02_40cb9a5a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1452,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-29T06:44:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d8b310a8_61fd638a",
+      "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67f2999f_bf0ec343",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 5
@@ -209,6 +299,24 @@
       "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbfcfb51_dca202af",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-29T06:44:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9af018f6_9a04fef0",
+      "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
