@@ -87,6 +87,24 @@
       "revId": "56e262a4bebb8513a8a55dfc2a3239bb0ecf9279",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4e68ee0_6d7edbb2",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/labstation.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-07-29T16:05:38Z",
+      "side": 1,
+      "message": "We can create custom errors and then catch them but because we do so many wrapping not sure how to check the original error on rpc level, Any idea?",
+      "parentUuid": "4de7df4e_19548ac0",
+      "revId": "56e262a4bebb8513a8a55dfc2a3239bb0ecf9279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
