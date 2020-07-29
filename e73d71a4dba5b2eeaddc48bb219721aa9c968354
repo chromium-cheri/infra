@@ -70,6 +70,23 @@
       "revId": "e73d71a4dba5b2eeaddc48bb219721aa9c968354",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5105350b_b9bcbf49",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-29T18:37:52Z",
+      "side": 1,
+      "message": "All 3 fields are output only fields.\n\nSaving in datastore-\n1. add-drac/update-drac - These 2 func calls will make sure to add the machine name/rack name/lab to these fields.\n2. delete-drac - drac is deleted. We already update machine record by removing drac entry[Output only field in machine object] in machine object.\n\nMachine deletion case\n1. Machine field - When a machine gets deleted, the drac entry also gets deleted. So no need to update this field in datastore as drac gets deleted.\n\nRack deletion case\n2. Rack field - When a rack gets deleted, we update dracs associated with this rack and remove rack indexing for all the dracs. It is upto the user to update the drac again to index rack, else he wont get rack info for this drac.\n\nLab deletion case\n3. Not supported.",
+      "revId": "e73d71a4dba5b2eeaddc48bb219721aa9c968354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
