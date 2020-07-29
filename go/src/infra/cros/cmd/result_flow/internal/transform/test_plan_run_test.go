@@ -54,13 +54,23 @@ func TestBuildToTestPlanRuns(t *testing.T) {
 	}{
 		{
 			"Transform an ongoing CTP build to analytics.TestPlanRun",
-			genFakeBuild("foo", false),
-			genFakeTestPlanRuns("foo", false),
+			genFakeBuild("foo", "fake-suite", "", false),
+			genFakeTestPlanRuns("foo", "fake-suite", false),
 		},
 		{
 			"Transform a completed CTP build to analytics.TestPlanRun",
-			genFakeBuild("hoo", true),
-			genFakeTestPlanRuns("hoo", true),
+			genFakeBuild("hoo", "fake-suite", "", true),
+			genFakeTestPlanRuns("hoo", "fake-suite", true),
+		},
+		{
+			"Transform a completed CTP build with legacy autotest suite",
+			genFakeBuild("hoo", "", "legacy-autotest-suite", true),
+			genFakeTestPlanRuns("hoo", "legacy-autotest-suite", true),
+		},
+		{
+			"Transform a completed CTP build having no suite run",
+			genFakeBuild("hoo", "", "", true),
+			genFakeTestPlanRuns("hoo", "", true),
 		},
 	}
 	ctx := context.Background()
@@ -80,12 +90,12 @@ func TestBuildToTestPlanRuns(t *testing.T) {
 	}
 }
 
-func genFakeTestPlanRuns(label string, finished bool) []*analytics.TestPlanRun {
+func genFakeTestPlanRuns(label, suite string, finished bool) []*analytics.TestPlanRun {
 	runs := []*analytics.TestPlanRun{
 		{
 			Uid:           genFakeUID(label),
 			BuildId:       fakeBuildID,
-			Suite:         genFakeSuite(label),
+			Suite:         suite,
 			ExecutionUrl:  genFakeExecutionURL(),
 			DutPool:       genFakePool(label),
 			BuildTarget:   label,
@@ -101,7 +111,13 @@ func genFakeTestPlanRuns(label string, finished bool) []*analytics.TestPlanRun {
 	return runs
 }
 
-func genFakeBuild(label string, finished bool) *bbpb.Build {
+func genFakeBuild(label, suite, legacySuite string, finished bool) *bbpb.Build {
+	var ctpReq *test_platform.Request
+	if suite == "" {
+		ctpReq = genFakeTestPlatformRequestWithoutSuite(label, legacySuite)
+	} else {
+		ctpReq = genFakeTestPlatformRequestWithSuite(label, legacySuite, suite)
+	}
 	res := &bbpb.Build{
 		Id:         fakeBuildID,
 		CreateTime: fakeCreateTime,
@@ -109,7 +125,7 @@ func genFakeBuild(label string, finished bool) *bbpb.Build {
 		EndTime:    fakeEndTime,
 		Input: ctpRequestsToInputField(
 			map[string]*test_platform.Request{
-				label: genFakeTestPlatformRequest(label),
+				label: ctpReq,
 			},
 		),
 	}
@@ -149,39 +165,48 @@ func genFakeCrOSBuild(b string) string {
 	return fmt.Sprintf("%s-%s", b, fakeCrosBuild)
 }
 
-func genFakeSuite(b string) string {
-	return b + "-suite"
+func genFakeTestPlatformRequestParams(board, legacySuite string) *test_platform.Request_Params {
+	return &test_platform.Request_Params{
+		SoftwareAttributes: &test_platform.Request_Params_SoftwareAttributes{
+			BuildTarget: &chromiumos.BuildTarget{
+				Name: board,
+			},
+		},
+		Scheduling: &test_platform.Request_Params_Scheduling{
+			Pool: &test_platform.Request_Params_Scheduling_UnmanagedPool{
+				UnmanagedPool: genFakePool(board),
+			},
+		},
+		SoftwareDependencies: []*test_platform.Request_Params_SoftwareDependency{
+			{
+				Dep: &test_platform.Request_Params_SoftwareDependency_ChromeosBuild{
+					ChromeosBuild: genFakeCrOSBuild(board),
+				},
+			},
+		},
+		Legacy: &test_platform.Request_Params_Legacy{
+			AutotestSuite: legacySuite,
+		},
+	}
 }
 
-func genFakeTestPlatformRequest(board string) *test_platform.Request {
+func genFakeTestPlatformRequestWithSuite(board, legacySuite, suite string) *test_platform.Request {
 	return &test_platform.Request{
-		Params: &test_platform.Request_Params{
-			SoftwareAttributes: &test_platform.Request_Params_SoftwareAttributes{
-				BuildTarget: &chromiumos.BuildTarget{
-					Name: board,
-				},
-			},
-			Scheduling: &test_platform.Request_Params_Scheduling{
-				Pool: &test_platform.Request_Params_Scheduling_UnmanagedPool{
-					UnmanagedPool: genFakePool(board),
-				},
-			},
-			SoftwareDependencies: []*test_platform.Request_Params_SoftwareDependency{
-				{
-					Dep: &test_platform.Request_Params_SoftwareDependency_ChromeosBuild{
-						ChromeosBuild: genFakeCrOSBuild(board),
-					},
-				},
-			},
-		},
+		Params: genFakeTestPlatformRequestParams(board, legacySuite),
 		TestPlan: &test_platform.Request_TestPlan{
-
 			Suite: []*test_platform.Request_Suite{
 				{
-					Name: genFakeSuite(board),
+					Name: suite,
 				},
 			},
 		},
+	}
+}
+
+func genFakeTestPlatformRequestWithoutSuite(board, legacySuite string) *test_platform.Request {
+	return &test_platform.Request{
+		Params:   genFakeTestPlatformRequestParams(board, legacySuite),
+		TestPlan: &test_platform.Request_TestPlan{},
 	}
 }
 
