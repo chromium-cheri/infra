@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c827520c_7324d77b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-29T04:11:12Z",
+      "side": 1,
+      "message": "How do u associate a host on a machine with multiple nics?\n\nAlso we already associate a nic to a machine. Why this one?",
+      "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14b713e9_b64bb33b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-29T04:11:12Z",
+      "side": 1,
+      "message": "What about UpdateMachineLSERequest?",
+      "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c2bc42f_dc794313",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-29T04:11:12Z",
+      "side": 1,
+      "message": "What about CreateKVMRequest?",
+      "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a76fa135_88f28957",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-29T04:11:12Z",
+      "side": 1,
+      "message": "What about CreateDracRequest?",
+      "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d5eae1b_c5aa8fd1",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1452,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-29T04:11:12Z",
+      "side": 1,
+      "message": "Shoudln\u0027t this be \"N\"etowrkOption?",
+      "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67f2999f_bf0ec343",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-29T04:11:12Z",
+      "side": 1,
+      "message": "We can have a quick and you can explain what we are doing here.",
+      "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
