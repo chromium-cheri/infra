@@ -22,6 +22,30 @@
       "revId": "e73d71a4dba5b2eeaddc48bb219721aa9c968354",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "873e33ed_2b0469e8",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/network.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-29T17:41:08Z",
+      "side": 1,
+      "message": "We want all filtering to be done by the datastore. This will be more efficient and less prone to errors. Having filtering process done at datastore layer supports pagination, so that there is no huge data delivered in one rpc call.\n\nSimilarly we will have indexing for switch,kvm,rpm table (lab, rack). Lets not do any filtering at server layer. It will be lot of maintainence and error prone for pagination.",
+      "parentUuid": "3ba87130_1cf9b9cf",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 6
+      },
+      "revId": "e73d71a4dba5b2eeaddc48bb219721aa9c968354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
