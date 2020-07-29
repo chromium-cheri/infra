@@ -224,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "7733d466_8f8ad434",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-29T23:02:03Z",
+      "side": 1,
+      "message": "Done.\n\nMerged in https://crrev.com/c/2324773 and updated how we get effective ids and the framework_view_test.",
+      "parentUuid": "7f3398dc_d65756cd",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 44
+      },
+      "revId": "c44319f2ad5910502dec8387a9eb058096191b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56083420_a3c3c259",
         "filename": "appengine/monorail/framework/framework_bizobj.py",
         "patchSetId": 5
