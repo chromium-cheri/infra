@@ -91,26 +91,8 @@ func CreateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, machine
 			}
 
 			// 4. Get free ip, update the dhcp config and ip.occupied to true
-			ips, err := getFreeIP(ctx, vlanName, 1)
-			if err != nil {
-				return errors.Annotate(err, "Failed to find new IP to for nic %s", nicName).Err()
-			}
-			if ips[0].GetIpv4Str() == "" {
-				return errors.New(fmt.Sprintf("No empty ip is found. Found ip: %q, vlan %q", ips[0].GetId(), ips[0].GetVlan()))
-			}
-			logging.Debugf(ctx, "Get free ip %s", ips[0].GetIpv4Str())
-			ips[0].Occupied = true
-			if _, err := configuration.BatchUpdateIPs(ctx, ips); err != nil {
-				return errors.Annotate(err, "Failed to update IP %s (%s)", ips[0].GetId(), ips[0].GetIpv4Str()).Err()
-			}
-			if _, err := configuration.BatchUpdateDHCPs(ctx, []*ufspb.DHCPConfig{
-				{
-					Hostname:   machinelse.GetHostname(),
-					Ip:         ips[0].GetIpv4Str(),
-					MacAddress: nic.GetMacAddress(),
-				},
-			}); err != nil {
-				return errors.Annotate(err, "Failed to update dhcp configs for host %s and mac address %s", machinelse.GetHostname(), nic.GetMacAddress()).Err()
+			if err := addHostHelper(ctx, vlanName, machinelse.GetHostname(), nic.GetMacAddress()); err != nil {
+				return err
 			}
 
 			// 5. Update lse to contain the nic which is used to map to the ip.
