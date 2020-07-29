@@ -16,6 +16,23 @@
       "revId": "d8f4dbdf742828dd8b76b10a86d6e91019412d1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d327cba1_35c8b18e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-29T08:29:34Z",
+      "side": 1,
+      "message": "+weiweilin; FYI this roll includes a change to milo which seems to pull a new third party dependency (https://github.com/microcosm-cc/bluemonday)",
+      "revId": "d8f4dbdf742828dd8b76b10a86d6e91019412d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
