@@ -105,6 +105,24 @@
       "revId": "56e262a4bebb8513a8a55dfc2a3239bb0ecf9279",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f88bcd1f_ecaa065e",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/labstation.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-07-29T19:20:43Z",
+      "side": 1,
+      "message": "will try use codes and then update CL",
+      "parentUuid": "d4e68ee0_6d7edbb2",
+      "revId": "56e262a4bebb8513a8a55dfc2a3239bb0ecf9279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
