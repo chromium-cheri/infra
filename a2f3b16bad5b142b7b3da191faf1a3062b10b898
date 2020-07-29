@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "74479299_a38fb389",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-29T17:24:37Z",
+      "side": 1,
+      "message": "LGTM % comments on the proto CL",
+      "revId": "a2f3b16bad5b142b7b3da191faf1a3062b10b898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38ebbd68_cba80a91",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/swarming/swarming.go",
         "patchSetId": 2
@@ -18,6 +35,53 @@
         "startChar": 0,
         "endLine": 121,
         "endChar": 41
+      },
+      "revId": "a2f3b16bad5b142b7b3da191faf1a3062b10b898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bfcdb80_080bda10",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-29T17:24:37Z",
+      "side": 1,
+      "message": "Not sure.",
+      "parentUuid": "38ebbd68_cba80a91",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 41
+      },
+      "revId": "a2f3b16bad5b142b7b3da191faf1a3062b10b898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7e8fb5c_44cfb7ce",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/test_task_set.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-29T17:24:37Z",
+      "side": 1,
+      "message": "... and returns the list of requested Swarming dimensions if the check fails",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 27
       },
       "revId": "a2f3b16bad5b142b7b3da191faf1a3062b10b898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
