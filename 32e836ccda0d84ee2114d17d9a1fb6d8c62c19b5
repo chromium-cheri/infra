@@ -22,6 +22,30 @@
       "revId": "32e836ccda0d84ee2114d17d9a1fb6d8c62c19b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dfe5b68_e0a6c244",
+        "filename": "infra/tools/dockerbuild/build_types.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-07-29T03:12:21Z",
+      "side": 1,
+      "message": "It\u0027s a bit confusing, but Wheel has a property called \"pyversion\" which is different from the spec\u0027s \"pyversions\". The wheel\u0027s pyversion comes from here: https://source.chromium.org/chromium/infra/infra/+/master:infra/tools/dockerbuild/builder.py;l\u003d94;drc\u003def709d24d7c13e5ff6363319208e01b64f2397e6\n\nI\u0027ll be adjusting that logic next to let it use 38 for non-universal wheels.",
+      "parentUuid": "9cb4b854_88d00818",
+      "range": {
+        "startLine": 79,
+        "startChar": 12,
+        "endLine": 79,
+        "endChar": 14
+      },
+      "revId": "32e836ccda0d84ee2114d17d9a1fb6d8c62c19b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
