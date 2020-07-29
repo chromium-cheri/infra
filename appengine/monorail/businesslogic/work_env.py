@@ -1810,24 +1810,99 @@ class WorkEnv(object):
     # type: (Tuple[int, IssueDelta], Boolean, Optional[str]) -> None
     """Modify issues by the given deltas."""
 
-    # PHASE 1: Assert requester has permission to make changes.
-    # Assert that changes are valid. Assert we do not update more than 100
+    issue_ids = [issue_id for issue_id, _delta in issue_id_delta_pairs]
+    issues_by_id = self.GetIssuesDict(main_issue_ids, use_cache=False)
+    issue_delta_pairs = [(issues_by_id.get(issue_id), delta)
+                         for (issue_id, delta) in issue_id_delta_pairs]
+
+    # PHASE 1: Assert these changes can be made.
+    self.AssertUserCanModifyIssues(
+        issue_delta_pairs, is_description, comment_content=comment_content)
+    tracker_helpers.AssertIssueChangesValid(
+        self.cnxn, issue_delta_pairs, self.services,
+        comment_content=comment_content)
+    # TODO(crbug.com/monorail/7657): Assert we do not update more than 100
     # issues at once.
-    # Assert attachments do not exceed project quota limits.
-    # AssertUserCanModifyIssues(), AssertIssueChangesValid(),
 
     # PHASE 2: Organize data. tracker_helpers.GroupUniqueDeltaIssues()
+    (_unique_deltas, issues_for_unique_deltas
+    ) = tracker_helpers.GroupUniqueDeltaIssues(issue_delta_pairs)
 
-    # PHASE 3-4: implemented in tracker_helpers.ApplyAllIssueChanges.
+    # PHASE 3-4: Modify issues in RAM.
+    changes = tracker_helpers.ApplyAllIssueChanges(
+        self.cnxn, issue_delta_pairs, self.services)
 
     # PHASE 5: Apply filter rules.
+    self._ApplyFilterRules(changes.issues_to_update_dict.values(), True)
 
     # PHASE 6: Check and update attachments quota
     # UpdateIssues, CreateIssueComments, combine merged_into starrers
+    self.services.issue.UpdateIssues(issues_to_update_dict.values())
+    comments_by_iid = {}
+    impacted_comments_by_iid = {}
+    for iid, issue in changes.issues_to_update_dict.items():
+      amendments = changes.amendments_by_iid.get(iid)
+      if amendments or comment_content:
+        comments_by_iid[iid] = self.services.issue.CreateIssueComment(
+            self.cnxn, issue, reporter_id, comment_content,
+            amendments=amendments, is_description=is_description, commit=False)
+
+      imp_amendments = changes.imp_amendments_by_iid.get(iid)
+      if imp_amendments:
+        impacted_comments_by_iid[iid] = self.services.issue.CreateIssueComment(
+            self.cnxn, issue, reporter_id, '', amendments=imp_amendments,
+            commit=False)
+
+      new_starrers = changes.new_starrers_by_iid.get(iid)
+      if new_starrers:
+        self.services.issue_star.SetStarsBatchSkipIssueUpdate(
+            self.cnxn, iid, new_starrers, True, commit=False)
+
+    reindex_iids = {issue_ids + changes.issues_to_update_dict.keys()}
+    self.services.issue.EnqueueIssuesForIndexing(
+        self.cnxn, list(reindex_iids), commit=False)
+    self.cnxn.Commit()
 
     # PHASE 7: Send notifications for each group of issues from Phase 2.
+    project_ids = {issue.project_id for issue in
+                   changes.issues_to_update_dict.values()}
+    projects_by_id = self.services.rpoject.GetProjects(
+        self.mc.cnxn, list(project_ids))
+    hostport_by_pid = {
+        p.project_id: framework_helpers.GetHostPort(project_name=p.project_name)
+        for p in projects_by_id.values()}
+    # Send emails for main changes in issues.
+    for issues in issues_for_unique_deltas:
+      if len(issues) == 1:
+        # Send one email to involved users for the issue.
+        comment_pb = comments_by_iid.get(issues[0].issue_id)
+        if comment_pb:
+          old_owner_id = changes.old_owners_by_iid.get(issues[0].issue_id)
+          hostport = hostport_by_pid[issues[0].project_id]
+          send_notifications.PrepareAndSendIssueChangeNotification(
+                issue_id, hostport, reporter_id, old_owner_id=old_owner_id,
+                comment_id=comment_pb.id)
 
-    # PHASE 8: Create new issue indexing task.
+      # Send one bulk email for users invovled in all updated issues.
+      else:
+        iids = [issue.issue_id for issue in issues]
+        old_owner_ids = [changes.old_owners_by_iid.get(iid) for iid in iids
+                      if changes.old_owners_by_iid.get(iid)]
+        amendments = itertools.chain(
+            [changes.amendments_by_iid.get(iid, []) for iid in issue_ids])
+        if amendments or comment_content:
+          send_notifications.SendBulkChangeNotification(
+              issue_ids, hostport, old_owner_ids, comment_content, reporter_id,
+              amendments, send_email, users_by_id)
+
+    # Send emails for changes to impacted issues.
+    for issue_id, comment_pb in impacted_comments_by_iid.items():
+        # We do not need to track old owners becuase the only owner change
+        # that could have happened for impacted issues' changes is a change from
+        # no owner to a derived owner.
+        send_notifications.PrepareAndSendIssueChangeNotification(
+            issue_id, hostport, reporter_id, comment_id=comment_pb.id)
+
 
   def DeleteIssue(self, issue, delete):
     """Mark or unmark the given issue as deleted."""
