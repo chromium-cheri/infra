@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3025e21c_f7e005b2",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-29T06:39:46Z",
+      "side": 1,
+      "message": "we associate multiple nics to a machine\na machine \u003d\u003e a host\n\nbased on crimson, user choose one of the nics to be used as the host\u0027s nic/dhcp/ip.\ne.g. a machine has eth0, eth1, usually eth0\u0027s mac-address appears in the `crimson get-host`.",
+      "parentUuid": "c827520c_7324d77b",
+      "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14b713e9_b64bb33b",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2020-07-29T04:11:12Z",
       "side": 1,
       "message": "What about UpdateMachineLSERequest?",
+      "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59dd0677_66e22280",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-29T06:39:46Z",
+      "side": 1,
+      "message": "I haven\u0027t added it yet :) in following CLs",
+      "parentUuid": "14b713e9_b64bb33b",
       "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "bd96d45a_3d87fe13",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-29T06:39:46Z",
+      "side": 1,
+      "message": "kvm \u0026 drac I think they can only be updated to get ip instead of create, as the ownership is different:\n\nhwops \u003d\u003e create kvm, create drac\nsysadmin \u003d\u003e create/update host, update kvm/drac for ip",
+      "parentUuid": "6c2bc42f_dc794313",
+      "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a76fa135_88f28957",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2020-07-29T04:11:12Z",
       "side": 1,
       "message": "What about CreateDracRequest?",
+      "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25af2644_a1155fa8",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-29T06:39:46Z",
+      "side": 1,
+      "message": "see above comments",
+      "parentUuid": "a76fa135_88f28957",
       "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "d8b310a8_61fd638a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1452,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-29T06:39:46Z",
+      "side": 1,
+      "message": "hmm, right. Done",
+      "parentUuid": "8d5eae1b_c5aa8fd1",
+      "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67f2999f_bf0ec343",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 5
@@ -98,6 +188,24 @@
       "writtenOn": "2020-07-29T04:11:12Z",
       "side": 1,
       "message": "We can have a quick and you can explain what we are doing here.",
+      "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9af018f6_9a04fef0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-29T06:39:46Z",
+      "side": 1,
+      "message": "I guess you mean call but I will put the explanation in chat...\n\nAdd more comment here.",
+      "parentUuid": "67f2999f_bf0ec343",
       "revId": "328c0fb214792f4d1cb4e02a0027d5974ee1ac98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
