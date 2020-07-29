@@ -46,6 +46,30 @@
       "revId": "e73d71a4dba5b2eeaddc48bb219721aa9c968354",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dd42d39_42a0ba1f",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/network.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-29T18:22:55Z",
+      "side": 1,
+      "message": "discussed online. Keep it for indexing.",
+      "parentUuid": "873e33ed_2b0469e8",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 6
+      },
+      "revId": "e73d71a4dba5b2eeaddc48bb219721aa9c968354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
