@@ -92,7 +92,7 @@ func (c *ctpBuild) genTestPlanRun(key string) *analytics.TestPlanRun {
 	return &analytics.TestPlanRun{
 		Uid:           c.createTestPlanRunUID(key),
 		BuildId:       c.id,
-		Suite:         c.getSuiteName(key),
+		Suite:         c.getSuiteName(key, c.id),
 		ExecutionUrl:  inferExecutionURL(c.bb, c.id),
 		DutPool:       c.getDutPool(key),
 		BuildTarget:   c.getBuildTarget(key),
@@ -106,9 +106,12 @@ func (c *ctpBuild) createTestPlanRunUID(key string) string {
 	return fmt.Sprintf("TestPlanRuns/%d/%s", c.id, key)
 }
 
-func (c *ctpBuild) getSuiteName(key string) string {
+func (c *ctpBuild) getSuiteName(key string, id int64) string {
 	suites := c.reqs[key].GetTestPlan().Suite
-	return suites[0].GetName()
+	if len(suites) > 0 {
+		return suites[0].GetName()
+	}
+	return c.reqs[key].GetParams().GetLegacy().GetAutotestSuite()
 }
 
 func (c *ctpBuild) getDutPool(key string) string {
