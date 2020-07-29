@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21621165_c7e87ea5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-07-29T23:45:36Z",
+      "side": 1,
+      "message": "Putting this here for documentation\u0027s sake.. \nWhile it would be ideal to only pass the problematic task dimensions that caused the rejection (rather than the entire list of params that resulted in no bots being found), it doesn\u0027t look like that is possible with what the swarming API response contains: https://godoc.org/go.chromium.org/luci/common/api/swarming/swarming/v1#SwarmingRpcsBotList\n\nThe API response just contains a list of matching bots, and if there are no matches, the list is empty.",
+      "revId": "59e2b048a3653a4b362d7c72fa861a5dbf9d5ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
