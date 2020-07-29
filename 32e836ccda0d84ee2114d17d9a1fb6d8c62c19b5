@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cb4b854_88d00818",
+        "filename": "infra/tools/dockerbuild/build_types.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-29T03:07:03Z",
+      "side": 1,
+      "message": "this doesn\u0027t look right to me; this means that pyversion would have to allow the value \u002738\u0027 I think to have this be \u0027cp38\u0027?",
+      "range": {
+        "startLine": 79,
+        "startChar": 12,
+        "endLine": 79,
+        "endChar": 14
+      },
+      "revId": "32e836ccda0d84ee2114d17d9a1fb6d8c62c19b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
