@@ -81,8 +81,7 @@ func CreateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, machine
 
 			// 3. Verify if the hostname is already set with IP. if yes, remove the current dhcp configs, update ip.occupied to false
 			dhcp, err := configuration.GetDHCPConfig(ctx, machinelse.GetHostname())
-			s, ok := status.FromError(err)
-			if ok && s.Code() == codes.Internal {
+			if util.IsInternalError(err) {
 				return errors.Annotate(err, "Fail to query dhcpHost").Err()
 			}
 			if err == nil && dhcp != nil {
@@ -253,8 +252,7 @@ func DeleteMachineLSE(ctx context.Context, id string) error {
 			}
 		}
 		dhcp, err := configuration.GetDHCPConfig(ctx, existingMachinelse.GetHostname())
-		s, ok := status.FromError(err)
-		if ok && s.Code() == codes.NotFound {
+		if util.IsNotFoundError(err) {
 			logging.Debugf(ctx, "no associated dhcp with host %s", existingMachinelse.GetHostname())
 			return inventory.DeleteMachineLSE(ctx, id)
 		}
