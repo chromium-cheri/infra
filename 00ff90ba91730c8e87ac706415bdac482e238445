@@ -16,6 +16,24 @@
       "revId": "00ff90ba91730c8e87ac706415bdac482e238445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d424a65e_6ec042fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325210
+      },
+      "writtenOn": "2020-07-30T09:33:51Z",
+      "side": 1,
+      "message": "Nice catch. Yes it actually passed. The SchedulableLabels seems to be not fully covered.\nhttps://source.corp.google.com/chromium_infra/go/src/infra/libs/skylab/inventory/inventory_test.go;rcl\u003d44f4825b9dbccbd04193dffc69ae6e6389a054f6;l\u003d33",
+      "parentUuid": "83b2bc46_1cf16d87",
+      "revId": "00ff90ba91730c8e87ac706415bdac482e238445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
