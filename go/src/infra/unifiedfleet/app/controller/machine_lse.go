@@ -23,6 +23,7 @@ import (
 	ufsds "infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
+	"infra/unifiedfleet/app/model/state"
 	"infra/unifiedfleet/app/util"
 )
 
@@ -124,6 +125,25 @@ func CreateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, machine
 		if _, err := inventory.BatchUpdateMachineLSEs(ctx, []*ufspb.MachineLSE{machinelse}); err != nil {
 			return errors.Annotate(err, "Failed to BatchUpdate MachineLSEs %s", machinelse.Name).Err()
 		}
+
+		// 7. Update states
+		stateRecords := make([]*ufspb.StateRecord, 0)
+		for _, m := range machinelse.Machines {
+			stateRecords = append(stateRecords, &ufspb.StateRecord{
+				State:        ufspb.State_STATE_SERVING,
+				ResourceName: util.AddPrefix(util.MachineCollection, m),
+				User:         util.CurrentUser(ctx),
+			})
+		}
+		stateRecords = append(stateRecords, &ufspb.StateRecord{
+			State:        ufspb.State_STATE_DEPLOYED_PRE_SERVING,
+			ResourceName: util.AddPrefix(util.HostCollection, machinelse.GetName()),
+			User:         util.CurrentUser(ctx),
+		})
+		if _, err := state.BatchUpdateStates(ctx, stateRecords); err != nil {
+			return err
+		}
+
 		return nil
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
@@ -187,6 +207,35 @@ func UpdateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, machine
 		// run within a transaction. Datastore doesnt allow nested transactions.
 		if _, err = inventory.BatchUpdateMachineLSEs(ctx, []*ufspb.MachineLSE{machinelse}); err != nil {
 			return errors.Annotate(err, "Unable to create MachineLSE %s", machinelse.Name).Err()
+		}
+
+		// 5. Update states
+		stateRecords := make([]*ufspb.StateRecord, 0)
+		if browserLSE := machinelse.GetChromeBrowserMachineLse(); browserLSE != nil {
+			for _, vm := range browserLSE.GetVms() {
+				resourceName := util.AddPrefix(util.VMCollection, vm.GetName())
+				_, err := state.GetStateRecord(ctx, resourceName)
+				if err != nil {
+					stateRecords = append(stateRecords, &ufspb.StateRecord{
+						State:        ufspb.State_STATE_DEPLOYED_PRE_SERVING,
+						ResourceName: resourceName,
+						User:         util.CurrentUser(ctx),
+					})
+				}
+			}
+		}
+		if osLSE := machinelse.GetChromeosMachineLse(); osLSE != nil {
+			// Update labstation state to needs_deploy
+			if osLSE.GetDeviceLse().GetLabstation() != nil {
+				stateRecords = append(stateRecords, &ufspb.StateRecord{
+					State:        ufspb.State_STATE_DEPLOYED_PRE_SERVING,
+					ResourceName: util.AddPrefix(util.HostCollection, machinelse.GetName()),
+					User:         util.CurrentUser(ctx),
+				})
+			}
+		}
+		if _, err := state.BatchUpdateStates(ctx, stateRecords); err != nil {
+			return err
 		}
 		return nil
 	}
@@ -252,21 +301,42 @@ func DeleteMachineLSE(ctx context.Context, id string) error {
 				}
 			}
 		}
-		dhcp, err := configuration.GetDHCPConfig(ctx, existingMachinelse.GetHostname())
-		s, ok := status.FromError(err)
-		if ok && s.Code() == codes.NotFound {
-			logging.Debugf(ctx, "no associated dhcp with host %s", existingMachinelse.GetHostname())
-			return inventory.DeleteMachineLSE(ctx, id)
+
+		// Update states
+		stateRecords := make([]*ufspb.StateRecord, 0)
+		for _, m := range existingMachinelse.Machines {
+			stateRecords = append(stateRecords, &ufspb.StateRecord{
+				State:        ufspb.State_STATE_REGISTERED,
+				ResourceName: util.AddPrefix(util.MachineCollection, m),
+				User:         util.CurrentUser(ctx),
+			})
 		}
+		if _, err := state.BatchUpdateStates(ctx, stateRecords); err != nil {
+			return err
+		}
+		toDeleteResources := make([]string, 0)
+		for _, m := range existingMachinelse.GetChromeBrowserMachineLse().GetVms() {
+			toDeleteResources = append(toDeleteResources, util.AddPrefix(util.VMCollection, m.GetName()))
+		}
+		toDeleteResources = append(toDeleteResources, util.AddPrefix(util.HostCollection, id))
+		state.DeleteStates(ctx, toDeleteResources)
+
+		dhcp, err := configuration.GetDHCPConfig(ctx, existingMachinelse.GetHostname())
 		if err != nil {
-			return errors.Annotate(err, "Fail to query dhcpHost").Err()
+			s, ok := status.FromError(err)
+			if ok && s.Code() != codes.NotFound {
+				return errors.Annotate(err, "Fail to query dhcpHost").Err()
+			}
 		}
 		if dhcp != nil {
 			if err := deleteHostHelper(ctx, dhcp); err != nil {
 				return err
 			}
 		}
-		return inventory.DeleteMachineLSE(ctx, id)
+		if err := inventory.DeleteMachineLSE(ctx, id); err != nil {
+			return err
+		}
+		return nil
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
 		logging.Errorf(ctx, "Failed to delete MachineLSE in datastore: %s", err)
@@ -434,36 +504,54 @@ func deleteNonExistingMachineLSEs(ctx context.Context, machineLSEs []*ufspb.Mach
 func createChromeOSMachineLSEDUT(ctx context.Context, machinelse *ufspb.MachineLSE, machineNames []string) (*ufspb.MachineLSE, error) {
 	f := func(ctx context.Context) error {
 		machinelses := []*ufspb.MachineLSE{machinelse}
-		// A. Validate input
+		// 1. Validate input
 		err := validateCreateMachineLSE(ctx, machinelse, machineNames, "", "")
 		if err != nil {
 			return errors.Annotate(err, "Validation error - Failed to Create ChromeOSMachineLSEDUT").Err()
 		}
 
-		// B. Check if the DUT has Servo information.
+		// 2. Check if the DUT has Servo information.
 		// Update Labstation MachineLSE with new Servo info.
 		newServo := machinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
 		if newServo != nil {
-			// 1. Check if the Labstation MachineLSE exists in the system.
+			// 2.1. Check if the Labstation MachineLSE exists in the system.
 			labstationMachinelse, err := getLabstationMachineLSE(ctx, newServo.GetServoHostname())
 			if err != nil {
 				return err
 			}
-			// 2. Check if the ServoHostName and ServoPort are already in use
+			// 2.2. Check if the ServoHostName and ServoPort are already in use
 			_, err = validateServoInfoForDUT(ctx, newServo, machinelse.GetName())
 			if err != nil {
 				return err
 			}
-			// 3. Update the Labstation MachineLSE with new Servo information.
+			// 2.3. Update the Labstation MachineLSE with new Servo information.
 			// Append the new Servo entry to the Labstation
 			appendServoEntryToLabstation(newServo, labstationMachinelse)
 			machinelses = append(machinelses, labstationMachinelse)
 		}
 
-		// C. BatchUpdate both DUT and Labstation
+		// 3. BatchUpdate both DUT and Labstation
 		_, err = inventory.BatchUpdateMachineLSEs(ctx, machinelses)
 		if err != nil {
 			return errors.Annotate(err, "Failed to BatchUpdate MachineLSEs").Err()
+		}
+
+		// 4. Update states
+		stateRecords := make([]*ufspb.StateRecord, 0)
+		stateRecords = append(stateRecords, &ufspb.StateRecord{
+			State:        ufspb.State_STATE_DEPLOYED_PRE_SERVING,
+			ResourceName: util.AddPrefix(util.HostCollection, machinelse.GetName()),
+			User:         util.CurrentUser(ctx),
+		})
+		for _, m := range machinelse.Machines {
+			stateRecords = append(stateRecords, &ufspb.StateRecord{
+				State:        ufspb.State_STATE_SERVING,
+				ResourceName: util.AddPrefix(util.MachineCollection, m),
+				User:         util.CurrentUser(ctx),
+			})
+		}
+		if _, err := state.BatchUpdateStates(ctx, stateRecords); err != nil {
+			return err
 		}
 		return nil
 	}
@@ -485,41 +573,41 @@ func createChromeOSMachineLSEDUT(ctx context.Context, machinelse *ufspb.MachineL
 // to the new labstation.
 func updateChromeOSMachineLSEDUT(ctx context.Context, machinelse *ufspb.MachineLSE, machineNames []string) (*ufspb.MachineLSE, error) {
 	f := func(ctx context.Context) error {
-		// A. Validate the input
+		// 1. Validate the input
 		err := validateUpdateMachineLSE(ctx, machinelse, machineNames)
 		if err != nil {
 			return errors.Annotate(err, "Validation error - Failed to update ChromeOSMachineLSEDUT").Err()
 		}
 
-		// B. Get the existing MachineLSE(DUT)
+		// 2. Get the existing MachineLSE(DUT)
 		oldMachinelse, err := inventory.GetMachineLSE(ctx, machinelse.GetName())
 		if err != nil {
 			return errors.Annotate(err, "Failed to get existing MachineLSE").Err()
 		}
 
 		if machineNames == nil {
-			// C. Overwrite the OUTPUT_ONLY fields
+			// 3. Overwrite the OUTPUT_ONLY fields
 			// This is output only field. Assign already existing values.
 			machinelse.Machines = oldMachinelse.GetMachines()
 		}
 
 		machinelses := []*ufspb.MachineLSE{machinelse}
 
-		// D. Check if the DUT has Servo information.
+		// 4. Check if the DUT has Servo information.
 		// Update Labstation MachineLSE with new Servo info.
 		newServo := machinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
 		if newServo != nil {
-			// 1. Check if the Labstation MachineLSE exists in the system.
+			// 4.1. Check if the Labstation MachineLSE exists in the system.
 			newLabstationMachinelse, err := getLabstationMachineLSE(ctx, newServo.GetServoHostname())
 			if err != nil {
 				return err
 			}
-			// 2. Check if the ServoHostName and ServoPort are already in use
+			// 4.2. Check if the ServoHostName and ServoPort are already in use
 			_, err = validateServoInfoForDUT(ctx, newServo, machinelse.GetName())
 			if err != nil {
 				return err
 			}
-			// 3. Update the Labstation MachineLSE with new Servo information.
+			// 4.3. Update the Labstation MachineLSE with new Servo information.
 			oldServo := oldMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
 			// check if the DUT is connected to the same Labstation or different Labstation
 			if newServo.GetServoHostname() == oldServo.GetServoHostname() {
@@ -542,10 +630,30 @@ func updateChromeOSMachineLSEDUT(ctx context.Context, machinelse *ufspb.MachineL
 			}
 		}
 
-		// E. BatchUpdate both DUT and Labstation/s
+		// 5. BatchUpdate both DUT and Labstation/s
 		_, err = inventory.BatchUpdateMachineLSEs(ctx, machinelses)
 		if err != nil {
 			logging.Errorf(ctx, "Failed to BatchUpdate ChromeOSMachineLSEDUTs %s", err)
+			return err
+		}
+
+		// 6. Update states
+		stateRecords := make([]*ufspb.StateRecord, 0)
+		// Reset DUT host to needs_deploy after updating.
+		stateRecords = append(stateRecords, &ufspb.StateRecord{
+			State:        ufspb.State_STATE_DEPLOYED_PRE_SERVING,
+			ResourceName: util.AddPrefix(util.HostCollection, machinelse.GetName()),
+			User:         util.CurrentUser(ctx),
+		})
+		// Reset all machines to ready.
+		for _, m := range machinelse.Machines {
+			stateRecords = append(stateRecords, &ufspb.StateRecord{
+				State:        ufspb.State_STATE_SERVING,
+				ResourceName: util.AddPrefix(util.MachineCollection, m),
+				User:         util.CurrentUser(ctx),
+			})
+		}
+		if _, err := state.BatchUpdateStates(ctx, stateRecords); err != nil {
 			return err
 		}
 		return nil
