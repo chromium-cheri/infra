@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9b80e10e_09c86cf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-30T23:16:32Z",
+      "side": 1,
+      "message": "\u003e Delete drac needs to release ips.\n\nDone",
+      "parentUuid": "e6bde79a_15e719b9",
+      "revId": "c519367e70c3e7218c0f46b3aa0bb3a816f64521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5232db57_4b4c8c0b",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/drac/get_drac.go",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2020-07-30T07:15:52Z",
       "side": 1,
       "message": "same here. one json.",
+      "revId": "c519367e70c3e7218c0f46b3aa0bb3a816f64521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b96b05f0_134f02e6",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/drac/get_drac.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-30T23:16:32Z",
+      "side": 1,
+      "message": "will do later.",
+      "parentUuid": "5232db57_4b4c8c0b",
       "revId": "c519367e70c3e7218c0f46b3aa0bb3a816f64521",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
