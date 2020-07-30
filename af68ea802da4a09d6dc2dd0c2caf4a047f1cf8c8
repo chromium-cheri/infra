@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6173e963_3e19734c",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-07-30T07:29:10Z",
+      "side": 1,
+      "message": "better to sort alphabetically?",
+      "range": {
+        "startLine": 990,
+        "startChar": 3,
+        "endLine": 994,
+        "endChar": 37
+      },
+      "revId": "af68ea802da4a09d6dc2dd0c2caf4a047f1cf8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
