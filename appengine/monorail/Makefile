@@ -62,7 +62,7 @@ prpc_proto_google:
 	PYTHONPATH=../../ENV/lib/python2.7/site-packages \
 	PATH=../../luci/appengine/components/tools:$(PATH) \
 	../../cipd/protoc \
-	--python_out=. --prpc-python_out=. google_proto/google/api/*.proto
+	--python_out=. --prpc-python_out=. lib/google/api/*.proto
 
 business_proto:
 	touch ../../ENV/lib/python2.7/site-packages/google/__init__.py

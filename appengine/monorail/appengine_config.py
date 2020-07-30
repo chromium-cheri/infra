@@ -11,11 +11,12 @@ from __future__ import absolute_import
 import os
 import sys
 
+from google.appengine.ext import vendor
+
 # Enable third-party imports
-sys.path.append(os.path.join(os.path.dirname(__file__), 'third_party'))
+current_directory = os.path.realpath(os.path.dirname(__file__))
+sys.path.append(os.path.join(current_directory, 'third_party'))
+vendor.add(os.path.join(current_directory, 'lib'))
 
 import httplib2
 import oauth2client
-
-from components import utils
-utils.fix_protobuf_package()
