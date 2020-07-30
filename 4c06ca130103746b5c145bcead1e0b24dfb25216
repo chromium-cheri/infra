@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97f96f6b_be40b612",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-07-30T02:16:43Z",
+      "side": 1,
+      "message": "ModifyIssues \n(https://chromium-review.googlesource.com/c/infra/infra/+/2321729/2/appengine/monorail/businesslogic/work_env.py)\n\nneeds a way to set stars without having it commit or be combined with calls to ApplyFilterRules and UpdateIssue() \n\nWe shouldn\u0027t be doing the ApplyFilterRules stuff in the services layer anyways.\nMost calls to SetStarsBatch() are happening in code we want to deprecate, so not going to bother updating the existing method to work for all situations.",
+      "revId": "4c06ca130103746b5c145bcead1e0b24dfb25216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
