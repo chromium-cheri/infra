@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "277c747a_9060a2f3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/kvm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-30T08:34:48Z",
+      "side": 1,
+      "message": "seems not relate to this CL? but good idea. will add it in the following CL.\n\nresourceName itself as an ID make it pretty easy for check/get/delete though.",
+      "parentUuid": "803a2d61_74e4bbf7",
+      "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2430ec14_42abc067",
         "filename": "go/src/infra/unifiedfleet/app/controller/kvm.go",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-07-30T06:56:33Z",
       "side": 1,
       "message": "No STATE_DECOMMISSIONED? completely delete the record?",
+      "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d691c2af_b245f6a0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/kvm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-30T08:34:48Z",
+      "side": 1,
+      "message": "as here the resource itself (e.g. host1) is already deleted from the UFS, not sure if its name is still kept in the state system makes any sense... \n\nhost1 \u003d\u003e doesn\u0027t exist in lse table\nhost1, decommissioned \u003d\u003e exists in state table\n\nSTATE_DECOMMISSIONED by definition is sth exists in ufs, but not used for some reason.",
+      "parentUuid": "2430ec14_42abc067",
       "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "0d10d2c5_0f647513",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-30T08:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7e94084_f139b061",
+      "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12de9bde_de6a224f",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2020-07-30T06:56:33Z",
       "side": 1,
       "message": "This is only for browser machines and labstation/server?",
+      "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "954402ff_ea283aea",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-30T08:34:48Z",
+      "side": 1,
+      "message": "It meant to only for browser machines actually. I didn\u0027t take ChromeOS devices into consideration as it will be \"pretty\" different.\n\n\u003d\u003d\u003d\nafter some thoughts... add all chromeos devices\u0027s state change",
+      "parentUuid": "12de9bde_de6a224f",
       "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "14606827_bd2f3540",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-30T08:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "722d3c0e_9dc99adb",
+      "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89bf096d_16edd1fa",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2020-07-30T06:56:33Z",
       "side": 1,
       "message": "Is this the only state for VM? Because subsequent updates will reset all vms to this state.",
+      "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "769e5eca_e7dea5c2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-30T08:34:48Z",
+      "side": 1,
+      "message": "hmm, I need to check if there\u0027s any vm already has state and skip those. Done",
+      "parentUuid": "89bf096d_16edd1fa",
       "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "312d0249_816d7150",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-30T08:34:48Z",
+      "side": 1,
+      "message": "yes.",
+      "parentUuid": "b39e17f8_0dc56b9c",
+      "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8da6d877_0f101a0a",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
         "patchSetId": 1
@@ -135,6 +261,24 @@
       "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "386ea3d4_55ca53ce",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-30T08:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8da6d877_0f101a0a",
+      "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
