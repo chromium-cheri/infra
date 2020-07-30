@@ -1,0 +1,128 @@
+host {
+  name: "aomedia"
+}
+
+host {
+  name: "boringssl"
+}
+
+host {
+  name: "chromium"
+
+  // Repos with priority over other repos.
+  repo {
+    name: "chromium/src"
+    priority: true
+  }
+  repo {
+    name: "chromium/tools/build"
+    priority: true
+  }
+  repo {
+    name: "v8/v8"
+    priority: true
+  }
+
+  // Repos that shouldn't be indexed.
+  repo {
+    name: "chromium/chromium"
+    // conflicts with chromium/chromium/src
+    do_not_index: true
+  }
+  repo {
+    name: "chromium/codesearch"
+    // conflicts with chromium/chromium/src
+    do_not_index: true
+  }
+  repo {
+    name: "chromium/deps/webrtc/webrtc.DEPS"
+    // conflicts with webrtc/webrtc.DEPS
+    do_not_index: true
+  }
+  repo {
+    name: "chromium/src/codesearch"
+    // conflicts with chromium/chromium/src
+    do_not_index: true
+  }
+  repo {
+    name: "chromium/tools/build/codesearch"
+    // conflicts with chromium/chromium/tools/build
+    do_not_index: true
+  }
+  repo {
+    name: "dart/dartium/blink"
+    // conflicts with chromium/chromium/blink
+    do_not_index: true
+  }
+  repo {
+    name: "dart/dartium/src"
+    // conflicts with chromium/chromium/src
+    do_not_index: true
+  }
+  repo {
+    name: "experimental/chromium/blink"
+    // conflicts with chromium/chromium/blink
+    do_not_index: true
+  }
+  repo {
+    name: "experimental/chromium/src"
+    // conflicts with chromium/chromium/src
+    do_not_index: true
+  }
+  repo {
+    name: "experimental/chromium/tools/build"
+    // conflicts with chromium/chromium/tools/build
+    do_not_index: true
+  }
+  repo {
+    name: "experimental/external/gyp"
+    // conflicts with external/gyp
+    do_not_index: true
+  }
+  repo {
+    name: "experimental/external/v8"
+    // conflicts with external/v8
+    do_not_index: true
+  }
+  repo {
+    name: "experimental/src-pruned-refs"
+    // conflicts with chromium/chromium/src
+    do_not_index: true
+  }
+  repo {
+    name: "external/WebKit_submodule"
+    // conflicts with chromium/chromium/blink
+    do_not_index: true
+  }
+  repo {
+    name: "external/Webkit"
+    // conflicts with chromium/chromium/blink
+    do_not_index: true
+  }
+  repo {
+    name: "external/webrtc"
+    // conflicts with webrtc/src
+    do_not_index: true
+  }
+  repo {
+    name: "external/webrtc/trunk/webrtc"
+    // conflicts with webrtc/src
+    do_not_index: true
+  }
+}
+
+host {
+  name: "gerrit"
+}
+
+host {
+  name: "webrtc"
+  repo {
+    name: "src"
+    priority: true
+  }
+  repo {
+    name: "webrtc.DEPS"
+    priority: true
+  }
+}

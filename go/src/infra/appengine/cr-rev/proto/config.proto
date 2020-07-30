@@ -53,10 +53,10 @@ message Host {
 
   // Should be specified only for repositories that need to override default
   // attributes.
-  repeated Repository repository_configs = 2;
+  repeated Repository repository = 2;
 }
 
 message HostsConfig {
   // A list of hosts to index.
-  repeated Host hosts = 1;
+  repeated Host host = 1;
 }
