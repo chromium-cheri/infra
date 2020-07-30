@@ -131,23 +131,28 @@ class AbstractStarService(object):
 
     return item_count_dict
 
-  def _SetStarsBatch(self, cnxn, item_id, starrer_user_ids, starred):
+  def _SetStarsBatch(
+      self, cnxn, item_id, starrer_user_ids, starred, commit=True):
     """Sets or unsets stars for the specified item and users."""
     if starred:
       rows = [(item_id, user_id) for user_id in starrer_user_ids]
       self.tbl.InsertRows(
-          cnxn, [self.item_col, self.user_col], rows, ignore=True)
+          cnxn, [self.item_col, self.user_col], rows, ignore=True,
+          commit=commit)
     else:
       self.tbl.Delete(
-          cnxn, **{self.item_col: item_id, self.user_col: starrer_user_ids})
+          cnxn, commit=commit,
+          **{self.item_col: item_id, self.user_col: starrer_user_ids})
 
     self.star_cache.InvalidateKeys(cnxn, starrer_user_ids)
     self.starrer_cache.Invalidate(cnxn, item_id)
     self.star_count_cache.Invalidate(cnxn, item_id)
 
-  def SetStarsBatch(self, cnxn, item_id, starrer_user_ids, starred):
+  def SetStarsBatch(
+      self, cnxn, item_id, starrer_user_ids, starred, commit=True):
     """Sets or unsets stars for the specified item and users."""
-    self._SetStarsBatch(cnxn, item_id, starrer_user_ids, starred)
+    self._SetStarsBatch(
+        cnxn, item_id, starrer_user_ids, starred, commit=commit)
 
   def SetStar(self, cnxn, item_id, starrer_user_id, starred):
     """Sets or unsets a star for the specified item and user."""
@@ -231,6 +236,16 @@ class IssueStarService(AbstractStarService):
     # Note: only star_count could change due to the starring, but any
     # field could have changed as a result of filter rules.
     services.issue.UpdateIssue(cnxn, issue)
+
+    self.star_cache.InvalidateKeys(cnxn, starrer_user_ids)
+    self.starrer_cache.Invalidate(cnxn, issue_id)
+
+  def SetStarsBatch_SkipIssueUpdate(
+      self, cnxn, issue_id, starrer_user_ids, starred, commit=True):
+    logging.info(
+        'SetStarsBatch:%r, %r, %r', issue_id, starrer_user_ids, starred)
+    super(IssueStarService, self).SetStarsBatch(
+        cnxn, issue_id, starrer_user_ids, starred, commit=commit)
 
     self.star_cache.InvalidateKeys(cnxn, starrer_user_ids)
     self.starrer_cache.Invalidate(cnxn, issue_id)

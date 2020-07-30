@@ -131,7 +131,8 @@ class AbstractStarServiceTest(unittest.TestCase):
 
   def SetUpSetStar_Add(self):
     self.mock_tbl.InsertRows(
-        self.cnxn, ['item_id', 'user_id'], [(123, 111)], ignore=True)
+        self.cnxn, ['item_id', 'user_id'], [(123, 111)], ignore=True,
+        commit=True)
 
   def testSetStar_Add(self):
     self.SetUpSetStar_Add()
@@ -157,7 +158,7 @@ class AbstractStarServiceTest(unittest.TestCase):
   def SetUpSetStarsBatch_Add(self):
     self.mock_tbl.InsertRows(
         self.cnxn, ['item_id', 'user_id'], [(123, 111), (123, 222)],
-        ignore=True)
+        ignore=True, commit=True)
 
   def testSetStarsBatch_Add(self):
     self.SetUpSetStarsBatch_Add()
