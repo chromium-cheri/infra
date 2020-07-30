@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa3c594b_856e6d0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-07-30T22:54:40Z",
+      "side": 1,
+      "message": "PTAL, I completely rewrote the parsing logic since the last patchset. Here are the major changes: \n\n- There is now a separate tokenization step that handled string parsing up front, so the parser does not need to worry about string manipulation. I think this helps with making the core parser logic more readable.\n- Unbalanced parentheses now error instead of being ignored. \n- I moved the core logic into query2ast.py because I realized that was a better place for this. \n- I wrote a grammar for our OR/parentheses syntax and created a set of recursive descent functions hat closely followed the grammar. From what I could tell reading about grammars/languages, this seemed to be a relatively standard way to implement something like this. \n- I created a lightweight custom PeekIterator because I realized needing to be able to easily see what tokens were coming up next was needed into a lot of cases. I chose to use an iterator instead of indices in an Array because it makes keeping track of iteration state across many functions way easier. \n\nUploaded a new version of the demo too: https://33512-8812f90-tainted-zhangtiff-search-dot-monorail-dev.uc.r.appspot.com/p/monorail/issues/list?q\u003dPriority%3DHigh%20OR%20Priority%3DCritical%20%28Status%3DNew%20OR%20Status%3DAccepted%29\u0026can\u003d2\n",
+      "revId": "c4ef1bcf71435df72193ed5b1838cdca6d16a9b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
