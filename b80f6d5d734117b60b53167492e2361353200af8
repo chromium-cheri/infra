@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fea20c9b_e4d5e7b3",
+        "filename": "appengine/monorail/services/star_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-07-30T16:54:45Z",
+      "side": 1,
+      "message": "Should we mention why/how this method differs from the one above? Or maybe why we skip issue update?",
+      "range": {
+        "startLine": 252,
+        "startChar": 4,
+        "endLine": 252,
+        "endChar": 70
+      },
+      "revId": "b80f6d5d734117b60b53167492e2361353200af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
