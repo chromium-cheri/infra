@@ -16,6 +16,24 @@
       "revId": "16e8c29dde708cb8b38719733ef3e8c86b03f755",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93833b16_ae664fcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-07-30T00:40:23Z",
+      "side": 1,
+      "message": "update is blocked until we do.",
+      "parentUuid": "5e22f4cc_8e348e08",
+      "revId": "16e8c29dde708cb8b38719733ef3e8c86b03f755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
