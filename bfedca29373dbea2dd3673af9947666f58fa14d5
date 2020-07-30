@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27c7abc3_d8d167cd",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-07-30T03:35:22Z",
+      "side": 1,
+      "message": "This was not reviewed but I believe they are safe. analytics.Status was designed as a copy of test_platform.TaskState_LIFE_CYCLE but in the form of string.\nThe map only removed the \"LIFE_CYCLE_\" prefix from the value\u0027s string form, aligning with the TestRun\u0027s status.",
+      "range": {
+        "startLine": 151,
+        "startChar": 1,
+        "endLine": 151,
+        "endChar": 51
+      },
+      "revId": "bfedca29373dbea2dd3673af9947666f58fa14d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
