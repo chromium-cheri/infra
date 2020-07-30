@@ -99,7 +99,7 @@ class FrontendSearchPipeline(object):
     self.can = can
     self.items_per_page = items_per_page
     self.paginate_start = paginate_start
-    self.subqueries = query.split(' OR ')
+    self.subqueries = query2ast.QueryToSubqueries(query)
     self.group_by_spec = group_by_spec
     self.sort_spec = sort_spec
     self.warnings = warnings
@@ -1218,6 +1218,9 @@ def _SortIssues(issues, config, users_by_id, group_by_spec, sort_spec):
 
   Returns:
     A sorted list of issues, based on parameters from mr and config.
+
+  Raises:
+    query2ast.InvalidQueryError if parentheses are unmatched.
   """
   issues = sorting.SortArtifacts(
       issues, config, tracker_helpers.SORTABLE_FIELDS,
