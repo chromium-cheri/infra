@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30ed3c1c_c8a5448c",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/labsetup/host/add_host.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-30T07:08:42Z",
+      "side": 1,
+      "message": "update-host command?",
+      "revId": "cf90e211ac3f72a8d011a6e60eabfd531a87f071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8c068da_54520777",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/host/get_host.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-30T07:08:42Z",
+      "side": 1,
+      "message": "They may ask for a single json output.",
+      "revId": "cf90e211ac3f72a8d011a6e60eabfd531a87f071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2ddac1d_f3680a4e",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/configuration.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-30T07:08:42Z",
+      "side": 1,
+      "message": "Validate if hostname is empty?",
+      "revId": "cf90e211ac3f72a8d011a6e60eabfd531a87f071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
