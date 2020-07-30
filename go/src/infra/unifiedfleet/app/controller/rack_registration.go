@@ -39,6 +39,9 @@ func RackRegistration(ctx context.Context, rack *ufspb.Rack, switches []*ufspb.S
 			var n []string = make([]string, 0, len(switches))
 			for _, s := range switches {
 				n = append(n, s.Name)
+				// Fill the rack/lab to switch OUTPUT only fields for indexing
+				s.Rack = rack.GetName()
+				s.Lab = rack.GetLocation().GetLab().String()
 			}
 			// This is output only field. Assign new value.
 			rack.GetChromeBrowserRack().Switches = n
@@ -56,6 +59,9 @@ func RackRegistration(ctx context.Context, rack *ufspb.Rack, switches []*ufspb.S
 			var n []string = make([]string, 0, len(kvms))
 			for _, kvm := range kvms {
 				n = append(n, kvm.Name)
+				// Fill the rack/lab to kvm OUTPUT only fields for indexing
+				kvm.Rack = rack.GetName()
+				kvm.Lab = rack.GetLocation().GetLab().String()
 			}
 			// This is output only field. Assign new value.
 			rack.GetChromeBrowserRack().Kvms = n
@@ -73,6 +79,9 @@ func RackRegistration(ctx context.Context, rack *ufspb.Rack, switches []*ufspb.S
 			var n []string = make([]string, 0, len(rpms))
 			for _, rpm := range rpms {
 				n = append(n, rpm.Name)
+                        	// Fill the rack/lab to rpm OUTPUT only fields for indexing
+				rpm.Rack = rack.GetName()
+				rpm.Lab = rack.GetLocation().GetLab().String()
 			}
 			// This is output only field. Assign new value.
 			rack.GetChromeBrowserRack().Rpms = n
