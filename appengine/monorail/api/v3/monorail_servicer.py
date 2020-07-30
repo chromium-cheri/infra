@@ -13,16 +13,22 @@ import logging
 import time
 import sys
 
-from third_party.google.oauth2 import id_token
-# requests must be imported here to use google.auth.transport.requests
-from third_party import requests
-from third_party.google.auth.transport import requests as google_requests
+from google.oauth2 import id_token
+from google.auth.transport import requests as google_requests
 
 from google.appengine.api import oauth
 from google.appengine.api import users
 from google.protobuf import json_format
 from components.prpc import codes
 from components.prpc import server
+
+import google
+print(sys.path)
+print(google.__path__)
+from google.cloud import tasks
+print('HELLOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO')
+print(tasks)
+print('GOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOODBYE')
 
 from infra_libs.ts_mon.common import http_metrics
 
