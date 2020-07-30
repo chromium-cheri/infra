@@ -34,6 +34,23 @@
       "revId": "16e8c29dde708cb8b38719733ef3e8c86b03f755",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c814cc0_742e6260",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-30T01:04:11Z",
+      "side": 1,
+      "message": " it\u0027s because these 2 boards doesn\u0027t have any metadata.json file?\n\nMy understanding is this. Please correct me if I\u0027m wrong...",
+      "revId": "16e8c29dde708cb8b38719733ef3e8c86b03f755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
