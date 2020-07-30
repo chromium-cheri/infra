@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "6f73dfbd_2cb7074f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/kvm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-30T17:26:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d691c2af_b245f6a0",
+      "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7e94084_f139b061",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 1
@@ -107,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "eacbb994_9b850e63",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-30T17:26:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0d10d2c5_0f647513",
+      "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12de9bde_de6a224f",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 1
@@ -139,6 +175,24 @@
       "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b621d0d1_a088f4db",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-30T17:26:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "954402ff_ea283aea",
+      "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +263,24 @@
       "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6284dcd4_28a183b0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-30T17:26:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "769e5eca_e7dea5c2",
+      "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
