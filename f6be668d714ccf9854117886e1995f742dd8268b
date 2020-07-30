@@ -22,6 +22,30 @@
       "revId": "f6be668d714ccf9854117886e1995f742dd8268b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3ce9e47_fa0997b1",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-07-30T03:39:53Z",
+      "side": 1,
+      "message": "Ah, good idea. There\u0027s already such a class extending the namedtuple, so added it there.",
+      "parentUuid": "609703e1_0b789fb3",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "f6be668d714ccf9854117886e1995f742dd8268b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
