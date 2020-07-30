@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c52f657b_b8ee675a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-07-30T14:04:53Z",
+      "side": 1,
+      "message": "Migration for Project service. Waiting for CQ until Redis-server issues are resolved on prod and staging. ",
+      "revId": "2e02e0bf6c7adf46d0b3879ba9535c946cfe8a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
