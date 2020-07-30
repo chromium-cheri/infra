@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83b2bc46_1cf16d87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-30T08:41:12Z",
+      "side": 1,
+      "message": "will `go test ./...` run in path \"infra/libs//skylab/inventory\" passes?\n\nI think audio_cable is missed here: https://source.corp.google.com/chromium_infra/go/src/infra/libs/skylab/inventory/labels.go;l\u003d45?q\u003dlabels.go\u0026sq\u003dpackage:%5Echromium_infra$ ",
+      "revId": "00ff90ba91730c8e87ac706415bdac482e238445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
