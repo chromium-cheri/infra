@@ -63,8 +63,6 @@ MIN_SAMPLE_CHUNK_SIZE = int(
 MAX_SAMPLE_CHUNK_SIZE = int(math.sqrt(settings.search_limit_per_shard))
 PREFERRED_NUM_CHUNKS = 50
 
-OR_TOKEN = ' OR '
-
 
 # TODO(jojwang): monorail:4127: combine some url parameters info or
 # query info into dicts or tuples to make argument manager easier.
@@ -101,7 +99,7 @@ class FrontendSearchPipeline(object):
     self.can = can
     self.items_per_page = items_per_page
     self.paginate_start = paginate_start
-    self.subqueries = _QueryToSubqueries(query)
+    self.subqueries = query2ast.QueryToSubqueries(query)
     self.group_by_spec = group_by_spec
     self.sort_spec = sort_spec
     self.warnings = warnings
@@ -1229,165 +1227,3 @@ def _SortIssues(issues, config, users_by_id, group_by_spec, sort_spec):
       tracker_helpers.SORTABLE_FIELDS_POSTPROCESSORS, group_by_spec,
       sort_spec, users_by_id=users_by_id)
   return issues
-
-
-def _AreParenthesesBalanced(query):
-  # type (str) -> bool
-  """Checks if the given input string has balanced parentheses or not.
-
-  Args:
-    query: Query to check.
-
-  Returns:
-    Whether the given string has balanced parentheses or not.
-  """
-  count = 0
-  for ch in query:
-    if ch == '(':
-      count += 1
-    elif ch == ')':
-      count -= 1
-      if count < 0:
-        return False
-  return count == 0
-
-
-def _QueryToSubqueries(query):
-  # type (str) -> Sequence[str]
-  """Splits a query into smaller queries based on Monorail's search syntax.
-
-  This function handles parsing parentheses and OR statements in Monorail's
-  search syntax. By doing this parsing for OR statements and parentheses up
-  front in FrontendSearchPipeline, we are able to convert complex queries
-  with lots of ORs into smaller, more easily cacheable query terms.
-
-  Args:
-    query: The initial query that was sent to the search.
-
-  Returns:
-    List of query fragments to be independently processed as search terms.
-  """
-  if not _AreParenthesesBalanced(query):
-    raise query2ast.InvalidQueryError(
-        'Search query has unbalanced parentheses.')
-
-  stack = []
-  subqueries = []
-  s = ''
-
-  for ch in query:
-    if ch == '(':
-      # Process ORs in the string fragments we've looked at so far.
-      or_fragments = []
-      ends_with_or = False
-      if s != '':
-        or_fragments = _OrFragments(s)
-        ends_with_or = s.endswith(OR_TOKEN)
-
-      # Save state from before we hit this parenthesis for use once we hit
-      # a closing parenthesis.
-      stack.append(
-          {
-              'subqueries': _MultiplySubqueries(subqueries, or_fragments),
-              # Record whether the last string fragment ended in an OR or not,
-              # to handle the case when a OR is next to a prentheses group.
-              'use_or': ends_with_or,
-          })
-
-      # Clear state going forward. We want subqueries and s to represent
-      # the innermost parentheses set we're iterating within.
-      subqueries = []
-      s = ''
-    elif ch == ')':
-      # Ignore closing parentheses if there are no open parentheses.
-      if len(stack) > 0:
-        # Process ORs in the string fragments we've looked at so far.
-        or_fragments = []
-        ends_with_or = False
-        starts_with_or = False
-        if s != '':
-          or_fragments = _OrFragments(s)
-          ends_with_or = s.endswith(OR_TOKEN)
-          starts_with_or = s.startswith(OR_TOKEN)
-
-        subqueries = _OperateOnSubqueries(
-            subqueries, or_fragments, ends_with_or)
-
-        # Combine with state from before we entered this set of parentheses.
-        last_state = stack.pop()
-
-        subqueries = _OperateOnSubqueries(
-            last_state['subqueries'], subqueries, last_state['use_or'] or
-            starts_with_or)
-
-        # Clear running string fragment after saving it into subqueries.
-        s = ''
-    else:
-      # If we're not looking at a parenthesis, build the query fragment we're
-      # looking at.
-      s += ch
-
-  # Handle any remaining string bits we haven't processed yet.
-  return _OperateOnSubqueries(
-      subqueries, _OrFragments(s), s.startswith(OR_TOKEN))
-
-
-def _OperateOnSubqueries(a, b, use_or):
-  # type (Sequence[str], Sequence[str], bool) -> Sequence[str]
-  """Helper to either AND (multiply) or OR (concat) two lists of subqueries.
-
-  Args:
-    a: First list of subqueries.
-    b: Second list of subqueries.
-
-  Returns:
-    New list of subqueries.
-  """
-  if use_or:
-    return a + b
-  return _MultiplySubqueries(a, b)
-
-
-def _MultiplySubqueries(a, b):
-  # type (Sequence[str], Sequence[str]) -> Sequence[str]
-  """Helper to AND subqueries from two separate lists.
-
-  Args:
-    a: First list of subqueries.
-    b: Second list of subqueries.
-
-  Returns:
-    List with n x m subqueries.
-  """
-  if not len(a):
-    return b
-  if not len(b):
-    return a
-  res = []
-  for q1 in a:
-    for q2 in b:
-      # AND two subqueries together by concatenating them.
-      query = (q1.strip() + ' ' + q2.strip()).strip()
-      res.append(query)
-  return res
-
-
-def _OrFragments(query):
-  # type (str) -> Sequence[str], bool, bool
-  """Helper to split an OR statement into a list of subqueries.
-
-  Args:
-    query: The query to split.
-
-  Returns:
-    List of subqueries.
-  """
-  subqueries = query.split(OR_TOKEN)
-  # Remove duplicates while preserving order.
-  visited = set()
-  result = []
-  for s in subqueries:
-    if not s in visited:
-      result.append(s)
-    visited.add(s)
-  return result
