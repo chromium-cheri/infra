@@ -1901,7 +1901,7 @@ class ModifyIssuesHelpersTest(unittest.TestCase):
     issue_3 = _Issue('proj', 3)
     delta_3 = tracker_pb2.IssueDelta(cc_ids_add=[111])
 
-    issue_4 = _Issue('proj', 5)
+    issue_4 = _Issue('proj', 4)
     delta_4 = tracker_pb2.IssueDelta()
 
     issue_5 = _Issue('proj', 5)
