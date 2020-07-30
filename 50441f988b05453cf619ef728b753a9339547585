@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e72a5fd7_9c634ff7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-07-30T07:15:49Z",
+      "side": 1,
+      "message": "Ok, so I actually got this to build.\n\nIt\u0027s currently not part of the default build because I want to first figure out what the proper environment setup is (https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1111221)\n\nAlso, this ended up uploading the CIPD package under pyobjc/, not pyobjc-py3/. iannucci@ do you have any thoughts on which is better for this case? I think it\u0027s easy to change.\n",
+      "revId": "50441f988b05453cf619ef728b753a9339547585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
