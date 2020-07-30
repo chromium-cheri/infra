@@ -16,6 +16,29 @@
       "revId": "daf2f07595d2398e61fc520e7de185f2c45c084b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3673c4dd_8a183df3",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-30T03:11:45Z",
+      "side": 1,
+      "message": "Can you put error in the line above?\nsame for codesearch redirect below.",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 9
+      },
+      "revId": "daf2f07595d2398e61fc520e7de185f2c45c084b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
