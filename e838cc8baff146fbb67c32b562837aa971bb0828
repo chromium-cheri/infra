@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "803a2d61_74e4bbf7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/kvm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-30T06:56:33Z",
+      "side": 1,
+      "message": "Splitting the resourcename into 2 as resource and id in the state table make it more easier to list and filter?\n\nLike ./shivas list state -filter \u0027state\u003dserving \u0026 resource\u003dkvm\u0027\nList all the kvm in serving state.",
+      "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2430ec14_42abc067",
+        "filename": "go/src/infra/unifiedfleet/app/controller/kvm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-30T06:56:33Z",
+      "side": 1,
+      "message": "No STATE_DECOMMISSIONED? completely delete the record?",
+      "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7e94084_f139b061",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-30T06:56:33Z",
+      "side": 1,
+      "message": "What about DUT?",
+      "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12de9bde_de6a224f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-30T06:56:33Z",
+      "side": 1,
+      "message": "This is only for browser machines and labstation/server?",
+      "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "722d3c0e_9dc99adb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-30T06:56:33Z",
+      "side": 1,
+      "message": "What about DUT?",
+      "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89bf096d_16edd1fa",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-30T06:56:33Z",
+      "side": 1,
+      "message": "Is this the only state for VM? Because subsequent updates will reset all vms to this state.",
+      "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b39e17f8_0dc56b9c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-30T06:56:33Z",
+      "side": 1,
+      "message": "existing machine goes back to registered without any host right?",
+      "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8da6d877_0f101a0a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_registration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-30T06:56:33Z",
+      "side": 1,
+      "message": "Need to do the same in CreateMachine func in controller/machine.go",
+      "revId": "e838cc8baff146fbb67c32b562837aa971bb0828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
