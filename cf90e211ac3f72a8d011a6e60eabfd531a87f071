@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "dccd5923_5a3cd266",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-30T07:14:34Z",
+      "side": 1,
+      "message": "We have to release the ips as well, when host is deleted.",
+      "revId": "cf90e211ac3f72a8d011a6e60eabfd531a87f071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30ed3c1c_c8a5448c",
         "filename": "go/src/infra/cmd/shivas/ufs/cmds/labsetup/host/add_host.go",
         "patchSetId": 6
