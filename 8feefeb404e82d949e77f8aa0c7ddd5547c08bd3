@@ -22,6 +22,30 @@
       "revId": "8feefeb404e82d949e77f8aa0c7ddd5547c08bd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6030b8b_e276e78f",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-30T07:40:56Z",
+      "side": 1,
+      "message": "we have referenced lab in so many places, it will be a big change to make it zone. Even inside location object(proto) it is named as lab. So it will be a proto level change and change in many places of the code. Ill have a call with them one more time and see what they want. Thoughts?",
+      "parentUuid": "e0301288_d36a198d",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 43
+      },
+      "revId": "8feefeb404e82d949e77f8aa0c7ddd5547c08bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
