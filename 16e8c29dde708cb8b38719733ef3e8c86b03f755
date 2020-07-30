@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e22f4cc_8e348e08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-30T00:37:19Z",
+      "side": 1,
+      "message": "looks like they\u0027re added based on goldeneye config:\n\ne8dcc45a0 (CrOS labplatform prod 2020-07-23 18:00:57 +0000   42)                                        \"name\": \"atlas_arm64\"\n\nWhy we need to allow them?",
+      "revId": "16e8c29dde708cb8b38719733ef3e8c86b03f755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
