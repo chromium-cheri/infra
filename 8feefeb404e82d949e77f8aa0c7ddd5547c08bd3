@@ -46,6 +46,30 @@
       "revId": "8feefeb404e82d949e77f8aa0c7ddd5547c08bd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc389f80_8efb4204",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-30T07:44:04Z",
+      "side": 1,
+      "message": "Thoughts on changing at proto level. Should we deprecate the lab field and add a new zone(or something else) field?",
+      "parentUuid": "a6030b8b_e276e78f",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 43
+      },
+      "revId": "8feefeb404e82d949e77f8aa0c7ddd5547c08bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
