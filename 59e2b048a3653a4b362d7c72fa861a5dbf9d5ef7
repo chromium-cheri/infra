@@ -16,6 +16,24 @@
       "revId": "59e2b048a3653a4b362d7c72fa861a5dbf9d5ef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a92daaac_c4afd6df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-07-30T00:04:16Z",
+      "side": 1,
+      "message": "The notion of a \"problematic dimension\" doesn\u0027t really make sense, as in general it is the combination of dimensions that is problematic.\n\nE.g. if a task is rejected with dimensions \"model:orbatrix\" and \"label-pool:wificell\" and there are orbatrix DUTs in the lab and other DUT models in wificell then one can\u0027t say that either dimension is problematic - it\u0027s really the interaction between them that is.",
+      "parentUuid": "21621165_c7e87ea5",
+      "revId": "59e2b048a3653a4b362d7c72fa861a5dbf9d5ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
