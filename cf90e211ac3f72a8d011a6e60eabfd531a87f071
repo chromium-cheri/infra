@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dd7d15d2_5149da46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-30T22:57:17Z",
+      "side": 1,
+      "message": "yes, it\u0027s implemented in the newest patch.",
+      "parentUuid": "dccd5923_5a3cd266",
+      "revId": "cf90e211ac3f72a8d011a6e60eabfd531a87f071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30ed3c1c_c8a5448c",
         "filename": "go/src/infra/cmd/shivas/ufs/cmds/labsetup/host/add_host.go",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2020-07-30T07:08:42Z",
       "side": 1,
       "message": "update-host command?",
+      "revId": "cf90e211ac3f72a8d011a6e60eabfd531a87f071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5506650_a26d8c32",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/labsetup/host/add_host.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-30T22:57:17Z",
+      "side": 1,
+      "message": "added in the following CL.",
+      "parentUuid": "30ed3c1c_c8a5448c",
       "revId": "cf90e211ac3f72a8d011a6e60eabfd531a87f071",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "764d349b_0623deb0",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/host/get_host.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-30T22:57:17Z",
+      "side": 1,
+      "message": "ack, will modify all output together later.",
+      "parentUuid": "b8c068da_54520777",
+      "revId": "cf90e211ac3f72a8d011a6e60eabfd531a87f071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e2ddac1d_f3680a4e",
         "filename": "go/src/infra/unifiedfleet/app/frontend/configuration.go",
         "patchSetId": 6
@@ -67,6 +121,24 @@
       "revId": "cf90e211ac3f72a8d011a6e60eabfd531a87f071",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5fbac01_31e751b3",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/configuration.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-30T22:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2ddac1d_f3680a4e",
+      "revId": "cf90e211ac3f72a8d011a6e60eabfd531a87f071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
