@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6af4abdb_b945cc79",
+        "filename": "go/src/infra/unifiedfleet/app/model/state/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-31T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7326a3f3_480eb12c",
+      "revId": "3a1a884e077c51f6bf12c2e6e04daeb721a07dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55a114f6_d56e19d1",
         "filename": "go/src/infra/unifiedfleet/app/model/state/state.go",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a7f23bbf_607c3c69",
+        "filename": "go/src/infra/unifiedfleet/app/model/state/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-31T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55a114f6_d56e19d1",
+      "revId": "3a1a884e077c51f6bf12c2e6e04daeb721a07dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "266ca918_d914e921",
         "filename": "go/src/infra/unifiedfleet/app/util/input.go",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2020-07-31T14:34:59Z",
       "side": 1,
       "message": "This gives back \"machines\" instead of \"machine\".\n\nreturn s[:len(s)-1]",
+      "revId": "3a1a884e077c51f6bf12c2e6e04daeb721a07dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29896ba3_62403663",
+        "filename": "go/src/infra/unifiedfleet/app/util/input.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-31T23:02:37Z",
+      "side": 1,
+      "message": "it doesn\u0027t matter? I assume we directly use util.XXXCollection as the resource type",
+      "parentUuid": "266ca918_d914e921",
       "revId": "3a1a884e077c51f6bf12c2e6e04daeb721a07dd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
