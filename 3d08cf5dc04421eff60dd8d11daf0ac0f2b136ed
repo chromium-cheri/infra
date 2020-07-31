@@ -46,6 +46,30 @@
       "revId": "3d08cf5dc04421eff60dd8d11daf0ac0f2b136ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6dec45e_ee4665fc",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-07-31T08:31:20Z",
+      "side": 1,
+      "message": "it is also possible that nobody uses those filters in v1 API. A Logpoint with a condition would reveal that easily. Then we can drop all these fields from DS.",
+      "parentUuid": "91c53029_21794d3c",
+      "range": {
+        "startLine": 248,
+        "startChar": 38,
+        "endLine": 248,
+        "endChar": 52
+      },
+      "revId": "3d08cf5dc04421eff60dd8d11daf0ac0f2b136ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
