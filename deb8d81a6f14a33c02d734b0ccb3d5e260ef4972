@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a6a42cea_02e60760",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-31T14:42:26Z",
+      "side": 1,
+      "message": "Does it make sense to have a vm table by its own?\n\nIf they want to query all linux vms in a lab.",
+      "revId": "deb8d81a6f14a33c02d734b0ccb3d5e260ef4972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9aa6492a_8ba4a13f",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
         "patchSetId": 1
