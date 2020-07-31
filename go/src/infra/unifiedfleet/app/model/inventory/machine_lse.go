@@ -36,6 +36,7 @@ type MachineLSEEntity struct {
 	ServoID               string   `gae:"servo_id"`
 	Rack                  string   `gae:"rack"`
 	Lab                   string   `gae:"lab"`
+	Manufacturer          string   `gae:"manufacturer"`
 	// ufspb.MachineLSE cannot be directly used as it contains pointer.
 	MachineLSE []byte `gae:",noindex"`
 }
@@ -70,6 +71,7 @@ func newMachineLSEEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEnti
 		ServoID:               servoID,
 		Rack:                  p.GetRack(),
 		Lab:                   p.GetLab(),
+		Manufacturer:          p.GetManufacturer(),
 		MachineLSE:            machineLSE,
 	}, nil
 }
