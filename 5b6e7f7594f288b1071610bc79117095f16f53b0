@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d0d69f2_98b26115",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/network.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-31T13:19:25Z",
+      "side": 1,
+      "message": "[(google.api.resource_reference) \u003d {\n        type: \"unified-fleet-system.appspot.com/Vlan\"\n    }];",
+      "revId": "5b6e7f7594f288b1071610bc79117095f16f53b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
