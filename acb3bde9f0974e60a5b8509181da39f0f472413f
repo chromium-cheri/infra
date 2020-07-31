@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01b62005_50e273a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-07-31T01:29:21Z",
+      "side": 1,
+      "message": "Major change in this CL.\n\nUsed hash calc logic from file module that was added in crrev.com/c/2326950.",
+      "revId": "acb3bde9f0974e60a5b8509181da39f0f472413f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
