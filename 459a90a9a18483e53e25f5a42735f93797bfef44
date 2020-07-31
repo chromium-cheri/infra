@@ -33,6 +33,47 @@
       "revId": "459a90a9a18483e53e25f5a42735f93797bfef44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b180994_76177453",
+        "filename": "go/src/infra/appengine/cr-rev/config/config",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-31T20:34:48Z",
+      "side": 1,
+      "message": "https://chrome-internal.googlesource.com/infradata/config/+/refs/heads/master/configs/\n\nIn a \u0027crrev\u0027 directory.\n\nYou then want to update https://chrome-internal.googlesource.com/infradata/config/+/refs/heads/master/configs/luci-config/services.cfg to contain crrev so that luci-config knows to call it for validation.",
+      "parentUuid": "b36992e4_6bebb321",
+      "revId": "459a90a9a18483e53e25f5a42735f93797bfef44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "904bbde1_7bdf471f",
+        "filename": "go/src/infra/appengine/cr-rev/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-31T20:34:48Z",
+      "side": 1,
+      "message": "will need an http handler to call this, and a cron entry to call the http handler periodically.",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 9
+      },
+      "revId": "459a90a9a18483e53e25f5a42735f93797bfef44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
