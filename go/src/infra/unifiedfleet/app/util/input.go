@@ -107,6 +107,15 @@ func AddPrefix(collection, entity string) string {
 	return fmt.Sprintf("%s%s%s", collection, separator, entity)
 }
 
+// GetPrefix returns the prefix for a resource name
+func GetPrefix(resourceName string) string {
+	s := strings.Split(strings.TrimSpace(resourceName), separator)
+	if len(s) < 1 {
+		return ""
+	}
+	return s[0]
+}
+
 // GetRackHostname returns a rack host name.
 func GetRackHostname(rackName string) string {
 	return fmt.Sprintf("%s-host", rackName)
