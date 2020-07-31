@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81c02959_74c7c2f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-31T17:28:59Z",
+      "side": 1,
+      "message": "PTAL.\nI don\u0027t know what I\u0027m doing :P",
+      "revId": "459a90a9a18483e53e25f5a42735f93797bfef44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b36992e4_6bebb321",
+        "filename": "go/src/infra/appengine/cr-rev/config/config",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-31T17:28:59Z",
+      "side": 1,
+      "message": "Where should this file go?",
+      "revId": "459a90a9a18483e53e25f5a42735f93797bfef44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
