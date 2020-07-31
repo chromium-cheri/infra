@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "92f57212_581a68bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-31T22:43:40Z",
+      "side": 1,
+      "message": "discussed online, we don\u0027t needed for now.",
+      "parentUuid": "a6a42cea_02e60760",
+      "revId": "deb8d81a6f14a33c02d734b0ccb3d5e260ef4972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "075f6f49_87f7845c",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-07-31T14:43:53Z",
       "side": 1,
       "message": "Do we need an api for this? Instead use ListMachineLSE and client aggregates the FreeVM ?",
+      "revId": "deb8d81a6f14a33c02d734b0ccb3d5e260ef4972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49f2fc1a_221477c8",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-31T22:43:40Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "075f6f49_87f7845c",
       "revId": "deb8d81a6f14a33c02d734b0ccb3d5e260ef4972",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "3a9c12ae_11148854",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-31T22:43:40Z",
+      "side": 1,
+      "message": "after thinking about it, the context is we actually use pageSize to refer to how many vm slots that user will get.\n\nSo let\u0027s say they want 1000 vm slots, if there\u0027re enough slots, user at least will get back 1000 hosts where each one at least has 1 free slots, or get a shorter list if there\u0027s no enough slots.\n\nSo after parsing the 1000 returned hosts, either we get enough free slots and return, either we don\u0027t but that means there\u0027s no free slots. So a while check here is not needed.",
+      "parentUuid": "03e653aa_6f64ab67",
+      "revId": "deb8d81a6f14a33c02d734b0ccb3d5e260ef4972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3a9b119e_e1c0fe15",
         "filename": "go/src/infra/unifiedfleet/app/controller/vm.go",
         "patchSetId": 1
@@ -81,6 +135,24 @@
       "writtenOn": "2020-07-31T14:21:08Z",
       "side": 1,
       "message": "This logic wont work. A single List call gets only default pagesize(1000) from datastore.\nWhat if first 1000 Machinelses dont have enough free slots?\n\nInstead of ListMachineLSE you need to do GetAllMAchineLSE and then calculate the vms.\n\nor call list in a loop till you reach the end of all machinelses or total \u003e\u003d pageSize is satified.",
+      "revId": "deb8d81a6f14a33c02d734b0ccb3d5e260ef4972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abdb58a0_eb5d31d6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-31T22:43:40Z",
+      "side": 1,
+      "message": "if it doesn\u0027t have free slots, the validFunc() will return false and the list will continue, until it finds 1000 lses with at least 1 free slot right?",
+      "parentUuid": "3a9b119e_e1c0fe15",
       "revId": "deb8d81a6f14a33c02d734b0ccb3d5e260ef4972",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "053b8e53_4645664d",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-31T22:43:40Z",
+      "side": 1,
+      "message": "oh, no, it\u0027s wrongly added.",
+      "parentUuid": "b0a32376_c090f4fa",
+      "revId": "deb8d81a6f14a33c02d734b0ccb3d5e260ef4972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1658ef7a_c981cc50",
         "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
         "patchSetId": 1
@@ -115,6 +205,24 @@
       "writtenOn": "2020-07-31T14:21:08Z",
       "side": 1,
       "message": "\"vm slots.\"\n\nMaybe name it as ListMachineLSEsWithFreeVMSlots/ListMachineLSEsWithFreeVM ?",
+      "revId": "deb8d81a6f14a33c02d734b0ccb3d5e260ef4972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30b3e199_4b4bcdb4",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-31T22:43:40Z",
+      "side": 1,
+      "message": "remove this. Merge it to use listmachinelses",
+      "parentUuid": "1658ef7a_c981cc50",
       "revId": "deb8d81a6f14a33c02d734b0ccb3d5e260ef4972",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
