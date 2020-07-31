@@ -177,6 +177,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -248,6 +249,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -692,6 +694,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -825,6 +828,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -848,6 +852,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -943,6 +948,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -966,6 +972,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -989,6 +996,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -1014,6 +1022,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -1051,6 +1060,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -1074,6 +1084,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -1313,6 +1324,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -1744,6 +1756,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -1796,6 +1809,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -2053,6 +2067,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -2337,6 +2352,7 @@ wheel: <
 * *linux-mips*
 * *linux-mips64*
 * *linux-mipsel*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -2400,6 +2416,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -2422,6 +2439,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -2962,6 +2980,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -2985,6 +3004,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -3008,6 +3028,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -3398,6 +3419,18 @@ wheel: <
 
 * *mac-x64*
 
+### 6.2.2
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/pyobjc/${vpython_platform}"
+  version: "version:6.2.2"
+>
+```
+
+
+* *mac-x64-cp38*
+
 ## **pyopenssl**
 
 ### 17.2.0
@@ -3763,6 +3796,7 @@ wheel: <
 * *linux-mips*
 * *linux-mips64*
 * *linux-mipsel*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -3786,6 +3820,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -3809,6 +3844,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -3916,6 +3952,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
@@ -4045,6 +4082,7 @@ wheel: <
 * *linux-mips64*
 * *linux-mipsel*
 * *mac-x64*
+* *mac-x64-cp38*
 * *manylinux-x64*
 * *manylinux-x64-ucs2*
 * *manylinux-x86*
