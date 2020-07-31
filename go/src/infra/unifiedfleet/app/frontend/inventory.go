@@ -293,3 +293,21 @@ func (fs *FleetServerImpl) ImportOSMachineLSEs(ctx context.Context, req *ufsAPI.
 	}
 	return successStatus.Proto(), nil
 }
+
+// ListFreeVMs list the free vms from database.
+func (fs *FleetServerImpl) ListFreeVMs(ctx context.Context, req *ufsAPI.ListFreeVMsRequest) (rsp *ufsAPI.ListFreeVMsResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
+	pageSize := util.GetPageSize(req.PageSize)
+	result, err := controller.ListFreeVMs(ctx, pageSize, req.Filter)
+	if err != nil {
+		return nil, err
+	}
+	return &ufsAPI.ListFreeVMsResponse{
+		Vms: result,
+	}, nil
+}

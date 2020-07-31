@@ -132,9 +132,9 @@ func TestListMachineLSEs(t *testing.T) {
 
 		Convey("List machineLSEs - Full listing with no pagination", func() {
 			resp, nextPageToken, err := ListMachineLSEs(ctx, 4, "", nil, false)
+			So(err, ShouldBeNil)
 			So(resp, ShouldNotBeNil)
 			So(nextPageToken, ShouldNotBeEmpty)
-			So(err, ShouldBeNil)
 			So(resp, ShouldResembleProto, machineLSEs)
 		})
 
@@ -149,6 +149,40 @@ func TestListMachineLSEs(t *testing.T) {
 			So(resp, ShouldNotBeNil)
 			So(err, ShouldBeNil)
 			So(resp, ShouldResembleProto, machineLSEs[3:])
+		})
+	})
+}
+
+func TestListFreeMachineLSEs(t *testing.T) {
+	t.Parallel()
+	ctx := gaetesting.TestingContextWithAppID("go-test")
+	datastore.GetTestable(ctx).Consistent(true)
+	machineLSEs := make([]*ufspb.MachineLSE, 0, 4)
+	for i := 0; i < 4; i++ {
+		machineLSE1 := mockMachineLSE(fmt.Sprintf("machineLSE-free-%d", i))
+		machineLSE1.Manufacturer = "apple"
+		machineLSE1.Lse = &ufspb.MachineLSE_ChromeBrowserMachineLse{
+			ChromeBrowserMachineLse: &ufspb.ChromeBrowserMachineLSE{
+				VmCapacity: int32(i),
+			},
+		}
+		resp, _ := CreateMachineLSE(ctx, machineLSE1)
+		machineLSEs = append(machineLSEs, resp)
+	}
+	Convey("ListFreeMachineLSEs", t, func() {
+		Convey("List machineLSEs - Full listing with no pagination", func() {
+			fields := make([]interface{}, 1)
+			fields[0] = "apple"
+			resp, nextPageToken, err := ListFreeMachineLSEs(ctx, 4, "", map[string][]interface{}{
+				"manufacturer": fields,
+			})
+			So(resp, ShouldNotBeNil)
+			So(nextPageToken, ShouldBeEmpty)
+			So(err, ShouldBeNil)
+			So(resp, ShouldHaveLength, 3)
+			for _, r := range resp {
+				So(r.GetName(), ShouldBeIn, []string{"machineLSE-free-1", "machineLSE-free-2", "machineLSE-free-3"})
+			}
 		})
 	})
 }

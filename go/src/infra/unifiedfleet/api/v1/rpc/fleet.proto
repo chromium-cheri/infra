@@ -270,6 +270,30 @@ service Fleet {
 
   // GetDHCPConfig retrieves a dhcp record.
   rpc GetDHCPConfig(GetDHCPConfigRequest) returns (proto.DHCPConfig);
+
+  // ListFreeVMs returns a list of free vms
+  rpc ListFreeVMs(ListFreeVMsRequest) returns (ListFreeVMsResponse);
+}
+
+message ListFreeVMsRequest {
+  // The required numbere of free vm slots to return.
+  int32 page_size = 1;
+
+  // filter takes the filtering condition
+  string filter = 2;
+}
+
+message ListFreeVMsResponse {
+  // The vms from datastore.
+  repeated FreeVM vms = 1;
+}
+
+message FreeVM {
+  string machine_lse_id = 1;
+  string vlan_id = 2;
+  int32 slots = 3;
+  string lab = 4;
+  string state = 5;
 }
 
 message GetDHCPConfigRequest {

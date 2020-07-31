@@ -817,3 +817,80 @@ func TestImportOSMachineLSEs(t *testing.T) {
 		})
 	})
 }
+
+func TestListFreeVMs(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	tf, validate := newTestFixtureWithContext(ctx, t)
+	defer validate()
+	Convey("Import list free vms", t, func() {
+		Convey("happy path", func() {
+			_, err := inventory.ImportMachineLSEs(tf.C, []*ufspb.MachineLSE{
+				{
+					Name:         "lse-vm-1",
+					Hostname:     "lse-vm-1",
+					Manufacturer: "apple",
+					Lab:          "mtv97",
+					Lse: &ufspb.MachineLSE_ChromeBrowserMachineLse{
+						ChromeBrowserMachineLse: &ufspb.ChromeBrowserMachineLSE{
+							VmCapacity: 2,
+						},
+					},
+				},
+				{
+					Name:         "lse-vm-2",
+					Hostname:     "lse-vm-2",
+					Manufacturer: "apple",
+					Lab:          "mtv97",
+					Lse: &ufspb.MachineLSE_ChromeBrowserMachineLse{
+						ChromeBrowserMachineLse: &ufspb.ChromeBrowserMachineLSE{
+							VmCapacity: 3,
+						},
+					},
+				},
+				{
+					Name:         "lse-vm-3",
+					Hostname:     "lse-vm-3",
+					Manufacturer: "apple",
+					Lab:          "mtv1234",
+					Lse: &ufspb.MachineLSE_ChromeBrowserMachineLse{
+						ChromeBrowserMachineLse: &ufspb.ChromeBrowserMachineLSE{
+							VmCapacity: 2,
+						},
+					},
+				},
+			})
+			So(err, ShouldBeNil)
+			_, err = configuration.BatchUpdateDHCPs(ctx, []*ufspb.DHCPConfig{
+				{
+					Hostname: "lse-vm-1",
+					Vlan:     "vlan-vm",
+				},
+				{
+					Hostname: "lse-vm-2",
+					Vlan:     "vlan-vm2",
+				},
+			})
+			So(err, ShouldBeNil)
+
+			resp, err := tf.Fleet.ListFreeVMs(tf.C, &ufsAPI.ListFreeVMsRequest{
+				PageSize: 3,
+				Filter:   "man=apple & lab=mtv97",
+			})
+			So(err, ShouldBeNil)
+			So(resp.GetVms(), ShouldHaveLength, 2)
+			for _, r := range resp.GetVms() {
+				switch r.GetMachineLseId() {
+				case "lse-vm-1":
+					So(r.GetSlots(), ShouldEqual, 2)
+					So(r.GetLab(), ShouldEqual, "mtv97")
+					So(r.GetVlanId(), ShouldEqual, "vlan-vm")
+				case "lse-vm-2":
+					So(r.GetSlots(), ShouldEqual, 3)
+					So(r.GetLab(), ShouldEqual, "mtv97")
+					So(r.GetVlanId(), ShouldEqual, "vlan-vm2")
+				}
+			}
+		})
+	})
+}

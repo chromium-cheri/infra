@@ -353,6 +353,14 @@ func (r *DeleteMachineRequest) Validate() error {
 	return validateResourceName(machineRegex, MachineNameFormat, r.Name)
 }
 
+// Validate validates input requests of ListVMs.
+func (r *ListFreeVMsRequest) Validate() error {
+	if err := ValidateFilter(r.Filter); err != nil {
+		return err
+	}
+	return validatePageSize(r.PageSize)
+}
+
 // Validate validates input requests of CreateRack.
 func (r *CreateRackRequest) Validate() error {
 	if r.Rack == nil {
