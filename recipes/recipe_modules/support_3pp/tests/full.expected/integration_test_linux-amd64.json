@@ -430,6 +430,28 @@
     ]
   },
   {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "compute_hash",
+      "RECIPE_REPO[infra]",
+      "RECIPE_REPO[infra]/recipes/recipe_modules/support_3pp",
+      "RECIPE_REPO[infra]/recipes/recipes/3pp.py",
+      "RECIPE_REPO[infra]/infra/tools/dockerbuild"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1"
+    },
+    "infra_step": true,
+    "name": "compute recipe file hash",
+    "~followup_annotations": [
+      "@@@STEP_TEXT@Hash calculated: deadbeef@@@"
+    ]
+  },
+  {
     "cmd": [],
     "name": "building already_uploaded"
   },
@@ -872,6 +894,8 @@
       "-ref",
       "latest",
       "-tag",
+      "3pp_version:9e4627ef30cc87579ef96af6d00b8fa8d3e72f33fe992f3d5d4f51dcf78d369d",
+      "-tag",
       "build_id:8945511751514863184",
       "-tag",
       "version:1.0",
@@ -1162,6 +1186,8 @@
       "[CACHE]/3pp_cipd/3pp/deps/deep_dep/linux-amd64/40-chars-fake-of-the-package-instance_id",
       "-ref",
       "latest",
+      "-tag",
+      "3pp_version:9e4627ef30cc87579ef96af6d00b8fa8d3e72f33fe992f3d5d4f51dcf78d369d",
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
@@ -1458,6 +1484,8 @@
       "[CACHE]/3pp_cipd/3pp/tools/fetch_and_package/40-chars-fake-of-the-package-instance_id",
       "-ref",
       "latest",
+      "-tag",
+      "3pp_version:9e4627ef30cc87579ef96af6d00b8fa8d3e72f33fe992f3d5d4f51dcf78d369d",
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
@@ -2020,6 +2048,8 @@
       "-ref",
       "latest",
       "-tag",
+      "3pp_version:9e4627ef30cc87579ef96af6d00b8fa8d3e72f33fe992f3d5d4f51dcf78d369d",
+      "-tag",
       "build_id:8945511751514863184",
       "-tag",
       "version:1.2.0",
@@ -2441,6 +2471,8 @@
       "[CACHE]/3pp_cipd/3pp/tools/windows_experiment/linux-amd64/40-chars-fake-of-the-package-instance_id",
       "-ref",
       "latest",
+      "-tag",
+      "3pp_version:9e4627ef30cc87579ef96af6d00b8fa8d3e72f33fe992f3d5d4f51dcf78d369d",
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
@@ -3293,6 +3325,8 @@
       "pkg-register",
       "[CACHE]/3pp_cipd/3pp/build_tools/tool/linux-amd64/40-chars-fake-of-the-package-instance_id",
       "-tag",
+      "3pp_version:9e4627ef30cc87579ef96af6d00b8fa8d3e72f33fe992f3d5d4f51dcf78d369d",
+      "-tag",
       "build_id:8945511751514863184",
       "-tag",
       "version:1.5.0-rc1.chops.1",
@@ -3814,6 +3848,8 @@
       "[CACHE]/3pp_cipd/3pp/deps/dep/linux-amd64/40-chars-fake-of-the-package-instance_id",
       "-ref",
       "latest",
+      "-tag",
+      "3pp_version:9e4627ef30cc87579ef96af6d00b8fa8d3e72f33fe992f3d5d4f51dcf78d369d",
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
@@ -4343,6 +4379,8 @@
       "[CACHE]/3pp_cipd/3pp/tools/pkg/linux-amd64/40-chars-fake-of-the-package-instance_id",
       "-ref",
       "latest",
+      "-tag",
+      "3pp_version:9e4627ef30cc87579ef96af6d00b8fa8d3e72f33fe992f3d5d4f51dcf78d369d",
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
