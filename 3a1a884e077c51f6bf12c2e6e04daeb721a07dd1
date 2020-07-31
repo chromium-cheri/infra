@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7326a3f3_480eb12c",
+        "filename": "go/src/infra/unifiedfleet/app/model/state/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-31T14:34:59Z",
+      "side": 1,
+      "message": "Add case for ResourceType",
+      "revId": "3a1a884e077c51f6bf12c2e6e04daeb721a07dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55a114f6_d56e19d1",
+        "filename": "go/src/infra/unifiedfleet/app/model/state/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-31T14:34:59Z",
+      "side": 1,
+      "message": "Add ResourceType in msg.",
+      "revId": "3a1a884e077c51f6bf12c2e6e04daeb721a07dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "266ca918_d914e921",
+        "filename": "go/src/infra/unifiedfleet/app/util/input.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-31T14:34:59Z",
+      "side": 1,
+      "message": "This gives back \"machines\" instead of \"machine\".\n\nreturn s[:len(s)-1]",
+      "revId": "3a1a884e077c51f6bf12c2e6e04daeb721a07dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
