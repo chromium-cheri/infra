@@ -33,6 +33,24 @@
       "revId": "6128e4690e0c8b19331605a288e4afe309b334b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75ac06a8_3d150bd1",
+        "filename": "go/src/infra/appengine/cr-rev/backend/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-07-31T22:53:07Z",
+      "side": 1,
+      "message": "We can support this with the current implementation. iannucci@, which one is recommended? Is there a good documentation, or project, that we can use with the latest recommendation?",
+      "parentUuid": "08dfb95c_6c2f6101",
+      "revId": "6128e4690e0c8b19331605a288e4afe309b334b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
