@@ -346,7 +346,17 @@ func ListMachineLSEs(ctx context.Context, pageSize int32, pageToken, filter stri
 			return nil, "", errors.Annotate(err, "Failed to read filter for listing hosts").Err()
 		}
 	}
-	return inventory.ListMachineLSEs(ctx, pageSize, pageToken, filterMap, keysOnly)
+	if _, ok := filterMap[util.FreeVMFilterName]; ok {
+		delete(filterMap, util.FreeVMFilterName)
+		validFunc := func(lse *ufspb.MachineLSE) bool {
+			if lse.GetChromeBrowserMachineLse().GetVmCapacity() > int32(len(lse.GetChromeBrowserMachineLse().GetVms())) {
+				return true
+			}
+			return false
+		}
+		return inventory.ListMachineLSEs(ctx, pageSize, "", filterMap, keysOnly, validFunc)
+	}
+	return inventory.ListMachineLSEs(ctx, pageSize, pageToken, filterMap, keysOnly, nil)
 }
 
 // DeleteMachineLSE deletes the machinelse in datastore
