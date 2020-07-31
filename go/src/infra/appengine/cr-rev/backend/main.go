@@ -7,20 +7,34 @@
 package main
 
 import (
-	"go.chromium.org/luci/server"
-	"go.chromium.org/luci/server/module"
+	"net/http"
+
+	"google.golang.org/appengine"
+
+	"go.chromium.org/luci/appengine/gaemiddleware"
+	"go.chromium.org/luci/appengine/gaemiddleware/standard"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/router"
+
+	"infra/appengine/cr-rev/config"
 )
 
-func handleStartup(c *router.Context) {
-	c.Writer.Write([]byte("OK"))
-}
-
 func main() {
-	mw := router.MiddlewareChain{}
+	r := router.New()
+	base := standard.Base()
+	cron := base.Extend(gaemiddleware.RequireCron)
 
-	server.Main(nil, []module.Module{}, func(srv *server.Server) error {
-		srv.Routes.GET("/_ah/start", mw, handleStartup)
-		return nil
-	})
+	standard.InstallHandlers(r)
+
+	r.GET("/internal/cron/import-config", cron,
+		func(c *router.Context) {
+			if err := config.Set(c.Context); err != nil {
+				errors.Log(c.Context, err)
+			}
+			c.Writer.WriteHeader(http.StatusOK)
+		},
+	)
+
+	http.DefaultServeMux.Handle("/", r)
+	appengine.Main()
 }
