@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "075f6f49_87f7845c",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-31T14:43:53Z",
+      "side": 1,
+      "message": "Do we need an api for this? Instead use ListMachineLSE and client aggregates the FreeVM ?",
+      "revId": "deb8d81a6f14a33c02d734b0ccb3d5e260ef4972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9aa6492a_8ba4a13f",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
         "patchSetId": 1
