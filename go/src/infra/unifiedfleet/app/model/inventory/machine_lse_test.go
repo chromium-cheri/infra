@@ -153,6 +153,36 @@ func TestListMachineLSEs(t *testing.T) {
 	})
 }
 
+func TestListFreeMachineLSEs(t *testing.T) {
+	t.Parallel()
+	ctx := gaetesting.TestingContextWithAppID("go-test")
+	datastore.GetTestable(ctx).Consistent(true)
+	machineLSEs := make([]*ufspb.MachineLSE, 0, 4)
+	for i := 0; i < 4; i++ {
+		machineLSE1 := mockMachineLSE(fmt.Sprintf("machineLSE-free-%d", i))
+		machineLSE1.Manufacturer = "apple"
+		machineLSE1.Lse = &ufspb.MachineLSE_ChromeBrowserMachineLse{
+			ChromeBrowserMachineLse: &ufspb.ChromeBrowserMachineLSE{
+				VmCapacity: int32(i),
+			},
+		}
+		resp, _ := CreateMachineLSE(ctx, machineLSE1)
+		machineLSEs = append(machineLSEs, resp)
+	}
+	Convey("ListFreeMachineLSEs", t, func() {
+		Convey("List machineLSEs - Full listing with no pagination", func() {
+			resp, nextPageToken, err := ListFreeMachineLSEs(ctx, 4, "", nil)
+			So(resp, ShouldNotBeNil)
+			So(nextPageToken, ShouldBeEmpty)
+			So(err, ShouldBeNil)
+			So(resp, ShouldHaveLength, 3)
+			So(resp[0].GetName(), ShouldEqual, "machineLSE-free-3")
+			So(resp[1].GetName(), ShouldEqual, "machineLSE-free-2")
+			So(resp[2].GetName(), ShouldEqual, "machineLSE-free-1")
+		})
+	})
+}
+
 func TestDeleteMachineLSE(t *testing.T) {
 	t.Parallel()
 	ctx := gaetesting.TestingContextWithAppID("go-test")

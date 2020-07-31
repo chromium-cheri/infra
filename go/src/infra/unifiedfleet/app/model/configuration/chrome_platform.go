@@ -24,8 +24,9 @@ const ChromePlatformKind string = "ChromePlatform"
 
 // ChromePlatformEntity is a datastore entity that tracks a platform.
 type ChromePlatformEntity struct {
-	_kind string `gae:"$kind,ChromePlatform"`
-	ID    string `gae:"$id"`
+	_kind        string `gae:"$kind,ChromePlatform"`
+	ID           string `gae:"$id"`
+	Manufacturer string `gae:"manufacturer"`
 	// ufspb.ChromePlatform cannot be directly used as it contains pointer.
 	Platform []byte `gae:",noindex"`
 }
@@ -49,8 +50,9 @@ func newChromePlatformEntity(ctx context.Context, pm proto.Message) (ufsds.Fleet
 		return nil, errors.Annotate(err, "fail to marshal ChromePlatform %s", p).Err()
 	}
 	return &ChromePlatformEntity{
-		ID:       p.GetName(),
-		Platform: platform,
+		ID:           p.GetName(),
+		Manufacturer: p.GetManufacturer(),
+		Platform:     platform,
 	}, nil
 }
 

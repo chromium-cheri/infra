@@ -1403,3 +1403,20 @@ func (s *DecoratedFleet) GetDHCPConfig(ctx context.Context, req *GetDHCPConfigRe
 	}
 	return
 }
+
+func (s *DecoratedFleet) ListFreeVMs(ctx context.Context, req *ListFreeVMsRequest) (rsp *ListFreeVMsResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "ListFreeVMs", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.ListFreeVMs(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "ListFreeVMs", rsp, err)
+	}
+	return
+}
