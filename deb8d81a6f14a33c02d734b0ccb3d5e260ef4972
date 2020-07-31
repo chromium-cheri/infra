@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9aa6492a_8ba4a13f",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-31T14:21:08Z",
+      "side": 1,
+      "message": "// if this is true, only keys will be returned else the entire object\n  // will be returned. By setting this to true, the list call be will faster.\n  bool keysOnly \u003d 4;",
+      "revId": "deb8d81a6f14a33c02d734b0ccb3d5e260ef4972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03e653aa_6f64ab67",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-31T14:21:08Z",
+      "side": 1,
+      "message": "This will only get first 1000 machinelses from datastore.\n\nEvery list call gets only 1000 items. Client sends back page token and call List again to get next 1000 items.",
+      "revId": "deb8d81a6f14a33c02d734b0ccb3d5e260ef4972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a9b119e_e1c0fe15",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-31T14:21:08Z",
+      "side": 1,
+      "message": "This logic wont work. A single List call gets only default pagesize(1000) from datastore.\nWhat if first 1000 Machinelses dont have enough free slots?\n\nInstead of ListMachineLSE you need to do GetAllMAchineLSE and then calculate the vms.\n\nor call list in a loop till you reach the end of all machinelses or total \u003e\u003d pageSize is satified.",
+      "revId": "deb8d81a6f14a33c02d734b0ccb3d5e260ef4972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a32376_c090f4fa",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-31T14:21:08Z",
+      "side": 1,
+      "message": "Do we need this?",
+      "revId": "deb8d81a6f14a33c02d734b0ccb3d5e260ef4972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1658ef7a_c981cc50",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-31T14:21:08Z",
+      "side": 1,
+      "message": "\"vm slots.\"\n\nMaybe name it as ListMachineLSEsWithFreeVMSlots/ListMachineLSEsWithFreeVM ?",
+      "revId": "deb8d81a6f14a33c02d734b0ccb3d5e260ef4972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
