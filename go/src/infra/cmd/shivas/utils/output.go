@@ -634,6 +634,23 @@ func printMachineLSE(m *ufspb.MachineLSE, keysOnly bool) {
 	}
 }
 
+// PrintFreeVMs prints the all free slots in table form.
+func PrintFreeVMs(vms []*ufsAPI.FreeVM) {
+	defer tw.Flush()
+	printTitle([]string{"Host", "Vlan", "Lab", "Slots"})
+	for _, vm := range vms {
+		printFreeVM(vm)
+	}
+}
+
+func printFreeVM(vm *ufsAPI.FreeVM) {
+	out := fmt.Sprintf("%s\t", vm.GetMachineLseId())
+	out += fmt.Sprintf("%s\t", vm.GetVlanId())
+	out += fmt.Sprintf("%s\t", vm.GetLab())
+	out += fmt.Sprintf("%d\t", vm.GetSlots())
+	fmt.Fprintln(tw, out)
+}
+
 // PrintVMs prints the all vms in table form.
 func PrintVMs(vms []*ufspb.VM) {
 	defer tw.Flush()
