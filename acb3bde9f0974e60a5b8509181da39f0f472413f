@@ -16,6 +16,121 @@
       "revId": "acb3bde9f0974e60a5b8509181da39f0f472413f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4728ecff_6e7e01a2",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-31T21:06:53Z",
+      "side": 1,
+      "message": "not needed?",
+      "range": {
+        "startLine": 297,
+        "startChar": 7,
+        "endLine": 297,
+        "endChar": 9
+      },
+      "revId": "acb3bde9f0974e60a5b8509181da39f0f472413f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "358922ce_23d69f0f",
+        "filename": "recipes/recipes/3pp.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-31T21:06:53Z",
+      "side": 1,
+      "message": "maybe just\n\n  tree \u003d \u0027HEAD:\u0027 + (subdir if subdir else \u0027\u0027)\n\n? I think it makes sense to use the tree hash in both contexts. The commit message/signature (the only extra data you get with \"HEAD\") doesn\u0027t actually affect the software.",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 31
+      },
+      "revId": "acb3bde9f0974e60a5b8509181da39f0f472413f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "229bb71c_bd13ab3c",
+        "filename": "recipes/recipes/3pp.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-31T21:06:53Z",
+      "side": 1,
+      "message": "tree hash\n\n\n(it\u0027s not really a revision)",
+      "range": {
+        "startLine": 123,
+        "startChar": 43,
+        "endLine": 123,
+        "endChar": 51
+      },
+      "revId": "acb3bde9f0974e60a5b8509181da39f0f472413f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2d3b6b2_cbbc4c0a",
+        "filename": "recipes/recipes/3pp.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-31T21:06:53Z",
+      "side": 1,
+      "message": "maybe this should be \u0027content_id\u0027 or something? It\u0027s not really a revision in the traditional sense.",
+      "range": {
+        "startLine": 152,
+        "startChar": 14,
+        "endLine": 152,
+        "endChar": 22
+      },
+      "revId": "acb3bde9f0974e60a5b8509181da39f0f472413f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "003ec27f_7e0f846f",
+        "filename": "recipes/recipes/3pp.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-07-31T21:06:53Z",
+      "side": 1,
+      "message": "imo, the 3pp recipe should not pass this. Instead support_3pp should keep a content id internally, and update it when `support_3pp.load_packages_from_path` is called.\n\nThis would also avoid the need to use git rev-parse for anything; support_3pp would always hash the files its told to load.",
+      "range": {
+        "startLine": 153,
+        "startChar": 37,
+        "endLine": 153,
+        "endChar": 52
+      },
+      "revId": "acb3bde9f0974e60a5b8509181da39f0f472413f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
