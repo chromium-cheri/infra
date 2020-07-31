@@ -100,7 +100,12 @@ includes:
 - gae_ts_mon
 
 vpc_access_connector:
+ifdef(`DEV',`
   name: "projects/monorail-dev/locations/us-central1/connectors/redis-connector"
+')
+ifdef(`STAGING',`
+  name: "projects/monorail-staging/locations/us-central1/connectors/redis-connector-1"
+')
 
 skip_files:
 - ^(.*/)?#.*#$
