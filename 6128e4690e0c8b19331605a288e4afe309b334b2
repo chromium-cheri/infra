@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed2db247_4e84c4a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-31T22:23:03Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "6128e4690e0c8b19331605a288e4afe309b334b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08dfb95c_6c2f6101",
+        "filename": "go/src/infra/appengine/cr-rev/backend/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-07-31T22:23:03Z",
+      "side": 1,
+      "message": "I don\u0027t really understand all the boilerplate, so I just copied it from elsewhere.",
+      "revId": "6128e4690e0c8b19331605a288e4afe309b334b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
