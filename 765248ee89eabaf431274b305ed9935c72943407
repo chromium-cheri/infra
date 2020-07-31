@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "837d020a_ebcbef38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-31T21:39:48Z",
+      "side": 1,
+      "message": "UpdateChromePlatform is not fully implemented yet. So I skip it in the first patch.\n\nAdded it.",
+      "parentUuid": "e440a636_eff8de7c",
+      "revId": "765248ee89eabaf431274b305ed9935c72943407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4943d63f_9abc9e47",
         "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-07-31T13:37:53Z",
       "side": 1,
       "message": "manufacturer for a host? Isnt it a physical machine manufacturer?",
+      "revId": "765248ee89eabaf431274b305ed9935c72943407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "901c0f34_2b763f7e",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-31T21:39:48Z",
+      "side": 1,
+      "message": "it\u0027s the manufacturer of a machine\u0027s platform which is attached to the host. Here it purely just for indexing. Make it more detailed.",
+      "parentUuid": "4943d63f_9abc9e47",
       "revId": "765248ee89eabaf431274b305ed9935c72943407",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "385c8829_7492741b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-31T21:39:48Z",
+      "side": 1,
+      "message": "it\u0027s required now in crimson.",
+      "parentUuid": "cbbb953d_4277088e",
+      "revId": "765248ee89eabaf431274b305ed9935c72943407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7bf6d850_3e9ad997",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2020-07-31T13:37:53Z",
       "side": 1,
       "message": "Why make it lower case?",
+      "revId": "765248ee89eabaf431274b305ed9935c72943407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd96055a_763c98ca",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-31T21:39:48Z",
+      "side": 1,
+      "message": "is datastore query case sensitive? Manufacturer has capital case.",
+      "parentUuid": "7bf6d850_3e9ad997",
       "revId": "765248ee89eabaf431274b305ed9935c72943407",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "00d17694_e2e73470",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/chrome_platform.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-31T21:39:48Z",
+      "side": 1,
+      "message": "should this be done in the CL when implementing listChromePlatform?\n\nbut added it here as it\u0027s already posted :)",
+      "parentUuid": "e4d157e4_9fe29fa6",
+      "revId": "765248ee89eabaf431274b305ed9935c72943407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "29ed6d33_1d7c4c4a",
         "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
         "patchSetId": 1
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "ad48ea19_59c93919",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-31T21:39:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29ed6d33_1d7c4c4a",
+      "revId": "765248ee89eabaf431274b305ed9935c72943407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ec5944e_d0ca6e3f",
         "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
         "patchSetId": 1
@@ -118,6 +226,24 @@
       "revId": "765248ee89eabaf431274b305ed9935c72943407",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2d3dc8d_7d86abb5",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-07-31T21:39:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ec5944e_d0ca6e3f",
+      "revId": "765248ee89eabaf431274b305ed9935c72943407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
