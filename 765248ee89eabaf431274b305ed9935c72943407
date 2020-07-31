@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e440a636_eff8de7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-31T13:37:53Z",
+      "side": 1,
+      "message": "Update Chomreplatform should check if manufacturer changed and update the MachineLSE manufacturer field.",
+      "revId": "765248ee89eabaf431274b305ed9935c72943407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4943d63f_9abc9e47",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-31T13:37:53Z",
+      "side": 1,
+      "message": "manufacturer for a host? Isnt it a physical machine manufacturer?",
+      "revId": "765248ee89eabaf431274b305ed9935c72943407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbbb953d_4277088e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-31T13:37:53Z",
+      "side": 1,
+      "message": "Is it a compulsory field?",
+      "revId": "765248ee89eabaf431274b305ed9935c72943407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bf6d850_3e9ad997",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-31T13:37:53Z",
+      "side": 1,
+      "message": "Why make it lower case?",
+      "revId": "765248ee89eabaf431274b305ed9935c72943407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4d157e4_9fe29fa6",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/chrome_platform.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-31T13:37:53Z",
+      "side": 1,
+      "message": "func GetChromePlatformIndexedFieldName(input string) (string, error) {\n\tvar field string\n\tinput \u003d strings.TrimSpace(input)\n\tswitch strings.ToLower(input) {\n\tcase util.ManufacturerFilterName:\n\t\tfield \u003d \"manufacturer\"\n\tdefault:\n\t\treturn \"\", status.Errorf(codes.InvalidArgument, \"Invalid field name %s - field name for platform are manufacturer\", input)\n\t}\n\treturn field, nil\n}",
+      "revId": "765248ee89eabaf431274b305ed9935c72943407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29ed6d33_1d7c4c4a",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-31T13:37:53Z",
+      "side": 1,
+      "message": "case util.ManufacturerFilterName:\n\t\tfield \u003d \"manufacturer\"",
+      "revId": "765248ee89eabaf431274b305ed9935c72943407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ec5944e_d0ca6e3f",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-07-31T13:37:53Z",
+      "side": 1,
+      "message": "Add manufacturer",
+      "revId": "765248ee89eabaf431274b305ed9935c72943407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
