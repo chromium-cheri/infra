@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d83e41c2_3ef4a3ab",
+        "filename": "appengine/monorail/doc/design/how-search-works.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-31T18:47:10Z",
+      "side": 1,
+      "message": "Maybe call out that it expands a query containing OR into a list of queries that do not contain OR for easier DB querying. And maybe provide an example of A (B OR C) \u003d\u003e [\u0027A B\u0027, \u0027A C\u0027]",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 33
+      },
+      "revId": "97f012cf58257f16ce002b496014d414a16acdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1715c516_1faf8c58",
+        "filename": "appengine/monorail/search/query2ast.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-31T18:47:10Z",
+      "side": 1,
+      "message": "Maybe provide their expected output?",
+      "range": {
+        "startLine": 517,
+        "startChar": 0,
+        "endLine": 517,
+        "endChar": 35
+      },
+      "revId": "97f012cf58257f16ce002b496014d414a16acdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e923f873_b28a901c",
+        "filename": "appengine/monorail/search/query2ast.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-31T18:47:10Z",
+      "side": 1,
+      "message": "QueryToken",
+      "range": {
+        "startLine": 657,
+        "startChar": 33,
+        "endLine": 657,
+        "endChar": 38
+      },
+      "revId": "97f012cf58257f16ce002b496014d414a16acdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "576af63b_65a7db1f",
+        "filename": "appengine/monorail/search/query2ast.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-31T18:47:10Z",
+      "side": 1,
+      "message": "QueryToken",
+      "range": {
+        "startLine": 700,
+        "startChar": 42,
+        "endLine": 700,
+        "endChar": 47
+      },
+      "revId": "97f012cf58257f16ce002b496014d414a16acdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc528d61_77454887",
+        "filename": "appengine/monorail/search/test/query2ast_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-07-31T18:47:10Z",
+      "side": 1,
+      "message": "These tests are great, could you add unit tests for the private methods _*?",
+      "revId": "97f012cf58257f16ce002b496014d414a16acdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
