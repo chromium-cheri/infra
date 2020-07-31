@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d076803e_de90133c",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-07-31T06:23:32Z",
+      "side": 1,
+      "message": "Technically, this isn\u0027t correct. This is https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/2331696 😊\nI\u0027m asking Yiwei to make gitfooters package in luci/common/ package s.t. code here can re-use it.",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 67
+      },
+      "revId": "e32bd5bc7a8967af1426c5cbfb644f77a4fe256e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
