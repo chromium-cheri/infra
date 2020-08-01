@@ -16,6 +16,24 @@
       "revId": "721e478fbd7703760908fe77d05d6c23980990b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b1d9d7d_9be19e53",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/vm/list_free_vm_slot.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-01T09:05:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69ac6535_ee0b77ca",
+      "revId": "721e478fbd7703760908fe77d05d6c23980990b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
