@@ -36,6 +36,29 @@
     },
     {
       "key": {
+        "uuid": "51c4e972_d6435ed0",
+        "filename": "go/src/infra/appengine/cr-rev/backend/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-08-01T03:01:02Z",
+      "side": 1,
+      "message": "This switches this application from GAEv2 to be GAEv1. \"google.golang.org/appengine\" doesn\u0027t work on GAEv2.\n\nInstead do:\n  \n  cron :\u003d router.MiddlewareChain{gaemiddleware.RequireCron}\n\n  server.Main(nil, []module.Module{}, func(srv *server.Server) error {\n    ...\n    srv.Routes.GET(\"/internal/cron/import-config\", cron, func(c *router.Context) {\n      ...\n    })\n    return nil\n  })",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 17
+      },
+      "revId": "fccff22779ba3b22293f2d8a0501322da606e13b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "328a97cf_c0ce943f",
         "filename": "go/src/infra/appengine/cr-rev/config/config.go",
         "patchSetId": 7
