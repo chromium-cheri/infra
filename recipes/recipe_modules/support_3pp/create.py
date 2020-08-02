@@ -17,7 +17,8 @@ from .workdir import Workdir
 from PB.recipe_modules.infra.support_3pp.spec import Spec
 
 
-def build_resolved_spec(api, spec_lookup, cache, force_build, spec, version):
+def build_resolved_spec(api, spec_lookup, cache, force_build, spec, version,
+                        infra_3pp_hash=None):
   """Builds a resolved spec at a specific version, then uploads it.
 
   Args:
@@ -33,6 +34,8 @@ def build_resolved_spec(api, spec_lookup, cache, force_build, spec, version):
       avoid attempting to upload a duplicately-tagged package.
     * spec (ResolvedSpec) - The resolved spec to build.
     * version (str) - The symver (or 'latest') version of the package to build.
+    * infra_3pp_hash(str|None) - If specified, depicts 3pp revision used
+      for this build.
 
   Returns the CIPDSpec of the built package; If the package already existed on
   the remote server, it will return the CIPDSpec immediately (without attempting
@@ -81,13 +84,13 @@ def build_resolved_spec(api, spec_lookup, cache, force_build, spec, version):
           api, cipd_spec, is_latest, spec_lookup, force_build,
           (lambda spec, version: build_resolved_spec(
             api, spec_lookup, cache, force_build, spec, version)),
-          spec, version)
+          spec, version, infra_3pp_hash)
 
       return set_cache(cipd_spec)
 
 
 def _build_impl(api, cipd_spec, is_latest, spec_lookup, force_build, recurse_fn,
-                spec, version):
+                spec, version, infra_3pp_hash=None):
   workdir = Workdir(api, spec, version)
   with api.context(env={'_3PP_VERSION': version}):
     api.file.ensure_directory('mkdir -p [workdir]', workdir.base)
@@ -115,4 +118,4 @@ def _build_impl(api, cipd_spec, is_latest, spec_lookup, force_build, recurse_fn,
 
     if not force_build:
       with api.step.nest('do upload'):
-        cipd_spec.ensure_uploaded(is_latest)
+        cipd_spec.ensure_uploaded(is_latest, infra_3pp_hash)

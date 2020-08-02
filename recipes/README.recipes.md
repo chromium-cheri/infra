@@ -651,9 +651,9 @@ This module uses the following named caches:
   * `osx_sdk` - Cache for `depot_tools/osx_sdk`. Only on Mac.
   * `windows_sdk` - Cache for `depot_tools/windows_sdk`. Only on Windows.
 
-#### **class [Support3ppApi](/recipes/recipe_modules/support_3pp/api.py#379)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
+#### **class [Support3ppApi](/recipes/recipe_modules/support_3pp/api.py#380)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
 
-&mdash; **def [ensure\_uploaded](/recipes/recipe_modules/support_3pp/api.py#574)(self, packages=(), platform='', force_build=False):**
+&mdash; **def [ensure\_uploaded](/recipes/recipe_modules/support_3pp/api.py#623)(self, packages=(), platform='', force_build=False):**
 
 Executes entire {fetch,build,package,verify,upload} pipeline for all the
 packages listed, targeting the given platform.
@@ -665,13 +665,15 @@ Args:
   * platform (str) - If specified, the CIPD ${platform} to build for.
     If unspecified, this will be the appropriate CIPD ${platform} for the
     current host machine.
+  * infra_3pp_revision(str|None) - If specified, depicts 3pp revision used
+    for this build.
 
 Returns (list[(cipd_pkg, cipd_version)], set[str]) of built CIPD packages
 and their tagged versions, as well as a list of unsupported packages.
 
-&mdash; **def [initialize](/recipes/recipe_modules/support_3pp/api.py#399)(self):**
+&mdash; **def [initialize](/recipes/recipe_modules/support_3pp/api.py#403)(self):**
 
-&mdash; **def [load\_packages\_from\_path](/recipes/recipe_modules/support_3pp/api.py#524)(self, path):**
+&mdash; **def [load\_packages\_from\_path](/recipes/recipe_modules/support_3pp/api.py#534)(self, path):**
 
 Loads all package definitions from the given path.
 
@@ -697,7 +699,7 @@ whose name is already registered. This could occur if you call
 load_packages_from_path multiple times, and one of the later calls tries to
 load a package which was registered under one of the earlier calls.
 
-&mdash; **def [package\_prefix](/recipes/recipe_modules/support_3pp/api.py#402)(self, experimental=False):**
+&mdash; **def [package\_prefix](/recipes/recipe_modules/support_3pp/api.py#406)(self, experimental=False):**
 
 Returns the CIPD package name prefix (str), if any is set.
 
@@ -705,7 +707,22 @@ This will prepend 'experimental/' to the currently set prefix if:
   * The recipe is running in experimental mode; OR
   * You pass experimental=True
 
-&mdash; **def [set\_package\_prefix](/recipes/recipe_modules/support_3pp/api.py#416)(self, prefix):**
+&mdash; **def [self\_hash](/recipes/recipe_modules/support_3pp/api.py#589)(self):**
+
+Calculates SHA256 hash for support_3pp module and recipe.
+
+This includes:
+  * The hash of this file (3pp.py)
+  * The hash of the support_3pp recipe module
+  * The hash of the dockerbuild script directory
+
+Returns:
+  A list[str] of 3 hashes computed.
+
+Raises a BadDirectoryPermission exception if cannot access a file in given
+directory. This in turn might stop further recipe execution.
+
+&mdash; **def [set\_package\_prefix](/recipes/recipe_modules/support_3pp/api.py#420)(self, prefix):**
 
 Set the CIPD package name prefix (str).
 
