@@ -92,10 +92,11 @@ func (c *getDrac) innerRun(a subcommands.Application, args []string, env subcomm
 func (c *getDrac) printFull(ctx context.Context, ic ufsAPI.FleetClient, drac *ufspb.Drac) error {
 	var machine *ufspb.Machine
 	res, _ := ic.ListMachines(ctx, &ufsAPI.ListMachinesRequest{
-		Filter: ufsUtil.DracCollection + "=" + drac.Name,
+		Filter: ufsUtil.DracFilterName + "=" + drac.Name,
 	})
 	if res != nil && len(res.GetMachines()) > 0 {
 		machine = res.GetMachines()[0]
+		machine.Name = ufsUtil.RemovePrefix(machine.Name)
 	}
 	dhcp, _ := ic.GetDHCPConfig(ctx, &ufsAPI.GetDHCPConfigRequest{
 		Hostname: drac.Name,
