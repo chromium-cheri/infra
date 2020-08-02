@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "256a1c3a_2ed4daac",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/drac/get_drac.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-02T22:04:08Z",
+      "side": 1,
+      "message": "Drac has the machine id as output only field. you can use it to GetMachine.\n\nfilter: \"drac\u003dXXX\" and not \"dracs\"",
+      "revId": "0a934d02ab4c37abfd4c1e3ce3bfbfb567a6b2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fae8565_bf179b09",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/nic/get_nic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-02T22:04:08Z",
+      "side": 1,
+      "message": "same here. Nic has machine id.",
+      "revId": "0a934d02ab4c37abfd4c1e3ce3bfbfb567a6b2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7680d39_f9da043a",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/nic/get_nic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-02T22:04:08Z",
+      "side": 1,
+      "message": "\"nic\" instead of nics. You can use ufsUtil.NicFilterName",
+      "revId": "0a934d02ab4c37abfd4c1e3ce3bfbfb567a6b2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
