@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c87099d2_afd5fe30",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-02T22:34:50Z",
+      "side": 1,
+      "message": "Can we put update time at the last for all table format printing?",
+      "revId": "eff2caa2c0f7225236139cbf80abf2b03954d9e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d92914ef_c56e22bd",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-02T22:34:50Z",
+      "side": 1,
+      "message": "No need to check if ip is available or ip format?",
+      "revId": "eff2caa2c0f7225236139cbf80abf2b03954d9e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
