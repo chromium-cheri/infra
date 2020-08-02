@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e24fdac7_5040f281",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-02T22:24:42Z",
+      "side": 1,
+      "message": "change commit msg.",
+      "revId": "e76e1d29402a46c7c00d4e0f7d8c1fdaef37a0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af6dee4e_8ed6bc76",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-02T22:24:42Z",
+      "side": 1,
+      "message": "same here. Array of vm objects.",
+      "revId": "e76e1d29402a46c7c00d4e0f7d8c1fdaef37a0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df79b9bd_73d46ef8",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-02T22:24:42Z",
+      "side": 1,
+      "message": "This will print the whole object in a array format.\n\n\nvms :\u003d m.GetChromeBrowserMachineLse().GetVms()\nvar vmNames string\nfor _, vm :\u003d range vms {\n\tvmNames \u003d fmt.Sprintf(\"%s%s,\", vmNames, vm.GetName())\n}\nout \u003d fmt.Sprintf(\"%s%s\\t\", out, strings.TrimSuffix(vmNames, \",\"))",
+      "revId": "e76e1d29402a46c7c00d4e0f7d8c1fdaef37a0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02fa5cc7_739f67c1",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-02T22:24:42Z",
+      "side": 1,
+      "message": "for DUT?",
+      "revId": "e76e1d29402a46c7c00d4e0f7d8c1fdaef37a0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
