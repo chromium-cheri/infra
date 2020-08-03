@@ -22,6 +22,30 @@
       "revId": "3e247d52938cef0a5287054a014716ac724bd134",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e83ddae4_d43cfac1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-08-03T18:30:49Z",
+      "side": 1,
+      "message": "Yes, until https://chromium-review.googlesource.com/c/infra/infra/+/2335545 lands and we start replacing board entries with board+model entries.",
+      "parentUuid": "31dc7cc2_0e567ffe",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 73
+      },
+      "revId": "3e247d52938cef0a5287054a014716ac724bd134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
