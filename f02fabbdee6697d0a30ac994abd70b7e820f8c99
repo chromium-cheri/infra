@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "0c925c33_146f66e7",
+        "filename": "appengine/monorail/api/v3/monorail_servicer.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-03T20:02:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b7e5af3_b4f3d905",
+      "range": {
+        "startLine": 195,
+        "startChar": 13,
+        "endLine": 195,
+        "endChar": 21
+      },
+      "revId": "f02fabbdee6697d0a30ac994abd70b7e820f8c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99db350f_77246487",
         "filename": "appengine/monorail/api/v3/test/monorail_servicer_test.py",
         "patchSetId": 5
@@ -62,6 +86,30 @@
       "revId": "f02fabbdee6697d0a30ac994abd70b7e820f8c99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d52ffcd1_4cb15587",
+        "filename": "appengine/monorail/api/v3/test/monorail_servicer_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-03T20:02:40Z",
+      "side": 1,
+      "message": "`some_other_site_user`\nand `allowlisted_service_account_email` should not have been in setUp\n\nleaving allowlisted_client_id in setUp() since it\u0027s used often and is a random number.\nlmk what you think",
+      "parentUuid": "99db350f_77246487",
+      "range": {
+        "startLine": 121,
+        "startChar": 58,
+        "endLine": 121,
+        "endChar": 59
+      },
+      "revId": "f02fabbdee6697d0a30ac994abd70b7e820f8c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
