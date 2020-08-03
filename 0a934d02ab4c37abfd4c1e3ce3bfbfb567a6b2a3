@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f179ddac_add462ca",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/drac/get_drac.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-03T17:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "256a1c3a_2ed4daac",
+      "revId": "0a934d02ab4c37abfd4c1e3ce3bfbfb567a6b2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fae8565_bf179b09",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/nic/get_nic.go",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "8ff92daf_777afcce",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/nic/get_nic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-03T17:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fae8565_bf179b09",
+      "revId": "0a934d02ab4c37abfd4c1e3ce3bfbfb567a6b2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7680d39_f9da043a",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/nic/get_nic.go",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "0a934d02ab4c37abfd4c1e3ce3bfbfb567a6b2a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f335b08_35bc0e69",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/nic/get_nic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-03T17:11:22Z",
+      "side": 1,
+      "message": "Use machine instead as nic is not indexed.",
+      "parentUuid": "e7680d39_f9da043a",
+      "revId": "0a934d02ab4c37abfd4c1e3ce3bfbfb567a6b2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
