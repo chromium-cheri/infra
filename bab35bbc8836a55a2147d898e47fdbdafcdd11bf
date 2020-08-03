@@ -22,6 +22,30 @@
       "revId": "bab35bbc8836a55a2147d898e47fdbdafcdd11bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efcfea31_a978d78f",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-08-03T17:26:48Z",
+      "side": 1,
+      "message": "\u003e if iv2Machine\u003d\u003dufsMachine, compare will return true , why it\u0027s still needed to be updated?\n\u003e \n\u003e shouldn\u0027t this be !Compare(iv2Machine, ufsMachine) ?\n\nYup, Missed that. Turns out this didn\u0027t turn up while testing because there wasn\u0027t any change in data",
+      "parentUuid": "ba32b60b_dbbc21ba",
+      "range": {
+        "startLine": 82,
+        "startChar": 20,
+        "endLine": 82,
+        "endChar": 51
+      },
+      "revId": "bab35bbc8836a55a2147d898e47fdbdafcdd11bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
