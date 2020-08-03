@@ -110,6 +110,30 @@
       "revId": "f02fabbdee6697d0a30ac994abd70b7e820f8c99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96926674_c35a6d42",
+        "filename": "appengine/monorail/api/v3/test/monorail_servicer_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-08-03T23:01:29Z",
+      "side": 1,
+      "message": "Great! This is much easier to understand using only local context.\n\nWould it be sensible to follow a similar pattern for `testGetAndAssertRequesterAuth_IDToken_ServiceAccountNotAllowed` and `testGetAndAssertRequesterAuth_IDToken_ClientNotAllowed`?\n\nIn particular, IIUC, these test cases are affected by the values `self.non_member` and `self.test_user` which means to comprehend the failure case of these tests requires inspecting those values in `setUp()`",
+      "parentUuid": "d52ffcd1_4cb15587",
+      "range": {
+        "startLine": 121,
+        "startChar": 58,
+        "endLine": 121,
+        "endChar": 59
+      },
+      "revId": "f02fabbdee6697d0a30ac994abd70b7e820f8c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
