@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "44d53229_53300fcf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-03T17:44:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e24fdac7_5040f281",
+      "revId": "e76e1d29402a46c7c00d4e0f7d8c1fdaef37a0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af6dee4e_8ed6bc76",
         "filename": "go/src/infra/cmd/shivas/utils/output.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "e76e1d29402a46c7c00d4e0f7d8c1fdaef37a0ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e925d8b2_306d780a",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-03T17:44:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af6dee4e_8ed6bc76",
+      "revId": "e76e1d29402a46c7c00d4e0f7d8c1fdaef37a0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "715f5fd3_55ddb266",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-03T17:44:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df79b9bd_73d46ef8",
+      "revId": "e76e1d29402a46c7c00d4e0f7d8c1fdaef37a0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02fa5cc7_739f67c1",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2020-08-02T22:24:42Z",
       "side": 1,
       "message": "for DUT?",
+      "revId": "e76e1d29402a46c7c00d4e0f7d8c1fdaef37a0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e37beaad_f974e750",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-03T17:44:09Z",
+      "side": 1,
+      "message": "DUT\u0027s host\u0027s state is automatically set to needs_deploy now. It\u0027s not allowed for user to specify it.",
+      "parentUuid": "02fa5cc7_739f67c1",
       "revId": "e76e1d29402a46c7c00d4e0f7d8c1fdaef37a0ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
