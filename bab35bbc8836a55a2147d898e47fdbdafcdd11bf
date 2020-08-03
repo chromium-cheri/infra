@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba32b60b_dbbc21ba",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-03T16:47:49Z",
+      "side": 1,
+      "message": "if iv2Machine\u003d\u003dufsMachine, compare will return true , why it\u0027s still needed to be updated?\n\nshouldn\u0027t this be !Compare(iv2Machine, ufsMachine) ?",
+      "range": {
+        "startLine": 82,
+        "startChar": 20,
+        "endLine": 82,
+        "endChar": 51
+      },
+      "revId": "bab35bbc8836a55a2147d898e47fdbdafcdd11bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
