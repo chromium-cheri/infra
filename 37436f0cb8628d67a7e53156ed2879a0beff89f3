@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a91fe46_ae61bfd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-03T19:38:17Z",
+      "side": 1,
+      "message": "This is a publicly available documentation. If we want to move forward with this, we should state it\u0027s for googlers only",
+      "revId": "37436f0cb8628d67a7e53156ed2879a0beff89f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67c0cc36_28ae69de",
+        "filename": "infra/services/gsubtreed/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-03T19:38:17Z",
+      "side": 1,
+      "message": "trailing space",
+      "range": {
+        "startLine": 1,
+        "startChar": 98,
+        "endLine": 1,
+        "endChar": 99
+      },
+      "revId": "37436f0cb8628d67a7e53156ed2879a0beff89f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbf2b8ca_ebe77551",
+        "filename": "infra/services/gsubtreed/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-03T19:38:17Z",
+      "side": 1,
+      "message": "https://",
+      "range": {
+        "startLine": 1,
+        "startChar": 53,
+        "endLine": 1,
+        "endChar": 59
+      },
+      "revId": "37436f0cb8628d67a7e53156ed2879a0beff89f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
