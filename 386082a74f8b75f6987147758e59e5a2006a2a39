@@ -145,6 +145,30 @@
     },
     {
       "key": {
+        "uuid": "f431122c_9023e594",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-08-03T08:57:22Z",
+      "side": 1,
+      "message": "\u003e Are you proposing to store the enforcement flag at task creation so we can keep using legacy ACLs for tasks of kind (3) after they have been created?\n\u003e\u003e Yes, that\u0027s my proposal. But I realized a drawback after I wrote my comment.\n\nMade https://crrev.com/c/2334827, let\u0027s keep discussion there.",
+      "parentUuid": "b4cc29a2_1dab48f4",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "386082a74f8b75f6987147758e59e5a2006a2a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eeea54cb_8d43bd35",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
