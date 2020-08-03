@@ -1,14 +1,14 @@
 # Tricium
 
-Tricium is a code analysis platform for Chromium and related projects;
-Tricium enables automatic analysis with comments posted to code review.
+Tricium is a code analysis platform for Chromium and related projects; 
+Tricium enables automatic analysis with comments posted to code reviw. 
 
 **Contact**:
 
 *   Tricium team discussion: `tricium-dev@google.com`.
-*   Public mailing list which can be used for any related discussion:
-    `infra-dev@chromium.org`.
-*   For bugs and feature requests, please [file an issue](https://bugs.chromium.org/p/chromium/issues/entry?components=Infra%3EPlatform%3ETricium)
+*   Public mailing list which can be used for any related discusion:
+    `infra-dev@chromium.org`. 
+*   For bugs and featur requests, please [file an issue](https://bugs.chromium.org/p/chromium/issues/entry?components=Infra%3EPlatform%3ETricium)
     with the label `Infra>Platform>Tricium`.
 
 **Documentation**:
