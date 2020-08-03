@@ -118,7 +118,9 @@ func (t *testTaskSet) TaskResult() []*steps.ExecuteResponse_TaskResult {
 
 	ret := make([]*steps.ExecuteResponse_TaskResult, len(t.tasks))
 	for i, a := range t.tasks {
-		ret[i] = a.Result(i)
+		r := a.Result()
+		r.Attempt = int32(i)
+		ret[i] = r
 	}
 	return ret
 }
