@@ -16,6 +16,52 @@
       "revId": "f02fabbdee6697d0a30ac994abd70b7e820f8c99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b7e5af3_b4f3d905",
+        "filename": "appengine/monorail/api/v3/monorail_servicer.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-08-03T17:31:07Z",
+      "side": 1,
+      "message": "Though it may be unlikely to change, if there is proliferation of this string, we may want to define a constant (or helper function) and reference it here.",
+      "range": {
+        "startLine": 195,
+        "startChar": 13,
+        "endLine": 195,
+        "endChar": 21
+      },
+      "revId": "f02fabbdee6697d0a30ac994abd70b7e820f8c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99db350f_77246487",
+        "filename": "appengine/monorail/api/v3/test/monorail_servicer_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-08-03T17:31:07Z",
+      "side": 1,
+      "message": "I wonder if we\u0027re hindering readability by taking so much advantage of the `setUp()` method in this set of tests. I find myself jumping around the file quite a bit to determine what\u0027s actually happening vs. expected in a test. Related: http://go/tott/598",
+      "range": {
+        "startLine": 121,
+        "startChar": 58,
+        "endLine": 121,
+        "endChar": 59
+      },
+      "revId": "f02fabbdee6697d0a30ac994abd70b7e820f8c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
