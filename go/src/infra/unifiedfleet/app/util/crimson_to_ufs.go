@@ -172,11 +172,13 @@ func ProcessNetworkInterfaces(nics []*crimson.NIC, dracs []*crimson.DRAC, machin
 			// Use ListDrac() as the source of truth for drac
 			continue
 		default:
-			// lab and rack are for indexing nic table
+			// lab, machine and rack are for indexing nic table
 			var rack string
 			var lab string
+			var machineName string
 			machine, ok := machineMap[nic.GetMachine()]
 			if ok {
+				machineName = machine.GetName()
 				rack = machine.GetRack()
 				lab = ToLab(strings.ToLower(machine.GetDatacenter())).String()
 			}
@@ -188,19 +190,22 @@ func ProcessNetworkInterfaces(nics []*crimson.NIC, dracs []*crimson.DRAC, machin
 					Switch: nic.GetSwitch(),
 					Port:   nic.GetSwitchport(),
 				},
-				Rack: rack,
-				Lab:  lab,
+				Rack:    rack,
+				Lab:     lab,
+				Machine: machineName,
 			}
 			newNics = append(newNics, newNic)
 			machineToNics[nic.GetMachine()] = append(machineToNics[nic.GetMachine()], name)
 		}
 	}
 	for _, drac := range dracs {
-		// lab and rack are for indexing drac table
+		// lab, machine and rack are for indexing drac table
 		var rack string
 		var lab string
+		var machineName string
 		machine, ok := machineMap[drac.GetMachine()]
 		if ok {
+			machineName = machine.GetName()
 			rack = machine.GetRack()
 			lab = ToLab(strings.ToLower(machine.GetDatacenter())).String()
 		}
@@ -214,8 +219,9 @@ func ProcessNetworkInterfaces(nics []*crimson.NIC, dracs []*crimson.DRAC, machin
 				Switch: drac.GetSwitch(),
 				Port:   drac.GetSwitchport(),
 			},
-			Rack: rack,
-			Lab:  lab,
+			Rack:    rack,
+			Lab:     lab,
+			Machine: machineName,
 		}
 		newDracs = append(newDracs, d)
 		machineToDracs[drac.GetMachine()] = hostname
@@ -294,6 +300,7 @@ func ToMachineLSEs(hosts []*crimson.PhysicalHost, vms []*crimson.VM, machines []
 			},
 			Rack: rack,
 			Lab:  lab,
+			Nic:  h.GetNic(),
 		}
 		lses = append(lses, lse)
 		ip := FormatIP(h.GetVlan(), h.GetIpv4(), true)
