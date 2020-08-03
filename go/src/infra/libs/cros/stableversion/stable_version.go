@@ -105,6 +105,7 @@ func JoinBuildTargetModel(buildTarget string, model string) (string, error) {
 
 // BuildTargetKey creates the key based on the given build target
 func BuildTargetKey(buildTarget string) string {
+	// TODO(gregorynisbet): remove buildTarget keys entirely
 	return strings.ToLower(buildTarget)
 }
 
