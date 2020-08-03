@@ -199,6 +199,8 @@ class CIPDSpec(object):
     pkg_path = self.local_pkg_path()
     assert pkg_path
     tags = {'version': self._symver}
+    if self._extra_tags.get('3pp_ecosystem_hash'):
+      tags['3pp_ecosystem_hash'] = self._extra_tags['3pp_ecosystem_hash']
     if self._api.buildbucket.build.id:
       tags['build_id'] = str(self._api.buildbucket.build.id)
     tags.update(self._extra_tags)
