@@ -16,6 +16,29 @@
       "revId": "bab8a8fdf44a77a047ffd243ca1ba6dffe9e8f57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a22f652c_4e6ed89f",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-03T22:00:25Z",
+      "side": 1,
+      "message": "nit: This is not needed as it is handled by  `tags.update(self._extra_tags)` on L206.",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 73
+      },
+      "revId": "bab8a8fdf44a77a047ffd243ca1ba6dffe9e8f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
