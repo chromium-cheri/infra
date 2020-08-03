@@ -1,3 +1,4 @@
+Note: Gsubtreed is deprecated. Please use [copybara](https:go/copybara-chrome#copybara-gsubtreed). 
 # Gsubtreed
 
 #### (git subtree daemon)
