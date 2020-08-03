@@ -70,6 +70,30 @@
       "revId": "3d08cf5dc04421eff60dd8d11daf0ac0f2b136ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfb1f1e6_31874665",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-08-03T07:43:40Z",
+      "side": 1,
+      "message": "Not really, it only reveals if anyone has queried that way recently (and only for as long as we\u0027re willing to block progress to wait for someone who uses those filters). Still, I can add the logging as a data point.",
+      "parentUuid": "b6dec45e_ee4665fc",
+      "range": {
+        "startLine": 248,
+        "startChar": 38,
+        "endLine": 248,
+        "endChar": 52
+      },
+      "revId": "3d08cf5dc04421eff60dd8d11daf0ac0f2b136ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
