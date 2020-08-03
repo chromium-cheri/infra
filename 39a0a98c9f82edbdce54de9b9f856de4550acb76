@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83bb3030_2233924f",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-03T17:03:24Z",
+      "side": 1,
+      "message": "I think you can just keep the hashlib.sha256 here; initialize it with self hash in the `initialize` function below, then update it when you load a library. Call hexdigest to get the current value for tags.",
+      "range": {
+        "startLine": 394,
+        "startChar": 9,
+        "endLine": 394,
+        "endChar": 31
+      },
+      "revId": "39a0a98c9f82edbdce54de9b9f856de4550acb76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f98c6a3b_62e263d7",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-03T17:03:24Z",
+      "side": 1,
+      "message": "_self_hash (nothing outside this module needs it)",
+      "range": {
+        "startLine": 589,
+        "startChar": 6,
+        "endLine": 589,
+        "endChar": 15
+      },
+      "revId": "39a0a98c9f82edbdce54de9b9f856de4550acb76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef75f0fd_aee9b1ba",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-03T17:03:24Z",
+      "side": 1,
+      "message": "this shouldn\u0027t be part of the public API of this module",
+      "range": {
+        "startLine": 191,
+        "startChar": 42,
+        "endLine": 191,
+        "endChar": 56
+      },
+      "revId": "39a0a98c9f82edbdce54de9b9f856de4550acb76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
