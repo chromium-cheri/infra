@@ -232,8 +232,9 @@ func ProcessNetworkInterfaces(nics []*crimson.NIC, dracs []*crimson.DRAC, machin
 }
 
 // ToMachineLSEs converts crimson data to UFS LSEs.
-func ToMachineLSEs(hosts []*crimson.PhysicalHost, vms []*crimson.VM, machines []*crimson.Machine) ([]*fleet.MachineLSE, []*fleet.IP, []*fleet.DHCPConfig) {
+func ToMachineLSEs(hosts []*crimson.PhysicalHost, vms []*crimson.VM, machines []*crimson.Machine) ([]*fleet.MachineLSE, []*fleet.VM, []*fleet.IP, []*fleet.DHCPConfig) {
 	hostToVMs := make(map[string][]*fleet.VM, 0)
+	ufsVMs := make([]*fleet.VM, 0)
 	ips := make([]*fleet.IP, 0)
 	dhcps := make([]*fleet.DHCPConfig, 0)
 	machineMap := make(map[string]*crimson.Machine, len(machines))
@@ -248,8 +249,10 @@ func ToMachineLSEs(hosts []*crimson.PhysicalHost, vms []*crimson.VM, machines []
 				Value: vm.GetOs(),
 			},
 			Hostname: name,
+			Vlan:     GetBrowserLabName(Int64ToStr(vm.GetVlan())),
 		}
 		hostToVMs[vm.GetHost()] = append(hostToVMs[vm.GetHost()], v)
+		ufsVMs = append(ufsVMs, v)
 		ip := FormatIP(vm.GetVlan(), vm.GetIpv4(), true)
 		if ip != nil {
 			ips = append(ips, ip)
@@ -257,7 +260,7 @@ func ToMachineLSEs(hosts []*crimson.PhysicalHost, vms []*crimson.VM, machines []
 		dhcps = append(dhcps, &fleet.DHCPConfig{
 			Hostname: v.GetHostname(),
 			Ip:       vm.GetIpv4(),
-			Vlan:     GetBrowserLabName(Int64ToStr(vm.GetHostVlan())),
+			Vlan:     GetBrowserLabName(Int64ToStr(vm.GetVlan())),
 			// No mac address found
 		})
 	}
@@ -307,7 +310,7 @@ func ToMachineLSEs(hosts []*crimson.PhysicalHost, vms []*crimson.VM, machines []
 			Vlan:       GetBrowserLabName(Int64ToStr(h.GetVlan())),
 		})
 	}
-	return lses, ips, dhcps
+	return lses, ufsVMs, ips, dhcps
 }
 
 // ToState converts crimson state to UFS state.
