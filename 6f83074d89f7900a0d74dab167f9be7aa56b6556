@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "06164d57_b7af9ca0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-08-04T17:55:41Z",
+      "side": 1,
+      "message": "Okay, I understand now. What a strange behavior in the API. Anyway, thanks for clarifying.",
+      "parentUuid": "8fc340d9_53010d53",
+      "range": {
+        "startLine": 150,
+        "startChar": 40,
+        "endLine": 150,
+        "endChar": 45
+      },
+      "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49cf70dc_203cdec0",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 1
