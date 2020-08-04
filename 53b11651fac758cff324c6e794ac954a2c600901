@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f348b96_8a25a7a4",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/test_task_set.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-08-04T15:33:06Z",
+      "side": 1,
+      "message": "maybe comment here why this would return nil? It seems weird that a \"launch\" func could return success when nothing is actually launched",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 12
+      },
+      "revId": "53b11651fac758cff324c6e794ac954a2c600901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
