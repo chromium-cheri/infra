@@ -82,6 +82,30 @@
     },
     {
       "key": {
+        "uuid": "fd32df51_b45f8160",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-04T22:51:53Z",
+      "side": 1,
+      "message": "my bad, i forgot to update after investigating.\nThese derived non-repeated values get set when an issue goes through the ApplyFilterRules path.\nmoved these to testModifyIssues() below, in the same place where i set `assume_stale \u003d False` for all issues.",
+      "parentUuid": "4ec7b3dc_2dfec85d",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 28
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08c85a1b_1c1524e0",
         "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
         "patchSetId": 2
@@ -128,6 +152,30 @@
     },
     {
       "key": {
+        "uuid": "cc8406a9_f6ceb1e2",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2800,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-04T22:51:53Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "2605b752_4af87621",
+      "range": {
+        "startLine": 2800,
+        "startChar": 0,
+        "endLine": 2800,
+        "endChar": 24
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2450649_6da78bdb",
         "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
         "patchSetId": 2
@@ -148,6 +196,30 @@
       "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ee65367_40c2c608",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2805,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-04T22:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2450649_6da78bdb",
+      "range": {
+        "startLine": 2800,
+        "startChar": 0,
+        "endLine": 2805,
+        "endChar": 27
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +269,54 @@
     },
     {
       "key": {
+        "uuid": "dc5252ce_aef491c1",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2895,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-04T22:51:53Z",
+      "side": 1,
+      "message": "Done, starting a separate CL to fix others.\nWill resolve this comment when the CL is sent for review.",
+      "parentUuid": "519805ba_4a7fb25b",
+      "range": {
+        "startLine": 2895,
+        "startChar": 17,
+        "endLine": 2895,
+        "endChar": 23
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35016dde_d6e11dbf",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2895,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-04T22:51:53Z",
+      "side": 1,
+      "message": "Thank you for catching, asserting it was called once below.",
+      "parentUuid": "471f3775_16a7786e",
+      "range": {
+        "startLine": 2895,
+        "startChar": 12,
+        "endLine": 2895,
+        "endChar": 16
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e871af5_334be412",
         "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
         "patchSetId": 2
@@ -217,6 +337,30 @@
       "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df2d4b98_fe45a14d",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2903,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-04T22:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e871af5_334be412",
+      "range": {
+        "startLine": 2903,
+        "startChar": 0,
+        "endLine": 2903,
+        "endChar": 37
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -243,6 +387,30 @@
     },
     {
       "key": {
+        "uuid": "bd2a002e_1bfdffa4",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2904,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-04T22:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aba5341f_577f71e5",
+      "range": {
+        "startLine": 2904,
+        "startChar": 6,
+        "endLine": 2904,
+        "endChar": 7
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7d0836b_28b384f7",
         "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
         "patchSetId": 2
@@ -254,6 +422,30 @@
       "writtenOn": "2020-08-04T20:52:19Z",
       "side": 1,
       "message": "When I read the implementation code, it looks like this may also end up getting a first comment with comment_content.\n\nI may be missing something though.",
+      "range": {
+        "startLine": 2925,
+        "startChar": 0,
+        "endLine": 2925,
+        "endChar": 77
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "263771fc_faef5bca",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2925,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-04T22:51:53Z",
+      "side": 1,
+      "message": "IIUC this comment correctly, the comment (which I\u0027ve just added)\n```\n    # imp_issue was only an impacted issue and never a main issue with                                 \n    # IssueDelta changes. Only one comment with impacted changes should                                \n    # have been added. \n```\nshould clarify things.\nlmk if i understood correclty.",
+      "parentUuid": "f7d0836b_28b384f7",
       "range": {
         "startLine": 2925,
         "startChar": 0,
@@ -289,6 +481,30 @@
     },
     {
       "key": {
+        "uuid": "771a0b08_9c18e9a4",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2972,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-04T22:51:53Z",
+      "side": 1,
+      "message": "Yes, I think you\u0027re right that `with .. as we:`\nis not necessary in these tests.",
+      "parentUuid": "c36f93d0_c5e3cc41",
+      "range": {
+        "startLine": 2972,
+        "startChar": 0,
+        "endLine": 2972,
+        "endChar": 31
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4daa52b2_bccb246d",
         "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
         "patchSetId": 2
@@ -309,6 +525,30 @@
       "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f4158f9_f042f8fc",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2976,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-04T22:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4daa52b2_bccb246d",
+      "range": {
+        "startLine": 2976,
+        "startChar": 6,
+        "endLine": 2976,
+        "endChar": 36
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -335,6 +575,30 @@
     },
     {
       "key": {
+        "uuid": "c1680e7c_f413a7da",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2992,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-04T22:51:53Z",
+      "side": 1,
+      "message": "I added comment_content to `testModifyIssues_Empty`\n\nFor noop delta, it\u0027s intended that a comment_content would still create a comment, so it would not actually be noop. This is somewhat tested with `issue_empty` and the resulting `comment_empty` where there are no amendments. But I\u0027ve also added an `issue_noop` in `testModifyIssues`",
+      "parentUuid": "ff279142_741efa3d",
+      "range": {
+        "startLine": 2992,
+        "startChar": 0,
+        "endLine": 2992,
+        "endChar": 65
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df4bb532_82137532",
         "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
         "patchSetId": 2
@@ -355,6 +619,30 @@
       "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "186d293e_60a015d9",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 3009,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-04T22:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df4bb532_82137532",
+      "range": {
+        "startLine": 3009,
+        "startChar": 29,
+        "endLine": 3009,
+        "endChar": 57
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -381,6 +669,30 @@
     },
     {
       "key": {
+        "uuid": "cb39e25e_75ad94c4",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 3014,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-04T22:51:53Z",
+      "side": 1,
+      "message": "I haven\u0027t added the email sending code yet,\nbut adding `_send_email \u003d False` just to make sure it\u0027s tested in the next CL when notifications are sent",
+      "parentUuid": "02a351ee_eeee405a",
+      "range": {
+        "startLine": 3014,
+        "startChar": 0,
+        "endLine": 3014,
+        "endChar": 49
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b13ad109_cf4c62b3",
         "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
         "patchSetId": 2
@@ -401,6 +713,30 @@
       "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd1512f7_12cde835",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 3030,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-04T22:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b13ad109_cf4c62b3",
+      "range": {
+        "startLine": 3030,
+        "startChar": 29,
+        "endLine": 3030,
+        "endChar": 57
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -427,6 +763,30 @@
     },
     {
       "key": {
+        "uuid": "734597fc_8d76cc09",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 3034,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-04T22:51:53Z",
+      "side": 1,
+      "message": "added `comment_content`",
+      "parentUuid": "bb63ddc7_67c34add",
+      "range": {
+        "startLine": 3034,
+        "startChar": 0,
+        "endLine": 3034,
+        "endChar": 34
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb5b58b6_22bdb5e3",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 2
@@ -438,6 +798,30 @@
       "writtenOn": "2020-08-04T20:52:19Z",
       "side": 1,
       "message": "Does the downstream code handle if the first value in a pair is None?\nCan we simulate that in a test?",
+      "range": {
+        "startLine": 1819,
+        "startChar": 8,
+        "endLine": 1819,
+        "endChar": 43
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e297e546_92148516",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-04T22:51:53Z",
+      "side": 1,
+      "message": "GetIssuesDict() above would raise a NoSuchIssueException if any issues were missing.\n\nI\u0027ve changed to \n`issues_by_id[issue_id]`\nto make that more clear.\nwdyt?",
+      "parentUuid": "bb5b58b6_22bdb5e3",
       "range": {
         "startLine": 1819,
         "startChar": 8,
@@ -473,6 +857,30 @@
     },
     {
       "key": {
+        "uuid": "8927447a_c8620506",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1842,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-04T22:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d838b4a2_ffaf4540",
+      "range": {
+        "startLine": 1842,
+        "startChar": 67,
+        "endLine": 1842,
+        "endChar": 71
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32f63461_63f6074e",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 2
@@ -484,6 +892,30 @@
       "writtenOn": "2020-08-04T20:52:19Z",
       "side": 1,
       "message": "is this set different from all_involved_iids? I guess if there is an issue that is involved that has no amendments, but from the definition above it sounds like this shouldn\u0027t be possible.\n\n(note I dug in, and even if an issue doesn\u0027t have a comment it looks like it might need to be reindexed due to metadata: https://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/monorail/services/tracker_fulltext.py;l\u003d83;drc\u003df0bd5b57f55e04dfd038048457a85b4f3dbc656f)",
+      "range": {
+        "startLine": 1882,
+        "startChar": 24,
+        "endLine": 1883,
+        "endChar": 65
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87f73bd2_fa875d83",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-04T22:51:53Z",
+      "side": 1,
+      "message": "re: is issues_to_reindex diff from all_involved_iids,\nI think yes because there could be a case where there are noop changes (so no amendments) AND no comment_content.\n\nAFAICT, the fields that make up `metadata` in the linked code are all fields where value changes would trigger an amendment, so if there\u0027s no (amendment and no comment_content) -\u003e (no comment + no metadata changes or need to reindex)\n\nDid \"metadata\" specifically mean `metadata` in line 118?\nhttps://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/monorail/services/tracker_fulltext.py;l\u003d118;drc\u003df0bd5b57f55e04dfd038048457a85b4f3dbc656f",
+      "parentUuid": "32f63461_63f6074e",
       "range": {
         "startLine": 1882,
         "startChar": 24,
@@ -516,6 +948,30 @@
       "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19191166_303bfb2b",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1886,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-04T22:51:53Z",
+      "side": 1,
+      "message": "this is my bad, I thought EnqueueIssuesForIndexing would not work with set() but I was wrong.\nchanged to just sorting the set. no `list()` involved.",
+      "parentUuid": "433b93f7_619ce201",
+      "range": {
+        "startLine": 1886,
+        "startChar": 24,
+        "endLine": 1886,
+        "endChar": 31
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
