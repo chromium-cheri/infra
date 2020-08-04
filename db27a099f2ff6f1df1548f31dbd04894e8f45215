@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "819fb471_9cddaf75",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-04T22:06:59Z",
+      "side": 0,
+      "message": "There is no possible handling of this error higher in the stack, and this is a programming error \u003d\u003e panic",
+      "range": {
+        "startLine": 147,
+        "startChar": 1,
+        "endLine": 148,
+        "endChar": 82
+      },
+      "revId": "db27a099f2ff6f1df1548f31dbd04894e8f45215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
