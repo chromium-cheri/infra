@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e1752449_f75a8280",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-04T21:28:23Z",
+      "side": 1,
+      "message": "discussed online separately, still keep it and require users to give hostname when they add/update/delete vms.",
+      "parentUuid": "cf6f6d8a_30c66081",
+      "revId": "947f0a96d8a71bc3fdc8e5da038681986d0ad1f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd92dfb8_4952b88b",
         "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2020-08-04T17:48:29Z",
       "side": 1,
       "message": "Keep machine_lse_id here as output_only field?",
+      "revId": "947f0a96d8a71bc3fdc8e5da038681986d0ad1f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "355f2a69_b89b589b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-04T21:28:23Z",
+      "side": 1,
+      "message": "will add lab. machine_lse_id is not needed right as anyone knows it should use lse table.\n\n\u003d\u003d\n\nAdded lab",
+      "parentUuid": "fd92dfb8_4952b88b",
       "revId": "947f0a96d8a71bc3fdc8e5da038681986d0ad1f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -100,6 +136,24 @@
       "writtenOn": "2020-08-04T20:25:57Z",
       "side": 1,
       "message": "you want to add lab and machinelseid?",
+      "revId": "947f0a96d8a71bc3fdc8e5da038681986d0ad1f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c732662_8f0dfb16",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/vm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-04T21:28:23Z",
+      "side": 1,
+      "message": "machinelseid is not needed as one can always filter it by lse table? lab is a good idea.",
+      "parentUuid": "deae5715_ca17a4aa",
       "revId": "947f0a96d8a71bc3fdc8e5da038681986d0ad1f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
