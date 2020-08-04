@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "fa0f57e1_ad6d3d64",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-04T18:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eca1c132_2a0693f6",
+      "range": {
+        "startLine": 183,
+        "startChar": 9,
+        "endLine": 183,
+        "endChar": 10
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "234b6f7e_acf7e860",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 8
@@ -62,6 +86,30 @@
       "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aef0256_81e34666",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-04T18:26:44Z",
+      "side": 1,
+      "message": "If describe step fails, that can mean it\u0027s a brand new version and we need to do the checkout anyway. L244, I added this check to determine if describe was a failure or not. Irrespective, we are doing the checkout now. However, once we enable source cache for all methods, we can remodel this as we won\u0027t be doing a checkout from external source if artifact is found internally.\n\nWDYT?",
+      "parentUuid": "234b6f7e_acf7e860",
+      "range": {
+        "startLine": 243,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 10
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "c8cb4ca8_6fabc4eb",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-04T18:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0c5cbbe_c38852b3",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 55
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "816c7237_976fc5f9",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 8
@@ -111,6 +183,30 @@
     },
     {
       "key": {
+        "uuid": "b4ce185a_d006b10c",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-04T18:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "816c7237_976fc5f9",
+      "range": {
+        "startLine": 255,
+        "startChar": 9,
+        "endLine": 255,
+        "endChar": 21
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51cbfafc_f260e2b2",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 8
@@ -131,6 +227,30 @@
       "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ddc7f41_0113e503",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-04T18:26:44Z",
+      "side": 1,
+      "message": "Correct, this is going to be coming in soon. However I added a todo in there.",
+      "parentUuid": "51cbfafc_f260e2b2",
+      "range": {
+        "startLine": 364,
+        "startChar": 14,
+        "endLine": 365,
+        "endChar": 46
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
