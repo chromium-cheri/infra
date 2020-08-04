@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e603c01c_6de3494c",
+        "filename": "appengine/rietveld_crawler/main.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-08-04T22:21:33Z",
+      "side": 1,
+      "message": "I put this here for testing and because asyncio doesn\u0027t seem to start executing tasks until you call gather, so I did this here instead of waiting to have millions of tasks in the queue.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "f22071b13a171896a9e6889df95021fa4fa4dc8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2817ab40_48c1b320",
+        "filename": "appengine/rietveld_crawler/main.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-08-04T22:21:33Z",
+      "side": 1,
+      "message": "This gives us unified patch pages, but we\u0027re missing side-to-side pages, so these tasks would have to extract filename from the page and fire more tasks to fetch side-to-side pages.",
+      "range": {
+        "startLine": 70,
+        "startChar": 33,
+        "endLine": 70,
+        "endChar": 67
+      },
+      "revId": "f22071b13a171896a9e6889df95021fa4fa4dc8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

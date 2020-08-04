@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f45fd6a9_d3669cad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-08-04T22:21:33Z",
+      "side": 1,
+      "message": "This is the latest I looked into Rietveld.",
+      "revId": "a7d4604fdc1484f508c523122b606d7700856892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "897674b5_af22b1c0",
+        "filename": "appengine/rietveld_crawler/auth.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-08-04T22:21:33Z",
+      "side": 1,
+      "message": "We need to authenticate as @google.com or @chromium.org to be able to view private changes.\nWe might need to authenticate as service account to datastore so we don\u0027t run into quota issues.\nWe might also hit quota when crawling from Rietveld, as there is a limit on how AppEngine can serve daily.",
+      "revId": "a7d4604fdc1484f508c523122b606d7700856892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec814b90_5ef31a56",
+        "filename": "appengine/rietveld_crawler/main.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-08-04T22:21:33Z",
+      "side": 1,
+      "message": "TODO: Make resilient against fetching and parsing failures.",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "a7d4604fdc1484f508c523122b606d7700856892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "158c9831_a4e8d739",
+        "filename": "appengine/rietveld_crawler/main.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-08-04T22:21:33Z",
+      "side": 1,
+      "message": "Idea is to fetch issues, patchsets and patches from datastore instead of crawling Rietveld. This ensures we won\u0027t miss any pages, and that we have an idea on how many pages we need to fetch.\n\nThe pipeline is:\n - Get a list of IDs from Datastore.\n - Fetch Rietveld page given ID.\n - Process page to remove links to dynamic pages and information that won\u0027t be crawled.\n - Upload to GS.\n\nEach of those runs on a separate asyncio task to get better throughput.",
+      "range": {
+        "startLine": 32,
+        "startChar": 10,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "a7d4604fdc1484f508c523122b606d7700856892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "039d1e6e_13c89f7b",
+        "filename": "appengine/rietveld_crawler/query.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-08-04T22:21:33Z",
+      "side": 1,
+      "message": "I put a cache so that I don\u0027t need to fetch everything from Datastore again when I interrupt and restart.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 46
+      },
+      "revId": "a7d4604fdc1484f508c523122b606d7700856892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d678898_6a080bac",
+        "filename": "appengine/rietveld_crawler/storage.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-08-04T22:21:33Z",
+      "side": 1,
+      "message": "Note: needed so the server that serves this from GS can require auth before showing these pages.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 49
+      },
+      "revId": "a7d4604fdc1484f508c523122b606d7700856892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
