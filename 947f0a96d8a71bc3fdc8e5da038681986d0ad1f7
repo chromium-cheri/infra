@@ -68,6 +68,23 @@
       "revId": "947f0a96d8a71bc3fdc8e5da038681986d0ad1f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deae5715_ca17a4aa",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/vm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-04T20:25:57Z",
+      "side": 1,
+      "message": "you want to add lab and machinelseid?",
+      "revId": "947f0a96d8a71bc3fdc8e5da038681986d0ad1f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
