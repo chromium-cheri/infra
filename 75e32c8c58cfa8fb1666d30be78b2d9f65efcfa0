@@ -76,6 +76,30 @@
     },
     {
       "key": {
+        "uuid": "1d8688db_d5a3e875",
+        "filename": "infra/tools/dockerbuild/build_platform.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-08-04T01:55:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "129c1ad4_2a725f33",
+      "range": {
+        "startLine": 185,
+        "startChar": 25,
+        "endLine": 185,
+        "endChar": 42
+      },
+      "revId": "75e32c8c58cfa8fb1666d30be78b2d9f65efcfa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea5282d8_dc648337",
         "filename": "infra/tools/dockerbuild/runtime.py",
         "patchSetId": 3
@@ -99,6 +123,30 @@
     },
     {
       "key": {
+        "uuid": "9aa23d34_fedfa8d9",
+        "filename": "infra/tools/dockerbuild/runtime.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-08-04T01:55:33Z",
+      "side": 1,
+      "message": "I think I\u0027m ok with this as-is, since we\u0027re only doing this check in one place.",
+      "parentUuid": "ea5282d8_dc648337",
+      "range": {
+        "startLine": 130,
+        "startChar": 40,
+        "endLine": 130,
+        "endChar": 55
+      },
+      "revId": "75e32c8c58cfa8fb1666d30be78b2d9f65efcfa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "868f5704_c35092cd",
         "filename": "infra/tools/dockerbuild/wheels.md",
         "patchSetId": 3
@@ -110,6 +158,30 @@
       "writtenOn": "2020-07-31T17:00:56Z",
       "side": 1,
       "message": "these are probably wrong, unless you rebuilt them all?",
+      "range": {
+        "startLine": 831,
+        "startChar": 11,
+        "endLine": 831,
+        "endChar": 15
+      },
+      "revId": "75e32c8c58cfa8fb1666d30be78b2d9f65efcfa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03eea54f_6fce4a5c",
+        "filename": "infra/tools/dockerbuild/wheels.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-08-04T01:55:33Z",
+      "side": 1,
+      "message": "Yeah, I wanted to ask you about this.\n\nDo you think it makes sense to manually exclude the new Mac platform for each of these wheels? Or, should we add some way to mark the platform as not included by default? (I don\u0027t think there\u0027s such a notion currently)",
+      "parentUuid": "868f5704_c35092cd",
       "range": {
         "startLine": 831,
         "startChar": 11,
