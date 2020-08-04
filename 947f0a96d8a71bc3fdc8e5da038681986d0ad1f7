@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4b780d2_d830e90d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-04T17:48:29Z",
+      "side": 1,
+      "message": "Are we going to keep VMs here as well?\nJust keep VMIDs here?\n\n\nIf we go with the current approach of just storing VMs in a table just for indexing. How will add-vm/update-vm/delete-vm cmd work without giving hostname?",
+      "revId": "947f0a96d8a71bc3fdc8e5da038681986d0ad1f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd92dfb8_4952b88b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-04T17:48:29Z",
+      "side": 1,
+      "message": "Keep machine_lse_id here as output_only field?",
+      "revId": "947f0a96d8a71bc3fdc8e5da038681986d0ad1f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68c8a608_426e2389",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-04T17:48:29Z",
+      "side": 1,
+      "message": "VM property can be changed here for the same existing VMs.",
+      "revId": "947f0a96d8a71bc3fdc8e5da038681986d0ad1f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
