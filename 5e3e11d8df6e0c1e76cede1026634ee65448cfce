@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "c811b8fd_95d6626c",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-04T23:25:06Z",
+      "side": 1,
+      "message": "The reason I kept it vague, is because when we introduce this external hash tracking for other methods, I plan on reusing this variable, but I just realized, source.resolved_latest will only output a hash for source:git method.\n\nSo changing it to git_hash instead. Hash for other methods will be merged at a later stage (_do_checkout), where I can use something like source_hash or source_id?",
+      "parentUuid": "7f099337_33b05dd0",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 14
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5051e94_03b36d85",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 8
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "565c81b7_8153bebc",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-04T23:25:06Z",
+      "side": 1,
+      "message": "Makes sense. My thought process was since we are using this third party software, it is assumed to be somewhat trusted? Now we want to catch definite bad things, like moving tags, I have added this note in the method docstring.",
+      "parentUuid": "f5051e94_03b36d85",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c26df2d_f9717452",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 8
@@ -79,6 +127,24 @@
       "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32fb9e9f_6319610f",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-04T23:25:06Z",
+      "side": 1,
+      "message": "That is something I thought initially, but in `resolved_latest` function it determines the highest (latest) version string in a separate routine from _to_versions.\nAnd [me being dumb] w/o checking the code in depth, I made an assumption, _filter_version can be used by other methods (script) as well, forgot to notice it is looking for `refs/tags` which clearly says otherwise.\n\nFixed it. Also to be fair, Yiwei flagged this in his review too.\n\nDone!",
+      "parentUuid": "6c26df2d_f9717452",
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -248,6 +314,30 @@
     },
     {
       "key": {
+        "uuid": "948a517b_d9961e5c",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-04T23:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ac6f835_642e53d7",
+      "range": {
+        "startLine": 243,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 10
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5444c5d5_8a2ba6b6",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 8
@@ -262,6 +352,24 @@
       "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94573405_ce5d7967",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-04T23:25:06Z",
+      "side": 1,
+      "message": "tags is a special tags object and directly doing str in tags always results in failure. We want to verify it with tag.tag, now one way to reduce number of lines would be directly looking for the external_hash tag as `external_hash:hash` \u003d\u003d tag.tag, but that way it would be a complicated logic to say external_hash tag did not match, as \u0027version:x.y.z\u0027 would also not match `external_hash:hash`.\n\nHence, just broke out the logic to make it more readable.",
+      "parentUuid": "5444c5d5_8a2ba6b6",
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -285,6 +393,30 @@
       "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53c46d53_3f00e555",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-04T23:25:06Z",
+      "side": 1,
+      "message": "I am okay either way, `tag.tag` just looked confusing to me personally 😐\n\nDone now.",
+      "parentUuid": "79818fed_832ec587",
+      "range": {
+        "startLine": 251,
+        "startChar": 25,
+        "endLine": 251,
+        "endChar": 32
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -405,6 +537,30 @@
     },
     {
       "key": {
+        "uuid": "69ed7e46_98a486e5",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-04T23:25:06Z",
+      "side": 1,
+      "message": "I guess it does?https://chromium.googlesource.com/chromium/tools/depot_tools/+/refs/heads/master/recipes/recipe_modules/git/api.py#216\n\nYiwei and I thought, since we already have the commit hash, we can use that here instead of rebuilding the tags and fetch using ref.",
+      "parentUuid": "d246f401_fc0c6418",
+      "range": {
+        "startLine": 292,
+        "startChar": 74,
+        "endLine": 292,
+        "endChar": 77
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3778f7e_7b55bf93",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 8
@@ -425,6 +581,30 @@
       "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "720b22ce_0ada4bb0",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-04T23:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3778f7e_7b55bf93",
+      "range": {
+        "startLine": 310,
+        "startChar": 22,
+        "endLine": 310,
+        "endChar": 28
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -498,6 +678,30 @@
     },
     {
       "key": {
+        "uuid": "062b1f14_219ee0b3",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-04T23:25:06Z",
+      "side": 1,
+      "message": "You\u0027re absolutely right. Done. Source cache is checked using version, nothing else.",
+      "parentUuid": "3844cfee_b029aa5a",
+      "range": {
+        "startLine": 376,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 16
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf6d539b_439dae6b",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 8
@@ -518,6 +722,30 @@
       "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cef591ae_d554554c",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-04T23:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf6d539b_439dae6b",
+      "range": {
+        "startLine": 379,
+        "startChar": 59,
+        "endLine": 379,
+        "endChar": 63
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
