@@ -5,8 +5,10 @@
 package main
 
 import (
+	"fmt"
 	"html/template"
 	"net/http"
+	"os"
 	"strconv"
 	"time"
 
@@ -21,6 +23,7 @@ import (
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
 	"golang.org/x/net/context"
+	"google.golang.org/api/idtoken"
 	"google.golang.org/appengine"
 
 	dashpb "infra/appengine/dashboard/api/dashboard"
@@ -52,6 +55,7 @@ func newRPCServer() *prpc.Server {
 func pageBase() router.MiddlewareChain {
 	a := auth.Authenticator{
 		Methods: []auth.Method{
+			&IAPAuthMethod{},
 			&server.OAuth2Method{Scopes: []string{server.EmailScope}},
 			&server.InboundAppIDAuthMethod{},
 			server.CookieAuth,
@@ -60,6 +64,66 @@ func pageBase() router.MiddlewareChain {
 	return standard.Base().Extend(a.GetMiddleware()).Extend(
 		templates.WithTemplates(templateBundle),
 	)
+}
+
+func getIAPJWTHeader(c context.Context, r *http.Request) (string, error) {
+	if jwtAssertion, ok := r.Header["X-Goog-Iap-Jwt-Assertion"]; ok {
+		return jwtAssertion[0], nil
+	}
+	logging.Debugf(c, "No IAP JWT assertion present in request.")
+	return "", fmt.Errorf("No X-Goog-Iap-Jwt-Assertion header present")
+}
+
+// validateJWTFromAppEngine validates a JWT found in the
+// "x-goog-iap-jwt-assertion" header.
+func validateJWTFromAppEngine(ctx context.Context, iapJWT, projectNumber, projectID string) (*idtoken.Payload, error) {
+        // iapJWT := "YmFzZQ==.ZW5jb2RlZA==.and0" // req.Header.Get("X-Goog-IAP-JWT-Assertion")
+        // projectNumber := "123456789"
+        // projectID := "your-project-id"
+        // projectID = appengine.AppID(ctx)
+	project := os.Getenv("GOOGLE_CLOUD_PROJECT")
+	appID := os.Getenv("GAE_DEPLOYMENT_ID")
+	aud := fmt.Sprintf("/projects/%s/apps/%s", project, appID)
+	logging.Infof(ctx, "aud: %q", aud)
+        payload, err := idtoken.Validate(ctx, iapJWT, aud)
+        if err != nil {
+                return nil, fmt.Errorf("idtoken.Validate: %v", err)
+        }
+
+        // payload contains the JWT claims for further inspection or validation
+        logging.Debugf(ctx, "payload: %v", payload)
+
+        return payload, nil
+}
+
+type IAPAuthMethod struct {
+}
+
+func (a *IAPAuthMethod) Authenticate(ctx context.Context, r *http.Request) (*auth.User, error) {
+	iapJwt, err := getIAPJWTHeader(ctx, r)
+	if err != nil {
+		logging.Errorf(ctx, "getting iap jwt header: %v", err)
+		return nil, err
+	}
+
+	jwtPayload, err := validateJWTFromAppEngine(ctx, iapJwt, "333939141817", "seanmccullough-test")
+	if err != nil {
+		logging.Errorf(ctx, "validating iap jwt header: %v", err)
+		return nil, err
+	}
+
+	email, ok := jwtPayload.Claims["email"]
+	if !ok {
+		return nil, fmt.Errorf("No email claim")
+	}
+
+	emailStr := email.(string)
+	ret := &auth.User{
+		Identity: identity.Identity("user:"+emailStr),
+		Email: emailStr,
+	}
+	logging.Debugf(ctx, "auth.User: %+v", ret)
+	return ret,  nil
 }
 
 func main() {
@@ -83,7 +147,12 @@ func main() {
 }
 
 func dashboard(ctx *router.Context) {
-	c, w := ctx.Context, ctx.Writer
+	c, w, r := ctx.Context, ctx.Writer, ctx.Request
+
+	iapHeader, err := getIAPJWTHeader(c, r)
+	if err != nil {
+		logging.Errorf(c, "getting iap jwt header: %v", err)
+	}
 
 	loginURL, err := auth.LoginURL(c, "/")
 	if err != nil {
@@ -130,6 +199,7 @@ func dashboard(ctx *router.Context) {
 		"IsTrooper":  isTrooper,
 		"LoginURL":   loginURL,
 		"LogoutURL":  logoutURL,
+		"iapHeader":  iapHeader,
 	})
 }
 
