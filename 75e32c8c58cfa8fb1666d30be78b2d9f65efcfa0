@@ -215,6 +215,30 @@
       "revId": "75e32c8c58cfa8fb1666d30be78b2d9f65efcfa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2d4b60b_97cd292d",
+        "filename": "infra/tools/dockerbuild/wheels.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-08-04T03:33:46Z",
+      "side": 1,
+      "message": "Right, ok.\n\nIt seems like we should make wheel-dump know that this platform only builds \u0027py3\u0027 wheels, and filter based on that attribute on the wheel. I\u0027ll take a stab at that.",
+      "parentUuid": "8a0f4dc9_c353a4c1",
+      "range": {
+        "startLine": 831,
+        "startChar": 11,
+        "endLine": 831,
+        "endChar": 15
+      },
+      "revId": "75e32c8c58cfa8fb1666d30be78b2d9f65efcfa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
