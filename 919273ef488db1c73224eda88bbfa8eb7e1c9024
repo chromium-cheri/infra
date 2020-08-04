@@ -243,6 +243,29 @@
     },
     {
       "key": {
+        "uuid": "f7d0836b_28b384f7",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2925,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:52:19Z",
+      "side": 1,
+      "message": "When I read the implementation code, it looks like this may also end up getting a first comment with comment_content.\n\nI may be missing something though.",
+      "range": {
+        "startLine": 2925,
+        "startChar": 0,
+        "endLine": 2925,
+        "endChar": 77
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c36f93d0_c5e3cc41",
         "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
         "patchSetId": 2
@@ -397,6 +420,98 @@
         "startChar": 0,
         "endLine": 3034,
         "endChar": 34
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb5b58b6_22bdb5e3",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:52:19Z",
+      "side": 1,
+      "message": "Does the downstream code handle if the first value in a pair is None?\nCan we simulate that in a test?",
+      "range": {
+        "startLine": 1819,
+        "startChar": 8,
+        "endLine": 1819,
+        "endChar": 43
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d838b4a2_ffaf4540",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1842,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:52:19Z",
+      "side": 1,
+      "message": "nit raise_filter_errors\u003dTrue is a little more readable.",
+      "range": {
+        "startLine": 1842,
+        "startChar": 67,
+        "endLine": 1842,
+        "endChar": 71
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32f63461_63f6074e",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:52:19Z",
+      "side": 1,
+      "message": "is this set different from all_involved_iids? I guess if there is an issue that is involved that has no amendments, but from the definition above it sounds like this shouldn\u0027t be possible.\n\n(note I dug in, and even if an issue doesn\u0027t have a comment it looks like it might need to be reindexed due to metadata: https://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/monorail/services/tracker_fulltext.py;l\u003d83;drc\u003df0bd5b57f55e04dfd038048457a85b4f3dbc656f)",
+      "range": {
+        "startLine": 1882,
+        "startChar": 24,
+        "endLine": 1883,
+        "endChar": 65
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "433b93f7_619ce201",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1886,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:52:19Z",
+      "side": 1,
+      "message": "sorted() on a set looks like it does what you want without having to turn it into a list first)",
+      "range": {
+        "startLine": 1886,
+        "startChar": 24,
+        "endLine": 1886,
+        "endChar": 31
       },
       "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
