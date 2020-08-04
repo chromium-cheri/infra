@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "9f294899_c51f643b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-04T22:56:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d842bae_f3735a1c",
+      "revId": "947f0a96d8a71bc3fdc8e5da038681986d0ad1f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68c8a608_426e2389",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 2
