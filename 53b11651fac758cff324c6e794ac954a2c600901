@@ -22,6 +22,30 @@
       "revId": "53b11651fac758cff324c6e794ac954a2c600901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "291bdf4f_c435a7e0",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/test_task_set.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-08-04T15:54:26Z",
+      "side": 1,
+      "message": "It makes sense to validate dependencies inside LaunchTask(), but IMO if a test is unrunnable, the decision to continue should still be made from the outer LaunchTasks() loop. Can you return the \"runnable\" bool from LaunchTask()? Or return an error with a new DidNotRun error type and have a special case to continue for that error type in LaunchTasks()?.",
+      "parentUuid": "6f348b96_8a25a7a4",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 12
+      },
+      "revId": "53b11651fac758cff324c6e794ac954a2c600901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
