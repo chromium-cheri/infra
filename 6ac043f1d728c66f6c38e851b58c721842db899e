@@ -16,6 +16,23 @@
       "revId": "6ac043f1d728c66f6c38e851b58c721842db899e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec406aed_9732c5fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-08-04T01:01:51Z",
+      "side": 1,
+      "message": "Sorry, I meant that the directory where we install the dependencies to should be in .gitignore. In the App Engine documentation, they call it `lib`.\n\nhttps://cloud.google.com/appengine/docs/standard/python/tools/using-libraries-python-27\nhttps://cloud.google.com/appengine/docs/standard/python/taskqueue/push/migrating-push-queues",
+      "revId": "6ac043f1d728c66f6c38e851b58c721842db899e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
