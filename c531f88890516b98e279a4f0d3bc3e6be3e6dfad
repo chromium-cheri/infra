@@ -118,6 +118,30 @@
       "revId": "c531f88890516b98e279a4f0d3bc3e6be3e6dfad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e94413d_6fe4eed8",
+        "filename": "go/src/infra/cmd/skylab/internal/inventory/inventoryclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-04T02:26:27Z",
+      "side": 1,
+      "message": "Could not block it. Merging it.",
+      "parentUuid": "1218b2df_fa543ba4",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 3
+      },
+      "revId": "c531f88890516b98e279a4f0d3bc3e6be3e6dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
