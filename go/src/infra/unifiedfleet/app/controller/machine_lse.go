@@ -66,9 +66,13 @@ func CreateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, machine
 		if err != nil {
 			return errors.Annotate(err, "unable to get machine %s", machineNames[0]).Err()
 		}
-		// Fill the rack/lab OUTPUT only fields for indexing machinelse table
+		// Fill the rack/lab OUTPUT only fields for indexing machinelse table/vm table
 		machinelse.Rack = machine.GetLocation().GetRack()
 		machinelse.Lab = machine.GetLocation().GetLab().String()
+		for _, vm := range machinelse.GetChromeBrowserMachineLse().GetVms() {
+			vm.Lab = machine.GetLocation().GetLab().String()
+		}
+
 		if err := setManufacturer(ctx, machine, machinelse); err != nil {
 			return errors.Annotate(err, "fail to set manufacturer").Err()
 		}
@@ -86,6 +90,11 @@ func CreateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, machine
 		// nested transactions.
 		if _, err := inventory.BatchUpdateMachineLSEs(ctx, []*ufspb.MachineLSE{machinelse}); err != nil {
 			return errors.Annotate(err, "Failed to BatchUpdate MachineLSEs %s", machinelse.Name).Err()
+		}
+		if vms := machinelse.GetChromeBrowserMachineLse().GetVms(); vms != nil {
+			if _, err := inventory.BatchUpdateVMs(ctx, vms); err != nil {
+				return errors.Annotate(err, "Failed to BatchUpdate vms for host %s", machinelse.Name).Err()
+			}
 		}
 
 		// 7. Update states
@@ -176,6 +185,9 @@ func UpdateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, machine
 			// Fill the rack/lab OUTPUT only fields for indexing machinelse table
 			machinelse.Rack = machine.GetLocation().GetRack()
 			machinelse.Lab = machine.GetLocation().GetLab().String()
+			for _, vm := range machinelse.GetChromeBrowserMachineLse().GetVms() {
+				vm.Lab = machine.GetLocation().GetLab().String()
+			}
 			if err := setManufacturer(ctx, machine, machinelse); err != nil {
 				return errors.Annotate(err, "fail to set manufacturer").Err()
 			}
@@ -204,6 +216,7 @@ func UpdateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, machine
 						if err := deleteDHCPHelper(ctx, k); err != nil {
 							return err
 						}
+						vm.Vlan = ""
 					} else {
 						if err := addVMHostHelper(ctx, v, vm, machinelse); err != nil {
 							return err
@@ -220,9 +233,28 @@ func UpdateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, machine
 		if _, err = inventory.BatchUpdateMachineLSEs(ctx, []*ufspb.MachineLSE{machinelse}); err != nil {
 			return errors.Annotate(err, "Unable to create MachineLSE %s", machinelse.Name).Err()
 		}
+		if vms := machinelse.GetChromeBrowserMachineLse().GetVms(); vms != nil {
+			if _, err := inventory.BatchUpdateVMs(ctx, vms); err != nil {
+				return errors.Annotate(err, "Failed to BatchUpdate vms for host %s", machinelse.Name).Err()
+			}
+		}
 
-		// 6. Update states
+		// 6. Update states & vms
 		if browserLSE := machinelse.GetChromeBrowserMachineLse(); browserLSE != nil {
+			newVMs := make(map[string]bool, 0)
+			for _, vm := range browserLSE.GetVms() {
+				newVMs[vm.GetName()] = true
+			}
+			toDeleteVMs := make([]string, 0)
+			toDeleteVMResources := make([]string, 0)
+			for _, vm := range oldMachinelse.GetChromeBrowserMachineLse().GetVms() {
+				if _, ok := newVMs[vm.GetName()]; !ok {
+					toDeleteVMs = append(toDeleteVMs, vm.GetName())
+					toDeleteVMResources = append(toDeleteVMResources, util.AddPrefix(util.VMCollection, vm.GetName()))
+				}
+			}
+			inventory.DeleteVMs(ctx, toDeleteVMs)
+			state.DeleteStates(ctx, toDeleteVMResources)
 			for _, vm := range browserLSE.GetVms() {
 				resourceName := util.AddPrefix(util.VMCollection, vm.GetName())
 				_, err := state.GetStateRecord(ctx, resourceName)
@@ -235,6 +267,7 @@ func UpdateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, machine
 				}
 			}
 		}
+
 		if osLSE := machinelse.GetChromeosMachineLse(); osLSE != nil {
 			// Update labstation state to needs_deploy
 			if osLSE.GetDeviceLse().GetLabstation() != nil {
@@ -289,9 +322,11 @@ func addVMHostHelper(ctx context.Context, nwOpt *ufsAPI.NetworkOption, vm *ufspb
 	}
 
 	// 2. Get free ip, update the dhcp config and ip.occupied to true
-	if err := addHostHelper(ctx, nwOpt.GetVlan(), nwOpt.GetIp(), vm.GetName(), vm.GetMacAddress()); err != nil {
+	dhcp, err := addHostHelper(ctx, nwOpt.GetVlan(), nwOpt.GetIp(), vm.GetName(), vm.GetMacAddress())
+	if err != nil {
 		return err
 	}
+	vm.Vlan = dhcp.GetVlan()
 	return nil
 }
 
@@ -329,7 +364,7 @@ func addLseHostHelper(ctx context.Context, nwOpt *ufsAPI.NetworkOption, lse *ufs
 	}
 
 	// 4. Get free ip, update the dhcp config and ip.occupied to true
-	if err := addHostHelper(ctx, nwOpt.GetVlan(), nwOpt.GetIp(), lse.GetHostname(), nic.GetMacAddress()); err != nil {
+	if _, err := addHostHelper(ctx, nwOpt.GetVlan(), nwOpt.GetIp(), lse.GetHostname(), nic.GetMacAddress()); err != nil {
 		return err
 	}
 
@@ -429,11 +464,14 @@ func DeleteMachineLSE(ctx context.Context, id string) error {
 			return err
 		}
 		toDeleteResources := make([]string, 0)
+		toDeleteVMs := make([]string, 0)
 		for _, m := range existingMachinelse.GetChromeBrowserMachineLse().GetVms() {
 			toDeleteResources = append(toDeleteResources, util.AddPrefix(util.VMCollection, m.GetName()))
+			toDeleteVMs = append(toDeleteVMs, m.GetName())
 		}
 		toDeleteResources = append(toDeleteResources, util.AddPrefix(util.HostCollection, id))
 		state.DeleteStates(ctx, toDeleteResources)
+		inventory.DeleteVMs(ctx, toDeleteVMs)
 
 		dhcp, err := configuration.GetDHCPConfig(ctx, existingMachinelse.GetHostname())
 		if err != nil && !util.IsNotFoundError(err) {
@@ -531,12 +569,26 @@ func ImportMachineLSEs(ctx context.Context, hosts []*crimson.PhysicalHost, vms [
 	}
 	allRes = append(allRes, *res...)
 
-	lses, ips, dhcps := util.ToMachineLSEs(hosts, vms, machines)
+	lses, ufsVMs, ips, dhcps := util.ToMachineLSEs(hosts, vms, machines)
 	deleteNonExistingMachineLSEs(ctx, lses, pageSize, "browser-lab")
 	logging.Debugf(ctx, "Importing %d lses", len(lses))
 	for i := 0; ; i += pageSize {
 		end := util.Min(i+pageSize, len(lses))
 		res, err := inventory.ImportMachineLSEs(ctx, lses[i:end])
+		allRes = append(allRes, *res...)
+		if err != nil {
+			return &allRes, err
+		}
+		if i+pageSize >= len(lses) {
+			break
+		}
+	}
+
+	deleteNonExistingVMs(ctx, ufsVMs, pageSize)
+	logging.Debugf(ctx, "Importing %d vms", len(ufsVMs))
+	for i := 0; ; i += pageSize {
+		end := util.Min(i+pageSize, len(ufsVMs))
+		res, err := inventory.ImportVMs(ctx, ufsVMs[i:end])
 		allRes = append(allRes, *res...)
 		if err != nil {
 			return &allRes, err
@@ -606,6 +658,31 @@ func deleteNonExistingMachineLSEs(ctx context.Context, machineLSEs []*ufspb.Mach
 	logging.Debugf(ctx, "Deleting %d non-existing machine lses", len(toDelete))
 	allRes := *deleteByPage(ctx, toDelete, pageSize, inventory.DeleteMachineLSEs)
 	logging.Debugf(ctx, "Deleting %d non-existing host and vm-related dhcps", len(toDelete))
+	allRes = append(allRes, *deleteByPage(ctx, toDelete, pageSize, configuration.DeleteDHCPs)...)
+	return &allRes, nil
+}
+
+func deleteNonExistingVMs(ctx context.Context, vms []*ufspb.VM, pageSize int) (*ufsds.OpResults, error) {
+	resMap := make(map[string]bool)
+	for _, r := range vms {
+		resMap[r.GetName()] = true
+	}
+	resp, err := inventory.GetAllVMs(ctx)
+	if err != nil {
+		return nil, err
+	}
+	var toDelete []string
+	var toDeleteDHCPHost []string
+	for _, sr := range resp.Passed() {
+		s := sr.Data.(*ufspb.VM)
+		if _, ok := resMap[s.GetName()]; !ok {
+			toDelete = append(toDelete, s.GetName())
+			toDeleteDHCPHost = append(toDeleteDHCPHost, s.GetName())
+		}
+	}
+	logging.Debugf(ctx, "Deleting %d non-existing vms", len(toDelete))
+	allRes := *deleteByPage(ctx, toDelete, pageSize, inventory.DeleteVMs)
+	logging.Debugf(ctx, "Deleting %d vm-related dhcps", len(toDelete))
 	allRes = append(allRes, *deleteByPage(ctx, toDelete, pageSize, configuration.DeleteDHCPs)...)
 	return &allRes, nil
 }

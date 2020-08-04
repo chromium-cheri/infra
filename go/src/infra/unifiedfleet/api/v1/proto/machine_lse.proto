@@ -100,6 +100,18 @@ message VM {
     OSVersion os_version = 2;
     string mac_address = 3;
     string hostname = 4;
+    string vlan = 5 [
+        (google.api.resource_reference) = {
+            type: "unified-fleet-system.appspot.com/Vlan"
+        },
+        (google.api.field_behavior) = OUTPUT_ONLY
+    ];
+    string lab = 6 [
+        (google.api.field_behavior) = OUTPUT_ONLY
+    ];
+    // Record the last update timestamp of this VM (In UTC timezone)
+    google.protobuf.Timestamp update_time = 7 [
+        (google.api.field_behavior) = OUTPUT_ONLY];
 }
 
 // OSVersion refers to the version of Operating System

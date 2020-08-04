@@ -175,8 +175,22 @@ func TestCreateMachineLSE(t *testing.T) {
 			_, err = configuration.ImportIPs(ctx, ips[0:20])
 			So(err, ShouldBeNil)
 
+			vm1 := &ufspb.VM{
+				Name:       "vm1-ip",
+				MacAddress: "old_mac_address",
+			}
+			vm2 := &ufspb.VM{
+				Name:       "vm2-ip",
+				MacAddress: "old_mac_address",
+			}
 			machineLSE2 := &ufspb.MachineLSE{
+				Name:     "machinelse-with-ip",
 				Hostname: "machinelse-with-ip",
+				Lse: &ufspb.MachineLSE_ChromeBrowserMachineLse{
+					ChromeBrowserMachineLse: &ufspb.ChromeBrowserMachineLSE{
+						Vms: []*ufspb.VM{vm1, vm2},
+					},
+				},
 			}
 			resp, err := CreateMachineLSE(ctx, machineLSE2, []string{"machine-with-ip"}, &ufsAPI.NetworkOption{
 				Vlan: "vlan-1",
@@ -198,6 +212,12 @@ func TestCreateMachineLSE(t *testing.T) {
 			s, err = state.GetStateRecord(ctx, "machines/machine-with-ip")
 			So(err, ShouldBeNil)
 			So(s.GetState(), ShouldEqual, ufspb.State_STATE_SERVING)
+			vm, err := inventory.GetVM(ctx, "vm1-ip")
+			So(err, ShouldBeNil)
+			So(vm, ShouldResembleProto, vm1)
+			vm, err = inventory.GetVM(ctx, "vm2-ip")
+			So(err, ShouldBeNil)
+			So(vm, ShouldResembleProto, vm2)
 
 			// verify changes
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "machineLSEs/machinelse-with-ip")
@@ -752,6 +772,9 @@ func TestUpdateMachineLSE(t *testing.T) {
 			s, err = state.GetStateRecord(ctx, "vms/vm-update")
 			So(err, ShouldBeNil)
 			So(s.GetState(), ShouldEqual, ufspb.State_STATE_DEPLOYED_TESTING)
+			vms, _, err := inventory.ListVMs(ctx, 3, 3, "", nil, false, nil)
+			So(err, ShouldBeNil)
+			So(ufsAPI.ParseResources(vms, "Name"), ShouldResemble, []string{"vm-update", "vm1", "vm2"})
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "machineLSEs/machinelse-update1")
 			So(err, ShouldBeNil)
@@ -942,8 +965,6 @@ func TestUpdateMachineLSE(t *testing.T) {
 			_, err = configuration.ImportIPs(ctx, ips[0:20])
 			So(err, ShouldBeNil)
 
-			oldMachinelse, err := inventory.GetMachineLSE(ctx, machineLSE1.GetName())
-			fmt.Println("############### old ", oldMachinelse.GetChromeBrowserMachineLse().GetVms())
 			m, err := UpdateMachineLSE(ctx, machineLSE1, nil, map[string]*ufsAPI.NetworkOption{
 				"vm-host1": {
 					Vlan: "vlan-1",
@@ -974,6 +995,22 @@ func TestUpdateMachineLSE(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(ip, ShouldHaveLength, 1)
 			So(ip[0].GetOccupied(), ShouldBeTrue)
+			vms, _, err := inventory.ListVMs(ctx, 3, 3, "", nil, false, nil)
+			So(err, ShouldBeNil)
+			So(vms, ShouldHaveLength, 3)
+			for _, vm := range vms {
+				switch vm.GetName() {
+				case "vm1":
+					So(vm.GetMacAddress(), ShouldEqual, "vm1_mac_address")
+					So(vm.GetVlan(), ShouldEqual, "vlan-1")
+				case "vm2":
+					So(vm.GetMacAddress(), ShouldEqual, "vm2_mac_address")
+					So(vm.GetVlan(), ShouldEqual, "")
+				case "vm3":
+					So(vm.GetMacAddress(), ShouldEqual, "vm3_mac_address")
+					So(vm.GetVlan(), ShouldEqual, "vlan-1")
+				}
+			}
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "machineLSEs/machinelse-update-vm")
 			So(err, ShouldBeNil)
@@ -984,6 +1021,84 @@ func TestUpdateMachineLSE(t *testing.T) {
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "vms/vm-host1")
 			So(err, ShouldBeNil)
 			So(changes, ShouldHaveLength, 0)
+		})
+
+		Convey("Update machineLSE for vms", func() {
+			machine1 := &ufspb.Machine{
+				Name: "machine-update-vm2",
+				Location: &ufspb.Location{
+					Lab: ufspb.Lab_LAB_DATACENTER_ATL97,
+				},
+			}
+			vm1 := &ufspb.VM{
+				Name:       "vm-update-host1",
+				MacAddress: "vm1_mac_address",
+			}
+			vm2 := &ufspb.VM{
+				Name:       "vm-update-host2",
+				MacAddress: "vm2_mac_address",
+			}
+			vm3 := &ufspb.VM{
+				Name:       "vm-update-host3",
+				MacAddress: "vm3_mac_address",
+			}
+			machineLSE1 := &ufspb.MachineLSE{
+				Name:     "machinelse-update-vm2",
+				Hostname: "machinelse-update-vm2",
+				Machines: []string{"machine-update-vm2"},
+				Lse: &ufspb.MachineLSE_ChromeBrowserMachineLse{
+					ChromeBrowserMachineLse: &ufspb.ChromeBrowserMachineLSE{
+						Vms: []*ufspb.VM{vm1, vm2},
+					},
+				},
+			}
+			_, err := registration.CreateMachine(ctx, machine1)
+			So(err, ShouldBeNil)
+			_, err = inventory.CreateMachineLSE(ctx, machineLSE1)
+			So(err, ShouldBeNil)
+			_, err = inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm1, vm2})
+			So(err, ShouldBeNil)
+			vm2.MacAddress = "vm2_mac_address_after"
+			machineLSE1.GetChromeBrowserMachineLse().Vms = []*ufspb.VM{vm2, vm3}
+			_, err = UpdateMachineLSE(ctx, machineLSE1, nil, nil, nil)
+			So(err, ShouldBeNil)
+
+			_, err = inventory.GetVM(ctx, "vm-update-host1")
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, NotFound)
+			vm, err := inventory.GetVM(ctx, "vm-update-host2")
+			So(err, ShouldBeNil)
+			So(vm.GetMacAddress(), ShouldEqual, "vm2_mac_address_after")
+			So(vm.GetLab(), ShouldEqual, "LAB_DATACENTER_ATL97")
+			vm, err = inventory.GetVM(ctx, "vm-update-host3")
+			So(err, ShouldBeNil)
+			So(vm.GetMacAddress(), ShouldEqual, "vm3_mac_address")
+			So(vm.GetLab(), ShouldEqual, "LAB_DATACENTER_ATL97")
+
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "machineLSEs/machinelse-update-vm2")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 0)
+			changes, err = history.QueryChangesByPropertyName(ctx, "name", "vms/vm-host2")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 0)
+			changes, err = history.QueryChangesByPropertyName(ctx, "name", "vms/vm-update-host1")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 1)
+			So(changes[0].GetOldValue(), ShouldEqual, LifeCycleRetire)
+			So(changes[0].GetNewValue(), ShouldEqual, LifeCycleRetire)
+			So(changes[0].GetEventLabel(), ShouldEqual, "vm")
+			changes, err = history.QueryChangesByPropertyName(ctx, "name", "vms/vm-update-host2")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 1)
+			So(changes[0].GetOldValue(), ShouldEqual, "vm2_mac_address")
+			So(changes[0].GetNewValue(), ShouldEqual, "vm2_mac_address_after")
+			So(changes[0].GetEventLabel(), ShouldEqual, "vm.mac_address")
+			changes, err = history.QueryChangesByPropertyName(ctx, "name", "vms/vm-update-host3")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 1)
+			So(changes[0].GetOldValue(), ShouldEqual, LifeCycleRegistration)
+			So(changes[0].GetNewValue(), ShouldEqual, LifeCycleRegistration)
+			So(changes[0].GetEventLabel(), ShouldEqual, "vm")
 		})
 
 		Convey("Update machineLSE Labstation without Servo Info", func() {
