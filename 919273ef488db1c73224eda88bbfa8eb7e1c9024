@@ -16,6 +16,391 @@
       "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4251a645_e2d85361",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:20:04Z",
+      "side": 1,
+      "message": "Test comments below, will work on the implementation review next.",
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc67b2bf_93e48752",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:20:04Z",
+      "side": 1,
+      "message": "thanks for the helper method!",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 33
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ec7b3dc_2dfec85d",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:20:04Z",
+      "side": 1,
+      "message": "I would have thought these would be unnecessary because they are already the default values. Was this not working?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 28
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08c85a1b_1c1524e0",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2799,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:20:04Z",
+      "side": 1,
+      "message": "This test already has a lot going on, but I might be interested to see a separate test where the deltas have conflicting updates ordered in different ways\n(e.g. [issue 1 blocking_remove issue 2, issue_2 blocked_on_add issue 1], and the reverse). Possibly also with two issues trying to merge into each other or something interesting like that. \n\n\nIt\u0027s also possible this is sufficiently tested in the layers below.",
+      "range": {
+        "startLine": 2799,
+        "startChar": 0,
+        "endLine": 2799,
+        "endChar": 29
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2605b752_4af87621",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2800,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:20:04Z",
+      "side": 1,
+      "message": "optional/nit\nbecause the only impact is that it has issue_unique merged into it, it might be worth clarifying that in this comment.\n\nsimilarly for issue_empty below (that the impacts are it is now blocking \u0027a\u0027 and \u0027b\u0027)",
+      "range": {
+        "startLine": 2800,
+        "startChar": 0,
+        "endLine": 2800,
+        "endChar": 24
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2450649_6da78bdb",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2805,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:20:04Z",
+      "side": 1,
+      "message": "nit: consider moving these down to where we first use them, and because exp_amendments_imp only has one item, consider creating the list with just that value rather than appending.",
+      "range": {
+        "startLine": 2800,
+        "startChar": 0,
+        "endLine": 2805,
+        "endChar": 27
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "471f3775_16a7786e",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2895,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:20:04Z",
+      "side": 1,
+      "message": "do we need to verify anything on this object?",
+      "range": {
+        "startLine": 2895,
+        "startChar": 12,
+        "endLine": 2895,
+        "endChar": 16
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "519805ba_4a7fb25b",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2895,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:20:04Z",
+      "side": 1,
+      "message": "Commit?\n\nI can\u0027t actually tell whether MonorailRequest has a MonorailConnection or MySQLdb connection (which uses the lowercase c commit). I think it is the former, however\n\nalso it looks like there are other instances of this problem in this file\nhttps://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/monorail/businesslogic/test/work_env_test.py;l\u003d4082?q\u003df:monorail%20cnxn%5C.commit\u0026ss\u003dchromium%2Finfra%2Finfra",
+      "range": {
+        "startLine": 2895,
+        "startChar": 17,
+        "endLine": 2895,
+        "endChar": 23
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e871af5_334be412",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2903,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:20:04Z",
+      "side": 1,
+      "message": "Might be worth a note explaining what is being tested here... something like\n# Modified issues that are also impacted get two comments, with the provided content first and an empty comment second.",
+      "range": {
+        "startLine": 2903,
+        "startChar": 0,
+        "endLine": 2903,
+        "endChar": 37
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aba5341f_577f71e5",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2904,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:20:04Z",
+      "side": 1,
+      "message": "nit: not exactly sure style on this, but probably a preceding space?",
+      "range": {
+        "startLine": 2904,
+        "startChar": 6,
+        "endLine": 2904,
+        "endChar": 7
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c36f93d0_c5e3cc41",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2972,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:20:04Z",
+      "side": 1,
+      "message": "Throughout most of this file I think we could just be using self.work_env directly?\n\nProbably not something we want to bother changing at this point, but I wanted to make sure I\u0027m not missing something.",
+      "range": {
+        "startLine": 2972,
+        "startChar": 0,
+        "endLine": 2972,
+        "endChar": 31
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4daa52b2_bccb246d",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2976,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:20:04Z",
+      "side": 1,
+      "message": "Might be worth adding a note that testing change validation mostly happens in tracker_helpers_test",
+      "range": {
+        "startLine": 2976,
+        "startChar": 6,
+        "endLine": 2976,
+        "endChar": 36
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff279142_741efa3d",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2992,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:20:04Z",
+      "side": 1,
+      "message": "Consider adding a test where we add a comment on an empty and noop delta.",
+      "range": {
+        "startLine": 2992,
+        "startChar": 0,
+        "endLine": 2992,
+        "endChar": 65
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df4bb532_82137532",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 3009,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:20:04Z",
+      "side": 1,
+      "message": "SetStarsBatch_SkipIssueUpdate\n\nNote that patch.object (and probably patch.multiple) would have give an error in this case but is more of a pain to use",
+      "range": {
+        "startLine": 3009,
+        "startChar": 29,
+        "endLine": 3009,
+        "endChar": 57
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02a351ee_eeee405a",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 3014,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:20:04Z",
+      "side": 1,
+      "message": "maybe send_email\u003dTrue to be explicit and demonstrate email is still not sent.",
+      "range": {
+        "startLine": 3014,
+        "startChar": 0,
+        "endLine": 3014,
+        "endChar": 49
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b13ad109_cf4c62b3",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 3030,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:20:04Z",
+      "side": 1,
+      "message": "same issue here",
+      "range": {
+        "startLine": 3030,
+        "startChar": 29,
+        "endLine": 3030,
+        "endChar": 57
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb63ddc7_67c34add",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 3034,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T20:20:04Z",
+      "side": 1,
+      "message": "what happens if we give a comment content?",
+      "range": {
+        "startLine": 3034,
+        "startChar": 0,
+        "endLine": 3034,
+        "endChar": 34
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
