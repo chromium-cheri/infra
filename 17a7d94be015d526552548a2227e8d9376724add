@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51443e17_9fd7ed06",
+        "filename": "appengine/monorail/api/test/resource_name_converters_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-04T22:44:15Z",
+      "side": 1,
+      "message": "I included this test because in an earlier draft I accidentally had a bug where this did not generate an exception.",
+      "range": {
+        "startLine": 212,
+        "startChar": 6,
+        "endLine": 212,
+        "endChar": 44
+      },
+      "revId": "17a7d94be015d526552548a2227e8d9376724add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
