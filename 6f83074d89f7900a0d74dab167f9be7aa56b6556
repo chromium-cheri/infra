@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "8fc340d9_53010d53",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-04T17:35:08Z",
+      "side": 1,
+      "message": "The reason I use this string is that it seems like the gitiles\u0027s Refs api would return `refsPath+\"/\"+ref` as the key of the map (https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/common/api/gitiles/rest.go;l\u003d150). I also checked how other people are using this api and in recipes it seems like they have the same concern (https://source.chromium.org/chromiumos/chromiumos/codesearch/+/master:infra/recipes/support/internal/gerrit/branches.go;l\u003d60). I\u0027m not sure whether I\u0027m calling the api correctly?",
+      "parentUuid": "f888cb0d_9ce4ed81",
+      "range": {
+        "startLine": 150,
+        "startChar": 40,
+        "endLine": 150,
+        "endChar": 45
+      },
+      "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49cf70dc_203cdec0",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 1
@@ -211,6 +235,30 @@
     },
     {
       "key": {
+        "uuid": "58606706_821d03dc",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-04T17:35:08Z",
+      "side": 1,
+      "message": "Fixed in patchset 2.",
+      "parentUuid": "8b659f0c_7d765946",
+      "range": {
+        "startLine": 226,
+        "startChar": 68,
+        "endLine": 226,
+        "endChar": 74
+      },
+      "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9501114d_0a55a34e",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 1
@@ -222,6 +270,30 @@
       "writtenOn": "2020-08-04T14:14:43Z",
       "side": 1,
       "message": "OH 😞 I was writing a response, but decided that I should stop repeating myself and just write a more detailed doc in one place.\nPTAL https://docs.google.com/document/d/1lxL6NwHd_sTdnJB40_jdw2SxZ1Qg6zfKSff-vfjnys4",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 18
+      },
+      "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43d4c508_57bc9691",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-04T17:35:08Z",
+      "side": 1,
+      "message": "Okay! I\u0027m reading now.",
+      "parentUuid": "9501114d_0a55a34e",
       "range": {
         "startLine": 224,
         "startChar": 0,
