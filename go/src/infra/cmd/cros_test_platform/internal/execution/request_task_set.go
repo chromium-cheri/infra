@@ -25,6 +25,8 @@ type RequestTaskSet struct {
 	testKeys []string
 
 	testTaskSets map[string]*testTaskSet
+	// Stores currently active tasks, keyed by the test each task is running.
+	activeTasks  map[string]*skylab.Task
 	retryCounter retryCounter
 }
 
@@ -53,6 +55,7 @@ func NewRequestTaskSet(tests []*steps.EnumerationResponse_AutotestInvocation, pa
 	return &RequestTaskSet{
 		testKeys:     testKeys,
 		testTaskSets: testTaskSets,
+		activeTasks:  make(map[string]*skylab.Task),
 		retryCounter: newRetryCounter(params, tm),
 	}, nil
 }
@@ -75,9 +78,13 @@ func (r *RequestTaskSet) Completed() bool {
 // LaunchTasks launches initial tasks for all the tests in this request.
 func (r *RequestTaskSet) LaunchTasks(ctx context.Context, c skylab.Client) error {
 	for _, key := range r.testKeys {
-		if err := r.getTestTaskSet(key).LaunchTask(ctx, c); err != nil {
+		ts := r.getTestTaskSet(key)
+		task, err := ts.LaunchTask(ctx, c)
+		if err != nil {
 			return err
 		}
+		ts.NotifyTask(task)
+		r.activeTasks[key] = task
 	}
 	return nil
 }
@@ -93,23 +100,23 @@ func (r *RequestTaskSet) getTestTaskSet(key string) *testTaskSet {
 // CheckTasksAndRetry checks the status of currently running tasks for this
 // request and retries failed tasks when allowed.
 func (r *RequestTaskSet) CheckTasksAndRetry(ctx context.Context, c skylab.Client) error {
-	for _, key := range r.testKeys {
+	completedTests := make([]string, len(r.activeTasks))
+	for key, latestTask := range r.activeTasks {
 		ts := r.getTestTaskSet(key)
-		if ts.Completed() {
-			continue
-		}
 
-		latestTask := ts.GetLatestTask()
 		rerr := latestTask.Refresh(ctx, c)
 		tr := latestTask.Result()
 		if rerr != nil {
 			return errors.Annotate(rerr, "tick for task %s", tr.LogUrl).Err()
 		}
 
-		if !ts.Completed() {
+		if !latestTask.Completed() {
 			continue
 		}
 
+		// At this point, we've determined that latestTask finished, and we've
+		// updated the testTaskSet with its result. We can remove it from our
+		// attention set... as long as we don't have to retry.
 		logging.Infof(ctx, "Task %s (%s) completed with verdict %s", tr.LogUrl, ts.Name, tr.GetState().GetVerdict())
 
 		if needsRetry(latestTask.Result()) && r.retryCounter.CanRetry(ctx, key) {
@@ -120,7 +127,12 @@ func (r *RequestTaskSet) CheckTasksAndRetry(ctx context.Context, c skylab.Client
 			}
 			ts.NotifyTask(task)
 			r.retryCounter.NotifyRetry(key)
+		} else {
+			completedTests = append(completedTests, key)
 		}
+	}
+	for _, key := range completedTests {
+		delete(r.activeTasks, key)
 	}
 	return nil
 }
