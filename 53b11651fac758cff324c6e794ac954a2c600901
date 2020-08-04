@@ -46,6 +46,30 @@
       "revId": "53b11651fac758cff324c6e794ac954a2c600901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8776594a_383dfc4c",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/test_task_set.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-04T19:33:08Z",
+      "side": 1,
+      "message": "Punting on these for now.\n\nThis refactor stack is moving towards completely deleting the LaunchTask() calls threaded through RequestTaskSet -\u003e TestTaskSet -\u003e NewTask\n\nInstead, at the end, we\u0027ll have a set of active tasks on the top and will just track those tasks independent of the request to test fanout.\n\n--\n\nAddressing specific concerns here: if I were planning on keeping the current structure, I\u0027d still want the t.markNotRunnable() call to be in here, to make the surface exposed by testTaskSet smaller. Returning a DidNotRun tagged error would make sense in that case.",
+      "parentUuid": "291bdf4f_c435a7e0",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 12
+      },
+      "revId": "53b11651fac758cff324c6e794ac954a2c600901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
