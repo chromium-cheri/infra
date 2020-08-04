@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "3d842bae_f3735a1c",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-04T22:29:09Z",
+      "side": 1,
+      "message": "im not sure how to go about this, thats why i suggested putting machinelseid for indexing vmtable -\n\nconsider,\nshivas list vm -filter \u0027host\u003dXXX\u0027 - We can easily get that host(getMachineLSE) and list all the vms on the client side\n\nbut what about this one?\nshivas list vm -filter \u0027host\u003dXXX \u0026 os\u003dwindows \u0026 state\u003drunning \u0026 resourcegroup\u003dtge tags\u003dmyvm,8g,48GB\u0027\n\nand the filter parameters can grow on in the future. What do we do here, get all the vms for that host(Getmachinelse) and filter on the server/client side for each filter parameter? Can this code be extendable as we put more properties in vm?\n\nLeaving the job of filtering condition to the datastore is easier.",
+      "parentUuid": "355f2a69_b89b589b",
+      "revId": "947f0a96d8a71bc3fdc8e5da038681986d0ad1f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68c8a608_426e2389",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 2
