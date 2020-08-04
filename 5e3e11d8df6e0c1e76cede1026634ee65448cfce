@@ -19,6 +19,69 @@
     },
     {
       "key": {
+        "uuid": "7f099337_33b05dd0",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-04T21:19:57Z",
+      "side": 1,
+      "message": "\u0027checksum\u0027 is a bit vague; maybe \u0027git_commit\u0027?",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 14
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5051e94_03b36d85",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-04T21:19:57Z",
+      "side": 1,
+      "message": "so... It just occurred to me that this is not precisely what we want. What we care about is the CONTENT, not the metadata. In particular, the object id here can be:\n  * a commit, whose commit message doesn\u0027t matter for our purposes\n  * a signed tag, whose signature doesn\u0027t matter for our purposes\n\nThe most accurate thing would be to get the tree id from the commit, and use that.\n\nThat said, I don\u0027t expect well behaved repos to force push a ref just to sign an old tag, or to update the commit message, so maybe it\u0027s only worth a NOTE, not a code change.",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c26df2d_f9717452",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-04T21:19:57Z",
+      "side": 1,
+      "message": "let\u0027s only do \u0027step.stdout.splitlines()\u0027 in one place, up here.\n\nIn fact, let\u0027s only parse the stdout once; Can you augment _to_versions to return the git commit as well, instead of filtering it a second time with _get_git_sha?",
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eca1c132_2a0693f6",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 8
@@ -161,6 +224,70 @@
     },
     {
       "key": {
+        "uuid": "7ac6f835_642e53d7",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-04T21:19:57Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "234b6f7e_acf7e860",
+      "range": {
+        "startLine": 243,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 10
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5444c5d5_8a2ba6b6",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-04T21:19:57Z",
+      "side": 1,
+      "message": "maybe just:\n\n  if \u0027external_hash:\u003ccomputed_external_hash\u003e\u0027 not in tags:\n    # attach error to step, dump existing tags list.\n  else:\n    success\n\n?",
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79818fed_832ec587",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-04T21:19:57Z",
+      "side": 1,
+      "message": "why getattr instead of `tag.tag`?",
+      "range": {
+        "startLine": 251,
+        "startChar": 25,
+        "endLine": 251,
+        "endChar": 32
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0c5cbbe_c38852b3",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 8
@@ -255,6 +382,52 @@
     },
     {
       "key": {
+        "uuid": "d246f401_fc0c6418",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-04T21:19:57Z",
+      "side": 1,
+      "message": "TODO: use cached source instead\n\nI don\u0027t remember if `git.checkout` also does a fetch; You may need to now manually do a fetch from the ref. It\u0027s not technically valid to fetch a git object without a ref (though many git servers support this anyway). The correct thing to do is to fetch the ref, then checkout the commit you want.\n\nHowever with all the new git sparse stuff, maybe fetching a commit by id is officially supported now, I haven\u0027t looked in a while.",
+      "range": {
+        "startLine": 292,
+        "startChar": 74,
+        "endLine": 292,
+        "endChar": 77
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3778f7e_7b55bf93",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-04T21:19:57Z",
+      "side": 1,
+      "message": "todo: split \u0027checkout\u0027 into \u0027fetch_raw\u0027 and \u0027unpack\u0027\n\nSince presumably we want to fetch the most \u0027raw\u0027 upstream form first and cache that. Otherwise if there\u0027s a bug in the unpack logic, it\u0027ll get us in trouble when we try to fix it, but the cached version already has the bad unpack.",
+      "range": {
+        "startLine": 310,
+        "startChar": 22,
+        "endLine": 310,
+        "endChar": 28
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51cbfafc_f260e2b2",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 8
@@ -299,6 +472,52 @@
       "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3844cfee_b029aa5a",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-04T21:19:57Z",
+      "side": 1,
+      "message": "I\u0027m not sure we need to do this for the cached sources",
+      "range": {
+        "startLine": 376,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 16
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf6d539b_439dae6b",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-04T21:19:57Z",
+      "side": 1,
+      "message": "cipd is already \"cached\"; probably just script+url (and then remove the \u0027cipd\u0027 method entirely)",
+      "range": {
+        "startLine": 379,
+        "startChar": 59,
+        "endLine": 379,
+        "endChar": 63
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
