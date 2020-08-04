@@ -30,6 +30,8 @@ from search import searchpipeline
 from tracker import tracker_bizobj
 from tracker import tracker_helpers
 
+from google.cloud import tasks
+
 
 class IssuesServicer(monorail_servicer.MonorailServicer):
   """Handle API requests related to Issue objects.
