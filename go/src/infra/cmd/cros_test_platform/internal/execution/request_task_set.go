@@ -6,6 +6,7 @@ package execution
 
 import (
 	"context"
+	"fmt"
 	"infra/cmd/cros_test_platform/internal/execution/skylab"
 	"time"
 
@@ -19,7 +20,11 @@ import (
 // RequestTaskSet encapsulates the running state of the set of tasks for one
 // cros_test_platform request.
 type RequestTaskSet struct {
-	testTaskSets     []*testTaskSet
+	// Unique names for tests preserving the order of incoming arguments.
+	// This is used to preserve the order in the response.
+	testKeys []string
+
+	testTaskSets     map[string]*testTaskSet
 	globalMaxRetries int32
 	retries          int32
 }
@@ -33,18 +38,27 @@ type TaskSetConfig struct {
 
 // NewRequestTaskSet creates a new RequestTaskSet.
 func NewRequestTaskSet(tests []*steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, tc *TaskSetConfig) (*RequestTaskSet, error) {
-	testTaskSets := make([]*testTaskSet, len(tests))
+	testKeys := make([]string, len(tests))
+	testTaskSets := make(map[string]*testTaskSet)
 	for i, test := range tests {
+		k := testKey(i, test)
+		testKeys[i] = k
 		t, err := newTestTaskSet(test, params, workerConfig, tc)
 		if err != nil {
 			return nil, errors.Annotate(err, "new task set").Err()
 		}
-		testTaskSets[i] = t
+		testTaskSets[k] = t
 	}
 	return &RequestTaskSet{
+		testKeys:         testKeys,
 		testTaskSets:     testTaskSets,
 		globalMaxRetries: inferGlobalMaxRetries(params),
 	}, nil
+}
+
+// testName returns a unique string used as a key for a test.
+func testKey(i int, test *steps.EnumerationResponse_AutotestInvocation) string {
+	return fmt.Sprintf("%d_%s", i, test.GetTest().GetName())
 }
 
 // Completed returns true if all tasks for this request have completed.
@@ -197,10 +211,10 @@ func successfulVerdict(v test_platform.TaskState_Verdict) bool {
 }
 
 func (r *RequestTaskSet) results() []*steps.ExecuteResponse_ConsolidatedResult {
-	rs := make([]*steps.ExecuteResponse_ConsolidatedResult, len(r.testTaskSets))
-	for i, test := range r.testTaskSets {
+	rs := make([]*steps.ExecuteResponse_ConsolidatedResult, len(r.testKeys))
+	for i, name := range r.testKeys {
 		rs[i] = &steps.ExecuteResponse_ConsolidatedResult{
-			Attempts: test.TaskResult(),
+			Attempts: r.testTaskSets[name].TaskResult(),
 		}
 	}
 	return rs
