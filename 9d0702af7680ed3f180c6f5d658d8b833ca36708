@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92b0d857_62aa7b2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-04T06:59:24Z",
+      "side": 1,
+      "message": "This is only pulling some logic together that was distributed across two files. I\u0027ve tried to minimize logic simplication (even when it seemed trivial) as much as possible.",
+      "revId": "9d0702af7680ed3f180c6f5d658d8b833ca36708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
