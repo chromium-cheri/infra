@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c98ffc3e_d93c636f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-04T17:35:06Z",
+      "side": 1,
+      "message": "lgtm again % some additional nits",
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eca1c132_2a0693f6",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-04T17:35:06Z",
+      "side": 1,
+      "message": "nit: unnecessary parentheses",
+      "range": {
+        "startLine": 183,
+        "startChar": 9,
+        "endLine": 183,
+        "endChar": 10
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "234b6f7e_acf7e860",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-04T17:35:06Z",
+      "side": 1,
+      "message": "I think we don\u0027t need this finally block (i.e. L244-L274 should move out of this `finally` block). If `cipd.describe` raise something other than StepFailure, there\u0027s no point to do any checkout as the recipe execution will anyway be halted?",
+      "range": {
+        "startLine": 243,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 10
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0c5cbbe_c38852b3",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-04T17:35:06Z",
+      "side": 1,
+      "message": "nit: I would be more restrictive here:\n\n```\nif tag_instance.strip().startswith(\u0027external_hash:\u0027):\n  external_hash \u003d tag_instance.split(\u0027:\u0027, 1)[-1]\n```\n\nMay be we should also break once we hit the external_hash tag? Are we expecting more than one external_hash tag?",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 55
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "816c7237_976fc5f9",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-04T17:35:06Z",
+      "side": 1,
+      "message": "I think you can remove both:\n\n  * the existence of `tags` are checked already on L248\n  * We should check if `sha` is not None much earlier(i.e. before you do that whole cipd describe thing). Otherwise, there\u0027s no point to query the cache.",
+      "range": {
+        "startLine": 255,
+        "startChar": 9,
+        "endLine": 255,
+        "endChar": 21
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51cbfafc_f260e2b2",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-04T17:35:06Z",
+      "side": 1,
+      "message": "This is not true in this CL yet. Will there an upcoming change for this?",
+      "range": {
+        "startLine": 364,
+        "startChar": 14,
+        "endLine": 365,
+        "endChar": 46
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
