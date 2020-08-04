@@ -1,0 +1,74 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c80ee2cd_2cef42e9",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-08-04T04:41:05Z",
+      "side": 1,
+      "message": "How many refs can this return?",
+      "range": {
+        "startLine": 145,
+        "startChar": 17,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f888cb0d_9ce4ed81",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-08-04T04:41:05Z",
+      "side": 1,
+      "message": "I\u0027m confused about this part. I can\u0027t think of a time when a revision would be named \"branchname/branchname\".",
+      "range": {
+        "startLine": 150,
+        "startChar": 40,
+        "endLine": 150,
+        "endChar": 45
+      },
+      "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b659f0c_7d765946",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-08-04T04:41:05Z",
+      "side": 1,
+      "message": "\u003e \"scaned\" is a possible misspelling of \"scanned\".\n\nPlease fix.",
+      "parentUuid": "8bebfd0c_1469e210",
+      "range": {
+        "startLine": 226,
+        "startChar": 68,
+        "endLine": 226,
+        "endChar": 74
+      },
+      "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
