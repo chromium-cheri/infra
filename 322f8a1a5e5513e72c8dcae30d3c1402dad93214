@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8c76728b_55ea4d67",
+        "filename": "appengine/cr-buildbucket/legacy/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-04T21:51:03Z",
+      "side": 1,
+      "message": "Or you mean that over.properties cannot be set, because `recipe` is set, and so this is mutually exclusive?",
+      "parentUuid": "97577d7b_539176dd",
+      "range": {
+        "startLine": 359,
+        "startChar": 18,
+        "endLine": 359,
+        "endChar": 19
+      },
+      "revId": "322f8a1a5e5513e72c8dcae30d3c1402dad93214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1309ba31_51ce5f06",
         "filename": "appengine/cr-buildbucket/legacy/api.py",
         "patchSetId": 3
