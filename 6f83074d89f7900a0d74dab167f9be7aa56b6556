@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a4805fb8_392b40db",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-04T14:14:43Z",
+      "side": 1,
+      "message": "O(1) assuming cfg.BranchName is an exact ref name as opposed to \"refs/heads\" prefix.",
+      "parentUuid": "c80ee2cd_2cef42e9",
+      "range": {
+        "startLine": 145,
+        "startChar": 17,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f888cb0d_9ce4ed81",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 1
@@ -41,6 +65,121 @@
         "startChar": 40,
         "endLine": 150,
         "endChar": 45
+      },
+      "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17bb134f_93aca3e7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-04T14:14:43Z",
+      "side": 1,
+      "message": "First, IIUC, BranchName in the future will be configurable by app users, which means they could mistakenly leave \"refs/shared/prefix\" which contains lots of child refs.\nin this case, `resp` will contain each child ref only e.g. \n{\n  refs/shared/prefix/first: \"deadbeef\",\n  refs/shared/prefix/second: \"beefcafe\", \n}\nSo, for robustness of the app, better to bail with an error like L147 iff exact cfg.BranchName is not in the response.",
+      "range": {
+        "startLine": 150,
+        "startChar": 12,
+        "endLine": 150,
+        "endChar": 27
+      },
+      "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49cf70dc_203cdec0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-04T14:14:43Z",
+      "side": 1,
+      "message": "1. As it stands, if GitLog(newHead..oldHead) has \u003e6k commits, you\u0027ll **silently** ignore some and process just the latest 6k.\nIntentional \u0026 acceptable? If so, must be documented, and at the very least logged.\n\n2. How will your app make progress if this query times out each time? If you are willing to accept this as operational cost for humans, then there should be follow up CL to detect persistent failures \u0026\u0026 alert your on-call somehow.\n\n\nIMO:\n(1) Audit app must not silently ignore commits. Having \u003e6k commits (~2 weeks in chromium/src) diff should be rare enough for a human to investigate \u0026\u0026 manually fix this. Perhaps you can file a monorail bug for your oncall listing old and newHead and instruct on-call to investigate and then manurally reset lastKnownCommit somehow.\n(2) In case of minor force pushes which erase just a few commits, gitiles may spend most of the time checking visibility of oldHead if repo has a lot of refs, potentially timing out every time.\nThis is actually a bug in LUCI-Scheduler, which I\u0027d like to fix. For audit app, you could keep track of timestamp of last successful repoState update. Then, after an error from PagingLog, check time since last success and ask on-call to figure it out similar to (1) instead of continuing retrying.",
+      "range": {
+        "startLine": 159,
+        "startChar": 47,
+        "endLine": 159,
+        "endChar": 51
+      },
+      "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93a96ece_6eb9a2b0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-04T14:14:43Z",
+      "side": 1,
+      "message": "nit: confusing, since \"log from revision\" typically means all parents of the revisions, not children.",
+      "range": {
+        "startLine": 168,
+        "startChar": 64,
+        "endLine": 168,
+        "endChar": 77
+      },
+      "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd4b4fa7_7377fd13",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-04T14:14:43Z",
+      "side": 1,
+      "message": "documentation is 👍\nhowever, I disagree it\u0027s acceptable (but i\u0027m not this app\u0027s owner!). If you follow my recommendation above, a human would deal with it. It should be rare enough to be acceptable.",
+      "range": {
+        "startLine": 177,
+        "startChar": 58,
+        "endLine": 179,
+        "endChar": 35
+      },
+      "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d9f5073_3d8cffff",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-04T14:14:43Z",
+      "side": 1,
+      "message": "Same comment about consistent timeout applies. For Chromium/src, if there was a minor force push, you may end up re-fetching entire history here, which would exhaust your app\u0027s RAM pretty quickly.\n\nOnce again, if you follow my recommendation to involve a human when oldHead is no longer visible, you\u0027d not need this.",
+      "range": {
+        "startLine": 186,
+        "startChar": 14,
+        "endLine": 186,
+        "endChar": 31
       },
       "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -65,6 +204,75 @@
         "startChar": 68,
         "endLine": 226,
         "endChar": 74
+      },
+      "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9501114d_0a55a34e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-04T14:14:43Z",
+      "side": 1,
+      "message": "OH 😞 I was writing a response, but decided that I should stop repeating myself and just write a more detailed doc in one place.\nPTAL https://docs.google.com/document/d/1lxL6NwHd_sTdnJB40_jdw2SxZ1Qg6zfKSff-vfjnys4",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 18
+      },
+      "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1bdb60c_ed26e760",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-04T14:14:43Z",
+      "side": 1,
+      "message": "this is wrong.",
+      "range": {
+        "startLine": 124,
+        "startChar": 42,
+        "endLine": 124,
+        "endChar": 60
+      },
+      "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6ad6c8a_1e7f5fd7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-04T14:14:43Z",
+      "side": 1,
+      "message": "while this is still just Go, consider s/BranchName/Ref/g as a follow up.",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 12
       },
       "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
