@@ -8,6 +8,7 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
+import copy
 import logging
 import sys
 import unittest
@@ -44,6 +45,20 @@ from testing import fake
 from testing import testing_helpers
 from tracker import tracker_bizobj
 from tracker import tracker_constants
+
+
+def _Issue(project_id, local_id):
+  # TODO(crbug.com/monorail/8124): Many parts of monorail's codebase
+  # assumes issue.owner_id could never be None and that issues without
+  # owners have owner_id = 0.
+  issue = tracker_pb2.Issue(owner_id=0)
+  issue.derived_status = ''
+  issue.derived_owner_id = 0
+  issue.project_name = 'proj-%d' % project_id
+  issue.project_id = project_id
+  issue.local_id = local_id
+  issue.issue_id = 100000 + local_id
+  return issue
 
 
 class WorkEnvTest(unittest.TestCase):
@@ -2780,6 +2795,172 @@ class WorkEnvTest(unittest.TestCase):
     fake_pasicn.assert_called_with(
         issue.issue_id, hostport, 111, send_email=True,
         old_owner_id=0, comment_id=comment_pb.id)
+
+  @mock.patch(
+      'features.send_notifications.PrepareAndSendIssueChangeNotification')
+  @mock.patch('features.send_notifications.SendIssueBulkChangeNotification')
+  def testModifyIssues(self, fake_bulk_notify, fake_notify):
+    # An impacted issue.
+    imp_issue = _Issue(789, 11)
+    imp_issue.owner_id = self.user_1.user_id
+
+    exp_imp_issue = copy.deepcopy(imp_issue)
+    exp_amendments_imp = []
+
+    # A main issue with an empty delta and impacts from issue_3 and issue_4.
+    issue_2 = _Issue(789, 2)
+    delta_1 = tracker_pb2.IssueDelta()
+    exp_issue_2 = copy.deepcopy(issue_2)
+    exp_amendments_2 = []
+    exp_amendments_2_imp = []
+
+    # A main issue with a shared delta.
+    issue_3 = _Issue(789, 3)
+    delta_3 = tracker_pb2.IssueDelta(
+        owner_id=self.user_1.user_id, blocked_on_add=[issue_2.issue_id])
+    exp_issue_3 = copy.deepcopy(issue_3)
+    exp_issue_3.owner_id = self.user_1.user_id
+    exp_issue_3.blocked_on_iids.append(issue_2.issue_id)
+    # By default new blocked_on issues that appear in blocked_on_iids
+    # with no prior rank associated with it are un-ranked and assigned rank 0.
+    # See SortBlockedOn in issue_svc.py.
+    exp_issue_3.blocked_on_ranks = [0]
+    exp_issue_2.blocking_iids.append(issue_3.issue_id)
+    exp_amendments_3 = [
+        tracker_bizobj.MakeOwnerAmendment(
+            self.user_1.user_id, issue_3.owner_id),
+        tracker_bizobj.MakeBlockedOnAmendment(
+            [(issue_2.project_name, issue_2.local_id)], [],
+            default_project_name=issue_3.project_name)]
+
+    # A main issue with a shared delta.
+    issue_4 = _Issue(789, 4)
+    exp_issue_4 = copy.deepcopy(issue_4)
+    exp_issue_4.owner_id = self.user_1.user_id
+    exp_issue_4.blocked_on_iids.append(issue_2.issue_id)
+    exp_issue_4.blocked_on_ranks = [0]
+    exp_issue_2.blocking_iids.append(issue_4.issue_id)
+    exp_amendments_4 = [
+        tracker_bizobj.MakeOwnerAmendment(
+            self.user_1.user_id, issue_4.owner_id),
+        tracker_bizobj.MakeBlockedOnAmendment(
+            [(issue_2.project_name, issue_2.local_id)], [],
+            default_project_name=issue_4.project_name)]
+
+    added_refs = [(issue_3.project_name, issue_3.local_id),
+                  (issue_4.project_name, issue_4.local_id)]
+    exp_amendments_2_imp.append(tracker_bizobj.MakeBlockingAmendment(
+        added_refs, [], default_project_name=issue_2.project_name))
+
+    # A main issue with a unique delta.
+    issue_5 = _Issue(789, 5)
+    exp_issue_5 = copy.deepcopy(issue_5)
+    delta_5 = tracker_pb2.IssueDelta(merged_into=imp_issue.issue_id)
+    exp_issue_5.merged_into = imp_issue.issue_id
+    exp_amendments_5 = [tracker_bizobj.MakeMergedIntoAmendment(
+        [(imp_issue.project_name, imp_issue.local_id)], [],
+        default_project_name=issue_5.project_name)]
+    exp_amendments_imp.append(tracker_bizobj.MakeMergedIntoAmendment(
+        [(issue_5.project_name, issue_5.local_id)], [],
+        default_project_name=imp_issue.project_name))
+    exp_imp_starrer = 444
+    self.services.issue_star.SetStar(
+        self.cnxn, self.services, None, issue_5.issue_id, exp_imp_starrer,
+        True)
+    exp_imp_issue.star_count = 1
+
+    self.services.issue.TestAddIssue(imp_issue)
+    self.services.issue.TestAddIssue(issue_2)
+    self.services.issue.TestAddIssue(issue_3)
+    self.services.issue.TestAddIssue(issue_4)
+    self.services.issue.TestAddIssue(issue_5)
+
+    issue_delta_pairs = [
+        (issue_2.issue_id, delta_1), (issue_3.issue_id, delta_3),
+        (issue_4.issue_id, delta_3), (issue_5.issue_id, delta_5)
+    ]
+    self.mr.cnxn = mock.Mock()
+    self.mr.cnxn.commit = mock.Mock()
+    content = 'Je suis un ananas.'
+    self.SignIn(self.user_1.user_id)
+    with self.work_env as we:
+      we.ModifyIssues(issue_delta_pairs, False, comment_content=content)
+
+    comment_5 = self.services.issue.comments_by_iid[issue_5.issue_id][-1]
+    self.assertEqual(comment_5.amendments, exp_amendments_5)
+    self.assertEqual(comment_5.content, content)
+
+    (comment_2, comment_2_imp
+     )= self.services.issue.comments_by_iid[issue_2.issue_id][-2:]
+    self.assertEqual(comment_2.amendments, exp_amendments_2)
+    self.assertEqual(comment_2.content, content)
+
+    self.assertEqual(comment_2_imp.amendments, exp_amendments_2_imp)
+    self.assertEqual(comment_2_imp.content, '')
+
+    comment_imp = self.services.issue.comments_by_iid[imp_issue.issue_id][-1]
+    self.assertEqual(comment_imp.amendments, exp_amendments_imp)
+    self.assertEqual(comment_imp.content, '')
+
+    comment_3 = self.services.issue.comments_by_iid[issue_3.issue_id][-1]
+    self.assertEqual(comment_3.amendments, exp_amendments_3)
+    self.assertEqual(comment_3.content, content)
+
+    comment_4 = self.services.issue.comments_by_iid[issue_4.issue_id][-1]
+    self.assertEqual(comment_4.amendments, exp_amendments_4)
+    self.assertEqual(comment_4.content, content)
+
+    hostport = 'testing-app.appspot.com'
+    expected_notify_calls = [
+        # notified as a main issue update.
+        mock.call(issue_2.issue_id, hostport, self.user_1.user_id,
+                  old_owner_id=None, comment_id=comment_2.id),
+        # notified as a main issue update.
+        mock.call(issue_5.issue_id, hostport, self.user_1.user_id,
+            old_owner_id=None, comment_id=comment_5.id),
+        # notified as an impacted issue update.
+        mock.call(issue_2.issue_id, hostport, self.user_1.user_id,
+            comment_id=comment_2_imp.id),
+        # notified as an impacted issue update.
+        mock.call(imp_issue.issue_id, hostport, self.user_1.user_id,
+                  comment_id=comment_imp.id),
+    ]
+    fake_notify.assert_has_calls(expected_notify_calls)
+    old_owner_ids = []
+    delta_3_amendments = [exp_amendments_3[0], exp_amendments_4[0],
+                          exp_amendments_3[1], exp_amendments_4[1]]
+    users_by_id = {0: mock.ANY, 111: mock.ANY}
+    fake_bulk_notify.assert_called_once_with(
+            [issue_3.issue_id, issue_4.issue_id], hostport, old_owner_ids,
+            content, self.user_1.user_id, delta_3_amendments, True,
+            users_by_id)
+
+    # Issue_5
+    self.assertEqual(
+        [exp_imp_starrer],
+        self.services.issue_star.stars_by_item_id[issue_5.issue_id])
+
+    expected_issues = [exp_issue_2, exp_issue_3, exp_issue_4, exp_issue_5,
+                       exp_imp_issue]
+    for issue in expected_issues:
+      issue.assume_stale = False
+    self.assertEqual(
+        exp_issue_2, self.services.issue.GetIssue(self.cnxn, issue_2.issue_id))
+    self.assertEqual(
+        exp_issue_3, self.services.issue.GetIssue(self.cnxn, issue_3.issue_id))
+    self.assertEqual(
+        exp_issue_4, self.services.issue.GetIssue(self.cnxn, issue_4.issue_id))
+    self.assertEqual(
+        exp_issue_5, self.services.issue.GetIssue(self.cnxn, issue_5.issue_id))
+    self.assertEqual(
+        exp_imp_issue, self.services.issue.GetIssue(
+            self.cnxn, imp_issue.issue_id))
+
+  def testModifyIssues_Noop(self):
+    pass
+
+  def testModifyIssues_Empty(self):
+    pass
 
   def testDeleteIssue(self):
     """We can mark and unmark an issue as deleted."""
