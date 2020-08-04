@@ -8,6 +8,7 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
+import copy
 import logging
 import sys
 import unittest
@@ -44,6 +45,18 @@ from testing import fake
 from testing import testing_helpers
 from tracker import tracker_bizobj
 from tracker import tracker_constants
+
+
+def _Issue(project_id, local_id):
+  # TODO(crbug.com/monorail/8124): Many parts of monorail's codebase
+  # assumes issue.owner_id could never be None and that issues without
+  # owners have owner_id = 0.
+  issue = tracker_pb2.Issue(owner_id=0)
+  issue.project_name = 'proj-%d' % project_id
+  issue.project_id = project_id
+  issue.local_id = local_id
+  issue.issue_id = 100000 + local_id
+  return issue
 
 
 class WorkEnvTest(unittest.TestCase):
@@ -2780,6 +2793,189 @@ class WorkEnvTest(unittest.TestCase):
     fake_pasicn.assert_called_with(
         issue.issue_id, hostport, 111, send_email=True,
         old_owner_id=0, comment_id=comment_pb.id)
+
+  @mock.patch(
+      'features.send_notifications.PrepareAndSendIssueChangeNotification')
+  @mock.patch('features.send_notifications.SendIssueBulkChangeNotification')
+  def testModifyIssues(self, fake_bulk_notify, fake_notify):
+    # An impacted issue.
+    imp_issue = _Issue(789, 11)
+    print(imp_issue.owner_id)
+    print('chicken')
+    imp_issue.owner_id = self.user_1.user_id
+    imp_issue.cc_ids = [self.user_2.user_id]
+
+    exp_imp_issue = copy.deepcopy(imp_issue)
+    imp_issue_starrer = 444
+    self.services.issue_star.SetStar(
+        self.cnxn, self.services, None, imp_issue.issue_id, imp_issue_starrer,
+        True)
+
+    # A main issue with an empty delta and impacts from issue_3 and issue_4.
+    issue_2 = _Issue(789, 2)
+    delta_1 = tracker_pb2.IssueDelta()
+    exp_issue_2 = copy.deepcopy(issue_2)
+
+    # A main issue with a shared delta.
+    issue_3 = _Issue(789, 3)
+    delta_3 = tracker_pb2.IssueDelta(
+        owner_id=self.user_1.user_id, blocked_on_add=[issue_2.issue_id])
+    exp_issue_3 = copy.deepcopy(issue_3)
+    exp_issue_3.blocked_on_iids.append(issue_2.issue_id)
+    exp_issue_2.blocking_iids.append(issue_3.issue_id)
+
+    # A main issue with a shared delta.
+    issue_4 = _Issue(789, 4)
+    exp_issue_4 = copy.deepcopy(issue_4)
+    exp_issue_4.blocked_on_iids.append(issue_2.issue_id)
+    exp_issue_2.blocking_iids.append(issue_4.issue_id)
+
+    # A main issue with a unique delta.
+    issue_5 = _Issue(789, 5)
+    exp_issue_5 = copy.deepcopy(issue_5)
+    delta_5 = tracker_pb2.IssueDelta(merged_into=imp_issue.issue_id)
+    exp_issue_5.merged_into = imp_issue.issue_id
+    exp_issue_5.cc_ids.extend(imp_issue.cc_ids)
+
+    self.services.issue.TestAddIssue(imp_issue)
+    self.services.issue.TestAddIssue(issue_2)
+    self.services.issue.TestAddIssue(issue_3)
+    self.services.issue.TestAddIssue(issue_4)
+    self.services.issue.TestAddIssue(issue_5)
+
+    issue_delta_pairs = [
+        (issue_2.issue_id, delta_1), (issue_3.issue_id, delta_3),
+        (issue_4.issue_id, delta_3), (issue_5.issue_id, delta_5)
+    ]
+    content = 'Je suis un ananas.'
+    self.mr.cnxn = mock.Mock()
+    self.mr.cnxn.commit = mock.Mock()
+    self.SignIn(self.user_1.user_id)
+    with self.work_env as we:
+      we.ModifyIssues(issue_delta_pairs, False, comment_content=content)
+
+    comment_5 = self.services.issue.GetCommentsForIssue(
+        self.cnxn, issue_5.issue_id)[-1]
+    self.assertEqual(
+        comment_5,
+        tracker_pb2.IssueComment(
+            project_id=issue_5.project_id,
+            content=content,
+            user_id=self.user_1.user_id,
+            issue_id=issue_5.issue_id,
+            amendments=[]))
+
+    comment_2, comment_2_imp = self.services.issue.GetCommentsForIssue(
+        self.cnxn, issue_2.issue_id)[-2:]
+    self.assertEqual(
+        comment_2,
+        tracker_pb2.IssueComment(
+            project_id=issue_2.project_id,
+            content=content,
+            user_id=self.user_1.user_id,
+            issue_id=issue_2.issue_id,
+            amendments=[]))
+    self.assertEqual(
+        comment_2_imp.project_id,
+        tracker_pb2.IssueComment(
+            project_id=issue_2.issue_id,
+            content='',
+            user_id=self.user_1.user_id,
+            issue_id=issue_2.issue_id,
+            amendments=[]))
+
+    comment_imp = self.services.issue.GetCommentsForIssue(
+        self.cnxn, imp_issue.issue_id)[-1]
+    self.assertEqual(
+        comment_imp,
+        tracker_pb2.IssueComment(
+            project_id=issue_imp.project_id,
+            content=content,
+            user_id=self.user_1.user_id,
+            issue_id=issue_imp.issue_id,
+            amendments=[]))
+
+    comment_3 = self.services.issue.GetCommentsForIssue(
+        self.cnxn, issue_3.issue_id)[-1]
+    self.assertEqual(
+        comment_3,
+        tracker_pb2.IssueComment(
+            project_id=issue_3.project_id,
+            content=content,
+            user_id=self.user_1.user_id,
+            issue_id=issue_3.issue_id,
+            amendments=[]))
+
+    comment_4 = self.services.issue.GetCommentsForIssue(
+        self.cnxn, issue_4.issue_id)[-1]
+    self.assertEqual(
+        comment_4,
+        tracker_pb2.IssueComment(
+            project_id=issue_4.project_id,
+            content=content,
+            user_id=self.user_1.user_id,
+            issue_id=issue_4.issue_id,
+            amendments=[]))
+
+    expected_notify_calls = [
+        # notified as a main issue update.
+        mock.call(
+            issue_2.issue_id,
+            hostport,
+            self.user_1.user_id,
+            old_owner_id=None,
+            comment_id=comment_2.id),
+        # notified as a main issue update.
+        mock.call(
+            issue_5.issue_id,
+            hostport,
+            self.user_1.user_id,
+            old_owner_id=None,
+            comment_id=comment_5.id),
+        # notified as an impacted issue update.
+        mock.call(
+            issue_2.issue_id,
+            hostport,
+            self.user_1.user_id,
+            old_owner_id=None,
+            comment_id=comment_2_imp.id),
+        # notified as an impacted issue update.
+        mock.call(
+            imp_issue.issue_id,
+            hostport,
+            self.user_1.user_id,
+            old_owner_id=None,
+            comment_id=comment_imp.id),
+    ]
+    fake_notify.assert_called_four_times(imp_issue, issue_2, issue_3, issue_4)
+    expected_bulk_notify_calls = [
+        mock.call(
+            [issue_3.issue_id, issue_4.issue_id], hostport, old_owner_ids,
+            content, reporter_id, delta_3_amendments, True, {})
+    ]
+    fake_bulk_notify.assert_called_twice_with(issue_1, issue_2)
+
+    # Issue_4
+    self.assertEqual(
+        [imp_issue_starrer],
+        self.services.issue_star.stars_by_item_id[issue_4.issue_id])
+
+    self.assertEqual(
+        exp_issue_2, self.services.issue.GetIssue(issue_2.issue_id))
+    self.assertEqual(
+        exp_issue_3, self.services.issue.GetIssue(issue_3.issue_id))
+    self.assertEqual(
+        exp_issue_4, self.services.issue.GetIssue(issue_4.issue_id))
+    self.assertEqual(
+        exp_issue_5, self.services.issue.GetIssue(issue_5.issue_id))
+    self.assertEqual(
+        exp_imp_issue, self.services.issue.GetIssue(imp_issue.issue_id))
+
+  def testModifyIssues_Noop(self):
+    pass
+
+  def testModifyIssues_Empty(self):
+    pass
 
   def testDeleteIssue(self):
     """We can mark and unmark an issue as deleted."""

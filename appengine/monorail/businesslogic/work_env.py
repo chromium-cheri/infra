@@ -1806,28 +1806,158 @@ class WorkEnv(object):
             reporter_id, send_email=send_email)
 
   def ModifyIssues(
-      self, issue_id_delta_pairs, is_description, comment_content=None):
-    # type: (Tuple[int, IssueDelta], Boolean, Optional[str]) -> None
+      self,
+      issue_id_delta_pairs,
+      is_description,
+      comment_content=None,
+      send_email=True):
+    # type: (Tuple[int, IssueDelta], Boolean, Optional[str], Optional[bool]) -> None
     """Modify issues by the given deltas."""
 
-    # PHASE 1: Assert requester has permission to make changes.
-    # Assert that changes are valid. Assert we do not update more than 100
+    main_issue_ids = [issue_id for issue_id, _delta in issue_id_delta_pairs]
+    issues_by_id = self.GetIssuesDict(main_issue_ids, use_cache=False)
+    issue_delta_pairs = [
+        (issues_by_id.get(issue_id), delta)
+        for (issue_id, delta) in issue_id_delta_pairs
+    ]
+
+    # PHASE 1: Assert these changes can be made.
+    self._AssertUserCanModifyIssues(
+        issue_delta_pairs, is_description, comment_content=comment_content)
+    tracker_helpers.AssertIssueChangesValid(
+        self.mc.cnxn,
+        issue_delta_pairs,
+        self.services,
+        comment_content=comment_content)
+    # TODO(crbug.com/monorail/7657): Assert we do not update more than 100
     # issues at once.
-    # Assert attachments do not exceed project quota limits.
-    # AssertUserCanModifyIssues(), AssertIssueChangesValid(),
 
     # PHASE 2: Organize data. tracker_helpers.GroupUniqueDeltaIssues()
+    (_unique_deltas, issues_for_unique_deltas
+    ) = tracker_helpers.GroupUniqueDeltaIssues(issue_delta_pairs)
 
-    # PHASE 3-4: implemented in tracker_helpers.ApplyAllIssueChanges.
+    # PHASE 3-4: Modify issues in RAM.
+    changes = tracker_helpers.ApplyAllIssueChanges(
+        self.mc.cnxn, issue_delta_pairs, self.services)
+    # TODO(crbug.com/monorail/8111): Update *_timestamp fields.
 
     # PHASE 5: Apply filter rules.
+    self._ApplyFilterRules(changes.issues_to_update_dict.values(), True)
 
-    # PHASE 6: Check and update attachments quota
-    # UpdateIssues, CreateIssueComments, combine merged_into starrers
+    # PHASE 6: Apply changes to DB: update issues, combine starrers
+    # for merged issues, create issue comments, enqueue issues for
+    # re-indexing.
+    self.services.issue.UpdateIssues(
+        self.mc.cnxn, changes.issues_to_update_dict.values())
+    comments_by_iid = {}
+    impacted_comments_by_iid = {}
+    # changes.issues_to_update includes all main issues or impacted
+    # issues with updated fields. However, it does not contain main issues
+    # where there were no field value changes, but should still have
+    # new comments with `comment_content` added. So we combine iids
+    # in issues_to_update and main_issue_ids.
+    all_involved_iids = list(
+        set(main_issue_ids + changes.issues_to_update_dict.keys()))
+    for iid in all_involved_iids:
+      issue = changes.issues_to_update_dict.get(iid, issues_by_id.get(iid))
+      logging.info(issue)
+      logging.info(all_involved_iids)
+      logging.info(iid)
+      logging.info(changes.issues_to_update_dict.keys())
+      logging.info(issues_by_id.keys())
+
+      new_starrers = changes.new_starrers_by_iid.get(iid)
+      if new_starrers:
+        self.services.issue_star.SetStarsBatch_SkipIssueUpdate(
+            self.mc.cnxn, iid, new_starrers, True, commit=False)
+
+      amendments = changes.amendments_by_iid.get(iid)
+      if amendments or comment_content:
+        comments_by_iid[iid] = self.services.issue.CreateIssueComment(
+            self.mc.cnxn,
+            issue,
+            self.mc.auth.user_id,
+            comment_content,
+            amendments=amendments,
+            is_description=is_description,
+            commit=False)
+
+      imp_amendments = changes.imp_amendments_by_iid.get(iid)
+      if imp_amendments:
+        impacted_comments_by_iid[iid] = self.services.issue.CreateIssueComment(
+            self.mc.cnxn,
+            issue,
+            self.mc.auth.user_id,
+            '',
+            amendments=imp_amendments,
+            commit=False)
+
+    self.services.issue.EnqueueIssuesForIndexing(
+        self.mc.cnxn, all_involved_iids, commit=False)
+    self.mc.cnxn.Commit()
 
     # PHASE 7: Send notifications for each group of issues from Phase 2.
+    # Fetch hostports
+    hostports_by_pid = {}
+    for iid in all_involved_iids:
+      issue = changes.issues_to_update_dict.get(iid, issues_by_id.get(iid))
+      if issue.project_id not in hostports_by_pid:
+        hostports_by_pid[issue.project_id] = framework_helpers.GetHostPort(
+            project_name=issue.project_name)
+    general_hostport = framework_helpers.GetHostPort()
+    # Send emails for main changes in issues.
+    for issues in issues_for_unique_deltas:
+      if len(issues) == 1:
+        # Send one email to involved users for the issue.
+        comment_pb = comments_by_iid.get(issues[0].issue_id)
+        # Existence of a comment_pb means there were updates to the issue or
+        # comment_content added to the issue that should trigger notifications.
+        if comment_pb:
+          old_owner_id = changes.old_owners_by_iid.get(issues[0].issue_id)
+          hostport = hostports_by_pid[issues[0].project_id]
+          send_notifications.PrepareAndSendIssueChangeNotification(
+              issue_id,
+              hostport,
+              self.mc.auth.user_id,
+              old_owner_id=old_owner_id,
+              comment_id=comment_pb.id)
 
-    # PHASE 8: Create new issue indexing task.
+      # Send one bulk email for users invovled in all updated issues.
+      else:
+        hostport = general_hostport
+        pids = list({issue.project_id for issue in issues})
+        if len(pids) == 1:
+          hostport = hostports_by_pid[pids[0]]
+        iids = [issue.issue_id for issue in issues]
+        old_owner_ids = [
+            changes.old_owners_by_iid.get(iid)
+            for iid in iids
+            if changes.old_owners_by_iid.get(iid)
+        ]
+        amendments = itertools.chain.from_iterable(
+            [changes.amendments_by_iid.get(iid, []) for iid in iids])
+        # Calling SendBulkChangeNotification does not require the comment_pb2
+        # objects. Checking for existence of amendments and comment_content is
+        # equivalent to checking for existence of new comments created for these
+        # issues.
+        if amendments or comment_content:
+          users_by_id = framework_views.MakeAllUserViews(
+              self.mc.cnxn, self.services.user, old_owner_ids,
+              tracker_bizobj.UsersInvolvedInAmendments(amendments))
+          send_notifications.SendIssueBulkChangeNotification(
+              iids, hostport, old_owner_ids, comment_content,
+              self.mc.auth.user_id, amendments, send_email, users_by_id)
+
+    # Send emails for changes to impacted issues.
+    for issue_id, comment_pb in impacted_comments_by_iid.items():
+      issue = changes.issues_to_update_dict[issue_id]
+      hostport = hostports_by_pid[issue.project_id]
+      # We do not need to track old owners because the only owner change
+      # that could have happened for impacted issues' changes is a change from
+      # no owner to a derived owner.
+      send_notifications.PrepareAndSendIssueChangeNotification(
+          issue_id, hostport, self.mc.auth.user_id, comment_id=comment_pb.id)
+
 
   def DeleteIssue(self, issue, delete):
     """Mark or unmark the given issue as deleted."""
