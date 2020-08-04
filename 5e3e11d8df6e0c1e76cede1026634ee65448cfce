@@ -113,6 +113,30 @@
     },
     {
       "key": {
+        "uuid": "40df26b8_5601f5fb",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-04T18:57:22Z",
+      "side": 1,
+      "message": "\u003e If describe step fails, that can mean it\u0027s a brand new version and we need to do the checkout anyway. L244, I added this check to determine if describe was a failure or not. Irrespective, we are doing the checkout now. However, once we enable source cache for all methods, we can remodel this as we won\u0027t be doing a checkout from external source if artifact is found internally.\n\nah! I think what you really want is:\n\n```\ntry:\n  source_cache \u003d api.cipd.describe(...)\nexcept api.step.StepFailure:  # pragma: no cover\n  api.step.active_result.presentation.status \u003d api.step.SUCCESS\nelse:\n  # source_cache is guaranteed to present this time.\n  tags \u003d getattr(source_cache, \u0027tags\u0027)\n  # rest of verification logic\n\n_do_checkout(...)\n```\n\nThe current way contains a bug that if `cipd describe` is raising an Error (say AssertionError which is not a subclass of StepFailure). The `source_cache` variable is not bounded which means once the interpret tries to execute line `if source_cache:`. It will error out with  name \u0027source_cache\u0027 is not defined.",
+      "parentUuid": "4aef0256_81e34666",
+      "range": {
+        "startLine": 243,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 10
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0c5cbbe_c38852b3",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 8
