@@ -16,6 +16,138 @@
       "revId": "d35c205e90f55b9c46d3afa821c602a19647b65b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c201787_09b6f20c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-05T17:23:04Z",
+      "side": 1,
+      "message": "Looking good!",
+      "revId": "d35c205e90f55b9c46d3afa821c602a19647b65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5dcf7d0e_7cc3c282",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2848,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-05T17:23:04Z",
+      "side": 1,
+      "message": "is there a reason to use [ rather than ( here?\n\nI\u0027m not super familiar with the nuances of how these are different in this case.",
+      "range": {
+        "startLine": 2848,
+        "startChar": 4,
+        "endLine": 2848,
+        "endChar": 5
+      },
+      "revId": "d35c205e90f55b9c46d3afa821c602a19647b65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63b59218_fdcb2f52",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-05T17:23:04Z",
+      "side": 1,
+      "message": "I think this can be a set?",
+      "range": {
+        "startLine": 1816,
+        "startChar": 4,
+        "endLine": 1816,
+        "endChar": 18
+      },
+      "revId": "d35c205e90f55b9c46d3afa821c602a19647b65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fe4a174_6b55e4be",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-05T17:23:04Z",
+      "side": 1,
+      "message": "is there a reason we need .values() here?",
+      "range": {
+        "startLine": 1848,
+        "startChar": 37,
+        "endLine": 1848,
+        "endChar": 45
+      },
+      "revId": "d35c205e90f55b9c46d3afa821c602a19647b65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a44fc99_ca8a2f00",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1858,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-05T17:23:04Z",
+      "side": 1,
+      "message": "I think this can also be a set?",
+      "range": {
+        "startLine": 1858,
+        "startChar": 24,
+        "endLine": 1858,
+        "endChar": 29
+      },
+      "revId": "d35c205e90f55b9c46d3afa821c602a19647b65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78e2f3d8_c4884679",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-05T17:23:04Z",
+      "side": 1,
+      "message": "I just realized you were probably sorting so that we could test? If so then we should now be able to just use a set in both places.\n\nOr is there some other reason this needs to be sorted?",
+      "range": {
+        "startLine": 1883,
+        "startChar": 23,
+        "endLine": 1883,
+        "endChar": 31
+      },
+      "revId": "d35c205e90f55b9c46d3afa821c602a19647b65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
