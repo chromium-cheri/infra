@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c25193c4_d0b27184",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-05T08:23:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8794a465_fdf7ee33",
+      "revId": "94992e839475a6e3aa806435e18d1a9ec2cda0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27f9d63a_c5b7f9f9",
         "filename": "go/src/infra/unifiedfleet/app/model/inventory/vm.go",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "94992e839475a6e3aa806435e18d1a9ec2cda0e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b2fad0d_82d38507",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/vm.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-05T08:23:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27f9d63a_c5b7f9f9",
+      "revId": "94992e839475a6e3aa806435e18d1a9ec2cda0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "63be1410_e84431b4",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/vm.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-05T08:23:06Z",
+      "side": 1,
+      "message": "we probably want to index machine later as the location may be changed by machine.\n\nFor more detailed vm filter, probably we can first filter machine by these locations, then filter VM by machine.",
+      "parentUuid": "f156093b_274a5954",
+      "revId": "94992e839475a6e3aa806435e18d1a9ec2cda0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ba8dcb8_fed1b000",
         "filename": "go/src/infra/unifiedfleet/app/model/inventory/vm.go",
         "patchSetId": 7
@@ -67,6 +121,24 @@
       "revId": "94992e839475a6e3aa806435e18d1a9ec2cda0e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e15ee562_9ecbec35",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/vm.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-05T08:23:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ba8dcb8_fed1b000",
+      "revId": "94992e839475a6e3aa806435e18d1a9ec2cda0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
