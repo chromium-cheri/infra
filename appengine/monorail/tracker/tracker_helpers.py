@@ -1384,6 +1384,10 @@ def _AssertNoConflictingDeltas(issue_delta_pairs, refs_dict, err_agg):
     # Get intersection of iids that are in `blocking_remove` and
     # the tracked `blocking_add`.
     conflict_iids = set(delta.blocking_remove) & set(added_iids)
+    logging.info(delta.blocking_remove)
+    logging.info(added_iids)
+    logging.info(conflict_iids)
+    logging.info(issue.issue_id)
 
     # Get iids of `blocked_on_remove` that conflict with the
     # tracked `blocking_add`.
