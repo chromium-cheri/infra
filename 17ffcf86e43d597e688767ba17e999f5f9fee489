@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1a70935a_c62b0c91",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/drac/add_drac.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-05T18:44:43Z",
+      "side": 1,
+      "message": "tags can be used to assign any non-important values to a resource. Just like we have tagging for bugs,user can tag resources. Egs for tags : \u0027audit\u0027, \u0027replace in Q2\u0027.. etc]",
+      "parentUuid": "88e2b709_42d4609b",
+      "range": {
+        "startLine": 44,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 34
+      },
+      "revId": "17ffcf86e43d597e688767ba17e999f5f9fee489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "addb8a07_33bc217b",
         "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-08-05T08:37:34Z",
       "side": 1,
       "message": "here keep all oldtags?",
+      "range": {
+        "startLine": 184,
+        "startChar": 5,
+        "endLine": 193,
+        "endChar": 27
+      },
+      "revId": "17ffcf86e43d597e688767ba17e999f5f9fee489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "410ad7b0_16a9e7d1",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-05T18:44:43Z",
+      "side": 1,
+      "message": "With field mask, we can only clear or append the values for a slice. We cannot delete individual elements in a slice.\n\nshivas update-drac XXX -tags - \u003d\u003e [this will clear all the tags and set it to nil]\nshivas update-drac XXX -tags testdrac,unstable \u003d\u003e [  this will append these values to already existing tags slice]",
+      "parentUuid": "addb8a07_33bc217b",
       "range": {
         "startLine": 184,
         "startChar": 5,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "977f67a5_9573e2a1",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-05T18:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfbaf616_b63edc7d",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 4
+      },
+      "revId": "17ffcf86e43d597e688767ba17e999f5f9fee489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18de1513_8b0ba3b8",
         "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "17ffcf86e43d597e688767ba17e999f5f9fee489",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2897c65f_a1f6fea9",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-05T18:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18de1513_8b0ba3b8",
+      "range": {
+        "startLine": 434,
+        "startChar": 2,
+        "endLine": 450,
+        "endChar": 3
+      },
+      "revId": "17ffcf86e43d597e688767ba17e999f5f9fee489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "45fac405_69457c56",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-05T18:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f18658e_eeb01260",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 61
+      },
+      "revId": "17ffcf86e43d597e688767ba17e999f5f9fee489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54246d58_323e5bf8",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
         "patchSetId": 3
@@ -137,6 +257,30 @@
       "revId": "17ffcf86e43d597e688767ba17e999f5f9fee489",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a850de27_98249d86",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-05T18:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54246d58_323e5bf8",
+      "range": {
+        "startLine": 317,
+        "startChar": 5,
+        "endLine": 317,
+        "endChar": 23
+      },
+      "revId": "17ffcf86e43d597e688767ba17e999f5f9fee489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
