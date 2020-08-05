@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ac77329_2fd22e7f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/test_task_set.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-08-05T20:03:27Z",
+      "side": 1,
+      "message": "Does this mean LIFE_CYCLE_COMPLETED applies to tests that didn\u0027t run? I don\u0027t think that was true before. It might force us to change how we parse task state in these two places: http://shortn/_qWa1BwutXH, http://shortn/_wki7yzQ1YK",
+      "range": {
+        "startLine": 87,
+        "startChar": 23,
+        "endLine": 87,
+        "endChar": 53
+      },
+      "revId": "5c88a64595fed629ebc87657c7b0034c76fab215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
