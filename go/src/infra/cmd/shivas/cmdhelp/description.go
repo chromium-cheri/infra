@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"infra/cmd/shivas/utils"
+	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 var (
@@ -1041,7 +1042,7 @@ Operation will be faster as only primary keys/ids will be retrieved from the ser
 'tag=iphone & man=Apple` + FilterCondition
 
 	// StateHelp help text for filter '-state'
-	StateHelp string = "the state to assign this entity to. Valid state strings: [" + strings.Join(utils.ValidStateStr(), ", ") + "]"
+	StateHelp string = "the state to assign this entity to. Valid state strings: [" + strings.Join(ufsUtil.ValidStateStr(), ", ") + "]"
 
 	//ClearFieldHelpText hep text to clear field using field mask in update cmds
 	ClearFieldHelpText string = "To clear this field and set it to empty, assign '" + utils.ClearFieldValue + "'"
