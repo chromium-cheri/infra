@@ -6,7 +6,6 @@ package configuration
 
 import (
 	"fmt"
-	"strings"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
@@ -111,7 +110,7 @@ func (c *addChromePlatform) innerRun(a subcommands.Application, args []string, e
 func (c *addChromePlatform) parseArgs(chromePlatform *ufspb.ChromePlatform) {
 	chromePlatform.Name = c.name
 	chromePlatform.Manufacturer = c.manufacturer
-	chromePlatform.Tags = strings.Split(strings.Replace(c.tags, " ", "", -1), ",")
+	chromePlatform.Tags = utils.GetStringSlice(c.tags)
 	chromePlatform.Description = c.description
 }
 

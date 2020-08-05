@@ -6,7 +6,6 @@ package configuration
 
 import (
 	"fmt"
-	"strings"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
@@ -128,7 +127,7 @@ func (c *updateChromePlatform) parseArgs(chromePlatform *ufspb.ChromePlatform) {
 	if c.tags == utils.ClearFieldValue {
 		chromePlatform.Tags = nil
 	} else {
-		chromePlatform.Tags = strings.Split(strings.Replace(c.tags, " ", "", -1), ",")
+		chromePlatform.Tags = utils.GetStringSlice(c.tags)
 	}
 }
 
