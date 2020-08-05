@@ -16,6 +16,23 @@
       "revId": "3cab30eed24dde64346a796d30e22b474f8fd8c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "219a4159_3ad06d76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-08-05T20:56:17Z",
+      "side": 1,
+      "message": "LGTM, but I\u0027ll confess it will be the first GAEv2 app that fetches configs from LUCI Config using this code. It should work, but there may be bugs. Feel free to ping me if you see something weird.",
+      "revId": "3cab30eed24dde64346a796d30e22b474f8fd8c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

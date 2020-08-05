@@ -51,6 +51,24 @@
       "revId": "ea32ac1e4edc83b14e513e233f3d9f09b15a6807",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff7caecb_eef8b5a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-08-05T20:56:17Z",
+      "side": 1,
+      "message": "The latter is preferred if you need different values for different GAE app IDs and/or want to populate values elsewhere (e.g. https://chrome-internal.googlesource.com/infradata/gae/+/refs/heads/master/apps/commit-queue/prod/app.star). We have only one functional LUCI Config service (luci-config.appspot.com), and cr-rev isn\u0027t using infradata/gae auto-deployment, so it\u0027s probably fine to hardcode the configuration in app.yaml.",
+      "parentUuid": "39d7d77c_339772fc",
+      "revId": "ea32ac1e4edc83b14e513e233f3d9f09b15a6807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
