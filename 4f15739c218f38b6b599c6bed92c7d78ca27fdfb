@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "1b3cf591_87ec89da",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-05T19:38:21Z",
+      "side": 1,
+      "message": "I don\u0027t know how or if it would make things easier, but just in case:\nI don\u0027t see a need for people to be able to batch update ApprovalValues across projects.\nI only see a need to batch update ApprovalValues that may belong to different issues.\n\nSo if it makes implementation easier somehow, we could enforce that all approvals of a ModifyIssueApprovalValues belong to the same project.",
+      "revId": "4f15739c218f38b6b599c6bed92c7d78ca27fdfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f03c3174_2cddb208",
         "filename": "appengine/monorail/api/v3/converters.py",
         "patchSetId": 1
@@ -41,6 +58,76 @@
         "startChar": 15,
         "endLine": 428,
         "endChar": 23
+      },
+      "revId": "4f15739c218f38b6b599c6bed92c7d78ca27fdfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57c51a17_6d23a30b",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-05T19:38:21Z",
+      "side": 1,
+      "message": "I\u0027m leaning towards checking this in work_env, assuming there\u0027s nothing here that requires knowing the parent issue.",
+      "parentUuid": "f03c3174_2cddb208",
+      "range": {
+        "startLine": 428,
+        "startChar": 15,
+        "endLine": 428,
+        "endChar": 23
+      },
+      "revId": "4f15739c218f38b6b599c6bed92c7d78ca27fdfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e03ddde_2595d518",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-05T19:38:21Z",
+      "side": 1,
+      "message": "I think no autocreate\n\nSince only Approvers can do things like add/remove approvers and set the status\u003dAPPROVED\nuser a may try to remove all existing approvers [a, b] and add another approver [c].\n\nbut if they mis-type `c` and we auto-create `c` instead of raising error, this would cause the ApprovalValue to be editable by no one but site admins.",
+      "range": {
+        "startLine": 439,
+        "startChar": 49,
+        "endLine": 439,
+        "endChar": 62
+      },
+      "revId": "4f15739c218f38b6b599c6bed92c7d78ca27fdfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e12094ea_451f8448",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-05T19:38:21Z",
+      "side": 1,
+      "message": "leaning towards ignoring here\nIIUC, either way, we\u0027re not going to raise any exceptions? and not skipping here means we may have to fetch more configs than necessary to ingest here, only to have it ignored later in we?",
+      "range": {
+        "startLine": 457,
+        "startChar": 22,
+        "endLine": 458,
+        "endChar": 28
       },
       "revId": "4f15739c218f38b6b599c6bed92c7d78ca27fdfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
