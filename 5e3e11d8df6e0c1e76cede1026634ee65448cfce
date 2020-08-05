@@ -137,6 +137,30 @@
     },
     {
       "key": {
+        "uuid": "7f40f032_63573de6",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-05T20:51:48Z",
+      "side": 1,
+      "message": "You\u0027re right. I don\u0027t know how often that will be the case? Since this will be an alert mechanism, we do have that fault tolerance? Do you want me to add this example in the docstring?",
+      "parentUuid": "52b49583_297a680f",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c26df2d_f9717452",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 8
