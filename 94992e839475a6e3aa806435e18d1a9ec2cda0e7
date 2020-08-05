@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8794a465_fdf7ee33",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-05T06:27:20Z",
+      "side": 1,
+      "message": "Can you add this as well ?\n    // tags user can attach for easy querying/searching\n    repeated string tags \u003d 10;",
+      "revId": "94992e839475a6e3aa806435e18d1a9ec2cda0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27f9d63a_c5b7f9f9",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/vm.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-05T06:27:20Z",
+      "side": 1,
+      "message": "Can you add \tTags         []string `gae:\"tags\"` ?",
+      "revId": "94992e839475a6e3aa806435e18d1a9ec2cda0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f156093b_274a5954",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/vm.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-05T06:27:20Z",
+      "side": 1,
+      "message": "Do we need to index rack? In the future do we need to index building and room ?",
+      "revId": "94992e839475a6e3aa806435e18d1a9ec2cda0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ba8dcb8_fed1b000",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/vm.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-05T06:27:20Z",
+      "side": 1,
+      "message": "case util.TagFilterName:\n\t\tfield \u003d \"tags\"",
+      "revId": "94992e839475a6e3aa806435e18d1a9ec2cda0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
