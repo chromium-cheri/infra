@@ -16,6 +16,24 @@
       "revId": "06f53642803e4557095947c5ae5b27f491b54a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd03d0b5_457bd827",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/responseaccumulator/invocation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-08-05T22:11:39Z",
+      "side": 1,
+      "message": "can\u0027t think of anything better here.. is your main reason against it that it\u0027s too verbose? Personally I prefer extra words whenever they help readability, which this seems to do.",
+      "parentUuid": "c7f9f190_23cdbdcc",
+      "revId": "06f53642803e4557095947c5ae5b27f491b54a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
