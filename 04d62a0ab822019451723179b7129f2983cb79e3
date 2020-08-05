@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e61d2d31_e6dd79fc",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-05T22:04:34Z",
+      "side": 1,
+      "message": "why not have this be a @property on spec like\n\n   spec.source_cache_package\n\n? Then this would be consistent everywhere `spec` is used and the string math is internalized to the ResolvedSpec.",
+      "range": {
+        "startLine": 214,
+        "startChar": 17,
+        "endLine": 214,
+        "endChar": 21
+      },
+      "revId": "04d62a0ab822019451723179b7129f2983cb79e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
