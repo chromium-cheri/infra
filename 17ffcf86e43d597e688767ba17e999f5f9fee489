@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "addb8a07_33bc217b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-05T08:37:34Z",
+      "side": 1,
+      "message": "here keep all oldtags?",
+      "range": {
+        "startLine": 184,
+        "startChar": 5,
+        "endLine": 193,
+        "endChar": 27
+      },
+      "revId": "17ffcf86e43d597e688767ba17e999f5f9fee489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfbaf616_b63edc7d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-05T08:37:34Z",
+      "side": 1,
+      "message": "feel this should be a helper function as it\u0027s pretty long.\n\nSame for other similar functions.",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 4
+      },
+      "revId": "17ffcf86e43d597e688767ba17e999f5f9fee489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18de1513_8b0ba3b8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-05T08:37:34Z",
+      "side": 1,
+      "message": "seems a drac-specific helper function\n\nsame for other similar functions",
+      "range": {
+        "startLine": 434,
+        "startChar": 2,
+        "endLine": 450,
+        "endChar": 3
+      },
+      "revId": "17ffcf86e43d597e688767ba17e999f5f9fee489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f18658e_eeb01260",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-05T08:37:34Z",
+      "side": 1,
+      "message": "add comment \"can be used in transaction\"",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 61
+      },
+      "revId": "17ffcf86e43d597e688767ba17e999f5f9fee489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54246d58_323e5bf8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-05T08:37:34Z",
+      "side": 1,
+      "message": "these 3 functions can be merged?\n\nfunc updateRackIndexing(ctx context.Context, machineName, locMap map[string]string) error {\n\nfor k, v :\u003d locMap {\n    switch k {\n    case \"rack\":\n         for _, machinelse :\u003d range machinelses {\n             machinelse.Rack \u003d v\n         }\n          for _, nic :\u003d range nics {\n             nic.Rack \u003d v\n         }\n    case \"lab\":\n          for ...\n    }\n}\n}",
+      "range": {
+        "startLine": 317,
+        "startChar": 5,
+        "endLine": 317,
+        "endChar": 23
+      },
+      "revId": "17ffcf86e43d597e688767ba17e999f5f9fee489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
