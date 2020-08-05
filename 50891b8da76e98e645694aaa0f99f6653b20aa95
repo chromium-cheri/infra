@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27cd7fa7_6c70cc30",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/update-with-omaha.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-05T08:56:45Z",
+      "side": 1,
+      "message": "not sure I understand what this file tries to do.\n\nassume oldCrosSV has a new board+model field now added by someone.\n\nnewCrosSV are only board-specific now. So it will never go to #249, boardMatch is the omaha version.\n\ncase 1: boardMatch is newer than manual input, it takes over people\u0027s manual setting. But seems wrong because the model may not even enter beta.\n\ncase 2: there\u0027s no boardMatch as it\u0027s pretty new. this function will return nil and manual settings are also lost.\n\ncase 3: boardMatch is older than manual input, this function return nil. manual settings are also lost.\n\n\nThe right approach should be also looking at each board\u0027s metadata.json file to see which models are included in this board. Set these models+board\u0027s cros version as the omaha version. Keep other entries that\u0027re not covered by omaha.",
+      "revId": "50891b8da76e98e645694aaa0f99f6653b20aa95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "885c1c67_330e0bc6",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/update-with-omaha.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-05T08:56:45Z",
+      "side": 1,
+      "message": "convert it to map can save some time?",
+      "range": {
+        "startLine": 325,
+        "startChar": 26,
+        "endLine": 325,
+        "endChar": 35
+      },
+      "revId": "50891b8da76e98e645694aaa0f99f6653b20aa95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
