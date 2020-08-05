@@ -22,6 +22,30 @@
       "revId": "5c88a64595fed629ebc87657c7b0034c76fab215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f64eb7b2_8b4480d3",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/test_task_set.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-05T21:10:48Z",
+      "side": 1,
+      "message": "Done.\n\nBehaviour was unchanged, even though the lifecycle returned here was incorrect.\n\nFirst, we have a unittest to protect us: http://shortn/_iBJd5vP4WX\n\nThe reason this didn\u0027t break the result is because of \nhttps://chromium-review.googlesource.com/c/infra/infra/+/2339783/1/go/src/infra/cmd/cros_test_platform/internal/execution/test_task_set.go#40",
+      "parentUuid": "1ac77329_2fd22e7f",
+      "range": {
+        "startLine": 87,
+        "startChar": 23,
+        "endLine": 87,
+        "endChar": 53
+      },
+      "revId": "5c88a64595fed629ebc87657c7b0034c76fab215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
