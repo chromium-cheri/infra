@@ -152,7 +152,7 @@ func TestUpdateMachine(t *testing.T) {
 			machine := &ufspb.Machine{
 				Name: "machine-10",
 			}
-			_, err := UpdateMachine(ctx, machine)
+			_, err := UpdateMachine(ctx, machine, nil)
 			So(err.Error(), ShouldContainSubstring, "There is no Machine with MachineID machine-10 in the system.")
 		})
 
@@ -170,7 +170,7 @@ func TestUpdateMachine(t *testing.T) {
 					},
 				},
 			}
-			_, err = UpdateMachine(ctx, machine)
+			_, err = UpdateMachine(ctx, machine, nil)
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "Cannot update machine machine-1")
 		})
@@ -195,7 +195,7 @@ func TestUpdateMachine(t *testing.T) {
 					},
 				},
 			}
-			resp, err := UpdateMachine(ctx, machine)
+			resp, err := UpdateMachine(ctx, machine, nil)
 			So(err, ShouldBeNil)
 			So(resp, ShouldResembleProto, machine)
 		})
