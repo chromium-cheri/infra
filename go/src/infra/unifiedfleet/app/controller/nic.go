@@ -238,7 +238,6 @@ func ListNics(ctx context.Context, pageSize int32, pageToken, filter string, key
 func DeleteNic(ctx context.Context, id string) error {
 	changes := LogNicChanges(&ufspb.Nic{Name: id}, nil)
 	f := func(ctx context.Context) error {
-		// 1. Delete the nic
 		if err := registration.DeleteNic(ctx, id); err != nil {
 			return errors.Annotate(err, "Unable to delete nic %s", id).Err()
 		}
