@@ -20,6 +20,7 @@ func main() {
 	mw := router.MiddlewareChain{}
 
 	server.Main(nil, []module.Module{}, func(srv *server.Server) error {
+		// TODO(https://crbug.com/1109358): Consume pubsub
 		srv.Routes.GET("/_ah/start", mw, handleStartup)
 		return nil
 	})
