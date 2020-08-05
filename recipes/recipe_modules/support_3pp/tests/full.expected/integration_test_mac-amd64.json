@@ -661,6 +661,13 @@
     ]
   },
   {
+    "cmd": [],
+    "name": "building bottom_dep.fetch sources.upload source to cipd",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
     "cmd": [
       "vpython",
       "-u",
@@ -1195,6 +1202,13 @@
     ]
   },
   {
+    "cmd": [],
+    "name": "building deep_dep.fetch sources.upload source to cipd",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
     "cmd": [
       "cipd",
       "pkg-build",
@@ -1498,6 +1512,13 @@
     ]
   },
   {
+    "cmd": [],
+    "name": "building fetch_and_package.fetch sources.upload source to cipd",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
     "cmd": [
       "cipd",
       "pkg-build",
@@ -1792,6 +1813,13 @@
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "building posix_tool.fetch sources.upload source to cipd",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
     ]
   },
   {
@@ -2479,6 +2507,13 @@
       "_3PP_VERSION": "2.0.0"
     },
     "name": "building windows_experiment.fetch sources.fetch.py checkout [START_DIR]/3pp/wd/windows_experiment/mac-amd64/2.0.0/checkout",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "building windows_experiment.fetch sources.upload source to cipd",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@"
     ]
@@ -3185,7 +3220,7 @@
       "git",
       "fetch",
       "origin",
-      "refs/tags/v1.5.0-rc1",
+      "master",
       "--progress"
     ],
     "cwd": "[START_DIR]/3pp/wd/tool/mac-amd64/1.5.0-rc1/checkout/src/go.repo/tool",
@@ -3331,6 +3366,78 @@
     "name": "building tool.fetch sources.submodule update",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "building tool.fetch sources.upload source to cipd",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "describe",
+      "3pp/sources/git/https://go.repo/tool",
+      "-version",
+      "version:1.5.0-rc1",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "1.5.0-rc1"
+    },
+    "name": "building tool.fetch sources.upload source to cipd.cipd describe 3pp/sources/git/https://go.repo/tool",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@3@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-register",
+      "[START_DIR]/3pp/wd/tool/mac-amd64/1.5.0-rc1/checkout/src/go.repo/tool",
+      "-tag",
+      "version:1.5.0-rc1",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PATCH_VERSION": "chops.1",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "1.5.0-rc1"
+    },
+    "name": "building tool.fetch sources.upload source to cipd.register 3pp/sources/git/https://go.repo/tool",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@3@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"3pp/sources/git/https://go.repo/tool\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@",
+      "@@@STEP_LINK@3pp/sources/git/https://go.repo/tool@https://chrome-infra-packages.appspot.com/p/3pp/sources/git/https://go.repo/tool/+/40-chars-fake-of-the-package-instance_id@@@"
     ]
   },
   {
@@ -4247,6 +4354,13 @@
     ]
   },
   {
+    "cmd": [],
+    "name": "building dep.fetch sources.upload source to cipd",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
     "cmd": [
       "vpython",
       "-u",
@@ -4892,6 +5006,13 @@
       "_3PP_VERSION": "2.0.0"
     },
     "name": "building pkg.fetch sources.fetch.py checkout [START_DIR]/3pp/wd/pkg/mac-amd64/2.0.0/checkout",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "building pkg.fetch sources.upload source to cipd",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@"
     ]
