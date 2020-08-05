@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "88e2b709_42d4609b",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/drac/add_drac.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-05T08:38:27Z",
+      "side": 1,
+      "message": "split all tags-related changes to a separate CL with informative commit msg? not very clear to me why we need tags.",
+      "range": {
+        "startLine": 44,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 34
+      },
+      "revId": "17ffcf86e43d597e688767ba17e999f5f9fee489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "addb8a07_33bc217b",
         "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
         "patchSetId": 3
