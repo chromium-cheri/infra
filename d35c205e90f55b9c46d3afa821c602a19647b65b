@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "01899c6e_12e05b64",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2848,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-05T19:11:40Z",
+      "side": 1,
+      "message": "i only chose [] because comments_by_iid returns a list, but both work and i think \u0027()\u0027 is more widely used so switched to \u0027()\u0027",
+      "parentUuid": "5dcf7d0e_7cc3c282",
+      "range": {
+        "startLine": 2848,
+        "startChar": 4,
+        "endLine": 2848,
+        "endChar": 5
+      },
+      "revId": "d35c205e90f55b9c46d3afa821c602a19647b65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63b59218_fdcb2f52",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 4
@@ -70,6 +94,30 @@
       "writtenOn": "2020-08-05T17:23:04Z",
       "side": 1,
       "message": "I think this can be a set?",
+      "range": {
+        "startLine": 1816,
+        "startChar": 4,
+        "endLine": 1816,
+        "endChar": 18
+      },
+      "revId": "d35c205e90f55b9c46d3afa821c602a19647b65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eab69689_60930dd6",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-05T19:11:40Z",
+      "side": 1,
+      "message": "Changing to set, \nwill resolve when a CL is sent for \nchangin Sequence[int] -\u003e Collection[int]\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/services/issue_svc.py;l\u003d831?q\u003dGetIssuesDict\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nEnqueueIssuesForIndexing type needs to be updated too.",
+      "parentUuid": "63b59218_fdcb2f52",
       "range": {
         "startLine": 1816,
         "startChar": 4,
@@ -105,6 +153,30 @@
     },
     {
       "key": {
+        "uuid": "87dee6d6_2f3b21dd",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-05T19:11:40Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "7fe4a174_6b55e4be",
+      "range": {
+        "startLine": 1848,
+        "startChar": 37,
+        "endLine": 1848,
+        "endChar": 45
+      },
+      "revId": "d35c205e90f55b9c46d3afa821c602a19647b65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a44fc99_ca8a2f00",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 4
@@ -128,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "1de8d8ae_de12a604",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1858,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-05T19:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a44fc99_ca8a2f00",
+      "range": {
+        "startLine": 1858,
+        "startChar": 24,
+        "endLine": 1858,
+        "endChar": 29
+      },
+      "revId": "d35c205e90f55b9c46d3afa821c602a19647b65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78e2f3d8_c4884679",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 4
@@ -148,6 +244,30 @@
       "revId": "d35c205e90f55b9c46d3afa821c602a19647b65b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e41f3db_f123664f",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-05T19:11:40Z",
+      "side": 1,
+      "message": "sorting was only for testing, changed both to sets",
+      "parentUuid": "78e2f3d8_c4884679",
+      "range": {
+        "startLine": 1883,
+        "startChar": 23,
+        "endLine": 1883,
+        "endChar": 31
+      },
+      "revId": "d35c205e90f55b9c46d3afa821c602a19647b65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
