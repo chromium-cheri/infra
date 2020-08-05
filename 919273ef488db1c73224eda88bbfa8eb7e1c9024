@@ -317,6 +317,30 @@
     },
     {
       "key": {
+        "uuid": "2fd6bcf2_ace81f11",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2895,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-05T07:36:01Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/2337814",
+      "parentUuid": "dc5252ce_aef491c1",
+      "range": {
+        "startLine": 2895,
+        "startChar": 17,
+        "endLine": 2895,
+        "endChar": 23
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e871af5_334be412",
         "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
         "patchSetId": 2
@@ -479,6 +503,30 @@
       "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b11c47a7_dfd9a8ea",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2925,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-05T07:36:01Z",
+      "side": 1,
+      "message": "oh you\u0027re right\nthank you for catching\nadded to the iff\n```if (amendments or comment_content) and iid in main_issue_ids:```\nand updated tests to check all comments more closely",
+      "parentUuid": "bdbe6dcf_a342a28b",
+      "range": {
+        "startLine": 2925,
+        "startChar": 0,
+        "endLine": 2925,
+        "endChar": 77
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
