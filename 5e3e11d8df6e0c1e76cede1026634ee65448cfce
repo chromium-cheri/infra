@@ -161,6 +161,30 @@
     },
     {
       "key": {
+        "uuid": "fc0d1e3a_36b81e05",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-05T21:12:06Z",
+      "side": 1,
+      "message": "I think just having a NOTE here (perhaps in the docstring) to say that this _could_ happen, but we don\u0027t handle it. Just for future code spelunkers when it does actually happen :p",
+      "parentUuid": "7f40f032_63573de6",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c26df2d_f9717452",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 8
