@@ -16,6 +16,40 @@
       "revId": "aedf437ef59ee34972fc870b57c244fcf15afba6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c22efb42_cc1b9c5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-05T21:59:56Z",
+      "side": 1,
+      "message": "Great!",
+      "revId": "aedf437ef59ee34972fc870b57c244fcf15afba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fe0bb8c_3d047666",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1888,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-05T21:59:56Z",
+      "side": 1,
+      "message": "Might be worth a comment that if there are no issues_to_reindex, then there were no changes from any of the deltas to Commit.\nI think this wouldn\u0027t be obvious to someone new to the code.",
+      "revId": "aedf437ef59ee34972fc870b57c244fcf15afba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
