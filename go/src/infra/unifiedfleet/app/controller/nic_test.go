@@ -177,7 +177,7 @@ func TestUpdateNic(t *testing.T) {
 			nic := &ufspb.Nic{
 				Name: "nic-1",
 			}
-			resp, err := UpdateNic(ctx, nic, "machine-1")
+			resp, err := UpdateNic(ctx, nic, "machine-1", nil)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "There is no Nic with NicID nic-1 in the system")
@@ -200,7 +200,7 @@ func TestUpdateNic(t *testing.T) {
 					Switch: "switch-1",
 				},
 			}
-			resp, err := UpdateNic(ctx, nic2, "machine-1")
+			resp, err := UpdateNic(ctx, nic2, "machine-1", nil)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "There is no Switch with SwitchID switch-1")
@@ -242,7 +242,7 @@ func TestUpdateNic(t *testing.T) {
 			nic = &ufspb.Nic{
 				Name: "nic-3",
 			}
-			resp, err := UpdateNic(ctx, nic, "machine-4")
+			resp, err := UpdateNic(ctx, nic, "machine-4", nil)
 			So(err, ShouldBeNil)
 			So(resp, ShouldNotBeNil)
 			So(resp, ShouldResembleProto, nic)
@@ -298,7 +298,7 @@ func TestUpdateNic(t *testing.T) {
 				Name:       "nic-5",
 				MacAddress: "ab:cd:ef",
 			}
-			resp, err := UpdateNic(ctx, nic, "machine-5")
+			resp, err := UpdateNic(ctx, nic, "machine-5", nil)
 			So(err, ShouldBeNil)
 			So(resp, ShouldNotBeNil)
 			So(resp, ShouldResembleProto, nic)
@@ -326,7 +326,7 @@ func TestUpdateNic(t *testing.T) {
 			nic = &ufspb.Nic{
 				Name: "nic-6",
 			}
-			resp, err := UpdateNic(ctx, nic, "machine-6")
+			resp, err := UpdateNic(ctx, nic, "machine-6", nil)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "There is no Machine with MachineID machine-6 in the system.")

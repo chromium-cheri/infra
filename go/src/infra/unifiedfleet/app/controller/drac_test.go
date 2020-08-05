@@ -181,7 +181,7 @@ func TestUpdateDrac(t *testing.T) {
 			drac := &ufspb.Drac{
 				Name: "drac-1",
 			}
-			resp, err := UpdateDrac(ctx, drac, "machine-1")
+			resp, err := UpdateDrac(ctx, drac, "machine-1", nil)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "There is no Drac with DracID drac-1 in the system.")
@@ -204,7 +204,7 @@ func TestUpdateDrac(t *testing.T) {
 					Switch: "switch-1",
 				},
 			}
-			resp, err := UpdateDrac(ctx, drac2, "machine-1")
+			resp, err := UpdateDrac(ctx, drac2, "machine-1", nil)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "There is no Switch with SwitchID switch-1")
@@ -248,7 +248,7 @@ func TestUpdateDrac(t *testing.T) {
 			})
 			So(err, ShouldBeNil)
 
-			resp, err := UpdateDrac(ctx, drac, "machine-4")
+			resp, err := UpdateDrac(ctx, drac, "machine-4", nil)
 			So(err, ShouldBeNil)
 			So(resp, ShouldNotBeNil)
 			So(resp, ShouldResembleProto, drac)
@@ -314,7 +314,7 @@ func TestUpdateDrac(t *testing.T) {
 				Name:       "drac-5",
 				MacAddress: "ab:cd:ef",
 			}
-			resp, err := UpdateDrac(ctx, drac, "machine-5")
+			resp, err := UpdateDrac(ctx, drac, "machine-5", nil)
 			So(err, ShouldBeNil)
 			So(resp, ShouldNotBeNil)
 			So(resp, ShouldResembleProto, drac)
@@ -342,7 +342,7 @@ func TestUpdateDrac(t *testing.T) {
 			drac = &ufspb.Drac{
 				Name: "drac-6",
 			}
-			resp, err := UpdateDrac(ctx, drac, "machine-6")
+			resp, err := UpdateDrac(ctx, drac, "machine-6", nil)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "There is no Machine with MachineID machine-6 in the system.")
