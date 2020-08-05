@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8aca9873_c9c87c1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-05T23:44:34Z",
+      "side": 1,
+      "message": "lgtm; have you run this with an experimental prefix?",
+      "revId": "7c9f4ae110f78b0ecfb2db728488240d4d10e97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e785459_d2d7e795",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-05T23:44:34Z",
+      "side": 1,
+      "message": "note that we\u0027ll have to strip the scheme off here, e.g.  https://chromium.googlesource.com/infra/infra/+/master/3pp/git/3pp.pb#10\n\nthis should be at least\n\n  infra/3pp/sources/git/chromium.googlesource.com/external/github.com/git/git\n\nbut maybe the external/ bit should be special cased and this should be\n\n  infra/3pp/sources/git/github.com/git/git",
+      "range": {
+        "startLine": 101,
+        "startChar": 61,
+        "endLine": 101,
+        "endChar": 65
+      },
+      "revId": "7c9f4ae110f78b0ecfb2db728488240d4d10e97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "241a8a0e_cfdc5f80",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-05T23:44:34Z",
+      "side": 1,
+      "message": "source_cache.tags\n\n(getattr with a static member name and no default looks... weird)",
+      "range": {
+        "startLine": 226,
+        "startChar": 15,
+        "endLine": 226,
+        "endChar": 44
+      },
+      "revId": "7c9f4ae110f78b0ecfb2db728488240d4d10e97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
