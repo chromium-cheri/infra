@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b676d46_b8c97445",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-08-05T21:36:01Z",
+      "side": 1,
+      "message": "is it guaranteed that len(r.testTaskSets) \u003d\u003d len(r.invocationIDs) ?\n\nit would be less concerning to read if this said\ntss :\u003d make([]*testTaskSet, len(r.invocationIDs))",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 38
+      },
+      "revId": "f55b416381a65c455ec3733cdd1feef843a52bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
