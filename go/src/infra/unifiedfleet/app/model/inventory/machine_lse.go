@@ -177,6 +177,41 @@ func ListMachineLSEs(ctx context.Context, pageSize int32, requiredSize int32, pa
 	return listMachineLSEHelper(ctx, q, pageSize, requiredSize, keysOnly, validFunc)
 }
 
+// ListFreeMachineLSEs lists the machine lses with vm capacity
+func ListFreeMachineLSEs(ctx context.Context, requiredSize int32, filterMap map[string][]interface{}, capacityMap map[string]int) (res []*ufspb.MachineLSE, nextPageToken string, err error) {
+	q, err := ufsds.ListQuery(ctx, MachineLSEKind, -1, "", filterMap, false)
+	if err != nil {
+		return nil, "", err
+	}
+	var nextCur datastore.Cursor
+	err = datastore.Run(ctx, q, func(ent *MachineLSEEntity, cb datastore.CursorCB) error {
+		pm, err := ent.GetProto()
+		if err != nil {
+			logging.Errorf(ctx, "Failed to UnMarshal: %s", err)
+			return nil
+		}
+		machineLSE := pm.(*ufspb.MachineLSE)
+		if machineLSE.GetChromeBrowserMachineLse().GetVmCapacity() > int32(capacityMap[machineLSE.GetName()]) {
+			res = append(res, machineLSE)
+		}
+		if len(res) >= int(requiredSize) {
+			if nextCur, err = cb(); err != nil {
+				return err
+			}
+			return datastore.Stop
+		}
+		return nil
+	})
+	if err != nil {
+		logging.Errorf(ctx, "Failed to List MachineLSEs %s", err)
+		return nil, "", status.Errorf(codes.Internal, err.Error())
+	}
+	if nextCur != nil {
+		nextPageToken = nextCur.String()
+	}
+	return
+}
+
 // DeleteMachineLSE deletes the machineLSE in datastore
 func DeleteMachineLSE(ctx context.Context, id string) error {
 	return ufsds.Delete(ctx, &ufspb.MachineLSE{Name: id}, newMachineLSEEntity)
