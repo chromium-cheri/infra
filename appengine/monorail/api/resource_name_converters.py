@@ -259,7 +259,6 @@ def CreateCommentNames(issue_local_id, issue_project, comment_sequence_nums):
         comment_id=comment_sequence_num)
   return sequence_nums_to_names
 
-
 def IngestApprovalValueName(cnxn, name, services):
   # type: (MonorailConnection, str, Services) -> Tuple[int, int, int]
   """Ingests the three components of an ApprovalValue resource name.
