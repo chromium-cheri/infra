@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7f9f190_23cdbdcc",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/responseaccumulator/invocation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-05T21:51:34Z",
+      "side": 1,
+      "message": "responseaccumulator is definitely not the name I\u0027m looking for here. Naming is hard...\n\n\nMy second best guess is responseaccumulation (I think -or/-er suffixes should be used on types, not packages), but it is equally bad.\n\nhalp!",
+      "revId": "06f53642803e4557095947c5ae5b27f491b54a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
