@@ -458,6 +458,30 @@
     },
     {
       "key": {
+        "uuid": "bdbe6dcf_a342a28b",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2925,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-05T00:05:31Z",
+      "side": 1,
+      "message": "I have to go shortly so I won\u0027t have a chance to patch the CL and check myself, but I want to see if comments[-2] here exists and has content\u003dcontent.\n\nFrom reading the implementation code on work_env line 1871 from patchset 3, I think it would do this (although we don\u0027t intend it to)",
+      "parentUuid": "263771fc_faef5bca",
+      "range": {
+        "startLine": 2925,
+        "startChar": 0,
+        "endLine": 2925,
+        "endChar": 77
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c36f93d0_c5e3cc41",
         "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
         "patchSetId": 2
@@ -834,6 +858,30 @@
     },
     {
       "key": {
+        "uuid": "cab95753_ae25761f",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-05T00:05:31Z",
+      "side": 1,
+      "message": "Perfect",
+      "parentUuid": "e297e546_92148516",
+      "range": {
+        "startLine": 1819,
+        "startChar": 8,
+        "endLine": 1819,
+        "endChar": 43
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d838b4a2_ffaf4540",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 2
@@ -928,6 +976,30 @@
     },
     {
       "key": {
+        "uuid": "ca378771_e167a33e",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-05T00:05:31Z",
+      "side": 1,
+      "message": "Yes it did mean metadata on that line.",
+      "parentUuid": "87f73bd2_fa875d83",
+      "range": {
+        "startLine": 1882,
+        "startChar": 24,
+        "endLine": 1883,
+        "endChar": 65
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "433b93f7_619ce201",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 2
@@ -963,6 +1035,30 @@
       "side": 1,
       "message": "this is my bad, I thought EnqueueIssuesForIndexing would not work with set() but I was wrong.\nchanged to just sorting the set. no `list()` involved.",
       "parentUuid": "433b93f7_619ce201",
+      "range": {
+        "startLine": 1886,
+        "startChar": 24,
+        "endLine": 1886,
+        "endChar": 31
+      },
+      "revId": "919273ef488db1c73224eda88bbfa8eb7e1c9024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67a480c0_1ab3f8dd",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1886,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-05T00:05:31Z",
+      "side": 1,
+      "message": "type(sorted(set())) actually gives you a list anyway since set is unordered.",
+      "parentUuid": "19191166_303bfb2b",
       "range": {
         "startLine": 1886,
         "startChar": 24,
