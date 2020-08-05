@@ -113,6 +113,30 @@
     },
     {
       "key": {
+        "uuid": "52b49583_297a680f",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-05T20:40:50Z",
+      "side": 1,
+      "message": "I was meaning that an upstream project could actually trip this check without doing something \u0027bad\u0027; If they had a tree XYZ and pointed the tag to 1.2.3 at this commit, but then realized they wanted to sign it, they could move 1.2.3 to the signed commit which still points at tree XYZ. From our point of view this is \"OK\" (source didn\u0027t change), even though it\u0027s annoying.",
+      "parentUuid": "565c81b7_8153bebc",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "5e3e11d8df6e0c1e76cede1026634ee65448cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c26df2d_f9717452",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 8
