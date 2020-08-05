@@ -182,6 +182,30 @@
       "revId": "f02fabbdee6697d0a30ac994abd70b7e820f8c99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "067d010d_70405b11",
+        "filename": "appengine/monorail/api/v3/test/monorail_servicer_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-08-05T15:40:15Z",
+      "side": 1,
+      "message": "Correction, I meant `testGetAndAssertRequesterAuth_IDToken_ServiceAccountBadAud` would *fail* due to the exception not being raised.",
+      "parentUuid": "5e2cb1d8_9a1274b4",
+      "range": {
+        "startLine": 121,
+        "startChar": 58,
+        "endLine": 121,
+        "endChar": 59
+      },
+      "revId": "f02fabbdee6697d0a30ac994abd70b7e820f8c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
