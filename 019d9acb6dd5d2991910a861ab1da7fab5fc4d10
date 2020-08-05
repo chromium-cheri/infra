@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c3ee3d3_0464af9d",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-05T19:40:52Z",
+      "side": 0,
+      "message": "[1] All of the (relatively extensive) unittests pass.\n[2] It was a mistake to couple lifecycle and verdict. If stuff is still in flight, individual test case verdicts should reflect that (by being VERDICT_UNSPECIFIED which gets promoted to VERDICT_FAILED here)",
+      "range": {
+        "startLine": 193,
+        "startChar": 1,
+        "endLine": 193,
+        "endChar": 20
+      },
+      "revId": "019d9acb6dd5d2991910a861ab1da7fab5fc4d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
