@@ -86,6 +86,11 @@ class ResolvedSpec(object):
     return self._name
 
   @property
+  def package_prefix(self):
+    """Package prefix for upload to CIPD server."""
+    return self._package_prefix
+
+  @property
   def base_path(self):
     """Path to the directory containing the package folders.
 
