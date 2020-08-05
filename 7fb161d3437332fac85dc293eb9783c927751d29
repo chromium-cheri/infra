@@ -65,6 +65,29 @@
     },
     {
       "key": {
+        "uuid": "18e6dee0_479b4e32",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-05T21:38:15Z",
+      "side": 1,
+      "message": "dhcp config needs to be updated correspondingly? (or we reject if the mac address is used by dhcp)\n\nsame for drac",
+      "range": {
+        "startLine": 171,
+        "startChar": 3,
+        "endLine": 171,
+        "endChar": 42
+      },
+      "revId": "7fb161d3437332fac85dc293eb9783c927751d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5ddb288b_d5b3b152",
         "filename": "go/src/infra/unifiedfleet/app/controller/nic_test.go",
         "patchSetId": 6
