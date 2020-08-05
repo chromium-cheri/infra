@@ -33,6 +33,24 @@
       "revId": "ea32ac1e4edc83b14e513e233f3d9f09b15a6807",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39d7d77c_339772fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-08-05T20:38:06Z",
+      "side": 1,
+      "message": "Done.\n\nShould I do luci-config.appspot.com or use ${CONFIG_SERVICE_HOST}? When is the latter preferred?",
+      "parentUuid": "1603bb75_1354f011",
+      "revId": "ea32ac1e4edc83b14e513e233f3d9f09b15a6807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
