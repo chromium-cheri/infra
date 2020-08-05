@@ -16,6 +16,23 @@
       "revId": "ea32ac1e4edc83b14e513e233f3d9f09b15a6807",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1603bb75_1354f011",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-08-05T18:10:08Z",
+      "side": 1,
+      "message": "Couple more changes are needed to actually hook it up to luci-config:\n\n1. In main():\n\n  modules :\u003d []module.Module{\n    cfgmodule.NewModuleFromFlags(),\n  }\n  server.Main(nil, modules, ...)\n\n2. In https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/appengine/cr-rev/backend/service-backend.yaml\n\n  entrypoint: \u003e\n    main\n    -config-service-host luci-config.appspot.com\n\nSee https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/master/cq/appengine/frontend/ for an example.",
+      "revId": "ea32ac1e4edc83b14e513e233f3d9f09b15a6807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
