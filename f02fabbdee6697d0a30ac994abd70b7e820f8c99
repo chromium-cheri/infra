@@ -158,6 +158,30 @@
       "revId": "f02fabbdee6697d0a30ac994abd70b7e820f8c99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e2cb1d8_9a1274b4",
+        "filename": "appengine/monorail/api/v3/test/monorail_servicer_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-08-05T15:32:12Z",
+      "side": 1,
+      "message": "Thank you for bearing with me, as it\u0027s possible I\u0027m misreading!\n\nAm I understanding correctly that `testGetAndAssertRequesterAuth_IDToken_ServiceAccountBadAud` would pass if the value of self.test_user were changed to:\n\n```\nself.test_user \u003d self.services.user.TestAddUser(\u0027123456789@developer.gserviceaccount.com\u0027, 889)\n```\n\nIn other words, to comprehend the current set of allowlisted users requires looking at both the local state and the state defined in `setUp()`?",
+      "parentUuid": "91c8e06d_4a4648a3",
+      "range": {
+        "startLine": 121,
+        "startChar": 58,
+        "endLine": 121,
+        "endChar": 59
+      },
+      "revId": "f02fabbdee6697d0a30ac994abd70b7e820f8c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
