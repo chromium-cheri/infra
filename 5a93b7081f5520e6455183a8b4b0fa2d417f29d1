@@ -16,6 +16,144 @@
       "revId": "5a93b7081f5520e6455183a8b4b0fa2d417f29d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a0b83b9_c57f2420",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-05T21:10:44Z",
+      "side": 1,
+      "message": "rename to \u0027git_hash\u0027. \u0027_hash\u0027 was to indicate what the value was, even though it was unused (as opposed to just \u0027_\u0027).",
+      "range": {
+        "startLine": 37,
+        "startChar": 47,
+        "endLine": 37,
+        "endChar": 52
+      },
+      "revId": "5a93b7081f5520e6455183a8b4b0fa2d417f29d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a720eda5_7361f1da",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-05T21:10:44Z",
+      "side": 1,
+      "message": "git_hash",
+      "range": {
+        "startLine": 76,
+        "startChar": 19,
+        "endLine": 76,
+        "endChar": 24
+      },
+      "revId": "5a93b7081f5520e6455183a8b4b0fa2d417f29d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63f4dfaf_2ee43dcb",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-05T21:10:44Z",
+      "side": 1,
+      "message": "same :)",
+      "range": {
+        "startLine": 132,
+        "startChar": 21,
+        "endLine": 132,
+        "endChar": 26
+      },
+      "revId": "5a93b7081f5520e6455183a8b4b0fa2d417f29d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23edaade_61116931",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-05T21:10:44Z",
+      "side": 1,
+      "message": "why not \u0027source_hash\u0027? (as the generalized form of \u0027git_hash\u0027)",
+      "range": {
+        "startLine": 177,
+        "startChar": 6,
+        "endLine": 177,
+        "endChar": 9
+      },
+      "revId": "5a93b7081f5520e6455183a8b4b0fa2d417f29d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "610a4210_64123b48",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-05T21:10:44Z",
+      "side": 1,
+      "message": "I think this needs to be plumbed through from the recipe (it already has an adjustable prefix for package outputs; I think you can re-use the same prefix here); Hard-coding it here sounds like a bad idea for testing.",
+      "range": {
+        "startLine": 212,
+        "startChar": 18,
+        "endLine": 212,
+        "endChar": 27
+      },
+      "revId": "5a93b7081f5520e6455183a8b4b0fa2d417f29d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87517c57_ca028f42",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-05T21:10:44Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 368,
+        "startChar": 16,
+        "endLine": 368,
+        "endChar": 25
+      },
+      "revId": "5a93b7081f5520e6455183a8b4b0fa2d417f29d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
