@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "622f4442_45d4f73a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-05T21:09:12Z",
+      "side": 1,
+      "message": "Just a few small things remain!",
+      "revId": "973220d6f3efb13750502f6434d22a112031206a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2c9ccb19_f5ebbe7e",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 2878,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-05T21:09:12Z",
+      "side": 1,
+      "message": "optional: add a CheckComment helper method which checks comment and amendments",
+      "revId": "973220d6f3efb13750502f6434d22a112031206a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de6d7644_1dddc40b",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 3090,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-05T21:09:12Z",
+      "side": 1,
+      "message": "extra space",
+      "range": {
+        "startLine": 3090,
+        "startChar": 55,
+        "endLine": 3090,
+        "endChar": 56
+      },
+      "revId": "973220d6f3efb13750502f6434d22a112031206a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec901d32_2df99f2b",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 3162,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-05T21:09:12Z",
+      "side": 1,
+      "message": "\u0027C\u0027ommit here and in the next method, and also assert not(?) called",
+      "range": {
+        "startLine": 3162,
+        "startChar": 17,
+        "endLine": 3162,
+        "endChar": 23
+      },
+      "revId": "973220d6f3efb13750502f6434d22a112031206a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb412e2b_6a8a92cf",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1858,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-05T21:09:12Z",
+      "side": 1,
+      "message": "nit: consider main_issue_ids.union\nhttps://docs.python.org/2/library/stdtypes.html#frozenset.union",
+      "range": {
+        "startLine": 1858,
+        "startChar": 0,
+        "endLine": 1858,
+        "endChar": 45
+      },
+      "revId": "973220d6f3efb13750502f6434d22a112031206a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1f7e6f1_da677c77",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-05T21:09:12Z",
+      "side": 1,
+      "message": "I assume these can be removed",
+      "revId": "973220d6f3efb13750502f6434d22a112031206a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
