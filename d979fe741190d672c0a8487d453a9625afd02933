@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1c121ba_6b475eed",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-05T01:01:23Z",
+      "side": 1,
+      "message": "we skip updating vms in updatemachinelse call?",
+      "revId": "d979fe741190d672c0a8487d453a9625afd02933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96279516_c39a0e6f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-05T01:01:23Z",
+      "side": 1,
+      "message": "skip deleting vms in updatemachinelse call?",
+      "revId": "d979fe741190d672c0a8487d453a9625afd02933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0460c3ab_0dde198b",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/vm.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-05T01:01:23Z",
+      "side": 1,
+      "message": "lab, state and machinelse_id for indexing.",
+      "revId": "d979fe741190d672c0a8487d453a9625afd02933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab44ada9_51fcacd3",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/vm.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-05T01:01:23Z",
+      "side": 1,
+      "message": "lab, state and machinelse_id for indexing.",
+      "revId": "d979fe741190d672c0a8487d453a9625afd02933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
