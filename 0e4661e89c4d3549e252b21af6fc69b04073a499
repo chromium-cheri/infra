@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "800bd7b9_9ecf4ea2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/kvm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-06T00:13:51Z",
+      "side": 1,
+      "message": "\u003e \"adress\" is a possible misspelling of \"address\".\n\nPlease fix.",
+      "parentUuid": "c4376d7a_bbb90429",
+      "range": {
+        "startLine": 145,
+        "startChar": 40,
+        "endLine": 145,
+        "endChar": 46
+      },
+      "revId": "0e4661e89c4d3549e252b21af6fc69b04073a499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aeecdc82_bbf8fe89",
+        "filename": "go/src/infra/unifiedfleet/app/controller/kvm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-06T00:13:51Z",
+      "side": 1,
+      "message": "\u003e \"adress\" is a possible misspelling of \"address\".\n\nPlease fix.",
+      "parentUuid": "a640141f_0f3ca5a9",
+      "range": {
+        "startLine": 147,
+        "startChar": 70,
+        "endLine": 147,
+        "endChar": 76
+      },
+      "revId": "0e4661e89c4d3549e252b21af6fc69b04073a499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
