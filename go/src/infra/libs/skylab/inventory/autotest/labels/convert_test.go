@@ -62,6 +62,7 @@ peripherals: {
   camerabox_facing: 1
   camerabox_light: 1
   audio_loopback_dongle: true
+  audio_cable: true
   audio_box: true
   audio_board: true
   audio_cable: true
