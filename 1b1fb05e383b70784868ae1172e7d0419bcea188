@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91483619_1c3acccb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-08-06T17:06:59Z",
+      "side": 1,
+      "message": "As of the most recent production deploy I could not find any other instances of this logged error message and believe it should be fine to switch to raising a real exception. The main risk here is that I will be OOO next week when it\u0027s deployed. If y\u0027all would rather deploy this when I am present, then I can hold off on submitting this change until after I am back.\n\nI would like dtu@ (next Primary Trooper) and either jojwang@ or pawalls@ to review this CL and help decide whether we should submit this now or later.",
+      "revId": "1b1fb05e383b70784868ae1172e7d0419bcea188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
