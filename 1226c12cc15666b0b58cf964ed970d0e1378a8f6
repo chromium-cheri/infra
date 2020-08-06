@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46c46dae_9bd6db43",
+        "filename": "chromeperf/src/chromeperf/engine/evaluator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-08-06T06:58:24Z",
+      "side": 1,
+      "message": "What type is `state`?  It\u0027s hard at a glance to see why state can be a shallow copy but payload needs a deepcopy.  I\u0027m finding myself wishing for pytype annotations here…\n\nPerhaps this would be mitigated by making a Copy method on NormalizedTask to encapsulate this?  Or perhaps implementing a custom __deepcopy__ on NormalizedTask so that `copy.deepcopy(task)` can do the right thing?",
+      "range": {
+        "startLine": 157,
+        "startChar": 45,
+        "endLine": 157,
+        "endChar": 66
+      },
+      "revId": "1226c12cc15666b0b58cf964ed970d0e1378a8f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
