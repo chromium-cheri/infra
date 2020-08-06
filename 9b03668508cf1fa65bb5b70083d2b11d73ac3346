@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cd8c5277_f3cde5d1",
+        "filename": "go/src/infra/appengine/cr-rev/models/commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-06T21:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1af379ac_f7a824ab",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38a49678_4a6a498f",
         "filename": "go/src/infra/appengine/cr-rev/models/commit.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-08-06T18:41:22Z",
       "side": 1,
       "message": "Not indexing Host/Repository means you will not be able to query for Repository + SHA1",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daf942a7_175bceb6",
+        "filename": "go/src/infra/appengine/cr-rev/models/commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-06T21:45:17Z",
+      "side": 1,
+      "message": "I\u0027m actually looking to have a composite index on {PositionNumber, Repository, Host, PositionRef}. afaik, it\u0027s not possible to define one here. We can\u0027t use it as ID either, since we need to support repositories that don\u0027t have git-numberer.\n\nhttps://cloud.google.com/datastore/docs/tools/indexconfig#Datastore_About_index_yaml\n\nIn our case:\n\nindexes:\n\n- kind: Commit\n  ancestor: no\n  properties:\n  - name: PositionNumber\n  - name: Repository\n  - name: Host\n  - name: PositionRef\n\nI didn\u0027t find support for gae to support index.yaml. I can do it if all my assumptions above are correct.",
+      "parentUuid": "38a49678_4a6a498f",
       "range": {
         "startLine": 11,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "71d64103_a3e557ea",
+        "filename": "go/src/infra/appengine/cr-rev/models/commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-06T21:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66cdc3cd_a640fc88",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 5
+      },
+      "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b85b6e1_2921b17b",
         "filename": "go/src/infra/appengine/cr-rev/models/commit.go",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c40b8e8_d390fceb",
+        "filename": "go/src/infra/appengine/cr-rev/models/commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-06T21:45:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7b85b6e1_2921b17b",
+      "range": {
+        "startLine": 14,
+        "startChar": 30,
+        "endLine": 14,
+        "endChar": 37
+      },
+      "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "6ae0baa8_9b84d2a2",
+        "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-06T21:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c821174d_b650437d",
+      "range": {
+        "startLine": 12,
+        "startChar": 19,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "641526a6_4c03c577",
         "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2020-08-06T18:41:22Z",
       "side": 1,
       "message": "note, there\u0027s a way to store Host and Repository here and have them synthesize to/from $id on save/load from the datastore, if you\u0027re interested in that.",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 17
+      },
+      "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d2319cb_37feb3ed",
+        "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-06T21:45:17Z",
+      "side": 1,
+      "message": "That sounds better as we can avoid panics in that case and rely on PropertyConverter to raise error.",
+      "parentUuid": "641526a6_4c03c577",
       "range": {
         "startLine": 15,
         "startChar": 3,
@@ -160,6 +304,30 @@
       "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b57d968_aa556690",
+        "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-06T21:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccd0faaf_325d61cc",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -258,6 +426,30 @@
     },
     {
       "key": {
+        "uuid": "58548920_861c40e6",
+        "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-06T21:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bd4794c_992feefe",
+      "range": {
+        "startLine": 22,
+        "startChar": 31,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1f98ab4_996663e2",
         "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
         "patchSetId": 1
@@ -278,6 +470,30 @@
       "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3353903_8ee79295",
+        "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-06T21:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1f98ab4_996663e2",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
