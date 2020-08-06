@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c684dcee_9ce3e8db",
+        "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-08-06T17:40:49Z",
+      "side": 1,
+      "message": "Is it reasonable to continue if Host/Repository cannot be extracted? Or should we raise an error?",
+      "range": {
+        "startLine": 22,
+        "startChar": 31,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
