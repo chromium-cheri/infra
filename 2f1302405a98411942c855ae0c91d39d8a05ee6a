@@ -16,6 +16,24 @@
       "revId": "2f1302405a98411942c855ae0c91d39d8a05ee6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f05adac_8e466c32",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-06T03:35:23Z",
+      "side": 1,
+      "message": "hm, not sure; I\u0027ll take this out. zipp (one of the dependencies for jsonschema) already only works on py3.",
+      "parentUuid": "391e1532_270d3cb7",
+      "revId": "2f1302405a98411942c855ae0c91d39d8a05ee6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
