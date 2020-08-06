@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee50c5e0_402611f9",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 3005,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-06T18:19:13Z",
+      "side": 1,
+      "message": "something about the line 58 change:\n`issue.issue_id \u003d project_id*100 + local_id`\nchanges the order of this.",
+      "range": {
+        "startLine": 3005,
+        "startChar": 32,
+        "endLine": 3005,
+        "endChar": 33
+      },
+      "revId": "745a7a4425ebe019561f76479ec524ad629bf9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

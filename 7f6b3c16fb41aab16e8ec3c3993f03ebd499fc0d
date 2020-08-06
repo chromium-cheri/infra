@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4fa264a9_456ff92a",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 3137,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-06T18:19:13Z",
+      "side": 0,
+      "message": "These notify methods would cause an error when called in the test environment anyways.\nWe don\u0027t need to mock them to know that they weren\u0027t called. If the test passes, these methods were not called.",
+      "range": {
+        "startLine": 3137,
+        "startChar": 2,
+        "endLine": 3137,
+        "endChar": 13
+      },
+      "revId": "7f6b3c16fb41aab16e8ec3c3993f03ebd499fc0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
