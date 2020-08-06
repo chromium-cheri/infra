@@ -34,6 +34,24 @@
       "revId": "1b1fb05e383b70784868ae1172e7d0419bcea188",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2356b542_45b2c60e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-08-06T17:41:11Z",
+      "side": 1,
+      "message": "I think this is probably low risk. An answer that could make things easier for the incoming trooper:\n\nWhat failure modes would you anticipate, and what would be the quickest way to determine if a production issue arose from this change?",
+      "parentUuid": "92372111_dc6c7440",
+      "revId": "1b1fb05e383b70784868ae1172e7d0419bcea188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
