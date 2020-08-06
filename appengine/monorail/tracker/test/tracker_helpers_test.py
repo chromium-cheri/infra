@@ -1862,6 +1862,8 @@ class ModifyIssuesHelpersTest(unittest.TestCase):
         expected_new_starrers)
     self.assertEqual(actual_tuple, expected_tuple)
 
+    expected_missing_1.assume_stale = False
+    expected_missing_2.assume_stale = False
     self.assertEqual(missing_1, expected_missing_1)
     self.assertEqual(missing_2, expected_missing_2)
 
