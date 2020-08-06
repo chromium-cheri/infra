@@ -22,6 +22,29 @@
       "revId": "745a7a4425ebe019561f76479ec524ad629bf9c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1db2c3c_b8889339",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-08-06T18:29:07Z",
+      "side": 1,
+      "message": "I would think this for loop should be a sibling of not nested inside `for issues in issues_for_unique_deltas:`",
+      "range": {
+        "startLine": 1911,
+        "startChar": 6,
+        "endLine": 1911,
+        "endChar": 47
+      },
+      "revId": "745a7a4425ebe019561f76479ec524ad629bf9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
