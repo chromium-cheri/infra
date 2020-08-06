@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "455bb388_cb38610a",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-06T17:19:28Z",
+      "side": 1,
+      "message": "Do we still need this pageSize int32, requiredSize int32?  Its kind of confusing.",
+      "revId": "59de94200d5fb5fdcfee0755bc20d2599cbffaac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f012df79_d7f61952",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-06T17:19:28Z",
+      "side": 1,
+      "message": "skip valid func as well?",
+      "revId": "59de94200d5fb5fdcfee0755bc20d2599cbffaac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
