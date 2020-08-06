@@ -52,6 +52,24 @@
       "revId": "06f53642803e4557095947c5ae5b27f491b54a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d11ad96_75eb6025",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/responseaccumulator/invocation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-06T14:51:10Z",
+      "side": 1,
+      "message": "Yeah responseaccumulator / responseaccumulation is way too long to read, especially given Go vet\u0027s insistence that I not use an underscore to separate the words.\n\nI named it just \"response\". I think more important than the fact that this package provides way to accumulate something is the fact that it deals with responses.\n\nSo response.Invocation and response.Summarize() read better to me than accumulator.Invocation and accumulator.Summarize().\nThis especially because I\u0027m going to soon add a separate package to update the build page. So I anticipate stuff like build.Invocation and build.Update() etc.\n\nIf we really hate this naming we can revisit later.",
+      "parentUuid": "8499f3fb_af6cdaf5",
+      "revId": "06f53642803e4557095947c5ae5b27f491b54a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
