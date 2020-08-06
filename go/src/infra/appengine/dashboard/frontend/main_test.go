@@ -22,6 +22,10 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 )
 
+func TestIAPAuthenticator(t *testing.T) {
+	t.Parallel()
+}
+
 func TestDashboard(t *testing.T) {
 	t.Parallel()
 
