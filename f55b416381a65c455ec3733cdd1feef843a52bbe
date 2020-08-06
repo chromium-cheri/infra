@@ -22,6 +22,30 @@
       "revId": "f55b416381a65c455ec3733cdd1feef843a52bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fac55832_5235c81c",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-06T03:43:39Z",
+      "side": 1,
+      "message": "They\u0027re guaranteed to be of equal length, but your request makes perfect sense to me.",
+      "parentUuid": "3b676d46_b8c97445",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 38
+      },
+      "revId": "f55b416381a65c455ec3733cdd1feef843a52bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
