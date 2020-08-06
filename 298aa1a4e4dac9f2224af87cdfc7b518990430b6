@@ -52,6 +52,24 @@
       "revId": "298aa1a4e4dac9f2224af87cdfc7b518990430b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f122b7a8_ad7a7046",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-08-06T01:47:10Z",
+      "side": 1,
+      "message": "Ah, I see.\n\nyekuang, you need to include diff like\nhttps://chromium.googlesource.com/infra/infra/+/63c0248b4b12fa5d2f22280228487f4774022f17\nafter changing luci-go.",
+      "parentUuid": "1cb56f67_e004ebab",
+      "revId": "298aa1a4e4dac9f2224af87cdfc7b518990430b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
