@@ -2796,7 +2796,10 @@ class WorkEnvTest(unittest.TestCase):
         issue.issue_id, hostport, 111, send_email=True,
         old_owner_id=0, comment_id=comment_pb.id)
 
-  def testModifyIssues_WeirdDeltas(self):
+  @mock.patch(
+      'features.send_notifications.PrepareAndSendIssueChangeNotification')
+  @mock.patch('features.send_notifications.SendIssueBulkChangeNotification')
+  def testModifyIssues_WeirdDeltas(self, fake_bulk_notify, fake_notify):
     """Test that ModifyIssues does not panic with weird deltas."""
     # Issues merge into each other.
     issue_merge_a = _Issue(789, 1)
@@ -2869,7 +2872,8 @@ class WorkEnvTest(unittest.TestCase):
     content = 'Je suis un ananas.'
     self.SignIn(self.user_1.user_id)
     with self.work_env as we:
-      we.ModifyIssues(issue_delta_pairs, False, comment_content=content)
+      we.ModifyIssues(issue_delta_pairs, False, comment_content=content,
+                      send_email=False)
 
     # We expect all issues to have a description comment and the comment(s)
     # added from the ModifyIssues() changes.
@@ -2880,17 +2884,18 @@ class WorkEnvTest(unittest.TestCase):
       self.assertEqual(comment.content, content)
       self.assertEqual(comment_imp.amendments, exp_amendments_imp)
       self.assertEqual(comment_imp.content, '')
+      return comment, comment_imp
 
     # Merge changes result in the same Amendment shape for merging into and
     # from.
-    CheckComment(
+    comment_merge_a, comment_merge_a_imp = CheckComment(
         issue_merge_a.issue_id, exp_amendments_merge_a, exp_amendments_merge_a)
-    CheckComment(
+    comment_merge_b, comment_merge_b_imp = CheckComment(
         issue_merge_b.issue_id, exp_amendments_merge_b, exp_amendments_merge_b)
-    CheckComment(
+    comment_block_a, comment_block_a_imp = CheckComment(
         issue_block_a.issue_id, exp_amendments_block_a,
         exp_amendments_block_a_imp)
-    CheckComment(
+    comment_block_b, comment_block_b_imp = CheckComment(
         issue_block_b.issue_id, exp_amendments_block_b,
         exp_amendments_block_b_imp)
 
@@ -2915,7 +2920,38 @@ class WorkEnvTest(unittest.TestCase):
         self.mr.cnxn, reindex_iids, commit=False)
     self.mr.cnxn.Commit.assert_called_once()
 
-  def testModifyIssues(self):
+    hostport = 'testing-app.appspot.com'
+    expected_notify_calls = [
+        # Notifications for main changes.
+        mock.call(issue_merge_a.issue_id, hostport, self.user_1.user_id,
+                  old_owner_id=None, comment_id=comment_merge_a.id,
+                  send_email=False),
+        mock.call(issue_merge_b.issue_id, hostport, self.user_1.user_id,
+                  old_owner_id=None, comment_id=comment_merge_b.id,
+                  send_email=False),
+        mock.call(issue_block_a.issue_id, hostport, self.user_1.user_id,
+                  old_owner_id=None, comment_id=comment_block_a.id,
+                  send_email=False),
+        mock.call(issue_block_b.issue_id, hostport, self.user_1.user_id,
+                  old_owner_id=None, comment_id=comment_block_b.id,
+                  send_email=False),
+        # Notifications for impacted changes.
+        mock.call(issue_merge_a.issue_id, hostport, self.user_1.user_id,
+                  comment_id=comment_merge_a_imp.id, send_email=False),
+        mock.call(issue_merge_b.issue_id, hostport, self.user_1.user_id,
+                  comment_id=comment_merge_b_imp.id, send_email=False),
+        mock.call(issue_block_a.issue_id, hostport, self.user_1.user_id,
+                  comment_id=comment_block_a_imp.id, send_email=False),
+        mock.call(issue_block_b.issue_id, hostport, self.user_1.user_id,
+                  comment_id=comment_block_b_imp.id, send_email=False),
+    ]
+    fake_notify.assert_has_calls(expected_notify_calls)
+    fake_bulk_notify.assert_not_called()
+
+  @mock.patch(
+      'features.send_notifications.PrepareAndSendIssueChangeNotification')
+  @mock.patch('features.send_notifications.SendIssueBulkChangeNotification')
+  def testModifyIssues(self, fake_bulk_notify, fake_notify):
     # A main issue with noop delta.
     issue_noop = _Issue(789, 1)
     issue_noop.labels = ['chicken']
@@ -2947,7 +2983,7 @@ class WorkEnvTest(unittest.TestCase):
     exp_issue_shared_a.blocked_on_ranks = [0]
     exp_amendments_shared_a = [
         tracker_bizobj.MakeOwnerAmendment(
-            self.user_1.user_id, issue_shared_a.owner_id),
+            delta_shared.owner_id, issue_shared_a.owner_id),
         tracker_bizobj.MakeBlockedOnAmendment(
             [(issue_empty.project_name, issue_empty.local_id)], [],
             default_project_name=issue_shared_a.project_name)]
@@ -3022,6 +3058,7 @@ class WorkEnvTest(unittest.TestCase):
     self.mr.cnxn = mock.Mock()
     self.mr.cnxn.Commit = mock.Mock()
     self.services.issue.EnqueueIssuesForIndexing = mock.Mock()
+
     content = 'Je suis un ananas.'
     self.SignIn(self.user_1.user_id)
     with self.work_env as we:
@@ -3103,6 +3140,38 @@ class WorkEnvTest(unittest.TestCase):
         exp_imp_issue, self.services.issue.GetIssue(
             self.cnxn, imp_issue.issue_id))
 
+    # Check notifications sent.
+    hostport = 'testing-app.appspot.com'
+    expected_notify_calls = [
+        # Notified as a main issue update.
+        mock.call(issue_noop.issue_id, hostport, self.user_1.user_id,
+                  old_owner_id=None,  comment_id=comment_noop.id,
+                  send_email=True),
+        # Notified as a main issue update.
+        mock.call(issue_empty.issue_id, hostport, self.user_1.user_id,
+                  old_owner_id=None, comment_id=comment_empty.id,
+                  send_email=True),
+        # Notified as a main issue update.
+        mock.call(issue_unique.issue_id, hostport, self.user_1.user_id,
+                  old_owner_id=None, comment_id=unique_comment.id,
+                  send_email=True),
+        # Notified as an impacted issue update.
+        mock.call(issue_empty.issue_id,  hostport, self.user_1.user_id,
+                  comment_id=comment_empty_imp.id, send_email=True),
+        # Notified as an impacted issue update.
+        mock.call(imp_issue.issue_id,  hostport, self.user_1.user_id,
+                  comment_id=imp_comment.id, send_email=True),
+    ]
+    fake_notify.assert_has_calls(expected_notify_calls)
+    old_owner_ids = []
+    shared_amendments = exp_amendments_shared_a + exp_amendments_shared_b
+    users_by_id = {0: mock.ANY, 111: mock.ANY}
+    calls = [mock.call(
+        [issue_shared_a.issue_id, issue_shared_b.issue_id], hostport,
+        old_owner_ids, content, self.user_1.user_id, shared_amendments,
+        True, users_by_id)]
+    fake_bulk_notify.assert_has_calls(calls)
+
     # Check issues enqueued for indexing.
     reindex_iids = {issue.issue_id for issue in expected_issues}
     self.services.issue.EnqueueIssuesForIndexing.assert_called_once_with(
@@ -3134,10 +3203,7 @@ class WorkEnvTest(unittest.TestCase):
         we.ModifyIssues(
             [(issue.issue_id, delta)], False, comment_content='bad chicken')
 
-  @mock.patch(
-      'features.send_notifications.PrepareAndSendIssueChangeNotification')
-  @mock.patch('features.send_notifications.SendIssueBulkChangeNotification')
-  def testModifyIssues_Noop(self, fake_bulk_notify, fake_notify):
+  def testModifyIssues_Noop(self):
     issue_empty = _Issue(789, 1)
     delta_empty = tracker_pb2.IssueDelta()
 
@@ -3159,20 +3225,15 @@ class WorkEnvTest(unittest.TestCase):
     self.services.issue.EnqueueIssuesForIndexing = mock.Mock()
     self.SignIn(self.user_1.user_id)
     with self.work_env as we:
-        we.ModifyIssues(issue_delta_pairs, False, _send_email=True)
+      we.ModifyIssues(issue_delta_pairs, False, send_email=True)
 
     self.services.issue.UpdateIssue.assert_not_called()
     self.services.issue_star.SetStarsBatch_SkipIssueUpdate.assert_not_called()
     self.services.issue.CreateIssueComment.assert_not_called()
     self.services.issue.EnqueueIssuesForIndexing.assert_not_called()
-    fake_bulk_notify.assert_not_called()
-    fake_notify.assert_not_called()
     self.mr.cnxn.Commit.assert_not_called()
 
-  @mock.patch(
-      'features.send_notifications.PrepareAndSendIssueChangeNotification')
-  @mock.patch('features.send_notifications.SendIssueBulkChangeNotification')
-  def testModifyIssues_Empty(self, fake_bulk_notify, fake_notify):
+  def testModifyIssues_Empty(self):
     self.mr.cnxn = mock.Mock()
     self.mr.cnxn.Commit = mock.Mock()
     self.services.issue.UpdateIssue = mock.Mock()
@@ -3180,14 +3241,12 @@ class WorkEnvTest(unittest.TestCase):
     self.services.issue.CreateIssueComment = mock.Mock()
     self.services.issue.EnqueueIssuesForIndexing = mock.Mock()
     with self.work_env as we:
-        we.ModifyIssues([], False, comment_content='invisible chickens')
+      we.ModifyIssues([], False, comment_content='invisible chickens')
 
     self.services.issue.UpdateIssue.assert_not_called()
     self.services.issue_star.SetStarsBatch_SkipIssueUpdate.assert_not_called()
     self.services.issue.CreateIssueComment.assert_not_called()
     self.services.issue.EnqueueIssuesForIndexing.assert_not_called()
-    fake_bulk_notify.assert_not_called()
-    fake_notify.assert_not_called()
     self.mr.cnxn.Commit.assert_not_called()
 
   def testDeleteIssue(self):
