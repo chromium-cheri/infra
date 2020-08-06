@@ -52,6 +52,24 @@
       "revId": "1b1fb05e383b70784868ae1172e7d0419bcea188",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "971bc566_de4af292",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-08-06T18:23:21Z",
+      "side": 1,
+      "message": "I would anticipate some other code path causing this exception that did not appear in recent logs. Search Pantheon for the exception thrown \"Invalid update DB value\" and if it\u0027s found, roll back this CL and cherrypick that rollback into the production deploy.\n\nI currently don\u0027t see any code paths hitting this exception.",
+      "parentUuid": "2356b542_45b2c60e",
+      "revId": "1b1fb05e383b70784868ae1172e7d0419bcea188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
