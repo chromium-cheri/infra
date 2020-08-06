@@ -93,7 +93,10 @@ func (c *publishRun) innerRun(a subcommands.Application, args []string, env subc
 
 func (c *publishRun) runWithDeadline(ctx context.Context) (result_flow.State, error) {
 	ch := make(chan state, 1)
-	go c.pipelineRun(ctx, ch)
+	go func() {
+		defer close(ch)
+		ch <- c.publishOnce(ctx)
+	}()
 	select {
 	case <-ctx.Done():
 		return result_flow.State_TIMED_OUT, fmt.Errorf("publish command hit the deadline")
@@ -102,18 +105,14 @@ func (c *publishRun) runWithDeadline(ctx context.Context) (result_flow.State, er
 	}
 }
 
-func (c *publishRun) pipelineRun(ctx context.Context, ch chan state) {
-	defer close(ch)
-
-	if err := message.PublishBuild(ctx, c.genAttributeMap(), c.config, c.clientOpts); err != nil {
-		ch <- state{
+func (c *publishRun) publishOnce(ctx context.Context) state {
+	if err := message.PublishBuildID(ctx, c.genAttributeMap(), c.config, c.clientOpts); err != nil {
+		return state{
 			result_flow.State_FAILED,
 			errors.Annotate(err, "failed to publish build ID %d", c.buildID).Err(),
 		}
-		return
 	}
-	ch <- state{result_flow.State_SUCCEEDED, nil}
-	return
+	return state{result_flow.State_SUCCEEDED, nil}
 }
 
 func (c *publishRun) loadPublishRequest() error {
