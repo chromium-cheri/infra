@@ -1114,8 +1114,7 @@ class CancelTQTaskTest(BaseTest):
                 'swarming.example.com/deadbeef',
             'payload': {
                 'hostname': 'swarming.example.com',
-                'task_id': 'deadbeef',
-                'realm': None,
+                'taskId': 'deadbeef',
             },
         }]
     )

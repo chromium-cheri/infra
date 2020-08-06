@@ -724,10 +724,11 @@ def cancel_task_transactionally_async(build, swarming):
           ),
       'payload': {
           'hostname': swarming.hostname,
-          'task_id': swarming.task_id,
-          'realm': build.realm if build.uses_realms else None,
+          'taskId': swarming.task_id,
       },
   }
+  if build.uses_realms:  # pragma: no cover
+    task_def['payload']['realm'] = build.realm
   return tq.enqueue_async('backend-default', [task_def])
 
 
@@ -737,7 +738,10 @@ class TaskCancelSwarmingTask(webapp2.RequestHandler):  # pragma: no cover
   @decorators.require_taskqueue('backend-default')
   def post(self, host, task_id):  # pylint: disable=unused-argument
     payload = json.loads(self.request.body)
-    cancel_task(payload['hostname'], payload['task_id'], payload['realm'])
+    tid = payload.get('taskId')
+    if tid is None:
+      tid = payload['task_id']
+    cancel_task(payload['hostname'], tid, payload.get('realm'))
 
 
 ################################################################################
