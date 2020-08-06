@@ -5,27 +5,22 @@
 
 application: monorail-staging
 service: besearch
-version: 2013-03-18
 runtime: python27
 api_version: 1
 threadsafe: no
 
-ifdef(`PROD', `
 instance_class: F4
+
+ifdef(`PROD', `
 automatic_scaling:
   min_idle_instances: 40
   max_pending_latency: 0.2s
 ')
 
 ifdef(`STAGING', `
-instance_class: F4
 automatic_scaling:
   min_idle_instances: 40
   max_pending_latency: 0.2s
-')
-
-ifdef(`DEMO', `
-instance_class: F4
 ')
 
 handlers:
