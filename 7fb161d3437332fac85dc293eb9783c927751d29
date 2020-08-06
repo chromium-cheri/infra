@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "92267a1a_fa8af029",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-06T00:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "383c3a6a_a64f2ac0",
+      "range": {
+        "startLine": 175,
+        "startChar": 9,
+        "endLine": 175,
+        "endChar": 19
+      },
+      "revId": "7fb161d3437332fac85dc293eb9783c927751d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "daf28a7b_40d2e4c3",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_test.go",
         "patchSetId": 6
@@ -62,6 +86,30 @@
       "revId": "7fb161d3437332fac85dc293eb9783c927751d29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef4b5642_239a4279",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-06T00:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daf28a7b_40d2e4c3",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 8
+      },
+      "revId": "7fb161d3437332fac85dc293eb9783c927751d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "5458a6be_dfaac8d6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-06T00:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18e6dee0_479b4e32",
+      "range": {
+        "startLine": 171,
+        "startChar": 3,
+        "endLine": 171,
+        "endChar": 42
+      },
+      "revId": "7fb161d3437332fac85dc293eb9783c927751d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ddb288b_d5b3b152",
         "filename": "go/src/infra/unifiedfleet/app/controller/nic_test.go",
         "patchSetId": 6
@@ -108,6 +180,30 @@
       "revId": "7fb161d3437332fac85dc293eb9783c927751d29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce0eb531_4bef7e37",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-06T00:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ddb288b_d5b3b152",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 7
+      },
+      "revId": "7fb161d3437332fac85dc293eb9783c927751d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
