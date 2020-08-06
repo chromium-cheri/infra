@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "5d764758_033c4eef",
+        "filename": "go/src/infra/appengine/cr-rev/models/commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-06T21:48:58Z",
+      "side": 1,
+      "message": "Why do you need a composite index? What query are you planning on doing? That index you proposed looks extremely strange to me.\n\nI think \u0027noindex\u0027 may prevent it from being indexed at all",
+      "parentUuid": "daf942a7_175bceb6",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66cdc3cd_a640fc88",
         "filename": "go/src/infra/appengine/cr-rev/models/commit.go",
         "patchSetId": 1
