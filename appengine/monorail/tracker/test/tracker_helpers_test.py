@@ -1687,6 +1687,7 @@ class ModifyIssuesHelpersTest(unittest.TestCase):
     expected_new_starrers = {}
 
     issue_main = _Issue('proj', 100)
+    issue_main.assume_stale = False
     issue_main_ref = ('proj', issue_main.local_id)
     issue_main.owner_id = 999
     issue_main.cc_ids = [111, 222]
@@ -1830,7 +1831,6 @@ class ModifyIssuesHelpersTest(unittest.TestCase):
     self.services.issue.TestAddIssue(issue_main)
     expected_issues_to_update[expected_main.issue_id] = expected_main
 
-
     # Issues we'll put in delta_main.*_remove fields that aren't in issue_main.
     # These issues should not show up in issues_to_update.
     missing_1 = _Issue('proj', 404)
@@ -1856,12 +1856,22 @@ class ModifyIssuesHelpersTest(unittest.TestCase):
     actual_tuple = tracker_helpers.ApplyAllIssueChanges(
         self.cnxn, issue_delta_pairs, self.services)
 
+    # Set all `assume_stale` fields to False.
+    # Before applying the changes, the issues should have been
+    # fetched from DB w/out cache. When fetching with `use_cache=False`
+    # the services layer sets `issue.assume_stale=False`.
+    for issue in expected_issues_to_update.values():
+      issue.assume_stale = False
+    self.assertEqual(
+        expected_issues_to_update, actual_tuple.issues_to_update_dict)
     expected_tuple = tracker_helpers._IssueChangesTuple(
         expected_issues_to_update, expected_merged_from_add,
         expected_amendments, expected_imp_amendments, expected_old_owners,
         expected_new_starrers)
     self.assertEqual(actual_tuple, expected_tuple)
 
+    expected_missing_1.assume_stale = False
+    expected_missing_2.assume_stale = False
     self.assertEqual(missing_1, expected_missing_1)
     self.assertEqual(missing_2, expected_missing_2)
 
