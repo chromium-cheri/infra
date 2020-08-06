@@ -2,6 +2,167 @@
   "comments": [
     {
       "key": {
+        "uuid": "1af379ac_f7a824ab",
+        "filename": "go/src/infra/appengine/cr-rev/models/commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-06T18:41:22Z",
+      "side": 1,
+      "message": "I mean. Yes, this is true, but it\u0027s also not a helpful docstring 😄\n\nCan you explain here how crrev will use Commit? What assumptions it makes around reading/writing it?",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38a49678_4a6a498f",
+        "filename": "go/src/infra/appengine/cr-rev/models/commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-06T18:41:22Z",
+      "side": 1,
+      "message": "Not indexing Host/Repository means you will not be able to query for Repository + SHA1",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66cdc3cd_a640fc88",
+        "filename": "go/src/infra/appengine/cr-rev/models/commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-06T18:41:22Z",
+      "side": 1,
+      "message": "nit: Go prefers SHA1 to Sha1, but also you may want to call this CommitHash, since git will be switching to sha256 during the lifetime of this app.",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 5
+      },
+      "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b85b6e1_2921b17b",
+        "filename": "go/src/infra/appengine/cr-rev/models/commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-06T18:41:22Z",
+      "side": 1,
+      "message": "these \u0027noindex\u0027 lines mean that you won\u0027t be able to query Commit by anything except ID and SHA1. Are you certain that\u0027s what you want? \n\nIf you want to be able to look up a Commit by PositionRef + PositionNumber, these fields must be indexed.",
+      "range": {
+        "startLine": 14,
+        "startChar": 30,
+        "endLine": 14,
+        "endChar": 37
+      },
+      "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c821174d_b650437d",
+        "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-06T18:41:22Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 12,
+        "startChar": 19,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "641526a6_4c03c577",
+        "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-06T18:41:22Z",
+      "side": 1,
+      "message": "note, there\u0027s a way to store Host and Repository here and have them synthesize to/from $id on save/load from the datastore, if you\u0027re interested in that.",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 17
+      },
+      "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccd0faaf_325d61cc",
+        "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-06T18:41:22Z",
+      "side": 1,
+      "message": "ok, these definitely need some docstrings about what values they hold, when/who updates them, and what they mean.\n\n\"Lock\" is somewhat concerning to me; I\u0027d like to understand exactly what semantics you expect from this field and its interaction with the datastore.",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c684dcee_9ce3e8db",
         "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
         "patchSetId": 1
@@ -66,6 +227,53 @@
         "startChar": 31,
         "endLine": 22,
         "endChar": 37
+      },
+      "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bd4794c_992feefe",
+        "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-06T18:41:22Z",
+      "side": 1,
+      "message": "IMO this is worthy of a panic; There\u0027s no reasonable way to handle this aside from a code change, and user inputs should not be able to affect this. Since the only reasonable \u0027fix\u0027 is manual human interaction (by changing the code/fixing a bogus datastore entry), panic is appropriate.\n\nSecond to this I would return an error.\n\nI would not silently proceed from here, because it may put other code in an unknown state, which could then write undefined data to the datastore, causing cascading issues.",
+      "parentUuid": "a51ad84c_d2fa8139",
+      "range": {
+        "startLine": 22,
+        "startChar": 31,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1f98ab4_996663e2",
+        "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-06T18:41:22Z",
+      "side": 1,
+      "message": "As I mentioned above, you could store these as \n\ntype RepoID struct {\n  Hostname string\n  RepoPath string\n}\n\nWhich implements PropertyConverter (https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/gae/service/datastore/properties.go;l\u003d54?q\u003dgae%20propertyloadsaver\u0026ss\u003dchromium)\n\nand then embed it in Repository\n\n  type Repository struct {\n    ID RepoID `gae:$id`\n    ...\n  }",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 16
       },
       "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
