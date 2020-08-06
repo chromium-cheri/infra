@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29916bb4_f2ebc95b",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/labsetup/vm/delete_vm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-06T17:15:03Z",
+      "side": 1,
+      "message": "TODO: Put a warning in delete-host cmd that all vms will be deleted.",
+      "revId": "191e611d14e7e4af78d4bb1252bcb6836ac0de3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
