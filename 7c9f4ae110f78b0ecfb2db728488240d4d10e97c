@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "c3bac8fb_98c353d7",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-06T00:16:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e785459_d2d7e795",
+      "range": {
+        "startLine": 101,
+        "startChar": 61,
+        "endLine": 101,
+        "endChar": 65
+      },
+      "revId": "7c9f4ae110f78b0ecfb2db728488240d4d10e97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "241a8a0e_cfdc5f80",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 13
@@ -62,6 +86,30 @@
       "revId": "7c9f4ae110f78b0ecfb2db728488240d4d10e97c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17371d3c_8dea6377",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-06T00:16:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "241a8a0e_cfdc5f80",
+      "range": {
+        "startLine": 226,
+        "startChar": 15,
+        "endLine": 226,
+        "endChar": 44
+      },
+      "revId": "7c9f4ae110f78b0ecfb2db728488240d4d10e97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
