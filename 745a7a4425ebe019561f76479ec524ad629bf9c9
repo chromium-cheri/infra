@@ -93,6 +93,30 @@
       "revId": "745a7a4425ebe019561f76479ec524ad629bf9c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71f55b58_6d085745",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-06T19:26:05Z",
+      "side": 1,
+      "message": "I think the snippet would \nsend emails by project\nwhereas we want to send emails by delta by project\n\n\na bulk issue change notification should be for the same kind of change (same kind of delta) applied to a group of issues.",
+      "parentUuid": "b7c635a4_a47ce78f",
+      "range": {
+        "startLine": 1911,
+        "startChar": 6,
+        "endLine": 1911,
+        "endChar": 47
+      },
+      "revId": "745a7a4425ebe019561f76479ec524ad629bf9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
