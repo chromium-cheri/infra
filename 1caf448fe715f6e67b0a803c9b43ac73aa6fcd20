@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fcaba26d_62959bbe",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/vm/list_vm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-06T18:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e9fbec0_dbc03cee",
+      "revId": "1caf448fe715f6e67b0a803c9b43ac73aa6fcd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eaa35ee5_2edc1517",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/vm/list_vm.go",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "1caf448fe715f6e67b0a803c9b43ac73aa6fcd20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "565a1495_ab3cae75",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/vm/list_vm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-06T18:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaa35ee5_2edc1517",
+      "revId": "1caf448fe715f6e67b0a803c9b43ac73aa6fcd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
