@@ -63,6 +63,30 @@
       "revId": "41829ae897507d0a1458f1a3519569efa8bf17d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2c9c7d1_10a1d210",
+        "filename": "go/src/infra/appengine/cr-rev/backend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-08-06T02:10:56Z",
+      "side": 1,
+      "message": "Ah, yes.",
+      "parentUuid": "ea98e2db_d18ce024",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "41829ae897507d0a1458f1a3519569efa8bf17d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
