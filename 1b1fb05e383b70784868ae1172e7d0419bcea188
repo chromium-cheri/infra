@@ -70,6 +70,24 @@
       "revId": "1b1fb05e383b70784868ae1172e7d0419bcea188",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9217d41_e20f3d04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-08-06T18:33:48Z",
+      "side": 1,
+      "message": "Seems low risk to me and I\u0027d be comfortable deploying it on Monday.",
+      "parentUuid": "971bc566_de4af292",
+      "revId": "1b1fb05e383b70784868ae1172e7d0419bcea188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
