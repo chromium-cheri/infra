@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "391e1532_270d3cb7",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-08-06T02:59:46Z",
+      "side": 1,
+      "message": "According to the changelog, as of 0.16.0 python2.7 support is \"no longer guaranteed\" for this package, though I\u0027m not sure what that means in practice.",
+      "revId": "2f1302405a98411942c855ae0c91d39d8a05ee6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
