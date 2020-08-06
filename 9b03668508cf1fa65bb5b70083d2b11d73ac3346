@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "613c0340_d89588d5",
+        "filename": "go/src/infra/appengine/cr-rev/models/commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-06T23:31:44Z",
+      "side": 1,
+      "message": "https://docs.google.com/document/d/1v5ourL7vuytz_39pL4r5x-A0jpIK6AxXML0NwG5dTFs/edit#bookmark\u003did.4qoe63saj0o2\n\nThis is required to support redirects like crrev/3 and for API endpoint /get_numbering. It doesn\u0027t appear that individual fields have to be indexed. Since composite index supports ordering, I suppose it uses btree so I thought it would be more efficient to place high carnality field first, which is number.\n\nAlternative is to serialize those four arguments into a string, similarly to RepoID",
+      "parentUuid": "5d764758_033c4eef",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "9b03668508cf1fa65bb5b70083d2b11d73ac3346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66cdc3cd_a640fc88",
         "filename": "go/src/infra/appengine/cr-rev/models/commit.go",
         "patchSetId": 1
