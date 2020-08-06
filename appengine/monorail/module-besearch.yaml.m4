@@ -1,31 +1,21 @@
 # Copyright 2016 The Chromium Authors. All rights reserved.
-# Use of this source code is governed by a BSD-style
+# Use of this source code is govered by a BSD-style
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
 
-application: monorail-staging
+define(`_VERSION', `syscmd(`echo $_VERSION')')
+
 service: besearch
-version: 2013-03-18
 runtime: python27
 api_version: 1
 threadsafe: no
 
+instance_class: F4
+
 ifdef(`PROD', `
-instance_class: F4
 automatic_scaling:
   min_idle_instances: 40
   max_pending_latency: 0.2s
-')
-
-ifdef(`STAGING', `
-instance_class: F4
-automatic_scaling:
-  min_idle_instances: 40
-  max_pending_latency: 0.2s
-')
-
-ifdef(`DEMO', `
-instance_class: F4
 ')
 
 handlers:
@@ -48,10 +38,6 @@ ifdef(`PROD', `
 inbound_services:
 - warmup
 ')
-ifdef(`STAGING', `
-inbound_services:
-- warmup
-')
 
 libraries:
 - name: endpoints
@@ -59,7 +45,10 @@ libraries:
 - name: MySQLdb
   version: "latest"
 - name: django
-  version: 1.11
+  version: 1.4
+
+env_variables:
+  VERSION_ID: '_VERSION'
 
 skip_files:
 - ^(.*/)?#.*#$
