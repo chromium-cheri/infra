@@ -22,6 +22,30 @@
       "revId": "1226c12cc15666b0b58cf964ed970d0e1378a8f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04e7b20a_c3642c47",
+        "filename": "chromeperf/src/chromeperf/engine/evaluator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-08-06T08:01:20Z",
+      "side": 1,
+      "message": "Yeah, I\u0027d like stronger typing here. But AFAICT we\u0027re not allowed to use type annotations yet.\n\nIt\u0027s supposed to be a string, but it\u0027s not obvious here.\n\nWhen we\u0027re done defining the protocol buffers, we can transition all these to be more generic. I suspect we can further simplify this to remove the distinction between a vertex and a task. I can do that in a follow-up so that we don\u0027t need the intermediate types at this level.",
+      "parentUuid": "46c46dae_9bd6db43",
+      "range": {
+        "startLine": 157,
+        "startChar": 45,
+        "endLine": 157,
+        "endChar": 66
+      },
+      "revId": "1226c12cc15666b0b58cf964ed970d0e1378a8f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
