@@ -16,6 +16,24 @@
       "revId": "1b1fb05e383b70784868ae1172e7d0419bcea188",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92372111_dc6c7440",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-08-06T17:13:08Z",
+      "side": 1,
+      "message": "I think it would be fine to submit this week, but don\u0027t want to add pressure to Primary Trooper when I won\u0027t be around to help fix it (by reverting and cherry-picking the revert)",
+      "parentUuid": "91483619_1c3acccb",
+      "revId": "1b1fb05e383b70784868ae1172e7d0419bcea188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
