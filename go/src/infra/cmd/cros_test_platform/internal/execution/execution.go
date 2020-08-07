@@ -62,6 +62,13 @@ func NewRunner(workerConfig *config.Config_SkylabWorker, parentTaskID string, de
 func (r *Runner) LaunchAndWait(ctx context.Context, c skylab.Client) error {
 	defer func() { r.waiting = false }()
 
+	// TODO: We may fail to Close() the individual requests if we fail between a
+	// call to NewRunner() and this function.
+	// To fix this, merge NewRunner() and LaunchAndWait() into a single method.
+	for _, ts := range r.requestTaskSets {
+		defer ts.Close()
+	}
+
 	if err := r.launchTasks(ctx, c); err != nil {
 		return err
 	}
