@@ -1,0 +1,148 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f3de375_4b814fa1",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-07T16:50:19Z",
+      "side": 1,
+      "message": "\u003e \"adress\" is a possible misspelling of \"address\".\n\nPlease fix.",
+      "parentUuid": "b4a82069_0d051205",
+      "range": {
+        "startLine": 161,
+        "startChar": 40,
+        "endLine": 161,
+        "endChar": 46
+      },
+      "revId": "f0778ed869b427d9871b4a04259908ba723e762b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aee6294c_c3bb25f8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-07T16:50:19Z",
+      "side": 1,
+      "message": "\u003e \"adress\" is a possible misspelling of \"address\".\n\nPlease fix.",
+      "parentUuid": "ace771d4_5cb6f24a",
+      "range": {
+        "startLine": 163,
+        "startChar": 70,
+        "endLine": 163,
+        "endChar": 76
+      },
+      "revId": "f0778ed869b427d9871b4a04259908ba723e762b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46063f04_e6fd0cc1",
+        "filename": "go/src/infra/unifiedfleet/app/controller/kvm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-07T16:50:19Z",
+      "side": 1,
+      "message": "\u003e \"adress\" is a possible misspelling of \"address\".\n\nPlease fix.",
+      "parentUuid": "6628e00d_60768ced",
+      "range": {
+        "startLine": 145,
+        "startChar": 40,
+        "endLine": 145,
+        "endChar": 46
+      },
+      "revId": "f0778ed869b427d9871b4a04259908ba723e762b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff3680af_e88d6f89",
+        "filename": "go/src/infra/unifiedfleet/app/controller/kvm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-07T16:50:19Z",
+      "side": 1,
+      "message": "\u003e \"adress\" is a possible misspelling of \"address\".\n\nPlease fix.",
+      "parentUuid": "f04a86fc_11c0bc17",
+      "range": {
+        "startLine": 147,
+        "startChar": 70,
+        "endLine": 147,
+        "endChar": 76
+      },
+      "revId": "f0778ed869b427d9871b4a04259908ba723e762b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a91524b1_64000388",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-07T16:50:19Z",
+      "side": 1,
+      "message": "\u003e \"adress\" is a possible misspelling of \"address\".\n\nPlease fix.",
+      "parentUuid": "a33d503c_883176ca",
+      "range": {
+        "startLine": 143,
+        "startChar": 40,
+        "endLine": 143,
+        "endChar": 46
+      },
+      "revId": "f0778ed869b427d9871b4a04259908ba723e762b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b6eb3d0_bc7abbbb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-07T16:50:19Z",
+      "side": 1,
+      "message": "\u003e \"adress\" is a possible misspelling of \"address\".\n\nPlease fix.",
+      "parentUuid": "3722e8d1_7827535a",
+      "range": {
+        "startLine": 145,
+        "startChar": 70,
+        "endLine": 145,
+        "endChar": 76
+      },
+      "revId": "f0778ed869b427d9871b4a04259908ba723e762b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
