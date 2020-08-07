@@ -42,6 +42,10 @@ def RunSteps(api):
         api.path.join('go', 'deps.lock')
     ]))
 
+    with api.context(cwd=api.path['checkout'].join('appengine', 'monorail')):
+      api.step('monorail pip install',
+               ['pip2', 'install', '-t', 'lib', '-r', 'requirements.txt'])
+
     with api.step.defer_results():
       with api.context(cwd=co.path.join(patch_root)):
         if api.platform.arch != 'arm':

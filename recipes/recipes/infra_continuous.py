@@ -226,6 +226,10 @@ def build_main(api, checkout, buildername, project_name, repo_url, rev):
 
 
 def run_python_tests(api, project_name):
+  with api.context(cwd=api.path['checkout'].join('appengine', 'monorail')):
+    api.step('monorail pip install',
+             ['pip2', 'install', '-t', 'lib', '-r', 'requirements.txt'])
+
   with api.step.defer_results():
     with api.context(cwd=api.path['checkout']):
       # Run Linux tests everywhere, Windows tests only on public CI.

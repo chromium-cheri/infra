@@ -183,6 +183,18 @@
   },
   {
     "cmd": [
+      "pip2",
+      "install",
+      "-t",
+      "lib",
+      "-r",
+      "requirements.txt"
+    ],
+    "cwd": "[CACHE]/infra_gclient_with_go/infra/appengine/monorail",
+    "name": "monorail pip install"
+  },
+  {
+    "cmd": [
       "python",
       "-u",
       "[CACHE]/infra_gclient_with_go/infra/recipes/recipes.py",
