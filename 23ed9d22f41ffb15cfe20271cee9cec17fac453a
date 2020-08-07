@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b8c7cbd_de3d87c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-07T15:34:31Z",
+      "side": 1,
+      "message": "deployed from Spinnaker:\nhttps://monorail-dev-default-v063-dot-monorail-dev.uc.r.appspot.com/p/monorail/issues/list\nusing branch\nhttps://chromium.googlesource.com/infra/infra/+/refs/releases/monorail/test-release which has HEAD at this CL.\nno traffic was migrated to this version. I will delete it when this CL is resolved.\n\ndeployed from `make deploy_dev`\nhttps://www.google.com/url?q\u003dhttps%3A%2F%2F34040-4dad26e-tainted-jojwang-fix-yaml-dot-monorail-dev.uc.r.appspot.com",
+      "revId": "23ed9d22f41ffb15cfe20271cee9cec17fac453a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03d337ba_380f2155",
+        "filename": "appengine/monorail/app.yaml.m4",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-07T15:34:31Z",
+      "side": 1,
+      "message": "This was not in app-cloud.yaml.m4 so this was never deployed with Spinnaker to our deployed monorail-dev/staging/prod.\n\nAdding this to the Spinnaker deployment will cause Error: \n`PERMISSION_DENIED: Operation is not allowed. The \"vpcaccess.connectors.use\" permission is required.`\n\nunless we add \nthe \"Cloud Functions Service Agent\" to our Spinnaker account within monorail-dev/staging/prod\nhttps://cloud.google.com/iam/docs/understanding-roles\n\nI added the role for monorail-dev, will add to monorail-staging/prod if this gets lgtm.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 21
+      },
+      "revId": "23ed9d22f41ffb15cfe20271cee9cec17fac453a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
