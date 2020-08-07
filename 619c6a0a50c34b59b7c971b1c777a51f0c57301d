@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a6b14f9_5c0c9996",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-08-07T16:56:56Z",
+      "side": 1,
+      "message": "A few small questions which apply throughout.",
+      "revId": "619c6a0a50c34b59b7c971b1c777a51f0c57301d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01c78c37_5ce2baf2",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-08-07T16:56:56Z",
+      "side": 1,
+      "message": "What effect does this have? Will different backends be selected as a result of the app name? Is there a reason monorail-dev couldn\u0027t be used here?",
+      "range": {
+        "startLine": 94,
+        "startChar": 33,
+        "endLine": 94,
+        "endChar": 40
+      },
+      "revId": "619c6a0a50c34b59b7c971b1c777a51f0c57301d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cdfdc58_9f7377ac",
+        "filename": "appengine/monorail/app.yaml.m4",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-08-07T16:56:56Z",
+      "side": 1,
+      "message": "If I\u0027m not mistaken, GNU Make lets you refer to env vars with `${_VERSION}` per https://www.gnu.org/software/make/manual/html_node/Environment.html",
+      "range": {
+        "startLine": 12,
+        "startChar": 28,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "619c6a0a50c34b59b7c971b1c777a51f0c57301d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e53db37_91bcf3fe",
+        "filename": "appengine/monorail/app.yaml.m4",
+        "patchSetId": 11
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-08-07T16:56:56Z",
+      "side": 1,
+      "message": "If I\u0027m understanding correctly, `VERSION_ID: ${_VERSION}` might work here and the `define()` above can be removed.",
+      "range": {
+        "startLine": 106,
+        "startChar": 15,
+        "endLine": 106,
+        "endChar": 23
+      },
+      "revId": "619c6a0a50c34b59b7c971b1c777a51f0c57301d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
