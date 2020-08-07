@@ -15,6 +15,7 @@ import (
 
 	bqlib "infra/libs/cros/lab_inventory/bq"
 	"infra/unifiedfleet/app/cron"
+	"infra/unifiedfleet/app/model/configuration"
 	"infra/unifiedfleet/app/util"
 )
 
@@ -69,6 +70,12 @@ func dumpToBQ(ctx context.Context) (err error) {
 	logging.Debugf(ctx, "Dumping to BQ")
 	curTime := time.Now()
 	curTimeStr := bqlib.GetPSTTimeStamp(curTime)
+	if err := configuration.SaveSnapshotConfig(ctx, &configuration.RuntimeConfigEntity{
+		Name:               "ufs",
+		SnapshotCurTimeStr: curTimeStr,
+	}); err != nil {
+		return err
+	}
 	bqClient := get(ctx)
 	if err := dumpConfigurations(ctx, bqClient, curTimeStr); err != nil {
 		return errors.Annotate(err, "dump configurations").Err()
@@ -111,6 +118,7 @@ func dumpCrosNetwork(ctx context.Context) (err error) {
 
 // unique key used to store and retrieve context.
 var contextKey = util.Key("ufs bigquery-client key")
+var projectKey = util.Key("ufs bigquery-project key")
 
 // Use installs bigquery client to context.
 func Use(ctx context.Context, bqClient *bigquery.Client) context.Context {
@@ -119,4 +127,13 @@ func Use(ctx context.Context, bqClient *bigquery.Client) context.Context {
 
 func get(ctx context.Context) *bigquery.Client {
 	return ctx.Value(contextKey).(*bigquery.Client)
+}
+
+// UseProject installs project name to context.
+func UseProject(ctx context.Context, project string) context.Context {
+	return context.WithValue(ctx, projectKey, project)
+}
+
+func getProject(ctx context.Context) string {
+	return ctx.Value(projectKey).(string)
 }

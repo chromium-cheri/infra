@@ -7,6 +7,7 @@ package dumper
 import (
 	"context"
 	"fmt"
+	"time"
 
 	"cloud.google.com/go/bigquery"
 	"github.com/golang/protobuf/proto"
@@ -22,6 +23,7 @@ import (
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
 	"infra/unifiedfleet/app/model/state"
+	"infra/unifiedfleet/app/util"
 )
 
 const ufsDatasetName = "ufs"
@@ -34,16 +36,19 @@ func dumpChangeEventHelper(ctx context.Context, bqClient *bigquery.Client) error
 		return errors.Annotate(err, "get all change events' entities").Err()
 	}
 	msgs := make([]proto.Message, 0)
+	keys := make(map[string]bool, 0)
 	for _, p := range changes {
 		logging.Debugf(ctx, "%#v", p)
 		data, err := p.GetProto()
 		if err != nil {
 			continue
 		}
+		change := data.(*ufspb.ChangeEvent)
 		msg := &apibq.ChangeEventRow{
-			ChangeEvent: data.(*ufspb.ChangeEvent),
+			ChangeEvent: change,
 		}
 		msgs = append(msgs, msg)
+		keys[change.GetName()] = true
 	}
 	logging.Debugf(ctx, "Dumping %d change events to BigQuery", len(msgs))
 	if err := uploader.Put(ctx, msgs...); err != nil {
@@ -57,7 +62,37 @@ func dumpChangeEventHelper(ctx context.Context, bqClient *bigquery.Client) error
 		return err
 	}
 	logging.Debugf(ctx, "Finish deleting successfully")
-	return nil
+	return uploadSnapshot(ctx, bqClient, keys)
+}
+
+func uploadSnapshot(ctx context.Context, bqClient *bigquery.Client, changeKeys map[string]bool) (err error) {
+	defer func() {
+		dumpSnapshotTick.Add(ctx, 1, err == nil)
+	}()
+
+	q := bqClient.Query(fmt.Sprintf("SELECT MAX(_PARTITIONDATE) as latest FROM `%s.ufs.machines`", getProject(ctx)))
+	it, err := q.Read(ctx)
+	if err != nil {
+		return err
+	}
+	type mapping struct {
+		latest string
+	}
+	var d mapping
+	err = it.Next(&d)
+	if err != nil {
+		return err
+	}
+	curTimeStr := d.latest
+	msgs := make(map[string][]proto.Message, 0)
+	for ck := range changeKeys {
+		prefix := util.GetPrefix(ck)
+		switch prefix {
+		case util.MachineCollection:
+			uploader := bqlib.InitBQUploaderWithClient(ctx, bqClient, ufsDatasetName, fmt.Sprintf("machines$%s", curTimeStr))
+			msgs[util.MachineCollection] = append(msgs[util.MachineCollection])
+		}
+	}
 }
 
 func dumpConfigurations(ctx context.Context, bqClient *bigquery.Client, curTimeStr string) (err error) {
