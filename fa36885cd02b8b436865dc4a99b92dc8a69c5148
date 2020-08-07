@@ -16,6 +16,74 @@
       "revId": "fa36885cd02b8b436865dc4a99b92dc8a69c5148",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6f7c231_45e25080",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-08-07T19:24:26Z",
+      "side": 1,
+      "message": "I added a few comments. This is slightly under-tested as I just made discovered that these changes were required today. \n\nI have not fully tested what changes are required for the API and latency insensitive modules. \n\nI am certain that the changes that were made to the research and default are required. ",
+      "revId": "fa36885cd02b8b436865dc4a99b92dc8a69c5148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40b4fd9a_dbe74bac",
+        "filename": "appengine/monorail/app.yaml.m4",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-08-07T19:24:26Z",
+      "side": 1,
+      "message": "There will eventually be a third conditional which will connect to the vpc-connector on prod.",
+      "revId": "fa36885cd02b8b436865dc4a99b92dc8a69c5148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d0bf74f_96d66952",
+        "filename": "appengine/monorail/module-besearch.yaml.m4",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-08-07T19:24:26Z",
+      "side": 1,
+      "message": "This is definitely required here.",
+      "revId": "fa36885cd02b8b436865dc4a99b92dc8a69c5148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8fd7d23_705155f7",
+        "filename": "appengine/monorail/module-latency-insensitive.yaml.m4",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-08-07T19:24:26Z",
+      "side": 1,
+      "message": "I am not entiely sure if this is necessary here. This forces HTTP lib to use the socket api rather than URL fetch. See here: https://cloud.google.com/appengine/docs/standard/python/sockets#making_httplib_use_sockets",
+      "revId": "fa36885cd02b8b436865dc4a99b92dc8a69c5148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
