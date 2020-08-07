@@ -22,6 +22,30 @@
       "revId": "6149ee25ea75a8f21a0c1e37a3fba0515c64f6ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "139c2623_2fb9f20b",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/hart.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-08-07T15:24:07Z",
+      "side": 1,
+      "message": "It should not affect the browser machine entries. Those are not keyed by asset tag, I didn\u0027t find any asset info for the keys that are currently in UFS datastore",
+      "parentUuid": "d7e0a8b7_025f196d",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 63
+      },
+      "revId": "6149ee25ea75a8f21a0c1e37a3fba0515c64f6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
