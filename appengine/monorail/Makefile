@@ -138,7 +138,7 @@ pylint:
 py3lint:
 	pylint --py3k *py {$(PY_DIRS)}{/,/test/}*py
 
-config: config_prod_cloud config_non_prod
+config: config_prod_cloud config_dev
 
 config_prod:
 	m4 -DPROD < app.yaml.m4 > app.yaml
@@ -146,17 +146,14 @@ config_prod:
 	m4 -DPROD < module-latency-insensitive.yaml.m4 > module-latency-insensitive.yaml
 	m4 -DPROD < module-api.yaml.m4 > module-api.yaml
 
+# Generate yaml files used by spinnaker. Spinnaker uses *.prod.yaml to differentiate
+# the yaml files for monorail-prod/monorail-staging and the *.yaml files for deploying
+# monorail-dev.
 config_prod_cloud:
-	m4 -DPROD < app-cloud.yaml.m4 > app.prod.yaml
-	m4 -DPROD < module-besearch-cloud.yaml.m4 > besearch.prod.yaml
-	m4 -DPROD < module-latency-insensitive-cloud.yaml.m4 > latency-insensitive.prod.yaml
-	m4 -DPROD < module-api-cloud.yaml.m4 > api.prod.yaml
-
-config_non_prod:
-	m4 < app-cloud.yaml.m4 > app.yaml
-	m4 < module-besearch-cloud.yaml.m4 > besearch.yaml
-	m4 < module-latency-insensitive-cloud.yaml.m4 > latency-insensitive.yaml
-	m4 < module-api-cloud.yaml.m4 > api.yaml
+	m4 -DPROD < appyaml.m4 > app.prod.yaml
+	m4 -DPROD < module-besearchyaml.m4 > besearch.prod.yaml
+	m4 -DPROD < module-latency-insensitiveyaml.m4 > latency-insensitive.prod.yaml
+	m4 -DPROD < module-api.yaml.m4 > api.prod.yaml
 
 config_staging:
 	m4 -DSTAGING < app.yaml.m4 > app.yaml
