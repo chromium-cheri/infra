@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "18370181_850b214c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-07T15:35:14Z",
+      "side": 1,
+      "message": "see https://bugs.chromium.org/p/monorail/issues/detail?id\u003d8071#c5\nfor full context of all issues/bugs",
+      "revId": "23ed9d22f41ffb15cfe20271cee9cec17fac453a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03d337ba_380f2155",
         "filename": "appengine/monorail/app.yaml.m4",
         "patchSetId": 10
