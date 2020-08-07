@@ -82,6 +82,54 @@
     },
     {
       "key": {
+        "uuid": "f5a8e93c_b02a190c",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-07T22:39:22Z",
+      "side": 1,
+      "message": "Using \"m\" now.",
+      "parentUuid": "ea7f2884_9f8c7b86",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "ba4c7ed5161c18bee8c72c2aa5b29d7fec2246a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80a0deb0_38e31edf",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-07T22:39:22Z",
+      "side": 1,
+      "message": "Alright, let\u0027s go with\n```\nfunc (m *lroManager) newOperation *longrunning.Operation {...}\n```\n\nWhich will create the newly managed Operation.",
+      "parentUuid": "4c9c2ce2_f4b4bf2d",
+      "range": {
+        "startLine": 29,
+        "startChar": 27,
+        "endLine": 29,
+        "endChar": 42
+      },
+      "revId": "ba4c7ed5161c18bee8c72c2aa5b29d7fec2246a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "129706b5_c8c3b9f0",
         "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
         "patchSetId": 1
@@ -96,6 +144,24 @@
       "revId": "ba4c7ed5161c18bee8c72c2aa5b29d7fec2246a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f317812c_cee0f039",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-07T22:39:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "129706b5_c8c3b9f0",
+      "revId": "ba4c7ed5161c18bee8c72c2aa5b29d7fec2246a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +205,48 @@
     },
     {
       "key": {
+        "uuid": "3ba8c961_3ab7b611",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-07T22:39:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65c48549_f2708144",
+      "range": {
+        "startLine": 38,
+        "startChar": 72,
+        "endLine": 38,
+        "endChar": 76
+      },
+      "revId": "ba4c7ed5161c18bee8c72c2aa5b29d7fec2246a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c923954_0b971366",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-07T22:39:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f4af544_770dd6c3",
+      "revId": "ba4c7ed5161c18bee8c72c2aa5b29d7fec2246a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e7a1558_83bf7039",
         "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
         "patchSetId": 1
@@ -156,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "e52d4427_c81fc49c",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-07T22:39:22Z",
+      "side": 1,
+      "message": "SG, can implement later with filter logic.",
+      "parentUuid": "7e7a1558_83bf7039",
+      "revId": "ba4c7ed5161c18bee8c72c2aa5b29d7fec2246a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81a4a6d5_264a07e1",
         "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
         "patchSetId": 1
@@ -170,6 +296,24 @@
       "revId": "ba4c7ed5161c18bee8c72c2aa5b29d7fec2246a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aee79633_c047111a",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-07T22:39:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81a4a6d5_264a07e1",
+      "revId": "ba4c7ed5161c18bee8c72c2aa5b29d7fec2246a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -196,6 +340,30 @@
     },
     {
       "key": {
+        "uuid": "f85d5963_462f9ac3",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-07T22:39:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbd6d9fe_dd67282e",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 3
+      },
+      "revId": "ba4c7ed5161c18bee8c72c2aa5b29d7fec2246a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16b2ae87_79142366",
         "filename": "go/src/infra/cros/cmd/common-tls/server.go",
         "patchSetId": 1
@@ -210,6 +378,24 @@
       "revId": "ba4c7ed5161c18bee8c72c2aa5b29d7fec2246a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8378e2fc_3b78d380",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-07T22:39:22Z",
+      "side": 1,
+      "message": "Great idea, registered the LROManger directly.",
+      "parentUuid": "16b2ae87_79142366",
+      "revId": "ba4c7ed5161c18bee8c72c2aa5b29d7fec2246a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
