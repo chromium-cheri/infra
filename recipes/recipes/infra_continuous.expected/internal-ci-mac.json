@@ -109,6 +109,23 @@
   },
   {
     "cmd": [
+      "pip2",
+      "install",
+      "-t",
+      "lib",
+      "-r",
+      "requirements.txt"
+    ],
+    "cwd": "[CACHE]/infra_internal_gclient_with_go/infra_internal/appengine/monorail",
+    "env_prefixes": {
+      "PATH": [
+        "/opt/infra-system/bin"
+      ]
+    },
+    "name": "monorail pip install"
+  },
+  {
+    "cmd": [
       "cipd",
       "ensure",
       "-root",
