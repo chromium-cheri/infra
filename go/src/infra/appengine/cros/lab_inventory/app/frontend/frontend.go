@@ -28,6 +28,8 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 			grpcmon.UnaryServerInterceptor,
 			grpcutil.UnaryServerPanicCatcherInterceptor,
 		),
+		// Allow cross origin request access. May need to tighten to only local dev.
+		AccessControl: prpc.AllowOriginAll,
 	}
 	api.RegisterInventoryServer(&s, &api.DecoratedInventory{
 		Service: &InventoryServerImpl{},
