@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "bcaa0de1_21b5f67b",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-07T17:52:41Z",
+      "side": 1,
+      "message": "This is replacing the \n`application: monorail-staging` line that we\u0027re removing in app.yaml.m4 because the Spinnaker environment does not accept yaml files with `application` or `version`.\n\nAnd I stuck with `monorail-staging` rather than switch to  `monorail-dev` because I think  \nwe have some spam training stuff set up to use the monorail-staging app_id in the local environment.\n\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/settings.py;l\u003d370?q\u003d%22monorail-staging%22\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/features/spamtraining.py;l\u003d33?q\u003d%22monorail-staging%22\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/tools/ml/spam.py;l\u003d142?q\u003d%22monorail-staging%22\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nAdded a comment to explain this.",
+      "parentUuid": "01c78c37_5ce2baf2",
+      "range": {
+        "startLine": 94,
+        "startChar": 33,
+        "endLine": 94,
+        "endChar": 40
+      },
+      "revId": "619c6a0a50c34b59b7c971b1c777a51f0c57301d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4cdfdc58_9f7377ac",
         "filename": "appengine/monorail/app.yaml.m4",
         "patchSetId": 11
