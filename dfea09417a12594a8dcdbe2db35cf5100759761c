@@ -33,6 +33,24 @@
       "revId": "dfea09417a12594a8dcdbe2db35cf5100759761c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8280d72_8ef3bf58",
+        "filename": "go/src/infra/tools/migrator/report_csv.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-07T01:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08795f83_66c31a3e",
+      "revId": "dfea09417a12594a8dcdbe2db35cf5100759761c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
