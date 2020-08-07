@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7e0a8b7_025f196d",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/hart.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-07T06:18:48Z",
+      "side": 1,
+      "message": "there\u0027re currently 6000 browser servers. Will this cause lots of unnecessary traffic?",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 63
+      },
+      "revId": "6149ee25ea75a8f21a0c1e37a3fba0515c64f6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
