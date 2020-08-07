@@ -22,6 +22,30 @@
       "revId": "74cdcccc8563f812f8d4e420fefda155efd26591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47a86bd4_02c57a3b",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/kvm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-07T16:46:26Z",
+      "side": 1,
+      "message": "I will add mac_address together for all the resources in a future CL. Initial chat with browser team was Macaddress indexing for nic/drac. Will check if we need to index for other resources as well.",
+      "parentUuid": "056651a5_1b00eb4b",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 14
+      },
+      "revId": "74cdcccc8563f812f8d4e420fefda155efd26591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
