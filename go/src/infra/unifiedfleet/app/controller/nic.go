@@ -140,9 +140,9 @@ func UpdateNic(ctx context.Context, nic *ufspb.Nic, machineName string, mask *fi
 			}
 		} else {
 			// This check is for json file input
-			// User is not allowed to update mac address of a nic
+			// User is not allowed to update mac adress of a nic
 			// instead user has to delete the old nic and add new nic with new mac address
-			// macaddress is associated with DHCP config, so we dont allow mac address update for a nic
+			// macaddress is associated with DHCP config, so we dont allow mac adress update for a nic
 			if oldNic.GetMacAddress() != "" && oldNic.GetMacAddress() != nic.GetMacAddress() {
 				return status.Error(codes.InvalidArgument, "UpdateNic - This nic's mac address is already set. "+
 					"Updating mac address for the nic is not allowed.\nInstead delete the nic and add a new nic with updated mac address.")

@@ -158,9 +158,9 @@ func UpdateDrac(ctx context.Context, drac *ufspb.Drac, machineName string, mask 
 			}
 		} else {
 			// This check is for json file input
-			// User is not allowed to update mac address of a drac
+			// User is not allowed to update mac adress of a drac
 			// instead user has to delete the old drac and add new drac with new mac address
-			// macaddress is associated with DHCP config, so we dont allow mac address update for a drac
+			// macaddress is associated with DHCP config, so we dont allow mac adress update for a drac
 			if oldDrac.GetMacAddress() != "" && oldDrac.GetMacAddress() != drac.GetMacAddress() {
 				return status.Error(codes.InvalidArgument, "UpdateDrac - This drac's mac address is already set. "+
 					"Updating mac address for the drac is not allowed.\nInstead delete the drac and add a new drac with updated mac address.")
