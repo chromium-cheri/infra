@@ -117,6 +117,75 @@
       "revId": "745a7a4425ebe019561f76479ec524ad629bf9c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23dc0f99_e637118e",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-08-07T16:47:10Z",
+      "side": 1,
+      "message": "I was a little confused by the reuse of the `issues` variable. It might be easier if we called this something else, maybe project_issues?",
+      "range": {
+        "startLine": 1911,
+        "startChar": 15,
+        "endLine": 1911,
+        "endChar": 21
+      },
+      "revId": "745a7a4425ebe019561f76479ec524ad629bf9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "322b94f2_492b525d",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 1914,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-08-07T16:47:10Z",
+      "side": 1,
+      "message": "ModifyIssues is pretty long, would it make it more readable (and easier to test?) if we made two helper methods here? One method to handle sending one email for one issue and another method to handle a bulk email for multiple issues.",
+      "range": {
+        "startLine": 1914,
+        "startChar": 8,
+        "endLine": 1914,
+        "endChar": 28
+      },
+      "revId": "745a7a4425ebe019561f76479ec524ad629bf9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44f949ef_1763a8b5",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 1927,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-08-07T16:47:10Z",
+      "side": 1,
+      "message": "involved?",
+      "range": {
+        "startLine": 1927,
+        "startChar": 40,
+        "endLine": 1927,
+        "endChar": 48
+      },
+      "revId": "745a7a4425ebe019561f76479ec524ad629bf9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
