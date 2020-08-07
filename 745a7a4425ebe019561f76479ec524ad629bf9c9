@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "a73b463e_9bece24f",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-07T19:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23dc0f99_e637118e",
+      "range": {
+        "startLine": 1911,
+        "startChar": 15,
+        "endLine": 1911,
+        "endChar": 21
+      },
+      "revId": "745a7a4425ebe019561f76479ec524ad629bf9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "322b94f2_492b525d",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 17
@@ -190,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "81fe78f3_6a9f34c1",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 1914,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-07T19:37:37Z",
+      "side": 1,
+      "message": "Split into two helper methods for readability. But I don\u0027t think we would get extra coverage for separate tests to be worth the extra code. The main concern is that these two methods work correctly in the context of the ModifyIssues method which is extremely complicated. What I would want to test for the two helper methods are already tested in the testModifyIssues{Noop} tests.",
+      "parentUuid": "322b94f2_492b525d",
+      "range": {
+        "startLine": 1914,
+        "startChar": 8,
+        "endLine": 1914,
+        "endChar": 28
+      },
+      "revId": "745a7a4425ebe019561f76479ec524ad629bf9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44f949ef_1763a8b5",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 17
@@ -210,6 +258,30 @@
       "revId": "745a7a4425ebe019561f76479ec524ad629bf9c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a2a8fb3_636c0d1a",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 1927,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-07T19:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44f949ef_1763a8b5",
+      "range": {
+        "startLine": 1927,
+        "startChar": 40,
+        "endLine": 1927,
+        "endChar": 48
+      },
+      "revId": "745a7a4425ebe019561f76479ec524ad629bf9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
