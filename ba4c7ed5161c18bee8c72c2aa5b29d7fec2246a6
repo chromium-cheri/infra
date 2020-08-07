@@ -36,6 +36,143 @@
     },
     {
       "key": {
+        "uuid": "4c9c2ce2_f4b4bf2d",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-07T21:51:30Z",
+      "side": 1,
+      "message": "Suggest making this private since it\u0027s not needed to implement OperationsServer\n\nI think the API you want for this method is instead:\n\n newOperation() *longrunning.Operation\n\nand have the method generate a UUID for the operation name.  You don\u0027t have to worry about errors from conflicting names either.",
+      "range": {
+        "startLine": 29,
+        "startChar": 27,
+        "endLine": 29,
+        "endChar": 42
+      },
+      "revId": "ba4c7ed5161c18bee8c72c2aa5b29d7fec2246a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea7f2884_9f8c7b86",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-07T21:51:30Z",
+      "side": 1,
+      "message": "Convention is to use single letter for method receiver, e.g., m",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "ba4c7ed5161c18bee8c72c2aa5b29d7fec2246a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "129706b5_c8c3b9f0",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-07T21:51:30Z",
+      "side": 1,
+      "message": "Merge with if statement",
+      "revId": "ba4c7ed5161c18bee8c72c2aa5b29d7fec2246a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f4af544_770dd6c3",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-07T21:51:30Z",
+      "side": 1,
+      "message": "It\u0027s conventional to put the error logic path in the if blocks, so the non-error logic path runs down the top level in the function body.",
+      "revId": "ba4c7ed5161c18bee8c72c2aa5b29d7fec2246a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65c48549_f2708144",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-07T21:51:30Z",
+      "side": 1,
+      "message": "Recommend not putting parens around the name.  It\u0027s not necessary most of the time.  If you absolutely need to disambiguate, you should use %#v instead.",
+      "range": {
+        "startLine": 38,
+        "startChar": 72,
+        "endLine": 38,
+        "endChar": 76
+      },
+      "revId": "ba4c7ed5161c18bee8c72c2aa5b29d7fec2246a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e7a1558_83bf7039",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-07T21:51:30Z",
+      "side": 1,
+      "message": "probably better to leave this unimplemented.  It\u0027s non-trivial to implement properly, and this implementation is not compliant",
+      "revId": "ba4c7ed5161c18bee8c72c2aa5b29d7fec2246a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81a4a6d5_264a07e1",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-07T21:51:30Z",
+      "side": 1,
+      "message": "It\u0027s conventional to put the error logic path in the if blocks, so the non-error logic path runs down the top level in the function body.",
+      "revId": "ba4c7ed5161c18bee8c72c2aa5b29d7fec2246a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dbd6d9fe_dd67282e",
         "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
         "patchSetId": 1
@@ -53,6 +190,23 @@
         "endLine": 78,
         "endChar": 3
       },
+      "revId": "ba4c7ed5161c18bee8c72c2aa5b29d7fec2246a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16b2ae87_79142366",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-07T21:51:30Z",
+      "side": 1,
+      "message": "You can just embed lroManager so you don\u0027t have to define these boilerplate methods.\n\nEdit: or it\u0027s probably better to just register lroMgr as the OperationsServer above rather than the entire server",
       "revId": "ba4c7ed5161c18bee8c72c2aa5b29d7fec2246a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
