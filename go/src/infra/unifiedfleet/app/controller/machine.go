@@ -24,51 +24,96 @@ import (
 	"infra/unifiedfleet/app/util"
 )
 
-// CreateMachine creates a new machine in datastore.
-//
-// Checks if the resources referenced by the Machine input already exists
-// in the system before creating a new Machine
-func CreateMachine(ctx context.Context, machine *ufspb.Machine) (*ufspb.Machine, error) {
+// MachineRegistration creates a new machine, new nic and a new drac in datastore.
+func MachineRegistration(ctx context.Context, machine *ufspb.Machine) (*ufspb.Machine, error) {
+	nics := machine.GetChromeBrowserMachine().GetNics()
+	drac := machine.GetChromeBrowserMachine().GetDrac()
 	f := func(ctx context.Context) error {
-		// 1. Validate input
-		if err := validateCreateMachine(ctx, machine); err != nil {
-			return err
+		var err error
+		// Validate input
+		if err = validateMachineRegistration(ctx, machine); err != nil {
+			return errors.Annotate(err, "MachineRegistration - validation failed").Err()
 		}
 
-		// 2. Make sure OUTPUT_ONLY fields are set to empty
-		if machine.GetChromeBrowserMachine() != nil {
-			// These are output only field. User is not allowed to set these value.
-			// Overwrite it with empty values.
+		// Create nics
+		if nics != nil {
+			var n []string = make([]string, 0, len(nics))
+			for _, nic := range nics {
+				n = append(n, nic.Name)
+				// Fill the machine/rack/lab to nic OUTPUT only fields
+				nic.Machine = machine.GetName()
+				nic.Rack = machine.GetLocation().GetRack()
+				nic.Lab = machine.GetLocation().GetLab().String()
+			}
+
+			// we use this func as it is a non-atomic operation and can be used to
+			// run within a transaction to make it atomic. Datastore doesnt allow
+			// nested transactions.
+			if _, err = registration.BatchUpdateNics(ctx, nics); err != nil {
+				return errors.Annotate(err, "MachineRegistration - unable to batch update nics").Err()
+			}
+
+			// we dont store nic details inside a machine object
+			// we have a separate nic table indexed by machine name
 			machine.GetChromeBrowserMachine().Nics = nil
-			machine.GetChromeBrowserMachine().Drac = ""
 		}
 
-		// 3. Create the machine
+		// Create drac
+		if drac != nil {
+			// Fill the machine/rack/lab to drac OUTPUT only fields
+			drac.Machine = machine.GetName()
+			drac.Rack = machine.GetLocation().GetRack()
+			drac.Lab = machine.GetLocation().GetLab().String()
+
+			// we use this func as it is a non-atomic operation and can be used to
+			// run within a transaction to make it atomic. Datastore doesnt allow
+			// nested transactions.
+			if _, err = registration.BatchUpdateDracs(ctx, []*ufspb.Drac{drac}); err != nil {
+				return errors.Annotate(err, "MachineRegistration - unable to batch update drac").Err()
+			}
+			// we dont store drac details inside a machine object
+			// We have a separate drac table indexed by machine name
+			machine.GetChromeBrowserMachine().Drac = nil
+		}
+
+		// Create the machine
 		// we use this func as it is a non-atomic operation and can be used to
 		// run within a transaction to make it atomic. Datastore doesnt allow
 		// nested transactions.
-		if _, err := registration.BatchUpdateMachines(ctx, []*ufspb.Machine{machine}); err != nil {
-			return err
+		if _, err = registration.BatchUpdateMachines(ctx, []*ufspb.Machine{machine}); err != nil {
+			return errors.Annotate(err, "MachineRegistration - unable to batch update machine").Err()
 		}
 
-		// 4. Update machine state
-		if _, err := state.BatchUpdateStates(ctx, []*ufspb.StateRecord{
+		if machine.GetChromeBrowserMachine() != nil {
+			// We fill the machine object with newly created nics/drac from nic/drac table
+			// This will have all the extra information for nics/drac(machine name, updated time.. etc)
+			machine.GetChromeBrowserMachine().Nics = nics
+			machine.GetChromeBrowserMachine().Drac = drac
+		}
+
+		// Update machine state
+		if _, err = state.BatchUpdateStates(ctx, []*ufspb.StateRecord{
 			{
 				State:        ufspb.State_STATE_REGISTERED,
 				ResourceName: util.AddPrefix(util.MachineCollection, machine.GetName()),
 				User:         util.CurrentUser(ctx),
 			},
 		}); err != nil {
-			return err
+			return errors.Annotate(err, "MachineRegistration - unable to batch update state").Err()
 		}
 		return nil
 	}
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		logging.Errorf(ctx, "Failed to create machine in datastore: %s", err)
-		return nil, err
+		return nil, errors.Annotate(err, "MachineRegistration - failed to create machine/nics/drac in datastore").Err()
 	}
-	SaveChangeEvents(ctx, LogMachineChanges(nil, machine))
+	// Log the changes
+	changes := LogMachineChanges(nil, machine)
+	for _, nic := range nics {
+		changes = append(changes, LogNicChanges(nil, nic)...)
+	}
+	changes = append(changes, LogDracChanges(nil, drac)...)
+	SaveChangeEvents(ctx, changes)
 	return machine, nil
 }
 
@@ -85,12 +130,13 @@ func UpdateMachine(ctx context.Context, machine *ufspb.Machine, mask *field_mask
 			return errors.Annotate(err, "UpdateMachine - validation failed").Err()
 		}
 
-		// Make sure OUTPUT_ONLY fields are set to empty
 		if machine.GetChromeBrowserMachine() != nil {
-			// These are output only field. User is not allowed to set these value.
-			// Overwrite it with empty values.
+			// We dont update the nics and dracs in UpdateMachine call.
+			// We dont store nics/drac object inside Machine object in Machine table.
+			// nics/drac objects are stored in their separate tables
+			// user has to use nic/drac CRUD apis to update nic/drac
 			machine.GetChromeBrowserMachine().Nics = nil
-			machine.GetChromeBrowserMachine().Drac = ""
+			machine.GetChromeBrowserMachine().Drac = nil
 		}
 
 		// Get the existing/old machine
@@ -107,19 +153,6 @@ func UpdateMachine(ctx context.Context, machine *ufspb.Machine, mask *field_mask
 			return status.Error(codes.InvalidArgument, "UpdateMachine - cannot update an os machine to browser machine. Please delete the os machine and create a new browser machine")
 		}
 
-		// Make sure OUTPUT_ONLY fields are overwritten with old values
-		if oldMachine.GetChromeBrowserMachine() != nil {
-			if machine.GetChromeBrowserMachine() == nil {
-				machine.Device = &ufspb.Machine_ChromeBrowserMachine{
-					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{},
-				}
-			}
-			// These are output only fields. Not allowed to update by the user.
-			// Overwrite the input values with existing values.
-			machine.GetChromeBrowserMachine().Nics = oldMachine.GetChromeBrowserMachine().Nics
-			machine.GetChromeBrowserMachine().Drac = oldMachine.GetChromeBrowserMachine().Drac
-		}
-
 		// Partial update by field mask
 		if mask != nil && len(mask.Paths) > 0 {
 			machine, err = processMachineUpdateMask(ctx, oldMachine, machine, mask)
@@ -132,7 +165,7 @@ func UpdateMachine(ctx context.Context, machine *ufspb.Machine, mask *field_mask
 			// Check if machine lab/rack information is changed/updated
 			indexMap := map[string]string{
 				"lab": machine.GetLocation().GetLab().String(), "rack": machine.GetLocation().GetRack()}
-			if err = updateIndexingForMachineResources(ctx, machine.GetName(), indexMap); err != nil {
+			if err = updateIndexingForMachineResources(ctx, oldMachine, indexMap); err != nil {
 				return errors.Annotate(err, "UpdateMachine - update lab and rack indexing failed").Err()
 			}
 		}
@@ -150,6 +183,10 @@ func UpdateMachine(ctx context.Context, machine *ufspb.Machine, mask *field_mask
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
 		return nil, errors.Annotate(err, "UpdateMachine - failed to update machine %s in datastore", machine.Name).Err()
 	}
+	if oldMachine.GetChromeBrowserMachine() != nil {
+		// We fill the machine object with its nics/drac from nic/drac table
+		setMachine(ctx, machine)
+	}
 	SaveChangeEvents(ctx, LogMachineChanges(oldMachine, machine))
 	return machine, nil
 }
@@ -161,7 +198,7 @@ func processMachineUpdateMask(ctx context.Context, oldMachine *ufspb.Machine, ma
 	for _, path := range mask.Paths {
 		switch path {
 		case "lab":
-			if err := updateIndexingForMachineResources(ctx, machine.GetName(), map[string]string{"lab": machine.GetLocation().GetLab().String()}); err != nil {
+			if err := updateIndexingForMachineResources(ctx, oldMachine, map[string]string{"lab": machine.GetLocation().GetLab().String()}); err != nil {
 				return oldMachine, errors.Annotate(err, "processMachineUpdateMask - failed to update lab indexing").Err()
 			}
 			if oldMachine.GetLocation() == nil {
@@ -169,7 +206,7 @@ func processMachineUpdateMask(ctx context.Context, oldMachine *ufspb.Machine, ma
 			}
 			oldMachine.GetLocation().Lab = machine.GetLocation().GetLab()
 		case "rack":
-			if err := updateIndexingForMachineResources(ctx, machine.GetName(), map[string]string{"rack": machine.GetLocation().GetRack()}); err != nil {
+			if err := updateIndexingForMachineResources(ctx, oldMachine, map[string]string{"rack": machine.GetLocation().GetRack()}); err != nil {
 				return oldMachine, errors.Annotate(err, "processMachineUpdateMask - failed to update rack indexing").Err()
 			}
 			if oldMachine.GetLocation() == nil {
@@ -219,22 +256,29 @@ func processMachineUpdateMask(ctx context.Context, oldMachine *ufspb.Machine, ma
 
 // updateIndexingForMachineResources updates indexing for machinelse/nic/drac tables
 // can be used inside a transaction
-func updateIndexingForMachineResources(ctx context.Context, machineName string, indexMap map[string]string) error {
+func updateIndexingForMachineResources(ctx context.Context, machine *ufspb.Machine, indexMap map[string]string) error {
 	// get MachineLSEs for indexing
-	machinelses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", machineName, false)
+	machinelses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", machine.GetName(), false)
 	if err != nil {
-		return errors.Annotate(err, "updateIndexing - failed to query machinelses/hosts for machine %s", machineName).Err()
+		return errors.Annotate(err, "updateIndexing - failed to query machinelses/hosts for machine %s", machine.GetName()).Err()
 	}
-	// get Nics for indexing
-	nics, err := registration.QueryNicByPropertyName(ctx, "machine", machineName, false)
-	if err != nil {
-		return errors.Annotate(err, "updateIndexing - failed to query nics for machine %s", machineName).Err()
+	var nics []*ufspb.Nic
+	var dracs []*ufspb.Drac
+	// update indexing for nic/drac table only for chrome browser machines.
+	if machine.GetChromeBrowserMachine() != nil {
+		var err error
+		// get Nics for indexing
+		nics, err = registration.QueryNicByPropertyName(ctx, "machine", machine.GetName(), false)
+		if err != nil {
+			return errors.Annotate(err, "updateIndexing - failed to query nics for machine %s", machine.GetName()).Err()
+		}
+		// get Dracs for indexing
+		dracs, err = registration.QueryDracByPropertyName(ctx, "machine", machine.GetName(), false)
+		if err != nil {
+			return errors.Annotate(err, "updateIndexing - failed to query dracs for machine %s", machine.GetName()).Err()
+		}
 	}
-	// get Dracs for indexing
-	dracs, err := registration.QueryDracByPropertyName(ctx, "machine", machineName, false)
-	if err != nil {
-		return errors.Annotate(err, "updateIndexing - failed to query dracs for machine %s", machineName).Err()
-	}
+
 	for k, v := range indexMap {
 		// These are output only fields used for indexing machinelse/drac/nic table
 		switch k {
@@ -263,18 +307,26 @@ func updateIndexingForMachineResources(ctx context.Context, machineName string, 
 	if _, err := inventory.BatchUpdateMachineLSEs(ctx, machinelses); err != nil {
 		return errors.Annotate(err, "updateIndexing - unable to batch update machinelses").Err()
 	}
-	if _, err := registration.BatchUpdateNics(ctx, nics); err != nil {
-		return errors.Annotate(err, "updateIndexing - unable to batch update nics").Err()
-	}
-	if _, err := registration.BatchUpdateDracs(ctx, dracs); err != nil {
-		return errors.Annotate(err, "updateIndexing - unable to batch update dracs").Err()
+	// update indexing for nic/drac table only for chrome browser machines.
+	if machine.GetChromeBrowserMachine() != nil {
+		if _, err := registration.BatchUpdateNics(ctx, nics); err != nil {
+			return errors.Annotate(err, "updateIndexing - unable to batch update nics").Err()
+		}
+		if _, err := registration.BatchUpdateDracs(ctx, dracs); err != nil {
+			return errors.Annotate(err, "updateIndexing - unable to batch update dracs").Err()
+		}
 	}
 	return nil
 }
 
 // GetMachine returns machine for the given id from datastore.
 func GetMachine(ctx context.Context, id string) (*ufspb.Machine, error) {
-	return registration.GetMachine(ctx, id)
+	machine, err := registration.GetMachine(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	setMachine(ctx, machine)
+	return machine, nil
 }
 
 // ListMachines lists the machines
@@ -284,10 +336,17 @@ func ListMachines(ctx context.Context, pageSize int32, pageToken, filter string,
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, registration.GetMachineIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Annotate(err, "Failed to read filter for listing machines").Err()
+			return nil, "", errors.Annotate(err, "ListMachines - failed to read filter for listing machines").Err()
 		}
 	}
-	return registration.ListMachines(ctx, pageSize, pageToken, filterMap, keysOnly)
+	machines, nextToken, err := registration.ListMachines(ctx, pageSize, pageToken, filterMap, keysOnly)
+	if err != nil {
+		return nil, nextToken, err
+	}
+	for _, machine := range machines {
+		setMachine(ctx, machine)
+	}
+	return machines, nextToken, nil
 }
 
 // GetAllMachines returns all machines in datastore.
@@ -307,7 +366,7 @@ func DeleteMachine(ctx context.Context, id string) error {
 		// 1. Get the machine
 		machine, err = registration.GetMachine(ctx, id)
 		if status.Code(err) == codes.Internal {
-			return err
+			return errors.Annotate(err, "DeleteMachine - failed to get machine %s", id).Err()
 		}
 		if machine == nil {
 			return status.Errorf(codes.NotFound, ufsds.NotFound)
@@ -315,25 +374,39 @@ func DeleteMachine(ctx context.Context, id string) error {
 
 		// 2. Check if any other resource references this machine.
 		if err = validateDeleteMachine(ctx, id); err != nil {
-			return err
+			return errors.Annotate(err, "DeleteMachine - validation failed").Err()
 		}
 
 		//Only for a browser machine
 		if machine.GetChromeBrowserMachine() != nil {
 			// 3. Delete the nics
-			if nicIDs := machine.GetChromeBrowserMachine().Nics; nicIDs != nil {
+			// get Nics for machine - only keys are sufficient
+			nics, err := registration.QueryNicByPropertyName(ctx, "machine", machine.GetName(), true)
+			if err != nil {
+				return errors.Annotate(err, "DeleteMachine - failed to query nics for machine %s", machine.GetName()).Err()
+			}
+			if nics != nil {
+				var nicIDs []string
+				for _, nic := range nics {
+					nicIDs = append(nicIDs, nic.GetName())
+				}
 				// we use this func as it is a non-atomic operation and can be used to
 				// run within a transaction to make it atomic. Datastore doesnt allow
 				// nested transactions.
 				if err = registration.BatchDeleteNics(ctx, nicIDs); err != nil {
-					return err
+					return errors.Annotate(err, "DeleteMachine - failed to batch delete nics for machine %s", machine.GetName()).Err()
 				}
 			}
 
 			// 4. Delete the drac
-			if dracID := machine.GetChromeBrowserMachine().Drac; dracID != "" {
-				if err = registration.DeleteDrac(ctx, dracID); err != nil {
-					return err
+			// get Dracs for machine - only keys are sufficient
+			dracs, err := registration.QueryDracByPropertyName(ctx, "machine", machine.GetName(), true)
+			if err != nil {
+				return errors.Annotate(err, "DeleteMachine - failed to query dracs for machine %s", machine.GetName()).Err()
+			}
+			if dracs != nil && len(dracs) > 0 {
+				if err = registration.DeleteDrac(ctx, dracs[0].GetName()); err != nil {
+					return errors.Annotate(err, "DeleteMachine - failed to delete drac %s for machine %s", dracs[0].GetName(), machine.GetName()).Err()
 				}
 			}
 		}
@@ -346,8 +419,7 @@ func DeleteMachine(ctx context.Context, id string) error {
 	}
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		logging.Errorf(ctx, "Failed to delete machine and its associated nics and drac in datastore: %s", err)
-		return err
+		return errors.Annotate(err, "DeleteMachine - failed to delete machine and its associated nics and drac in datastore").Err()
 	}
 	SaveChangeEvents(ctx, LogMachineChanges(machine, nil))
 	return nil
@@ -515,7 +587,7 @@ func validateDeleteMachine(ctx context.Context, id string) error {
 func getBrowserMachine(ctx context.Context, machineName string) (*ufspb.Machine, error) {
 	machine, err := registration.GetMachine(ctx, machineName)
 	if err != nil {
-		return nil, errors.Annotate(err, "Unable to get browser machine %s", machineName).Err()
+		return nil, errors.Annotate(err, "getBrowserMachine - unable to get browser machine %s", machineName).Err()
 	}
 	if machine.GetChromeBrowserMachine() == nil {
 		errorMsg := fmt.Sprintf("Machine %s is not a browser machine.", machineName)
@@ -524,28 +596,54 @@ func getBrowserMachine(ctx context.Context, machineName string) (*ufspb.Machine,
 	return machine, nil
 }
 
-// validateCreateMachine validates if a machine can be created
-func validateCreateMachine(ctx context.Context, machine *ufspb.Machine) error {
-	// 1. Check if machine already exists
-	if err := resourceAlreadyExists(ctx, []*Resource{GetMachineResource(machine.Name)}, nil); err != nil {
-		return err
-	}
-	// 2. Validate machine for referenced resources
-	var resourcesNotfound []*Resource
+// validateMachineRegistration validates if a machine/nics/drac can be created
+func validateMachineRegistration(ctx context.Context, machine *ufspb.Machine) error {
+	var resourcesNotFound []*Resource
+	var resourcesAlreadyExists []*Resource
 	var errorMsg strings.Builder
 	errorMsg.WriteString(fmt.Sprintf("Cannot create machine %s:\n", machine.Name))
+	var nics []*ufspb.Nic
+	var drac *ufspb.Drac
+	if machine.GetChromeBrowserMachine() != nil {
+		nics = machine.GetChromeBrowserMachine().GetNics()
+		drac = machine.GetChromeBrowserMachine().GetDrac()
+	}
+	// Aggregate resources to check if machine already exists
+	resourcesAlreadyExists = append(resourcesAlreadyExists, GetMachineResource(machine.Name))
+	for _, nic := range nics {
+		// Aggregate resources to check if nic already exists
+		resourcesAlreadyExists = append(resourcesAlreadyExists, GetNicResource(nic.Name))
+
+		// Aggregate resources to check if resources referenced by the nic exists
+		if switchID := nic.GetSwitchInterface().GetSwitch(); switchID != "" {
+			resourcesNotFound = append(resourcesNotFound, GetSwitchResource(switchID))
+		}
+	}
+	if drac != nil {
+		// Aggregate resources to check if drac already exists
+		resourcesAlreadyExists = append(resourcesAlreadyExists, GetDracResource(drac.Name))
+
+		// Aggregate resources to check if resources referenced by the drac exists
+		if switchID := drac.GetSwitchInterface().GetSwitch(); switchID != "" {
+			resourcesNotFound = append(resourcesNotFound, GetSwitchResource(switchID))
+		}
+	}
 	// Aggregate resources referenced by the machine to check if they do not exist
 	if kvmID := machine.GetChromeBrowserMachine().GetKvmInterface().GetKvm(); kvmID != "" {
-		resourcesNotfound = append(resourcesNotfound, GetKVMResource(kvmID))
+		resourcesNotFound = append(resourcesNotFound, GetKVMResource(kvmID))
 	}
 	if rpmID := machine.GetChromeBrowserMachine().GetRpmInterface().GetRpm(); rpmID != "" {
-		resourcesNotfound = append(resourcesNotfound, GetRPMResource(rpmID))
+		resourcesNotFound = append(resourcesNotFound, GetRPMResource(rpmID))
 	}
 	if chromePlatformID := machine.GetChromeBrowserMachine().GetChromePlatform(); chromePlatformID != "" {
-		resourcesNotfound = append(resourcesNotfound, GetChromePlatformResource(chromePlatformID))
+		resourcesNotFound = append(resourcesNotFound, GetChromePlatformResource(chromePlatformID))
+	}
+	// Check if machine/nics/drac already exists
+	if err := resourceAlreadyExists(ctx, resourcesAlreadyExists, nil); err != nil {
+		return err
 	}
 	// check if resources does not exist
-	return ResourceExist(ctx, resourcesNotfound, &errorMsg)
+	return ResourceExist(ctx, resourcesNotFound, &errorMsg)
 }
 
 // validateUpdateMachine validates if a machine can be updated
@@ -556,20 +654,20 @@ func validateUpdateMachine(ctx context.Context, machine *ufspb.Machine, mask *fi
 	var errorMsg strings.Builder
 	errorMsg.WriteString(fmt.Sprintf("Cannot update machine %s:\n", machine.Name))
 	// Aggregate resource to check if machine does not exist
-	resourcesNotfound := []*Resource{GetMachineResource(machine.Name)}
+	resourcesNotFound := []*Resource{GetMachineResource(machine.Name)}
 	// Aggregate resources referenced by the machine to check if they do not exist
 	if kvmID := machine.GetChromeBrowserMachine().GetKvmInterface().GetKvm(); kvmID != "" {
-		resourcesNotfound = append(resourcesNotfound, GetKVMResource(kvmID))
+		resourcesNotFound = append(resourcesNotFound, GetKVMResource(kvmID))
 	}
 	if rpmID := machine.GetChromeBrowserMachine().GetRpmInterface().GetRpm(); rpmID != "" {
-		resourcesNotfound = append(resourcesNotfound, GetRPMResource(rpmID))
+		resourcesNotFound = append(resourcesNotFound, GetRPMResource(rpmID))
 	}
 	if chromePlatformID := machine.GetChromeBrowserMachine().GetChromePlatform(); chromePlatformID != "" {
-		resourcesNotfound = append(resourcesNotfound, GetChromePlatformResource(chromePlatformID))
+		resourcesNotFound = append(resourcesNotFound, GetChromePlatformResource(chromePlatformID))
 	}
 
 	// check if resources does not exist
-	if err := ResourceExist(ctx, resourcesNotfound, &errorMsg); err != nil {
+	if err := ResourceExist(ctx, resourcesNotFound, &errorMsg); err != nil {
 		return err
 	}
 
@@ -583,38 +681,89 @@ func validateMachineUpdateMask(machine *ufspb.Machine, mask *field_mask.FieldMas
 		for _, path := range mask.Paths {
 			switch path {
 			case "name":
-				return status.Error(codes.InvalidArgument, "validateUpdateMachine - name cannot be updated, delete and create a new machine instead")
+				return status.Error(codes.InvalidArgument, "validateMachineUpdateMask - name cannot be updated, delete and create a new machine instead")
 			case "update_time":
-				return status.Error(codes.InvalidArgument, "validateUpdateMachine - update_time cannot be updated, it is a output only field")
+				return status.Error(codes.InvalidArgument, "validateMachineUpdateMask - update_time cannot be updated, it is a output only field")
 			case "lab":
 				if machine.GetLocation() == nil {
-					return status.Error(codes.InvalidArgument, "validateUpdateMachine - location cannot be empty/nil.")
+					return status.Error(codes.InvalidArgument, "validateMachineUpdateMask - location cannot be empty/nil.")
 				}
 			case "rack":
 				if machine.GetLocation() == nil {
-					return status.Error(codes.InvalidArgument, "validateUpdateMachine - location cannot be empty/nil.")
+					return status.Error(codes.InvalidArgument, "validateMachineUpdateMask - location cannot be empty/nil.")
 				}
 			case "platform":
 				if machine.GetChromeBrowserMachine() == nil {
-					return status.Error(codes.InvalidArgument, "validateUpdateMachine - browser machine cannot be empty/nil.")
+					return status.Error(codes.InvalidArgument, "validateMachineUpdateMask - browser machine cannot be empty/nil.")
 				}
 			case "kvm":
 				if machine.GetChromeBrowserMachine() == nil {
-					return status.Error(codes.InvalidArgument, "validateUpdateMachine - browser machine cannot be empty/nil.")
+					return status.Error(codes.InvalidArgument, "validateMachineUpdateMask - browser machine cannot be empty/nil.")
 				}
 				if machine.GetChromeBrowserMachine().GetKvmInterface() == nil {
-					return status.Error(codes.InvalidArgument, "validateUpdateMachine - kvm interface cannot be empty/nil.")
+					return status.Error(codes.InvalidArgument, "validateMachineUpdateMask - kvm interface cannot be empty/nil.")
 				}
 			case "ticket":
 				if machine.GetChromeBrowserMachine() == nil {
-					return status.Error(codes.InvalidArgument, "validateUpdateMachine - browser machine cannot be empty/nil.")
+					return status.Error(codes.InvalidArgument, "validateMachineUpdateMask - browser machine cannot be empty/nil.")
 				}
 			case "tags":
 				// valid fields, nothing to validate.
 			default:
-				return status.Errorf(codes.InvalidArgument, "validateUpdateMachine - unsupported update mask path %q", path)
+				return status.Errorf(codes.InvalidArgument, "validateMachineUpdateMask - unsupported update mask path %q", path)
 			}
 		}
 	}
 	return nil
+}
+
+//setMachine populates the amchine object with nics and drac
+func setMachine(ctx context.Context, machine *ufspb.Machine) {
+	// get Nics for machine
+	nics, err := registration.QueryNicByPropertyName(ctx, "machine", machine.GetName(), false)
+	if err != nil {
+		// Just log a warning message and dont fail operation
+		logging.Warningf(ctx, "GetMachine - failed to query nics for machine %s: %s", machine.GetName(), err)
+	}
+	setNicsToMachine(machine, nics)
+
+	// get Dracs for machine
+	dracs, err := registration.QueryDracByPropertyName(ctx, "machine", machine.GetName(), false)
+	if err != nil {
+		// Just log a warning message and dont fail operation
+		logging.Warningf(ctx, "GetMachine - failed to query dracs for machine %s: %s", machine.GetName(), err)
+	}
+	if dracs != nil && len(dracs) > 0 {
+		setDracToMachine(machine, dracs[0])
+	}
+}
+
+func setNicsToMachine(machine *ufspb.Machine, nics []*ufspb.Nic) {
+	if len(nics) <= 0 {
+		return
+	}
+	if machine.GetChromeBrowserMachine() == nil {
+		machine.Device = &ufspb.Machine_ChromeBrowserMachine{
+			ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{
+				Nics: nics,
+			},
+		}
+	} else {
+		machine.GetChromeBrowserMachine().Nics = nics
+	}
+}
+
+func setDracToMachine(machine *ufspb.Machine, drac *ufspb.Drac) {
+	if drac == nil {
+		return
+	}
+	if machine.GetChromeBrowserMachine() == nil {
+		machine.Device = &ufspb.Machine_ChromeBrowserMachine{
+			ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{
+				Drac: drac,
+			},
+		}
+	} else {
+		machine.GetChromeBrowserMachine().Drac = drac
+	}
 }
