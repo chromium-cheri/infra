@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9fe33a0_b7a291ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-08T09:47:11Z",
+      "side": 1,
+      "message": "oops, wrongly merge the commented content. fix is https://chromium-review.googlesource.com/c/infra/infra/+/2344139",
+      "revId": "382fea79dbbd51ee49f61105fc545524f08ab5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
