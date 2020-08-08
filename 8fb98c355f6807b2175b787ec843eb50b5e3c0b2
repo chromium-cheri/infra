@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "45e69f5f_60026194",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-08T02:45:30Z",
+      "side": 1,
+      "message": "need to review more in-depth later",
+      "revId": "8fb98c355f6807b2175b787ec843eb50b5e3c0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44291e71_4daa32f4",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution.go",
         "patchSetId": 3
@@ -30,6 +47,30 @@
       "writtenOn": "2020-08-08T02:33:09Z",
       "side": 1,
       "message": "@iannucci: In particular, I want to know if this is OK.\n\nI do not make any attempt here to ensure that send() is only called when Build is actually updated. Is this is OK for a luciexe?\n\nhttps://godoc.org/go.chromium.org/luci/luciexe doesn\u0027t state either that\n[1] luciexe must / should ensure that send() is only called for updates || limit on how frequently send() may be called\n[2] host application must / should deduplicate redundant send() calls when Build has not changed.\n\nSo, this seems to be dependent on the implementation. In this case, we\u0027ll simply call send() once every (15 seconds + actual loop iteration time).",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 10
+      },
+      "revId": "8fb98c355f6807b2175b787ec843eb50b5e3c0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0458b7d_386e323d",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-08T02:45:30Z",
+      "side": 1,
+      "message": "Yes, this is fine; We bound the number of pushes to buildbucket to a max of 1qps AND 1 at a time (so if it takes 3s to send, the next actual UpdateBuild call will include the previous 3s of updates).\n\nThat said, if you call this REALLY fast, you\u0027ll end up pushing a bunch more up to the intermediate logdog stream than you want. For this reason, the recipe engine also caps its pushes at 1qps (https://source.chromium.org/chromium/infra/infra/+/master:recipes-py/recipe_engine/internal/stream/luci.py;l\u003d391). If you think that you\u0027ll be naturally slower than this, then you don\u0027t have anything to worry about (otherwise you can do something like the recipe engine does)",
+      "parentUuid": "44291e71_4daa32f4",
       "range": {
         "startLine": 85,
         "startChar": 0,
