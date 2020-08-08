@@ -94,6 +94,30 @@
       "revId": "3d08cf5dc04421eff60dd8d11daf0ac0f2b136ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dece3e0_480a6d0f",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-08-08T11:52:32Z",
+      "side": 1,
+      "message": "Per latest plan I think we will stop setting these values in _pre_put_hook once we\u0027ve changed search internals such that v1 COMPLETED -\u003e v2 ENDED_MASK -\u003e !incomplete and changed v1 search to reformulate queries using v2 fields. But we will still need _post_get_hook so that other code paths expecting these values see them.\n\nI\u0027ve updated the comment to reflect, but there are no code changes.",
+      "parentUuid": "bfb1f1e6_31874665",
+      "range": {
+        "startLine": 248,
+        "startChar": 38,
+        "endLine": 248,
+        "endChar": 52
+      },
+      "revId": "3d08cf5dc04421eff60dd8d11daf0ac0f2b136ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
