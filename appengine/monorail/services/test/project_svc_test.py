@@ -89,6 +89,56 @@ class ProjectTwoLevelCacheTest(unittest.TestCase):
     self.assertEqual(True, project_dict[234].issue_notify_always_detailed)
 
 
+class ProjectIDTwoLevelCacheTest(unittest.TestCase):
+
+  def setUp(self):
+    self.testbed = testbed.Testbed()
+    self.testbed.activate()
+    self.testbed.init_memcache_stub()
+
+    self.cnxn = fake.MonorailConnection()
+    self.cache_manager = fake.CacheManager()
+    self.mox = mox.Mox()
+    self.project_service = MakeProjectService(self.cache_manager, self.mox)
+    self.user_to_project_2lc = self.project_service.user_to_project_2lc
+
+  def tearDown(self):
+    # memcache.flush_all()
+    self.testbed.deactivate()
+    self.mox.UnsetStubs()
+    self.mox.ResetAll()
+
+  def testGetAll(self):
+    cached_user_ids = [100, 101]
+    # User 100 is a project member of 900 and 901.
+    self.user_to_project_2lc.CacheItem(cached_user_ids[0], set([900, 901]))
+    # User 101 is a project member of 900.
+    self.user_to_project_2lc.CacheItem(cached_user_ids[1], set([900]))
+
+    # Set up DB query mocks.
+    # Test that other project_ids and user_ids get returned by DB queries.
+    from_db_user_ids = [102, 103]
+    self.project_service.user2project_tbl.Select = mock.Mock(return_value=[
+      (902, from_db_user_ids[0]),  # Project 902, User 102
+      (902, from_db_user_ids[1]),  # Project 902, User 103
+      (903, from_db_user_ids[0]),  # Project 903, User 102
+    ])
+
+    hit, misses = self.user_to_project_2lc.GetAll(
+        self.cnxn, cached_user_ids + from_db_user_ids)
+
+    self.project_service.user2project_tbl.Select.assert_called_once_with(
+        self.cnxn, cols=['project_id', 'user_id'])
+
+    self.assertEqual(hit, {
+        100: set([900, 901]),
+        101: set([900]),
+        102: set([902, 903]),
+        103: set([902]),
+    })
+    self.assertEqual([], misses)
+
+
 class ProjectServiceTest(unittest.TestCase):
 
   def setUp(self):

@@ -15,11 +15,13 @@ from __future__ import absolute_import
 
 import re
 import string
+import logging  # do not submit remove
 
 from third_party import six
 
 import settings
 from framework import framework_constants
+from functools import reduce
 from proto import tracker_pb2
 from services import client_config_svc
 
@@ -30,15 +32,129 @@ RE_COLUMN_NAME = r'\w+[\w+-.]*\w+'
 # Compiled regexp to match a valid column specification.
 RE_COLUMN_SPEC = re.compile('(%s(\s%s)*)*$' % (RE_COLUMN_NAME, RE_COLUMN_NAME))
 
+def WhichUsersShareAProject(cnxn, services, user_effective_ids, other_users):
+  # TODO(andrewjc): type and docstring
+  projects_by_user_effective_id = services.project.GetProjectMemberships(
+      cnxn, user_effective_ids)
+  authed_user_projects = reduce(
+      set.union, projects_by_user_effective_id.values(), set())
 
-def ShouldRevealEmail(user_auth, project, viewed_email):
-  # type: AuthData, Project, str -> bool
+  other_user_ids = []
+  for other_user in other_users:
+    other_user_ids.append(other_user.user_id)
+  all_other_user_effective_ids = GetEffectiveIds(cnxn, services, other_user_ids)
+  users_that_share_project = []
+  for other_user in other_users:
+    other_user_effective_ids = all_other_user_effective_ids[other_user.user_id]
+    other_user_projects_by_effective_ids = services.project.GetProjectMemberships(
+        cnxn, other_user_effective_ids)
+    other_user_projects = reduce(
+        set.union, other_user_projects_by_effective_ids.values(), set())
+    if not authed_user_projects.isdisjoint(other_user_projects):
+      users_that_share_project.append(other_user)
+  return users_that_share_project
+
+
+def DoUsersShareAProject(cnxn, services, user_effective_ids, other_user_id):
+  # type: (MonorailConnection, Services, Sequence[int], int) -> bool
+  """Determine whether two users share at least one Project.
+
+  The user_effective_ids may include group ids or the other_user_id may be a
+  member of a group that results in transitive Project ownership.
+
+  Args:
+    cnxn: MonorailConnection to the database.
+    services: Services object for connections to backend services.
+    user_effective_ids: The effective ids of the authorized User.
+    other_user_id: The other user's user_id to compare against.
+
+  Returns:
+    True if one or more Projects are shared between the Users.
+  """
+  """
+    It's not that we need multiple effective ids, we need to determine which
+      of the passed in IDs share a project.
+    Can we query for the effective ids for a given set of other_user_ids?
+    What if the list of effective ids has overlap of membership?
+    If we have a set of effective ids here, then we can do a disjoint on each
+      pretty easily.
+    So given a list of other_user_ids, return a collection of effective ids
+      keyed by other_user_ids??
+    But then we also end up trying to get the user roles in all projects
+    We want project member ids actually.
+    Why do we want project member ids? Is this a mistake here? If we get the
+      effective ids of an other_user_id and determine which projects have a
+      member of one of those effective ids, then we know which project_ids
+      overlap with the authenticated user's project_ids.
+    Can we query user2project_tbl, given a list of other user effective ids
+      and get back a list of all project_ids that each effective_id is a member
+      of. Mapping[other_user_effective_id, Collection[project_id]]
+      Return the set of other_user_effective_id that share a project.
+    Oh my god why aren't we using the cache?
+    We are now caching the User2Project_tbl.
+    We need to adjust ShouldRevealEmail to take in multiple values for
+      other_user. I guess it would be ShouldRevealEmails. We use this to return
+      a boolean value. Going forward what we want is to pass in a list of
+      UserView objects and filter for those that should have their email
+      revealed. We want to filter UserView objects on whether they should reveal
+      their email.
+    FilterUserViewByEmailVisiblity? Naming is hard.
+    FilterViewableEmails
+    Need a name for a method that will return the list of users that share a
+      project. FilterSharedProjects? WhichUsersShareAProject.
+  """
+  projects_by_user_effective_id = services.project.GetProjectMemberships(
+      cnxn, user_effective_ids)
+  authed_user_projects = reduce(
+      set.union, projects_by_user_effective_id.values(), set())
+
+  # Get effective ids for other user to handle transitive Project membership.
+  other_user_effective_ids = GetEffectiveIds(cnxn, services, other_user_id)
+  projects_by_other_user_effective_ids = services.project.GetProjectMemberships(
+      cnxn, other_user_effective_ids
+  )
+  other_user_projects = reduce(
+      set.union, projects_by_other_user_effective_ids.values(), set())
+
+  return not authed_user_projects.isdisjoint(other_user_projects)
+
+
+def FilterViewableEmails(cnxn, services, user_auth, other_users):
+  # type: (MonorailConnection, Services, AuthData,
+  #     Collection[user_pb2.User]) -> Collection[user_pb2.User]
+  # TODO(andrewjc): DO NOT SUBMIT update docstring
+  """Determine what subset of Users should have their email address published.
+
+  Args:
+    cnxn: MonorailConnection to the database.
+      services: Services object for connections to backend services.
+      user_auth: The AuthData of the user viewing the email addresses.
+      other_user: The User PB of the viewed user.
+
+  Returns:
+    Collection of user_id that should reveal their emails.
+  """
+  # Case 1: Anon users don't see anything revealed.
+  if user_auth.user_pb is None:
+    return []
+
+  # Case 2: site admins always see unobscured email addresses.
+  if user_auth.user_pb.is_site_admin:
+    return other_users
+
+  # Case 3: Users see unobscured emails as long as they share a common Project.
+  user_effective_ids = user_auth.effective_ids
+  return WhichUsersShareAProject(cnxn, services, user_effective_ids, other_users)
+
+def ShouldRevealEmail(cnxn, services, user_auth, other_user):
+  # type: (MonorailConnection, Services, AuthData, user_pb2.User) -> bool
   """Decide whether to publish a user's email address.
 
   Args:
-   auth: The AuthData of the user viewing the email addresses.
-   project: The Project PB to which the viewed user belongs.
-   viewed_email: The email of the viewed user.
+    cnxn: MonorailConnection to the database.
+    services: Services object for connections to backend services.
+    user_auth: The AuthData of the user viewing the email addresses.
+    other_user: The User PB of the viewed user.
 
   Returns:
     True if email addresses should be published to the logged-in user.
@@ -51,12 +167,14 @@ def ShouldRevealEmail(user_auth, project, viewed_email):
   if user_auth.user_pb.is_site_admin:
     return True
 
-  # Case 3: Project members see the unobscured email of everyone in a project.
-  if project and UserIsInProject(project, user_auth.effective_ids):
+  # Case 3: Do not obscure your own email.
+  if user_auth.user_pb.email == other_user.email:
     return True
 
-  # Case 4: Do not obscure your own email.
-  if viewed_email and user_auth.user_pb.email == viewed_email:
+  user_effective_ids = user_auth.effective_ids
+  other_user_id = other_user.user_id
+  # Case 4: Users see unobscured emails as long as they share a common Project.
+  if DoUsersShareAProject(cnxn, services, user_effective_ids, other_user_id):
     return True
 
   return False
@@ -88,23 +206,26 @@ def ParseAndObscureAddress(email):
   return username, user_domain, obscured_username, obscured_email
 
 
-# TODO(crbug/monorail/7238): allow checking for multiple projects for Hotlists.
-def CreateUserDisplayNames(user_auth, users, project):
-  # type: AuthData, Collections[user_pb2.User], project_pb2.Project ->
-  #   Mapping[int, str]
+def CreateUserDisplayNames(cnxn, services, user_auth, users):
+  # type: (MonorailConnection, Services, AuthData,
+  #     Collection[user_pb2.User]) -> Mapping[int, str]
   """Create the display names of the given users based on the current user and
       project.
 
   Args:
+    cnxn: MonorailConnection to the database.
+    services: Services object for connections to backend services.
     user_auth: AuthData object that identifies the logged in user.
     users: Collection of User PB objects.
-    project: Project PB that the logged in user is viewing the users in.
 
   Returns:
     A Dict of user_ids to display names. If a given User does not have an email,
       the email will be an empty string.
   """
   display_names = {}
+
+  # Do a pass on simple display cases.
+  maybe_revealed_users = []
   for user in users:
     if user.user_id == framework_constants.DELETED_USER_ID:
       display_names[user.user_id] = framework_constants.DELETED_USER_NAME
@@ -113,14 +234,20 @@ def CreateUserDisplayNames(user_auth, users, project):
     elif user.email in client_config_svc.GetServiceAccountMap():
       display_names[user.user_id] = client_config_svc.GetServiceAccountMap()[
           user.email]
-    elif ShouldRevealEmail(
-        user_auth, project, user.email) or not user.obscure_email:
+    elif not user.obscure_email:
       display_names[user.user_id] = user.email
     else:
+      # Default to hiding user email.
       (_username, _domain, _obs_username,
        obs_email) = ParseAndObscureAddress(user.email)
       display_names[user.user_id] = obs_email
+      maybe_revealed_users.append(user)
 
+  # Reveal viewable emails.
+  viewable_users = FilterViewableEmails(
+      cnxn, services, user_auth, maybe_revealed_users)
+  for user in viewable_users:
+    display_names[user.user_id] = user.email
   return display_names
 
 
@@ -315,7 +442,7 @@ def IsCorpUser(cnxn, services, user_id):
   corp_mode = any(gid in corp_mode_group_ids for gid in user_group_ids)
   return corp_mode
 
-
+# TODO(andrewjc): Delete this?
 def _AddEffectiveIDsOfLinkedAccounts(
     cnxn, services, effective_ids, linked_account_id):
   # type: (MonorailConnection, Services, Collection[int], int) -> None
@@ -326,25 +453,39 @@ def _AddEffectiveIDsOfLinkedAccounts(
   effective_ids.update(linked_memberships)
 
 
-def GetEffectiveIds(cnxn, services, user_id):
-  # type: (MonorailConnection, Services, int) -> Collection[int]
+def GetEffectiveIds(cnxn, services, user_ids):
+  # type: (MonorailConnection, Services, Collection[int]) ->
+  #   Mapping[int, Collection[int]]
   """
+  TODO(andrewjc): Update docstring
   Returns a set of effective IDs that include the user's ID and the user IDs of
   all of their user groups. This will be empty for anonymous users.
   """
-  direct_memberships = services.usergroup.LookupMemberships(cnxn, user_id)
-  effective_ids = direct_memberships.copy()
-  effective_ids.add(user_id)
-  user_pb = services.user.GetUser(cnxn, user_id)
-  if user_pb and user_pb.email:
-    (_username, user_email_domain, _obs_username,
-     _obs_email) = ParseAndObscureAddress(user_pb.email)
-    computed_memberships = services.usergroup.LookupComputedMemberships(
+  # Get direct memberships for user_id.
+  effective_ids_by_user_id = services.usergroup.LookupAllMemberships(
+      cnxn, user_ids)
+  # Add user_id to list of effective_ids.
+  for user_id, effective_ids in effective_ids_by_user_id.items():
+    effective_ids.add(user_id)
+  # Get User objects for user_id.
+  user_pbs_by_user_id = services.user.GetUsersByIDs(cnxn, user_ids)
+  for user_id, user_pb in user_pbs_by_user_id.items():
+    if user_pb and user_pb.email:
+      (_username, user_email_domain, _obs_username,
+      _obs_email) = ParseAndObscureAddress(user_pb.email)
+      computed_memberships = services.usergroup.LookupComputedMemberships(
         cnxn, user_email_domain)
-    effective_ids.update(computed_memberships)
-    if user_pb.linked_parent_id:
-      _AddEffectiveIDsOfLinkedAccounts(
-          cnxn, services, effective_ids, user_pb.linked_parent_id)
-    for child_id in user_pb.linked_child_ids:
-      _AddEffectiveIDsOfLinkedAccounts(cnxn, services, effective_ids, child_id)
-  return effective_ids
+      effective_ids_by_user_id[user_id].update(computed_memberships)
+      related_ids = []
+      if user_pb.linked_parent_id:
+        related_ids.append(user_pb.linked_parent_id)
+      if user_pb.linked_child_ids:
+        related_ids = related_ids + user_pb.linked_child_ids
+      if related_ids:
+        effective_ids_by_user_id[user_id].update(related_ids)
+        effective_ids_by_related_id = services.usergroup.LookupAllMemberships(
+          cnxn, related_ids)
+        related_effective_ids = reduce(
+            set.union, effective_ids_by_related_id.values(), set())
+        effective_ids_by_user_id[user_id].update(related_effective_ids)
+  return effective_ids_by_user_id

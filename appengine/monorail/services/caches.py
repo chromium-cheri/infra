@@ -375,6 +375,7 @@ class AbstractTwoLevelCache(object):
     logging.info(
         'decoded %d values from memcache %s, missing %d', len(cache_hits),
         self.prefix, len(still_missing_keys))
+    logging.info('dbgg still_missing_keys %s' % still_missing_keys)
     return cache_hits, still_missing_keys
 
   def _WriteToMemcache(self, retrieved_dict):

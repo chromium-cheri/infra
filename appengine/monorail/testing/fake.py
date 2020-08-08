@@ -533,7 +533,8 @@ class UserService(object):
     self.linked_account_rows = []  # (parent_id, child_id)
     self.prefs_dict = {}  # {user_id: UserPrefs}
 
-  def TestAddUser(self, email, user_id, add_user=True, banned=False):
+  def TestAddUser(
+      self, email, user_id, add_user=True, banned=False, obscure_email=True):
     """Add a user to the fake UserService instance.
 
     Args:
@@ -542,6 +543,7 @@ class UserService(object):
       add_user: Flag whether user pb should be created, i.e. whether a
           Monorail account should be created
       banned: Boolean to set the user as banned
+      obscure_email: Boolean to determine whether to obscure the user's email.
 
     Returns:
       The User PB that was added, or None.
@@ -554,7 +556,7 @@ class UserService(object):
       user = user_pb2.MakeUser(user_id)
       user.is_site_admin = False
       user.email = email
-      user.obscure_email = True
+      user.obscure_email = obscure_email
       if banned:
         user.banned = 'is banned'
       self.test_users[user_id] = user
@@ -1161,6 +1163,19 @@ class ProjectService(object):
         contrib_project_ids.add(project.project_id)
 
     return owned_project_ids, membered_project_ids, contrib_project_ids
+
+  def GetProjectMemberships(self, _cnxn, effective_ids, use_cache=True):
+    # type: MonorailConnection, Collection[int], bool ->
+    #     Mapping[int, Collection[int]]
+    projects_by_user_id = collections.defaultdict(set)
+
+    for project in self.projects_by_id.values():
+      all_member_ids = set().union(project.owner_ids).union(
+          project.committer_ids).union(project.contributor_ids)
+      for user_id in effective_ids:
+        if user_id in all_member_ids:
+          projects_by_user_id[user_id].add(project.project_id)
+    return projects_by_user_id
 
   def ExpungeUsersInProjects(self, cnxn, user_ids, limit=None):
     for project in self.projects_by_id.values():

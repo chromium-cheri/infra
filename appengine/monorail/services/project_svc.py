@@ -140,6 +140,48 @@ class ProjectTwoLevelCache(caches.AbstractTwoLevelCache):
     return retrieved_dict
 
 
+class ProjectIDTwoLevelCache(caches.AbstractTwoLevelCache):
+  """Class to manage both RAM and memcache for project_ids.
+
+      Keys for this cache are int, user_ids, which might correspond to a group.
+      This cache should be used to fetch a set of project_ids that the user_id
+      is a member of.
+  """
+
+  # We may need to revisit max_size settings here.
+  def __init__(self, cachemanager, project_service):
+    # type: cachemanager_svc.CacheManager, ProjectService -> None
+    super(ProjectIDTwoLevelCache, self).__init__(
+        cachemanager, 'project_id', 'project_id:', pb_class=None)
+    self.project_service = project_service
+
+  def FetchItems(self, cnxn, keys):
+    # type MonorailConnection, Collection[int] -> Mapping[int, Collection[int]]
+    """On RAM and memcache miss, hit the database to get missing user_ids."""
+    project_to_user_rows = self.project_service.user2project_tbl.Select(
+        cnxn, cols=['project_id', 'user_id'])
+
+    result_dict = collections.defaultdict(set)
+    for project_id, user_id in project_to_user_rows:
+      if user_id in keys:
+        result_dict[user_id].add(project_id)
+
+    # for some reason, despite caching this, it seems that we constantly request
+    # from the database. I'm not sure what is causing the RAM and memcache miss.
+    # I log the missing ids and nothing shows up.
+    logged_mising_ids = []
+    for user_id in keys:
+      if user_id not in result_dict:
+        logged_mising_ids.append(user_id)
+    if logged_mising_ids:
+      logging.info('logged_mising_ids %s' % logged_mising_ids)
+
+    # Make sure that every requested user is in the result, and gets cached.
+    result_dict.update(
+        (user_id, set()) for user_id in keys
+        if user_id not in result_dict)
+    return result_dict
+
 class ProjectService(object):
   """The persistence layer for project data."""
 
@@ -160,6 +202,9 @@ class ProjectService(object):
 
     # Like a dictionary {project_id: project}
     self.project_2lc = ProjectTwoLevelCache(cache_manager, self)
+    # A dictionary of user_id to a set of project ids.
+    # Mapping[int, Collection[int]]
+    self.user_to_project_2lc = ProjectIDTwoLevelCache(cache_manager, self)
 
     # The project name to ID cache can never be invalidated by individual
     # project changes because it is keyed by strings instead of ints.  In
@@ -492,6 +537,8 @@ class ProjectService(object):
 
     cnxn.Commit()
     self.project_2lc.InvalidateKeys(cnxn, [project_id])
+    updated_user_ids = owner_ids + committer_ids + contributor_ids
+    self.user_to_project_2lc.InvalidateKeys(cnxn, updated_user_ids)
 
   def MarkProjectDeletable(self, cnxn, project_id, config_service):
     """Update the project's state to make it DELETABLE and free up the name.
@@ -511,6 +558,7 @@ class ProjectService(object):
     # So, tell every job to just drop the whole cache.  It should refill
     # efficiently and incrementally from memcache.
     self.project_2lc.InvalidateAllRamEntries(cnxn)
+    self.user_to_project_2lc.InvalidateAllRamEntries(cnxn)
     config_service.InvalidateMemcacheForEntireProject(project_id)
 
   def UpdateRecentActivity(self, cnxn, project_id, now=None):
@@ -520,7 +568,7 @@ class ProjectService(object):
     if now > project.recent_activity + RECENT_ACTIVITY_THRESHOLD:
       self.UpdateProject(cnxn, project_id, recent_activity=now)
 
-  ### Roles and extra perms
+  ### Roles, memberships, and extra perms
 
   def GetUserRolesInAllProjects(self, cnxn, effective_ids):
     """Return three sets of project IDs where the user has a role."""
@@ -544,6 +592,18 @@ class ProjectService(object):
         logging.warn('Unexpected role name %r', role_name)
 
     return owned_project_ids, membered_project_ids, contrib_project_ids
+
+  def GetProjectMemberships(self, cnxn, effective_ids, use_cache=True):
+    # type: MonorailConnection, Collection[int], bool ->
+    #     Mapping[int, Collection[int]]
+    """Return a list of project IDs where the user has a membership."""
+    project_id_dict, missed_ids = self.user_to_project_2lc.GetAll(
+        cnxn, effective_ids, use_cache=use_cache)
+
+    if missed_ids:
+      raise exceptions.NoSuchUserException
+
+    return project_id_dict
 
   def UpdateExtraPerms(
       self, cnxn, project_id, member_id, extra_perms, now=None):
