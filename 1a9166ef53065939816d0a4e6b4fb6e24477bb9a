@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "66b354cc_fbbf36ed",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-08T09:14:23Z",
+      "side": 0,
+      "message": "as there\u0027re 2 new fields deprecated, they\u0027re not needed here: https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/change.go;l\u003d450?q\u003dchange.go\u0026sq\u003dpackage:%5Echromium_infra$",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 6
+      },
+      "revId": "1a9166ef53065939816d0a4e6b4fb6e24477bb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85845fbc_3ef9d493",
         "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
         "patchSetId": 5
