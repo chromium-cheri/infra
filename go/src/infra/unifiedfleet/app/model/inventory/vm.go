@@ -33,6 +33,7 @@ type VMEntity struct {
 	HostID    string   `gae:"host_id"`
 	State     string   `gae:"state"`
 	Lab       string   `gae:"lab"`
+	Machine   string   `gae:"machine"`
 	Tags      []string `gae:"tags"`
 	// Follow others entities, store ufspb.VM bytes.
 	VM []byte `gae:",noindex"`
@@ -63,6 +64,7 @@ func newVMEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, erro
 		HostID:    p.GetMachineLseId(),
 		State:     p.GetState(),
 		Lab:       p.GetLab(),
+		Machine:   p.GetMachine(),
 		Tags:      p.GetTags(),
 		VM:        vm,
 	}, nil
@@ -241,8 +243,10 @@ func GetVMIndexedFieldName(input string) (string, error) {
 		field = "lab"
 	case util.TagFilterName:
 		field = "tags"
+	case util.MachineFilterName:
+		field = "machine"
 	default:
-		return "", status.Errorf(codes.InvalidArgument, "Invalid field name %s - field name for host are vlan/osversion/state/host_id/lab/tags", input)
+		return "", status.Errorf(codes.InvalidArgument, "Invalid field name %s - field name for host are vlan/osversion/state/host_id/lab/machine/tags", input)
 	}
 	return field, nil
 }

@@ -124,6 +124,12 @@ message VM {
 
     // tags user can attach for easy querying/searching
     repeated string tags = 10;
+    string machine = 11 [
+        (google.api.resource_reference) = {
+            type: "unified-fleet-system.appspot.com/Machine"
+        },
+        (google.api.field_behavior) = OUTPUT_ONLY
+    ];
 }
 
 // OSVersion refers to the version of Operating System

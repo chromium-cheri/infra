@@ -219,6 +219,11 @@ func updateIndexingForMachineResources(ctx context.Context, machineName string, 
 	if err != nil {
 		return errors.Annotate(err, "updateIndexing - failed to query dracs for machine %s", machineName).Err()
 	}
+	// get VMs for indexing
+	vms, err := inventory.QueryVMByPropertyName(ctx, "machine", machineName, false)
+	if err != nil {
+		return errors.Annotate(err, "updateIndexing - failed to query vms for machine %s", machineName).Err()
+	}
 	for k, v := range indexMap {
 		// These are output only fields used for indexing machinelse/drac/nic table
 		switch k {
@@ -242,6 +247,9 @@ func updateIndexingForMachineResources(ctx context.Context, machineName string, 
 			for _, drac := range dracs {
 				drac.Lab = v
 			}
+			for _, vm := range vms {
+				vm.Lab = v
+			}
 		}
 	}
 	if _, err := inventory.BatchUpdateMachineLSEs(ctx, machinelses); err != nil {
@@ -252,6 +260,9 @@ func updateIndexingForMachineResources(ctx context.Context, machineName string, 
 	}
 	if _, err := registration.BatchUpdateDracs(ctx, dracs); err != nil {
 		return errors.Annotate(err, "updateIndexing - unable to batch update dracs").Err()
+	}
+	if _, err := inventory.BatchUpdateVMs(ctx, vms); err != nil {
+		return errors.Annotate(err, "updateIndexing - unable to batch update vms").Err()
 	}
 	return nil
 }

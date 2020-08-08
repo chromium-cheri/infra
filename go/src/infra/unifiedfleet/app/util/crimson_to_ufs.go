@@ -250,7 +250,8 @@ func ToMachineLSEs(hosts []*crimson.PhysicalHost, vms []*crimson.VM, machines []
 	for _, vm := range vms {
 		name := vm.GetName()
 		var lab string
-		if machine, ok := hostToMachine[vm.GetHost()]; ok {
+		machine, ok := hostToMachine[vm.GetHost()]
+		if ok {
 			lab = ToLab(strings.ToLower(machine.GetDatacenter())).String()
 		}
 		v := &ufspb.VM{
@@ -261,6 +262,7 @@ func ToMachineLSEs(hosts []*crimson.PhysicalHost, vms []*crimson.VM, machines []
 			Hostname:     name,
 			Vlan:         GetBrowserLabName(Int64ToStr(vm.GetVlan())),
 			Lab:          lab,
+			Machine:      machine.GetName(),
 			MachineLseId: vm.GetHost(),
 			State:        ToState(vm.GetState()).String(),
 		}
