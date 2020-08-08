@@ -8,7 +8,6 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/golang/protobuf/proto"
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -29,53 +28,50 @@ import (
 func CreateDrac(ctx context.Context, drac *ufspb.Drac, machineName string) (*ufspb.Drac, error) {
 	changes := LogDracChanges(nil, drac)
 	f := func(ctx context.Context) error {
-		// 1. Validate input
+		// Validate input
 		if err := validateCreateDrac(ctx, drac, machineName); err != nil {
-			return err
+			return errors.Annotate(err, "CreateDrac - validation failed").Err()
 		}
 
-		// 2. Get browser machine to associate the drac
+		// Get browser machine to associate the drac
 		machine, err := getBrowserMachine(ctx, machineName)
 		if err != nil {
-			return err
+			return errors.Annotate(err, "CreateDrac - failed to get machine %s", machineName).Err()
 		}
 
-		// Fill the machine/rack/lab to drac OUTPUT only fields
+		// Fill the machine/rack/lab to drac OUTPUT only fields for drac table indexing
 		drac.Machine = machine.GetName()
 		drac.Rack = machine.GetLocation().GetRack()
 		drac.Lab = machine.GetLocation().GetLab().String()
 
-		// 3. Remove the drac associated with browser machine from the system.
-		// The existing old drac in the browser machine will be replaced with this new drac,
+		// Remove the old drac associated with browser machine from the system.
+		// A machine can have only one drac. If there is a old drac associated with this machine already, delete it.
+		// The existing old drac associated with the browser machine will be replaced with this new drac,
 		// A drac cannot exist in the system without being associated to a machine,
 		// so we delete the old drac from the system.
-		if oldDracName := machine.GetChromeBrowserMachine().GetDrac(); oldDracName != "" {
-			if err := registration.DeleteDrac(ctx, oldDracName); err != nil {
-				return errors.Annotate(err, "%s drac not dound in the system. Deletion for drac %s failed.", oldDracName, oldDracName).Err()
+		dracs, err := registration.QueryDracByPropertyName(ctx, "machine", machineName, true)
+		if err != nil {
+			return errors.Annotate(err, "CreateDrac - failed to query old drac for machine %s", machineName).Err()
+		}
+		if dracs != nil && len(dracs) > 0 {
+			if err := registration.DeleteDrac(ctx, dracs[0].GetName()); err != nil {
+				return errors.Annotate(err, "CreateDrac - failed to delete old drac %s associated with machine %s", dracs[0].GetName(), machineName).Err()
 			}
-			changes = append(changes, LogDracChanges(&ufspb.Drac{Name: oldDracName}, nil)...)
+			changes = append(changes, LogDracChanges(&ufspb.Drac{Name: dracs[0].GetName()}, nil)...)
 		}
 
-		// 4. Update the browser machine with new drac information
-		if cs, err := addDracToBrowserMachine(ctx, machine, drac.Name); err == nil {
-			changes = append(changes, cs...)
-		} else {
-			return err
-		}
-
-		// 5. Create a drac entry
+		// Create a drac entry
 		// we use this func as it is a non-atomic operation and can be used to
 		// run within a transaction to make it atomic. Datastore doesnt allow
 		// nested transactions.
 		if _, err = registration.BatchUpdateDracs(ctx, []*ufspb.Drac{drac}); err != nil {
-			return errors.Annotate(err, "Unable to create drac %s", drac.Name).Err()
+			return errors.Annotate(err, "CreateDrac - unable to batch update drac %s", drac.Name).Err()
 		}
 		return nil
 	}
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		logging.Errorf(ctx, "Failed to create drac in datastore: %s", err)
-		return nil, err
+		return nil, errors.Annotate(err, "CreateDrac - unable to create drac %s", drac.Name).Err()
 	}
 	// Log the changes
 	SaveChangeEvents(ctx, changes)
@@ -89,11 +85,12 @@ func CreateDrac(ctx context.Context, drac *ufspb.Drac, machineName string) (*ufs
 func UpdateDrac(ctx context.Context, drac *ufspb.Drac, machineName string, mask *field_mask.FieldMask) (*ufspb.Drac, error) {
 	changes := make([]*ufspb.ChangeEvent, 0)
 	f := func(ctx context.Context) error {
-		// 1. Validate the input
+		// Validate the input
 		if err := validateUpdateDrac(ctx, drac, machineName, mask); err != nil {
 			return errors.Annotate(err, "UpdateDrac - validation failed").Err()
 		}
 
+		// Get old/existing drac
 		oldDrac, err := registration.GetDrac(ctx, drac.GetName())
 		if err != nil {
 			return errors.Annotate(err, "UpdateDrac - get drac %s failed", drac.GetName()).Err()
@@ -104,22 +101,15 @@ func UpdateDrac(ctx context.Context, drac *ufspb.Drac, machineName string, mask 
 		drac.Lab = oldDrac.GetLab()
 		changes = append(changes, LogDracChanges(oldDrac, drac)...)
 		if machineName != "" {
-			// 2. Get the old browser machine associated with drac
-			oldMachine, err := getBrowserMachineForDrac(ctx, drac.Name)
+			// Get the old browser machine associated with drac
+			oldMachine, err := getBrowserMachine(ctx, oldDrac.GetMachine())
 			if err != nil {
-				return errors.Annotate(err, "UpdateDrac - query machine for drac %s failed", drac.GetName()).Err()
+				return errors.Annotate(err, "UpdateNic - failed to get machine %s", machineName).Err()
 			}
 
 			// User is trying to associate this drac with a different browser machine.
 			if oldMachine.Name != machineName {
-				// 3. Remove the association between old browser machine and this drac.
-				if cs, err := removeDracFromBrowserMachines(ctx, []*ufspb.Machine{oldMachine}); err == nil {
-					changes = append(changes, cs...)
-				} else {
-					return errors.Annotate(err, "UpdateDrac - remove drac %s from browser machine %s failed", drac.Name, oldMachine.GetName()).Err()
-				}
-
-				// 4. Get new browser machine to associate the drac
+				// Get new browser machine to associate the drac
 				machine, err := getBrowserMachine(ctx, machineName)
 				if err != nil {
 					return errors.Annotate(err, "UpdateDrac - get browser machine %s failed", machineName).Err()
@@ -130,22 +120,19 @@ func UpdateDrac(ctx context.Context, drac *ufspb.Drac, machineName string, mask 
 				drac.Rack = machine.GetLocation().GetRack()
 				drac.Lab = machine.GetLocation().GetLab().String()
 
-				// 5. Remove the drac associated with new browser machine from the system.
+				// Remove the old drac associated with new browser machine from the system.
 				// The existing old drac in the new browser machine will be replaced with this new drac,
 				// A drac cannot exist in the system without being associated to a machine,
 				// so we delete the old drac from the system.
-				if oldDracName := machine.GetChromeBrowserMachine().GetDrac(); oldDracName != "" {
-					if err := registration.DeleteDrac(ctx, oldDracName); err != nil {
-						return errors.Annotate(err, "UpdateDrac - drac %s not dound in the system. Deletion for drac %s failed.", oldDracName, oldDracName).Err()
-					}
-					changes = append(changes, LogDracChanges(&ufspb.Drac{Name: oldDracName}, nil)...)
+				dracs, err := registration.QueryDracByPropertyName(ctx, "machine", machineName, true)
+				if err != nil {
+					return errors.Annotate(err, "UpdateDrac - failed to query old drac for machine %s", machineName).Err()
 				}
-
-				// 6. Update the new browser machine with new drac information
-				if cs, err := addDracToBrowserMachine(ctx, machine, drac.Name); err == nil {
-					changes = append(changes, cs...)
-				} else {
-					return errors.Annotate(err, "UpdateDrac - add drac %s from browser machine %s failed", drac.Name, machine.GetName()).Err()
+				if dracs != nil && len(dracs) > 0 {
+					if err := registration.DeleteDrac(ctx, dracs[0].GetName()); err != nil {
+						return errors.Annotate(err, "UpdateDrac - failed to delete old drac %s associated with machine %s", dracs[0].GetName(), machineName).Err()
+					}
+					changes = append(changes, LogDracChanges(&ufspb.Drac{Name: dracs[0].GetName()}, nil)...)
 				}
 			}
 		}
@@ -167,7 +154,7 @@ func UpdateDrac(ctx context.Context, drac *ufspb.Drac, machineName string, mask 
 			}
 		}
 
-		// 7. Update drac entry
+		// Update drac entry
 		// we use this func as it is a non-atomic operation and can be used to
 		// run within a transaction. Datastore doesnt allow nested transactions.
 		if _, err := registration.BatchUpdateDracs(ctx, []*ufspb.Drac{drac}); err != nil {
@@ -303,17 +290,12 @@ func ListDracs(ctx context.Context, pageSize int32, pageToken, filter string, ke
 }
 
 // DeleteDrac deletes the drac in datastore
-//
-// For referential data intergrity,
-// 1. Delete the drac
-// 2. Get the machine associated with this drac
-// 3. Update the machine by removing the association with this drac
 func DeleteDrac(ctx context.Context, id string) error {
 	f := func(ctx context.Context) error {
 		changes := LogDracChanges(&ufspb.Drac{Name: id}, nil)
 		// 1. Delete the drac
 		if err := registration.DeleteDrac(ctx, id); err != nil {
-			return err
+			return errors.Annotate(err, "DeleteDrac - unable to delete drac %s", id).Err()
 		}
 
 		nu := &networkUpdater{
@@ -321,33 +303,15 @@ func DeleteDrac(ctx context.Context, id string) error {
 		}
 		// 2. Delete its ip configs
 		if err := nu.deleteDHCPHelper(ctx); err != nil {
-			return err
+			return errors.Annotate(err, "DeleteDrac - unable to delete ip configs for drac %s", id).Err()
 		}
 		changes = append(changes, nu.Changes...)
 
-		// 3. Get the machine associated with drac
-		machines, err := registration.QueryMachineByPropertyName(ctx, "drac_id", id, false)
-		if err != nil {
-			return errors.Annotate(err, "Unable to query machine for drac %s", id).Err()
-		}
-		if machines == nil || len(machines) == 0 {
-			logging.Warningf(ctx, "No machine associated with the drac %s. Data discrepancy error.\n", id)
-		}
-		if len(machines) > 1 {
-			logging.Warningf(ctx, "More than one machine associated the drac %s. Data discrepancy error.\n", id)
-		}
-		// 4. Remove the association between the browser machines and this drac.
-		cs, err := removeDracFromBrowserMachines(ctx, machines)
-		if err != nil {
-			return err
-		}
-		changes = append(changes, cs...)
 		return SaveChangeEvents(ctx, changes)
 	}
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		logging.Errorf(ctx, "Failed to delete drac in datastore: %s", err)
-		return err
+		return errors.Annotate(err, "DeleteDrac - failed to delete drac in datastore: %s", id).Err()
 	}
 	return nil
 }
@@ -387,50 +351,6 @@ func getBrowserMachineForDrac(ctx context.Context, dracName string) (*ufspb.Mach
 		return nil, status.Errorf(codes.Internal, errorMsg)
 	}
 	return machines[0], nil
-}
-
-// removeDracFromBrowserMachines removes the drac info from browser machines and
-// updates the machines in datastore.
-// Must be called within a transaction as BatchUpdateMachines is a non-atomic operation
-func removeDracFromBrowserMachines(ctx context.Context, machines []*ufspb.Machine) ([]*ufspb.ChangeEvent, error) {
-	changes := make([]*ufspb.ChangeEvent, 0)
-	if machines == nil || len(machines) == 0 {
-		return changes, nil
-	}
-	for _, machine := range machines {
-		oldMachine := proto.Clone(machine).(*ufspb.Machine)
-		if machine.GetChromeBrowserMachine() == nil {
-			errorMsg := fmt.Sprintf("Machine %s is not a browser machine", machine.Name)
-			return nil, status.Errorf(codes.FailedPrecondition, errorMsg)
-		}
-		machine.GetChromeBrowserMachine().Drac = ""
-		changes = append(changes, LogMachineChanges(oldMachine, machine)...)
-	}
-	_, err := registration.BatchUpdateMachines(ctx, machines)
-	if err != nil {
-		return nil, errors.Annotate(err, "Unable to remove drac information from machine").Err()
-	}
-	return changes, nil
-}
-
-// addDracToBrowserMachine adds the drac info to the browser machine an
-// updates the machine in datastore.
-// Must be called within a transaction as BatchUpdateMachines is a non-atomic operation
-func addDracToBrowserMachine(ctx context.Context, machine *ufspb.Machine, dracName string) ([]*ufspb.ChangeEvent, error) {
-	if machine == nil {
-		return nil, status.Errorf(codes.FailedPrecondition, "Machine is nil")
-	}
-	if machine.GetChromeBrowserMachine() == nil {
-		errorMsg := fmt.Sprintf("Machine %s is not a browser machine", machine.Name)
-		return nil, status.Errorf(codes.FailedPrecondition, errorMsg)
-	}
-	oldMachine := proto.Clone(machine).(*ufspb.Machine)
-	machine.GetChromeBrowserMachine().Drac = dracName
-	_, err := registration.BatchUpdateMachines(ctx, []*ufspb.Machine{machine})
-	if err != nil {
-		return nil, errors.Annotate(err, "Unable to update machine %s with drac %s information", machine.Name, dracName).Err()
-	}
-	return LogMachineChanges(oldMachine, machine), nil
 }
 
 // validateCreateDrac validates if a drac can be created
@@ -495,9 +415,9 @@ func validateDracUpdateMask(mask *field_mask.FieldMask) error {
 		for _, path := range mask.Paths {
 			switch path {
 			case "name":
-				return status.Error(codes.InvalidArgument, "validateUpdateDrac - name cannot be updated, delete and create a new drac instead")
+				return status.Error(codes.InvalidArgument, "validateDracUpdateMask - name cannot be updated, delete and create a new drac instead")
 			case "update_time":
-				return status.Error(codes.InvalidArgument, "validateUpdateDrac - update_time cannot be updated, it is a Output only field")
+				return status.Error(codes.InvalidArgument, "validateDracUpdateMask - update_time cannot be updated, it is a Output only field")
 			case "switch":
 			case "port":
 			case "machine":
@@ -505,7 +425,7 @@ func validateDracUpdateMask(mask *field_mask.FieldMask) error {
 			case "tags":
 				// valid fields, nothing to validate.
 			default:
-				return status.Errorf(codes.InvalidArgument, "validateUpdateDrac - unsupported update mask path %q", path)
+				return status.Errorf(codes.InvalidArgument, "validateDracUpdateMask - unsupported update mask path %q", path)
 			}
 		}
 	}
