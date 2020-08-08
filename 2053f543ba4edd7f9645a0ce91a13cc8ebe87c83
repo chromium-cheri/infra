@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbd15ef1_1743045f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-08T06:21:04Z",
+      "side": 0,
+      "message": "This test was always racy.\n\nIt\u0027s trying to test an inherently concurrency unsafe object in a way that can\u0027t be done safely.",
+      "range": {
+        "startLine": 1220,
+        "startChar": 2,
+        "endLine": 1220,
+        "endChar": 15
+      },
+      "revId": "2053f543ba4edd7f9645a0ce91a13cc8ebe87c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
