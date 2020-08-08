@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4b43037c_f969a464",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/hart.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-08T05:19:46Z",
+      "side": 1,
+      "message": "this needs to be machine.GetChromeOSDevice() !\u003d nil to make sure it\u0027s os device",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 19
+      },
+      "revId": "6149ee25ea75a8f21a0c1e37a3fba0515c64f6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7e0a8b7_025f196d",
         "filename": "go/src/infra/unifiedfleet/app/dumper/hart.go",
         "patchSetId": 9
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "It should not affect the browser machine entries. Those are not keyed by asset tag, I didn\u0027t find any asset info for the keys that are currently in UFS datastore",
       "parentUuid": "d7e0a8b7_025f196d",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 63
+      },
+      "revId": "6149ee25ea75a8f21a0c1e37a3fba0515c64f6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fe50477_7df84e9c",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/hart.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-08T05:19:46Z",
+      "side": 1,
+      "message": "I think you will include machine.name to ids and send them to hart but they actually don\u0027t have any hart info. I added a comment above to make sure that at least we send a ChromeOS machine name.",
+      "parentUuid": "139c2623_2fb9f20b",
       "range": {
         "startLine": 40,
         "startChar": 4,
