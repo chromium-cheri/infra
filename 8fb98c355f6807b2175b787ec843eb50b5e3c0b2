@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39004824_56cbf40c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-08T02:33:09Z",
+      "side": 1,
+      "message": "Not quite ready for review yet. Needs unit-tests and needs to be rebased on a boiler-plate CL to make this binary comply with the luciexe CLI expectations.\n\nBut please take a look at the question.",
+      "revId": "8fb98c355f6807b2175b787ec843eb50b5e3c0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44291e71_4daa32f4",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-08T02:33:09Z",
+      "side": 1,
+      "message": "@iannucci: In particular, I want to know if this is OK.\n\nI do not make any attempt here to ensure that send() is only called when Build is actually updated. Is this is OK for a luciexe?\n\nhttps://godoc.org/go.chromium.org/luci/luciexe doesn\u0027t state either that\n[1] luciexe must / should ensure that send() is only called for updates || limit on how frequently send() may be called\n[2] host application must / should deduplicate redundant send() calls when Build has not changed.\n\nSo, this seems to be dependent on the implementation. In this case, we\u0027ll simply call send() once every (15 seconds + actual loop iteration time).",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 10
+      },
+      "revId": "8fb98c355f6807b2175b787ec843eb50b5e3c0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
