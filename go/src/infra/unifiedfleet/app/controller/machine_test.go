@@ -21,6 +21,7 @@ import (
 	"infra/unifiedfleet/app/model/state"
 )
 
+/*
 func TestCreateMachine(t *testing.T) {
 	t.Parallel()
 	ctx := testingContext()
@@ -138,6 +139,212 @@ func TestCreateMachine(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(changes, ShouldHaveLength, 1)
 			So(changes[0].GetName(), ShouldEqual, "machines/machine-2")
+			So(changes[0].GetOldValue(), ShouldEqual, LifeCycleRegistration)
+			So(changes[0].GetNewValue(), ShouldEqual, LifeCycleRegistration)
+			So(changes[0].GetEventLabel(), ShouldEqual, "machine")
+		})
+	})
+}*/
+
+func TestMachineRegistration(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	Convey("TestMachineRegistration", t, func() {
+		Convey("Register machine with already existing machine, nic and drac", func() {
+			nic := &ufspb.Nic{
+				Name:    "nic-1",
+				Machine: "machine-1",
+			}
+			_, err := registration.CreateNic(ctx, nic)
+			So(err, ShouldBeNil)
+
+			drac := &ufspb.Drac{
+				Name:    "drac-1",
+				Machine: "machine-1",
+			}
+			_, err = registration.CreateDrac(ctx, drac)
+			So(err, ShouldBeNil)
+
+			machine := &ufspb.Machine{
+				Name: "machine-1",
+				Device: &ufspb.Machine_ChromeBrowserMachine{
+					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{
+						Nics: []*ufspb.Nic{{
+							Name:    "nic-1",
+							Machine: "machine-1",
+						}},
+						Drac: &ufspb.Drac{
+							Name:    "drac-1",
+							Machine: "machine-1",
+						},
+					},
+				},
+			}
+			_, err = registration.CreateMachine(ctx, machine)
+			So(err, ShouldBeNil)
+
+			_, err = MachineRegistration(ctx, machine)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring,
+				"Machine machine-1 already exists in the system.\n"+
+					"Nic nic-1 already exists in the system.\n"+
+					"Drac drac-1 already exists in the system.\n")
+
+			// No changes are recorded as the registration fails
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "machines/machine-1")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 0)
+			changes, err = history.QueryChangesByPropertyName(ctx, "name", "nics/nic-1")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 0)
+			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dracs/drac-1")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 0)
+		})
+
+		Convey("Register machine with invalid machine(referencing non existing resources)", func() {
+			machine := &ufspb.Machine{
+				Name: "machine-3",
+				Device: &ufspb.Machine_ChromeBrowserMachine{
+					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{
+						ChromePlatform: "chromePlatform-3",
+						KvmInterface: &ufspb.KVMInterface{
+							Kvm: "kvm-3",
+						},
+						RpmInterface: &ufspb.RPMInterface{
+							Rpm: "rpm-3",
+						},
+					},
+				},
+			}
+			_, err := MachineRegistration(ctx, machine)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "Cannot create machine machine-3:\n"+
+				"There is no KVM with KVMID kvm-3 in the system.\n"+
+				"There is no RPM with RPMID rpm-3 in the system.\n"+
+				"There is no ChromePlatform with ChromePlatformID chromePlatform-3 in the system.")
+
+			// No changes are recorded as the registration fails
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "machines/machine-3")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 0)
+		})
+
+		Convey("Register browser machine with invalid nic(referencing non existing resources)", func() {
+			machine := &ufspb.Machine{
+				Name: "machine-3",
+				Device: &ufspb.Machine_ChromeBrowserMachine{
+					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{
+						Nics: []*ufspb.Nic{{
+							Name: "nic-2",
+							SwitchInterface: &ufspb.SwitchInterface{
+								Switch: "switch-1",
+							},
+						}},
+					},
+				},
+			}
+			_, err := MachineRegistration(ctx, machine)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "Cannot create machine machine-3:\n"+
+				"There is no Switch with SwitchID switch-1 in the system.")
+
+			// No changes are recorded as the registration fails
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "machines/machine-3")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 0)
+			changes, err = history.QueryChangesByPropertyName(ctx, "name", "nics/nic-2")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 0)
+		})
+
+		Convey("Register browser machine with invalid drac(referencing non existing resources)", func() {
+			machine := &ufspb.Machine{
+				Name: "machine-3",
+				Device: &ufspb.Machine_ChromeBrowserMachine{
+					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{
+						Drac: &ufspb.Drac{
+							Name: "drac-2",
+							SwitchInterface: &ufspb.SwitchInterface{
+								Switch: "switch-1",
+							},
+						},
+					},
+				},
+			}
+			_, err := MachineRegistration(ctx, machine)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "Cannot create machine machine-3:\n"+
+				"There is no Switch with SwitchID switch-1 in the system.")
+
+			// No changes are recorded as the registration fails
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "machines/machine-3")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 0)
+			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dracs/drac-2")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 0)
+		})
+
+		Convey("Register browser machine happy path", func() {
+			nics := []*ufspb.Nic{{
+				Name: "nic-browser-3",
+			}}
+			drac := &ufspb.Drac{
+				Name: "drac-browser-3",
+			}
+			machine := &ufspb.Machine{
+				Name: "machine-browser-3",
+				Device: &ufspb.Machine_ChromeBrowserMachine{
+					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{
+						Nics: nics,
+						Drac: drac,
+					},
+				},
+			}
+			m, err := MachineRegistration(ctx, machine)
+			//nic.Name = "machine-browser-3" + "nic-browser-3"
+			So(err, ShouldBeNil)
+			So(m, ShouldResembleProto, machine)
+			s, err := state.GetStateRecord(ctx, "machines/machine-browser-3")
+			So(err, ShouldBeNil)
+			So(s.GetState(), ShouldEqual, ufspb.State_STATE_REGISTERED)
+
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "machines/machine-browser-3")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 1)
+			So(changes[0].GetOldValue(), ShouldEqual, LifeCycleRegistration)
+			So(changes[0].GetNewValue(), ShouldEqual, LifeCycleRegistration)
+			So(changes[0].GetEventLabel(), ShouldEqual, "machine")
+			changes, err = history.QueryChangesByPropertyName(ctx, "name", "nics/nic-browser-3")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 1)
+			So(changes[0].GetOldValue(), ShouldEqual, LifeCycleRegistration)
+			So(changes[0].GetNewValue(), ShouldEqual, LifeCycleRegistration)
+			So(changes[0].GetEventLabel(), ShouldEqual, "nic")
+			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dracs/drac-browser-3")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 1)
+			So(changes[0].GetOldValue(), ShouldEqual, LifeCycleRegistration)
+			So(changes[0].GetNewValue(), ShouldEqual, LifeCycleRegistration)
+			So(changes[0].GetEventLabel(), ShouldEqual, "drac")
+		})
+
+		Convey("Register OS machine happy path", func() {
+			machine := &ufspb.Machine{
+				Name: "machine-os-3",
+				Device: &ufspb.Machine_ChromeosMachine{
+					ChromeosMachine: &ufspb.ChromeOSMachine{},
+				},
+			}
+			m, err := MachineRegistration(ctx, machine)
+			So(err, ShouldBeNil)
+			So(m, ShouldNotBeNil)
+			So(m, ShouldResembleProto, machine)
+
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "machines/machine-os-3")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 1)
 			So(changes[0].GetOldValue(), ShouldEqual, LifeCycleRegistration)
 			So(changes[0].GetNewValue(), ShouldEqual, LifeCycleRegistration)
 			So(changes[0].GetEventLabel(), ShouldEqual, "machine")
@@ -288,13 +495,15 @@ func TestDeleteMachine(t *testing.T) {
 
 		Convey("Delete machine with nics and drac - happy path", func() {
 			nic := &ufspb.Nic{
-				Name: "nic-5",
+				Name:    "nic-5",
+				Machine: "machine-5",
 			}
 			_, err := registration.CreateNic(ctx, nic)
 			So(err, ShouldBeNil)
 
 			drac := &ufspb.Drac{
-				Name: "drac-5",
+				Name:    "drac-5",
+				Machine: "machine-5",
 			}
 			_, err = registration.CreateDrac(ctx, drac)
 			So(err, ShouldBeNil)
@@ -302,10 +511,7 @@ func TestDeleteMachine(t *testing.T) {
 			machine := &ufspb.Machine{
 				Name: "machine-5",
 				Device: &ufspb.Machine_ChromeBrowserMachine{
-					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{
-						Nics: []string{"nic-5"},
-						Drac: "drac-5",
-					},
+					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{},
 				},
 			}
 			_, err = registration.CreateMachine(ctx, machine)
@@ -417,8 +623,7 @@ func TestReplaceMachine(t *testing.T) {
 func TestListMachines(t *testing.T) {
 	t.Parallel()
 	ctx := testingContext()
-	machinesWithNic := make([]*ufspb.Machine, 0, 2)
-	machinesWithNicAndDrac := make([]*ufspb.Machine, 0, 1)
+	machinesWithChromeplatform := make([]*ufspb.Machine, 0, 2)
 	machines := make([]*ufspb.Machine, 0, 4)
 	for i := 0; i < 4; i++ {
 		machine := &ufspb.Machine{
@@ -427,18 +632,12 @@ func TestListMachines(t *testing.T) {
 				ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{},
 			},
 		}
-		if i == 0 {
-			machine.GetChromeBrowserMachine().Drac = "drac-12"
-		}
 		if i%2 == 0 {
-			machine.GetChromeBrowserMachine().Nics = []string{"nic-12"}
+			machine.GetChromeBrowserMachine().ChromePlatform = "cp-12"
 		}
 		resp, _ := registration.CreateMachine(ctx, machine)
-		if i == 0 {
-			machinesWithNicAndDrac = append(machinesWithNicAndDrac, resp)
-		}
 		if i%2 == 0 {
-			machinesWithNic = append(machinesWithNic, resp)
+			machinesWithChromeplatform = append(machinesWithChromeplatform, resp)
 		}
 		machines = append(machines, resp)
 	}
@@ -449,16 +648,10 @@ func TestListMachines(t *testing.T) {
 			So(err.Error(), ShouldContainSubstring, "Invalid field name invalid")
 		})
 
-		Convey("List Machines - filter nic - happy path", func() {
-			resp, _, _ := ListMachines(ctx, 5, "", "nic=nic-12", false)
+		Convey("List Machines - filter chromeplatform - happy path", func() {
+			resp, _, _ := ListMachines(ctx, 5, "", "platform=cp-12", false)
 			So(resp, ShouldNotBeNil)
-			So(resp, ShouldResembleProto, machinesWithNic)
-		})
-
-		Convey("List Machines - filter nic AND drac - happy path", func() {
-			resp, _, _ := ListMachines(ctx, 5, "", "nic=nic-12 & drac=drac-12", false)
-			So(resp, ShouldNotBeNil)
-			So(resp, ShouldResembleProto, machinesWithNicAndDrac)
+			So(resp, ShouldResembleProto, machinesWithChromeplatform)
 		})
 
 		Convey("ListMachines - Full listing - happy path", func() {
