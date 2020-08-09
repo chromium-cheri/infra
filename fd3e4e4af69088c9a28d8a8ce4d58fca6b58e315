@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7baa42e_5b5f17ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-09T21:53:49Z",
+      "side": 1,
+      "message": "A little bit urgency on this one, since, any new git release of packages we use might fail in 3pp recipe.",
+      "revId": "fd3e4e4af69088c9a28d8a8ce4d58fca6b58e315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
