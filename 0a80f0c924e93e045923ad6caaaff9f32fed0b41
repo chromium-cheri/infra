@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "caf549a3_cf865a4a",
+        "filename": "go/src/infra/appengine/cr-rev/models/commit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-09T00:04:36Z",
+      "side": 1,
+      "message": "note that this is inherently racy and will break when refs get renamed, or when the app processes branches \"out of order\". What is this value needed for?",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "revId": "0a80f0c924e93e045923ad6caaaff9f32fed0b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "025d2d7b_705a50f0",
+        "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-09T00:04:36Z",
+      "side": 1,
+      "message": "maybe worth `id, ok :\u003d p.Value().(string)` to return error in case p is not of type PTString.",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 3
+      },
+      "revId": "0a80f0c924e93e045923ad6caaaff9f32fed0b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5cd6c74_55ac262e",
+        "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-09T00:04:36Z",
+      "side": 1,
+      "message": "why not\n\n  toks :\u003d strings.SplitN(id, \"/\", 2)\n  if len(toks) !\u003d 2 { return error }\n  rID.Host, rID.Repository \u003d toks[0], toks[1]\n  return nil",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "0a80f0c924e93e045923ad6caaaff9f32fed0b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ce2f85a_a7854a5c",
+        "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-09T00:04:36Z",
+      "side": 1,
+      "message": "typically we call this a \"lease duration\" not a \"lock\".\n\nIs it worth also tracking which hostname in the system has the lease for this repo?",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 16
+      },
+      "revId": "0a80f0c924e93e045923ad6caaaff9f32fed0b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5d73395_0559ef99",
+        "filename": "go/src/infra/appengine/cr-rev/models/repository_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-09T00:04:36Z",
+      "side": 1,
+      "message": "nit; we usually . import the convey library\n\n  . \"github.com/smartystreets/goconvey/convey\"",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 7
+      },
+      "revId": "0a80f0c924e93e045923ad6caaaff9f32fed0b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
