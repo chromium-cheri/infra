@@ -51,6 +51,11 @@ class CIPDSpec(object):
     return 'version:'+self._symver
 
   @property
+  def extra_tags(self):  # pragma: no cover
+    # This property is only used if source in cache.
+    return self._extra_tags
+
+  @property
   def _cache_key(self):
     return (self._pkg, self._symver)
 
@@ -151,7 +156,7 @@ class CIPDSpec(object):
 
     return ret
 
-  def build(self, root, install_mode, version_file):
+  def build(self, root, install_mode, version_file, package_type=''):
     """Builds the CIPD package from local files.
 
     This will populate the local CIPD package cache, and will allow uploading
@@ -170,9 +175,15 @@ class CIPDSpec(object):
         a version JSON file when it deploys this package. This version file can
         be used by the application to inspect/display its own CIPD instance ID
         and package name.
+      * package_type (''|'source') - Provided for packing raw source into a cipd
+        pkg. For all other cases, it will be an empty string.
     """
     pkg_def = self._api.cipd.PackageDefinition(self._pkg, root, install_mode)
-    pkg_def.add_dir(root)
+    if package_type == 'source':
+      # excluding .git directory from source_cache
+      pkg_def.add_dir(root, ['\.git'])
+    else:
+      pkg_def.add_dir(root)
     if version_file:
       pkg_def.add_version_file(str(version_file))
 
