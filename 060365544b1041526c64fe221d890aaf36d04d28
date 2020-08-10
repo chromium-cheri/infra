@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4371ae9_be0731aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-10T17:07:08Z",
+      "side": 1,
+      "message": "Err.. I just added the remaining tests here.\n\nDecided to give up on testing that the URLs for different tasks are different because it would require making the fakes complicated enough that I\u0027m not sure it\u0027s worthwhile.\n\nPlease take another look.",
+      "revId": "060365544b1041526c64fe221d890aaf36d04d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b9391c5_69f9fc3f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-10T17:07:08Z",
+      "side": 1,
+      "message": "Satisfyingly fails if you comment https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/cmd/cros_test_platform/internal/execution/execution.go;l\u003d90;drc\u003d8187697d9aa330b51cd7968457edfc2630a6ea19",
+      "range": {
+        "startLine": 1532,
+        "startChar": 3,
+        "endLine": 1532,
+        "endChar": 67
+      },
+      "revId": "060365544b1041526c64fe221d890aaf36d04d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
