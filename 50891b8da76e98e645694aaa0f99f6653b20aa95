@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e087d9e4_4a77e3d7",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/update-with-omaha.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-08-10T19:56:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27cd7fa7_6c70cc30",
+      "revId": "50891b8da76e98e645694aaa0f99f6653b20aa95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "885c1c67_330e0bc6",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/update-with-omaha.go",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "50891b8da76e98e645694aaa0f99f6653b20aa95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45837780_7ea3a185",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/update-with-omaha.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-08-10T19:56:36Z",
+      "side": 1,
+      "message": "Done. Redid implementation.",
+      "parentUuid": "885c1c67_330e0bc6",
+      "range": {
+        "startLine": 325,
+        "startChar": 26,
+        "endLine": 325,
+        "endChar": 35
+      },
+      "revId": "50891b8da76e98e645694aaa0f99f6653b20aa95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
