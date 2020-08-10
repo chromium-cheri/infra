@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02582d23_e1761a95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-10T16:20:13Z",
+      "side": 1,
+      "message": "There\u0027s one more unittest coming (one with two attempts for a single invocation), but that requires some more changes to test fakes, so keeping it separate.\n\nAlso, I\u0027m not attempting to refactor the test code itself, though one is definitely due here, imo.\nI\u0027ve just run out of my refactor quota for now ;)",
+      "revId": "1c18b65a1668961497ac7d7974aa0334b4138ec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
