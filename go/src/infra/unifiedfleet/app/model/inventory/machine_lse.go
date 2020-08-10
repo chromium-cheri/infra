@@ -86,7 +86,7 @@ func QueryMachineLSEByPropertyName(ctx context.Context, propertyName, id string,
 		return nil, status.Errorf(codes.Internal, ufsds.InternalError)
 	}
 	if len(entities) == 0 {
-		logging.Infof(ctx, "No machineLSEs found for the query: %s=%s", propertyName, id)
+		logging.Debugf(ctx, "No machineLSEs found for the query: %s=%s", propertyName, id)
 		return nil, nil
 	}
 	machineLSEs := make([]*ufspb.MachineLSE, 0, len(entities))
