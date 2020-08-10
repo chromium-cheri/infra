@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3fc8098_9bfd568f",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-10T23:00:20Z",
+      "side": 1,
+      "message": "I suggest copying the scp copy func completely including all the arguments.  That way it\u0027s clear what the protocol is, esp. since scp protocol is apparently not a standard.",
+      "revId": "359abd9f63c59c3d1d4c6ca9cec8c44feca5ae8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cee86956_628b5162",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-10T23:00:20Z",
+      "side": 1,
+      "message": "We should be using some kind of shellquote here.  Do you still have the CL for adding deps?",
+      "revId": "359abd9f63c59c3d1d4c6ca9cec8c44feca5ae8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "552cd900_e3be33a2",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-10T23:00:20Z",
+      "side": 1,
+      "message": "We\u0027re not copying the scp library?\n\nEdit: You should add a comment with source, esp. for copyright purposes.  You can\u0027t just steal code.",
+      "revId": "359abd9f63c59c3d1d4c6ca9cec8c44feca5ae8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
