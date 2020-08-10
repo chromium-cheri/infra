@@ -454,6 +454,13 @@ def GenTests(api):
               '[START_DIR]/3pp/wd/dep/linux-amd64/1.5.0-rc1/deps_prefix'),
           retcode=1)
       + api.override_step_data(
+        ('building dep.fetch sources.cipd describe 3pp/'
+         'sources/git/https://go.repo/dep'),
+        api.cipd.example_describe(
+        '3pp/sources/git/https://go.repo/dep',
+        version='version:1.5.0-rc1'),
+      )
+      + api.override_step_data(
           ('building tool.fetch sources.installing tools.building dep'
            '.cipd describe 3pp/pkg/dep/linux-amd64'),
           api.cipd.example_describe(
