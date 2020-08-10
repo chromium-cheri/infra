@@ -137,6 +137,9 @@ func validateMachineRegistration(ctx context.Context, machine *ufspb.Machine, ni
 	if chromePlatformID := machine.GetChromeBrowserMachine().GetChromePlatform(); chromePlatformID != "" {
 		resourcesNotFound = append(resourcesNotFound, GetChromePlatformResource(chromePlatformID))
 	}
+	if rackID := machine.GetLocation().GetRack(); rackID != "" {
+		resourcesNotFound = append(resourcesNotFound, GetRackResource(rackID))
+	}
 
 	if nics != nil {
 		// Check if machine is not a browser machine
