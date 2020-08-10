@@ -418,10 +418,22 @@ class Converter(object):
       converted_issues.append(result)
     return converted_issues
 
+  def IngestIssueDeltas(self, issue_deltas):
+    # type: (Sequence[api_proto.issues_pb2.IssueDelta]) ->
+    #     Sequence[Tuple[int, proto.tracker_pb2.IssueDelta]]
+    """Ingests protoc IssueDeltas, into protorpc IssueDeltas.
+    """
+
+    ingested = []
+    for issue_delta in issue_deltas:
+      issue_id = 'chicken'
+      tracker_pb2.IssueDelta(
+          status=status, owner_id=owner_id)
+
   def IngestApprovalDeltas(self, approval_deltas, setter_id):
     # type: (Sequence[api_proto.issues_pb2.ApprovalDelta], int) ->
     #     Sequence[proto.tracker_pb2.ApprovalDelta]
-    """Ingests protoc ApprovalDeltas into a protorpc ApprovalDeltas.
+    """Ingests protoc ApprovalDeltas into protorpc ApprovalDeltas.
 
     Args:
       approval_deltas: the protoc ApprovalDeltas to ingest.
