@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e60b1f7d_ef4e803b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-10T17:22:53Z",
+      "side": 1,
+      "message": "We have the lab and rack info in Machinelse. do we need this?\nMachine -\u003e Nic/Drac/MachineLSE -\u003e VM\n\nNic/Drac/MachineLSE gets lab/rack from Machine.\nVM gets it from MachineLSE.",
+      "revId": "7c2b5d4c0916944a6ada945edae060c60d146ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
