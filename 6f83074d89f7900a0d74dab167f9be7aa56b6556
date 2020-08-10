@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "fa396138_84edd91a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-10T17:17:58Z",
+      "side": 1,
+      "message": "Fixed in patchset 3.",
+      "parentUuid": "17bb134f_93aca3e7",
+      "range": {
+        "startLine": 150,
+        "startChar": 12,
+        "endLine": 150,
+        "endChar": 27
+      },
+      "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49cf70dc_203cdec0",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 1
@@ -186,6 +210,30 @@
       "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "310ee17c_80231a02",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-10T17:17:58Z",
+      "side": 1,
+      "message": "Fixed in patchset 3.",
+      "parentUuid": "93a96ece_6eb9a2b0",
+      "range": {
+        "startLine": 168,
+        "startChar": 64,
+        "endLine": 168,
+        "endChar": 77
+      },
+      "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -330,6 +378,30 @@
     },
     {
       "key": {
+        "uuid": "91eae071_f64fd2b5",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-10T17:17:58Z",
+      "side": 1,
+      "message": "I\u0027m going to implement what mentioned in this doc in the next CL and will not deploy before submitting those CLs. Thank you for pointing these problems out and provide solutions!!!",
+      "parentUuid": "43d4c508_57bc9691",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 18
+      },
+      "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1bdb60c_ed26e760",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor_test.go",
         "patchSetId": 1
@@ -350,6 +422,30 @@
       "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4202a4ae_214c6024",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-10T17:17:58Z",
+      "side": 1,
+      "message": "The reason I repeated the branch name twice is because of the weird behavior of the gitiles\u0027s Refs api. It would return `refsPath+\"/\"+ref` as the key of the map (https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/common/api/gitiles/rest.go;l\u003d150). I also checked how other people are using this api and in recipes it seems like they have the same concern (https://source.chromium.org/chromiumos/chromiumos/codesearch/+/master:infra/recipes/support/internal/gerrit/branches.go;l\u003d60).",
+      "parentUuid": "c1bdb60c_ed26e760",
+      "range": {
+        "startLine": 124,
+        "startChar": 42,
+        "endLine": 124,
+        "endChar": 60
+      },
+      "revId": "6f83074d89f7900a0d74dab167f9be7aa56b6556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
