@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6542a3b0_63e0f931",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-10T06:48:03Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "f9ef08a5_a056eeb7",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "fd3e4e4af69088c9a28d8a8ce4d58fca6b58e315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7baa42e_5b5f17ea",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -59,6 +83,23 @@
     },
     {
       "key": {
+        "uuid": "6c8f2b0a_e9691f6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-10T06:48:03Z",
+      "side": 1,
+      "message": "Done some changes, commented on some other. Let\u0027s discuss before I upload the new PS?\n\nAlso, thanks for pointing out the test for moving cache, I was not sure how to produce those values, thanks for the code link!",
+      "revId": "fd3e4e4af69088c9a28d8a8ce4d58fca6b58e315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "408954c7_f3430e38",
         "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
         "patchSetId": 1
@@ -79,6 +120,30 @@
       "revId": "fd3e4e4af69088c9a28d8a8ce4d58fca6b58e315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1006f3e_e8bf2448",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-10T06:48:03Z",
+      "side": 1,
+      "message": "Makes absolute sense.",
+      "parentUuid": "408954c7_f3430e38",
+      "range": {
+        "startLine": 159,
+        "startChar": 52,
+        "endLine": 159,
+        "endChar": 67
+      },
+      "revId": "fd3e4e4af69088c9a28d8a8ce4d58fca6b58e315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -222,6 +287,30 @@
     },
     {
       "key": {
+        "uuid": "41a96218_78c820e3",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-10T06:48:03Z",
+      "side": 1,
+      "message": "I am not really familiar with these two options, so I used what was getting used in the rest of the recipe or it\u0027s chain. Although I read in some doc string about default being different for linux and windows for install mode. Won\u0027t it create problem if we use \u0027symlink\u0027 hardcoded?",
+      "parentUuid": "28fc052c_6e7e8960",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 52
+      },
+      "revId": "fd3e4e4af69088c9a28d8a8ce4d58fca6b58e315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "10914cd2_5c6d2163",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 1
@@ -236,6 +325,24 @@
       "revId": "fd3e4e4af69088c9a28d8a8ce4d58fca6b58e315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81964637_a676e148",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-10T06:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10914cd2_5c6d2163",
+      "revId": "fd3e4e4af69088c9a28d8a8ce4d58fca6b58e315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
