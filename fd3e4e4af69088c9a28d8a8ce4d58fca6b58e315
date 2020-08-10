@@ -335,6 +335,30 @@
     },
     {
       "key": {
+        "uuid": "721fc55e_4ad8ec02",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-10T20:49:39Z",
+      "side": 1,
+      "message": "I am also not super familiar with these two options. After reading it more, I believe you can just set it to None[1] to make them platform default. (I propose \u0027symlink` because I saw somewhere in the documentation that on windows, even if `symlink` is provided, it will be overridden to `copy`, but I can\u0027t find it now). But I think setting both option to None(default value) is the ideal way to go since there\u0027s nothing special about source package. \n\n[1]: https://source.chromium.org/chromium/infra/infra/+/master:recipes-py/recipe_modules/cipd/api.py;l\u003d45;drc\u003d73d761140f9f149b901fe37330a2ec3835917ff8",
+      "parentUuid": "41a96218_78c820e3",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 52
+      },
+      "revId": "fd3e4e4af69088c9a28d8a8ce4d58fca6b58e315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "10914cd2_5c6d2163",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 1
