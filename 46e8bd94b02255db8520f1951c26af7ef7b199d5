@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97cb7fc1_6e201c11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-10T21:27:02Z",
+      "side": 1,
+      "message": "I couldn\u0027t think of ways to break this into logically smaller pieces.\n\nMost of the CL is simply moving code around, so I left breadcrumbs to help review.",
+      "revId": "46e8bd94b02255db8520f1951c26af7ef7b199d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50435e31_d2bec3d6",
+        "filename": "go/src/infra/cmd/cros_test_platform/luciexe/common/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-10T21:27:02Z",
+      "side": 1,
+      "message": "This file is a copy-pasta from parts of internal/cmd/common.go\n\nThe definitions in internal/cmd/common.go can\u0027t yet be deleted because other steps still use those, and I didn\u0027t think that having other steps use these made sense.",
+      "revId": "46e8bd94b02255db8520f1951c26af7ef7b199d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79372f7a_b79f8484",
+        "filename": "go/src/infra/cmd/cros_test_platform/luciexe/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-10T21:27:02Z",
+      "side": 1,
+      "message": "This file is mostly extracted out of internal/cmd/skylab-execute.go\n\nOnly changes are:\n\n- Introduction of the Args struct for input\n- All the methods of skylabExecuteRun are flattened to free functions.",
+      "revId": "46e8bd94b02255db8520f1951c26af7ef7b199d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25cfc5fd_a266b73a",
+        "filename": "go/src/infra/cmd/cros_test_platform/luciexe/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-10T21:27:02Z",
+      "side": 1,
+      "message": "@iannucci PTAL.",
+      "revId": "46e8bd94b02255db8520f1951c26af7ef7b199d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
