@@ -202,6 +202,24 @@
       "revId": "fa36885cd02b8b436865dc4a99b92dc8a69c5148",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e4f4562_b1095ceb",
+        "filename": "appengine/monorail/module-latency-insensitive.yaml.m4",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-08-10T16:02:50Z",
+      "side": 1,
+      "message": "Rob, as you investigate this, one really important thing to keep in mind is that App Engine/GAE !\u003d GCP. \n\nie: it\u0027s possible for GCP to recommend redis-py even if the library doesn\u0027t work on App Engine because App Engine is just one of many Google Cloud offerings. \n\nNot sure if that\u0027s the case there, but make sure to double check that when you investigate.",
+      "parentUuid": "46f40c88_92bfbb2e",
+      "revId": "fa36885cd02b8b436865dc4a99b92dc8a69c5148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
