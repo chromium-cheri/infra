@@ -14,6 +14,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes/duration"
 	. "github.com/smartystreets/goconvey/convey"
 
@@ -204,7 +205,7 @@ func runWithDefaults(ctx context.Context, skylab skylab.Client, invs []*steps.En
 func runWithParams(ctx context.Context, skylab skylab.Client, params *test_platform.Request_Params, invs []*steps.EnumerationResponse_AutotestInvocation) (map[string]*steps.ExecuteResponse, error) {
 	args := execution.Args{
 		Build: &bbpb.Build{},
-		Send:  exe.BuildSender(noopBuildSender),
+		Send:  exe.BuildSender(func() {}),
 		Request: steps.ExecuteRequests{
 			TaggedRequests: map[string]*steps.ExecuteRequest{
 				"12345678/foo": {
@@ -224,8 +225,6 @@ func runWithParams(ctx context.Context, skylab skylab.Client, params *test_platf
 	}
 	return execution.Run(ctx, skylab, args)
 }
-
-func noopBuildSender() {}
 
 func TestLaunchForNonExistentBot(t *testing.T) {
 	Convey("Given one test invocation but non existent bots", t, func() {
@@ -1303,4 +1302,112 @@ func extractSingleResponse(resps map[string]*steps.ExecuteResponse) *steps.Execu
 		return resp
 	}
 	panic("unreachable")
+}
+
+func TestFinalBuildForSingleInvocation(t *testing.T) {
+	Convey("For a run with one request with one invocation", t, func() {
+		ba := newBuildAccumulator()
+		_, err := runWithBuildAccumulator(
+			context.Background(),
+			newFakeSkylab(),
+			ba,
+			steps.ExecuteRequests{
+				TaggedRequests: map[string]*steps.ExecuteRequest{
+					"foo-request": {
+						RequestParams: basicParams(),
+						Enumeration: &steps.EnumerationResponse{
+							AutotestInvocations: []*steps.EnumerationResponse_AutotestInvocation{
+								clientTestInvocation("baz-invocation", ""),
+							},
+						},
+					},
+				},
+			},
+		)
+		So(err, ShouldBeNil)
+
+		b := ba.GetLatestBuild()
+		So(b, ShouldNotBeNil)
+		So(b.GetSteps(), ShouldHaveLength, 2)
+
+		rs := stepForRequest(b, "foo-request")
+		So(rs, ShouldNotBeNil)
+
+		is := stepForInvocation(b, "baz-invocation")
+		So(is, ShouldNotBeNil)
+		So(is.Name, ShouldContainSubstring, "foo-request")
+	})
+}
+
+// buildAccumulator supports a Send method to accumulate the bbpb.Build sent
+// to the host application.
+type buildAccumulator struct {
+	Input *bbpb.Build
+	Sent  []*bbpb.Build
+}
+
+func newBuildAccumulator() *buildAccumulator {
+	return &buildAccumulator{
+		Input: &bbpb.Build{},
+		Sent:  []*bbpb.Build{},
+	}
+}
+
+func (s *buildAccumulator) Send() {
+	s.Sent = append(s.Sent, proto.Clone(s.Input).(*bbpb.Build))
+}
+
+func (s *buildAccumulator) GetLatestBuild() *bbpb.Build {
+	if len(s.Sent) == 0 {
+		return nil
+	}
+	return s.Sent[len(s.Sent)-1]
+}
+
+func runWithBuildAccumulator(ctx context.Context, skylab skylab.Client, ba *buildAccumulator, request steps.ExecuteRequests) (map[string]*steps.ExecuteResponse, error) {
+	args := execution.Args{
+		Build:   ba.Input,
+		Send:    exe.BuildSender(ba.Send),
+		Request: request,
+		WorkerConfig: &config.Config_SkylabWorker{
+			LuciProject: "foo-luci-project",
+			LogDogHost:  "foo-logdog-host",
+		},
+		ParentTaskID: "foo-parent-task-id",
+		Deadline:     time.Now().Add(time.Hour),
+	}
+	return execution.Run(ctx, skylab, args)
+}
+
+// stepForRequest returns the first step for a request with the given name.
+//
+// Returns nil if no such step is found.
+func stepForRequest(build *bbpb.Build, name string) *bbpb.Step {
+	for _, s := range build.Steps {
+		if isRequestStep(s.GetName()) && strings.Contains(s.GetName(), name) {
+			return s
+		}
+	}
+	return nil
+}
+
+func isRequestStep(name string) bool {
+	return strings.Contains(name, "request") && !strings.Contains(name, "invocation")
+}
+
+// stepForInvocation returns the first step for an invocation with the given
+// name.
+//
+// Returns nil if no such step is found.
+func stepForInvocation(build *bbpb.Build, name string) *bbpb.Step {
+	for _, s := range build.Steps {
+		if isInvocationStep(s.GetName()) && strings.Contains(s.GetName(), name) {
+			return s
+		}
+	}
+	return nil
+}
+
+func isInvocationStep(name string) bool {
+	return strings.Contains(name, "invocation")
 }
