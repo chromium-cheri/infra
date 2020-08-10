@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6750b6e3_2aa5ffe9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-08-10T11:42:26Z",
+      "side": 1,
+      "message": "tested on staging crosskylabadmin.\n\nNOTE: after this change is deployed, a one-time cleanup action will be required to remove\nthe datastore entries using the old format name.\n\nname\u003darkham\tRXX-XXXXX.XX.XX\nname\u003darkham;\tRXX-XXXXX.XX.XX\t\nname\u003dasuka\tRXX-XXXXX.XX.X\t\nname\u003dasuka;\tR85-XXXXX.XX.X",
+      "revId": "7d10252dbc3e9dcf6e6040029775d27ac0207756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
