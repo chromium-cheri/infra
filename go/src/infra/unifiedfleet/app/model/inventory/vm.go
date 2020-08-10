@@ -78,7 +78,7 @@ func QueryVMByPropertyName(ctx context.Context, propertyName, id string, keysOnl
 		return nil, status.Errorf(codes.Internal, ufsds.InternalError)
 	}
 	if len(entities) == 0 {
-		logging.Infof(ctx, "No vms found for the query: %s=%s", propertyName, id)
+		logging.Debugf(ctx, "No vms found for the query: %s=%s", propertyName, id)
 		return nil, nil
 	}
 	vms := make([]*ufspb.VM, 0, len(entities))
