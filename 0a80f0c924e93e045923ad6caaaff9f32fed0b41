@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "941d8e59_52bf91d1",
+        "filename": "go/src/infra/appengine/cr-rev/models/commit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-10T20:39:34Z",
+      "side": 1,
+      "message": "There are no use-cases for that field in the current scope (nor it was part of the design doc). Since it\u0027s a bit problematic to implement it correctly, it has been removed.",
+      "parentUuid": "caf549a3_cf865a4a",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "revId": "0a80f0c924e93e045923ad6caaaff9f32fed0b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "025d2d7b_705a50f0",
         "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "91408f30_3c1ee857",
+        "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-10T20:39:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "025d2d7b_705a50f0",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 3
+      },
+      "revId": "0a80f0c924e93e045923ad6caaaff9f32fed0b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5cd6c74_55ac262e",
         "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2020-08-09T00:04:36Z",
       "side": 1,
       "message": "why not\n\n  toks :\u003d strings.SplitN(id, \"/\", 2)\n  if len(toks) !\u003d 2 { return error }\n  rID.Host, rID.Repository \u003d toks[0], toks[1]\n  return nil",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "0a80f0c924e93e045923ad6caaaff9f32fed0b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94d38099_545d8bed",
+        "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-10T20:39:34Z",
+      "side": 1,
+      "message": "if len(toks) !\u003d 2 { return error }\ndoesn\u0027t work (e.g. if id \u003d\u003d \"/\", then it results with [ \"\", \"\" ]\n\nThe correct version would be\n  if len(toks) !\u003d 2 || toks[0] \u003d\u003d \"\" || toks[1] \u003d\u003d \"\" { return error }\n\nbut with that it seems a bit worse than current version imo.",
+      "parentUuid": "c5cd6c74_55ac262e",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "2d834c0c_e2e381a4",
+        "filename": "go/src/infra/appengine/cr-rev/models/repository.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-10T20:39:34Z",
+      "side": 1,
+      "message": "Good idea, added.",
+      "parentUuid": "1ce2f85a_a7854a5c",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 16
+      },
+      "revId": "0a80f0c924e93e045923ad6caaaff9f32fed0b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5d73395_0559ef99",
         "filename": "go/src/infra/appengine/cr-rev/models/repository_test.go",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "0a80f0c924e93e045923ad6caaaff9f32fed0b41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67f08dc7_38c13799",
+        "filename": "go/src/infra/appengine/cr-rev/models/repository_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-10T20:39:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5d73395_0559ef99",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 7
+      },
+      "revId": "0a80f0c924e93e045923ad6caaaff9f32fed0b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
