@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b07e76a7_92835140",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1483,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-10T00:14:03Z",
+      "side": 1,
+      "message": "These functions would be confused by requests/invocation names.\n\ne.g., if a request is called \"invocation\", this will return false.\nShould make them regex based, even at the cost of being too close to the implementation.",
+      "range": {
+        "startLine": 1483,
+        "startChar": 5,
+        "endLine": 1483,
+        "endChar": 18
+      },
+      "revId": "9cf86cdf57da8e5efd598d80c8372fdd7b53bf43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
