@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "35aaab43_30486976",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/drac/add_drac.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-10T19:41:33Z",
+      "side": 1,
+      "message": "Erroring out with error msg is a better option. Let me do it.",
+      "parentUuid": "85061aaf_db0ba79f",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 3
+      },
+      "revId": "f0d467d605318d4e5a49ab59b9c30d589cd80d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f0b3431_64f2b77c",
         "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f5b754f6_025f2eb3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-10T19:41:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5f0b3431_64f2b77c",
+      "range": {
+        "startLine": 47,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 4
+      },
+      "revId": "f0d467d605318d4e5a49ab59b9c30d589cd80d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bea2b6d5_48657f8a",
         "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "f0d467d605318d4e5a49ab59b9c30d589cd80d68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d94d52a7_8bdde37c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-10T19:41:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bea2b6d5_48657f8a",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 91
+      },
+      "revId": "f0d467d605318d4e5a49ab59b9c30d589cd80d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

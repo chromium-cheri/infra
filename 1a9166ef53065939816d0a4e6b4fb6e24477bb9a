@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3ac2903e_7dea26d8",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-10T19:41:33Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "eeb45732_40ee8d74",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 75,
+        "endChar": 6
+      },
+      "revId": "1a9166ef53065939816d0a4e6b4fb6e24477bb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66b354cc_fbbf36ed",
         "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine.proto",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "69f875cc_bb1cb104",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-10T19:41:33Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "66b354cc_fbbf36ed",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 6
+      },
+      "revId": "1a9166ef53065939816d0a4e6b4fb6e24477bb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85845fbc_3ef9d493",
         "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "1a9166ef53065939816d0a4e6b4fb6e24477bb9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e9e0929_dcc6be3d",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-10T19:41:33Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "85845fbc_3ef9d493",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 42
+      },
+      "revId": "1a9166ef53065939816d0a4e6b4fb6e24477bb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
