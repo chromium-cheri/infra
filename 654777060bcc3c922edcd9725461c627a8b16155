@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "940b21ec_9961a82c",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-10T22:31:09Z",
+      "side": 1,
+      "message": "s/lros/operations",
+      "parentUuid": "a7e9a002_282eab29",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 5
+      },
+      "revId": "654777060bcc3c922edcd9725461c627a8b16155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c16e63cc_c595b2ab",
         "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
         "patchSetId": 4
@@ -73,6 +97,24 @@
       "revId": "654777060bcc3c922edcd9725461c627a8b16155",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c8544b9_87df5f64",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-10T22:31:09Z",
+      "side": 1,
+      "message": "panic added",
+      "parentUuid": "c16e63cc_c595b2ab",
+      "revId": "654777060bcc3c922edcd9725461c627a8b16155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +135,24 @@
     },
     {
       "key": {
+        "uuid": "2f03047f_fb93da13",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-10T22:31:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46d26ca9_b4cd2ce3",
+      "revId": "654777060bcc3c922edcd9725461c627a8b16155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc415dc5_88a480a4",
         "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
         "patchSetId": 4
@@ -107,6 +167,24 @@
       "revId": "654777060bcc3c922edcd9725461c627a8b16155",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f398faca_f3152445",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-10T22:31:09Z",
+      "side": 1,
+      "message": "Since it\u0027s used in 3 different places below, let\u0027s keep it.\nAck",
+      "parentUuid": "dc415dc5_88a480a4",
+      "revId": "654777060bcc3c922edcd9725461c627a8b16155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
