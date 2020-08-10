@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "25c55f2e_27cb1727",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-08-10T12:41:19Z",
+      "side": 1,
+      "message": "Yes, that makes the most sense to me.",
+      "parentUuid": "5e79adca_e3389997",
+      "revId": "fa36885cd02b8b436865dc4a99b92dc8a69c5148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf0eb0c8_a2ca86f2",
         "filename": "appengine/monorail/app.yaml.m4",
         "patchSetId": 1
@@ -73,6 +91,30 @@
       "revId": "fa36885cd02b8b436865dc4a99b92dc8a69c5148",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7296cee7_7621fa2a",
+        "filename": "appengine/monorail/app.yaml.m4",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-08-10T12:41:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cf0eb0c8_a2ca86f2",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 21
+      },
+      "revId": "fa36885cd02b8b436865dc4a99b92dc8a69c5148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +181,24 @@
       "side": 1,
       "message": "This doc says \"sockets are not available in newer App Engine standard runtimes.\" Can we confirm that this will still work in Python 3? This note is a little confusing to me because I\u0027m pretty sure in Python 3 you can only use sockets and not urlfetch.",
       "parentUuid": "f8fd7d23_705155f7",
+      "revId": "fa36885cd02b8b436865dc4a99b92dc8a69c5148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46f40c88_92bfbb2e",
+        "filename": "appengine/monorail/module-latency-insensitive.yaml.m4",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-08-10T12:41:19Z",
+      "side": 1,
+      "message": "This will require some investigation since I am not sure how these APIs are handled in the python 3 runtime. I assume the socket API works in Python 3 since Redis-py depends on it. GCP recommends that library, so it would be surprising if it does not work since its dependencies are not supported.  \n\nI will update this when I find new information.",
+      "parentUuid": "151fce1a_64e9ea7a",
       "revId": "fa36885cd02b8b436865dc4a99b92dc8a69c5148",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
