@@ -11,10 +11,9 @@ from __future__ import absolute_import
 import time
 import unittest
 
+import fakeredis
 import mox
 import mock
-
-from google.appengine.ext import testbed
 
 from framework import framework_constants
 from framework import sql
@@ -27,8 +26,9 @@ from testing import fake
 NOW = 12345678
 
 
-def MakeProjectService(cache_manager, my_mox):
-  project_service = project_svc.ProjectService(cache_manager)
+def MakeProjectService(cache_manager, my_mox, redis_client):
+  project_service = project_svc.ProjectService(
+      cache_manager, redis_client=redis_client)
   project_service.project_tbl = my_mox.CreateMock(sql.SQLTableManager)
   project_service.user2project_tbl = my_mox.CreateMock(sql.SQLTableManager)
   project_service.extraperm_tbl = my_mox.CreateMock(sql.SQLTableManager)
@@ -43,17 +43,15 @@ def MakeProjectService(cache_manager, my_mox):
 class ProjectTwoLevelCacheTest(unittest.TestCase):
 
   def setUp(self):
-    self.testbed = testbed.Testbed()
-    self.testbed.activate()
-    self.testbed.init_memcache_stub()
-
+    self.redis_client = fakeredis.FakeRedis()
     self.mox = mox.Mox()
     self.cnxn = self.mox.CreateMock(sql.MonorailConnection)
     self.cache_manager = fake.CacheManager()
-    self.project_service = MakeProjectService(self.cache_manager, self.mox)
+    self.project_service = MakeProjectService(
+        self.cache_manager, self.mox, self.redis_client)
 
   def tearDown(self):
-    self.testbed.deactivate()
+    self.redis_client.flushall()
 
   def testDeserializeProjects(self):
     project_rows = [
@@ -92,21 +90,19 @@ class ProjectTwoLevelCacheTest(unittest.TestCase):
 class ProjectServiceTest(unittest.TestCase):
 
   def setUp(self):
-    self.testbed = testbed.Testbed()
-    self.testbed.activate()
-    self.testbed.init_memcache_stub()
-
+    self.redis_client = fakeredis.FakeRedis()
     self.mox = mox.Mox()
     self.cnxn = self.mox.CreateMock(sql.MonorailConnection)
     self.cache_manager = fake.CacheManager()
     self.config_service = self.mox.CreateMock(config_svc.ConfigService)
-    self.project_service = MakeProjectService(self.cache_manager, self.mox)
+    self.project_service = MakeProjectService(
+        self.cache_manager, self.mox, self.redis_client)
 
     self.proj1 = fake.Project(project_name='proj1', project_id=123)
     self.proj2 = fake.Project(project_name='proj2', project_id=234)
 
   def tearDown(self):
-    self.testbed.deactivate()
+    self.redis_client.flushall()
     self.mox.UnsetStubs()
     self.mox.ResetAll()
 
@@ -446,7 +442,8 @@ class ProjectServiceTest(unittest.TestCase):
         'state': 'deletable',
         }
     self.project_service.project_tbl.Update(self.cnxn, delta, project_id=123)
-    self.config_service.InvalidateMemcacheForEntireProject(123)
+    self.config_service.InvalidateSecondLayerCacheForProject(
+        123, redis_client=self.redis_client)
 
   def testMarkProjectDeletable(self):
     self.SetUpMarkProjectDeletable()

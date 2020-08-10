@@ -318,7 +318,7 @@ else:
     db_cloud_project = app_id
     branded_domains = branded_domains_staging
     domain_to_default_project = domain_to_default_project_staging
-    redis_host = '10.238.120.43'
+    redis_host = '10.161.138.43'
 
   elif app_id == 'monorail-dev':
     site_name = 'Monorail Dev'
