@@ -130,12 +130,17 @@ CHUNK_SIZE = 1000
 
 
 class IssueIDTwoLevelCache(caches.AbstractTwoLevelCache):
-  """Class to manage RAM and memcache for Issue IDs."""
+  """Class to manage RAM and second-layer cache for Issue IDs."""
 
-  def __init__(self, cache_manager, issue_service):
+  def __init__(self, cache_manager, issue_service, redis_client):
     super(IssueIDTwoLevelCache, self).__init__(
-        cache_manager, 'issue_id', 'issue_id:', int,
-        max_size=settings.issue_cache_max_size)
+        cache_manager,
+        'issue_id',
+        'issue_id:',
+        int,
+        max_size=settings.issue_cache_max_size,
+        use_redis=True,
+        redis_client=redis_client)
     self.issue_service = issue_service
 
   def _MakeCache(self, cache_manager, kind, max_size=None):
@@ -148,7 +153,7 @@ class IssueIDTwoLevelCache(caches.AbstractTwoLevelCache):
             for (project_id, local_id, issue_id) in project_local_issue_ids}
 
   def FetchItems(self, cnxn, keys):
-    """On RAM and memcache miss, hit the database."""
+    """On RAM and second-layer cache miss, hit the database."""
     local_ids_by_pid = collections.defaultdict(list)
     for project_id, local_id in keys:
       local_ids_by_pid[project_id].append(local_id)
@@ -175,13 +180,19 @@ class IssueIDTwoLevelCache(caches.AbstractTwoLevelCache):
 
 
 class IssueTwoLevelCache(caches.AbstractTwoLevelCache):
-  """Class to manage RAM and memcache for Issue PBs."""
+  """Class to manage RAM and second-layer cache for Issue PBs."""
 
   def __init__(
-      self, cache_manager, issue_service, project_service, config_service):
+      self, cache_manager, issue_service, project_service, config_service,
+      redis_client):
     super(IssueTwoLevelCache, self).__init__(
-        cache_manager, 'issue', 'issue:', tracker_pb2.Issue,
-        max_size=settings.issue_cache_max_size)
+        cache_manager,
+        'issue',
+        'issue:',
+        tracker_pb2.Issue,
+        max_size=settings.issue_cache_max_size,
+        use_redis=True,
+        redis_client=redis_client)
     self.issue_service = issue_service
     self.project_service = project_service
     self.config_service = config_service
@@ -237,7 +248,7 @@ class IssueTwoLevelCache(caches.AbstractTwoLevelCache):
     return fv, issue_id
 
   def _UnpackApprovalValue(self, av_row):
-    """Contruct an ApprovalValue PB from a DB row."""
+    """Construct an ApprovalValue PB from a DB row."""
     (approval_id, issue_id, phase_id, status, setter_id, set_on) = av_row
     if status:
       status_enum = tracker_pb2.ApprovalStatus(status.upper())
@@ -427,12 +438,17 @@ class IssueTwoLevelCache(caches.AbstractTwoLevelCache):
 
 
 class CommentTwoLevelCache(caches.AbstractTwoLevelCache):
-  """Class to manage RAM and memcache for IssueComment PBs."""
+  """Class to manage RAM and second-layer cache for IssueComment PBs."""
 
-  def __init__(self, cache_manager, issue_svc):
+  def __init__(self, cache_manager, issue_svc, redis_client):
     super(CommentTwoLevelCache, self).__init__(
-        cache_manager, 'comment', 'comment:', tracker_pb2.IssueComment,
-        max_size=settings.comment_cache_max_size)
+        cache_manager,
+        'comment',
+        'comment:',
+        tracker_pb2.IssueComment,
+        max_size=settings.comment_cache_max_size,
+        use_redis=True,
+        redis_client=redis_client)
     self.issue_svc = issue_svc
 
   # pylint: disable=arguments-differ
@@ -494,8 +510,13 @@ class IssueService(object):
       'Counts times that comments were created',
       [])
 
-  def __init__(self, project_service, config_service, cache_manager,
-      chart_service):
+  def __init__(
+      self,
+      project_service,
+      config_service,
+      cache_manager,
+      chart_service,
+      redis_client=None):
     """Initialize this object so that it is ready to use.
 
     Args:
@@ -547,14 +568,13 @@ class IssueService(object):
     # Like a dictionary {(project_id, local_id): issue_id}
     # Use value centric cache here because we cannot store a tuple in the
     # Invalidate table.
-    self.issue_id_2lc = IssueIDTwoLevelCache(cache_manager, self)
+    self.issue_id_2lc = IssueIDTwoLevelCache(cache_manager, self, redis_client)
     # Like a dictionary {issue_id: issue}
     self.issue_2lc = IssueTwoLevelCache(
-        cache_manager, self, project_service, config_service)
+        cache_manager, self, project_service, config_service, redis_client)
 
     # Like a dictionary {comment_id: comment)
-    self.comment_2lc = CommentTwoLevelCache(
-        cache_manager, self)
+    self.comment_2lc = CommentTwoLevelCache(cache_manager, self, redis_client)
 
     self._config_service = config_service
     self.chart_service = chart_service
@@ -760,7 +780,7 @@ class IssueService(object):
       confidence, classification['failed_open'])
 
     if permissions.HasRestrictions(issue, 'view'):
-      self._config_service.InvalidateMemcache(
+      self._config_service.InvalidateSecondLayerCache(
           [issue], key_prefix='nonviewable:')
 
     # Add a comment to existing issues saying they are now blocking or
@@ -824,7 +844,7 @@ class IssueService(object):
         cnxn, project_id, all_local_ids, use_cache=use_cache)
 
   def GetAnyOnHandIssue(self, issue_ids, start=None, end=None):
-    """Get any one issue from RAM or memcache, otherwise return None."""
+    """Get any one issue from RAM or 2LC, otherwise return None."""
     return self.issue_2lc.GetAnyOnHandItem(issue_ids, start=start, end=end)
 
   def GetIssuesDict(self, cnxn, issue_ids, use_cache=True, shard_id=None):
@@ -1070,7 +1090,7 @@ class IssueService(object):
     self._UpdateIssuesApprovals(cnxn, issue, commit=False)
     self.chart_service.StoreIssueSnapshots(cnxn, [issue], commit=False)
     cnxn.Commit()
-    self._config_service.InvalidateMemcache([issue])
+    self._config_service.InvalidateSecondLayerCache([issue])
 
     return issue_id
 
@@ -1139,7 +1159,7 @@ class IssueService(object):
     if commit:
       cnxn.Commit()
     if invalidate:
-      self._config_service.InvalidateMemcache(issues)
+      self._config_service.InvalidateSecondLayerCache(issues)
 
   def UpdateIssue(
       self, cnxn, issue, update_cols=None, just_derived=False, commit=True,
@@ -1597,15 +1617,15 @@ class IssueService(object):
     return amendments, comment_pb
 
   def InvalidateIIDs(self, cnxn, iids_to_invalidate):
-    """Invalidate the specified issues in the Invalidate table and memcache."""
+    """Invalidate the specified issues in the Invalidate table and 2LC."""
     issues_to_invalidate = self.GetIssues(cnxn, iids_to_invalidate)
     self.InvalidateIssues(cnxn, issues_to_invalidate)
 
   def InvalidateIssues(self, cnxn, issues):
-    """Invalidate the specified issues in the Invalidate table and memcache."""
+    """Invalidate the specified issues in the Invalidate table and 2LC."""
     iids = [issue.issue_id for issue in issues]
     self.issue_2lc.InvalidateKeys(cnxn, iids)
-    self._config_service.InvalidateMemcache(issues)
+    self._config_service.InvalidateSecondLayerCache(issues)
 
   def RelateIssues(self, cnxn, issue_relation_dict, commit=True):
     """Update the IssueRelation table rows for the given relationships.
@@ -1681,7 +1701,7 @@ class IssueService(object):
       self.InsertComment(cnxn, comment)
 
       if permissions.HasRestrictions(new_issue, 'view'):
-        self._config_service.InvalidateMemcache(
+        self._config_service.InvalidateSecondLayerCache(
             [new_issue], key_prefix='nonviewable:')
 
       tracker_fulltext.IndexIssues(
@@ -1710,7 +1730,7 @@ class IssueService(object):
         for issue_id, project_id, local_id in former_locations_in_project}
 
     # Remove the issue id from issue_id_2lc so that it does not stay
-    # around in cache and memcache.
+    # around in cache and second-layer cache.
     # The Key of IssueIDTwoLevelCache is (project_id, local_id).
     self.issue_id_2lc.InvalidateKeys(
         cnxn, [(issue.project_id, issue.local_id) for issue in issues])

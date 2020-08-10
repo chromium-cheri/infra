@@ -13,6 +13,7 @@ import unittest
 import logging
 import mock
 
+import fakeredis
 import mox
 
 from google.appengine.api import memcache
@@ -31,8 +32,9 @@ from tracker import tracker_constants
 LABEL_ROW_SHARDS = config_svc.LABEL_ROW_SHARDS
 
 
-def MakeConfigService(cache_manager, my_mox):
-  config_service = config_svc.ConfigService(cache_manager)
+def MakeConfigService(cache_manager, my_mox, redis_client):
+  config_service = config_svc.ConfigService(
+      cache_manager, redis_client=redis_client)
   for table_var in ['projectissueconfig_tbl', 'statusdef_tbl', 'labeldef_tbl',
                     'fielddef_tbl', 'fielddef2admin_tbl', 'fielddef2editor_tbl',
                     'componentdef_tbl', 'component2admin_tbl',
@@ -48,8 +50,10 @@ class LabelRowTwoLevelCacheTest(unittest.TestCase):
   def setUp(self):
     self.mox = mox.Mox()
     self.cnxn = 'fake connection'
+    self.redis_client = fakeredis.FakeRedis()
     self.cache_manager = fake.CacheManager()
-    self.config_service = MakeConfigService(self.cache_manager, self.mox)
+    self.config_service = MakeConfigService(
+        self.cache_manager, self.mox, self.redis_client)
     self.label_row_2lc = self.config_service.label_row_2lc
 
     self.rows = [(1, 789, 1, 'A', 'doc', False),
@@ -60,6 +64,7 @@ class LabelRowTwoLevelCacheTest(unittest.TestCase):
   def tearDown(self):
     self.mox.UnsetStubs()
     self.mox.ResetAll()
+    self.redis_client.flushall()
 
   def testDeserializeLabelRows_Empty(self):
     label_row_dict = self.label_row_2lc._DeserializeLabelRows([])
@@ -120,8 +125,10 @@ class StatusRowTwoLevelCacheTest(unittest.TestCase):
   def setUp(self):
     self.mox = mox.Mox()
     self.cnxn = 'fake connection'
+    self.redis_client = fakeredis.FakeRedis()
     self.cache_manager = fake.CacheManager()
-    self.config_service = MakeConfigService(self.cache_manager, self.mox)
+    self.config_service = MakeConfigService(
+        self.cache_manager, self.mox, self.redis_client)
     self.status_row_2lc = self.config_service.status_row_2lc
 
     self.rows = [(1, 789, 1, 'A', True, 'doc', False),
@@ -132,6 +139,7 @@ class StatusRowTwoLevelCacheTest(unittest.TestCase):
   def tearDown(self):
     self.mox.UnsetStubs()
     self.mox.ResetAll()
+    self.redis_client.flushall()
 
   def testDeserializeStatusRows_Empty(self):
     status_row_dict = self.status_row_2lc._DeserializeStatusRows([])
@@ -174,8 +182,10 @@ class ConfigRowTwoLevelCacheTest(unittest.TestCase):
   def setUp(self):
     self.mox = mox.Mox()
     self.cnxn = 'fake connection'
+    self.redis_client = fakeredis.FakeRedis()
     self.cache_manager = fake.CacheManager()
-    self.config_service = MakeConfigService(self.cache_manager, self.mox)
+    self.config_service = MakeConfigService(
+        self.cache_manager, self.mox, self.redis_client)
     self.config_2lc = self.config_service.config_2lc
 
     self.config_rows = [
@@ -204,6 +214,7 @@ class ConfigRowTwoLevelCacheTest(unittest.TestCase):
   def tearDown(self):
     self.mox.UnsetStubs()
     self.mox.ResetAll()
+    self.redis_client.flushall()
 
   def testDeserializeIssueConfigs_Empty(self):
     config_dict = self.config_2lc._DeserializeIssueConfigs(
@@ -291,17 +302,15 @@ class ConfigRowTwoLevelCacheTest(unittest.TestCase):
 class ConfigServiceTest(unittest.TestCase):
 
   def setUp(self):
-    self.testbed = testbed.Testbed()
-    self.testbed.activate()
-    self.testbed.init_memcache_stub()
-
+    self.redis_client = fakeredis.FakeRedis()
     self.mox = mox.Mox()
     self.cnxn = self.mox.CreateMock(sql.MonorailConnection)
     self.cache_manager = fake.CacheManager()
-    self.config_service = MakeConfigService(self.cache_manager, self.mox)
+    self.config_service = MakeConfigService(
+        self.cache_manager, self.mox, self.redis_client)
 
   def tearDown(self):
-    self.testbed.deactivate()
+    self.redis_client.flushall()
     self.mox.UnsetStubs()
     self.mox.ResetAll()
 
@@ -1072,48 +1081,55 @@ class ConfigServiceTest(unittest.TestCase):
     self.config_service.DeleteComponentDef(self.cnxn, 789, 1)
     self.mox.VerifyAll()
 
-  ### Memcache management
+  ### Second-Layer Cache management
 
-  def testInvalidateMemcache(self):
-    pass  # TODO(jrobbins): write this
+  def testInvalidateSecondLayerCache(self):
+    #TODO(rwarner) Write this test
+    pass
+    #Complicated since we must first create an issue
+    # issues = [1,2,3]
+    # self.redis_client.set('issues:1', 100)
+    # self.redis_client.set('issues:2', 200)
+    # self.redis_client.set('issues:3', 300)
 
-  def testInvalidateMemcacheShards(self):
+  def testInvalidateProjectShards(self):
     NOW = 1234567
-    memcache.set('789;1', NOW)
-    memcache.set('789;2', NOW - 1000)
-    memcache.set('789;3', NOW - 2000)
-    memcache.set('all;1', NOW)
-    memcache.set('all;2', NOW - 1000)
-    memcache.set('all;3', NOW - 2000)
+    self.redis_client.set('789;1', NOW)
+    self.redis_client.set('789;2', NOW - 1000)
+    self.redis_client.set('789;3', NOW - 2000)
+    self.redis_client.set('all;1', NOW)
+    self.redis_client.set('all;2', NOW - 1000)
+    self.redis_client.set('all;3', NOW - 2000)
 
     # Delete some of them.
-    self.config_service._InvalidateMemcacheShards(
-        [(789, 1), (789, 2), (789,9)])
+    self.config_service._InvalidateProjectShards(
+        [(789, 1), (789, 2), (789, 9)], redis_client=self.redis_client)
 
-    self.assertIsNone(memcache.get('789;1'))
-    self.assertIsNone(memcache.get('789;2'))
-    self.assertEqual(NOW - 2000, memcache.get('789;3'))
-    self.assertIsNone(memcache.get('all;1'))
-    self.assertIsNone(memcache.get('all;2'))
-    self.assertEqual(NOW - 2000, memcache.get('all;3'))
+    self.assertIsNone(self.redis_client.get('789;1'))
+    self.assertIsNone(self.redis_client.get('789;2'))
+    self.assertEqual(NOW - 2000, self.redis_client.get('789;3'))
+    self.assertIsNone(self.redis_client.get('all;1'))
+    self.assertIsNone(self.redis_client.get('all;2'))
+    self.assertEqual(NOW - 2000, self.redis_client.get('all;3'))
 
-  def testInvalidateMemcacheForEntireProject(self):
+  def testInvalidateSecondLayerCacheForProject(self):
     NOW = 1234567
-    memcache.set('789;1', NOW)
-    memcache.set('config:789', 'serialized config')
-    memcache.set('label_rows:789', 'serialized label rows')
-    memcache.set('status_rows:789', 'serialized status rows')
-    memcache.set('field_rows:789', 'serialized field rows')
-    memcache.set('890;1', NOW)  # Other projects will not be affected.
+    self.redis_client.set('789;1', NOW)
+    self.redis_client.set('config:789', 'serialized config')
+    self.redis_client.set('label_rows:789', 'serialized label rows')
+    self.redis_client.set('status_rows:789', 'serialized status rows')
+    self.redis_client.set('field_rows:789', 'serialized field rows')
+    self.redis_client.set('890;1', NOW)  # Other projects will not be affected.
 
-    self.config_service.InvalidateMemcacheForEntireProject(789)
+    self.config_service.InvalidateSecondLayerCacheForProject(
+        789, redis_client=self.redis_client)
 
-    self.assertIsNone(memcache.get('789;1'))
-    self.assertIsNone(memcache.get('config:789'))
-    self.assertIsNone(memcache.get('status_rows:789'))
-    self.assertIsNone(memcache.get('label_rows:789'))
-    self.assertIsNone(memcache.get('field_rows:789'))
-    self.assertEqual(NOW, memcache.get('890;1'))
+    self.assertIsNone(self.redis_client.get('789;1'))
+    self.assertIsNone(self.redis_client.get('config:789'))
+    self.assertIsNone(self.redis_client.get('status_rows:789'))
+    self.assertIsNone(self.redis_client.get('label_rows:789'))
+    self.assertIsNone(self.redis_client.get('field_rows:789'))
+    self.assertEqual(NOW, self.redis_client.get('890;1'))
 
   def testUsersInvolvedInConfig_Empty(self):
     templates = []

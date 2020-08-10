@@ -94,11 +94,18 @@ libraries:
 includes:
 - gae_ts_mon
 
-vpc_access_connector:
-  name: "projects/monorail-dev/locations/us-central1/connectors/redis-connector"
-
 env_variables:
+  GAE_USE_SOCKETS_HTTPLIB: ''
   VERSION_ID: '_VERSION'
+
+vpc_access_connector:
+ifdef(`DEV',`
+  name: "projects/monorail-dev/locations/us-central1/connectors/redis-connector"
+')
+ifdef(`STAGING',`
+  name: "projects/monorail-staging/locations/us-central1/connectors/redis-connector-2"
+')
+
 
 skip_files:
 - ^(.*/)?#.*#$
