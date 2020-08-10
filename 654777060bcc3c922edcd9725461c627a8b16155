@@ -16,6 +16,97 @@
       "revId": "654777060bcc3c922edcd9725461c627a8b16155",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c3b68fc_649ac808",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-10T22:15:50Z",
+      "side": 1,
+      "message": "LGTM % last non-nit comment.  also read nit comments",
+      "revId": "654777060bcc3c922edcd9725461c627a8b16155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7e9a002_282eab29",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-10T22:15:50Z",
+      "side": 1,
+      "message": "nit: more obvious to me reading if it\u0027s named operations, e.g.\n\n m.operations[name] // obvious that this getting an operation by name\n\n m.lros[name]  // lros looks like some weird acronym, like cros.",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 5
+      },
+      "revId": "654777060bcc3c922edcd9725461c627a8b16155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c16e63cc_c595b2ab",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-10T22:15:50Z",
+      "side": 1,
+      "message": "Suggest adding a failsafe panic after ~5 iterations.  The chance of that happening randomly is basically zero, but it can catch weird cases, e.g. if the system entropy is not initialized properly.  Better to crash than loop infinitely if that happens.",
+      "revId": "654777060bcc3c922edcd9725461c627a8b16155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46d26ca9_b4cd2ce3",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-10T22:15:50Z",
+      "side": 1,
+      "message": "Suggest guard clause to reduce nesting\n\n if ... {\n   continue\n }\n // do stuff\n return",
+      "revId": "654777060bcc3c922edcd9725461c627a8b16155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc415dc5_88a480a4",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-10T22:15:50Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think storing an intermediate variable here provides much value",
+      "revId": "654777060bcc3c922edcd9725461c627a8b16155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
