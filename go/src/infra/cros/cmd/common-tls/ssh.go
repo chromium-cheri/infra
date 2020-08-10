@@ -5,6 +5,10 @@
 package main
 
 import (
+	"fmt"
+	"io"
+	"os"
+	"path"
 	"sync"
 
 	"golang.org/x/crypto/ssh"
@@ -67,4 +71,41 @@ func (p *sshClientPool) Close() error {
 		delete(p.pool, hostname)
 	}
 	return nil
+}
+
+func scpFile(session *ssh.Session, filePath string, dest string) error {
+	defer session.Close()
+	w, err := session.StdinPipe()
+	defer w.Close()
+
+	if err != nil {
+		return err
+	}
+
+	f, err := os.Open(filePath)
+	defer f.Close()
+
+	s, err := f.Stat()
+	if err != nil{
+		return err
+	}
+
+	cmd := "scp -t " + dest
+
+	if err := session.Start(cmd); err != nil {
+		return err
+	}
+	var wg sync.WaitGroup
+	defer wg.Wait()
+	errors := make(chan error)
+	wg.Add(1)
+	go func() {
+		errors <- session.Wait()
+		wg.Done()
+	}()
+
+	fmt.Fprintf(w, "C%#o %d %s\n", s.Mode(), s.Size(), path.Base(filePath))
+	io.Copy(w, f)
+	fmt.Fprint(w, "\x00")
+	return <-errors
 }
