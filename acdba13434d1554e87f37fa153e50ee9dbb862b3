@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61d25d82_5415c3b8",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-08-10T15:45:50Z",
+      "side": 1,
+      "message": "I have a mild preference toward not using deferrals in the way above, as it takes some thinking on what they\u0027re doing and confirmation that defer is LIFO operated\n\ni.e. if this works (I\u0027m not sure if it does, due to use of ts at line 73), I think it\u0027d be easier to read\n\nfor t ... {\n  ...\n  ts[t].Close()\n  args.Send()\n}",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 2
+      },
+      "revId": "acdba13434d1554e87f37fa153e50ee9dbb862b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
