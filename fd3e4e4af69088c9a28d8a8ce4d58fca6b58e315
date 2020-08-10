@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f9ef08a5_a056eeb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-10T04:31:28Z",
+      "side": 1,
+      "message": "nit: add note: will implement this in a follow up CL.",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "fd3e4e4af69088c9a28d8a8ce4d58fca6b58e315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7baa42e_5b5f17ea",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -33,6 +56,29 @@
       "revId": "fd3e4e4af69088c9a28d8a8ce4d58fca6b58e315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "408954c7_f3430e38",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-10T04:31:28Z",
+      "side": 1,
+      "message": "nit: I would prefer just expose the `exclusions` parameter of `add_dir` method and pass it through. CIPD doesn\u0027t need to be aware of what is the type of content inside a package. Caller should control that.",
+      "range": {
+        "startLine": 159,
+        "startChar": 52,
+        "endLine": 159,
+        "endChar": 67
+      },
+      "revId": "fd3e4e4af69088c9a28d8a8ce4d58fca6b58e315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -127,6 +173,69 @@
       "revId": "fd3e4e4af69088c9a28d8a8ce4d58fca6b58e315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "819a7013_fe075f79",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-10T04:31:28Z",
+      "side": 1,
+      "message": "This should be tested in your final PS. You can mock the check result to true by override step data of`building $(3PP_NAME).fetch sources.cipd describe $(YOUR_SOURCE_PACKAGE_NAME)` and supply the `version` and external_hash` tags similar to this [1].\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/master:recipes/recipe_modules/support_3pp/tests/full.py;l\u003d349-354;drc\u003ddf53e8778175c1c2f35501c9dcef6f08b4262eb3",
+      "range": {
+        "startLine": 217,
+        "startChar": 34,
+        "endLine": 217,
+        "endChar": 52
+      },
+      "revId": "fd3e4e4af69088c9a28d8a8ce4d58fca6b58e315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28fc052c_6e7e8960",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-10T04:31:28Z",
+      "side": 1,
+      "message": "I think the `install_mode` and `version_file` of source pkg don\u0027t need to be the same as target 3pp package. You can just supplied the commonly used value imo which is `symlink` for `install_mode` and `None` for `version_file`.",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 52
+      },
+      "revId": "fd3e4e4af69088c9a28d8a8ce4d58fca6b58e315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10914cd2_5c6d2163",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-10T04:31:28Z",
+      "side": 1,
+      "message": "To avoid build it for every recipe execution, I would gate L349 - L351 with `if !source_cipd_spec.check()`. WDYT?",
+      "revId": "fd3e4e4af69088c9a28d8a8ce4d58fca6b58e315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
