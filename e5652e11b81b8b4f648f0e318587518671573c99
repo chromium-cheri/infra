@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a454deb_9d76cd10",
+        "filename": "go/src/infra/appengine/cr-rev/models/commit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-10T22:25:41Z",
+      "side": 1,
+      "message": "I would note that if PositionNumber is non-zero, PositionRef must also be non-zero (and vice versa)",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 18
+      },
+      "revId": "e5652e11b81b8b4f648f0e318587518671573c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
