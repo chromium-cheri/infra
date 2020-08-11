@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd20a87a_4795bf84",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-08-11T21:30:06Z",
+      "side": 1,
+      "message": "This is pretty cool but I\u0027m wondering what level of performance bottleneck traversing the commits is. I would think it would complete in a few hundred milliseconds with ~1,000 commits without parallelization.",
+      "range": {
+        "startLine": 232,
+        "startChar": 1,
+        "endLine": 232,
+        "endChar": 9
+      },
+      "revId": "2c480d5ba5c98c149d5bc1f3ddcd7cbbf448a6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60f5e01b_66ac0e12",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-08-11T21:30:06Z",
+      "side": 1,
+      "message": "Should this have a batch size, too?",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 330,
+        "endChar": 1
+      },
+      "revId": "2c480d5ba5c98c149d5bc1f3ddcd7cbbf448a6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
