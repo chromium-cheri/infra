@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8845ceff_97c6c4cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-08-11T22:49:18Z",
+      "side": 1,
+      "message": "Any justification for the states being strings vs enums?",
+      "revId": "5da93f082509af44ba005afdc9eb75c32f73c03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b729f3dd_e97d9d80",
         "filename": "go/src/infra/unifiedfleet/api/v1/proto/network.proto",
         "patchSetId": 1
