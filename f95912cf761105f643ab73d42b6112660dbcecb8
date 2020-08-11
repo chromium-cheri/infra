@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f1e3068_da0daf7f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-11T03:21:37Z",
+      "side": 0,
+      "message": "Do the same for kvm?\n\nKVM aslo has macaddress.\nMachine has KVMInterface which has port info.",
+      "revId": "f95912cf761105f643ab73d42b6112660dbcecb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
