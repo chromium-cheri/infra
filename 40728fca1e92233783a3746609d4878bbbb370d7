@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a12dcf39_aa31f83f",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/OWNERS",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-11T23:35:27Z",
+      "side": 1,
+      "message": "can you new an owner file in lab_inventory/app/? so that you\u0027re the owner of that specific repo.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "40728fca1e92233783a3746609d4878bbbb370d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
