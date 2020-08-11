@@ -483,6 +483,9 @@ func (g *Generator) testRunnerRequest(ctx context.Context) (*skylab_test_runner.
 			},
 			Offload: g.offloadOptions(),
 		},
+		ResultFlow: &skylab_test_runner.ResultFlowMetadata{
+			ParentRequestUid: g.parentRequestUID,
+		},
 	}, nil
 }
 
