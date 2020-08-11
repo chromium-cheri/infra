@@ -16,6 +16,24 @@
       "revId": "f95912cf761105f643ab73d42b6112660dbcecb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b16907a_c5592606",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-11T09:08:25Z",
+      "side": 0,
+      "message": "done for mac_address. We actually don\u0027t have any kvm interface in record. skip it for now.",
+      "parentUuid": "0f1e3068_da0daf7f",
+      "revId": "f95912cf761105f643ab73d42b6112660dbcecb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
