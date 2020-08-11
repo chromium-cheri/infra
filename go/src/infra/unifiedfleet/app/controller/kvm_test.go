@@ -84,7 +84,7 @@ func TestCreateKVM(t *testing.T) {
 			So(resp, ShouldResembleProto, kvm2)
 			s, err := state.GetStateRecord(ctx, "kvms/kvm-2")
 			So(err, ShouldBeNil)
-			So(s.GetState(), ShouldEqual, ufspb.State_STATE_SERVING)
+			So(s.GetState(), ShouldEqual, ufspb.State_STATE_REGISTERED)
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "kvms/kvm-2")
 			So(err, ShouldBeNil)
@@ -147,7 +147,7 @@ func TestCreateKVM(t *testing.T) {
 			So(mresp.GetChromeBrowserRack().GetKvms(), ShouldResemble, []string{"kvm-5", "kvm-20"})
 			s, err := state.GetStateRecord(ctx, "kvms/kvm-20")
 			So(err, ShouldBeNil)
-			So(s.GetState(), ShouldEqual, ufspb.State_STATE_SERVING)
+			So(s.GetState(), ShouldEqual, ufspb.State_STATE_REGISTERED)
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "kvms/kvm-20")
 			So(err, ShouldBeNil)
