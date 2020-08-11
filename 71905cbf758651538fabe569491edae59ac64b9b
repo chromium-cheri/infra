@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63721232_173aedac",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-11T16:51:17Z",
+      "side": 1,
+      "message": "Is this used anywhere? If not, please remove it.",
+      "revId": "71905cbf758651538fabe569491edae59ac64b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "833da4dd_1f52c743",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-11T16:51:17Z",
+      "side": 1,
+      "message": "nit: tag_instance.split(\u0027:\u0027, 1)",
+      "range": {
+        "startLine": 115,
+        "startChar": 11,
+        "endLine": 115,
+        "endChar": 34
+      },
+      "revId": "71905cbf758651538fabe569491edae59ac64b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a393f90_7d8e295a",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-11T16:51:17Z",
+      "side": 1,
+      "message": "nit: Can be consolidated to one line.\n\nextra_tags \u003d {\n  \u0027external_hash\u0027: source_hash,\n}",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 45
+      },
+      "revId": "71905cbf758651538fabe569491edae59ac64b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "310b4d9e_623f9c68",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-11T16:51:17Z",
+      "side": 1,
+      "message": "It should be external_hash, source_hash",
+      "range": {
+        "startLine": 227,
+        "startChar": 39,
+        "endLine": 227,
+        "endChar": 65
+      },
+      "revId": "71905cbf758651538fabe569491edae59ac64b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "332fbed3_d9670e01",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-11T16:51:17Z",
+      "side": 1,
+      "message": "I would create a new test case for to test out this new functionality (e.g. \u0027git tag moved\u0027) instead of baked into other test cases. You can use \u0027building package failed\u0027 test case as a template and imo, you only need to keep one pkg (maybe something similar to `dep`, I\u0027ll denote it as git_source_pkg below). So I would expect it looks like something like following.\n\n  yield (api.test(\u0027git tag moved\u0027)\n      + api.properties(GOOS\u003d\u0027linux\u0027, GOARCH\u003d\u0027amd64\u0027)\n      + api.step_data(\n          \u0027find package specs\u0027,\n          api.file.glob_paths([\u0027[CACHE]/builder/package_repo/git_source_pkg/3pp.pb\u0027]))\n      + api.step_data(\n          \"load package specs.read \u0027git_source_pkg\u0027\",\n          api.file.read_text(git_source_pkg))\n      + api.override_step_data(\n        (\u0027building git_source_pkg.fetch sources.cipd describe 3pp/\u0027\n         \u0027sources/git/https://go.repo/git_source_pkg\u0027),\n        api.cipd.example_describe(\n        \u00273pp/sources/git/https://go.repo/git_source_pkg\u0027,\n        version\u003d\u0027version:1.5.0-rc1\u0027),\n      )\n  )",
+      "range": {
+        "startLine": 456,
+        "startChar": 0,
+        "endLine": 462,
+        "endChar": 7
+      },
+      "revId": "71905cbf758651538fabe569491edae59ac64b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
