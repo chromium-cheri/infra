@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "54d4cc12_1d1fcf8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-08-11T22:11:00Z",
+      "side": 1,
+      "message": "Just connected with zhangtiff@. She advised not to mix frameworks (eg. Polymer with LitElement) since that will introduce bloat to the bundle. LitElement is built on top of Web Components so those two together will be fine though. Also, I believe Chops UI is moving towards LitElement as it is lighter.",
+      "parentUuid": "3617e662_03921ddc",
+      "revId": "460db4ca5aa2dcdbc4906d5690edfabc877d36e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16ff66fd_4abdb09f",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/package.json",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "6e65fe1d_c8c6c013",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/package.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-08-11T22:11:00Z",
+      "side": 1,
+      "message": "Ack. See main comment.",
+      "parentUuid": "16ff66fd_4abdb09f",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 13,
+        "endChar": 40
+      },
+      "revId": "460db4ca5aa2dcdbc4906d5690edfabc877d36e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c796607_8a1357cd",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/manual-repair.ts",
         "patchSetId": 4
@@ -62,6 +104,30 @@
       "revId": "460db4ca5aa2dcdbc4906d5690edfabc877d36e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cb271c9_6519ef4c",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/manual-repair.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-08-11T22:11:00Z",
+      "side": 1,
+      "message": "Ack. See main comment.",
+      "parentUuid": "2c796607_8a1357cd",
+      "range": {
+        "startLine": 5,
+        "startChar": 7,
+        "endLine": 5,
+        "endChar": 41
+      },
+      "revId": "460db4ca5aa2dcdbc4906d5690edfabc877d36e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
