@@ -16,6 +16,23 @@
       "revId": "75de625c9e94b928d70832951226c9a929c20b35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fed343b_1b943089",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-08-11T22:35:06Z",
+      "side": 1,
+      "message": "lgtm from me as we paired on this in person, but would like jojwang@ to also approve.",
+      "revId": "75de625c9e94b928d70832951226c9a929c20b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
