@@ -198,3 +198,19 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
       starred_issue = we.StarIssue(created_issue, True)
 
     return self.converter.ConvertIssue(starred_issue)
+
+  @monorail_servicer.PRPCMethod
+  def ModifyIssues(self, mc, request):
+    # type: (MonorailContext, ModifyIssuesRequest) -> ModifyIssuesResponse
+    """pRPC API method that implementes ModifyIssues.
+
+    """
+    if not request.deltas:
+      raise exceptions.InputException('Empty `deltas` param.')
+    issue_id_delta_pairs = self.converters.IngestIssueDeltas(request.deltas)
+    with work_env.WorkEnv(mc, self.services) as we:
+      issues = we.ModifyIssues(
+          issue_id_delta_pairs, False, comment_content=request.comment_content,
+          send_email=self.converter.IngestNotifyType(request.notify_type))
+
+    return self.converter.ConvertIssues(issues)

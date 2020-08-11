@@ -418,10 +418,59 @@ class Converter(object):
       converted_issues.append(result)
     return converted_issues
 
+  def IngestIssueDeltas(self, issue_deltas):
+    # type: (Sequence[api_proto.issues_pb2.IssueDelta]) ->
+    #     Sequence[Tuple[int, proto.tracker_pb2.IssueDelta]]
+    """Ingests protoc IssueDeltas, into protorpc IssueDeltas.
+    """
+    issue_names = [delta.issue.name for delta in issue_deltas]
+    issue_ids = rnc.IngestIssueNames(self.cnxn, issue_names, self.services)
+
+    ingested = []
+    for iid, api_delta in zip(issue_ids, issue_deltas):
+      filtered_api_issue = issue_objects_pb2.Issue()
+      api_delta.update_mask.MergeMessage(
+          api_delta.issue,
+          filtered_api_issue,
+          replace_message_field=True,
+          replace_repeated_message_field=True)
+
+      delta = tracker_pb2.IssueDelta()
+
+      if filtered_api_issue.HasField('status') and filtered_api_issue.status:
+        delta.status = filtered_api_issue.status
+
+      if filtered_api_issue.HasField('owner') and filtered_api_issue.owner:
+        delta.owner_id = rnc.IngestUserName(
+            self.cnxn, filtered_api_issue.owner.name, self.services)
+
+      cc_names = api_delta.ccs_remove + [
+          value.name for value in filtered_api_issue.cc_users]
+      cc_ids = rnc.IngestUserNames(
+          self.cnxn, cc_names, self.services)
+      delta.cc_ids_remove = cc_ids[:len(api_delta.ccs_remove)]
+      delta.cc_ids_add = cc_ids[len(api_delta.ccs_remov):]
+
+      comp_names = api_delta.components_remove + [
+          c.component for c in filtered_api_issue.components]
+      comp_ids = rnc.IngestComponentDefNames(cnxn, comp_names, self.services)
+      delta.comp_ids_remove = comp_ids[:len(api_delta.components_remove)]
+      delta.comp_ids_add = comp_ids[len(api_delta.components_remove):]
+
+      delta.labels_add = [value.label for value in filtered_api_issue.labels]
+      delta.labels_remove = api_delta.labels_remove
+
+      # TODO(crbug.com/monorail/7657): Ingest remaining:
+      # field values, {ext_}blocked_on, {ext_}blocking, merged, summary.
+
+      ingested.append(iid, delta)
+
+    return ingested
+
   def IngestApprovalDeltas(self, approval_deltas, setter_id):
     # type: (Sequence[api_proto.issues_pb2.ApprovalDelta], int) ->
     #     Sequence[proto.tracker_pb2.ApprovalDelta]
-    """Ingests protoc ApprovalDeltas into a protorpc ApprovalDeltas.
+    """Ingests protoc ApprovalDeltas into protorpc ApprovalDeltas.
 
     Args:
       approval_deltas: the protoc ApprovalDeltas to ingest.
