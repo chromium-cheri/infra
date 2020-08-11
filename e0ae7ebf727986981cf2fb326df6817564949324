@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "911d9124_77207506",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-11T21:49:14Z",
+      "side": 1,
+      "message": "The proto change hasn\u0027t landed yet, so this can\u0027t pass presubmit.",
+      "revId": "e0ae7ebf727986981cf2fb326df6817564949324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
