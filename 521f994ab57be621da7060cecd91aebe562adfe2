@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e04b4fc_24a83ab6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-08-11T21:18:39Z",
+      "side": 1,
+      "message": "deps.py produces a report of what it has updated (a bunch of links). Please include it in the commit message.",
+      "revId": "521f994ab57be621da7060cecd91aebe562adfe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
