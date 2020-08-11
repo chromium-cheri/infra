@@ -67,6 +67,52 @@
       "revId": "46e8bd94b02255db8520f1951c26af7ef7b199d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3939f4c4_a44abd49",
+        "filename": "go/src/infra/cmd/cros_test_platform/luciexe/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-11T04:15:42Z",
+      "side": 1,
+      "message": "note that `ctx` already has logging set on it; logging.Errorf(ctx, ...) should work fine",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "46e8bd94b02255db8520f1951c26af7ef7b199d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "558563e8_ce68f73f",
+        "filename": "go/src/infra/cmd/cros_test_platform/luciexe/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-11T04:15:42Z",
+      "side": 1,
+      "message": "FWIW, I would recommend using Build.Input.Properties for this. The command-line stuff for luciexe is really just meant to enable \u0027out of band\u0027 adjustments like varying log level. Operational things are intended to go through properties.\n\nFor example, if you wanted to run this directly via buildbucket, you\u0027d be able to supply property values, but you wouldn\u0027t be able to adjust the command line (except in the builder configuration).\n\nSomething to consider :)",
+      "range": {
+        "startLine": 88,
+        "startChar": 18,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "46e8bd94b02255db8520f1951c26af7ef7b199d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
