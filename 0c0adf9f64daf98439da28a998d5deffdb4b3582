@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d738facc_2c3ffa6a",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2020-08-11T18:43:32Z",
+      "side": 1,
+      "message": "I think we should create a Make file to install, setup and deploy the app.",
+      "range": {
+        "startLine": 7,
+        "startChar": 3,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "0c0adf9f64daf98439da28a998d5deffdb4b3582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
