@@ -47,6 +47,30 @@
       "revId": "e92344f6122b953c82af2bc5e87ab233358c125d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33c7071e_aed80d28",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/webpack.config.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-11T18:54:01Z",
+      "side": 1,
+      "message": "interesting, probably it\u0027s because of the different file type? worth to ask in the chops-operations chat",
+      "parentUuid": "d4469c08_7e4bd0de",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "e92344f6122b953c82af2bc5e87ab233358c125d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
