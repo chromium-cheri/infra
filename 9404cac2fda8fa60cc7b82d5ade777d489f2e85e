@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e593bfc1_a2b6bd9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-08-11T01:26:03Z",
+      "side": 1,
+      "message": "PTAL, demo here:   https://34120-7fc042f-zhangti-required-when-applicable-dot-monorail-dev.appspot.com\n\nI ended up fixing this for EZT as well because ValidateCustomFields was used by EZT also, and it was easier to fix this for EZT than to split up the code paths. ",
+      "revId": "9404cac2fda8fa60cc7b82d5ade777d489f2e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
