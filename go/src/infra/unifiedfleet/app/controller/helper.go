@@ -14,6 +14,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	ufspb "infra/unifiedfleet/api/v1/proto"
 	chromeosLab "infra/unifiedfleet/api/v1/proto/chromeos/lab"
 	"infra/unifiedfleet/app/model/configuration"
 	ufsds "infra/unifiedfleet/app/model/datastore"
@@ -315,4 +316,67 @@ func mergeTags(oldTags, newTags []string) []string {
 		}
 	}
 	return oldTags
+}
+
+func validateMacAddress(ctx context.Context, assetName, macAddr string) error {
+	if macAddr == "" {
+		return nil
+	}
+	nics, err := registration.QueryNicByPropertyName(ctx, "mac_address", macAddr, true)
+	if err != nil {
+		return err
+	}
+	for _, nic := range nics {
+		if nic.GetName() == assetName {
+			continue
+		}
+		return status.Errorf(codes.InvalidArgument, "mac_address %s is already occupied by nic %s", macAddr, nic.GetName())
+	}
+	dracs, err := registration.QueryDracByPropertyName(ctx, "mac_address", macAddr, true)
+	if err != nil {
+		return err
+	}
+	for _, drac := range dracs {
+		if drac.GetName() == assetName {
+			continue
+		}
+		return status.Errorf(codes.InvalidArgument, "mac_address %s is already occupied by drac %s", macAddr, drac.GetName())
+	}
+	return nil
+}
+
+func validateSwitchPort(ctx context.Context, assetName string, switchInterface *ufspb.SwitchInterface) error {
+	if switchInterface.GetSwitch() == "" || switchInterface.GetPortName() == "" {
+		return nil
+	}
+	logging.Debugf(ctx, "validating dracs 1 %s", assetName)
+	switchID := switchInterface.GetSwitch()
+	switchPort := switchInterface.GetPortName()
+	nics, err := registration.QueryNicByPropertyName(ctx, "switch_id", switchID, false)
+	if err != nil {
+		return err
+	}
+	for _, nic := range nics {
+		if nic.GetName() == assetName {
+			continue
+		}
+		if nic.GetSwitchInterface().GetPortName() == switchPort {
+			return status.Errorf(codes.InvalidArgument, "switch port %s of %s is already occupied by nic %s", switchPort, switchID, nic.GetName())
+		}
+	}
+	logging.Debugf(ctx, "validating dracs 2 %s", assetName)
+	dracs, err := registration.QueryDracByPropertyName(ctx, "switch_id", switchID, false)
+	if err != nil {
+		return err
+	}
+	for _, drac := range dracs {
+		logging.Debugf(ctx, "validating new dracs %s, %s, %s, %s", assetName, drac.GetName(), drac.GetSwitchInterface().GetPortName(), switchPort)
+		if drac.GetName() == assetName {
+			continue
+		}
+		if drac.GetSwitchInterface().GetPortName() == switchPort {
+			return status.Errorf(codes.InvalidArgument, "switch port %s of %s is already occupied by drac %s", switchPort, switchID, drac.GetName())
+		}
+	}
+	return nil
 }
