@@ -23,6 +23,30 @@
       "revId": "e92344f6122b953c82af2bc5e87ab233358c125d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4469c08_7e4bd0de",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/webpack.config.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-08-11T18:49:49Z",
+      "side": 1,
+      "message": "I\u0027m not sure why it\u0027s throwing that error. The statement is there and the same as all the other files in the repo...",
+      "parentUuid": "31f4e743_3f34e66a",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "e92344f6122b953c82af2bc5e87ab233358c125d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

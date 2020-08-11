@@ -22,6 +22,30 @@
       "revId": "0c0adf9f64daf98439da28a998d5deffdb4b3582",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28064650_3c0659ba",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-08-11T18:49:49Z",
+      "side": 1,
+      "message": "Ack. I\u0027ll include that in a future CL.",
+      "parentUuid": "d738facc_2c3ffa6a",
+      "range": {
+        "startLine": 7,
+        "startChar": 3,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "0c0adf9f64daf98439da28a998d5deffdb4b3582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
