@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34f0bb8d_47d5a1f7",
+        "filename": "appengine/monorail/services/api_svc_v1.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-11T00:03:18Z",
+      "side": 0,
+      "message": "misleading method name. This used to increment request limit for rate limiting. but it was removed:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1483770/4/appengine/monorail/services/api_svc_v1.py",
+      "range": {
+        "startLine": 362,
+        "startChar": 6,
+        "endLine": 362,
+        "endChar": 29
+      },
+      "revId": "e524543bb41b47aac7a8ff1f79fab8fb1606f553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
