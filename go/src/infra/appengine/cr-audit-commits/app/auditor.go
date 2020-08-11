@@ -7,6 +7,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"go.chromium.org/luci/common/sync/parallel"
 	"net/http"
 	"time"
 
@@ -226,67 +227,117 @@ func getCommitLog(ctx context.Context, cfg *rules.RefConfig, repoState *rules.Re
 // to the handler in case the context given to this function expires before
 // reaching the end of the log.
 func scanCommits(ctx context.Context, fl []*git.Commit, cfg *rules.RefConfig, repoState *rules.RepoState) error {
-	// Iterate the commit list in a chronological order.
-	// TODO(crbug/1112597): Time out problem. Suppose we have multiple branches
-	// and the context reaches the deadline before all the commits are scanned
-	// and saved in database, the LastKnownCommit could be a commit on one of
-	// the branch. In the next round, it is possible that some commits are
-	// scanned again.
-	for i := len(fl) - 1; i >= 0; i-- {
-		commit := fl[i]
-		relevant := false
-		for _, ruleSet := range cfg.Rules {
-			if ruleSet.MatchesCommit(commit) {
-				n, err := saveNewRelevantCommit(ctx, repoState, commit)
-				if err != nil {
-					return err
+	// Prepare all the relevant commits.
+	relevantCommits := make([]*git.Commit, 0)
+	parallel.FanOutIn(func(work chan<- func() error) {
+		for _, commit := range fl {
+			work <- func() error {
+				for _, ruleSet := range cfg.Rules {
+					if ruleSet.MatchesCommit(commit) {
+						relevantCommits = append(relevantCommits, commit)
+						break
+					}
 				}
-				repoState.LastRelevantCommit = n.CommitHash
-				repoState.LastRelevantCommitTime = n.CommitTime
-				// If the commit matches one ruleSet that's
-				// enough. Break to move on to the next commit.
-				relevant = true
-				break
+				return nil
 			}
 		}
-		ScannedCommits.Add(ctx, 1, relevant, repoState.ConfigName)
-		repoState.LastKnownCommit = commit.Id
+	})
+
+	// Split commits in batches and transactionally save each batch in
+	// datastore.
+	batchSize := 100
+	for i := len(relevantCommits); i > 0; i -= batchSize {
+		err := ds.RunInTransaction(ctx, func(ctx context.Context) error {
+			batchBegin := i - batchSize
+			if batchBegin < 0 {
+				batchBegin = 0
+			}
+			return saveNewRelevantCommit(ctx, repoState, relevantCommits[batchBegin:i])
+		}, nil)
+		if err != nil {
+			logging.WithError(err).Errorf(ctx, "Failed to save relevant commits in ref %s",
+				repoState.ConfigName)
+			return err
+		}
+	}
+
+	// Update repoState.
+	var err error
+	if len(fl) > 0 {
+		repoState.LastKnownCommit = fl[0].Id
 		// Ignore possible error, this time is used for display purposes only.
-		if commit.Committer != nil {
-			ct, _ := ptypes.Timestamp(commit.Committer.Time)
+		if fl[0].Committer != nil {
+			ct, _ := ptypes.Timestamp(fl[0].Committer.Time)
 			repoState.LastKnownCommitTime = ct
 		}
-
 	}
+	if len(relevantCommits) > 0 {
+		repoState.LastRelevantCommit = relevantCommits[0].Id
+		if relevantCommits[0].Committer != nil {
+			ct, _ := ptypes.Timestamp(relevantCommits[0].Committer.Time)
+			repoState.LastKnownCommitTime = ct
+		}
+	}
+	repoState.LastUpdatedTime = time.Now()
+
+	err = ds.Put(ctx, repoState)
+	if err != nil {
+		logging.WithError(err).Errorf(ctx, "Could not save repoState %s", repoState.ConfigName)
+		return err
+	}
+
 	return nil
 }
 
-func saveNewRelevantCommit(ctx context.Context, state *rules.RepoState, commit *git.Commit) (*rules.RelevantCommit, error) {
+func saveNewRelevantCommit(ctx context.Context, state *rules.RepoState, commits []*git.Commit) error {
 	rk := ds.KeyForObj(ctx, state)
 
-	commitTime, err := ptypes.Timestamp(commit.GetCommitter().GetTime())
+	commitKeys := make([]*ds.Key, len(commits))
+	for i := 0; i < len(commits); i++ {
+		commitKeys[i] = ds.MakeKey(ctx, "RepoStateKey", rk.String(), "CommitHash", commits[i].Id)
+	}
+
+	exists, err := ds.Exists(ctx, commitKeys)
 	if err != nil {
-		logging.WithError(err).Errorf(ctx, "Invalid commit time: %s", commitTime)
-		return nil, err
-	}
-	rc := &rules.RelevantCommit{
-		RepoStateKey:           rk,
-		CommitHash:             commit.Id,
-		PreviousRelevantCommit: state.LastRelevantCommit,
-		Status:                 rules.AuditScheduled,
-		CommitTime:             commitTime,
-		CommitterAccount:       commit.Committer.Email,
-		AuthorAccount:          commit.Author.Email,
-		CommitMessage:          commit.Message,
+		logging.WithError(err).Errorf(ctx, "Failed to check existence of commits in ref %s",
+			state.ConfigName)
+		return err
 	}
 
-	if err := ds.Put(ctx, rc, state); err != nil {
-		logging.WithError(err).Errorf(ctx, "Could not save %s", rc.CommitHash)
-		return nil, err
+	commitsToPut := make([]*rules.RelevantCommit, 0)
+	for i := 0; i < len(commits); i++ {
+		if !exists.List(0)[i] {
+			commit := commits[i]
+			commitTime, err := ptypes.Timestamp(commit.GetCommitter().GetTime())
+			if err != nil {
+				logging.WithError(err).Errorf(ctx, "Invalid commit time: %s", commitTime)
+				return err
+			}
+			rc := &rules.RelevantCommit{
+				RepoStateKey:           rk,
+				CommitHash:             commit.Id,
+				PreviousRelevantCommit: state.LastRelevantCommit,
+				Status:                 rules.AuditScheduled,
+				CommitTime:             commitTime,
+				CommitterAccount:       commit.Committer.Email,
+				AuthorAccount:          commit.Author.Email,
+				CommitMessage:          commit.Message,
+			}
+			commitsToPut = append(commitsToPut, rc)
+		}
 	}
-	logging.Infof(ctx, "saved %s", rc)
 
-	return rc, nil
+	if err := ds.Put(ctx, commitsToPut); err != nil {
+		logging.WithError(err).Errorf(ctx, "Could not save commits from %s to %s in ref %s",
+			commitsToPut[0].CommitHash, commitsToPut[len(commitsToPut)-1].CommitHash,
+			state.ConfigName)
+		return err
+	}
+	logging.Infof(ctx, "Saved commits from %s to %s in ref %s",
+		commitsToPut[0].CommitHash, commitsToPut[len(commitsToPut)-1].CommitHash,
+		state.ConfigName)
+
+	return nil
 }
 
 // saveAuditedCommits transactionally saves the records for the commits that
