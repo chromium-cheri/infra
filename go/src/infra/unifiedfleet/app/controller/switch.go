@@ -42,6 +42,7 @@ func CreateSwitch(ctx context.Context, s *ufspb.Switch, rackName string) (*ufspb
 		// Fill the rack/lab to switch OUTPUT only fields for indexing
 		s.Rack = rack.GetName()
 		s.Lab = rack.GetLocation().GetLab().String()
+		s.State = ufspb.State_STATE_SERVING.String()
 
 		// 3. Update the rack with new switch information
 		if err := addSwitchToRack(ctx, rack, s.Name, hc); err != nil {
@@ -179,6 +180,7 @@ func ListSwitches(ctx context.Context, pageSize int32, pageToken, filter string,
 			return nil, "", errors.Annotate(err, "Failed to read filter for listing switches").Err()
 		}
 	}
+	filterMap = resetStateFilter(filterMap)
 	return registration.ListSwitches(ctx, pageSize, pageToken, filterMap, keysOnly)
 }
 

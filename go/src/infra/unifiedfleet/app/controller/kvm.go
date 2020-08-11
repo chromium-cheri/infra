@@ -43,6 +43,7 @@ func CreateKVM(ctx context.Context, kvm *ufspb.KVM, rackName string) (*ufspb.KVM
 		// Fill the rack/lab to kvm OUTPUT only fields for indexing
 		kvm.Rack = rack.GetName()
 		kvm.Lab = rack.GetLocation().GetLab().String()
+		kvm.State = ufspb.State_STATE_REGISTERED.String()
 
 		// 3. Update the rack with new kvm information
 		if err := addKVMToRack(ctx, rack, kvm.Name, hc); err != nil {
@@ -58,7 +59,7 @@ func CreateKVM(ctx context.Context, kvm *ufspb.KVM, rackName string) (*ufspb.KVM
 		}
 
 		// 5. Update state
-		if err := hc.stUdt.updateStateHelper(ctx, ufspb.State_STATE_SERVING); err != nil {
+		if err := hc.stUdt.updateStateHelper(ctx, ufspb.State_STATE_REGISTERED); err != nil {
 			return err
 		}
 		return hc.SaveChangeEvents(ctx)
@@ -89,6 +90,7 @@ func UpdateKVM(ctx context.Context, kvm *ufspb.KVM, rackName string, mask *field
 		// Fill the rack/lab to kvm OUTPUT only fields
 		kvm.Rack = oldKVM.GetRack()
 		kvm.Lab = oldKVM.GetLab()
+		kvm.State = oldKVM.GetState()
 
 		if rackName != "" {
 			// 2. Get the old rack associated with kvm
@@ -228,6 +230,7 @@ func ListKVMs(ctx context.Context, pageSize int32, pageToken, filter string, key
 			return nil, "", errors.Annotate(err, "Failed to read filter for listing kvms").Err()
 		}
 	}
+	filterMap = resetStateFilter(filterMap)
 	return registration.ListKVMs(ctx, pageSize, pageToken, filterMap, keysOnly)
 }
 

@@ -52,6 +52,7 @@ func RackRegistration(ctx context.Context, rack *ufspb.Rack, switches []*ufspb.S
 				// Fill the rack/lab to switch OUTPUT only fields for indexing
 				s.Rack = rack.GetName()
 				s.Lab = rack.GetLocation().GetLab().String()
+				s.State = ufspb.State_STATE_SERVING.String()
 			}
 			// This is output only field. Assign new value.
 			rack.GetChromeBrowserRack().Switches = n
@@ -77,6 +78,7 @@ func RackRegistration(ctx context.Context, rack *ufspb.Rack, switches []*ufspb.S
 				// Fill the rack/lab to kvm OUTPUT only fields for indexing
 				kvm.Rack = rack.GetName()
 				kvm.Lab = rack.GetLocation().GetLab().String()
+				kvm.State = ufspb.State_STATE_SERVING.String()
 			}
 			// This is output only field. Assign new value.
 			rack.GetChromeBrowserRack().Kvms = n
@@ -102,6 +104,7 @@ func RackRegistration(ctx context.Context, rack *ufspb.Rack, switches []*ufspb.S
 				// Fill the rack/lab to rpm OUTPUT only fields for indexing
 				rpm.Rack = rack.GetName()
 				rpm.Lab = rack.GetLocation().GetLab().String()
+				rpm.State = ufspb.State_STATE_SERVING.String()
 			}
 			// This is output only field. Assign new value.
 			rack.GetChromeBrowserRack().Rpms = n
@@ -123,6 +126,7 @@ func RackRegistration(ctx context.Context, rack *ufspb.Rack, switches []*ufspb.S
 			ResourceName: util.AddPrefix(util.RackCollection, rack.Name),
 			User:         util.CurrentUser(ctx),
 		})
+		rack.State = ufspb.State_STATE_SERVING.String()
 		if _, err := registration.BatchUpdateRacks(ctx, []*ufspb.Rack{rack}); err != nil {
 			return errors.Annotate(err, "Failed to create rack %s", rack.Name).Err()
 		}
