@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3617e662_03921ddc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2020-08-11T20:29:29Z",
+      "side": 1,
+      "message": "I think you need to rebase, this CL.\nAbout using mdc components, I don\u0027t have any strong opinion but in chops we are using polymer components and lit-elements.\nWe should check with chops-ui experts zhangtiff@google.com and seanmccullough@google.com to get their thoughts.",
+      "revId": "460db4ca5aa2dcdbc4906d5690edfabc877d36e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16ff66fd_4abdb09f",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/package.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2020-08-11T20:29:29Z",
+      "side": 1,
+      "message": "why do want to use mwc components, can we just not use polymer components?",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 13,
+        "endChar": 40
+      },
+      "revId": "460db4ca5aa2dcdbc4906d5690edfabc877d36e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c796607_8a1357cd",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/manual-repair.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2020-08-11T20:29:29Z",
+      "side": 1,
+      "message": "I think polymer support many of these in the form of paper elements. Can you please check if we can use those components instead. As far as I know, in chops we use polymer and lit-elements.",
+      "range": {
+        "startLine": 5,
+        "startChar": 7,
+        "endLine": 5,
+        "endChar": 41
+      },
+      "revId": "460db4ca5aa2dcdbc4906d5690edfabc877d36e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
