@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f908c7c_8caa199e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-11T09:15:23Z",
+      "side": 1,
+      "message": "will this affect the output print in shivas?",
+      "range": {
+        "startLine": 214,
+        "startChar": 2,
+        "endLine": 214,
+        "endChar": 20
+      },
+      "revId": "fffda7b90394d9d37c5d407aae21d6f6d1ca9b1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fff916a3_0f354078",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-11T09:15:23Z",
+      "side": 1,
+      "message": "move it to helper function, same as other blocks here",
+      "range": {
+        "startLine": 340,
+        "startChar": 3,
+        "endLine": 340,
+        "endChar": 93
+      },
+      "revId": "fffda7b90394d9d37c5d407aae21d6f6d1ca9b1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
