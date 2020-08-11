@@ -8,6 +8,8 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
+import logging
+
 from features import autolink
 from services import cachemanager_svc
 from services import chart_svc
@@ -60,6 +62,7 @@ def set_up_services():
   if svcs is None:
     # Sorted as: cache_manager first, everything which depends on it,
     # issue (which depends on project and config), things with no deps.
+    logging.debug("Setting up services")
     cache_manager = cachemanager_svc.CacheManager()
     config = config_svc.ConfigService(cache_manager)
     features = features_svc.FeaturesService(cache_manager, config)
@@ -81,4 +84,6 @@ def set_up_services():
       user=user, user_star=user_star, usergroup=usergroup, issue=issue,
       autolink_obj=autolink_obj, spam=spam, hotlist_star=hotlist_star,
       chart=chart, template=template)
+  else:
+    logging.debug("Using existing services")
   return svcs

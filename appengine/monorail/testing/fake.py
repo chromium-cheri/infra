@@ -1449,10 +1449,12 @@ class ConfigService(object):
         if cd.component_id != component_id]
     self.StoreConfig(cnxn, config)
 
-  def InvalidateMemcache(self, issues, key_prefix=''):
+  def InvalidateSecondLayerCache(
+      self, issues, key_prefix='', use_redis=True, redis_client=None):
     pass
 
-  def InvalidateMemcacheForEntireProject(self, project_id):
+  def InvalidateSecondLayerCacheForProject(
+      self, project_id, use_redis=True, redis_client=None):
     pass
 
 

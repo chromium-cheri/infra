@@ -64,7 +64,7 @@ class MonorailServicer(object):
   """Abstract base class for API servicers.
   """
 
-  def __init__(self, services, make_rate_limiter=True, xsrf_timeout=None):
+  def __init__(self, services, make_rate_limiter=False, xsrf_timeout=None):
     self.services = services
     if make_rate_limiter:
       self.rate_limiter = ratelimiter.ApiRateLimiter()
