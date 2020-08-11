@@ -33,6 +33,7 @@ type RackEntity struct {
 	RPMIDs    []string `gae:"rpm_ids"`
 	Lab       string   `gae:"lab"`
 	Tags      []string `gae:"tags"`
+	State     string   `gae:"state"`
 	// ufspb.Rack cannot be directly used as it contains pointer.
 	Rack []byte `gae:",noindex"`
 }
@@ -63,6 +64,7 @@ func newRackEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, er
 		Lab:       p.GetLocation().GetLab().String(),
 		Tags:      p.GetTags(),
 		Rack:      rack,
+		State:     p.GetState(),
 	}, nil
 }
 
@@ -251,8 +253,10 @@ func GetRackIndexedFieldName(input string) (string, error) {
 		field = "lab"
 	case util.TagFilterName:
 		field = "tags"
+	case util.StateFilterName:
+		field = "state"
 	default:
-		return "", status.Errorf(codes.InvalidArgument, "Invalid field name %s - field name for rack are switch/kvm/rpm/lab/tag", input)
+		return "", status.Errorf(codes.InvalidArgument, "Invalid field name %s - field name for rack are switch/kvm/rpm/lab/tag/state", input)
 	}
 	return field, nil
 }
