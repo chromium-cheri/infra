@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "94712d5e_0fdb9561",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-11T18:41:37Z",
+      "side": 1,
+      "message": "Already did 😊",
+      "parentUuid": "63721232_173aedac",
+      "revId": "71905cbf758651538fabe569491edae59ac64b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "833da4dd_1f52c743",
         "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "71905cbf758651538fabe569491edae59ac64b9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecd21a1e_90016474",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-11T18:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "833da4dd_1f52c743",
+      "range": {
+        "startLine": 115,
+        "startChar": 11,
+        "endLine": 115,
+        "endChar": 34
+      },
+      "revId": "71905cbf758651538fabe569491edae59ac64b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "733e0563_a015569f",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-11T18:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a393f90_7d8e295a",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 45
+      },
+      "revId": "71905cbf758651538fabe569491edae59ac64b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "310b4d9e_623f9c68",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 2
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "bf9caeef_10d7931e",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-11T18:41:37Z",
+      "side": 1,
+      "message": "This is a bit confusing, hence changed the text a bit.\nsource_hash: is the current hash showing up at the third party controlled repo.\nexternal_hash: is the tagged hash to our copy into cipd.",
+      "parentUuid": "310b4d9e_623f9c68",
+      "range": {
+        "startLine": 227,
+        "startChar": 39,
+        "endLine": 227,
+        "endChar": 65
+      },
+      "revId": "71905cbf758651538fabe569491edae59ac64b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "332fbed3_d9670e01",
         "filename": "recipes/recipe_modules/support_3pp/tests/full.py",
         "patchSetId": 2
@@ -108,6 +198,30 @@
       "revId": "71905cbf758651538fabe569491edae59ac64b9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24ae57d7_f9eee668",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-11T18:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "332fbed3_d9670e01",
+      "range": {
+        "startLine": 456,
+        "startChar": 0,
+        "endLine": 462,
+        "endChar": 7
+      },
+      "revId": "71905cbf758651538fabe569491edae59ac64b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
