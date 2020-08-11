@@ -69,12 +69,15 @@ libraries:
   version: "2.6"
 - name: django
   version: 1.11
+- name: ssl
+  version: "latest"
 
 includes:
 - gae_ts_mon
 
 env_variables:
   VERSION_ID: '_VERSION'
+
 
 skip_files:
 - ^(.*/)?#.*#$
