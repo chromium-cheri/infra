@@ -692,6 +692,7 @@ func PrintMachineLSEFull(lse *ufspb.MachineLSE, machine *ufspb.Machine, dhcp *uf
 func PrintMachineLSEs(machinelses []*ufspb.MachineLSE, keysOnly bool) {
 	defer tw.Flush()
 	for _, m := range machinelses {
+		m.Name = ufsUtil.RemovePrefix(m.Name)
 		printMachineLSE(m, keysOnly)
 	}
 }
