@@ -16,6 +16,93 @@
       "revId": "83f5331694d17c787aa18aa947d45180cc306037",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41d0b818_8882d538",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-12T02:50:33Z",
+      "side": 1,
+      "message": "No problem at all. Testing in recipe has a high learning curve :(\n\nOverall lgtm with a few final nits.",
+      "parentUuid": "4fb358af_9173378a",
+      "revId": "83f5331694d17c787aa18aa947d45180cc306037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b12a8c4_acf200e6",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-12T02:50:33Z",
+      "side": 1,
+      "message": "ah.. forget to bring this up in the previous PS. I think this is sub-optimal because it results in two `cipd describe` call. I would refactor it to \n\n```\ntry: \n  all_tags \u003d source_cipd_spec.resolve_tags()\nexcept api.step.StepFailure:\n  api.step.active_result.presentation.status \u003d api.step.SUCCESS\nelse:\n  external_hash \u003d all_tags.get(\u0027external_hash\u0027, None)\n  ...\n```\n\nWith this change, I would also change the test tags in `resolve_tags` to [\u0027version:1.5.0-rc1\u0027, \u0027external_hash:hash\u0027] to cover the case that tag is not moving so that you can remove the `# pragma: no cover` at L227. Then in the test the step data of \u0027building dep.fetch sources.cipd describe 3pp/sources/git/go.repo/dep\u0027 should be \n\n```\napi.cipd.example_describe(\u00273pp/sources/git/go.repo/dep\u0027,\n                           version\u003d\u0027version:1.5.0-rc1\u0027,\n                           test_data_tags\u003d[\u0027version:1.5.0-rc1\u0027,\u0027external_hash:PUT_WHATEVER_YOU_WANT_HERE\u0027,]\n```\nso that it test out the tag moving part.",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 48
+      },
+      "revId": "83f5331694d17c787aa18aa947d45180cc306037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78bae9ab_59d78a55",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-12T02:50:33Z",
+      "side": 1,
+      "message": "nit: inline them? What could go wrong :P or if you want readability, you can do\n```\nsource_cipd_spec.build(checkout_dir,\n                       install_mode\u003dNone,\n                       version_file\u003dNone,\n                       exclusions\u003d[\u0027\\.git\u0027],\n                      )\n```\n\nOr we can make install_mode and version_file kwarg in build method.",
+      "range": {
+        "startLine": 344,
+        "startChar": 0,
+        "endLine": 345,
+        "endChar": 21
+      },
+      "revId": "83f5331694d17c787aa18aa947d45180cc306037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3b62c2a_2c671c51",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-08-12T02:50:33Z",
+      "side": 1,
+      "message": "This is not needed. There\u0027s no point to simulate installation failure for this test. Same for override at L525",
+      "range": {
+        "startLine": 513,
+        "startChar": 0,
+        "endLine": 517,
+        "endChar": 20
+      },
+      "revId": "83f5331694d17c787aa18aa947d45180cc306037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
