@@ -160,6 +160,54 @@
     },
     {
       "key": {
+        "uuid": "d58459ef_83764750",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-12T18:29:31Z",
+      "side": 1,
+      "message": "Agree that implementation looks correct. I\u0027d recommend adding a test to confirm and to ensure nothing causes a problem in the future.\n\nFollow up CL is fine if preferred",
+      "parentUuid": "c10f4692_57df3589",
+      "range": {
+        "startLine": 465,
+        "startChar": 43,
+        "endLine": 465,
+        "endChar": 48
+      },
+      "revId": "0f1ccc701f4e8560734d1d518a8165eb347f7b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6908be5b_3a2c0087",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-12T18:29:31Z",
+      "side": 1,
+      "message": "Got it. Thanks! I also don\u0027t see a better way.",
+      "parentUuid": "84001dc1_f6902366",
+      "range": {
+        "startLine": 465,
+        "startChar": 0,
+        "endLine": 465,
+        "endChar": 49
+      },
+      "revId": "0f1ccc701f4e8560734d1d518a8165eb347f7b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e4d3771_462817f1",
         "filename": "appengine/monorail/api/v3/converters.py",
         "patchSetId": 10
