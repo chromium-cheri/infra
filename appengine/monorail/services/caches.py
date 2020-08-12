@@ -19,6 +19,7 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
+import datetime
 import logging
 import redis
 
@@ -203,7 +204,7 @@ class AbstractTwoLevelCache(object):
     if use_redis:
       self.redis_client = redis_client or redis_utils.CreateRedisClient()
       self.use_redis = redis_utils.VerifyRedisConnection(
-          self.redis_client, msg=kind)
+          self.redis_client, msg=self.prefix)
     else:
       self.redis_client = None
       self.use_redis = False
@@ -417,16 +418,34 @@ class AbstractTwoLevelCache(object):
       retrieved_dict: Dictionary of key-value pairs to write to Redis.
     """
     try:
-      for key, value in retrieved_dict.items():
-        redis_key = redis_utils.FormatRedisKey(key, prefix=self.prefix)
-        redis_value = self._ValueToStr(value)
+      t1 = datetime.datetime.now()
+      with self.redis_client.pipeline() as pipe:
+        pipe.multi()
+        for key, value in retrieved_dict.items():
+          redis_key = redis_utils.FormatRedisKey(key, prefix=self.prefix)
+          redis_value = self._ValueToStr(value)
+          pipe.set(
+              redis_key,
+              redis_value,
+              ex=framework_constants.CACHE_EXPIRATION,
+              nx=True)
 
-        self.redis_client.setex(
-            redis_key, framework_constants.CACHE_EXPIRATION, redis_value)
+        pipe.execute()
+      t2 = datetime.datetime.now()
+      elapsed_time = t2 - t1
+      logging.debug(
+          "Write to Redis duration: %s sec", elapsed_time.total_seconds)
+    except redis.TimeoutError as timeout:
+      t2 = datetime.datetime.now()
+      elapsed_time = t2 - t1
+      logging.error(
+          "Read operation failed: %s. This took %s seconds:", timeout,
+          elapsed_time.total_seconds())
+
     except redis.RedisError as identifier:
       logging.error(
           'Redis error occurred during write operation: %s', identifier)
-      self._DeleteFromRedis(list(retrieved_dict.keys()))
+      self._DeleteFromRedis(*retrieved_dict.keys())
       return
     logging.info(
         'cached batch of %d values in redis %s', len(retrieved_dict),
@@ -446,8 +465,13 @@ class AbstractTwoLevelCache(object):
     cache_hits = {}
     missing_keys = []
     try:
+      t1 = datetime.datetime.now()
       values_list = self.redis_client.mget(
           [redis_utils.FormatRedisKey(key, prefix=self.prefix) for key in keys])
+      t2 = datetime.datetime.now()
+      elapsed_time = t2 - t1
+      logging.debug(
+          "Read from Redis took: %s seconds", elapsed_time.total_seconds())
     except redis.RedisError as identifier:
       logging.error(
           'Redis error occurred during read operation: %s', identifier)

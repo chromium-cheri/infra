@@ -9,6 +9,8 @@ import socket
 import threading
 import warnings
 
+import logging
+
 from redis._compat import (
     xrange, imap, unicode, long, nativestr, basestring, iteritems, LifoQueue,
     Empty, Full, urlparse, parse_qs, recv, recv_into, unquote, BlockingIOError,
@@ -310,18 +312,22 @@ class PythonParser(BaseParser):
 
   def on_connect(self, connection):
     "Called when the socket connects"
+    logging.debug("Starting Redis connect")
     self._sock = connection._sock
     self._buffer = SocketBuffer(
         self._sock, self.socket_read_size, connection.socket_timeout)
     self.encoder = connection.encoder
+    logging.debug("Finished Redis Connect")
 
   def on_disconnect(self):
     "Called when the socket disconnects"
+    logging.debug("Starting Redis disconnect")
     self._sock = None
     if self._buffer is not None:
       self._buffer.close()
       self._buffer = None
     self.encoder = None
+    logging.debug("Finishing Redis debug")
 
   def can_read(self, timeout):
     return self._buffer and self._buffer.can_read(timeout)
