@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d0c6df9_4abb8069",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T23:56:44Z",
+      "side": 1,
+      "message": "why it\u0027s not oldMachinelse.GetState()?",
+      "range": {
+        "startLine": 204,
+        "startChar": 21,
+        "endLine": 204,
+        "endChar": 31
+      },
+      "revId": "50bc7ffb52d1b65bb497ea21ba032d795f8eaea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54278630_20621b32",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T23:56:44Z",
+      "side": 1,
+      "message": "this is not needed. if s !\u003d ufspb.State_STATE_UNSPECIFIED, we don\u0027t care if it equals to old or not. we just want to skip the updating if s already equals to the new lse\u0027s state.",
+      "range": {
+        "startLine": 228,
+        "startChar": 43,
+        "endLine": 228,
+        "endChar": 56
+      },
+      "revId": "50bc7ffb52d1b65bb497ea21ba032d795f8eaea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcbfc569_cb9da941",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T23:56:44Z",
+      "side": 1,
+      "message": "same here, as you already set vm\u0027s state \u003d\u003d oldVm.state, it\u0027s the same. But it\u0027s hard to understand that why oldvm \u003d\u003d s, we don\u0027t update new vm\u0027s state.\n\nUse vm.State !\u003d s.String() is pretty straightforward and easy to understand.",
+      "range": {
+        "startLine": 94,
+        "startChar": 43,
+        "endLine": 94,
+        "endChar": 48
+      },
+      "revId": "50bc7ffb52d1b65bb497ea21ba032d795f8eaea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
