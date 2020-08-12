@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "933ffde9_76a94de6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T01:20:33Z",
+      "side": 1,
+      "message": "nvm, I see the changes..",
+      "parentUuid": "2d8264a3_924788ba",
+      "range": {
+        "startLine": 214,
+        "startChar": 2,
+        "endLine": 214,
+        "endChar": 20
+      },
+      "revId": "fffda7b90394d9d37c5d407aae21d6f6d1ca9b1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fff916a3_0f354078",
         "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
         "patchSetId": 3
