@@ -493,7 +493,8 @@ class ProjectService(object):
     cnxn.Commit()
     self.project_2lc.InvalidateKeys(cnxn, [project_id])
 
-  def MarkProjectDeletable(self, cnxn, project_id, config_service):
+  def MarkProjectDeletable(
+      self, cnxn, project_id, config_service, redis_client=None):
     """Update the project's state to make it DELETABLE and free up the name.
 
     Args:
@@ -511,7 +512,8 @@ class ProjectService(object):
     # So, tell every job to just drop the whole cache.  It should refill
     # efficiently and incrementally from memcache.
     self.project_2lc.InvalidateAllRamEntries(cnxn)
-    config_service.InvalidateMemcacheForEntireProject(project_id)
+    config_service.InvalidateSecondLayerCacheForProject(
+        project_id, redis_client=redis_client)
 
   def UpdateRecentActivity(self, cnxn, project_id, now=None):
     """Set the project's recent_activity to the current time."""

@@ -23,6 +23,7 @@ from google.appengine.api import memcache
 import settings
 from framework import exceptions
 from framework import framework_constants
+from framework import redis_utils
 from framework import sql
 from proto import tracker_pb2
 from services import caches
@@ -1023,7 +1024,7 @@ class ConfigService(object):
 
     self.StoreConfig(cnxn, project_config)
     self.config_2lc.InvalidateKeys(cnxn, [project_id])
-    self.InvalidateMemcacheForEntireProject(project_id)
+    self.InvalidateSecondLayerCacheForProject(project_id)
     # Invalidate all issue caches in all frontends to clear out
     # sorting.art_values_cache which now has wrong sort orders.
     cache_manager = self.config_2lc.cache.cache_manager
@@ -1157,7 +1158,7 @@ class ConfigService(object):
     cnxn.Commit()
     self.config_2lc.InvalidateKeys(cnxn, [project_id])
     self.field_row_2lc.InvalidateKeys(cnxn, [project_id])
-    self.InvalidateMemcacheForEntireProject(project_id)
+    self.InvalidateSecondLayerCacheForProject(project_id)
     return field_id
 
   def _DeserializeFields(self, def_rows):
@@ -1220,7 +1221,7 @@ class ConfigService(object):
     """Mark the specified field as deleted, it will be reaped later."""
     self.fielddef_tbl.Update(cnxn, {'is_deleted': True}, id=field_ids)
     self.config_2lc.InvalidateKeys(cnxn, [project_id])
-    self.InvalidateMemcacheForEntireProject(project_id)
+    self.InvalidateSecondLayerCacheForProject(project_id)
 
   # TODO(jrobbins): GC deleted field defs after field values are gone.
 
@@ -1298,7 +1299,7 @@ class ConfigService(object):
           commit=False)
     cnxn.Commit()
     self.config_2lc.InvalidateKeys(cnxn, [project_id])
-    self.InvalidateMemcacheForEntireProject(project_id)
+    self.InvalidateSecondLayerCacheForProject(project_id)
 
   ### Component definitions
 
@@ -1370,7 +1371,7 @@ class ConfigService(object):
         commit=False)
     cnxn.Commit()
     self.config_2lc.InvalidateKeys(cnxn, [project_id])
-    self.InvalidateMemcacheForEntireProject(project_id)
+    self.InvalidateSecondLayerCacheForProject(project_id)
     return component_id
 
   def UpdateComponentDef(
@@ -1424,7 +1425,7 @@ class ConfigService(object):
         cnxn, new_values, id=component_id, commit=False)
     cnxn.Commit()
     self.config_2lc.InvalidateKeys(cnxn, [project_id])
-    self.InvalidateMemcacheForEntireProject(project_id)
+    self.InvalidateSecondLayerCacheForProject(project_id)
 
   def DeleteComponentDef(self, cnxn, project_id, component_id):
     """Delete the specified component definition."""
@@ -1433,22 +1434,38 @@ class ConfigService(object):
 
     cnxn.Commit()
     self.config_2lc.InvalidateKeys(cnxn, [project_id])
-    self.InvalidateMemcacheForEntireProject(project_id)
+    self.InvalidateSecondLayerCacheForProject(project_id)
 
-  ### Memcache management
+  ### Second-Layer Cache service management
 
-  def InvalidateMemcache(self, issues, key_prefix=''):
-    """Delete the memcache entries for issues and their project-shard pairs."""
-    memcache.delete_multi(
-        [str(issue.issue_id) for issue in issues], key_prefix='issue:',
-        seconds=5, namespace=settings.memcache_namespace)
+  def InvalidateSecondLayerCache(
+      self, issues, key_prefix='', use_redis=True, redis_client=None):
+    """Delete the 2LC entries for issues and their project-shard pairs."""
+    if use_redis:
+      redis_client = redis_client or redis_utils.CreateRedisClient()
+      redis_client.delete(
+          *[
+              redis_utils.FormatRedisKey(issue.issue_id, prefix='issue:')
+              for issue in issues
+          ])
+    else:
+      memcache.delete_multi(
+          [str(issue.issue_id) for issue in issues],
+          key_prefix='issue:',
+          seconds=5,
+          namespace=settings.memcache_namespace)
     project_shards = set(
         (issue.project_id, issue.issue_id % settings.num_logical_shards)
         for issue in issues)
-    self._InvalidateMemcacheShards(project_shards, key_prefix=key_prefix)
+    self._InvalidateProjectShards(
+        project_shards,
+        key_prefix=key_prefix,
+        use_redis=use_redis,
+        redis_client=redis_client)
 
-  def _InvalidateMemcacheShards(self, project_shards, key_prefix=''):
-    """Delete the memcache entries for the given project-shard pairs.
+  def _InvalidateProjectShards(
+      self, project_shards, key_prefix='', use_redis=True, redis_client=None):
+    """Delete the second-layer cache entries for the given project-shard pairs.
 
     Deleting these rows does not delete the actual cached search results
     but it does mean that they will be considered stale and thus not used.
@@ -1463,27 +1480,53 @@ class ConfigService(object):
     shard_id_set = {sid for _pid, sid in project_shards}
     cache_entries.extend(('all;%d' % sid) for sid in shard_id_set)
 
-    memcache.delete_multi(
-        cache_entries, key_prefix=key_prefix,
-        namespace=settings.memcache_namespace)
+    if use_redis:
+      redis_client = redis_client or redis_utils.CreateRedisClient()
+      redis_client.delete(
+          *[
+              redis_utils.FormatRedisKey(cache_entry, prefix=key_prefix)
+              for cache_entry in cache_entries
+          ])
+    else:
+      memcache.delete_multi(
+          cache_entries,
+          key_prefix=key_prefix,
+          namespace=settings.memcache_namespace)
 
-  def InvalidateMemcacheForEntireProject(self, project_id):
-    """Delete the memcache entries for all searches in a project."""
+  def InvalidateSecondLayerCacheForProject(
+      self, project_id, use_redis=True, redis_client=None):
+    """Delete the second-layer cache entries for all searches in a project."""
+    logging.debug("Running")
     project_shards = set((project_id, shard_id)
                          for shard_id in range(settings.num_logical_shards))
-    self._InvalidateMemcacheShards(project_shards)
-    memcache.delete_multi(
-        [str(project_id)], key_prefix='config:',
-        namespace=settings.memcache_namespace)
-    memcache.delete_multi(
-        [str(project_id)], key_prefix='label_rows:',
-        namespace=settings.memcache_namespace)
-    memcache.delete_multi(
-        [str(project_id)], key_prefix='status_rows:',
-        namespace=settings.memcache_namespace)
-    memcache.delete_multi(
-        [str(project_id)], key_prefix='field_rows:',
-        namespace=settings.memcache_namespace)
+    self._InvalidateProjectShards(project_shards, redis_client=redis_client)
+    if use_redis:
+      redis_client = redis_client or redis_utils.CreateRedisClient()
+      redis_client.delete(
+          redis_utils.FormatRedisKey(project_id, prefix='config:'))
+      redis_client.delete(
+          redis_utils.FormatRedisKey(project_id, prefix='label_rows:'))
+      redis_client.delete(
+          redis_utils.FormatRedisKey(project_id, prefix='status_rows:'))
+      redis_client.delete(
+          redis_utils.FormatRedisKey(project_id, prefix='field_rows:'))
+    else:
+      memcache.delete_multi(
+          [str(project_id)],
+          key_prefix='config:',
+          namespace=settings.memcache_namespace)
+      memcache.delete_multi(
+          [str(project_id)],
+          key_prefix='label_rows:',
+          namespace=settings.memcache_namespace)
+      memcache.delete_multi(
+          [str(project_id)],
+          key_prefix='status_rows:',
+          namespace=settings.memcache_namespace)
+      memcache.delete_multi(
+          [str(project_id)],
+          key_prefix='field_rows:',
+          namespace=settings.memcache_namespace)
 
   def UsersInvolvedInConfig(self, config, project_templates):
     """Return a set of all user IDs referenced in the ProjectIssueConfig."""
