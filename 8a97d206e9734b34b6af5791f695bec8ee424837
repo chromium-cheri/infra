@@ -194,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "df02b3f0_b8e3a68f",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/vlan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T23:14:45Z",
+      "side": 1,
+      "message": "I didn\u0027t add it.",
+      "parentUuid": "0559d9a6_ea41cbb8",
+      "revId": "8a97d206e9734b34b6af5791f695bec8ee424837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3f67a3c9_f1f32417",
         "filename": "go/src/infra/unifiedfleet/app/model/configuration/vlan.go",
         "patchSetId": 2
