@@ -16,6 +16,75 @@
       "revId": "f7b2118a31c528702ff4428602fdc9ceb484f9ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dca6befb_939d26a9",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-12T23:54:56Z",
+      "side": 1,
+      "message": "extra `]`",
+      "range": {
+        "startLine": 1557,
+        "startChar": 65,
+        "endLine": 1557,
+        "endChar": 66
+      },
+      "revId": "f7b2118a31c528702ff4428602fdc9ceb484f9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee086cc2_d1c23c39",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-12T23:54:56Z",
+      "side": 1,
+      "message": "Curious why this was necessary, would the permission checks in UpdateIssueApproval allow an anon to make changes?\n\nCould there be a TODO for some _AssertUserCanModifyApprovals() so perm checks aren\u0027t spread around?",
+      "range": {
+        "startLine": 1578,
+        "startChar": 4,
+        "endLine": 1579,
+        "endChar": 71
+      },
+      "revId": "f7b2118a31c528702ff4428602fdc9ceb484f9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa2d3571_f077b27a",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1596,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-12T23:54:56Z",
+      "side": 1,
+      "message": "Is this a long term or short term thing?\nLong term in v3 i\u0027d like to raise these exceptions.\nThe v0 version only ignores these to be consistent with the ezt page that calls it.",
+      "range": {
+        "startLine": 1593,
+        "startChar": 6,
+        "endLine": 1596,
+        "endChar": 78
+      },
+      "revId": "f7b2118a31c528702ff4428602fdc9ceb484f9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
