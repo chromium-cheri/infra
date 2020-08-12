@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45f1c208_b4d34e5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-08-12T23:16:52Z",
+      "side": 1,
+      "message": "This should fix the unnecessary logs we get due to this",
+      "revId": "d8cc57a51f114efefdc240fbb4c39cb7e454ad48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
