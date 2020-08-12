@@ -154,6 +154,9 @@ func (c *pipeCTPDataRun) pipelineRun(ctx context.Context, ch chan state) {
 
 	var processed []*pubsubpb.ReceivedMessage
 	for _, build := range builds {
+		if shouldSkipMessage(msgsByBuildID[build.Id], build) {
+			continue
+		}
 		cBuild, err := transform.LoadCTPBuildBucketResp(ctx, build, c.source.GetBb())
 		if err != nil {
 			logging.Errorf(ctx, "failed to extract data from build: %v", err)
