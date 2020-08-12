@@ -41,7 +41,11 @@ deps = {
 
   "infra/go/src/go.chromium.org/chromiumos/infra/proto":
      "{chromium_git}/chromiumos/infra/proto@" +
+<<<<<<< HEAD
      "f5c140cb8b7d1097a00a64f8e779bf650c97e006",
+=======
+     "cddff390452654564d09373c7a0de7d5e8c1c300",
+>>>>>>> Roll chromiumos/infra/proto from 661d877f7202 to cddff3904526 (1 revision)
 
   # Appengine third_party DEPS
   "infra/appengine/third_party/bootstrap":
