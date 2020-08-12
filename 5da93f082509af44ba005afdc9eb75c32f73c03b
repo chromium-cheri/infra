@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ae0e390c_96f7e817",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T07:24:56Z",
+      "side": 1,
+      "message": "use string as for using it for filtering",
+      "parentUuid": "2330b46a_20db8cd1",
+      "revId": "5da93f082509af44ba005afdc9eb75c32f73c03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b729f3dd_e97d9d80",
         "filename": "go/src/infra/unifiedfleet/api/v1/proto/network.proto",
         "patchSetId": 1
