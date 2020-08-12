@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59f536f3_1a7e6cc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-12T16:44:14Z",
+      "side": 1,
+      "message": "One question and one comment",
+      "revId": "0f1ccc701f4e8560734d1d518a8165eb347f7b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a244b2ad_6d6ffb4d",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-12T16:44:14Z",
+      "side": 1,
+      "message": "I would have thought that if this code came after the MergeMessage, these checks would be unnecessary.\n\nI think I\u0027m missing something that\u0027s probably obvious about why it\u0027s needed.",
+      "range": {
+        "startLine": 465,
+        "startChar": 0,
+        "endLine": 465,
+        "endChar": 49
+      },
+      "revId": "0f1ccc701f4e8560734d1d518a8165eb347f7b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e1b06b3_aeb93a48",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-12T16:44:14Z",
+      "side": 1,
+      "message": "you need to raise an error if update_mask isn\u0027t set.",
+      "range": {
+        "startLine": 485,
+        "startChar": 0,
+        "endLine": 485,
+        "endChar": 41
+      },
+      "revId": "0f1ccc701f4e8560734d1d518a8165eb347f7b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
