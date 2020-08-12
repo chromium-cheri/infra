@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "0e9fe1f1_112f1976",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-08-12T17:41:46Z",
+      "side": 1,
+      "message": "protoc IssueDelta.issue is denoted as a resource_reference. I couldn\u0027t find any sources that suggest one way or the other, but I imagine a resource_reference should be a string not the proto itself. Though I believe having the actual issue is necessary in IssueDelta.\nThis comment does not impact the rest of the implementation here, but maybe adjusting our IssueDelta message is necessary?",
+      "range": {
+        "startLine": 458,
+        "startChar": 25,
+        "endLine": 458,
+        "endChar": 30
+      },
+      "revId": "0f1ccc701f4e8560734d1d518a8165eb347f7b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a244b2ad_6d6ffb4d",
         "filename": "appengine/monorail/api/v3/converters.py",
         "patchSetId": 10
@@ -35,6 +58,52 @@
         "startChar": 0,
         "endLine": 465,
         "endChar": 49
+      },
+      "revId": "0f1ccc701f4e8560734d1d518a8165eb347f7b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1208a892_be9487bf",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-08-12T17:41:46Z",
+      "side": 1,
+      "message": "Where is the code for ignoring OUTPUT_ONLY?\nThere is a issue.status_modify_time that\u0027s OUTPUT_ONLY, could someone accidentally include that in the update_mask?",
+      "range": {
+        "startLine": 465,
+        "startChar": 43,
+        "endLine": 465,
+        "endChar": 48
+      },
+      "revId": "0f1ccc701f4e8560734d1d518a8165eb347f7b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e4d3771_462817f1",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-08-12T17:41:46Z",
+      "side": 1,
+      "message": "Should this be set to \u0027\u0027 or None?\nDoes this effectively unset status? Should we allow unsetting status? FYI the webapp does not",
+      "range": {
+        "startLine": 469,
+        "startChar": 25,
+        "endLine": 469,
+        "endChar": 27
       },
       "revId": "0f1ccc701f4e8560734d1d518a8165eb347f7b8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
