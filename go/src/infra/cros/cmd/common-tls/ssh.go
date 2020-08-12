@@ -5,8 +5,11 @@
 package main
 
 import (
+	"io"
+	"os"
 	"sync"
 
+	"github.com/pkg/sftp"
 	"golang.org/x/crypto/ssh"
 )
 
@@ -67,4 +70,27 @@ func (p *sshClientPool) Close() error {
 		delete(p.pool, hostname)
 	}
 	return nil
+}
+
+func copyFileToRemote(client *ssh.Client, src string, dest string) error {
+	sftpClient, err := sftp.NewClient(client)
+	if err != nil {
+		return err
+	}
+
+	defer sftpClient.Close()
+	destFile, err := sftpClient.Create(dest)
+	if err != nil {
+		return err
+	}
+	defer destFile.Close()
+
+	srcFile, err := os.Open(src)
+	if err != nil {
+		return err
+	}
+	defer srcFile.Close()
+
+	_, err = io.Copy(destFile, srcFile)
+	return err
 }
