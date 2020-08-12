@@ -29,7 +29,6 @@ import (
 	"infra/cmd/cros_test_platform/internal/execution"
 	"infra/cmd/cros_test_platform/internal/execution/bb"
 	"infra/cmd/cros_test_platform/internal/execution/skylab"
-	"infra/cmd/cros_test_platform/internal/execution/swarming"
 	"infra/cmd/cros_test_platform/luciexe/common"
 )
 
@@ -120,17 +119,7 @@ func extractOneConfig(trs map[string]*steps.ExecuteRequest) *config.Config {
 }
 
 func newSkylabClient(ctx context.Context, cfg *config.Config, trs map[string]*steps.ExecuteRequest) (skylab.Client, error) {
-	if useTestRunner(trs) {
-		return bb.NewSkylabClient(ctx, cfg)
-	}
-	return swarming.NewSkylabClient(ctx, cfg)
-}
-
-func useTestRunner(trs map[string]*steps.ExecuteRequest) bool {
-	for _, r := range trs {
-		return r.GetRequestParams().GetMigrations().GetUseTestRunner()
-	}
-	return false
+	return bb.NewSkylabClient(ctx, cfg)
 }
 
 func inferDeadline(r *steps.ExecuteRequests) (time.Time, error) {
