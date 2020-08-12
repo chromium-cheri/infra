@@ -11,6 +11,7 @@ from __future__ import absolute_import
 import time
 import unittest
 
+import fakeredis
 import mox
 import mock
 
@@ -95,6 +96,7 @@ class ProjectServiceTest(unittest.TestCase):
     self.testbed = testbed.Testbed()
     self.testbed.activate()
     self.testbed.init_memcache_stub()
+    self.redis_client = fakeredis.FakeRedis()
 
     self.mox = mox.Mox()
     self.cnxn = self.mox.CreateMock(sql.MonorailConnection)
@@ -109,6 +111,7 @@ class ProjectServiceTest(unittest.TestCase):
     self.testbed.deactivate()
     self.mox.UnsetStubs()
     self.mox.ResetAll()
+    self.redis_client.flushall()
 
   def SetUpCreateProject(self):
     # Check for existing project: there should be none.
@@ -446,13 +449,14 @@ class ProjectServiceTest(unittest.TestCase):
         'state': 'deletable',
         }
     self.project_service.project_tbl.Update(self.cnxn, delta, project_id=123)
-    self.config_service.InvalidateMemcacheForEntireProject(123)
+    self.config_service.InvalidateSecondLayerCacheForProject(
+        123, redis_client=self.redis_client)
 
   def testMarkProjectDeletable(self):
     self.SetUpMarkProjectDeletable()
     self.mox.ReplayAll()
     self.project_service.MarkProjectDeletable(
-        self.cnxn, 123, self.config_service)
+        self.cnxn, 123, self.config_service, redis_client=self.redis_client)
     self.mox.VerifyAll()
 
   def testUpdateRecentActivity_SignificantlyLaterActivity(self):

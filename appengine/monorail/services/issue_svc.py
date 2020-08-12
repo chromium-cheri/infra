@@ -760,8 +760,8 @@ class IssueService(object):
       confidence, classification['failed_open'])
 
     if permissions.HasRestrictions(issue, 'view'):
-      self._config_service.InvalidateMemcache(
-          [issue], key_prefix='nonviewable:')
+      self._config_service.InvalidateSecondLayerCache(
+          [issue], key_prefix='nonviewable')
 
     # Add a comment to existing issues saying they are now blocking or
     # blocked on this issue.
@@ -1070,7 +1070,7 @@ class IssueService(object):
     self._UpdateIssuesApprovals(cnxn, issue, commit=False)
     self.chart_service.StoreIssueSnapshots(cnxn, [issue], commit=False)
     cnxn.Commit()
-    self._config_service.InvalidateMemcache([issue])
+    self._config_service.InvalidateSecondLayerCache([issue])
 
     return issue_id
 
@@ -1139,7 +1139,7 @@ class IssueService(object):
     if commit:
       cnxn.Commit()
     if invalidate:
-      self._config_service.InvalidateMemcache(issues)
+      self._config_service.InvalidateSecondLayerCache(issues)
 
   def UpdateIssue(
       self, cnxn, issue, update_cols=None, just_derived=False, commit=True,
@@ -1605,7 +1605,7 @@ class IssueService(object):
     """Invalidate the specified issues in the Invalidate table and memcache."""
     iids = [issue.issue_id for issue in issues]
     self.issue_2lc.InvalidateKeys(cnxn, iids)
-    self._config_service.InvalidateMemcache(issues)
+    self._config_service.InvalidateSecondLayerCache(issues)
 
   def RelateIssues(self, cnxn, issue_relation_dict, commit=True):
     """Update the IssueRelation table rows for the given relationships.
@@ -1681,7 +1681,7 @@ class IssueService(object):
       self.InsertComment(cnxn, comment)
 
       if permissions.HasRestrictions(new_issue, 'view'):
-        self._config_service.InvalidateMemcache(
+        self._config_service.InvalidateSecondLayerCache(
             [new_issue], key_prefix='nonviewable:')
 
       tracker_fulltext.IndexIssues(
