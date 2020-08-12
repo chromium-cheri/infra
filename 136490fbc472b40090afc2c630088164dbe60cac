@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "0eb6eff7_951b0749",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-12T19:10:52Z",
+      "side": 1,
+      "message": "LGTM % comment to make closer private",
+      "revId": "136490fbc472b40090afc2c630088164dbe60cac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea05a51d_03f0fb06",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
         "patchSetId": 2
