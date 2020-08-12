@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0cf1fa0c_1e717645",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-12T00:40:27Z",
+      "side": 1,
+      "message": "Yes. Rack will print with kvm/rpm/switch objects",
+      "parentUuid": "7f908c7c_8caa199e",
+      "range": {
+        "startLine": 214,
+        "startChar": 2,
+        "endLine": 214,
+        "endChar": 20
+      },
+      "revId": "fffda7b90394d9d37c5d407aae21d6f6d1ca9b1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fff916a3_0f354078",
         "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "fffda7b90394d9d37c5d407aae21d6f6d1ca9b1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7838434_b651f013",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-12T00:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fff916a3_0f354078",
+      "range": {
+        "startLine": 340,
+        "startChar": 3,
+        "endLine": 340,
+        "endChar": 93
+      },
+      "revId": "fffda7b90394d9d37c5d407aae21d6f6d1ca9b1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
