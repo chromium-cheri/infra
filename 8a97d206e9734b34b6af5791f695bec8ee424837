@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99a2982b_72e84566",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vlan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-12T20:53:27Z",
+      "side": 1,
+      "message": "What happens if there is an error?",
+      "revId": "8a97d206e9734b34b6af5791f695bec8ee424837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e84bc95_34871415",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vlan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-12T20:53:27Z",
+      "side": 1,
+      "message": "We need to do clone copy of oldVlan, as processupdatemask updates the oldVlan. We have to do it for all updateXXX. We can take it as a separate CL.",
+      "revId": "8a97d206e9734b34b6af5791f695bec8ee424837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "851ea406_58a7215c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vlan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-12T20:53:27Z",
+      "side": 1,
+      "message": "Same here. what happens on error?",
+      "revId": "8a97d206e9734b34b6af5791f695bec8ee424837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
