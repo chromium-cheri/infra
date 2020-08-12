@@ -299,6 +299,24 @@
       "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d03f164_afd2a7f2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vlan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-12T22:40:34Z",
+      "side": 1,
+      "message": "2353068: UFS: maintain state after update | https://chromium-review.googlesource.com/c/infra/infra/+/2353068",
+      "parentUuid": "22d696ec_c65bb6d3",
+      "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
