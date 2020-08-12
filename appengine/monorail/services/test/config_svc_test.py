@@ -13,6 +13,7 @@ import unittest
 import logging
 import mock
 
+import fakeredis
 import mox
 
 from google.appengine.api import memcache
@@ -31,8 +32,9 @@ from tracker import tracker_constants
 LABEL_ROW_SHARDS = config_svc.LABEL_ROW_SHARDS
 
 
-def MakeConfigService(cache_manager, my_mox):
-  config_service = config_svc.ConfigService(cache_manager)
+def MakeConfigService(cache_manager, my_mox, redis_client):
+  config_service = config_svc.ConfigService(
+      cache_manager, redis_client=redis_client)
   for table_var in ['projectissueconfig_tbl', 'statusdef_tbl', 'labeldef_tbl',
                     'fielddef_tbl', 'fielddef2admin_tbl', 'fielddef2editor_tbl',
                     'componentdef_tbl', 'component2admin_tbl',
@@ -48,8 +50,10 @@ class LabelRowTwoLevelCacheTest(unittest.TestCase):
   def setUp(self):
     self.mox = mox.Mox()
     self.cnxn = 'fake connection'
+    self.redis_client = fakeredis.FakeRedis()
     self.cache_manager = fake.CacheManager()
-    self.config_service = MakeConfigService(self.cache_manager, self.mox)
+    self.config_service = MakeConfigService(
+        self.cache_manager, self.mox, self.redis_client)
     self.label_row_2lc = self.config_service.label_row_2lc
 
     self.rows = [(1, 789, 1, 'A', 'doc', False),
@@ -60,6 +64,7 @@ class LabelRowTwoLevelCacheTest(unittest.TestCase):
   def tearDown(self):
     self.mox.UnsetStubs()
     self.mox.ResetAll()
+    self.redis_client.flushall()
 
   def testDeserializeLabelRows_Empty(self):
     label_row_dict = self.label_row_2lc._DeserializeLabelRows([])
@@ -120,8 +125,10 @@ class StatusRowTwoLevelCacheTest(unittest.TestCase):
   def setUp(self):
     self.mox = mox.Mox()
     self.cnxn = 'fake connection'
+    self.redis_client = fakeredis.FakeRedis()
     self.cache_manager = fake.CacheManager()
-    self.config_service = MakeConfigService(self.cache_manager, self.mox)
+    self.config_service = MakeConfigService(
+        self.cache_manager, self.mox, self.redis_client)
     self.status_row_2lc = self.config_service.status_row_2lc
 
     self.rows = [(1, 789, 1, 'A', True, 'doc', False),
@@ -132,6 +139,7 @@ class StatusRowTwoLevelCacheTest(unittest.TestCase):
   def tearDown(self):
     self.mox.UnsetStubs()
     self.mox.ResetAll()
+    self.redis_client.flushall()
 
   def testDeserializeStatusRows_Empty(self):
     status_row_dict = self.status_row_2lc._DeserializeStatusRows([])
@@ -174,8 +182,10 @@ class ConfigRowTwoLevelCacheTest(unittest.TestCase):
   def setUp(self):
     self.mox = mox.Mox()
     self.cnxn = 'fake connection'
+    self.redis_client = fakeredis.FakeRedis()
     self.cache_manager = fake.CacheManager()
-    self.config_service = MakeConfigService(self.cache_manager, self.mox)
+    self.config_service = MakeConfigService(
+        self.cache_manager, self.mox, self.redis_client)
     self.config_2lc = self.config_service.config_2lc
 
     self.config_rows = [
@@ -204,6 +214,7 @@ class ConfigRowTwoLevelCacheTest(unittest.TestCase):
   def tearDown(self):
     self.mox.UnsetStubs()
     self.mox.ResetAll()
+    self.redis_client.flushall()
 
   def testDeserializeIssueConfigs_Empty(self):
     config_dict = self.config_2lc._DeserializeIssueConfigs(
@@ -291,17 +302,15 @@ class ConfigRowTwoLevelCacheTest(unittest.TestCase):
 class ConfigServiceTest(unittest.TestCase):
 
   def setUp(self):
-    self.testbed = testbed.Testbed()
-    self.testbed.activate()
-    self.testbed.init_memcache_stub()
-
+    self.redis_client = fakeredis.FakeRedis()
     self.mox = mox.Mox()
     self.cnxn = self.mox.CreateMock(sql.MonorailConnection)
     self.cache_manager = fake.CacheManager()
-    self.config_service = MakeConfigService(self.cache_manager, self.mox)
+    self.config_service = MakeConfigService(
+        self.cache_manager, self.mox, self.redis_client)
 
   def tearDown(self):
-    self.testbed.deactivate()
+    self.redis_client.flushall()
     self.mox.UnsetStubs()
     self.mox.ResetAll()
 
@@ -1072,7 +1081,7 @@ class ConfigServiceTest(unittest.TestCase):
     self.config_service.DeleteComponentDef(self.cnxn, 789, 1)
     self.mox.VerifyAll()
 
-  ### Memcache management
+  ### Second-Layer Cache management
 
   def testInvalidateMemcache(self):
     pass  # TODO(jrobbins): write this
