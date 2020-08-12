@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "ca161884_94959489",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-12T18:03:51Z",
+      "side": 1,
+      "message": "You\u0027re right the resource_reference for IssueDelta.issue is probably unnecessary and inconsistent with how Monorail has been using resource_reference.\nI\u0027ll send a CL to correct.",
+      "parentUuid": "0e9fe1f1_112f1976",
+      "range": {
+        "startLine": 458,
+        "startChar": 25,
+        "endLine": 458,
+        "endChar": 30
+      },
+      "revId": "0f1ccc701f4e8560734d1d518a8165eb347f7b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a244b2ad_6d6ffb4d",
         "filename": "appengine/monorail/api/v3/converters.py",
         "patchSetId": 10
@@ -88,6 +112,54 @@
     },
     {
       "key": {
+        "uuid": "84001dc1_f6902366",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-12T18:03:51Z",
+      "side": 1,
+      "message": "I added a comment above to clarify.\n\nBasically I would like\nIssue(name\u003d\u0027projects/chicken/issues/1\u0027) with update_mask\u003d\u0027summary, owner, status\u0027\nto work\nand I saw no way of doing that with just the filtered_api_issue, so i put this part above the MergeMessage to make that more clear.",
+      "parentUuid": "a244b2ad_6d6ffb4d",
+      "range": {
+        "startLine": 465,
+        "startChar": 0,
+        "endLine": 465,
+        "endChar": 49
+      },
+      "revId": "0f1ccc701f4e8560734d1d518a8165eb347f7b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c10f4692_57df3589",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-12T18:03:51Z",
+      "side": 1,
+      "message": "Someone could put an OUTPUT_ONLY field in `paths` but below we\u0027re not processing any OUTPUT_ONLY fields afaik so we\u0027re effectively ignoring them.",
+      "parentUuid": "1208a892_be9487bf",
+      "range": {
+        "startLine": 465,
+        "startChar": 43,
+        "endLine": 465,
+        "endChar": 48
+      },
+      "revId": "0f1ccc701f4e8560734d1d518a8165eb347f7b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1e4d3771_462817f1",
         "filename": "appengine/monorail/api/v3/converters.py",
         "patchSetId": 10
@@ -111,6 +183,30 @@
     },
     {
       "key": {
+        "uuid": "3bd8cad2_41f14944",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-12T18:03:51Z",
+      "side": 1,
+      "message": "Thanks for the reminder\n\n\u0027\u0027 vs None is how the business layer differentiates whether something should be unchanged or something should be emptied so this should be set to \u0027\u0027 here and we should throw an error in AssertIssueChangeValid\nlike I did for `summary`\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2350642\n\nI will send a followup CL",
+      "parentUuid": "1e4d3771_462817f1",
+      "range": {
+        "startLine": 469,
+        "startChar": 25,
+        "endLine": 469,
+        "endChar": 27
+      },
+      "revId": "0f1ccc701f4e8560734d1d518a8165eb347f7b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e1b06b3_aeb93a48",
         "filename": "appengine/monorail/api/v3/converters.py",
         "patchSetId": 10
@@ -131,6 +227,30 @@
       "revId": "0f1ccc701f4e8560734d1d518a8165eb347f7b8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b805bf81_30f5f1ca",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-12T18:03:51Z",
+      "side": 1,
+      "message": "Was originally going to do that in issues_servicer.ModifyIssues, but added that check to this method since it seems more like a IssueDelta scoped requirement rather than a ModifyIssues scoped requirement.",
+      "parentUuid": "2e1b06b3_aeb93a48",
+      "range": {
+        "startLine": 485,
+        "startChar": 0,
+        "endLine": 485,
+        "endChar": 41
+      },
+      "revId": "0f1ccc701f4e8560734d1d518a8165eb347f7b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
