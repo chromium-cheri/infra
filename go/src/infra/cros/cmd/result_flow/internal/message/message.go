@@ -150,3 +150,10 @@ func extractBuildID(msg *pubsubpb.ReceivedMessage) (int64, error) {
 	}
 	return bID, nil
 }
+
+// ShouldPollForCompletion returns true if the message contains the attribute
+// "should_poll_for_completion".
+func ShouldPollForCompletion(msg *pubsubpb.ReceivedMessage) bool {
+	_, ok := msg.Message.Attributes[ShouldPollForCompletionKey]
+	return ok
+}

@@ -108,9 +108,7 @@ func TestMessage(t *testing.T) {
 			m := message.ExtractBuildIDMap(ctx, msgs)
 			So(m, ShouldContainKey, c.out.buildID)
 			So(m[c.out.buildID].Message.Attributes[message.ParentUIDKey], ShouldEqual, c.out.parentUID)
-			if c.out.shouldPollForCompletion {
-				So(m[c.out.buildID].Message.Attributes, ShouldContainKey, message.ShouldPollForCompletionKey)
-			}
+			So(message.ShouldPollForCompletion(m[c.out.buildID]), ShouldEqual, c.out.shouldPollForCompletion)
 		})
 	}
 }
