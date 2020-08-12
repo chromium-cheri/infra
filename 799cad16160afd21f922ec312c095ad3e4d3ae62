@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "cc2d210c_4fe237d2",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-12T22:15:31Z",
+      "side": 1,
+      "message": "Where? didnt find it. It will be useful for all list filter by state.",
+      "parentUuid": "74f7477f_d17d196f",
+      "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e193038c_14213ba4",
         "filename": "go/src/infra/cmd/shivas/ufs/cmds/configuration/add_vlan.go",
         "patchSetId": 1
@@ -69,6 +87,24 @@
       "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ff24198_cebbd385",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/configuration/add_vlan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-12T22:15:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9b55c3e4_14d004b2",
+      "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -107,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "648979a2_0c1318b8",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/configuration/update_vlan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-12T22:15:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "356b2169_08ceb887",
+      "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2b0d5d9_1096efa7",
         "filename": "go/src/infra/cmd/shivas/ufs/cmds/configuration/update_vlan.go",
         "patchSetId": 1
@@ -142,6 +196,24 @@
     },
     {
       "key": {
+        "uuid": "c1c2a320_c6971cd5",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/configuration/update_vlan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-12T22:15:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ae1d95d2_e5ca69d0",
+      "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5cb1724_b8e5bb3e",
         "filename": "go/src/infra/unifiedfleet/app/controller/vlan.go",
         "patchSetId": 1
@@ -153,6 +225,24 @@
       "writtenOn": "2020-08-12T21:05:21Z",
       "side": 1,
       "message": "the check needs to be oldVlan.State !\u003d s.String().\n\nI have made similar mistake for machinelse and vm. We need to check if user is trying to assign new state else do nothing.",
+      "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aef59efa_68ea38f4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vlan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-12T22:15:31Z",
+      "side": 1,
+      "message": "This is needed though.",
+      "parentUuid": "c5cb1724_b8e5bb3e",
       "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -188,6 +278,24 @@
       "side": 1,
       "message": "my understanding is if user doesn\u0027t pass any s specifically, we ignore state changes in the vlan as it\u0027s an output-only field.\n\nSo\n\u003e if s is specified, vlan.state will be set as s.\n\u003e if s is not specified, old vlan\u0027s state will be used.",
       "parentUuid": "449f8f8e_0d5cb121",
+      "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22d696ec_c65bb6d3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vlan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-12T22:15:31Z",
+      "side": 1,
+      "message": "Referred to nic.go/drac.go.\n\n\t\t// Get old/existing nic\n\t\toldNic, err :\u003d registration.GetNic(ctx, nic.GetName())\n\t\tif err !\u003d nil {\n\t\t\treturn errors.Annotate(err, \"UpdateNic - get nic %s failed\", nic.GetName()).Err()\n\t\t}\n\t\t// Copy the machine/rack/lab to nic OUTPUT only fields from already existing nic\n\t\tnic.Machine \u003d oldNic.GetMachine()\n\t\tnic.Rack \u003d oldNic.GetRack()\n\t\tnic.Lab \u003d oldNic.GetLab()\n\nWhen we get oldnic we just copy copy the output_only fields.\nYour approach is fine. Instead of splitting vlan.CapacityIp \u003d oldVlan.GetCapacityIp() and vlan.State \u003d oldVlan.GetState() at 2 different places, we can just follow the nic.go/drac.go pattern.\n\nI need to do the same for machinelse/vm update func. I have missed it.",
+      "parentUuid": "6dfd4b7f_4777ffa1",
       "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
