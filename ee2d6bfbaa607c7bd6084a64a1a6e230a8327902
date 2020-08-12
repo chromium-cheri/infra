@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0a590ad8_6c1bfab4",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-12T21:32:57Z",
+      "side": 1,
+      "message": "Great point.",
+      "parentUuid": "228b6514_01ef504d",
+      "range": {
+        "startLine": 466,
+        "startChar": 40,
+        "endLine": 466,
+        "endChar": 41
+      },
+      "revId": "ee2d6bfbaa607c7bd6084a64a1a6e230a8327902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7e5438a_3f3e125e",
         "filename": "appengine/monorail/api/v3/converters.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "ee2d6bfbaa607c7bd6084a64a1a6e230a8327902",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e760454f_86302f87",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-12T21:32:57Z",
+      "side": 1,
+      "message": "Also great point.\n\nAdded a test to verify the bug is fixed.",
+      "parentUuid": "c7e5438a_3f3e125e",
+      "range": {
+        "startLine": 493,
+        "startChar": 45,
+        "endLine": 493,
+        "endChar": 62
+      },
+      "revId": "ee2d6bfbaa607c7bd6084a64a1a6e230a8327902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
