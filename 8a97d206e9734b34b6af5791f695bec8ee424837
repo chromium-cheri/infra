@@ -84,6 +84,40 @@
       "revId": "8a97d206e9734b34b6af5791f695bec8ee424837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f67a3c9_f1f32417",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/vlan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-12T21:03:54Z",
+      "side": 1,
+      "message": "tags?",
+      "revId": "8a97d206e9734b34b6af5791f695bec8ee424837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebea5a85_49522327",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/vlan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-12T21:03:54Z",
+      "side": 1,
+      "message": "tags",
+      "revId": "8a97d206e9734b34b6af5791f695bec8ee424837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
