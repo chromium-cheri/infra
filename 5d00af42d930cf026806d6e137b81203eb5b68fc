@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c9d4d1bf_2dc935da",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T08:26:24Z",
+      "side": 1,
+      "message": "if not, vm.state should be set to oldVM.State right? in case vm.state is empty.",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 67
+      },
+      "revId": "5d00af42d930cf026806d6e137b81203eb5b68fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "13c09eda_e8be59ba",
         "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
         "patchSetId": 3
