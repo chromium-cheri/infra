@@ -34,10 +34,15 @@ func NewPrpcClient(ctx context.Context, url string, o auth.Options) (*prpc.Clien
 	return &prpc.Client{
 		C:    hc,
 		Host: url,
-		Options: &prpc.Options{
-			UserAgent: "SkylabSwarmingWorker/1.0.0",
-		},
+		Options: NewPrpcOptions(),
 	}, nil
+}
+
+// NewPrpcOptions created prpc options.
+func NewPrpcOptions() *prpc.Options {
+	return &prpc.Options{
+		UserAgent: "SkylabSwarmingWorker/1.0.0",
+	}
 }
 
 // httpClient returns an HTTP client with authentication set up.

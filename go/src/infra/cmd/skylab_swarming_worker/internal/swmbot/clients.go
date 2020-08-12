@@ -14,6 +14,7 @@ import (
 	invV2 "infra/appengine/cros/lab_inventory/api/v1"
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/cmd/skylab_swarming_worker/internal/admin"
+	"infra/libs/cros/dut_state"
 )
 
 // WithTaskAccount returns a context using the Swarming task service
@@ -63,6 +64,22 @@ func InventoryV2Client(ctx context.Context, b *Info) (invV2.InventoryClient, err
 	c := invV2.NewInventoryPRPCClient(pc)
 	if err != nil {
 		return nil, errors.Annotate(err, "create inventory V2 client").Err()
+	}
+	return c, nil
+}
+
+// DutStateClient returns a client to read and update DUT state in UFS.
+func DutStateClient(ctx context.Context, b *Info) (dut_state.DUTStateClient, error) {
+	o := auth.Options{
+		Method: auth.LUCIContextMethod,
+		Scopes: []string{
+			auth.OAuthScopeEmail,
+			"https://www.googleapis.com/auth/cloud-platform",
+		},
+	}
+	c, err := dut_state.CreateClient(ctx, o, b.UFSService, admin.NewPrpcOptions())
+	if err != nil {
+		return nil, errors.Annotate(err, "create UFS client").Err()
 	}
 	return c, nil
 }

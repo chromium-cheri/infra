@@ -8,11 +8,13 @@ package botinfo
 
 import (
 	"fmt"
+	"log"
 	"io/ioutil"
 	"path/filepath"
 
 	"go.chromium.org/luci/common/errors"
-
+	
+	"infra/cmd/skylab_swarming_worker/internal/swmbot/clients"
 	"infra/cmd/skylab_swarming_worker/internal/swmbot"
 )
 
@@ -47,6 +49,13 @@ func (s *Store) Close() error {
 	}
 	if err := ioutil.WriteFile(botinfoFilePath(s.bot, s.dutName), data, 0666); err != nil {
 		return errors.Annotate(err, "close botinfo").Err()
+	}
+	// push state to UFS
+	c, err := clients.DutStateClient(ctx, s.bot)
+	if err != nil {
+		log.Printf("Fail to create DUTStateClient: %s", err)
+	} else {
+		c.UpdateState(ctx, s.dutName, s.LocalState.HostState)
 	}
 	s.bot = nil
 	return nil
