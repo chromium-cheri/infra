@@ -1278,7 +1278,7 @@ class FeaturesService(object):
                  owner_id in hotlist.owner_ids])
 
     for project_id in project_ids:
-      self.config_service.InvalidateMemcacheForEntireProject(project_id)
+      self.config_service.InvalidateSecondLayerCacheForProject(project_id)
 
   def ExpungeHotlists(
       self, cnxn, hotlist_ids, star_svc, user_svc, chart_svc, commit=True):
@@ -1320,7 +1320,7 @@ class FeaturesService(object):
       hotlist_project_ids.update(self.GetProjectIDsFromHotlist(
           cnxn, hotlist_id))
     for project_id in hotlist_project_ids:
-      self.config_service.InvalidateMemcacheForEntireProject(project_id)
+      self.config_service.InvalidateSecondLayerCacheForProject(project_id)
 
   def ExpungeUsersInHotlists(
       self, cnxn, user_ids, star_svc, user_svc, chart_svc):
