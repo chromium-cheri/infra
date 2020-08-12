@@ -701,6 +701,31 @@ shivas list platform -n 5 -json
 Fetches 5 platforms and prints the output in JSON format
 `
 
+	// UpdateVlanLongDesc long description for UpdateVlanCmd
+	UpdateVlanLongDesc string = `Update vlan configuration.
+
+only description and state are allowed to update. cidr_block is not allowed to be updated to avoid any potential huge amount dhcp/ip changes of hosts.
+
+Examples:
+
+shivas update-vlan -name vlan_name -desc test -state serving'
+Updates a vlan partially, only specified field values will be updated, with other values remaining the same.
+You can clear/empty a field value by providing a "-"`
+
+	// ListVlanLongDesc long description for ListVlanCmd
+	ListVlanLongDesc string = `List all vlans by some filters
+
+Examples:
+shivas list vlan
+Fetches all the vlans in table format
+
+shivas list vlan -n 50
+Fetches 50 vlans and prints the output in table format
+
+shivas list vlan -filter "state=serving"
+Fetches all vlans and prints the output in json format
+`
+
 	// ChromePlatformFileText description for ChromePlatform file input
 	ChromePlatformFileText string = `Path to a file containing platform configuration for browser machine specification in JSON format.
 This file must contain one platform JSON message
@@ -1062,6 +1087,11 @@ Operation will be faster as only primary keys/ids will be retrieved from the ser
 		`Filter format Egs:
 'tag=dell, 8g'
 'tag=iphone & man=Apple` + FilterCondition
+
+	// VlanFilterHelp help text for list vlan filtering
+	VlanFilterHelp string = FilterText + `You can filter vlans by state` +
+		`Filter format Egs:
+'state=serving` + FilterCondition
 
 	// StateHelp help text for filter '-state'
 	StateHelp string = "the state to assign this entity to. Valid state strings: [" + strings.Join(ufsUtil.ValidStateStr(), ", ") + "]"
