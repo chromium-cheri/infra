@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "169f1db5_53e82604",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T08:28:33Z",
+      "side": 1,
+      "message": "seems it\u0027s ok as state won\u0027t be set in the mask if s is not set.",
+      "parentUuid": "c9d4d1bf_2dc935da",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 67
+      },
+      "revId": "5d00af42d930cf026806d6e137b81203eb5b68fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "13c09eda_e8be59ba",
         "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
         "patchSetId": 3
