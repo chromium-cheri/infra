@@ -196,6 +196,12 @@ func UpdateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, machine
 		if err != nil {
 			return errors.Annotate(err, "Failed to get old MachineLSE").Err()
 		}
+		// Copy the rack/state/lab/manufacturer/machines to machinelse OUTPUT only fields from already existing machinelse
+		machinelse.Rack = oldMachinelse.GetRack()
+		machinelse.Lab = oldMachinelse.GetLab()
+		machinelse.Machines = oldMachinelse.GetMachines()
+		machinelse.Manufacturer = oldMachinelse.GetManufacturer()
+		machinelse.State = s.String()
 
 		// Do not let updating from browser to os or vice versa change for MachineLSE.
 		if oldMachinelse.GetChromeBrowserMachineLse() != nil && machinelse.GetChromeosMachineLse() != nil {
@@ -204,10 +210,6 @@ func UpdateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, machine
 		if oldMachinelse.GetChromeosMachineLse() != nil && machinelse.GetChromeBrowserMachineLse() != nil {
 			return status.Error(codes.InvalidArgument, "UpdateMachine - cannot update an os host to browser host. Please delete the os host and create a new browser host")
 		}
-
-		// overwrite the OUTPUT_ONLY fields
-		// This is output only field. Assign already existing values.
-		machinelse.Machines = oldMachinelse.GetMachines()
 
 		// check if user is trying to associate this host with a different browser machine.
 		if len(machineNames) > 0 && machineNames[0] != "" && len(oldMachinelse.GetMachines()) > 0 && machineNames[0] != oldMachinelse.GetMachines()[0] {
@@ -223,7 +225,7 @@ func UpdateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, machine
 		}
 
 		// check if user provided a new state for the host
-		if s != ufspb.State_STATE_UNSPECIFIED && machinelse.State != s.String() {
+		if s != ufspb.State_STATE_UNSPECIFIED && oldMachinelse.State != s.String() {
 			machinelse.State = s.String()
 			if err := hc.stUdt.updateStateHelper(ctx, s); err != nil {
 				return errors.Annotate(err, "Fail to update state to host %s", machinelse.GetName()).Err()
@@ -1031,6 +1033,7 @@ func validateDeleteMachineLSE(ctx context.Context, id string) error {
 func setOutputField(ctx context.Context, machine *ufspb.Machine, lse *ufspb.MachineLSE) error {
 	lse.Rack = machine.GetLocation().GetRack()
 	lse.Lab = machine.GetLocation().GetLab().String()
+	lse.Machines = []string{machine.GetName()}
 	for _, vm := range lse.GetChromeBrowserMachineLse().GetVms() {
 		vm.Lab = machine.GetLocation().GetLab().String()
 		vm.MachineLseId = lse.GetName()

@@ -73,6 +73,10 @@ func UpdateVM(ctx context.Context, vm *ufspb.VM, host string, s ufspb.State, mas
 		if err != nil {
 			return errors.Annotate(err, "Fail to get existing vm by %s", vm.GetName()).Err()
 		}
+		// Copy the machinelseid/state/lab to vm OUTPUT only fields from already existing vm
+		vm.MachineLseId = oldVM.GetMachineLseId()
+		vm.Lab = oldVM.GetLab()
+		vm.State = oldVM.GetState()
 
 		// Check if user provided new host to associate the vm
 		if host != "" && oldVM.MachineLseId != host {
@@ -87,7 +91,7 @@ func UpdateVM(ctx context.Context, vm *ufspb.VM, host string, s ufspb.State, mas
 		}
 
 		// check if user provided a new state for the vm
-		if s != ufspb.State_STATE_UNSPECIFIED && vm.State != s.String() {
+		if s != ufspb.State_STATE_UNSPECIFIED && oldVM.State != s.String() {
 			vm.State = s.String()
 			if err := hc.stUdt.updateStateHelper(ctx, s); err != nil {
 				return errors.Annotate(err, "Fail to update state to vm %s", vm.GetName()).Err()
