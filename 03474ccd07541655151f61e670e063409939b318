@@ -46,6 +46,30 @@
       "revId": "03474ccd07541655151f61e670e063409939b318",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "041168f7_b75fb5aa",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/package.json",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-12T16:58:57Z",
+      "side": 1,
+      "message": "My experience shows that sometimes update of one package not reflected to another which cause fail of the build. Plus this file will not be updated when you use new version - so when break happened you really do not know which version was used.",
+      "parentUuid": "12e7626f_0f1a25d9",
+      "range": {
+        "startLine": 11,
+        "startChar": 29,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "03474ccd07541655151f61e670e063409939b318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
