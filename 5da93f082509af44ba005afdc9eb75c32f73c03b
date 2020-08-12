@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2330b46a_20db8cd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-12T01:13:54Z",
+      "side": 1,
+      "message": "We allow user to set the state and filter resources by state. We want to avoid typo error while updating state as a string.",
+      "parentUuid": "8845ceff_97c6c4cb",
+      "revId": "5da93f082509af44ba005afdc9eb75c32f73c03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b729f3dd_e97d9d80",
         "filename": "go/src/infra/unifiedfleet/api/v1/proto/network.proto",
         "patchSetId": 1
