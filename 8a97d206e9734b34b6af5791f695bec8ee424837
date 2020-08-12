@@ -194,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "521c961d_f610bbd9",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/vlan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T21:16:53Z",
+      "side": 1,
+      "message": "no tags in vlan proto now. We can add it later if needed?",
+      "parentUuid": "3f67a3c9_f1f32417",
+      "revId": "8a97d206e9734b34b6af5791f695bec8ee424837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ebea5a85_49522327",
         "filename": "go/src/infra/unifiedfleet/app/model/configuration/vlan.go",
         "patchSetId": 2
@@ -205,6 +223,24 @@
       "writtenOn": "2020-08-12T21:03:54Z",
       "side": 1,
       "message": "tags",
+      "revId": "8a97d206e9734b34b6af5791f695bec8ee424837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aa13710_a5a6b8fd",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/vlan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T21:16:53Z",
+      "side": 1,
+      "message": "see above comments",
+      "parentUuid": "ebea5a85_49522327",
       "revId": "8a97d206e9734b34b6af5791f695bec8ee424837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
