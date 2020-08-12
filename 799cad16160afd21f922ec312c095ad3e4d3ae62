@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "74f7477f_d17d196f",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T21:23:29Z",
+      "side": 1,
+      "message": "All available states are in the state help text in `list vlan --help`",
+      "parentUuid": "774b304c_03ca6385",
+      "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e193038c_14213ba4",
         "filename": "go/src/infra/cmd/shivas/ufs/cmds/configuration/add_vlan.go",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-08-12T21:05:21Z",
       "side": 1,
       "message": "tags",
+      "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b55c3e4_14d004b2",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/configuration/add_vlan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T21:23:29Z",
+      "side": 1,
+      "message": "tags are not supported yet.",
+      "parentUuid": "e193038c_14213ba4",
       "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "356b2169_08ceb887",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/configuration/update_vlan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T21:23:29Z",
+      "side": 1,
+      "message": "tags are not supported yet.",
+      "parentUuid": "39a2f8fc_0b70bf1d",
+      "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2b0d5d9_1096efa7",
         "filename": "go/src/infra/cmd/shivas/ufs/cmds/configuration/update_vlan.go",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2020-08-12T21:05:21Z",
       "side": 1,
       "message": "tags update?",
+      "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae1d95d2_e5ca69d0",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/configuration/update_vlan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T21:23:29Z",
+      "side": 1,
+      "message": "tags are not supported yet.",
+      "parentUuid": "b2b0d5d9_1096efa7",
       "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -98,6 +170,24 @@
       "writtenOn": "2020-08-12T21:05:21Z",
       "side": 1,
       "message": "This will erase the supplied value when doing update with field mask.",
+      "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dfd4b7f_4777ffa1",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vlan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T21:23:29Z",
+      "side": 1,
+      "message": "my understanding is if user doesn\u0027t pass any s specifically, we ignore state changes in the vlan as it\u0027s an output-only field.\n\nSo\n\u003e if s is specified, vlan.state will be set as s.\n\u003e if s is not specified, old vlan\u0027s state will be used.",
+      "parentUuid": "449f8f8e_0d5cb121",
       "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
