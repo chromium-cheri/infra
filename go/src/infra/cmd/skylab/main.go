@@ -51,6 +51,7 @@ func getApplication() *cli.Application {
 			inventory.UpdateDut,
 			inventory.BatchUpdateDuts,
 			inventory.UpdateLabstation,
+			inventory.DutState,
 			subcommands.Section("Pool Operations"),
 			pool.EnsurePoolHealthy,
 			pool.ResizePool,
