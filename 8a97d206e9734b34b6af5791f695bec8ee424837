@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "81a44975_c89b347b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vlan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T21:15:13Z",
+      "side": 1,
+      "message": "that\u0027s it... ip is an intermediate table to capture ips\u0027 occupation. it would be ok if they\u0027re missing. It will affect the dashboard of the ip capacity for each vlan though.",
+      "parentUuid": "99a2982b_72e84566",
+      "revId": "8a97d206e9734b34b6af5791f695bec8ee424837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e84bc95_34871415",
         "filename": "go/src/infra/unifiedfleet/app/controller/vlan.go",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "1a10fb0e_907978bc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vlan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T21:15:13Z",
+      "side": 1,
+      "message": "oops, right. mark it as a todo",
+      "parentUuid": "7e84bc95_34871415",
+      "revId": "8a97d206e9734b34b6af5791f695bec8ee424837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "851ea406_58a7215c",
         "filename": "go/src/infra/unifiedfleet/app/controller/vlan.go",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2020-08-12T20:53:27Z",
       "side": 1,
       "message": "Same here. what happens on error?",
+      "revId": "8a97d206e9734b34b6af5791f695bec8ee424837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b26d58a2_b9c1f197",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vlan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T21:15:13Z",
+      "side": 1,
+      "message": "see above comments",
+      "parentUuid": "851ea406_58a7215c",
       "revId": "8a97d206e9734b34b6af5791f695bec8ee424837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
