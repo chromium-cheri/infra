@@ -51,6 +51,7 @@ from __future__ import division
 from __future__ import absolute_import
 
 import collections
+import copy
 import itertools
 import logging
 import time
@@ -1068,7 +1069,17 @@ class WorkEnv(object):
 
   def _ApplyFilterRules(self, issues, raise_filter_errors):
     # type: (Sequence[tracker_pb2.Issue], bool) -> None
-    """Applies project filter rules to the given issues as side effect."""
+    """Applies project filter rules to the given issues as side effect.
+
+    Args:
+      issues: List of issues to update in place.
+      raise_filter_errors: Whether exceptions should be thrown if filter rules
+        fail.
+
+    SIDE EFFECTS:
+      This function updates issues in place, making filter rule modifications
+      to the specified issues.
+    """
     project_ids = list(
         {issue.project_id for issue in issues})
     configs_by_id = self.services.config.GetProjectConfigs(
@@ -1806,12 +1817,21 @@ class WorkEnv(object):
         send_notifications.PrepareAndSendIssueBlockingNotification(
             issue.issue_id, hostport, delta_blocked_on_iids,
             reporter_id, send_email=send_email)
+
   def ModifyIssues(
       self, issue_id_delta_pairs, is_description, comment_content=None,
       send_email=True):
-    # type: (Tuple[int, IssueDelta], Boolean, Optional[str], Optional[bool])
-    #     -> None
-    """Modify issues by the given deltas."""
+    # type: (Sequence[Tuple[int, IssueDelta]], Boolean, Optional[str],
+    #     Optional[bool]) -> None
+    """Modify issues by the given deltas.
+
+    Args:
+      issue_id_delta_pairs: List of Tuples containing IDs and IssueDeltas, one
+        for each issue modified.
+      is_description: Whether this is a description update or not.
+      comment_content: The text for the comment this issue change will use.
+      send_email: Whether this change sends an email or not.
+    """
 
     main_issue_ids = {issue_id for issue_id, _delta in issue_id_delta_pairs}
     issues_by_id = self.GetIssuesDict(main_issue_ids, use_cache=False)
@@ -1833,10 +1853,34 @@ class WorkEnv(object):
     (_unique_deltas, issues_for_unique_deltas
     ) = tracker_helpers.GroupUniqueDeltaIssues(issue_delta_pairs)
 
-    # PHASE 3-4: Modify issues in RAM.
+    # PHASE 3: Modify issues in RAM with updated attributes.
     changes = tracker_helpers.ApplyAllIssueChanges(
         self.mc.cnxn, issue_delta_pairs, self.services)
-    # TODO(crbug.com/monorail/8111): Update *_timestamp fields.
+
+    # PHASE 4: Update modified timestamps for issues in RAM.
+    timestamp = int(time.time())
+
+    # Add modified timestamps for issues with amendments.
+    for issue in changes.issues_to_update_dict.values():
+      issue.modified_timestamp = timestamp
+
+      amendments = changes.amendments_by_iid.get(issue.issue_id, [])
+
+      for amendment in amendments:
+        if amendment.field == tracker_pb2.FieldID.OWNER:
+          issue.owner_modified_timestamp = timestamp
+
+        if amendment.field == tracker_pb2.FieldID.COMPONENTS:
+          issue.component_modified_timestamp = timestamp
+
+        if amendment.field == tracker_pb2.FieldID.STATUS:
+          issue.status_modified_timestamp = timestamp
+
+    # Apply modified timestamps for issues with no comments.
+    # changes.issues_to_update_dict only contains issues with field changes.
+    for issue_id in main_issue_ids:
+      issue = issues_by_id[issue_id]
+      issue.modified_timestamp = timestamp
 
     # PHASE 5: Apply filter rules.
     self._ApplyFilterRules(
@@ -1875,6 +1919,7 @@ class WorkEnv(object):
             commit=False)
 
       # Create new issue comment for impacted issue changes.
+      # ie: when an issue is marked as blockedOn another or similar.
       imp_amendments = changes.imp_amendments_by_iid.get(iid)
       if imp_amendments:
         impacted_comments_by_iid[iid] = self.services.issue.CreateIssueComment(
@@ -1941,11 +1986,14 @@ class WorkEnv(object):
     # comment_content added to the issue that should trigger
     # notifications.
     if comment_pb:
-        old_owner_id = changes.old_owners_by_iid.get(issue.issue_id)
-        send_notifications.PrepareAndSendIssueChangeNotification(
-            issue.issue_id, hostport, self.mc.auth.user_id,
-            old_owner_id=old_owner_id, comment_id=comment_pb.id,
-            send_email=send_email)
+      old_owner_id = changes.old_owners_by_iid.get(issue.issue_id)
+      send_notifications.PrepareAndSendIssueChangeNotification(
+          issue.issue_id,
+          hostport,
+          self.mc.auth.user_id,
+          old_owner_id=old_owner_id,
+          comment_id=comment_pb.id,
+          send_email=send_email)
 
   def _ModifyIssuesBulkNotifyForDelta(
       self, issues, changes, hostport, send_email, comment_content=None):
@@ -1959,8 +2007,8 @@ class WorkEnv(object):
     ]
     amendments = []
     for iid in iids:
-        ams = changes.amendments_by_iid.get(iid, [])
-        amendments.extend(ams)
+      ams = changes.amendments_by_iid.get(iid, [])
+      amendments.extend(ams)
     # Calling SendBulkChangeNotification does not require the comment_pb
     # objects only the amendments. Checking for existence of amendments
     # and comment_content is equivalent to checking for existence of new

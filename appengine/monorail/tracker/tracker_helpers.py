@@ -1280,7 +1280,6 @@ def ApplyAllIssueChanges(cnxn, issue_delta_pairs, services):
     Returns:
       An _IssueChangesTuple named tuple.
   """
-
   impacted_tracker = _IssueChangeImpactedIssues()
   project_ids = {issue.project_id for issue, _delta in issue_delta_pairs}
   configs_by_pid = services.config.GetProjectConfigs(cnxn, list(project_ids))
