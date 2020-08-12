@@ -22,6 +22,23 @@
       "revId": "0525e6076312184f62e10864502143703058a5f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8b61efb_6867b1e5",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-12T21:34:28Z",
+      "side": 1,
+      "message": "Found a bad bug here and below that my prior tests missed 😞",
+      "revId": "0525e6076312184f62e10864502143703058a5f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
