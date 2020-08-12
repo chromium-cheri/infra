@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c3336e8_f3c1a1ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T06:49:53Z",
+      "side": 1,
+      "message": "by looking at the codes, it should fail the case that there\u0027re already board+model-based cros version as the typo in #235 of filebuilder.go. Could you verify?",
+      "revId": "5359d02367ad0d9765dbf8e95092d556d302ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c289d2b6_09879994",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T06:49:53Z",
+      "side": 1,
+      "message": "with ?",
+      "range": {
+        "startLine": 21,
+        "startChar": 44,
+        "endLine": 21,
+        "endChar": 57
+      },
+      "revId": "5359d02367ad0d9765dbf8e95092d556d302ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac887452_a57fda0a",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T06:49:53Z",
+      "side": 1,
+      "message": "by looking at the codes, you pick the best cros version twice: in 1) finding firmware \u0026 2) mapping cros+firmware together. They should be merged.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 76
+      },
+      "revId": "5359d02367ad0d9765dbf8e95092d556d302ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fc316f1_404db5f5",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T06:49:53Z",
+      "side": 1,
+      "message": "should pass in a firmwareVersionGetter directly, gsc \u0026 outdir is only for constructiong the firmwareVersionGetter.\n\nif utilizing gslibClient is for unittest, use the abstraction of firmwareVersionGetter for unittest is good enough.",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "5359d02367ad0d9765dbf8e95092d556d302ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f256bce5_732f9f70",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T06:49:53Z",
+      "side": 1,
+      "message": "this needs to be a map, as you\u0027re doing loop below.",
+      "range": {
+        "startLine": 98,
+        "startChar": 41,
+        "endLine": 98,
+        "endChar": 68
+      },
+      "revId": "5359d02367ad0d9765dbf8e95092d556d302ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7730c111_7ec80009",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T06:49:53Z",
+      "side": 1,
+      "message": "it can be an array, map is not needed.",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 11
+      },
+      "revId": "5359d02367ad0d9765dbf8e95092d556d302ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "091f130a_99792754",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T06:49:53Z",
+      "side": 1,
+      "message": "you can form the newSV directly here, as you already know the firmware \u0026 cros version for the model+board. No need to have an additional function updateStableVersions to match them again.",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 32
+      },
+      "revId": "5359d02367ad0d9765dbf8e95092d556d302ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b83950e2_f40517f6",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T06:49:53Z",
+      "side": 1,
+      "message": "model?",
+      "range": {
+        "startLine": 235,
+        "startChar": 27,
+        "endLine": 235,
+        "endChar": 37
+      },
+      "revId": "5359d02367ad0d9765dbf8e95092d556d302ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "327232d5_3b87c14a",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T06:49:53Z",
+      "side": 1,
+      "message": "does this mean if newVersionValid\u003dfalse, but oldVersionValid\u003dtrue, still return newVersion?",
+      "range": {
+        "startLine": 253,
+        "startChar": 1,
+        "endLine": 255,
+        "endChar": 2
+      },
+      "revId": "5359d02367ad0d9765dbf8e95092d556d302ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16b204b8_1d427781",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T06:49:53Z",
+      "side": 1,
+      "message": "this should be deduplicated? based on the codes here if a board has 10 models with the same version, the metadata.json will be downloaded for 10 times.",
+      "range": {
+        "startLine": 262,
+        "startChar": 1,
+        "endLine": 262,
+        "endChar": 17
+      },
+      "revId": "5359d02367ad0d9765dbf8e95092d556d302ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83f6ca7c_6610dadb",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/update-with-omaha.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-12T06:49:53Z",
+      "side": 1,
+      "message": "as there\u0027s already c.dryrun, why this is needed?",
+      "range": {
+        "startLine": 126,
+        "startChar": 16,
+        "endLine": 126,
+        "endChar": 25
+      },
+      "revId": "5359d02367ad0d9765dbf8e95092d556d302ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
