@@ -70,6 +70,30 @@
       "revId": "03474ccd07541655151f61e670e063409939b318",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47a69ddb_3bf9569b",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/package.json",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-08-12T18:37:38Z",
+      "side": 1,
+      "message": "Ack. Yeah I think I agree with Otabek. I think version updates should be planned and manual instead of automatic. I\u0027ll change the package.json in another CL later. Thanks.",
+      "parentUuid": "041168f7_b75fb5aa",
+      "range": {
+        "startLine": 11,
+        "startChar": 29,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "03474ccd07541655151f61e670e063409939b318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
