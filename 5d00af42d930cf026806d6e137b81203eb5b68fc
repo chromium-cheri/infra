@@ -63,6 +63,24 @@
       "revId": "5d00af42d930cf026806d6e137b81203eb5b68fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e861ec8_70a6604f",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-12T17:05:05Z",
+      "side": 1,
+      "message": "Will add in the next CL for vm and host together.Will store osversion index as [windows,linux,chrome,mac,android] by processing the actual osversion value.",
+      "parentUuid": "13c09eda_e8be59ba",
+      "revId": "5d00af42d930cf026806d6e137b81203eb5b68fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
