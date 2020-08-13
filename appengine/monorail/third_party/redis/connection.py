@@ -9,6 +9,8 @@ import socket
 import threading
 import warnings
 
+import logging
+
 from redis._compat import (
     xrange, imap, unicode, long, nativestr, basestring, iteritems, LifoQueue,
     Empty, Full, urlparse, parse_qs, recv, recv_into, unquote, BlockingIOError,
@@ -310,18 +312,22 @@ class PythonParser(BaseParser):
 
   def on_connect(self, connection):
     "Called when the socket connects"
+    logging.debug("Starting Redis connect")
     self._sock = connection._sock
     self._buffer = SocketBuffer(
         self._sock, self.socket_read_size, connection.socket_timeout)
     self.encoder = connection.encoder
+    logging.debug("Finished Redis Connect")
 
   def on_disconnect(self):
     "Called when the socket disconnects"
+    logging.debug("Starting on_disconnect")
     self._sock = None
     if self._buffer is not None:
       self._buffer.close()
       self._buffer = None
     self.encoder = None
+    logging.debug("Finishing  on_disconnect")
 
   def can_read(self, timeout):
     return self._buffer and self._buffer.can_read(timeout)
@@ -555,6 +561,7 @@ class Connection(object):
 
   def __del__(self):
     try:
+      logging.debug("disconnect from del")
       self.disconnect()
     except Exception:
       pass
@@ -581,6 +588,7 @@ class Connection(object):
       self.on_connect()
     except RedisError:
       # clean up after any error in on_connect
+      logging.debug("Disconnect on failed connect")
       self.disconnect()
       raise
 
@@ -680,6 +688,7 @@ class Connection(object):
 
   def disconnect(self):
     "Disconnects from the Redis server"
+    logging.debug("Disconnected")
     self._parser.on_disconnect()
     if self._sock is None:
       return
@@ -699,6 +708,7 @@ class Connection(object):
         if nativestr(self.read_response()) != 'PONG':
           raise ConnectionError('Bad response from PING health check')
       except (ConnectionError, TimeoutError):
+        logging.debug("Disconnecting on failed health check")
         self.disconnect()
         self.send_command('PING', check_health=False)
         if nativestr(self.read_response()) != 'PONG':
@@ -717,9 +727,11 @@ class Connection(object):
       for item in command:
         sendall(self._sock, item)
     except socket.timeout:
+      logging.debug("Disconnecting on timedout socket: send")
       self.disconnect()
-      raise TimeoutError("Timeout writing to socket")
+      raise TimeoutError("Timeout writing to socket: send")
     except socket.error as e:
+      logging.debug("Disconnecting on sock failure: send")
       self.disconnect()
       if len(e.args) == 1:
         errno, errmsg = 'UNKNOWN', e.args[0]
@@ -729,6 +741,7 @@ class Connection(object):
       raise ConnectionError(
           "Error %s while writing to socket. %s." % (errno, errmsg))
     except BaseException:
+      logging.debug("Disconnecting on base exception send")
       self.disconnect()
       raise
 
@@ -750,14 +763,17 @@ class Connection(object):
     try:
       response = self._parser.read_response()
     except socket.timeout:
+      logging.debug("Disconnected on timedout socket read")
       self.disconnect()
       raise TimeoutError("Timeout reading from %s:%s" % (self.host, self.port))
     except socket.error as e:
+      logging.debug("Disconnected on socket error read")
       self.disconnect()
       raise ConnectionError(
           "Error while reading from %s:%s : %s" %
           (self.host, self.port, e.args))
     except BaseException:
+      logging.debug("Disconnected on socket error from base: read")
       self.disconnect()
       raise
 
@@ -1231,6 +1247,7 @@ class ConnectionPool(object):
         if connection.can_read():
           raise ConnectionError('Connection has data')
       except ConnectionError:
+        logging.debug("Disconnect on connection error")
         connection.disconnect()
         connection.connect()
         if connection.can_read():
@@ -1270,8 +1287,10 @@ class ConnectionPool(object):
         pass
 
       if self.owns_connection(connection):
+        logging.debug("Releasing Appended connection to _available_connections")
         self._available_connections.append(connection)
       else:
+        logging.debug("Disconnected since connection is not owned")
         # pool doesn't own this connection. do not add it back
         # to the pool and decrement the count so that another
         # connection can take its place if needed
@@ -1290,6 +1309,7 @@ class ConnectionPool(object):
         current in use, potentially by other threads. Otherwise only disconnect
         connections that are idle in the pool.
         """
+    logging.debug("connection pool disconnecting")
     self._checkpid()
     with self._lock:
       if inuse_connections:
@@ -1422,12 +1442,14 @@ class BlockingConnectionPool(ConnectionPool):
         if connection.can_read():
           raise ConnectionError('Connection has data')
       except ConnectionError:
+        logging.debug("Disconnecting on connection failure")
         connection.disconnect()
         connection.connect()
         if connection.can_read():
           raise ConnectionError('Connection not ready')
     except BaseException:
       # release the connection back to the pool so that we don't leak it
+      logging.debug("Releasing from a base exception on connection")
       self.release(connection)
       raise
 
@@ -1442,6 +1464,7 @@ class BlockingConnectionPool(ConnectionPool):
       # to the pool. instead add a None value which is a placeholder
       # that will cause the pool to recreate the connection if
       # its needed.
+      logging.debug("disconnection from release and connection is not owned")
       connection.disconnect()
       self.pool.put_nowait(None)
       return
@@ -1456,6 +1479,7 @@ class BlockingConnectionPool(ConnectionPool):
 
   def disconnect(self):
     "Disconnects all connections in the pool."
+    logging.debug("Disconnect function call")
     self._checkpid()
     for connection in self._connections:
       connection.disconnect()

@@ -81,6 +81,7 @@ ifdef(`STAGING', `
 - warmup
 ')
 
+
 libraries:
 - name: endpoints
   version: 1.0
@@ -95,8 +96,8 @@ includes:
 - gae_ts_mon
 
 env_variables:
+  GAE_USE_SOCKETS_HTTPLIB: ''
   VERSION_ID: '_VERSION'
-  GAE_USE_SOCKETS_HTTPLIB : ''
 
 vpc_access_connector:
 ifdef(`DEV',`

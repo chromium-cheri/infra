@@ -23,6 +23,7 @@ from google.appengine.api import memcache
 import settings
 from framework import exceptions
 from framework import framework_constants
+from framework import redis_utils
 from framework import sql
 from proto import tracker_pb2
 from services import caches
@@ -78,21 +79,25 @@ DATE_ACTION_ENUM = ['no_action', 'ping_owner_only', 'ping_participants']
 # to avoid huge DB results or exceeding the memcache size limit.
 LABEL_ROW_SHARDS = 10
 
-
 class LabelRowTwoLevelCache(caches.AbstractTwoLevelCache):
-  """Class to manage RAM and memcache for label rows.
+  """Class to manage RAM and second-layer cache for label rows.
 
   Label rows exist for every label used in a project, even those labels
   that were added to issues in an ad hoc way without being defined in the
   config ahead of time.
 
   The set of all labels in a project can be very large, so we shard them
-  into 10 parts so that each part can be cached in memcache with < 1MB.
+  into 10 parts so that each part can be cached in 2LC service with < 1MB.
   """
 
-  def __init__(self, cache_manager, config_service):
+  def __init__(self, cache_manager, config_service, redis_client):
     super(LabelRowTwoLevelCache, self).__init__(
-        cache_manager, 'project', 'label_rows:', None)
+        cache_manager,
+        'project',
+        'label_rows:',
+        None,
+        use_redis=True,
+        redis_client=redis_client)
     self.config_service = config_service
 
   def _MakeCache(self, cache_manager, kind, max_size=None):
@@ -111,7 +116,7 @@ class LabelRowTwoLevelCache(caches.AbstractTwoLevelCache):
     return result_dict
 
   def FetchItems(self, cnxn, keys):
-    """On RAM and memcache miss, hit the database."""
+    """On RAM and second-layer cache miss, hit the database."""
     # Make sure that every requested project is represented in the result
     label_rows_dict = {}
     for key in keys:
@@ -131,17 +136,25 @@ class LabelRowTwoLevelCache(caches.AbstractTwoLevelCache):
     return label_rows_dict
 
   def InvalidateKeys(self, cnxn, project_ids):
-    """Drop the given keys from both RAM and memcache."""
+    """Drop the given keys from both RAM and second-layer cache."""
     self.cache.InvalidateKeys(cnxn, project_ids)
-    memcache.delete_multi(
-        [
-            self._KeyToStr((project_id, shard_id))
-            for project_id in project_ids
-            for shard_id in range(0, LABEL_ROW_SHARDS)
-        ],
-        seconds=5,
-        key_prefix=self.prefix,
-        namespace=settings.memcache_namespace)
+    if self.use_redis:
+      redis_keys = [
+          self._KeyToStr((project_ids, shard_id))
+          for project_id in project_ids
+          for shard_id in range(0, LABEL_ROW_SHARDS)
+      ]
+      self._DeleteFromRedis(redis_keys)
+    else:
+      memcache.delete_multi(
+          [
+              self._KeyToStr((project_id, shard_id))
+              for project_id in project_ids
+              for shard_id in range(0, LABEL_ROW_SHARDS)
+          ],
+          seconds=5,
+          key_prefix=self.prefix,
+          namespace=settings.memcache_namespace)
 
   def InvalidateAllKeys(self, cnxn, project_ids):
     """Drop the given keys from memcache and invalidate all keys in RAM.
@@ -150,33 +163,47 @@ class LabelRowTwoLevelCache(caches.AbstractTwoLevelCache):
     invalidating a large group of keys all at once. Only use when necessary.
     """
     self.cache.InvalidateAll(cnxn)
-    memcache.delete_multi(
-        [
-            self._KeyToStr((project_id, shard_id))
-            for project_id in project_ids
-            for shard_id in range(0, LABEL_ROW_SHARDS)
-        ],
-        seconds=5,
-        key_prefix=self.prefix,
-        namespace=settings.memcache_namespace)
+    if self.use_redis:
+      redis_keys = [
+          self._KeyToStr((project_id, shard_id))
+          for project_id in project_ids
+          for shard_id in range(0, LABEL_ROW_SHARDS)
+      ]
+      self._DeleteFromRedis(redis_keys)
+
+    else:
+      memcache.delete_multi(
+          [
+              self._KeyToStr((project_id, shard_id))
+              for project_id in project_ids
+              for shard_id in range(0, LABEL_ROW_SHARDS)
+          ],
+          seconds=5,
+          key_prefix=self.prefix,
+          namespace=settings.memcache_namespace)
 
   def _KeyToStr(self, key):
-    """Convert our tuple IDs to strings for use as memcache keys."""
+    """Convert our tuple IDs to strings for use as second-layer cache keys."""
     project_id, shard_id = key
     return '%d-%d' % (project_id, shard_id)
 
   def _StrToKey(self, key_str):
-    """Convert memcache keys back to the tuples that we use as IDs."""
+    """Convert second-layer cache keys back to the tuples that we use as IDs."""
     project_id_str, shard_id_str = key_str.split('-')
     return int(project_id_str), int(shard_id_str)
 
 
 class StatusRowTwoLevelCache(caches.AbstractTwoLevelCache):
-  """Class to manage RAM and memcache for status rows."""
+  """Class to manage RAM and second-layer cache for status rows."""
 
-  def __init__(self, cache_manager, config_service):
+  def __init__(self, cache_manager, config_service, redis_client):
     super(StatusRowTwoLevelCache, self).__init__(
-        cache_manager, 'project', 'status_rows:', None)
+        cache_manager,
+        'project',
+        'status_rows:',
+        None,
+        use_redis=True,
+        redis_client=redis_client)
     self.config_service = config_service
 
   def _DeserializeStatusRows(self, def_rows):
@@ -204,15 +231,20 @@ class StatusRowTwoLevelCache(caches.AbstractTwoLevelCache):
 
 
 class FieldRowTwoLevelCache(caches.AbstractTwoLevelCache):
-  """Class to manage RAM and memcache for field rows.
+  """Class to manage RAM and second_layer cache for field rows.
 
   Field rows exist for every field used in a project, since they cannot be
   created through ad-hoc means.
   """
 
-  def __init__(self, cache_manager, config_service):
+  def __init__(self, cache_manager, config_service, redis_client):
     super(FieldRowTwoLevelCache, self).__init__(
-        cache_manager, 'project', 'field_rows:', None)
+        cache_manager,
+        'project',
+        'field_rows:',
+        None,
+        use_redis=True,
+        redis_client=redis_client)
     self.config_service = config_service
 
   def _DeserializeFieldRows(self, field_def_rows):
@@ -230,7 +262,7 @@ class FieldRowTwoLevelCache(caches.AbstractTwoLevelCache):
     return result_dict
 
   def FetchItems(self, cnxn, keys):
-    """On RAM and memcache miss, hit the database."""
+    """On RAM and second-layer cache miss, hit the database."""
     field_def_rows = self.config_service.fielddef_tbl.Select(
         cnxn, cols=FIELDDEF_COLS, project_id=keys,
         order_by=[('rank DESC', []), ('field_name DESC', [])])
@@ -244,11 +276,16 @@ class FieldRowTwoLevelCache(caches.AbstractTwoLevelCache):
 
 
 class ConfigTwoLevelCache(caches.AbstractTwoLevelCache):
-  """Class to manage RAM and memcache for IssueProjectConfig PBs."""
+  """Class to manage RAM and second-layer cache for IssueProjectConfig PBs."""
 
-  def __init__(self, cache_manager, config_service):
+  def __init__(self, cache_manager, config_service, redis_client):
     super(ConfigTwoLevelCache, self).__init__(
-        cache_manager, 'project', 'config:', tracker_pb2.ProjectIssueConfig)
+        cache_manager,
+        'project',
+        'config:',
+        tracker_pb2.ProjectIssueConfig,
+        use_redis=True,
+        redis_client=redis_client)
     self.config_service = config_service
 
   def _UnpackProjectIssueConfig(self, config_row):
@@ -394,7 +431,7 @@ class ConfigTwoLevelCache(caches.AbstractTwoLevelCache):
     return result_dict
 
   def _FetchConfigs(self, cnxn, project_ids):
-    """On RAM and memcache miss, hit the database."""
+    """On RAM and second-layer cache miss, hit the database."""
     config_rows = self.config_service.projectissueconfig_tbl.Select(
         cnxn, cols=PROJECTISSUECONFIG_COLS, project_id=project_ids)
     statusdef_rows = self.config_service.statusdef_tbl.Select(
@@ -447,7 +484,7 @@ class ConfigTwoLevelCache(caches.AbstractTwoLevelCache):
     return retrieved_dict
 
   def FetchItems(self, cnxn, keys):
-    """On RAM and memcache miss, hit the database."""
+    """On RAM and second-layer cache miss, hit the database."""
     retrieved_dict = self._FetchConfigs(cnxn, keys)
 
     # Any projects which don't have stored configs should use a default
@@ -463,7 +500,7 @@ class ConfigTwoLevelCache(caches.AbstractTwoLevelCache):
 class ConfigService(object):
   """The persistence layer for Monorail's issue tracker configuration data."""
 
-  def __init__(self, cache_manager):
+  def __init__(self, cache_manager, redis_client=None):
     """Initialize this object so that it is ready to use.
 
     Args:
@@ -485,12 +522,16 @@ class ConfigService(object):
     self.approvaldef2survey_tbl = sql.SQLTableManager(
         APPROVALDEF2SURVEY_TABLE_NAME)
 
-    self.config_2lc = ConfigTwoLevelCache(cache_manager, self)
-    self.label_row_2lc = LabelRowTwoLevelCache(cache_manager, self)
+    self.config_2lc = ConfigTwoLevelCache(
+        cache_manager, self, redis_client=redis_client)
+    self.label_row_2lc = LabelRowTwoLevelCache(
+        cache_manager, self, redis_client=redis_client)
     self.label_cache = caches.RamCache(cache_manager, 'project')
-    self.status_row_2lc = StatusRowTwoLevelCache(cache_manager, self)
+    self.status_row_2lc = StatusRowTwoLevelCache(
+        cache_manager, self, redis_client=redis_client)
     self.status_cache = caches.RamCache(cache_manager, 'project')
-    self.field_row_2lc = FieldRowTwoLevelCache(cache_manager, self)
+    self.field_row_2lc = FieldRowTwoLevelCache(
+        cache_manager, self, redis_client=redis_client)
     self.field_cache = caches.RamCache(cache_manager, 'project')
 
   ### Label lookups
@@ -1023,7 +1064,7 @@ class ConfigService(object):
 
     self.StoreConfig(cnxn, project_config)
     self.config_2lc.InvalidateKeys(cnxn, [project_id])
-    self.InvalidateMemcacheForEntireProject(project_id)
+    self.InvalidateSecondLayerCacheForProject(project_id)
     # Invalidate all issue caches in all frontends to clear out
     # sorting.art_values_cache which now has wrong sort orders.
     cache_manager = self.config_2lc.cache.cache_manager
@@ -1157,7 +1198,7 @@ class ConfigService(object):
     cnxn.Commit()
     self.config_2lc.InvalidateKeys(cnxn, [project_id])
     self.field_row_2lc.InvalidateKeys(cnxn, [project_id])
-    self.InvalidateMemcacheForEntireProject(project_id)
+    self.InvalidateSecondLayerCacheForProject(project_id)
     return field_id
 
   def _DeserializeFields(self, def_rows):
@@ -1220,7 +1261,7 @@ class ConfigService(object):
     """Mark the specified field as deleted, it will be reaped later."""
     self.fielddef_tbl.Update(cnxn, {'is_deleted': True}, id=field_ids)
     self.config_2lc.InvalidateKeys(cnxn, [project_id])
-    self.InvalidateMemcacheForEntireProject(project_id)
+    self.InvalidateSecondLayerCacheForProject(project_id)
 
   # TODO(jrobbins): GC deleted field defs after field values are gone.
 
@@ -1298,7 +1339,7 @@ class ConfigService(object):
           commit=False)
     cnxn.Commit()
     self.config_2lc.InvalidateKeys(cnxn, [project_id])
-    self.InvalidateMemcacheForEntireProject(project_id)
+    self.InvalidateSecondLayerCacheForProject(project_id)
 
   ### Component definitions
 
@@ -1370,7 +1411,7 @@ class ConfigService(object):
         commit=False)
     cnxn.Commit()
     self.config_2lc.InvalidateKeys(cnxn, [project_id])
-    self.InvalidateMemcacheForEntireProject(project_id)
+    self.InvalidateSecondLayerCacheForProject(project_id)
     return component_id
 
   def UpdateComponentDef(
@@ -1424,7 +1465,7 @@ class ConfigService(object):
         cnxn, new_values, id=component_id, commit=False)
     cnxn.Commit()
     self.config_2lc.InvalidateKeys(cnxn, [project_id])
-    self.InvalidateMemcacheForEntireProject(project_id)
+    self.InvalidateSecondLayerCacheForProject(project_id)
 
   def DeleteComponentDef(self, cnxn, project_id, component_id):
     """Delete the specified component definition."""
@@ -1433,22 +1474,38 @@ class ConfigService(object):
 
     cnxn.Commit()
     self.config_2lc.InvalidateKeys(cnxn, [project_id])
-    self.InvalidateMemcacheForEntireProject(project_id)
+    self.InvalidateSecondLayerCacheForProject(project_id)
 
-  ### Memcache management
+  ### Second-Layer Cache management
 
-  def InvalidateMemcache(self, issues, key_prefix=''):
-    """Delete the memcache entries for issues and their project-shard pairs."""
-    memcache.delete_multi(
-        [str(issue.issue_id) for issue in issues], key_prefix='issue:',
-        seconds=5, namespace=settings.memcache_namespace)
+  def InvalidateSecondLayerCache(
+      self, issues, key_prefix='', use_redis=True, redis_client=None):
+    """Delete the 2LC entries for issues and their project-shard pairs."""
+    if use_redis:
+      redis_client = redis_client or redis_utils.CreateRedisClient()
+      redis_client.delete(
+          *[
+              redis_utils.FormatRedisKey(issue.issue_id, prefix='issue:')
+              for issue in issues
+          ])
+    else:
+      memcache.delete_multi(
+          [str(issue.issue_id) for issue in issues],
+          key_prefix='issue:',
+          seconds=5,
+          namespace=settings.memcache_namespace)
     project_shards = set(
         (issue.project_id, issue.issue_id % settings.num_logical_shards)
         for issue in issues)
-    self._InvalidateMemcacheShards(project_shards, key_prefix=key_prefix)
+    self._InvalidateProjectShards(
+        project_shards,
+        key_prefix=key_prefix,
+        use_redis=use_redis,
+        redis_client=redis_client)
 
-  def _InvalidateMemcacheShards(self, project_shards, key_prefix=''):
-    """Delete the memcache entries for the given project-shard pairs.
+  def _InvalidateProjectShards(
+      self, project_shards, key_prefix='', use_redis=True, redis_client=None):
+    """Delete the second-layer cache entries for the given project-shard pairs.
 
     Deleting these rows does not delete the actual cached search results
     but it does mean that they will be considered stale and thus not used.
@@ -1463,27 +1520,52 @@ class ConfigService(object):
     shard_id_set = {sid for _pid, sid in project_shards}
     cache_entries.extend(('all;%d' % sid) for sid in shard_id_set)
 
-    memcache.delete_multi(
-        cache_entries, key_prefix=key_prefix,
-        namespace=settings.memcache_namespace)
+    if use_redis:
+      redis_client = redis_client or redis_utils.CreateRedisClient()
+      redis_client.delete(
+          *[
+              redis_utils.FormatRedisKey(cache_entry, prefix=key_prefix)
+              for cache_entry in cache_entries
+          ])
+    else:
+      memcache.delete_multi(
+          cache_entries,
+          key_prefix=key_prefix,
+          namespace=settings.memcache_namespace)
 
-  def InvalidateMemcacheForEntireProject(self, project_id):
-    """Delete the memcache entries for all searches in a project."""
+  def InvalidateSecondLayerCacheForProject(
+      self, project_id, use_redis=True, redis_client=None):
+    """Delete the second-layer cache entries for all searches in a project."""
     project_shards = set((project_id, shard_id)
                          for shard_id in range(settings.num_logical_shards))
-    self._InvalidateMemcacheShards(project_shards)
-    memcache.delete_multi(
-        [str(project_id)], key_prefix='config:',
-        namespace=settings.memcache_namespace)
-    memcache.delete_multi(
-        [str(project_id)], key_prefix='label_rows:',
-        namespace=settings.memcache_namespace)
-    memcache.delete_multi(
-        [str(project_id)], key_prefix='status_rows:',
-        namespace=settings.memcache_namespace)
-    memcache.delete_multi(
-        [str(project_id)], key_prefix='field_rows:',
-        namespace=settings.memcache_namespace)
+    self._InvalidateProjectShards(project_shards)
+    if use_redis:
+      redis_client = redis_client or redis_utils.CreateRedisClient()
+      redis_client.delete(
+          redis_utils.FormatRedisKey(project_id, prefix='config:'))
+      redis_client.delete(
+          redis_utils.FormatRedisKey(project_id, prefix='label_rows:'))
+      redis_client.delete(
+          redis_utils.FormatRedisKey(project_id, prefix='status_rows:'))
+      redis_client.delete(
+          redis_utils.FormatRedisKey(project_id, prefix='field_rows:'))
+    else:
+      memcache.delete_multi(
+          [str(project_id)],
+          key_prefix='config:',
+          namespace=settings.memcache_namespace)
+      memcache.delete_multi(
+          [str(project_id)],
+          key_prefix='label_rows:',
+          namespace=settings.memcache_namespace)
+      memcache.delete_multi(
+          [str(project_id)],
+          key_prefix='status_rows:',
+          namespace=settings.memcache_namespace)
+      memcache.delete_multi(
+          [str(project_id)],
+          key_prefix='field_rows:',
+          namespace=settings.memcache_namespace)
 
   def UsersInvolvedInConfig(self, config, project_templates):
     """Return a set of all user IDs referenced in the ProjectIssueConfig."""

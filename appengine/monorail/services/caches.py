@@ -19,6 +19,7 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
+import datetime
 import logging
 import redis
 
@@ -110,7 +111,7 @@ class RamCache(object):
 
   def LocalInvalidateAll(self):
     """Invalidate all keys locally: just start over with an empty dict."""
-    logging.info('Locally invalidating all in kind=%r', self.kind)
+    #logging.info('Locally invalidating all in kind=%r', self.kind)
     self.cache = {}
 
   def InvalidateAll(self, cnxn):
@@ -202,8 +203,9 @@ class AbstractTwoLevelCache(object):
 
     if use_redis:
       self.redis_client = redis_client or redis_utils.CreateRedisClient()
-      self.use_redis = redis_utils.VerifyRedisConnection(
-          self.redis_client, msg=kind)
+      #self.use_redis = redis_utils.VerifyRedisConnection(
+      #    self.redis_client, msg=self.prefix)
+      self.use_redis = True
     else:
       self.redis_client = None
       self.use_redis = False
@@ -360,10 +362,13 @@ class AbstractTwoLevelCache(object):
     # type: (Sequence[int]) -> Mapping[str, Any], Sequence[int]
     """Read the given keys from memcache, return {key: value}, missing_keys."""
     cache_hits = {}
+    t1 = datetime.datetime.now()
     cached_dict = memcache.get_multi(
         [self._KeyToStr(key) for key in keys],
         key_prefix=self.prefix,
         namespace=settings.memcache_namespace)
+    t2 = datetime.datetime.now()
+    elapsed_time = t2 - t1
 
     for key_str, serialized_value in cached_dict.items():
       value = self._StrToValue(serialized_value)
@@ -372,9 +377,10 @@ class AbstractTwoLevelCache(object):
       self.cache.CacheItem(key, value)
 
     still_missing_keys = [key for key in keys if key not in cache_hits]
-    logging.info(
-        'decoded %d values from memcache %s, missing %d', len(cache_hits),
-        self.prefix, len(still_missing_keys))
+    logging.debug(
+        'Memcache decoded %d values from memcache %s, missing %d in %s seconds',
+        len(cache_hits), self.prefix, len(still_missing_keys),
+        elapsed_time.total_seconds())
     return cache_hits, still_missing_keys
 
   def _WriteToMemcache(self, retrieved_dict):
@@ -385,11 +391,17 @@ class AbstractTwoLevelCache(object):
         for key, value in retrieved_dict.items()}
 
     try:
+      t1 = datetime.datetime.now()
       memcache.add_multi(
           strs_to_cache,
           key_prefix=self.prefix,
           time=framework_constants.CACHE_EXPIRATION,
           namespace=settings.memcache_namespace)
+      t2 = datetime.datetime.now()
+      elapsed_time = t2 - t1
+      logging.debug(
+          "Memcache write %s keys in %s seconds", len(retrieved_dict),
+          elapsed_time.total_seconds())
     except ValueError as identifier:
       # If memcache does not accept the values, ensure that no stale
       # values are left, then bail out.
@@ -417,16 +429,35 @@ class AbstractTwoLevelCache(object):
       retrieved_dict: Dictionary of key-value pairs to write to Redis.
     """
     try:
-      for key, value in retrieved_dict.items():
-        redis_key = redis_utils.FormatRedisKey(key, prefix=self.prefix)
-        redis_value = self._ValueToStr(value)
+      t1 = datetime.datetime.now()
+      with self.redis_client.pipeline() as pipe:
+        pipe.multi()
+        for key, value in retrieved_dict.items():
+          redis_key = redis_utils.FormatRedisKey(key, prefix=self.prefix)
+          redis_value = self._ValueToStr(value)
+          pipe.set(
+              redis_key,
+              redis_value,
+              ex=framework_constants.CACHE_EXPIRATION,
+              nx=True)
 
-        self.redis_client.setex(
-            redis_key, framework_constants.CACHE_EXPIRATION, redis_value)
+        pipe.execute()
+      t2 = datetime.datetime.now()
+      elapsed_time = t2 - t1
+      logging.debug(
+          "Wrote %d keys to Redis in %s sec", len(retrieved_dict),
+          elapsed_time.total_seconds())
+    except redis.TimeoutError as timeout:
+      t2 = datetime.datetime.now()
+      elapsed_time = t2 - t1
+      logging.error(
+          "Read operation failed: %s. This took %s seconds:", timeout,
+          elapsed_time.total_seconds())
+      return
     except redis.RedisError as identifier:
       logging.error(
           'Redis error occurred during write operation: %s', identifier)
-      self._DeleteFromRedis(list(retrieved_dict.keys()))
+      self._DeleteFromRedis(*retrieved_dict.keys())
       return
     logging.info(
         'cached batch of %d values in redis %s', len(retrieved_dict),
@@ -446,8 +477,14 @@ class AbstractTwoLevelCache(object):
     cache_hits = {}
     missing_keys = []
     try:
+      t1 = datetime.datetime.now()
       values_list = self.redis_client.mget(
           [redis_utils.FormatRedisKey(key, prefix=self.prefix) for key in keys])
+      t2 = datetime.datetime.now()
+      elapsed_time = t2 - t1
+      logging.debug(
+          "Read %s values Redis in %s seconds", len(values_list),
+          elapsed_time.total_seconds())
     except redis.RedisError as identifier:
       logging.error(
           'Redis error occurred during read operation: %s', identifier)

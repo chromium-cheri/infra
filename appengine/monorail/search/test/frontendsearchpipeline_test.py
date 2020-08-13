@@ -8,16 +8,17 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
+import fakeredis
 import mox
 import unittest
 
-from google.appengine.api import memcache
 from google.appengine.api import modules
 from google.appengine.ext import testbed
 from google.appengine.api import urlfetch
 
 import settings
 from framework import framework_helpers
+from framework import redis_utils
 from framework import sorting
 from framework import urls
 from proto import ast_pb2
@@ -80,15 +81,16 @@ class FrontendSearchPipelineTest(unittest.TestCase):
     self.use_cached_searches = self.mr.use_cached_searches
     self.profiler = self.mr.profiler
 
+    self.redis_client = fakeredis.FakeRedis()
     self.mox = mox.Mox()
     self.testbed = testbed.Testbed()
     self.testbed.activate()
     self.testbed.init_user_stub()
-    self.testbed.init_memcache_stub()
     sorting.InitializeArtValues(self.services)
 
   def tearDown(self):
     self.testbed.deactivate()
+    self.redis_client.flushall()
     self.mox.UnsetStubs()
     self.mox.ResetAll()
 
@@ -97,11 +99,22 @@ class FrontendSearchPipelineTest(unittest.TestCase):
     nonviewable_iids = {1: set()}
     self.mox.StubOutWithMock(frontendsearchpipeline, '_StartBackendSearch')
     frontendsearchpipeline._StartBackendSearch(
-        self.cnxn, ['proj'], [789], mox.IsA(tracker_pb2.ProjectIssueConfig),
-        unfiltered_iids, {}, nonviewable_iids, set(), self.services,
-        self.me_user_id, self.auth.user_id or 0, self.paginate_end,
-        self.query.split(' OR '), self.can, self.group_by_spec, self.sort_spec,
-        self.warnings, self.use_cached_searches).AndReturn([])
+        self.cnxn, ['proj'], [789],
+        mox.IsA(tracker_pb2.ProjectIssueConfig),
+        unfiltered_iids, {},
+        nonviewable_iids,
+        set(),
+        self.services,
+        self.me_user_id,
+        self.auth.user_id or 0,
+        self.paginate_end,
+        self.query.split(' OR '),
+        self.can,
+        self.group_by_spec,
+        self.sort_spec,
+        self.warnings,
+        self.use_cached_searches,
+        redis_client=self.redis_client).AndReturn([])
     self.mox.StubOutWithMock(frontendsearchpipeline, '_FinishBackendSearch')
     frontendsearchpipeline._FinishBackendSearch([])
     self.mox.ReplayAll()
@@ -138,11 +151,21 @@ class FrontendSearchPipelineTest(unittest.TestCase):
     self.mox.StubOutWithMock(frontendsearchpipeline, '_StartBackendSearch')
     frontendsearchpipeline._StartBackendSearch(
         self.cnxn, ['other', 'proj'], [789, 790],
-        mox.IsA(tracker_pb2.ProjectIssueConfig), unfiltered_iids, {},
-        nonviewable_iids, set(), self.services,
-        self.me_user_id, self.auth.user_id or 0, self.paginate_end,
-        self.query.split(' OR '), self.can, self.group_by_spec, self.sort_spec,
-        self.warnings, self.use_cached_searches).AndReturn([])
+        mox.IsA(tracker_pb2.ProjectIssueConfig),
+        unfiltered_iids, {},
+        nonviewable_iids,
+        set(),
+        self.services,
+        self.me_user_id,
+        self.auth.user_id or 0,
+        self.paginate_end,
+        self.query.split(' OR '),
+        self.can,
+        self.group_by_spec,
+        self.sort_spec,
+        self.warnings,
+        self.use_cached_searches,
+        redis_client=self.redis_client).AndReturn([])
     self.mox.StubOutWithMock(frontendsearchpipeline, '_FinishBackendSearch')
     frontendsearchpipeline._FinishBackendSearch([])
     self.mox.ReplayAll()
@@ -181,11 +204,22 @@ class FrontendSearchPipelineTest(unittest.TestCase):
     self.mr.query_project_names = ['other']
     self.mox.StubOutWithMock(frontendsearchpipeline, '_StartBackendSearch')
     frontendsearchpipeline._StartBackendSearch(
-        self.cnxn, ['proj'], [789], mox.IsA(tracker_pb2.ProjectIssueConfig),
-        unfiltered_iids, {}, nonviewable_iids, set(), self.services,
-        self.me_user_id, self.auth.user_id or 0, self.paginate_end,
-        self.query.split(' OR '), self.can, self.group_by_spec, self.sort_spec,
-        self.warnings, self.use_cached_searches).AndReturn([])
+        self.cnxn, ['proj'], [789],
+        mox.IsA(tracker_pb2.ProjectIssueConfig),
+        unfiltered_iids, {},
+        nonviewable_iids,
+        set(),
+        self.services,
+        self.me_user_id,
+        self.auth.user_id or 0,
+        self.paginate_end,
+        self.query.split(' OR '),
+        self.can,
+        self.group_by_spec,
+        self.sort_spec,
+        self.warnings,
+        self.use_cached_searches,
+        redis_client=self.redis_client).AndReturn([])
     self.mox.StubOutWithMock(frontendsearchpipeline, '_FinishBackendSearch')
     frontendsearchpipeline._FinishBackendSearch([])
     self.mox.ReplayAll()
@@ -658,7 +692,7 @@ class FrontendSearchPipelineMethodsTest(unittest.TestCase):
     self.testbed = testbed.Testbed()
     self.testbed.activate()
     self.testbed.init_user_stub()
-    self.testbed.init_memcache_stub()
+    self.redis_client = fakeredis.FakeRedis()
 
     self.project_id = 789
     self.default_config = tracker_bizobj.MakeDefaultProjectIssueConfig(
@@ -669,6 +703,7 @@ class FrontendSearchPipelineMethodsTest(unittest.TestCase):
         'proj', project_id=self.project_id)
 
   def tearDown(self):
+    self.redis_client.flushall()
     self.testbed.deactivate()
     self.mox.UnsetStubs()
     self.mox.ResetAll()
@@ -718,23 +753,26 @@ class FrontendSearchPipelineMethodsTest(unittest.TestCase):
 
   def testGetProjectTimestamps_NoneSet(self):
     project_shard_timestamps = frontendsearchpipeline._GetProjectTimestamps(
-      [], [])
+        [], [], redis_client=self.redis_client)
     self.assertEqual({}, project_shard_timestamps)
 
     project_shard_timestamps = frontendsearchpipeline._GetProjectTimestamps(
-      [], [(0, (0, 'p:v')), (1, (1, 'p:v')), (2, (2, 'p:v'))])
+        [], [(0, (0, 'p:v')), (1, (1, 'p:v')), (2, (2, 'p:v'))],
+        redis_client=self.redis_client)
     self.assertEqual({}, project_shard_timestamps)
 
     project_shard_timestamps = frontendsearchpipeline._GetProjectTimestamps(
-      [789], [(0, (0, 'p:v')), (1, (1, 'p:v')), (2, (2, 'p:v'))])
+        [789], [(0, (0, 'p:v')), (1, (1, 'p:v')), (2, (2, 'p:v'))],
+        redis_client=self.redis_client)
     self.assertEqual({}, project_shard_timestamps)
 
   def testGetProjectTimestamps_SpecificProjects(self):
-    memcache.set('789;0', NOW)
-    memcache.set('789;1', NOW - 1000)
-    memcache.set('789;2', NOW - 3000)
+    self.redis_client.set('789;0', redis_utils.SerializeValue(NOW))
+    self.redis_client.set('789;1', redis_utils.SerializeValue(NOW - 1000))
+    self.redis_client.set('789;2', redis_utils.SerializeValue(NOW - 3000))
     project_shard_timestamps = frontendsearchpipeline._GetProjectTimestamps(
-      [789], [(0, (0, 'p:v')), (1, (1, 'p:v')), (2, (2, 'p:v'))])
+        [789], [(0, (0, 'p:v')), (1, (1, 'p:v')), (2, (2, 'p:v'))],
+        redis_client=self.redis_client)
     self.assertEqual(
       { (789, 0): NOW,
         (789, 1): NOW - 1000,
@@ -742,11 +780,12 @@ class FrontendSearchPipelineMethodsTest(unittest.TestCase):
         },
       project_shard_timestamps)
 
-    memcache.set('790;0', NOW)
-    memcache.set('790;1', NOW - 10000)
-    memcache.set('790;2', NOW - 30000)
+    self.redis_client.set('790;0', redis_utils.SerializeValue(NOW))
+    self.redis_client.set('790;1', redis_utils.SerializeValue(NOW - 10000))
+    self.redis_client.set('790;2', redis_utils.SerializeValue(NOW - 30000))
     project_shard_timestamps = frontendsearchpipeline._GetProjectTimestamps(
-      [789, 790], [(0, (0, 'p:v')), (1, (1, 'p:v')), (2, (2, 'p:v'))])
+        [789, 790], [(0, (0, 'p:v')), (1, (1, 'p:v')), (2, (2, 'p:v'))],
+        redis_client=self.redis_client)
     self.assertEqual(
       { (789, 0): NOW,
         (789, 1): NOW - 1000,
@@ -758,11 +797,12 @@ class FrontendSearchPipelineMethodsTest(unittest.TestCase):
       project_shard_timestamps)
 
   def testGetProjectTimestamps_SiteWide(self):
-    memcache.set('all;0', NOW)
-    memcache.set('all;1', NOW - 10000)
-    memcache.set('all;2', NOW - 30000)
+    self.redis_client.set('all;0', redis_utils.SerializeValue(NOW))
+    self.redis_client.set('all;1', redis_utils.SerializeValue(NOW - 10000))
+    self.redis_client.set('all;2', redis_utils.SerializeValue(NOW - 30000))
     project_shard_timestamps = frontendsearchpipeline._GetProjectTimestamps(
-      [], [(0, (0, 'p:v')), (1, (1, 'p:v')), (2, (2, 'p:v'))])
+        [], [(0, (0, 'p:v')), (1, (1, 'p:v')), (2, (2, 'p:v'))],
+        redis_client=self.redis_client)
     self.assertEqual(
       { ('all', 0): NOW,
         ('all', 1): NOW - 10000,
@@ -777,8 +817,14 @@ class FrontendSearchPipelineMethodsTest(unittest.TestCase):
     nonviewable_iids = {}  # Nothing should accumulate here in this case.
     processed_invalidations_up_to = 12345
     frontendsearchpipeline._GetNonviewableIIDs(
-        [789], 111, list(unfiltered_iids_dict.keys()), rpc_tuples,
-        nonviewable_iids, {}, processed_invalidations_up_to, True)
+        [789],
+        111,
+        list(unfiltered_iids_dict.keys()),
+        rpc_tuples,
+        nonviewable_iids, {},
+        processed_invalidations_up_to,
+        True,
+        redis_client=self.redis_client)
     self.assertEqual([], rpc_tuples)
     self.assertEqual({}, nonviewable_iids)
 
@@ -791,19 +837,29 @@ class FrontendSearchPipelineMethodsTest(unittest.TestCase):
     rpc_tuples = []  # Nothing should accumulate here in this case.
     nonviewable_iids = {}  # Our mock results should end up here.
     processed_invalidations_up_to = 12345
-    memcache.set('nonviewable:789;111;1',
-                 ([10001, 10031], processed_invalidations_up_to - 10))
-    memcache.set('nonviewable:789;111;2',
-                 ([10002, 10042], processed_invalidations_up_to - 30))
+    self.redis_client.set(
+        'nonviewable:789;111;1',
+        redis_utils.SerializeValue(
+            ([10001, 10031], processed_invalidations_up_to - 10)))
+    self.redis_client.set(
+        'nonviewable:789;111;2',
+        redis_utils.SerializeValue(
+            ([10002, 10042], processed_invalidations_up_to - 30)))
 
     project_shard_timestamps = {
       (789, 1): 0,  # not stale
       (789, 2): 0,  # not stale
       }
     frontendsearchpipeline._GetNonviewableIIDs(
-        [789], 111, list(unfiltered_iids_dict.keys()), rpc_tuples,
-        nonviewable_iids, project_shard_timestamps,
-        processed_invalidations_up_to, True)
+        [789],
+        111,
+        list(unfiltered_iids_dict.keys()),
+        rpc_tuples,
+        nonviewable_iids,
+        project_shard_timestamps,
+        processed_invalidations_up_to,
+        True,
+        redis_client=self.redis_client)
     self.assertEqual([], rpc_tuples)
     self.assertEqual({1: {10001, 10031}, 2: {10002, 10042}}, nonviewable_iids)
 
@@ -824,8 +880,14 @@ class FrontendSearchPipelineMethodsTest(unittest.TestCase):
     self.mox.ReplayAll()
 
     frontendsearchpipeline._GetNonviewableIIDs(
-        [789], 111, list(unfiltered_iids_dict.keys()), rpc_tuples,
-        nonviewable_iids, {}, processed_invalidations_up_to, True)
+        [789],
+        111,
+        list(unfiltered_iids_dict.keys()),
+        rpc_tuples,
+        nonviewable_iids, {},
+        processed_invalidations_up_to,
+        True,
+        redis_client=self.redis_client)
     self.mox.VerifyAll()
     _, sid_0, rpc_0 = rpc_tuples[0]
     self.assertEqual(2, sid_0)
