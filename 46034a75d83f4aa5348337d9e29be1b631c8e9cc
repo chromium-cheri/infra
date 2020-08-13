@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8091cf07_971dedf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-08-13T05:38:40Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "46034a75d83f4aa5348337d9e29be1b631c8e9cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2294b084_5f7ea7d4",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-08-13T05:38:40Z",
+      "side": 1,
+      "message": "AFAIR, this is not entirely accurate, as this is not triggered for all incomplete builds, only for the ones that have finished their business logic steps but not the boilerplate ones. I would err on the side of overcommunication here, since the reasoning is somewhat subtle. E.g. \"skip build %d: the build finished running tests but is not marked complete yet\".",
+      "range": {
+        "startLine": 158,
+        "startChar": 23,
+        "endLine": 158,
+        "endChar": 74
+      },
+      "revId": "46034a75d83f4aa5348337d9e29be1b631c8e9cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2e891eb_a6d7cf50",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/test_runner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-08-13T05:38:40Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 174,
+        "startChar": 23,
+        "endLine": 174,
+        "endChar": 74
+      },
+      "revId": "46034a75d83f4aa5348337d9e29be1b631c8e9cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e99b851c_46847fcc",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/message/message.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-08-13T05:38:40Z",
+      "side": 1,
+      "message": "If somebody ever explicitly sets `message.ShouldPollForCompletionKey: \"False\",`, they\u0027re gonna have an unpleasant surprise.\nTo protect from such surprises I would explicitly check that the value is in the expected value list (that consists only of \"True\" in this case) and fail otherwise. In this scenario, if anyone sets `message.ShouldPollForCompletionKey: \"False\",` then the binary will fail loudly rather than do the wrong thing.\nA separate test for unexpected keys would be helpful too.",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 3
+      },
+      "revId": "46034a75d83f4aa5348337d9e29be1b631c8e9cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
