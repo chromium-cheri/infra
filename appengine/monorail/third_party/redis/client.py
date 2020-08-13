@@ -1,6 +1,7 @@
 from __future__ import unicode_literals
 from itertools import chain
 import datetime
+import logging
 import warnings
 import time
 import threading
@@ -913,6 +914,7 @@ class Redis(object):
   def close(self):
     conn = self.connection
     if conn:
+      logging.debug("Redis client closed")
       self.connection = None
       self.connection_pool.release(conn)
 
@@ -922,6 +924,12 @@ class Redis(object):
     pool = self.connection_pool
     command_name = args[0]
     conn = self.connection or pool.get_connection(command_name, **options)
+
+    logging.debug(
+        "command: %s Len avaliable connections: %d Len in use connections: %d",
+        command_name, len(self.connection_pool._available_connections),
+        len(self.connection_pool._in_use_connections))
+
     try:
       conn.send_command(*args)
       return self.parse_response(conn, command_name, **options)
@@ -933,6 +941,7 @@ class Redis(object):
       return self.parse_response(conn, command_name, **options)
     finally:
       if not self.connection:
+        logging.debug("Released from Execute command - not connection clause")
         pool.release(conn)
 
   def parse_response(self, connection, command_name, **options):
@@ -3437,6 +3446,7 @@ class Monitor(object):
     return self
 
   def __exit__(self, *args):
+    logging.debug("Monitor exited")
     self.connection.disconnect()
     self.connection_pool.release(self.connection)
 
@@ -3524,6 +3534,7 @@ class PubSub(object):
 
   def reset(self):
     if self.connection:
+      logging.debug("pubsub reset")
       self.connection.disconnect()
       self.connection.clear_connect_callbacks()
       self.connection_pool.release(self.connection)
@@ -3899,6 +3910,7 @@ class Pipeline(Redis):
     # we can safely return the connection to the pool here since we're
     # sure we're no longer WATCHing anything
     if self.connection:
+      logging.debug("pipeline reset")
       self.connection_pool.release(self.connection)
       self.connection = None
 

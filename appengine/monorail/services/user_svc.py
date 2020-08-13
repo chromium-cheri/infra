@@ -45,12 +45,17 @@ LINKEDACCOUNTINVITE_COLS = ['parent_id', 'child_id']
 
 
 class UserTwoLevelCache(caches.AbstractTwoLevelCache):
-  """Class to manage RAM and memcache for User PBs."""
+  """Class to manage RAM and second layer cache for User PBs."""
 
-  def __init__(self, cache_manager, user_service):
+  def __init__(self, cache_manager, user_service, redis_client):
     super(UserTwoLevelCache, self).__init__(
-        cache_manager, 'user', 'user:', user_pb2.User,
-        max_size=settings.user_cache_max_size)
+        cache_manager,
+        'user',
+        'user:',
+        user_pb2.User,
+        max_size=settings.user_cache_max_size,
+        use_redis=True,
+        redis_client=redis_client)
     self.user_service = user_service
 
   def _DeserializeUsersByID(self, user_rows, linkedaccount_rows):
@@ -104,7 +109,7 @@ class UserTwoLevelCache(caches.AbstractTwoLevelCache):
     return result_dict
 
   def FetchItems(self, cnxn, keys):
-    """On RAM and memcache miss, retrieve User objects from the database.
+    """On RAM and second layer miss, retrieve User objects from the database.
 
     Args:
       cnxn: connection to SQL database.
@@ -122,12 +127,17 @@ class UserTwoLevelCache(caches.AbstractTwoLevelCache):
 
 
 class UserPrefsTwoLevelCache(caches.AbstractTwoLevelCache):
-  """Class to manage RAM and memcache for UserPrefs PBs."""
+  """Class to manage RAM and second layer cache for UserPrefs PBs."""
 
-  def __init__(self, cache_manager, user_service):
+  def __init__(self, cache_manager, user_service, redis_client):
     super(UserPrefsTwoLevelCache, self).__init__(
-        cache_manager, 'user', 'userprefs:', user_pb2.UserPrefs,
-        max_size=settings.user_cache_max_size)
+        cache_manager,
+        'user',
+        'userprefs:',
+        user_pb2.UserPrefs,
+        max_size=settings.user_cache_max_size,
+        use_redis=True,
+        redis_client=redis_client)
     self.user_service = user_service
 
   def _DeserializeUserPrefsByID(self, userprefs_rows):
@@ -154,7 +164,7 @@ class UserPrefsTwoLevelCache(caches.AbstractTwoLevelCache):
     return result_dict
 
   def FetchItems(self, cnxn, keys):
-    """On RAM and memcache miss, retrieve UserPrefs objects from the database.
+    """On RAM and Redis miss, retrieve UserPrefs objects from the database.
 
     Args:
       cnxn: connection to SQL database.
@@ -171,7 +181,7 @@ class UserPrefsTwoLevelCache(caches.AbstractTwoLevelCache):
 class UserService(object):
   """The persistence layer for all user data."""
 
-  def __init__(self, cache_manager):
+  def __init__(self, cache_manager, redis_client=None):
     """Constructor.
 
     Args:
@@ -193,10 +203,11 @@ class UserService(object):
     self.user_id_cache = caches.RamCache(cache_manager, 'user', max_size=50000)
 
     # Like a dictionary {user_id: user_pb}
-    self.user_2lc = UserTwoLevelCache(cache_manager, self)
+    self.user_2lc = UserTwoLevelCache(cache_manager, self, redis_client)
 
     # Like a dictionary {user_id: userprefs}
-    self.userprefs_2lc = UserPrefsTwoLevelCache(cache_manager, self)
+    self.userprefs_2lc = UserPrefsTwoLevelCache(
+        cache_manager, self, redis_client)
 
   ### Creating users
 
@@ -394,7 +405,7 @@ class UserService(object):
       A dict {user_id: user_pb} for each specified user ID.  For any user ID
       that is not fount in the DB, a default User PB is created on-the-fly.
     """
-    # Check the RAM cache and memcache, as appropriate.
+    # Check the RAM cache and 2lc, as appropriate.
     result_dict, missed_ids = self.user_2lc.GetAll(
         cnxn, user_ids, use_cache=use_cache)
 

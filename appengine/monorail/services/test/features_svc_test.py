@@ -8,14 +8,12 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
+import fakeredis
 import logging
 import mox
 import time
 import unittest
 import mock
-
-from google.appengine.api import memcache
-from google.appengine.ext import testbed
 
 import settings
 
@@ -38,9 +36,9 @@ from tracker import tracker_constants
 # NOTE: we are in the process of moving away from mox towards mock.
 # This file is a mix of both. All new tests or big test updates should make
 # use of the mock package.
-def MakeFeaturesService(cache_manager, my_mox):
-  features_service = features_svc.FeaturesService(cache_manager,
-      fake.ConfigService())
+def MakeFeaturesService(cache_manager, my_mox, redis_client):
+  features_service = features_svc.FeaturesService(
+      cache_manager, fake.ConfigService(), redis_client=redis_client)
   features_service.hotlist_tbl = my_mox.CreateMock(sql.SQLTableManager)
   features_service.hotlist2issue_tbl = my_mox.CreateMock(sql.SQLTableManager)
   features_service.hotlist2user_tbl = my_mox.CreateMock(sql.SQLTableManager)
@@ -50,17 +48,15 @@ def MakeFeaturesService(cache_manager, my_mox):
 class HotlistTwoLevelCacheTest(unittest.TestCase):
 
   def setUp(self):
-    self.testbed = testbed.Testbed()
-    self.testbed.activate()
-    self.testbed.init_memcache_stub()
-
+    self.redis_client = fakeredis.FakeRedis()
     self.mox = mox.Mox()
     self.cnxn = self.mox.CreateMock(sql.MonorailConnection)
     self.cache_manager = fake.CacheManager()
-    self.features_service = MakeFeaturesService(self.cache_manager, self.mox)
+    self.features_service = MakeFeaturesService(
+        self.cache_manager, self.mox, self.redis_client)
 
   def tearDown(self):
-    self.testbed.deactivate()
+    self.redis_client.flushall()
 
   def testDeserializeHotlists(self):
     hotlist_rows = [
@@ -92,19 +88,16 @@ class HotlistTwoLevelCacheTest(unittest.TestCase):
 class HotlistIDTwoLevelCache(unittest.TestCase):
 
   def setUp(self):
-    self.testbed = testbed.Testbed()
-    self.testbed.activate()
-    self.testbed.init_memcache_stub()
-
+    self.redis_client = fakeredis.FakeRedis()
     self.mox = mox.Mox()
     self.cnxn = self.mox.CreateMock(sql.MonorailConnection)
     self.cache_manager = fake.CacheManager()
-    self.features_service = MakeFeaturesService(self.cache_manager, self.mox)
+    self.features_service = MakeFeaturesService(
+        self.cache_manager, self.mox, self.redis_client)
     self.hotlist_id_2lc = self.features_service.hotlist_id_2lc
 
   def tearDown(self):
-    memcache.flush_all()
-    self.testbed.deactivate()
+    self.redis_client.flushall()
     self.mox.UnsetStubs()
     self.mox.ResetAll()
 
@@ -156,17 +149,14 @@ class FeaturesServiceTest(unittest.TestCase):
     return self.mox.CreateMock(sql.SQLTableManager)
 
   def setUp(self):
-    self.testbed = testbed.Testbed()
-    self.testbed.activate()
-    self.testbed.init_memcache_stub()
-
+    self.redis_client = fakeredis.FakeRedis()
     self.mox = mox.Mox()
     self.cnxn = self.mox.CreateMock(sql.MonorailConnection)
     self.cache_manager = fake.CacheManager()
     self.config_service = fake.ConfigService()
 
-    self.features_service = features_svc.FeaturesService(self.cache_manager,
-        self.config_service)
+    self.features_service = features_svc.FeaturesService(
+        self.cache_manager, self.config_service, redis_client=self.redis_client)
     self.issue_service = fake.IssueService()
     self.chart_service = self.mox.CreateMock(chart_svc.ChartService)
 
@@ -179,8 +169,7 @@ class FeaturesServiceTest(unittest.TestCase):
       setattr(self.features_service, table_var, self.MakeMockTable())
 
   def tearDown(self):
-    memcache.flush_all()
-    self.testbed.deactivate()
+    self.redis_client.flushall()
     self.mox.UnsetStubs()
     self.mox.ResetAll()
 
