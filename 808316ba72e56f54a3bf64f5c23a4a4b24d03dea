@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f808248a_579d7126",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-13T07:07:37Z",
+      "side": 1,
+      "message": "I verified running most of the commands from shivas against UFS having lab/zone fields.",
+      "parentUuid": "8c8da995_1cca4a3c",
+      "revId": "808316ba72e56f54a3bf64f5c23a4a4b24d03dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0e32fff_2c79fbfa",
         "filename": "go/src/infra/unifiedfleet/api/v1/proto/location.proto",
         "patchSetId": 2
