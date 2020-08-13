@@ -22,6 +22,30 @@
       "revId": "b4ac07549d8dd4cd63347fbb0285d7d90df43708",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9e8b8ea_b8284b98",
+        "filename": "go/src/infra/unifiedfleet/app/model/datastore/helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-13T02:27:43Z",
+      "side": 1,
+      "message": "Done. Lower casing os filters.",
+      "parentUuid": "2f7d5f09_f708cff7",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "b4ac07549d8dd4cd63347fbb0285d7d90df43708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
