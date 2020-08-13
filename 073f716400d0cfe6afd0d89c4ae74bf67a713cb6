@@ -22,6 +22,30 @@
       "revId": "073f716400d0cfe6afd0d89c4ae74bf67a713cb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ff08697_6f7e23bb",
+        "filename": "build/packages/cros_test_platform.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-13T17:10:34Z",
+      "side": 1,
+      "message": "Huh, can\u0027t find where I picked up that name restriction from.\n\nWill let this ride for now as it actually makes it more obvious what\u0027s happening inside the cros_test_platform CIPD package.\nOnce everything is inside the luciexe binary, I\u0027ll simply replace the top-level cros_test_platform binary.",
+      "parentUuid": "e43a79d0_39a79d69",
+      "range": {
+        "startLine": 7,
+        "startChar": 33,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "073f716400d0cfe6afd0d89c4ae74bf67a713cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
