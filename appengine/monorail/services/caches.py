@@ -19,6 +19,7 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
+import datetime
 import logging
 import redis
 
@@ -203,7 +204,7 @@ class AbstractTwoLevelCache(object):
     if use_redis:
       self.redis_client = redis_client or redis_utils.CreateRedisClient()
       self.use_redis = redis_utils.VerifyRedisConnection(
-          self.redis_client, msg=kind)
+          self.redis_client, msg=self.prefix)
     else:
       self.redis_client = None
       self.use_redis = False
@@ -321,10 +322,9 @@ class AbstractTwoLevelCache(object):
       A pair: hits, misses.  Where hits is {key: value} and misses is
         a list of any keys that were not found anywhere.
     """
-    if self.use_redis:
-      return self._ReadFromRedis(keys)
-    else:
-      return self._ReadFromMemcache(keys)
+    #if self.use_redis:
+      #self._ReadFromRedis(keys)
+    return self._ReadFromMemcache(keys)
 
   def _WriteToCache(self, retrieved_dict):
     # type: (Mapping[int, Any]) -> None
@@ -337,9 +337,8 @@ class AbstractTwoLevelCache(object):
       retrieved_dict: Dictionary contains pairs of key-values to write to cache.
     """
     if self.use_redis:
-      return self._WriteToRedis(retrieved_dict)
-    else:
-      return self._WriteToMemcache(retrieved_dict)
+      self._WriteToRedis(retrieved_dict)
+    return self._WriteToMemcache(retrieved_dict)
 
   def _DeleteFromCache(self, keys):
     # type: (Sequence[int]) -> None
@@ -352,9 +351,8 @@ class AbstractTwoLevelCache(object):
       keys: List of integer keys to delete from cache.
     """
     if self.use_redis:
-      return self._DeleteFromRedis(keys)
-    else:
-      return self._DeleteFromMemcache(keys)
+      self._DeleteFromRedis(keys)
+    return self._DeleteFromMemcache(keys)
 
   def _ReadFromMemcache(self, keys):
     # type: (Sequence[int]) -> Mapping[str, Any], Sequence[int]
@@ -366,7 +364,7 @@ class AbstractTwoLevelCache(object):
         namespace=settings.memcache_namespace)
 
     for key_str, serialized_value in cached_dict.items():
-      value = self._StrToValue(serialized_value)
+      value = self._StrToValueMemcache(serialized_value)
       key = self._StrToKey(key_str)
       cache_hits[key] = value
       self.cache.CacheItem(key, value)
@@ -381,7 +379,7 @@ class AbstractTwoLevelCache(object):
     # type: (Mapping[int, int]) -> None
     """Write entries for each key-value pair to memcache.  Encode PBs."""
     strs_to_cache = {
-        self._KeyToStr(key): self._ValueToStr(value)
+        self._KeyToStr(key): self._ValueToStrMemcache(value)
         for key, value in retrieved_dict.items()}
 
     try:
@@ -417,16 +415,34 @@ class AbstractTwoLevelCache(object):
       retrieved_dict: Dictionary of key-value pairs to write to Redis.
     """
     try:
-      for key, value in retrieved_dict.items():
-        redis_key = redis_utils.FormatRedisKey(key, prefix=self.prefix)
-        redis_value = self._ValueToStr(value)
+      t1 = datetime.datetime.now()
+      with self.redis_client.pipeline() as pipe:
+        pipe.multi()
+        for key, value in retrieved_dict.items():
+          redis_key = redis_utils.FormatRedisKey(key, prefix=self.prefix)
+          redis_value = self._ValueToStrRedis(value)
+          pipe.set(
+              redis_key,
+              redis_value,
+              ex=framework_constants.CACHE_EXPIRATION,
+              nx=True)
 
-        self.redis_client.setex(
-            redis_key, framework_constants.CACHE_EXPIRATION, redis_value)
+        pipe.execute()
+      t2 = datetime.datetime.now()
+      elapsed_time = t2 - t1
+      logging.debug(
+          "Write to Redis duration: %s sec", elapsed_time.total_seconds)
+    except redis.TimeoutError as timeout:
+      t2 = datetime.datetime.now()
+      elapsed_time = t2 - t1
+      logging.error(
+          "Read operation failed: %s. This took %s seconds:", timeout,
+          elapsed_time.total_seconds())
+
     except redis.RedisError as identifier:
       logging.error(
           'Redis error occurred during write operation: %s', identifier)
-      self._DeleteFromRedis(list(retrieved_dict.keys()))
+      self._DeleteFromRedis(*retrieved_dict.keys())
       return
     logging.info(
         'cached batch of %d values in redis %s', len(retrieved_dict),
@@ -446,8 +462,13 @@ class AbstractTwoLevelCache(object):
     cache_hits = {}
     missing_keys = []
     try:
+      t1 = datetime.datetime.now()
       values_list = self.redis_client.mget(
           [redis_utils.FormatRedisKey(key, prefix=self.prefix) for key in keys])
+      t2 = datetime.datetime.now()
+      elapsed_time = t2 - t1
+      logging.debug(
+          "Read from Redis took: %s seconds", elapsed_time.total_seconds())
     except redis.RedisError as identifier:
       logging.error(
           'Redis error occurred during read operation: %s', identifier)
@@ -455,7 +476,7 @@ class AbstractTwoLevelCache(object):
 
     for key, serialized_value in zip(keys, values_list):
       if serialized_value:
-        value = self._StrToValue(serialized_value)
+        value = self._StrToValueRedis(serialized_value)
         cache_hits[key] = value
         self.cache.CacheItem(key, value)
       else:
@@ -492,29 +513,33 @@ class AbstractTwoLevelCache(object):
     """Convert memcache keys back to the ints that we use as IDs."""
     return int(key_str)
 
-  def _ValueToStr(self, value):
+  def _ValueToStrMemcache(self, value):
     # type: (Any) -> str
     """Serialize an application object so that it can be stored in L2 cache."""
-    if self.use_redis:
-      return redis_utils.SerializeValue(value, pb_class=self.pb_class)
+    if not self.pb_class:
+      return value
+    elif self.pb_class == int:
+      return str(value)
     else:
-      if not self.pb_class:
-        return value
-      elif self.pb_class == int:
-        return str(value)
-      else:
-        return protobuf.encode_message(value)
+      return protobuf.encode_message(value)
 
-  def _StrToValue(self, serialized_value):
+  def _ValueToStrRedis(self, value):
+    # type: (Any) -> str
+    """Serialize an application object so that it can be stored in L2 cache."""
+    return redis_utils.SerializeValue(value, pb_class=self.pb_class)
+
+  def _StrToValueMemcache(self, serialized_value):
     # type: (str) -> Any
     """Deserialize L2 cache string into an application object."""
-    if self.use_redis:
-      return redis_utils.DeserializeValue(
-          serialized_value, pb_class=self.pb_class)
+    if not self.pb_class:
+      return serialized_value
+    elif self.pb_class == int:
+      return int(serialized_value)
     else:
-      if not self.pb_class:
-        return serialized_value
-      elif self.pb_class == int:
-        return int(serialized_value)
-      else:
-        return protobuf.decode_message(self.pb_class, serialized_value)
+      return protobuf.decode_message(self.pb_class, serialized_value)
+
+  def _StrToValueRedis(self, serialized_value):
+    # type: (str) -> Any
+    """Deserialize L2 cache string into an application object."""
+    return redis_utils.DeserializeValue(
+        serialized_value, pb_class=self.pb_class)
