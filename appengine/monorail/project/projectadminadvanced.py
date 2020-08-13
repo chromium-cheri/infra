@@ -142,8 +142,7 @@ class ProjectAdminAdvanced(servlet.Servlet):
       self._ProcessPublishingOptions(mr, post_data)
 
     if 'deletebtn' in post_data:
-      url = framework_helpers.FormatAbsoluteURL(
-          mr, urls.HOSTING_HOME, include_project=False)
+      url = framework_helpers.FormatAbsoluteURL(mr, '/', include_project=False)
     else:
       url = framework_helpers.FormatAbsoluteURL(
           mr, urls.ADMIN_ADVANCED, saved=1, ts=int(time.time()))

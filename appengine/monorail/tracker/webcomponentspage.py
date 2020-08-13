@@ -80,7 +80,7 @@ class ProjectListPage(WebComponentsPage):
     logging.info(redirect_msg)
     return {
         'local_id': None,
-        'old_ui_url': '/hosting_old/',
+        'old_ui_url': None,
     }
 
   def _MaybeRedirectToDomainDefaultProject(self, mr):

@@ -125,4 +125,4 @@ class ProjectAdminAdvancedTest(unittest.TestCase):
     self.project.state = project_pb2.ProjectState.ARCHIVED
     post_data = fake.PostData(deletebtn='1')
     next_url = self.servlet.ProcessFormData(self.mr, post_data)
-    self.assertEqual('http://127.0.0.1/hosting_old/', next_url)
+    self.assertEqual('http://127.0.0.1/', next_url)
