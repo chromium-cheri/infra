@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd9b5206_cf9dfadd",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-13T20:42:36Z",
+      "side": 1,
+      "message": "It\u0027s conventional to use shorter variable names, c instead of client works fine here",
+      "range": {
+        "startLine": 75,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 28
+      },
+      "revId": "a93ddf0e3ef6814c55c364a3a6c4bc36537a3398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03bf5178_1afda15c",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-13T20:42:36Z",
+      "side": 1,
+      "message": "You should annotate these errors",
+      "range": {
+        "startLine": 78,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 12
+      },
+      "revId": "a93ddf0e3ef6814c55c364a3a6c4bc36537a3398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a85ccac9_33f13310",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-13T20:42:36Z",
+      "side": 1,
+      "message": "Creating and closing the client is dangerous because it\u0027s tempting for users to call this function lots of times to copy many files, which will results in creating and destroying many sftp clients which is extremely wasteful.\n\nIt\u0027s better to have the caller manage the sftp client.\n\nAt the very least, the function doc comment should explain that this is inefficient for copying multiple files.",
+      "revId": "a93ddf0e3ef6814c55c364a3a6c4bc36537a3398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bb04582_fae7800e",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-13T20:42:36Z",
+      "side": 1,
+      "message": "function doc comment should highlight that this replaces any existing file at dest without warning.",
+      "revId": "a93ddf0e3ef6814c55c364a3a6c4bc36537a3398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7f87589_37c9034a",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-13T20:42:36Z",
+      "side": 1,
+      "message": "You need to close destFile and check the error.  Copy is not guaranteed to return a write error immediately.\n\nExample: https://www.joeshaw.org/dont-defer-close-on-writable-files/",
+      "revId": "a93ddf0e3ef6814c55c364a3a6c4bc36537a3398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
