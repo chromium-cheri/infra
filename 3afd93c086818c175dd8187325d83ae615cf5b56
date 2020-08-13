@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a6b8a7c_c8169d54",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-08-13T02:34:41Z",
+      "side": 1,
+      "message": "Will generate protos after approval before submitting",
+      "revId": "3afd93c086818c175dd8187325d83ae615cf5b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
