@@ -47,6 +47,19 @@ func (m *lroManager) newOperation() *longrunning.Operation {
 	}
 }
 
+func (m *lroManager) updateOperation(op *longrunning.Operation, new_op *longrunning.Operation) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	name := op.Name
+	if _, ok := m.operations[name]; !ok {
+		panic("Cannot update an Operation not manged by lroManager")
+	}
+	if name != new_op.Name {
+		panic("Cannot update an Operation with a new Name")
+	}
+	*op = *new_op
+}
+
 func (m *lroManager) ListOperations(ctx context.Context, in *longrunning.ListOperationsRequest) (*longrunning.ListOperationsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "Listoperations is not implemented")
 }
