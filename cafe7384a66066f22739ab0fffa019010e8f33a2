@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba6c869d_3a006618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-13T02:46:41Z",
+      "side": 1,
+      "message": "lgtm \nThanks for getting this done",
+      "revId": "cafe7384a66066f22739ab0fffa019010e8f33a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6949757f_3e665728",
+        "filename": "appengine/monorail/api/v3/test/issues_servicer_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-13T02:46:41Z",
+      "side": 1,
+      "message": "Could we get a really simple testListApprovaValues_Empty() for an issue with no approval_values",
+      "range": {
+        "startLine": 256,
+        "startChar": 2,
+        "endLine": 256,
+        "endChar": 5
+      },
+      "revId": "cafe7384a66066f22739ab0fffa019010e8f33a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e85740a_969e20e0",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-13T02:46:41Z",
+      "side": 1,
+      "message": "thanks!",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 23
+      },
+      "revId": "cafe7384a66066f22739ab0fffa019010e8f33a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
