@@ -16,6 +16,155 @@
       "revId": "18a567b87275b669fee0f9afce785fb65f71e455",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbb80698_432af773",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-13T17:29:54Z",
+      "side": 1,
+      "message": "Thank you for diving into this!",
+      "revId": "18a567b87275b669fee0f9afce785fb65f71e455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18659efe_a14e62cc",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-13T17:29:54Z",
+      "side": 1,
+      "message": "FYI:\nhttps://docs.google.com/document/d/1dckkpqSNQwSvyTdIpnbZAlHDza8BJp56fmPFZ5m4ZRI/edit#bookmark\u003did.u9ivu7yslm34\n\nTo cut down on code size, we\u0027re only requiring a one-line docstring for all methods.\n\nand multi-line for non-trivial ones.\nThough I know non-trivial is open to interpretation.",
+      "range": {
+        "startLine": 1074,
+        "startChar": 4,
+        "endLine": 1081,
+        "endChar": 30
+      },
+      "revId": "18a567b87275b669fee0f9afce785fb65f71e455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d044d6f5_bbca2a74",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1842,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-13T17:29:54Z",
+      "side": 1,
+      "message": "Based on comments below, the only proposal I could think of is\n1) update _IssueChangesTuple to include dicts of `old_status_by_iid`, `old_owner_by_iid`, etc.\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/tracker/tracker_helpers.py;l\u003d1255?q\u003dIssueChangesT\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\n2) fill those new dicts out in ApplyAllIssueChanges for main issues and impacted issues at the beginning of both for loops\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/tracker/tracker_helpers.py;l\u003d1296?q\u003dIssueChangesT\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\n3) In this method, after filterrules are applied\n\n define the current `all_involved_iids` in line 1902 earlier, before PHASE 6 to use in a loop:\n```\nfor issue in all_involved_iids:\n      issue_modified \u003d False\n      ...using changes.old_status_by_iid/old_comps_by_iid/etc...\n      ...update status/component/owner_modified and set issue_modified\u003dTrue if applicable...\n\n      if issue_modified or comment_content:\n        issue.modified_timestamp \u003d timestamp\n```\n\nWDYT?",
+      "revId": "18a567b87275b669fee0f9afce785fb65f71e455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f04d6acd_4842e32d",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-13T17:29:54Z",
+      "side": 1,
+      "message": "Sorry for misleading comments.\nPHASE 3-4 is meant to represent PHASE 3 and 4 that happen in ApplyAllIssueChanges\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/tracker/tracker_helpers.py;l\u003d1306?q\u003dIssueChangesT\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nAt the time I thought timestamp changes could be done in \"PHASE 3-4\" because I assumed filterrules_helpers.ApplyFilterRules() handled updating timestamps, but looks like it doesn\u0027t\n\nBased on comment above, it seems likely we\u0027ll need to insert another PHASE between 5 and 6",
+      "range": {
+        "startLine": 1860,
+        "startChar": 6,
+        "endLine": 1860,
+        "endChar": 13
+      },
+      "revId": "18a567b87275b669fee0f9afce785fb65f71e455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "752deebb_4c6247b3",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-13T17:29:54Z",
+      "side": 1,
+      "message": "I think setting *_timestamps would need to happen after Applying filter rules since we currently count derived_foos as well.\n\ne.g. in DeltaUpdateIssues\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/services/issue_svc.py;l\u003d1531?q\u003dUpdateIssue\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nold_effective_owner and the new owner is fetched with https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/tracker/tracker_bizobj.py;l\u003d35?q\u003dGetOwnerId\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F",
+      "range": {
+        "startLine": 1860,
+        "startChar": 22,
+        "endLine": 1860,
+        "endChar": 41
+      },
+      "revId": "18a567b87275b669fee0f9afce785fb65f71e455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "974a31ee_8971dac0",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1867,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-13T17:29:54Z",
+      "side": 1,
+      "message": "There\u0027s also changes.imp_amendments_by_iid which include amendments of impacted changes.\nAll issues in imp_amendments_by_iid and amendments_by_iid are guaranteed to appear in \nchanges.issues_to_update_dict.",
+      "range": {
+        "startLine": 1867,
+        "startChar": 27,
+        "endLine": 1867,
+        "endChar": 44
+      },
+      "revId": "18a567b87275b669fee0f9afce785fb65f71e455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbe5b0fd_8b713446",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1879,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-13T17:29:54Z",
+      "side": 1,
+      "message": "`..with no amendments but with comment_content.`\n\nI think currently we\u0027re potentially setting modified_timestamp twice for some main_issue_ids that also appear in changes.issues_to_update_dict. I don\u0027t think that\u0027s a big deal but I think it\u0027s avoidable.\n\nAlso, I think we\u0027re setting modified_timestamp for some issues when we shouldn\u0027t IF comment_content \u003d\u003d None.\n\nIOW if a main_issue_id is not in changes.issues_to_update_dict, it means there were no changes to its fields, and whether or not we want to update the `modified_timestamp` would depend on if there\u0027s comment_content we\u0027re adding to the issue.",
+      "range": {
+        "startLine": 1879,
+        "startChar": 48,
+        "endLine": 1879,
+        "endChar": 60
+      },
+      "revId": "18a567b87275b669fee0f9afce785fb65f71e455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
