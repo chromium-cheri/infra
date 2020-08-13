@@ -16,6 +16,98 @@
       "revId": "9404cac2fda8fa60cc7b82d5ade777d489f2e85e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "117b9f1e_9723d38c",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-13T18:29:33Z",
+      "side": 1,
+      "message": "Re:https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/tracker/tracker_helpers.py;l\u003d1306?q\u003dIssueChangesT\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nwhile `not a trivial method` is different to each person\nI really think most info in these lines can already be found in the one-line docstring and type annotations.\n\nI feel the same way about the two ValidateCustomField(s|Values) below",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 55
+      },
+      "revId": "9404cac2fda8fa60cc7b82d5ade777d489f2e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4bf036e_c3da2dcb",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-13T18:29:33Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 365,
+        "startChar": 37,
+        "endLine": 365,
+        "endChar": 46
+      },
+      "revId": "9404cac2fda8fa60cc7b82d5ade777d489f2e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "454504bc_05105e39",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-13T18:29:33Z",
+      "side": 1,
+      "message": "tiny nit from brain hurt: could this be phrased as\n\u0027contains items\u0027 or something",
+      "range": {
+        "startLine": 386,
+        "startChar": 72,
+        "endLine": 387,
+        "endChar": 9
+      },
+      "revId": "9404cac2fda8fa60cc7b82d5ade777d489f2e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65ea365a_e118700a",
+        "filename": "appengine/monorail/tracker/tracker_views.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-13T18:29:33Z",
+      "side": 1,
+      "message": "why not\n```applicable_set \u003d set(applicable_fields)```\n?",
+      "range": {
+        "startLine": 535,
+        "startChar": 4,
+        "endLine": 537,
+        "endChar": 0
+      },
+      "revId": "9404cac2fda8fa60cc7b82d5ade777d489f2e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
