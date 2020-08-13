@@ -204,6 +204,30 @@
     },
     {
       "key": {
+        "uuid": "a7b0afb9_ee879d57",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-08-13T04:07:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b83950e2_f40517f6",
+      "range": {
+        "startLine": 235,
+        "startChar": 27,
+        "endLine": 235,
+        "endChar": 37
+      },
+      "revId": "5359d02367ad0d9765dbf8e95092d556d302ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "327232d5_3b87c14a",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
         "patchSetId": 4
@@ -227,6 +251,30 @@
     },
     {
       "key": {
+        "uuid": "136da9ff_1b71d9ce",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-08-13T04:07:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "327232d5_3b87c14a",
+      "range": {
+        "startLine": 253,
+        "startChar": 1,
+        "endLine": 255,
+        "endChar": 2
+      },
+      "revId": "5359d02367ad0d9765dbf8e95092d556d302ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16b204b8_1d427781",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
         "patchSetId": 4
@@ -247,6 +295,30 @@
       "revId": "5359d02367ad0d9765dbf8e95092d556d302ec73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cb60177_9479f7f9",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-08-13T04:07:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16b204b8_1d427781",
+      "range": {
+        "startLine": 262,
+        "startChar": 1,
+        "endLine": 262,
+        "endChar": 17
+      },
+      "revId": "5359d02367ad0d9765dbf8e95092d556d302ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
