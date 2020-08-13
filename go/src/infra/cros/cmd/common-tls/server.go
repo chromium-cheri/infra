@@ -8,8 +8,11 @@ import (
 	"context"
 	"fmt"
 	"net"
+	"net/url"
+	"path"
 	"strings"
 	"sync"
+	"time"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 	"go.chromium.org/chromiumos/config/go/api/test/tls/dependencies/longrunning"
@@ -44,6 +47,215 @@ func (s *server) Serve(l net.Listener) error {
 	tls.RegisterCommonServer(server, s)
 	longrunning.RegisterOperationsServer(server, s.lroMgr)
 	return server.Serve(l)
+}
+
+func (s *server) provision(req *tls.ProvisionRequest, op *longrunning.Operation) {
+	// Set the timeout for provisioning.
+	ctx, cancel := context.WithTimeout(context.Background(), 1*time.Hour)
+	defer cancel()
+
+	// Create a copy of op to update with lroMgr whether the provisioning
+	// finishes/cancels/times out.
+	updatedOp := *op
+
+	// Always sets the updatedOp to done and update the Operation with lroMgr.
+	defer func() {
+		updatedOp.Done = true
+		s.lroMgr.updateOperation(op, &updatedOp)
+	}()
+
+	// Verify the incoming request path oneof is valid.
+	// Requests with gs_path_prefix are in the formats:
+	// gs://chromeosreleases/canary-channel/eve/13388.0.0
+	// gs://chromeos-image-archive/eve-release/R86-13388.0.0
+	img := req.GetImage()
+	var pathPrefix string
+	switch img.GetPathOneof().(type) {
+	case *tls.ProvisionRequest_ChromeOSImage_GsPathPrefix:
+		// TODO(crbug.com/1077056): Use CacheForDut from TLW Server
+		gsPathPrefixToGsCacheURL := func(gs_path_prefix string) (string, error) {
+			tmpGsCacheServer := "http://chromeos6-devserver4:8888/download"
+			gsURL, gsURLErr := url.Parse(tmpGsCacheServer)
+			if gsURLErr != nil {
+				return "", gsURLErr
+			}
+			u, uErr := url.Parse(gs_path_prefix)
+			if uErr != nil {
+				return "", uErr
+			}
+			gsURL.Path = path.Join(gsURL.Path, u.Host, u.Path)
+			fmt.Println("\nURL: ", gsURL.String())
+			fmt.Println("")
+			return gsURL.String(), nil
+		}
+		var err error
+		pathPrefix, err = gsPathPrefixToGsCacheURL(img.GetGsPathPrefix())
+		if err != nil {
+			updatedOp.Result = createOperationError(
+				codes.InvalidArgument,
+				"Bad ProvisionRequest_ChromeOSImage_GsPathPrefix in request",
+				tls.ProvisionResponse_REASON_INVALID_REQUEST)
+			return
+		}
+	default:
+		updatedOp.Result = createOperationError(
+			codes.InvalidArgument,
+			"Unsupported isProvisionRequest_ChromeOSImage_PathOneof in request",
+			tls.ProvisionResponse_REASON_INVALID_REQUEST)
+		return
+	}
+
+	// Verify that the DUT is reachable.
+	addr, err := s.getSSHAddr(ctx, req.GetName())
+	if err != nil {
+		updatedOp.Result = createOperationError(
+			codes.FailedPrecondition,
+			"DUT SSH address unattainable prior to provisioning",
+			tls.ProvisionResponse_REASON_DUT_UNREACHABLE_PRE_PROVISION)
+		return
+	}
+	var c *ssh.Client
+	clientOk := false
+	defer func() {
+		if c == nil {
+			return
+		}
+		if clientOk {
+			s.clientPool.Put(addr, c)
+		} else {
+			go c.Close()
+		}
+	}()
+	// Retry once, in case we get a bad SSH client out of the pool.
+	for i := 0; i < 2; i++ {
+		c, err = s.clientPool.Get(addr)
+		if err != nil {
+			updatedOp.Result = createOperationError(
+				codes.FailedPrecondition,
+				"DUT unreachable prior to provisioning",
+				tls.ProvisionResponse_REASON_DUT_UNREACHABLE_PRE_PROVISION)
+			return
+		}
+		session, err := c.NewSession()
+		if err != nil {
+			// This client is probably bad, so close and stop using it.
+			go c.Close()
+			continue
+		}
+		session.Close()
+		break
+	}
+
+	// Used to synchronize goroutines.
+	errCh := make(chan error)
+
+	// Stop system daemons
+	stopSystemDaemonCmds := []string{
+		"stop ui || true",
+		"stop update-engine || true",
+	}
+	for _, stopSystemDaemonCmd := range stopSystemDaemonCmds {
+		go runCmd(c, stopSystemDaemonCmd, errCh)
+		// Client is valid and commands will always succeed.
+		go func() { <-errCh }()
+	}
+
+	// Get the kernal and root partitions to update.
+	nextKern, nextRoot, err := getPartitionsToUpdate(c)
+	if err != nil {
+		updatedOp.Result = createOperationError(
+			codes.Aborted,
+			"Failed to get kernel and root partitions to update",
+			tls.ProvisionResponse_REASON_PROVISIONING_VERFIFICATION_FAILED)
+		return
+	}
+	// Update kernel, root, and stateful partitions concurrently.
+	const (
+		statefulPath = "/mnt/stateful_partition"
+	)
+	cmds := []string{
+		// Kernel
+		fmt.Sprintf("curl %s/full_dev_part_KERN.bin.gz | gzip -d | dd of=%s obs=2M", pathPrefix, nextKern),
+		// Rootfs
+		fmt.Sprintf("curl %s/full_dev_part_ROOT.bin.gz | gzip -d | dd of=%s obs=2M", pathPrefix, nextRoot),
+		// Stateful
+		strings.Join(
+			[]string{
+				// Reset stateful
+				fmt.Sprintf("rm -rf %s/.update_available %[1]s/var_new %[1]s/dev_image_new", statefulPath),
+				// Stateful
+				fmt.Sprintf("curl %s/stateful.tgz | tar --ignore-command-error --overwrite --directory=/tmp -xzf -", pathPrefix),
+			},
+			" && "),
+	}
+	for _, cmd := range cmds {
+		fmt.Println("Running: ", cmd)
+		go runCmd(c, cmd, errCh)
+	}
+	var provisionCmdErrs []error
+	for range cmds {
+		if err := <-errCh; err != nil {
+			provisionCmdErrs = append(provisionCmdErrs, err)
+		}
+	}
+	if len(provisionCmdErrs) != 0 {
+		updatedOp.Result = createOperationError(
+			codes.Aborted,
+			"Failed to provision kernel, root, and stateful partitions",
+			tls.ProvisionResponse_REASON_PROVISIONING_VERFIFICATION_FAILED)
+		return
+	}
+
+	// Set next kernel
+	setNextKernelCmds := []string{
+		"tmpmnt=$(mktemp -d)",
+		fmt.Sprintf("mount -o ro %s ${tmpmnt}", nextRoot),
+		fmt.Sprintf("${tmpmnt}/postinst %s", nextRoot),
+		"umount ${tmpmnt} || true",
+		"rmdir ${tmpmnt} || true",
+	}
+	fmt.Println("Set Next Kernel")
+	go runCmd(c, strings.Join(setNextKernelCmds, " && "), errCh)
+	if err := <-errCh; err != nil {
+		updatedOp.Result = createOperationError(
+			codes.Aborted,
+			"Failed to set next kernel",
+			tls.ProvisionResponse_REASON_PROVISIONING_VERFIFICATION_FAILED)
+		return
+	}
+
+	// Reboot
+	fmt.Println("Rebooting")
+	go runCmd(c, "(sleep 2 && reboot) &", errCh)
+	if err := <-errCh; err != nil {
+		updatedOp.Result = createOperationError(
+			codes.Aborted,
+			"Failed reboot DUT",
+			tls.ProvisionResponse_REASON_PROVISIONING_VERFIFICATION_FAILED)
+		return
+	}
+
+	for {
+		select {
+		case <-ctx.Done():
+			updatedOp.Result = createOperationError(
+				codes.DeadlineExceeded,
+				"Provisioning timed out",
+				tls.ProvisionResponse_REASON_PROVISIONING_TIMEDOUT)
+			return
+		default:
+			return
+		}
+	}
+}
+
+func (s *server) Provision(ctx context.Context, req *tls.ProvisionRequest) (*longrunning.Operation, error) {
+	op := s.lroMgr.newOperation()
+	defer func() {
+		// Launch the provisioning in a goroutine.
+		go s.provision(req, op)
+	}()
+	return op, status.Error(codes.OK, "Provisioning will run")
 }
 
 func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Common_ExecDutCommandServer) error {
