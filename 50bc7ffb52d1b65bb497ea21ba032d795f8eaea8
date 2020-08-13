@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "5f5cbbc9_b0352e0e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-13T03:27:35Z",
+      "side": 1,
+      "message": "I added nic as well. Its correct?",
+      "parentUuid": "69f6e1c9_39b4cf73",
+      "range": {
+        "startLine": 228,
+        "startChar": 43,
+        "endLine": 228,
+        "endChar": 56
+      },
+      "revId": "50bc7ffb52d1b65bb497ea21ba032d795f8eaea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fcbfc569_cb9da941",
         "filename": "go/src/infra/unifiedfleet/app/controller/vm.go",
         "patchSetId": 1
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "fcbfc569_cb9da941",
+      "range": {
+        "startLine": 94,
+        "startChar": 43,
+        "endLine": 94,
+        "endChar": 48
+      },
+      "revId": "50bc7ffb52d1b65bb497ea21ba032d795f8eaea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "036bff35_758d6596",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-13T03:27:35Z",
+      "side": 1,
+      "message": "Added vlan here.",
+      "parentUuid": "e8c67782_511b2ecb",
       "range": {
         "startLine": 94,
         "startChar": 43,
