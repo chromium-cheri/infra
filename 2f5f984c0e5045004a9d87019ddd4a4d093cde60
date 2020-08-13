@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2059d0bf_ca6be919",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-13T19:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1525892f_ae2a3dd8",
+      "revId": "2f5f984c0e5045004a9d87019ddd4a4d093cde60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63667dfd_db003764",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2020-08-13T17:30:52Z",
       "side": 1,
       "message": "Change the state here?",
+      "revId": "2f5f984c0e5045004a9d87019ddd4a4d093cde60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6163e79d_2289c98f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-13T19:32:40Z",
+      "side": 1,
+      "message": "I don\u0027t want to change it to serving as it may be not serving even if it\u0027s added a IP. Leave if for user now.",
+      "parentUuid": "63667dfd_db003764",
       "revId": "2f5f984c0e5045004a9d87019ddd4a4d093cde60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "a4eceebe_024c77d4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-13T19:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "285602d4_b13bec4a",
+      "revId": "2f5f984c0e5045004a9d87019ddd4a4d093cde60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ad28269_a08b9800",
         "filename": "go/src/infra/unifiedfleet/app/controller/vm.go",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2020-08-13T17:30:52Z",
       "side": 1,
       "message": "Change vm state here?",
+      "revId": "2f5f984c0e5045004a9d87019ddd4a4d093cde60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bcbb6d2_369e1018",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-13T19:32:40Z",
+      "side": 1,
+      "message": "same, not confident about changing the state directly to serving.",
+      "parentUuid": "4ad28269_a08b9800",
       "revId": "2f5f984c0e5045004a9d87019ddd4a4d093cde60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
