@@ -159,6 +159,30 @@
     },
     {
       "key": {
+        "uuid": "a949d615_144a608c",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-08-13T05:47:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f256bce5_732f9f70",
+      "range": {
+        "startLine": 98,
+        "startChar": 41,
+        "endLine": 98,
+        "endChar": 68
+      },
+      "revId": "5359d02367ad0d9765dbf8e95092d556d302ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7730c111_7ec80009",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
         "patchSetId": 4
@@ -182,6 +206,30 @@
     },
     {
       "key": {
+        "uuid": "7c82f506_bf985618",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-08-13T05:47:38Z",
+      "side": 1,
+      "message": "I kept it as a map, but added a comment. I think we need to check all the models that exist in the builds for all the CrOS versions in the board version map.",
+      "parentUuid": "7730c111_7ec80009",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 11
+      },
+      "revId": "5359d02367ad0d9765dbf8e95092d556d302ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "091f130a_99792754",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
         "patchSetId": 4
@@ -202,6 +250,30 @@
       "revId": "5359d02367ad0d9765dbf8e95092d556d302ec73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0e5a611_052ff7c8",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-08-13T05:47:38Z",
+      "side": 1,
+      "message": "Done. I changed this function so it computes both the firmware versions and the cros versions for a single board at the same time.",
+      "parentUuid": "091f130a_99792754",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 32
+      },
+      "revId": "5359d02367ad0d9765dbf8e95092d556d302ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
