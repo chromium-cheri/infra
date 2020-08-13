@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cfff5e0_ace3b78a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/dut-state.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-13T00:50:32Z",
+      "side": 1,
+      "message": "is this should be in part of shivas? all lab tool needs to be migrated to shivas.",
+      "revId": "ccfb480337deb22a1c7d97eb74d5e35ed11b97c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
