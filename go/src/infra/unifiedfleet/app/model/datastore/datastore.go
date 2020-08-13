@@ -247,6 +247,7 @@ func Insert(ctx context.Context, es []proto.Message, nf NewFunc, update, upsert 
 // GetAll returns all entities in table.
 func GetAll(ctx context.Context, qf QueryAllFunc) (*OpResults, error) {
 	entities, err := qf(ctx)
+	logging.Debugf(ctx, "get all entitnes: %d", len(entities))
 	if err != nil {
 		return nil, err
 	}
@@ -255,6 +256,7 @@ func GetAll(ctx context.Context, qf QueryAllFunc) (*OpResults, error) {
 		res[i] = &OpResult{}
 		pm, err := e.GetProto()
 		if err != nil {
+			logging.Debugf(ctx, "get all: %s", err.Error())
 			res[i].LogError(err)
 			continue
 		}
