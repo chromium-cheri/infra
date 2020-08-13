@@ -11,6 +11,16 @@ import (
 )
 
 var (
+	// StaleHours refers how many hours after a ref stops auditing, a bug will
+	// be filed.
+	StaleHours = 2.0
+
+	// MaxCommitsPerRefUpdate is the maximum commits that the Gitiles git.Log
+	// API should return every time it is called.
+	MaxCommitsPerRefUpdate = 6000
+)
+
+var (
 	chromiumRobots = []string{
 		"chromium-autoroll@skia-public.iam.gserviceaccount.com",
 		"image-builder@chops-service-accounts.iam.gserviceaccount.com",

@@ -42,11 +42,11 @@ var auditorTestClients *rules.Clients
 func Auditor(rc *router.Context) {
 	outerCtx, resp := rc.Context, rc.Writer
 
-	// Create a derived context with a 4:30 timeout s.t. we have enough
+	// Create a derived context with a 9:30 timeout s.t. we have enough
 	// time to save results for at least some of the audited commits,
-	// considering that a run of this handler will be scheduled every 5
+	// considering that a run of this handler will be scheduled every 10
 	// minutes.
-	ctx, cancelInnerCtx := context.WithTimeout(outerCtx, time.Second*time.Duration(4*60+30))
+	ctx, cancelInnerCtx := context.WithTimeout(outerCtx, time.Second*time.Duration(9*60+30))
 	defer cancelInnerCtx()
 
 	cfg, repoState, err := loadConfig(rc.Context, rc.Request.FormValue("refUrl"))
@@ -72,9 +72,40 @@ func Auditor(rc *router.Context) {
 		}
 	}
 
+	// Pause the ref if it stops auditing for a long time.
+	if !repoState.Paused && time.Now().Sub(repoState.LastUpdatedTime).Hours() > config.StaleHours {
+		err = pauseRefAuditing(ctx, cfg, repoState, cs)
+		if err != nil {
+			http.Error(resp, err.Error(), 502)
+			return
+		}
+		err = fmt.Errorf("Ref %s is paused", repoState.ConfigName)
+		http.Error(resp, err.Error(), 500)
+		return
+	}
+
+	// If the ref is paused, check if we can unpause it.
+	if repoState.Paused {
+		if len(cfg.OverwriteLastKnownCommit) > 0 && repoState.AcceptedOverwriteLastKnownCommit != cfg.OverwriteLastKnownCommit {
+			repoState.AcceptedOverwriteLastKnownCommit = cfg.OverwriteLastKnownCommit
+			repoState.LastKnownCommit = cfg.OverwriteLastKnownCommit
+			repoState.Paused = false
+		} else {
+			err = fmt.Errorf("Ref %s is paused", repoState.ConfigName)
+			http.Error(resp, err.Error(), 500)
+			return
+		}
+	}
+
 	fl, err := getCommitLog(ctx, cfg, repoState, cs)
 	if err != nil {
 		http.Error(resp, err.Error(), 502)
+		return
+	}
+
+	if repoState.Paused {
+		err = fmt.Errorf("Ref %s is paused", repoState.ConfigName)
+		http.Error(resp, err.Error(), 500)
 		return
 	}
 
@@ -132,6 +163,11 @@ func Auditor(rc *router.Context) {
 // of the ref in reverse chronological (as per git parentage) order.
 func getCommitLog(ctx context.Context, cfg *rules.RefConfig, repoState *rules.RepoState, cs *rules.Clients) ([]*git.Commit, error) {
 
+	// Fetch git log from gitiles with a timeout of 5 minutes.
+	var cancel context.CancelFunc
+	ctx, cancel = context.WithTimeout(ctx, time.Second*time.Duration(5*60))
+	defer cancel()
+
 	host, project, err := gitiles.ParseRepoURL(cfg.BaseRepoURL)
 	if err != nil {
 		return []*git.Commit{}, err
@@ -167,9 +203,16 @@ func getCommitLog(ctx context.Context, cfg *rules.RefConfig, repoState *rules.Re
 		Committish:         newHead,
 	}
 
-	fl, err := gitiles.PagingLog(ctx, gc, logReq, 6000)
+	fl, err := gitiles.PagingLog(ctx, gc, logReq, config.MaxCommitsPerRefUpdate)
 	switch status.Code(err) {
 	case codes.OK:
+		// Check if the number of commits reaches MaxCommitsPerRefUpdate. If
+		// so, we need to pause the auditing to make sure the ref doesn't miss
+		// any commit.
+		if len(fl) >= config.MaxCommitsPerRefUpdate {
+			err = pauseRefAuditing(ctx, cfg, repoState, cs)
+			return []*git.Commit{}, err
+		}
 		return fl, nil
 	case codes.NotFound:
 		// Handled below
@@ -186,9 +229,8 @@ func getCommitLog(ctx context.Context, cfg *rules.RefConfig, repoState *rules.Re
 	//  (2) newHead is no longer known in gitiles (eventual consistency,
 	//     or concurrent force push executed just now, or ACLs change)
 	//  (3) gitiles accidental 404, aka fluke.
-	// We can assume that case (1) should be an extreme case. When it appears,
-	// it is acceptable for Audit App to ignore some commits and start further
-	// auditing directly from newHead.
+	// In case (1), the ref will stop auditing and a bug will be filed for
+	// oncalls to handle the problem.
 	// In cases (2) and (3), retries should clear the problem, while (1) we
 	// should handle now.
 	// Reference: https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/scheduler/appengine/task/gitiles/gitiles.go;drc=d4602d5e3619fed71b1a22ae426580d7ffb7fc87;l=425?originalUrl=https:%2F%2Fcs.chromium.org%2F
@@ -213,8 +255,8 @@ func getCommitLog(ctx context.Context, cfg *rules.RefConfig, repoState *rules.Re
 	switch status.Code(oldErr) {
 	case codes.NotFound:
 		// case (1)
-		logging.Infof(ctx, "Force push detected; start auditing from new head %s", newHead)
-		return fl, nil
+		err = pauseRefAuditing(ctx, cfg, repoState, cs)
+		return []*git.Commit{}, err
 	case codes.OK:
 		return []*git.Commit{},
 			fmt.Errorf("Weirdly, log(%s) and log(%s) work, but not log(%s..%s)",
@@ -452,6 +494,45 @@ func notifyAboutViolations(ctx context.Context, cfg *rules.RefConfig, repoState 
 		}
 		return nil
 	})
+}
+
+// pauseRefAuditing pauses auditing of a ref and file a bug for it.
+func pauseRefAuditing(ctx context.Context, cfg *rules.RefConfig, repoState *rules.RepoState, cs *rules.Clients) error {
+	logging.Infof(ctx, "Pausing ref %s", repoState.ConfigName)
+	repoState.Paused = true
+	err := ds.Put(ctx, repoState)
+	if err != nil {
+		logging.WithError(err).Errorf(ctx, "Could not save repoState %s", repoState.ConfigName)
+		return err
+	}
+
+	err = reportRefFailure(ctx, cfg, repoState, cs)
+	if err != nil {
+		logging.WithError(err).Errorf(ctx,
+			"Could not file a bug for ref %s which stops auditing", repoState.ConfigName)
+		return err
+	}
+	return nil
+}
+
+// reportRefFailure is meant to file a bug when a ref stops auditing for a long
+// time or when a non-fast-forwarded update happens.
+func reportRefFailure(ctx context.Context, cfg *rules.RefConfig, repoState *rules.RepoState, cs *rules.Clients) error {
+	summary := fmt.Sprintf("Failed to get commits from ref %s", repoState.ConfigName)
+	description := fmt.Sprintf("Failed to get commit from ref %s. This could "+
+		"possibly be caused by: 1) A non-fast-forward update makes "+
+		"LastKnownCommit become an unaccessible commit; 2) Gitiles git.Log API "+
+		"returns too many commits or encounters some errors, which causes the "+
+		"time diff between current time and LastUpdatedTime to exceed staleHours."+
+		"\n\n"+
+		"LastUpdatedTime: %s\n"+
+		"LastKnownCommit: %s\n"+repoState.ConfigName, repoState.LastUpdatedTime,
+		cfg.LinkToCommit(repoState.LastKnownCommit))
+
+	var err error
+	_, err = rules.PostIssue(ctx, cfg, summary, description, cs,
+		[]string{"Infra>Security>Audit"}, []string{"GetRefCommitFailure"})
+	return err
 }
 
 // reportAuditFailure is meant to file a bug about a revision that has
