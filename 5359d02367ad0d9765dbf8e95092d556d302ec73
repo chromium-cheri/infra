@@ -112,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "2afdd74b_f19aff68",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-08-13T04:22:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fc316f1_404db5f5",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "5359d02367ad0d9765dbf8e95092d556d302ec73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f256bce5_732f9f70",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
         "patchSetId": 4
