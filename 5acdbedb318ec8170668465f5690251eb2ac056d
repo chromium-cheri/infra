@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "378df580_1efe2f0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-13T19:48:17Z",
+      "side": 1,
+      "message": "This is just a set up CL, so that we agree on where to put this bin. Main concern that I have is provenance we want is bcid format, and I am not sure that\u0027s okay to reveal to the world.\n\nLmk what you guys think.",
+      "revId": "5acdbedb318ec8170668465f5690251eb2ac056d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
