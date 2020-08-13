@@ -16,6 +16,24 @@
       "revId": "5acdbedb318ec8170668465f5690251eb2ac056d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55303de9_9650286a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-08-13T20:11:56Z",
+      "side": 1,
+      "message": "Either here or https://chromium.googlesource.com/infra/infra/+/master/go/src/infra/cmd/ seems like the right place to me. Fine with either. Up to Vadim, though.",
+      "parentUuid": "378df580_1efe2f0b",
+      "revId": "5acdbedb318ec8170668465f5690251eb2ac056d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
