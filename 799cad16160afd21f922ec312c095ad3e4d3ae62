@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "177b9443_0a8cf220",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-13T00:02:09Z",
+      "side": 1,
+      "message": "oh, it\u0027s in update-vlan, not list. Added it to filter help text.",
+      "parentUuid": "cc2d210c_4fe237d2",
+      "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e193038c_14213ba4",
         "filename": "go/src/infra/cmd/shivas/ufs/cmds/configuration/add_vlan.go",
         "patchSetId": 1
@@ -249,6 +267,24 @@
     },
     {
       "key": {
+        "uuid": "71b69e74_a5aa9bf0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vlan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-13T00:02:09Z",
+      "side": 1,
+      "message": "don\u0027t think it\u0027s needed. It\u0027s hard to understand the logic if changing it to old",
+      "parentUuid": "aef59efa_68ea38f4",
+      "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "449f8f8e_0d5cb121",
         "filename": "go/src/infra/unifiedfleet/app/controller/vlan.go",
         "patchSetId": 1
@@ -317,6 +353,24 @@
       "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c10ea78_7dec2141",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vlan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-13T00:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d03f164_afd2a7f2",
+      "revId": "799cad16160afd21f922ec312c095ad3e4d3ae62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
