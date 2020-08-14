@@ -383,7 +383,9 @@ func getDutState(prejob skylab_test_runner.Result_Prejob, tests skylab_test_runn
 		return dutStateNeedsReset
 	}
 	for _, tc := range tests.TestCases {
-		if tc.GetVerdict() != skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS {
+		okVerdict := tc.GetVerdict() == skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS ||
+			tc.GetVerdict() == skylab_test_runner.Result_Autotest_TestCase_VERDICT_NO_VERDICT
+		if !okVerdict {
 			return dutStateNeedsReset
 		}
 	}
