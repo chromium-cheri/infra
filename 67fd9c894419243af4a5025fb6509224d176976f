@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b2136e02_b5ecfa9e",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-08-14T16:44:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aba50e9a_d84acaad",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 81
+      },
+      "revId": "67fd9c894419243af4a5025fb6509224d176976f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8cfe6baa_dd267668",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
         "patchSetId": 12
@@ -45,6 +69,30 @@
       "revId": "67fd9c894419243af4a5025fb6509224d176976f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ccfc267_07252375",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-08-14T16:44:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cfe6baa_dd267668",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 85
+      },
+      "revId": "67fd9c894419243af4a5025fb6509224d176976f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "18ebe484_f0219293",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-08-14T16:44:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39837673_8ca262ab",
+      "range": {
+        "startLine": 141,
+        "startChar": 3,
+        "endLine": 141,
+        "endChar": 36
+      },
+      "revId": "67fd9c894419243af4a5025fb6509224d176976f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4f73095_8a164e56",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
         "patchSetId": 12
@@ -91,6 +163,30 @@
       "revId": "67fd9c894419243af4a5025fb6509224d176976f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b658b65_42f52587",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-08-14T16:44:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4f73095_8a164e56",
+      "range": {
+        "startLine": 248,
+        "startChar": 1,
+        "endLine": 250,
+        "endChar": 2
+      },
+      "revId": "67fd9c894419243af4a5025fb6509224d176976f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
