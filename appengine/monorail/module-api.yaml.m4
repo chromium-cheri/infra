@@ -53,6 +53,8 @@ libraries:
   version: "2.6"
 - name: ssl  # needed for google.auth.transport
   version: "2.7.11"
+- name: grpcio
+  version: 1.0.0
 
 includes:
 - gae_ts_mon

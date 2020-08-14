@@ -62,6 +62,8 @@ libraries:
   version: 1.11
 - name: ssl
   version: latest
+- name: grpcio
+  version: 1.0.0
 
 env_variables:
   VERSION_ID: '_VERSION'

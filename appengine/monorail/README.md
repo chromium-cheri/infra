@@ -87,6 +87,10 @@ Here's how to run Monorail locally for development on MacOS and Debian stretch/b
             1.  `mysql --user=root monorail < schema/project.sql`
             1.  `mysql --user=root monorail < schema/tracker.sql`
 1.  Configure the site defaults in settings.py.  You can leave it as-is for now.
+1.  Install python dependencies:
+    1. `mkdir lib`
+    1. `pip install -t lib -r requirements.txt`
+    1. Either in a virtualenv or local: `pip install -r requirements.dev.txt`
 1.  Set up the front-end development environment:
     1. On Debian
         1.  ``eval `../../go/env.py` `` -- you'll need to run this in any shell you
