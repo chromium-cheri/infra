@@ -19,3 +19,13 @@ import oauth2client
 
 from components import utils
 utils.fix_protobuf_package()
+
+from google.appengine.ext import vendor
+
+# Set path to your libraries folder.
+path = 'lib'
+# Add libraries installed in the path folder.
+vendor.add(path)
+# Add libraries to pkg_resources working set to find the distribution.
+import pkg_resources
+pkg_resources.working_set.add_entry(path)

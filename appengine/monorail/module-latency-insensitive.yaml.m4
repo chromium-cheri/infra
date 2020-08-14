@@ -69,6 +69,8 @@ libraries:
   version: "2.6"
 - name: django
   version: 1.11
+- name: grpcio
+  version: 1.0.0
 
 includes:
 - gae_ts_mon
