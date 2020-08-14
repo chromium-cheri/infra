@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "12b1a19a_868974fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-08-14T23:55:11Z",
+      "side": 1,
+      "message": "Actually, one more change: let\u0027s call it requirements.py2.txt so that we reserve requirements.txt for the deps in python 3.",
+      "revId": "80f7728e36bd249df08c88bd592cce26473a4436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01d8175a_55bdee83",
         "filename": "appengine/monorail/app.yaml.m4",
         "patchSetId": 2
