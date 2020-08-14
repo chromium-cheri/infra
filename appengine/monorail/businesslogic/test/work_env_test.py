@@ -1871,6 +1871,7 @@ class WorkEnvTest(unittest.TestCase):
         raise permissions.PermissionException
       if issue_id in [78904, 78905]:
         raise exceptions.NoSuchIssueApprovalException
+      return 'av for {}'.format(issue_id), 'comment for {}'.format(issue_id)
 
     mockUpdateIssueApproval.side_effect = side_effect
 
@@ -1888,9 +1889,10 @@ class WorkEnvTest(unittest.TestCase):
         (78904, 24, approval_delta),
         (78905, 24, approval_delta),
     ]
-    issue_ids = self.work_env.BulkUpdateIssueApprovalsV3(
+    updated_approval_values = self.work_env.BulkUpdateIssueApprovalsV3(
         deltas_by_issue, 'xyz', send_email=True)
-    self.assertEqual(issue_ids, updated_issues)
+    self.assertEqual(updated_approval_values,
+        ['av for {}'.format(issue_id) for issue_id in updated_issues])
     updateIssueApprovalCalls = []
     for iid, aid, delta in deltas_by_issue:
       mock_call = mock.call(
