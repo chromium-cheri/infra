@@ -210,6 +210,30 @@
       "revId": "67fd9c894419243af4a5025fb6509224d176976f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae8b1849_7cc082b4",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-08-14T16:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63ebc7e2_9a7019be",
+      "range": {
+        "startLine": 257,
+        "startChar": 20,
+        "endLine": 257,
+        "endChar": 22
+      },
+      "revId": "67fd9c894419243af4a5025fb6509224d176976f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
