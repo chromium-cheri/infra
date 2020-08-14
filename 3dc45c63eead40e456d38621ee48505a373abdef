@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c93068c4_3d47ec5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-08-14T17:22:04Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "3dc45c63eead40e456d38621ee48505a373abdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f44a4b1_9ede2901",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-08-14T17:22:04Z",
+      "side": 1,
+      "message": "Might as well remove myself and Jacob.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 20
+      },
+      "revId": "3dc45c63eead40e456d38621ee48505a373abdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad43ce9c_068813a6",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-08-14T17:22:04Z",
+      "side": 1,
+      "message": "nit: As it stands this is fairly hard to read. IMO hiding this logic into an aux isOkVerdict function would reduce the cognitive load.",
+      "range": {
+        "startLine": 386,
+        "startChar": 2,
+        "endLine": 387,
+        "endChar": 84
+      },
+      "revId": "3dc45c63eead40e456d38621ee48505a373abdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
