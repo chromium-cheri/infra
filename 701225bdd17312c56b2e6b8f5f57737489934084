@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c6eac15c_c99102b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-14T23:30:04Z",
+      "side": 1,
+      "message": "The reason I put LastUpdatedTime and Paused in this CL is because I would like to first update ref\u0027s LastUpdatedTime in Datastore before adding the pausing logic. Suppose I adding the pausing logic and LastUpdatedTime together in the next CL, all the refs would stop auditing because their LastUpdatedTime is 0, which would trigger the pausing logic.",
+      "parentUuid": "4df5653b_7ea4e0d3",
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1698957e_202a82a4",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 2
@@ -53,6 +71,30 @@
       "writtenOn": "2020-08-14T11:06:26Z",
       "side": 1,
       "message": "func() gets commit by reference. By the time func() is execed, it may be a later commit in the `fl` slice.\n\nThis is common gotcha. Typical workaround:\n\nfor _, var :\u003d ...\n  var :\u003d var // rebind. \n  ... func() { \n    // var here is exactly from the iteration where func() was created.\n  }",
+      "range": {
+        "startLine": 239,
+        "startChar": 2,
+        "endLine": 240,
+        "endChar": 25
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0af8ba3_9d500a84",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-14T23:30:04Z",
+      "side": 1,
+      "message": "I fixed this by removing the parallelization part? Is this okay?",
+      "parentUuid": "0408e692_c1b5dadc",
       "range": {
         "startLine": 239,
         "startChar": 2,
@@ -134,6 +176,30 @@
     },
     {
       "key": {
+        "uuid": "8349f41b_cc7947db",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-14T23:30:04Z",
+      "side": 1,
+      "message": "I removed the transaction part here.",
+      "parentUuid": "9532c726_8c1c5826",
+      "range": {
+        "startLine": 261,
+        "startChar": 10,
+        "endLine": 261,
+        "endChar": 31
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61efd416_ec974bde",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 2
@@ -148,6 +214,24 @@
       "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c67f30a6_adbdbeb7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-14T23:30:04Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "61efd416_ec974bde",
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +258,30 @@
     },
     {
       "key": {
+        "uuid": "c1836d3a_710465d5",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-14T23:30:04Z",
+      "side": 1,
+      "message": "Since I\u0027ve removed the parallelization part, this should not be a problem anymore.",
+      "parentUuid": "56db190c_6c295fc6",
+      "range": {
+        "startLine": 281,
+        "startChar": 34,
+        "endLine": 281,
+        "endChar": 54
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d41ac0ac_6a35afc8",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 2
@@ -194,6 +302,30 @@
       "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ada5d5e8_2a2d47fc",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-14T23:30:04Z",
+      "side": 1,
+      "message": "Make sense! Fixed.",
+      "parentUuid": "d41ac0ac_6a35afc8",
+      "range": {
+        "startLine": 289,
+        "startChar": 1,
+        "endLine": 290,
+        "endChar": 16
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -220,6 +352,30 @@
     },
     {
       "key": {
+        "uuid": "198a3b44_dd115bde",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-14T23:30:04Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "fbc6ae56_8072c1d8",
+      "range": {
+        "startLine": 298,
+        "startChar": 5,
+        "endLine": 298,
+        "endChar": 26
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d2d7fb3_2e217719",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 2
@@ -237,6 +393,24 @@
     },
     {
       "key": {
+        "uuid": "fc98d034_a536b808",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-14T23:30:04Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "4d2d7fb3_2e217719",
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "702d1a4d_c4ef343e",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 2
@@ -248,6 +422,30 @@
       "writtenOn": "2020-08-14T11:06:26Z",
       "side": 1,
       "message": "this must be kind of parent entity. If this worked in tests, I think you have missing test coverage.",
+      "range": {
+        "startLine": 303,
+        "startChar": 35,
+        "endLine": 303,
+        "endChar": 47
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "130ea61a_aa667aeb",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-14T23:30:04Z",
+      "side": 1,
+      "message": "In auditor_test.go, the tests are prepared with RepoState stored in Datastore so it works fine?",
+      "parentUuid": "702d1a4d_c4ef343e",
       "range": {
         "startLine": 303,
         "startChar": 35,
@@ -283,6 +481,30 @@
     },
     {
       "key": {
+        "uuid": "417dd9e2_2700e530",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-14T23:30:04Z",
+      "side": 1,
+      "message": "Fixed in line 291. Since I\u0027m using the \"compact to the left\" strategy, I simply use `make([]*rules.RelevantCommit, len(commits))`.",
+      "parentUuid": "54466ce3_5afac086",
+      "range": {
+        "startLine": 313,
+        "startChar": 45,
+        "endLine": 313,
+        "endChar": 49
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35615446_106d048f",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 2
@@ -306,6 +528,30 @@
     },
     {
       "key": {
+        "uuid": "e22b23ef_b00e8345",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-14T23:30:04Z",
+      "side": 1,
+      "message": "Fixed in line 292.",
+      "parentUuid": "35615446_106d048f",
+      "range": {
+        "startLine": 314,
+        "startChar": 1,
+        "endLine": 314,
+        "endChar": 36
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15e096d7_4513ae9e",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 2
@@ -326,6 +572,30 @@
       "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "758395c8_87ff3bf3",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-14T23:30:04Z",
+      "side": 1,
+      "message": "I\u0027ve test it in the dev app with some existing and non-existent commits and it works.",
+      "parentUuid": "15e096d7_4513ae9e",
+      "range": {
+        "startLine": 315,
+        "startChar": 5,
+        "endLine": 315,
+        "endChar": 25
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
