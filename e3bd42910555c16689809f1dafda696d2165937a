@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "95b98873_d559f00c",
+        "filename": "go/src/infra/libs/cros/dutstate/OWNERS",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-14T23:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0235d5d_dec59468",
+      "revId": "e3bd42910555c16689809f1dafda696d2165937a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "051d3e8a_94032d92",
         "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "e3bd42910555c16689809f1dafda696d2165937a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c4a3e42_80d436a6",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-14T23:07:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "051d3e8a_94032d92",
+      "revId": "e3bd42910555c16689809f1dafda696d2165937a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "aaee4e3e_ee716bc7",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-14T23:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7e5c07b_424ae7ce",
+      "revId": "e3bd42910555c16689809f1dafda696d2165937a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d28d95b9_5e4b10b1",
         "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
         "patchSetId": 6
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "15397d31_8e92a623",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-14T23:07:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d28d95b9_5e4b10b1",
+      "revId": "e3bd42910555c16689809f1dafda696d2165937a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "131d137b_57bad5e4",
         "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
         "patchSetId": 6
@@ -84,6 +156,24 @@
       "revId": "e3bd42910555c16689809f1dafda696d2165937a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3a569d6_f5602d7e",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-14T23:07:56Z",
+      "side": 1,
+      "message": "forget to delete from debugging",
+      "parentUuid": "131d137b_57bad5e4",
+      "revId": "e3bd42910555c16689809f1dafda696d2165937a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "ef0b22fb_713bf919",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-14T23:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a56d8e4d_23bc0910",
+      "range": {
+        "startLine": 75,
+        "startChar": 44,
+        "endLine": 75,
+        "endChar": 45
+      },
+      "revId": "e3bd42910555c16689809f1dafda696d2165937a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb44f30c_cb487b52",
         "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
         "patchSetId": 6
@@ -133,6 +247,30 @@
     },
     {
       "key": {
+        "uuid": "595b0661_98b24c2a",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-14T23:07:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cb44f30c_cb487b52",
+      "range": {
+        "startLine": 83,
+        "startChar": 15,
+        "endLine": 83,
+        "endChar": 19
+      },
+      "revId": "e3bd42910555c16689809f1dafda696d2165937a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc5a0fb4_6068e54f",
         "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
         "patchSetId": 6
@@ -147,6 +285,24 @@
       "revId": "e3bd42910555c16689809f1dafda696d2165937a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e50bfcae_7cc776c1",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-14T23:07:56Z",
+      "side": 1,
+      "message": "remove NewClient and will pass USFClient interface as parma for Read/Update",
+      "parentUuid": "cc5a0fb4_6068e54f",
+      "revId": "e3bd42910555c16689809f1dafda696d2165937a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -167,6 +323,24 @@
     },
     {
       "key": {
+        "uuid": "76902ed2_81b7118a",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-14T23:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b26ba44b_a954ad7a",
+      "revId": "e3bd42910555c16689809f1dafda696d2165937a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b399e23b_3a0c12ca",
         "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
         "patchSetId": 6
@@ -181,6 +355,24 @@
       "revId": "e3bd42910555c16689809f1dafda696d2165937a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deaa4fba_4705b6a0",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-14T23:07:56Z",
+      "side": 1,
+      "message": "Will do in the next step. Probably sync up it with lucifer will be good too.",
+      "parentUuid": "b399e23b_3a0c12ca",
+      "revId": "e3bd42910555c16689809f1dafda696d2165937a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
