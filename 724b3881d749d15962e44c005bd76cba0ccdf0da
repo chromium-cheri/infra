@@ -16,6 +16,24 @@
       "revId": "724b3881d749d15962e44c005bd76cba0ccdf0da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4abffa5a_11970f2f",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-14T20:29:30Z",
+      "side": 1,
+      "message": "Right. That is enum and string length always good.",
+      "parentUuid": "429050cb_dbf5b201",
+      "revId": "724b3881d749d15962e44c005bd76cba0ccdf0da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
