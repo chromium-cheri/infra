@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a93aeaaf_0bb59061",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-08-14T23:41:56Z",
+      "side": 1,
+      "message": "Just some small comments.\n\nYou can land first, and I can rebase https://crrev.com/c/2357912 on top of this one.",
+      "revId": "80f7728e36bd249df08c88bd592cce26473a4436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01d8175a_55bdee83",
+        "filename": "appengine/monorail/app.yaml.m4",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-08-14T23:41:56Z",
+      "side": 1,
+      "message": "nit: alphabetize",
+      "revId": "80f7728e36bd249df08c88bd592cce26473a4436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd1a08aa_0b817fef",
+        "filename": "appengine/monorail/appengine_config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-08-14T23:41:56Z",
+      "side": 1,
+      "message": "Just in case the user is in a different working directory or has symlinks somewhere:\nos.path.join(os.path.dirname(os.path.realpath(__file__)), \u0027lib\u0027)",
+      "revId": "80f7728e36bd249df08c88bd592cce26473a4436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
