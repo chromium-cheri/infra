@@ -449,6 +449,8 @@ enum PeripheralState {
   BAD_RIBBON_CABLE = 11;
   // the EC on the DUT has issue.
   EC_BROKEN = 12;
+  // Servo is not connected to the DUT.
+  DUT_NOT_CONNECTED = 14;
 }
 
 // copy of enum from dut_state.proto
