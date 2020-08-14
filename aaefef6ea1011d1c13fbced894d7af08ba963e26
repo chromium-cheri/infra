@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a915eba_8fab4288",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-08-14T23:24:18Z",
+      "side": 1,
+      "message": "Not everyone will have pip2",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 5
+      },
+      "revId": "aaefef6ea1011d1c13fbced894d7af08ba963e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
