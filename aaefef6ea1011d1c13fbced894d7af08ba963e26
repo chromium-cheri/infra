@@ -22,6 +22,30 @@
       "revId": "aaefef6ea1011d1c13fbced894d7af08ba963e26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee72f33c_0bbbf34f",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-08-14T23:42:57Z",
+      "side": 1,
+      "message": "Are you sure? I don\u0027t have a clean install of pip to check lol\n`pip` doesn\u0027t work for systems where `pip` refers to `pip3` (like mine).",
+      "parentUuid": "3a915eba_8fab4288",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 5
+      },
+      "revId": "aaefef6ea1011d1c13fbced894d7af08ba963e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
