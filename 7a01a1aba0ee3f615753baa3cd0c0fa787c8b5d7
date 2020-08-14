@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d61dba8_ef919b57",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/search-hostname.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-14T08:10:47Z",
+      "side": 1,
+      "message": "style is not in any css file separately?",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "7a01a1aba0ee3f615753baa3cd0c0fa787c8b5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54199d7e_e58275f0",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/search-hostname.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-14T08:10:47Z",
+      "side": 1,
+      "message": "which search?",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 56
+      },
+      "revId": "7a01a1aba0ee3f615753baa3cd0c0fa787c8b5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46f33169_3498b429",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/search-hostname.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-14T08:10:47Z",
+      "side": 1,
+      "message": "production shouldn\u0027t have any console log?",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 48
+      },
+      "revId": "7a01a1aba0ee3f615753baa3cd0c0fa787c8b5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fb566ea_c2a60d06",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/state/actions.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-14T08:10:47Z",
+      "side": 1,
+      "message": "no need to declare the response? return prpcClinet.call()...",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 18
+      },
+      "revId": "7a01a1aba0ee3f615753baa3cd0c0fa787c8b5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eeab3af_f65ab7d1",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/state/prpc.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-14T08:10:47Z",
+      "side": 1,
+      "message": "what\u0027re these comments?\n\nthese different hosts should be read from a config file or a parameter passed in by user?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "7a01a1aba0ee3f615753baa3cd0c0fa787c8b5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "657c5c95_6084e575",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/state/reducer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-14T08:10:47Z",
+      "side": 1,
+      "message": "generally these ts files don\u0027t set any variable type. It\u0027s more like js files not ts files. Could you add type to all variables without any clear clues?\n\ne.g.\n\nneeds type:\nactions here that passed in by users is not clear to me what is its type.\n\ndon\u0027t need type:\n\"export const store \u003d createStore()\" is obviously set to the response type of createStore(), so it can be ignored.",
+      "range": {
+        "startLine": 11,
+        "startChar": 47,
+        "endLine": 11,
+        "endChar": 53
+      },
+      "revId": "7a01a1aba0ee3f615753baa3cd0c0fa787c8b5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "121580eb_f4f606d4",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/state/reducer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-14T08:10:47Z",
+      "side": 1,
+      "message": "what if action is null?",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "7a01a1aba0ee3f615753baa3cd0c0fa787c8b5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
