@@ -1,0 +1,331 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4df5653b_7ea4e0d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T11:06:26Z",
+      "side": 1,
+      "message": "ok, but this part really belongs to next CL.",
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1698957e_202a82a4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T11:06:26Z",
+      "side": 1,
+      "message": "allocating with length \u003d 0 is  pointless.\n\nvar relevantCommits []*git.Commit",
+      "range": {
+        "startLine": 237,
+        "startChar": 38,
+        "endLine": 237,
+        "endChar": 41
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0408e692_c1b5dadc",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T11:06:26Z",
+      "side": 1,
+      "message": "func() gets commit by reference. By the time func() is execed, it may be a later commit in the `fl` slice.\n\nThis is common gotcha. Typical workaround:\n\nfor _, var :\u003d ...\n  var :\u003d var // rebind. \n  ... func() { \n    // var here is exactly from the iteration where func() was created.\n  }",
+      "range": {
+        "startLine": 239,
+        "startChar": 2,
+        "endLine": 240,
+        "endChar": 25
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e66a403_d5a01ae8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T11:06:26Z",
+      "side": 1,
+      "message": "isn\u0027t this cheap and CPU bound? Unless you run this on multi-core GAE instances, this parallelization will only hurt.",
+      "range": {
+        "startLine": 242,
+        "startChar": 8,
+        "endLine": 242,
+        "endChar": 37
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06ad5876_f0704568",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T11:06:26Z",
+      "side": 1,
+      "message": "racy. if you have test coverage with \u003e1 commit, `go test -race` should tell you about this.",
+      "range": {
+        "startLine": 243,
+        "startChar": 24,
+        "endLine": 243,
+        "endChar": 55
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9532c726_8c1c5826",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T11:06:26Z",
+      "side": 1,
+      "message": "i don\u0027t think you need a transaction here, actually.\n\nThe app is already saving repoState w/o a transaction. This is OK-ish because GAE really goes out of its way to ensure Crons don\u0027t overlap, so race is highly unlikely.\n\nSo, if you want, you could make things truly transactional in another CL, but then you should start with repoState",
+      "range": {
+        "startLine": 261,
+        "startChar": 10,
+        "endLine": 261,
+        "endChar": 31
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61efd416_ec974bde",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T11:06:26Z",
+      "side": 1,
+      "message": "unused, remove.",
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56db190c_6c295fc6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T11:06:26Z",
+      "side": 1,
+      "message": "another bug iff relevantCommits are computed in parallel.",
+      "range": {
+        "startLine": 281,
+        "startChar": 34,
+        "endLine": 281,
+        "endChar": 54
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d41ac0ac_6a35afc8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T11:06:26Z",
+      "side": 1,
+      "message": "canonical is single line:\nif err :\u003d stuff(); err !\u003d nil {\n  ...\n}\n\nthis also limits `err` lifetime to `if` condition only.",
+      "range": {
+        "startLine": 289,
+        "startChar": 1,
+        "endLine": 290,
+        "endChar": 16
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbc6ae56_8072c1d8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T11:06:26Z",
+      "side": 1,
+      "message": "...Commits (plural)",
+      "range": {
+        "startLine": 298,
+        "startChar": 5,
+        "endLine": 298,
+        "endChar": 26
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d2d7fb3_2e217719",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T11:06:26Z",
+      "side": 1,
+      "message": "ds.Exists accepts not just keys but also objects themselves, from which it\u0027d compute keys itself.\nSo, better create commitsToPut first\nand then pass it ds.Exists\nthen shrink it to just those not yet existing:\n  \n  rcs :\u003d make([]*rules.RelevantCommit, len(commits))\n  for i, c :\u003d range commits {\n    rcs[i] :\u003d \u0026rules.RelevantCommit{...}\n  }\n  ... \u003d ds.Exists(...)\n  \n  // compact to the left all those not yet existing\n  putLength :\u003d 0\n  for i, rc :\u003d range rcs{\n    if exists.List(0)[i] {\n      rcs[putLength] \u003d rc\n      putLength++\n    }\n  }\n  ds.Put(rcs[:putLength])",
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "702d1a4d_c4ef343e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T11:06:26Z",
+      "side": 1,
+      "message": "this must be kind of parent entity. If this worked in tests, I think you have missing test coverage.",
+      "range": {
+        "startLine": 303,
+        "startChar": 35,
+        "endLine": 303,
+        "endChar": 47
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54466ce3_5afac086",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T11:06:26Z",
+      "side": 1,
+      "message": "make([]..., 0) is pointless. Chances are, len(commitsToPut) is exactly len(commits). So, do:\n\nmake([]*rules.RelevantCommit, 0, len(commits))\n\nand check make() documentation.",
+      "range": {
+        "startLine": 313,
+        "startChar": 45,
+        "endLine": 313,
+        "endChar": 49
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35615446_106d048f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T11:06:26Z",
+      "side": 1,
+      "message": "for i, commit :\u003d range commits{",
+      "range": {
+        "startLine": 314,
+        "startChar": 1,
+        "endLine": 314,
+        "endChar": 36
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15e096d7_4513ae9e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T11:06:26Z",
+      "side": 1,
+      "message": "i\u0027m not very familiar with ds.Exist return value. I hope you tested this and it actually works.",
+      "range": {
+        "startLine": 315,
+        "startChar": 5,
+        "endLine": 315,
+        "endChar": 25
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
