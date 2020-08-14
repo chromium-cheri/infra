@@ -46,6 +46,30 @@
       "revId": "073f716400d0cfe6afd0d89c4ae74bf67a713cb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dda84bce_a18391b4",
+        "filename": "build/packages/cros_test_platform.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-14T17:14:08Z",
+      "side": 1,
+      "message": "I think in an earlier draft it used to be required to be called \u0027luciexe\u0027; I think if you use \u0027luci.recipe\u0027 in starlark it calls it luciexe. If you use \u0027luci.executable\u0027 (I think?) directly, then you can make it whatever you like.\n\nhttps://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/lucicfg/starlark/stdlib/internal/luci/rules/executable.star;l\u003d96?q\u003dexecutable\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Fgo.chromium.org%2Fluci%2Flucicfg%2F",
+      "parentUuid": "5ff08697_6f7e23bb",
+      "range": {
+        "startLine": 7,
+        "startChar": 33,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "073f716400d0cfe6afd0d89c4ae74bf67a713cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
