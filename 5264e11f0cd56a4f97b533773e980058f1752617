@@ -1,0 +1,417 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa556bee_02de7ce6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T10:25:23Z",
+      "side": 1,
+      "message": "Algo LGTM + 👍for caring about subtle cases.\n\nJust Golang comments + nits.",
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a32e21d4_f78f6fff",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T10:25:23Z",
+      "side": 1,
+      "message": "9*time.Munute + 30 *time.Second\nshould work, i think.",
+      "range": {
+        "startLine": 49,
+        "startChar": 54,
+        "endLine": 49,
+        "endChar": 88
+      },
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ef16517_67a8fde2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T10:25:23Z",
+      "side": 1,
+      "message": "just \"\u003e config.StaleDuration\"\n\nthe config value should already be time.Duration type.",
+      "range": {
+        "startLine": 76,
+        "startChar": 66,
+        "endLine": 76,
+        "endChar": 94
+      },
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98ebd4b9_5032e2f0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T10:25:23Z",
+      "side": 1,
+      "message": "cfg.OverwriteLastKnownCommit !\u003d \"\"",
+      "range": {
+        "startLine": 89,
+        "startChar": 5,
+        "endLine": 89,
+        "endChar": 42
+      },
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c0d8a47_59f6c799",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T10:25:23Z",
+      "side": 1,
+      "message": "fmt.Sprintf(\"Ref %s is paused\", repoState.ConfigName)\n\nand you don\u0027t need `err` var \u0026 extra mallocs",
+      "range": {
+        "startLine": 95,
+        "startChar": 20,
+        "endLine": 95,
+        "endChar": 31
+      },
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a62f47b_50ae37c2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T10:25:23Z",
+      "side": 1,
+      "message": "nit: strictly speaking, 500 is for true internal error, but in this case I\u0027d say 409 is more appropriate.\nhowever if you only have alerting for 5xx  this is probably better than 4xx.",
+      "range": {
+        "startLine": 95,
+        "startChar": 33,
+        "endLine": 95,
+        "endChar": 36
+      },
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfc19b1e_45661e87",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T10:25:23Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 36
+      },
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e21bfaec_ffb79941",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T10:25:23Z",
+      "side": 1,
+      "message": "5 * time.Minute",
+      "range": {
+        "startLine": 168,
+        "startChar": 40,
+        "endLine": 168,
+        "endChar": 71
+      },
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4e678e5_5c0e327c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T10:25:23Z",
+      "side": 1,
+      "message": "just ctx, cancel :\u003d context.WithTimeout(...)\n\nit\u0027s ok to rebind ctx with :\u003d. This is also idiomatic Go.",
+      "range": {
+        "startLine": 167,
+        "startChar": 1,
+        "endLine": 168,
+        "endChar": 14
+      },
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "384957ef_9036a634",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T10:25:23Z",
+      "side": 1,
+      "message": "nit: redundant, it\u0027s clear from code. I\u0027d say:\n\n// If we fetch too many commits, pause auditing ...",
+      "range": {
+        "startLine": 209,
+        "startChar": 5,
+        "endLine": 209,
+        "endChar": 68
+      },
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ded182e_5fe0c831",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T10:25:23Z",
+      "side": 1,
+      "message": "note: if this fails, this is after ds.Put() call, so the PostIssue may never be called.\n\nBetter: reportRefFailure first, and only if successful, do ds.Put().\n\neven better: see server/tq library (fresh from vadimsh@ hands) to transactionally enqueue a task together with ds.Put. The enqueud task can then be retried until monorail issue is actually created.",
+      "range": {
+        "startLine": 509,
+        "startChar": 7,
+        "endLine": 509,
+        "endChar": 23
+      },
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6351af6f_9b0c21d3",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T10:25:23Z",
+      "side": 1,
+      "message": "This is definitely an improvement. However, you\u0027d probably want to add a link to playbook, too. It can be even just a README.md right in this repo or somewhere in google3 behind go/...",
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f419003_d18ed6b9",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T10:25:23Z",
+      "side": 1,
+      "message": "ConfigName really a ref name?",
+      "range": {
+        "startLine": 521,
+        "startChar": 53,
+        "endLine": 521,
+        "endChar": 58
+      },
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "098fe11a_75041e86",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T10:25:23Z",
+      "side": 1,
+      "message": "nit: why repeat the same thing? Isn\u0027t thre both repo URL + ref in config? If so, i\u0027d add both to the description.",
+      "range": {
+        "startLine": 522,
+        "startChar": 55,
+        "endLine": 522,
+        "endChar": 62
+      },
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94cbdf91_9961b617",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T10:25:23Z",
+      "side": 1,
+      "message": "nit: consider using multiline string:\n\ntmplSmth \u003d fmt.Sprintf(`Failed to ...\npossibly caused by ....\n...\n\n`, var1, var2...)",
+      "range": {
+        "startLine": 522,
+        "startChar": 74,
+        "endLine": 522,
+        "endChar": 76
+      },
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17c6053e_232dc556",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T10:25:23Z",
+      "side": 1,
+      "message": ",",
+      "range": {
+        "startLine": 529,
+        "startChar": 25,
+        "endLine": 529,
+        "endChar": 26
+      },
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d60c2775_cdda56d4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T10:25:23Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e317bc44_fcacb419",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T10:25:23Z",
+      "side": 1,
+      "message": "better: StuckScannerDuration \u003d 2 * time.Hour",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9cd88d0_5dfea7f8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-14T10:25:23Z",
+      "side": 1,
+      "message": "👍 for removing hardcoded 6000 in code \u0026 tests.",
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
