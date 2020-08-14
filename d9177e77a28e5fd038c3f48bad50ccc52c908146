@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "981a4064_3ca71ba0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-14T22:12:20Z",
+      "side": 1,
+      "message": "LGTM % nits.",
+      "revId": "d9177e77a28e5fd038c3f48bad50ccc52c908146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "787f9607_cc890bd2",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-14T22:12:20Z",
+      "side": 1,
+      "message": "add a next tag. It surprises me one second that 12 is followed by 14..",
+      "revId": "d9177e77a28e5fd038c3f48bad50ccc52c908146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
