@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8f8d37ad_2b3ae261",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-08-15T00:44:37Z",
+      "side": 1,
+      "message": "LGTM, will +1 after rebase",
+      "revId": "aaefef6ea1011d1c13fbced894d7af08ba963e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a915eba_8fab4288",
         "filename": "appengine/monorail/Makefile",
         "patchSetId": 2
@@ -46,6 +63,30 @@
       "revId": "aaefef6ea1011d1c13fbced894d7af08ba963e26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b28200db_0f5ed67a",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-08-15T00:44:37Z",
+      "side": 1,
+      "message": "Oh you\u0027re right!",
+      "parentUuid": "ee72f33c_0bbbf34f",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 5
+      },
+      "revId": "aaefef6ea1011d1c13fbced894d7af08ba963e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
