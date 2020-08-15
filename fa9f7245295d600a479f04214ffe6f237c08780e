@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e62d666_d3e9b0e1",
+        "filename": "go/src/infra/libs/cros/dutstate/OWNERS",
+        "patchSetId": 11
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-15T00:21:57Z",
+      "side": 1,
+      "message": "sort in alphabetical order",
+      "revId": "fa9f7245295d600a479f04214ffe6f237c08780e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d6e92a7_d23d3ee1",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-15T00:21:57Z",
+      "side": 1,
+      "message": "Unix time?",
+      "range": {
+        "startLine": 54,
+        "startChar": 20,
+        "endLine": 54,
+        "endChar": 24
+      },
+      "revId": "fa9f7245295d600a479f04214ffe6f237c08780e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2b29647_a2848d62",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-15T00:21:57Z",
+      "side": 1,
+      "message": "Fix typo",
+      "range": {
+        "startLine": 80,
+        "startChar": 9,
+        "endLine": 80,
+        "endChar": 16
+      },
+      "revId": "fa9f7245295d600a479f04214ffe6f237c08780e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b46bd159_abb290c1",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-15T00:21:57Z",
+      "side": 1,
+      "message": "Annotation should just be something like \"update dut state\".  It should describe the current function and any important arguments, not the function that was called.\n\nExample, For a function writeStateFile(file, state), the error message will be:\n\n write state \u003cstate\u003e into \u003cfile\u003e: disk error\n\nSo if we call it like:\n\n func Update(state) {\n   if err :\u003d writeStateFile(file, state); err !\u003d nil {\n     return errors.Annotate(err, \"failed to write state %s\", state).Err()\n   }\n }\n\nthen the error will be:\n\n failed to write state \u003cstate\u003e: write state \u003cstate\u003e into \u003cfile\u003e: disk error\n\nSo it is redundant and not useful.  Better example: \n\n update dut state: write state \u003cstate\u003e into \u003cfile\u003e: disk error",
+      "range": {
+        "startLine": 104,
+        "startChar": 31,
+        "endLine": 104,
+        "endChar": 67
+      },
+      "revId": "fa9f7245295d600a479f04214ffe6f237c08780e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
