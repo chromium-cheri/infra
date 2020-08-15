@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "ffa6a9de_8f6bd9e5",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-08-15T00:02:34Z",
+      "side": 1,
+      "message": "Thanks for that! I agree that these are trivial - removed.",
+      "parentUuid": "117b9f1e_9723d38c",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 55
+      },
+      "revId": "9404cac2fda8fa60cc7b82d5ade777d489f2e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4bf036e_c3da2dcb",
         "filename": "appengine/monorail/tracker/field_helpers.py",
         "patchSetId": 3
@@ -62,6 +86,30 @@
       "revId": "9404cac2fda8fa60cc7b82d5ade777d489f2e85e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcb2da2c_9f609084",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-08-15T00:02:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4bf036e_c3da2dcb",
+      "range": {
+        "startLine": 365,
+        "startChar": 37,
+        "endLine": 365,
+        "endChar": 46
+      },
+      "revId": "9404cac2fda8fa60cc7b82d5ade777d489f2e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "ce843a8f_5d9f042c",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-08-15T00:02:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "454504bc_05105e39",
+      "range": {
+        "startLine": 386,
+        "startChar": 72,
+        "endLine": 387,
+        "endChar": 9
+      },
+      "revId": "9404cac2fda8fa60cc7b82d5ade777d489f2e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65ea365a_e118700a",
         "filename": "appengine/monorail/tracker/tracker_views.py",
         "patchSetId": 3
@@ -108,6 +180,30 @@
       "revId": "9404cac2fda8fa60cc7b82d5ade777d489f2e85e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c8ba29e_e1787c35",
+        "filename": "appengine/monorail/tracker/tracker_views.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-08-15T00:02:34Z",
+      "side": 1,
+      "message": "I did it this way because we\u0027re adding just the IDs to the set instead of the whole FieldDef objects.",
+      "parentUuid": "65ea365a_e118700a",
+      "range": {
+        "startLine": 535,
+        "startChar": 4,
+        "endLine": 537,
+        "endChar": 0
+      },
+      "revId": "9404cac2fda8fa60cc7b82d5ade777d489f2e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
