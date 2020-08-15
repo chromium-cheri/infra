@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44fc33b6_459ecea0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-15T00:59:02Z",
+      "side": 1,
+      "message": "nit: const batchsize \u003d 100",
+      "range": {
+        "startLine": 248,
+        "startChar": 1,
+        "endLine": 248,
+        "endChar": 17
+      },
+      "revId": "96193dab82a6192e7cc6b33811ec0fb7ef1880f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ad211ef_1dce8cba",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-15T00:59:02Z",
+      "side": 1,
+      "message": "prefer less nesting \u0026 early exists. \nif putLength \u003d\u003d 0 { \n  return nil\n}\nif err :\u003d ds.Put(...",
+      "range": {
+        "startLine": 325,
+        "startChar": 1,
+        "endLine": 325,
+        "endChar": 19
+      },
+      "revId": "96193dab82a6192e7cc6b33811ec0fb7ef1880f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "23922846_976ea002",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-15T00:59:02Z",
+      "side": 1,
+      "message": "This is an excellent thought! Please, add it to the description. Consider also create a separate CL just to initialize the LastUpdatedTime.\n\nThat said, `LastUpdatedTime` being 0 can be worked around by handling that case specifically and not pausing.",
+      "parentUuid": "c6eac15c_c99102b0",
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1698957e_202a82a4",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 2
@@ -48,6 +66,30 @@
       "writtenOn": "2020-08-14T11:06:26Z",
       "side": 1,
       "message": "allocating with length \u003d 0 is  pointless.\n\nvar relevantCommits []*git.Commit",
+      "range": {
+        "startLine": 237,
+        "startChar": 38,
+        "endLine": 237,
+        "endChar": 41
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ce02730_f091d05c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-15T00:59:02Z",
+      "side": 1,
+      "message": "here and elsewhere, please mark reviewer\u0027s comments as \"Done\" or \"ACK\" (if no longer applicable). This will also mark them as resolved in Gerrit.",
+      "parentUuid": "1698957e_202a82a4",
       "range": {
         "startLine": 237,
         "startChar": 38,
@@ -104,6 +146,30 @@
       "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17f3b7a9_9ac49d6d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-15T00:59:02Z",
+      "side": 1,
+      "message": "sure, no code, no problem 😊",
+      "parentUuid": "a0af8ba3_9d500a84",
+      "range": {
+        "startLine": 239,
+        "startChar": 2,
+        "endLine": 240,
+        "endChar": 25
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -446,6 +512,30 @@
       "side": 1,
       "message": "In auditor_test.go, the tests are prepared with RepoState stored in Datastore so it works fine?",
       "parentUuid": "702d1a4d_c4ef343e",
+      "range": {
+        "startLine": 303,
+        "startChar": 35,
+        "endLine": 303,
+        "endChar": 47
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a565184_c5550818",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-15T00:59:02Z",
+      "side": 1,
+      "message": "note that RepoState\u0027s Kind (datastore term) is \"RepoState\", the struct name, unless there is magic line like this https://chromium.googlesource.com/infra/luci/luci-go/+/master/server/tq/txn/datastore/ds.go#46, which I don\u0027t see https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/appengine/cr-audit-commits/app/rules/model.go;l\u003d133?q\u003dtype%20RepoState%20struct\u0026ss\u003dchromium\n\nSo, if prior patch really passed all tests, that means test are not sufficient 😞",
+      "parentUuid": "130ea61a_aa667aeb",
       "range": {
         "startLine": 303,
         "startChar": 35,
