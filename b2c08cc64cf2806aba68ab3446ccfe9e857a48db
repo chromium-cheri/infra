@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "64d872df_01349fe6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-15T01:14:44Z",
+      "side": 1,
+      "message": "nil\nno need to allocate empty slice.",
+      "range": {
+        "startLine": 253,
+        "startChar": 9,
+        "endLine": 253,
+        "endChar": 24
+      },
+      "revId": "b2c08cc64cf2806aba68ab3446ccfe9e857a48db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5505b1e9_46612748",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 3
@@ -64,6 +87,29 @@
         "startChar": 55,
         "endLine": 507,
         "endChar": 58
+      },
+      "revId": "b2c08cc64cf2806aba68ab3446ccfe9e857a48db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "323d250c_f55971ca",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-15T01:14:44Z",
+      "side": 1,
+      "message": "_, err :\u003d",
+      "range": {
+        "startLine": 517,
+        "startChar": 1,
+        "endLine": 518,
+        "endChar": 9
       },
       "revId": "b2c08cc64cf2806aba68ab3446ccfe9e857a48db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
