@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5fdb2a6f_f54d2978",
+        "filename": "go/src/infra/libs/cros/dutstate/OWNERS",
+        "patchSetId": 11
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-15T01:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e62d666_d3e9b0e1",
+      "revId": "fa9f7245295d600a479f04214ffe6f237c08780e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d6e92a7_d23d3ee1",
         "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
         "patchSetId": 11
@@ -39,6 +57,30 @@
       "revId": "fa9f7245295d600a479f04214ffe6f237c08780e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3268631_1619b3a4",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-15T01:15:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2d6e92a7_d23d3ee1",
+      "range": {
+        "startLine": 54,
+        "startChar": 20,
+        "endLine": 54,
+        "endChar": 24
+      },
+      "revId": "fa9f7245295d600a479f04214ffe6f237c08780e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "f7ab48c7_19ed15e7",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-15T01:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2b29647_a2848d62",
+      "range": {
+        "startLine": 80,
+        "startChar": 9,
+        "endLine": 80,
+        "endChar": 16
+      },
+      "revId": "fa9f7245295d600a479f04214ffe6f237c08780e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b46bd159_abb290c1",
         "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
         "patchSetId": 11
@@ -76,6 +142,30 @@
       "writtenOn": "2020-08-15T00:21:57Z",
       "side": 1,
       "message": "Annotation should just be something like \"update dut state\".  It should describe the current function and any important arguments, not the function that was called.\n\nExample, For a function writeStateFile(file, state), the error message will be:\n\n write state \u003cstate\u003e into \u003cfile\u003e: disk error\n\nSo if we call it like:\n\n func Update(state) {\n   if err :\u003d writeStateFile(file, state); err !\u003d nil {\n     return errors.Annotate(err, \"failed to write state %s\", state).Err()\n   }\n }\n\nthen the error will be:\n\n failed to write state \u003cstate\u003e: write state \u003cstate\u003e into \u003cfile\u003e: disk error\n\nSo it is redundant and not useful.  Better example: \n\n update dut state: write state \u003cstate\u003e into \u003cfile\u003e: disk error",
+      "range": {
+        "startLine": 104,
+        "startChar": 31,
+        "endLine": 104,
+        "endChar": 67
+      },
+      "revId": "fa9f7245295d600a479f04214ffe6f237c08780e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e09c41c8_055f3858",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-15T01:15:50Z",
+      "side": 1,
+      "message": "Thank you for detail explanation. I have updated message.\nI still need more practice in that.",
+      "parentUuid": "b46bd159_abb290c1",
       "range": {
         "startLine": 104,
         "startChar": 31,
