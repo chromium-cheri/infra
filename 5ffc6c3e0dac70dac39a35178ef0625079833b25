@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd545b98_98e1614c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/fakes/gerrit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-08-15T00:33:43Z",
+      "side": 1,
+      "message": "remove \u0027s\u0027",
+      "range": {
+        "startLine": 158,
+        "startChar": 7,
+        "endLine": 158,
+        "endChar": 8
+      },
+      "revId": "5ffc6c3e0dac70dac39a35178ef0625079833b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "949cd7a1_12f3f834",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/fakes/gerrit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-08-15T00:33:43Z",
+      "side": 1,
+      "message": "ListChanges list the changes that match a query",
+      "range": {
+        "startLine": 158,
+        "startChar": 3,
+        "endLine": 158,
+        "endChar": 35
+      },
+      "revId": "5ffc6c3e0dac70dac39a35178ef0625079833b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
