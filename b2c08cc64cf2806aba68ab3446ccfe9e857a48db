@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c81803b_e90b5b85",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-15T01:13:05Z",
+      "side": 1,
+      "message": "plz also inline via fmt.Sprintf like L93.",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 36
+      },
+      "revId": "b2c08cc64cf2806aba68ab3446ccfe9e857a48db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0952d50e_9adb7466",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-15T01:13:05Z",
+      "side": 1,
+      "message": "ed",
+      "range": {
+        "startLine": 205,
+        "startChar": 13,
+        "endLine": 205,
+        "endChar": 14
+      },
+      "revId": "b2c08cc64cf2806aba68ab3446ccfe9e857a48db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5505b1e9_46612748",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-15T01:13:05Z",
+      "side": 1,
+      "message": "ditto for `ref` here, it will be implied from the RepoURL() which is typically a ref. and when it\u0027s not, it\u0027s better to not call it \"ref\" anyhow.",
+      "range": {
+        "startLine": 507,
+        "startChar": 55,
+        "endLine": 507,
+        "endChar": 58
+      },
+      "revId": "b2c08cc64cf2806aba68ab3446ccfe9e857a48db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
