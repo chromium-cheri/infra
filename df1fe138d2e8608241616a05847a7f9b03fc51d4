@@ -33,6 +33,144 @@
       "revId": "df1fe138d2e8608241616a05847a7f9b03fc51d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94b995c7_f8f36020",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-15T03:53:22Z",
+      "side": 1,
+      "message": "Be aware that the same tag name can have many values. Example:\n\n  cipd describe infra/tools/luci/bbagent/linux-amd64 -version Dl-GmgV8tocJ10AIdT5JJ-ksk-7_acgnsu-iUNLdVR8C\n\nThe code you have now will pick an arbitrary value for any given tag. This may not be what you want.\n\n\nAt a higher level, why is this a separate call than resolve? That\u0027s already doing a describe call. IIRC what we discussed in chat is that resolve() would do the describe and then cache all the data (including tags) related to the package.\n\nSo:\n\n   def tags(self):\n     self.resolve()\n     # look up cache entry and return tags\n\n?",
+      "range": {
+        "startLine": 91,
+        "startChar": 24,
+        "endLine": 91,
+        "endChar": 27
+      },
+      "revId": "df1fe138d2e8608241616a05847a7f9b03fc51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8c17d9f_213542b7",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-15T03:53:22Z",
+      "side": 1,
+      "message": "ah, didn\u0027t realize this name stuck. Consider renaming this to ecosystem_hash or something.",
+      "range": {
+        "startLine": 215,
+        "startChar": 31,
+        "endLine": 215,
+        "endChar": 45
+      },
+      "revId": "df1fe138d2e8608241616a05847a7f9b03fc51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "716d678f_0feae5fd",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-15T03:53:22Z",
+      "side": 1,
+      "message": "why is this an input to the cipd spec? We should look it up by version and then verify the external hash, right?",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 14
+      },
+      "revId": "df1fe138d2e8608241616a05847a7f9b03fc51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "169a5db9_670f14ef",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-15T03:53:22Z",
+      "side": 1,
+      "message": "didn\u0027t you just use this on the previous line?",
+      "range": {
+        "startLine": 214,
+        "startChar": 5,
+        "endLine": 214,
+        "endChar": 16
+      },
+      "revId": "df1fe138d2e8608241616a05847a7f9b03fc51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb853ea_79f903a3",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-15T03:53:22Z",
+      "side": 1,
+      "message": "why is this required as an input to the checkout? It already has the spec, right?",
+      "range": {
+        "startLine": 233,
+        "startChar": 44,
+        "endLine": 233,
+        "endChar": 55
+      },
+      "revId": "df1fe138d2e8608241616a05847a7f9b03fc51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb901274_7f512cd9",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-15T03:53:22Z",
+      "side": 1,
+      "message": "this seems like the wrong place to do this to me; I think \u0027do_checkout\u0027 should have exactly one behavior which is to fetch the non-cached source to disk. The fetch_source function above should wrap this like (pseudocode):\n\n   if not source_spec.check():\n     upload_source(_do_checkout(...))\n\n   source_spec.extract()\n\n   # do the rest of the source transformation\n\nWe should always be using the cached sources for the actual build, and all source methods should be cached in the same way with the same logic.",
+      "range": {
+        "startLine": 283,
+        "startChar": 4,
+        "endLine": 283,
+        "endChar": 18
+      },
+      "revId": "df1fe138d2e8608241616a05847a7f9b03fc51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
