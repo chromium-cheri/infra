@@ -154,3 +154,14 @@ func (gc *GerritClient) GetMergeable(ctx context.Context, req *gerrit.GetMergeab
 func (gc *GerritClient) ListFiles(ctx context.Context, req *gerrit.ListFilesRequest, opts ...grpc.CallOption) (*gerrit.ListFilesResponse, error) {
 	return nil, fmt.Errorf("Fake ListFiles not yet implemented")
 }
+
+// ListsChanges that match a query.
+//
+// Note, although the Gerrit API supports multiple queries, for which
+// it can return multiple lists of changes, this is not a foreseen use-case
+// so this API just includes one query with one returned list of changes.
+//
+// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#list-changes
+func (g *GerritClient) ListChanges(ctx context.Context, in *gerrit.ListChangesRequest, opts ...grpc.CallOption) (*gerrit.ListChangesResponse, error) {
+	return nil, fmt.Errorf("Fake ListChanges not yet implemented")
+}
