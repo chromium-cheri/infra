@@ -16,6 +16,23 @@
       "revId": "df286e0f52ea69ab6851d17963097a79908efc1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1f8315c_ddd38a7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-15T01:00:01Z",
+      "side": 1,
+      "message": "ah, there are no tests. So, you should add at least one that simulates some relevantCommits already written.",
+      "revId": "df286e0f52ea69ab6851d17963097a79908efc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
