@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "31eb082f_de241f07",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-16T23:20:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94b995c7_f8f36020",
+      "range": {
+        "startLine": 91,
+        "startChar": 24,
+        "endLine": 91,
+        "endChar": 27
+      },
+      "revId": "df1fe138d2e8608241616a05847a7f9b03fc51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8c17d9f_213542b7",
         "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
         "patchSetId": 4
@@ -79,6 +103,30 @@
       "revId": "df1fe138d2e8608241616a05847a7f9b03fc51d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bb362de_a61b34ec",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-16T23:20:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8c17d9f_213542b7",
+      "range": {
+        "startLine": 215,
+        "startChar": 31,
+        "endLine": 215,
+        "endChar": 45
+      },
+      "revId": "df1fe138d2e8608241616a05847a7f9b03fc51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +153,30 @@
     },
     {
       "key": {
+        "uuid": "c530d659_844938b9",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-16T23:20:22Z",
+      "side": 1,
+      "message": "Two possibility,\n1. source is not cached: We need to tag the source package with external hash, that\u0027s why setting it here, because this source_spec will be built.\n\n2. source is cached: We want to compare current and stored tags. Now that uses existing resolve function, which uses symver to find the package. So passing source_hash should not be a problem IMO.",
+      "parentUuid": "716d678f_0feae5fd",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 14
+      },
+      "revId": "df1fe138d2e8608241616a05847a7f9b03fc51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "169a5db9_670f14ef",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 4
@@ -125,6 +197,30 @@
       "revId": "df1fe138d2e8608241616a05847a7f9b03fc51d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbadfa15_24ddc410",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-16T23:20:22Z",
+      "side": 1,
+      "message": "source_hash is basically current hash of external source. Now since we did this source cache for git only, source_hash is set to None for others.",
+      "parentUuid": "169a5db9_670f14ef",
+      "range": {
+        "startLine": 214,
+        "startChar": 5,
+        "endLine": 214,
+        "endChar": 16
+      },
+      "revId": "df1fe138d2e8608241616a05847a7f9b03fc51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +247,30 @@
     },
     {
       "key": {
+        "uuid": "c0debbb5_e538f0cf",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-16T23:20:22Z",
+      "side": 1,
+      "message": "In case the source is not caches, we would need to do the actual checkout. Now source_hash is used for checking out in git.\n\nIt was acquired by git ls-remote, step, but we ought to do the real checkout.",
+      "parentUuid": "acb853ea_79f903a3",
+      "range": {
+        "startLine": 233,
+        "startChar": 44,
+        "endLine": 233,
+        "endChar": 55
+      },
+      "revId": "df1fe138d2e8608241616a05847a7f9b03fc51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb901274_7f512cd9",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 4
@@ -171,6 +291,30 @@
       "revId": "df1fe138d2e8608241616a05847a7f9b03fc51d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfeb8b4e_052a2cbb",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-16T23:20:22Z",
+      "side": 1,
+      "message": "I do agree with what you\u0027re saying. But I am intending to insert source_cache logic in one CL and using source_cache in other. As we develop source cache for all source methods, we would transition to exactly what you\u0027re describing above. But in the meantime, Trying to keep the flow as it was with caching the source as an extra work.\n\nBut I see what you\u0027re saying here, if we do checkout every time (with source upload feature on), we might get duplicate packages uploaded? I added the logic to take care of that.",
+      "parentUuid": "bb901274_7f512cd9",
+      "range": {
+        "startLine": 283,
+        "startChar": 4,
+        "endLine": 283,
+        "endChar": 18
+      },
+      "revId": "df1fe138d2e8608241616a05847a7f9b03fc51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
