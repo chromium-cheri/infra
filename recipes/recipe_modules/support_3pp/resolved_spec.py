@@ -212,13 +212,13 @@ class ResolvedSpec(object):
     """
     return self._all_deps_and_tools
 
-  def cipd_spec(self, version, infra_3pp_hash=None):
+  def cipd_spec(self, version, ecosystem_hash=None):
     """Returns a CIPDSpec object for the result of building this ResolvedSpec's
     package/platform/version.
 
     Args:
       * version (str) - The symver of this package to get the CIPDSpec for.
-      * infra_3pp_hash(str|None) - The infra ecosystem hash. This will be used
+      * ecosystem_hash(str|None) - The infra ecosystem hash. This will be used
       to set an extra_tag for built package before uploading. It will not be
       passed when fetching sources in source stage.
     """
@@ -229,7 +229,8 @@ class ResolvedSpec(object):
     patch_ver = self.create_pb.source.patch_version
 
     extra_tags = {}
-    extra_tags['3pp_ecosystem_hash'] = infra_3pp_hash
+    if ecosystem_hash:
+      extra_tags['3pp_ecosystem_hash'] = ecosystem_hash
     if self.create_pb.package.alter_version_re:
       extra_tags['real_version'] = version
       version = re.sub(
@@ -240,6 +241,23 @@ class ResolvedSpec(object):
     symver = '%s%s' % (version, '.'+patch_ver if patch_ver else '')
 
     return self._cipd_spec_pool.get(pkg_name, symver, extra_tags)
+
+  def source_cipd_spec(self, version, source_hash):
+    """Returns a CIPDSpec object for the result of building this ResolvedSpec's
+    source package.
+
+    Args:
+      * version (str) - The symver of this package to get the CIPDSpec for.
+      * source_hash(str|None) - The external hash. This will be used
+        to set an extra_tag for built package before uploading.
+    """
+    pkg_name = self.source_cache
+    extra_tags = {
+      'external_hash' : source_hash
+    }
+
+    return self._cipd_spec_pool.get(
+        pkg_name, version, extra_tags) if pkg_name else None
 
   @property
   def _sort_tuple(self):
