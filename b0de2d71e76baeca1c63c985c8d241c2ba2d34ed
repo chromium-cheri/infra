@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea9bbdb2_626c78cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-08-16T22:58:49Z",
+      "side": 1,
+      "message": "My 2¢.\n\nThat sounds like a bug in gomock. I personally tend to avoid mocks, because they tend to degenerate to unreadable test code when multiple people work on a code base over the years. I prefer fakes, because with Go struct embedding[1] it is easy to create a one-off fake per test case that overrides one method. It makes the code more linear.\n\nIn practice, cmp.Diff()[2] works with protos just fine with the adapter[3], so I\u0027d much prefer to convert in the future, albeit it\u0027s outside the scope of this CL which resolves this in a different way.\n\n[1] https://golang.org/doc/effective_go.html#embedding\n[2] https://pkg.go.dev/github.com/google/go-cmp/cmp\n[3] https://pkg.go.dev/google.golang.org/protobuf/testing/protocmp?tab\u003ddoc#Transform",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "b0de2d71e76baeca1c63c985c8d241c2ba2d34ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01c94ba6_d728ad96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-08-16T22:58:49Z",
+      "side": 1,
+      "message": "Looks like you need to roll https://crrev.com/c/2352646 in first.",
+      "revId": "b0de2d71e76baeca1c63c985c8d241c2ba2d34ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
