@@ -73,6 +73,30 @@
       "revId": "8178a53ebd21ed56e990f8d4e37fd376fc669ee9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab7132fc_095901d8",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-17T18:06:34Z",
+      "side": 1,
+      "message": "thanks for the reminder\nadded to v3/monorail_servicer.py just like we have for \nv0/monorail_servicer.py\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/api/monorail_servicer.py;l\u003d337?q\u003dmonorail_ser\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F",
+      "parentUuid": "1fd7ac28_14fe9781",
+      "range": {
+        "startLine": 235,
+        "startChar": 6,
+        "endLine": 235,
+        "endChar": 25
+      },
+      "revId": "8178a53ebd21ed56e990f8d4e37fd376fc669ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
