@@ -238,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "bd926efe_a5d68596",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-17T21:09:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e66a403_d5a01ae8",
+      "range": {
+        "startLine": 242,
+        "startChar": 8,
+        "endLine": 242,
+        "endChar": 37
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06ad5876_f0704568",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 2
@@ -258,6 +282,30 @@
       "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d9c917a_645001b0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-17T21:09:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06ad5876_f0704568",
+      "range": {
+        "startLine": 243,
+        "startChar": 24,
+        "endLine": 243,
+        "endChar": 55
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
