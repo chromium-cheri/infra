@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b8a30c1_ed582007",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-17T14:10:20Z",
+      "side": 1,
+      "message": "Thanks for taking care of this!",
+      "revId": "0db39f94fecd92bd05a078e6f8fde4139bf13a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36643e9c_c99bab2a",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1874,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-17T14:10:20Z",
+      "side": 1,
+      "message": "I find this a little confusing. Can we have it return actual approvalvalues (maybe set the approval_id to the issue_id for testing), and empty comment pbs?",
+      "revId": "0db39f94fecd92bd05a078e6f8fde4139bf13a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
