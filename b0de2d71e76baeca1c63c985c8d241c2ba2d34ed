@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ea8ec5d9_9b69028c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-17T18:55:37Z",
+      "side": 1,
+      "message": "A little background about the issue: this started to happen when pb.go files were regenerated using a newer protoc. With the newer version, additional private fields were added to pb messages.\n\nIt doesn\u0027t feel like a bug in gomock since structs aren\u0027t strictly identical. gomock provides alternative comparisons but none work well with proto messages. It feels the only way to solve this problem is to:\n1) have a standard interface for comparison among structs - hard to coordinate\n2) allow users to process input on their own - complicates implementation\n3) just rely on custom matcher - fastest way to move forward, while not (too) hacky\n\nProbably the best forward long-term is to create stubs or fakes, but I suggest we keep this for short term. Note that I\u0027m writing cr-rev which will need to test gitiles and I\u0027ll likely introduce stubs there, which may be promoted to gitiles package itself.",
+      "parentUuid": "ea9bbdb2_626c78cc",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "b0de2d71e76baeca1c63c985c8d241c2ba2d34ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c94ba6_d728ad96",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
