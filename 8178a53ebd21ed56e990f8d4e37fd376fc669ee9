@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "5f1131c6_6e2ef1ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-17T14:01:49Z",
+      "side": 1,
+      "message": "I think these are great design choices!",
+      "revId": "8178a53ebd21ed56e990f8d4e37fd376fc669ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85424f3d_43aecd21",
         "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
         "patchSetId": 4
@@ -30,6 +47,29 @@
       "writtenOn": "2020-08-13T23:03:30Z",
       "side": 1,
       "message": "for removing REQUIRED:\nreasoning is why bother users with an error. AFACT, nothing on aip.dev/234 says that a request is required.\n\nFor not returning NOOP issues\nlooking through I also see no explicit guidance on whether or not to return resources where the requested changes were NOOP, except for\n`The response message must include one repeated field corresponding to the resources that were updated.`\nwhich, if taken literally, means don\u0027t include issues that weren\u0027t updated.\n\nI went with leaving NOOP issues out of the response since it can be an easy way to indicate to users that the requested change for that issue was NOOP.",
+      "revId": "8178a53ebd21ed56e990f8d4e37fd376fc669ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1fd7ac28_14fe9781",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-17T14:01:49Z",
+      "side": 1,
+      "message": "Just confirming this translates into one of the exception types mentioned in the proto",
+      "range": {
+        "startLine": 235,
+        "startChar": 6,
+        "endLine": 235,
+        "endChar": 25
+      },
       "revId": "8178a53ebd21ed56e990f8d4e37fd376fc669ee9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
