@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aec74931_bc191e19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-08-17T18:38:50Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "4901be7ddb6a11b61763671fa86663a7e40fd452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79146408_e7709f19",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-08-17T18:38:50Z",
+      "side": 1,
+      "message": "This is a confusing way to describe this test case since it represents a bot with no model dimension (which also happens to have other dimensions) rather than a bot with a weird model key.\n\nA more readable way to handle this test case is to feed the bot dimensions into the input in a more general form, e.g.\nbotDimensions: {\"fake-key:fake-value\", \"label-model:fake-model\"} and have the shared code convert it into StringPair\u0027s.",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 32
+      },
+      "revId": "4901be7ddb6a11b61763671fa86663a7e40fd452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
