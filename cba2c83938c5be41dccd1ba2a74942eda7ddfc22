@@ -16,6 +16,24 @@
       "revId": "cba2c83938c5be41dccd1ba2a74942eda7ddfc22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45f38d71_0b1cffd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-08-17T21:22:08Z",
+      "side": 1,
+      "message": ".expect_tests_pretest.py is run by our python unit testing framework before running the tests. We want it to add the GAEv1 libraries and then run `appengine_config.py` in order to reproduce the App Engine dev server environment.\n\nFor this file, I\u0027ve copied https://source.chromium.org/chromium/infra/infra/+/master:appengine_module/expect_tests_pretest.py and re-added Monorail\u0027s custom modifications, which are adding `mox` and some environment variables.",
+      "parentUuid": "c0690b4a_48849b70",
+      "revId": "cba2c83938c5be41dccd1ba2a74942eda7ddfc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
