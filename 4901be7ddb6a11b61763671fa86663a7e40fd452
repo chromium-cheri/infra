@@ -39,6 +39,30 @@
       "revId": "4901be7ddb6a11b61763671fa86663a7e40fd452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88d41619_a31f042f",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-08-17T20:27:53Z",
+      "side": 1,
+      "message": "Exactly. Feed bot dimensions as this comment suggested.",
+      "parentUuid": "79146408_e7709f19",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 32
+      },
+      "revId": "4901be7ddb6a11b61763671fa86663a7e40fd452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
