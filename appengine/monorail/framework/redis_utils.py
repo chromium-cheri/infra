@@ -2,7 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 """A utility module for interfacing with Redis conveniently. """
-import json
+import pickle
 import logging
 
 import redis
@@ -82,7 +82,7 @@ def SerializeValue(value, pb_class=None):
   if pb_class and pb_class is not int:
     return protobuf.encode_message(value)
   else:
-    return json.dumps(value)
+    return pickle.dumps(value)
 
 
 def DeserializeValue(value, pb_class=None):
@@ -91,4 +91,4 @@ def DeserializeValue(value, pb_class=None):
   if pb_class and pb_class is not int:
     return protobuf.decode_message(pb_class, value)
   else:
-    return json.loads(value)
+    return pickle.loads(value)
