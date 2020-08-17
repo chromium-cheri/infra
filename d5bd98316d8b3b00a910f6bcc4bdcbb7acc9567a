@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e352d1d4_b4a974b2",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-17T23:36:35Z",
+      "side": 1,
+      "message": "Hm... I\u0027m just realizing now that this `extra_tags` thing is incorrect. The key for the spec is only (pkg, symver), which means that if someone asks for\n\n   (\"some/package\", \"1.2.3\", {})\n\nAnd then someone else asks for\n\n   (\"some/package\", \"1.2.3\", {\"cool\": \"tag\"})\n\nThe second `get` will return the first spec.\n\nEither `extra_tags` should be part of `key`, somehow, or `get()` should not keep _spec_cache, since _version_cache is shared between all CIPDSpec instances anyway. Probably the second. WDYT?",
+      "range": {
+        "startLine": 23,
+        "startChar": 53,
+        "endLine": 23,
+        "endChar": 63
+      },
+      "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf8c6732_40f517b0",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-17T23:36:35Z",
+      "side": 1,
+      "message": "why not modify version cache to\n\n  (pkg, symver) -\u003e (instance_id, (tagname -\u003e tag_value_set))\n\n?",
+      "range": {
+        "startLine": 43,
+        "startChar": 26,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50764641_617fee1a",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-17T23:36:35Z",
+      "side": 1,
+      "message": "this will only cache the tags on this particular instance of CIPDSpec; If multiple things construct the same CIPDSpec, only one of them will have _tags, and others will have blank tags.",
+      "range": {
+        "startLine": 94,
+        "startChar": 11,
+        "endLine": 94,
+        "endChar": 16
+      },
+      "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0a4ca05_d3d261ef",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-17T23:36:35Z",
+      "side": 1,
+      "message": "probably should be `external_hash` to match the tag? Makes grepping code easier when these names don\u0027t change.",
+      "range": {
+        "startLine": 251,
+        "startChar": 8,
+        "endLine": 251,
+        "endChar": 19
+      },
+      "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a77e4e12_8a5d44d5",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-17T23:36:35Z",
+      "side": 1,
+      "message": "these two are always treated as a pair. WDYT about creating a ResolvedVersion object which acts as Symver + ExternalHash, and then changing code everywhere to use/expect ResolvedVersion? I think this would make some of the function signatures make more sense, and would help prevent bugs where these two values could get desynchronized.\n\n(and, of course, ResolvedVersion could have an empty ExternalHash if that wasn\u0027t part of the resolution)\n\n((if you agree, it can be a later CL))",
+      "range": {
+        "startLine": 165,
+        "startChar": 9,
+        "endLine": 165,
+        "endChar": 29
+      },
+      "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f25a0021_113bc6d9",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-17T23:36:35Z",
+      "side": 1,
+      "message": "(the ResolvedVersion idea would make this code clearer, too:\n\n   if version.external_hash !\u003d external_hash:\n     ...\n\nwhere `version` is a ResolvedVersion instance)",
+      "range": {
+        "startLine": 224,
+        "startChar": 9,
+        "endLine": 224,
+        "endChar": 22
+      },
+      "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2daacce3_ded4bed9",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-17T23:36:35Z",
+      "side": 1,
+      "message": "this looks like we\u0027re going to do two `check` steps back to back?\n\nThe point of the \u0027describe\u0027 (now check()) was to help cut down on double registrations in CIPD. Previously\n\n  * New version 1.2.3 becomes available\n  * Mac and Linux builders both run\n  * Mac and Linux builders both do checkouts\n  * Mac and Linux builders both upload sources (oops, we\u0027ve registered the source package multiple times)\n\nIdeally the source is deterministic (which it WILL be with your new improvements, so this becomes less problematic), but previously it wasn\u0027t (some small variations in timestamps or something in a file could cause non-determinism)\n\nThe construction\n\n * check to see if CIPD package is uploaded\n * build CIPD package (local operation, takes time)\n * check again (to see if someone else uploaded)\n * upload + register package\n\nHelped reduce the likelihood that we\u0027d double upload.\n\nThe code right now does:\n  * check\n  * check\n  * build\n  * upload",
+      "range": {
+        "startLine": 282,
+        "startChar": 47,
+        "endLine": 282,
+        "endChar": 52
+      },
+      "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
