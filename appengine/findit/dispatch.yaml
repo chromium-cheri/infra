@@ -11,10 +11,10 @@ dispatch:
   - url: "*/findit/internal/*"
     module: findit-backend
 
-  - url: "*/disabled-tests/detection/cron/*"
+  - url: "*/disabled-tests/cron/*"
     module: disabled-test-detection-backend
 
-  - url: "*/disabled-tests/detection/task/*"
+  - url: "*/disabled-tests/task/*"
     module: disabled-test-detection-backend
 
   - url: "*/flake/detection/cron/*"
