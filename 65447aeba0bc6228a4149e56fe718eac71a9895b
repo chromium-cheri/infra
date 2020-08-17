@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c3b0431_e43eeacc",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/nic/list_nic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-17T17:15:40Z",
+      "side": 0,
+      "message": "Probably in the following CLs, we should validate the state/zone filter and return it in client-side if they\u0027re not valid, so that we can print cmd help msg.",
+      "range": {
+        "startLine": 106,
+        "startChar": 18,
+        "endLine": 106,
+        "endChar": 30
+      },
+      "revId": "65447aeba0bc6228a4149e56fe718eac71a9895b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
