@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "838a5a88_631ca63e",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-17T19:17:58Z",
+      "side": 1,
+      "message": "Suggest making this State type rather than string, and having Read() check if it\u0027s an invalid value.",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 13
+      },
+      "revId": "a24b3b3494d23bc6937a4e867891ba596ade0574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf98953f_7287a798",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-17T19:17:58Z",
+      "side": 1,
+      "message": "This should be State type rather than string?  The caller passes a State type",
+      "range": {
+        "startLine": 92,
+        "startChar": 52,
+        "endLine": 92,
+        "endChar": 57
+      },
+      "revId": "a24b3b3494d23bc6937a4e867891ba596ade0574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a848e80e_182aaf1a",
         "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
         "patchSetId": 12
