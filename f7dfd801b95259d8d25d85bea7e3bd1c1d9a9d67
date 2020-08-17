@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e1cff48_c3a20269",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/detect_test_disablement.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-17T18:04:43Z",
+      "side": 0,
+      "message": "Add this empty line back?",
+      "revId": "f7dfd801b95259d8d25d85bea7e3bd1c1d9a9d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "954e6257_f38443f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-17T18:04:43Z",
+      "side": 1,
+      "message": "I would suggest to split this CL into 2 smaller ones:\n1. rename `disabled-test-detection-backend` to `disabled-test-backend` \n2. add the new task\n\nAnd for 2, I\u0027d suggest to have the new task implementation, then add the new task to enable it. WDYT?",
+      "revId": "c9ff59dde173e78657a42de2d06d1a82467a80de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c471091a_532e9b04",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-17T18:04:43Z",
+      "side": 1,
+      "message": "If we have splitted tasks, maybe we can have them more frequently?",
+      "range": {
+        "startLine": 58,
+        "startChar": 18,
+        "endLine": 58,
+        "endChar": 21
+      },
+      "revId": "c9ff59dde173e78657a42de2d06d1a82467a80de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93aa7bd3_d0f348b0",
+        "filename": "appengine/findit/handlers/disabled_tests/export/__init__.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-17T18:04:43Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "c9ff59dde173e78657a42de2d06d1a82467a80de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f2a3da5_00d1629c",
+        "filename": "appengine/findit/handlers/disabled_tests/export/export_test_disablement.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-17T18:04:43Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "c9ff59dde173e78657a42de2d06d1a82467a80de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
