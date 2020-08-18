@@ -26,7 +26,7 @@ _DEFAULT_CONFIG = 'Unknown'
 _ISSUE_LINK_REGEX = [
     re.compile(r'^(?:https?://)?crbug.com/([0-9]+)$'),
     re.compile(
-      r'^(?:https?://)?bugs.chromium.org/p/chromium/issues/detail\?id=([0-9]+)$'
+        r'^(?:https?://)?bugs.chromium.org/p/chromium/issues/detail\?id=([0-9]+)$'
     )
 ]
 
@@ -247,7 +247,7 @@ def _GetLocationBasedTags(test_tags, step_name, test_name, normalized_step_name,
     return tags_from_flake
   return _CreateLocationBasedTags(build_id, step_name, test_name,
                                   normalized_step_name, normalized_test_name,
-                                  component_mapping, watchlists)
+                                  component_mapping, {}, watchlists)
 
 
 def _GetLocationBasedTagsFromFlake(luci_project, normalized_step_name,
@@ -262,10 +262,9 @@ def _GetLocationBasedTagsFromFlake(luci_project, normalized_step_name,
       t for t in (flake.tags or []) if t.split('::')[0] in _LOCATION_BASED_TAGS
   ])
 
-
 def _CreateLocationBasedTags(build_id, step_name, test_name,
                              normalized_step_name, normalized_test_name,
-                             component_mapping, watchlists):
+                             component_mapping, team_mapping, watchlists):
   """Creates location-based tags for gtests and webkit layout tests."""
   location = test_tag_util.GetTestLocation(
       build_id, step_name, test_name, normalized_step_name
@@ -273,14 +272,14 @@ def _CreateLocationBasedTags(build_id, step_name, test_name,
   if location:
     component = test_tag_util.GetTestComponentFromLocation(
         location, component_mapping)
-    team = test_tag_util.DEFAULT_VALUE
+    team = test_tag_util.GetTestTeamFromLocation(location, team_mapping)
     return test_tag_util.GetTagsFromLocation(set(), location, component, team,
                                              watchlists)
   return {
+      'team::%s' % test_tag_util.DEFAULT_VALUE,
       'component::%s' % test_tag_util.DEFAULT_VALUE,
       'parent_component::%s' % test_tag_util.DEFAULT_VALUE
   }
-
 
 def _GetLocationBasedTagsForGPUTest(build_id, step_name):
   """Gets location-based tags for GPU tests."""
