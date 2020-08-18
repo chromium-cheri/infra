@@ -8,8 +8,11 @@ import (
 	"context"
 	"fmt"
 	"net"
+	"net/url"
+	"path"
 	"strings"
 	"sync"
+	"time"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 	"go.chromium.org/chromiumos/config/go/api/test/tls/dependencies/longrunning"
@@ -44,6 +47,261 @@ func (s *server) Serve(l net.Listener) error {
 	tls.RegisterCommonServer(server, s)
 	longrunning.RegisterOperationsServer(server, s.lroMgr)
 	return server.Serve(l)
+}
+
+func (s *server) provision(req *tls.ProvisionRequest, op *longrunning.Operation) {
+	// Set a timeout for provisioning.
+	ctx, cancel := context.WithTimeout(context.Background(), 1*time.Hour)
+	defer cancel()
+
+	// Create a copy of op to update with lroMgr whether the provisioning
+	// finishes/cancels/times out.
+	updatedOp := *op
+
+	// Always sets the updatedOp to done and update the Operation with lroMgr.
+	defer func() {
+		updatedOp.Done = true
+		if err := s.lroMgr.updateOperation(op, &updatedOp); err != nil {
+			// TODO(kimjae): Redirect this to TLS server's log file.
+			fmt.Println(err)
+		}
+	}()
+
+	// TODO(crbug.com/1077056): Use CacheForDut from TLW server for images that
+	// need to be fetched. (e.g. kernel, root, stateful, DLCs, etc)
+	var pathPrefix string
+	gsPathPrefixToGsCacheURL := func(prefix string) (string, error) {
+		tmpGsCacheServer := "http://chromeos6-devserver4:8888/download"
+		gsURL, gsURLErr := url.Parse(tmpGsCacheServer)
+		if gsURLErr != nil {
+			return "", gsURLErr
+		}
+		u, uErr := url.Parse(prefix)
+		if uErr != nil {
+			return "", uErr
+		}
+		gsURL.Path = path.Join(gsURL.Path, u.Host, u.Path)
+		return gsURL.String(), nil
+	}
+
+	var targetVersion string
+
+	// Verify the incoming request path oneof is valid.
+	switch req.GetImage().GetPathOneof().(type) {
+	// Requests with gs_path_prefix are in the formats:
+	// gs://chromeosreleases/canary-channel/eve/13388.0.0
+	// gs://chromeos-image-archive/eve-release/R86-13388.0.0
+	case *tls.ProvisionRequest_ChromeOSImage_GsPathPrefix:
+		gsPathPrefix := req.GetImage().GetGsPathPrefix()
+		var err error
+		if pathPrefix, err = gsPathPrefixToGsCacheURL(gsPathPrefix); err != nil {
+			updatedOp.Result = createOperationError(
+				codes.InvalidArgument,
+				"Bad ProvisionRequest_ChromeOSImage_GsPathPrefix in request",
+				tls.ProvisionResponse_REASON_INVALID_REQUEST)
+			return
+		}
+		if targetVersion, err = gsPathPrefixToCrOSVersion(gsPathPrefix); err != nil {
+			updatedOp.Result = createOperationError(
+				codes.InvalidArgument,
+				"Bad ProvisionRequest_ChromeOSImage_GsPathPrefix in request",
+				tls.ProvisionResponse_REASON_INVALID_REQUEST)
+			return
+		}
+	default:
+		updatedOp.Result = createOperationError(
+			codes.InvalidArgument,
+			"Unsupported isProvisionRequest_ChromeOSImage_PathOneof in request",
+			tls.ProvisionResponse_REASON_INVALID_REQUEST)
+		return
+	}
+
+	// Verify that the DUT is reachable.
+	addr, err := s.getSSHAddr(ctx, req.GetName())
+	if err != nil {
+		updatedOp.Result = createOperationError(
+			codes.FailedPrecondition,
+			"DUT SSH address unattainable prior to provisioning",
+			tls.ProvisionResponse_REASON_DUT_UNREACHABLE_PRE_PROVISION)
+		return
+	}
+	var c *ssh.Client
+	clientOk := false
+	defer func() {
+		if c == nil {
+			return
+		}
+		if clientOk {
+			s.clientPool.Put(addr, c)
+		} else {
+			go c.Close()
+		}
+	}()
+	// Retry once, in case we get a bad SSH client out of the pool.
+	for i := 0; i < 2; i++ {
+		c, err = s.clientPool.Get(addr)
+		if err != nil {
+			updatedOp.Result = createOperationError(
+				codes.FailedPrecondition,
+				"DUT unreachable prior to provisioning",
+				tls.ProvisionResponse_REASON_DUT_UNREACHABLE_PRE_PROVISION)
+			return
+		}
+		session, err := c.NewSession()
+		if err != nil {
+			// This client is probably bad, so close and stop using it.
+			go c.Close()
+			continue
+		}
+		session.Close()
+		break
+	}
+
+	type job struct {
+		Name string
+		Func func() *longrunning.Operation_Error
+	}
+	var pipeline []job
+
+	// Get the current OS version.
+	if version, err := getOSVersion(c); err != nil {
+		updatedOp.Result = createOperationError(
+			codes.Aborted,
+			"Failed to get the OS version from DUT",
+			tls.ProvisionResponse_REASON_PROVISIONING_FAILED)
+		return
+		// Only provision the OS of the DUT if it's not on the requested version.
+	} else if version != targetVersion {
+		// Get the kernel and root partitions to update.
+		partitions, err := getPartitionsToUpdate(c)
+		if err != nil {
+			updatedOp.Result = createOperationError(
+				codes.Aborted,
+				"Failed to get kernel and root partitions to update",
+				tls.ProvisionResponse_REASON_PROVISIONING_FAILED)
+			return
+		}
+
+		pipeline = append(pipeline,
+			job{
+				Name: "StopSystemDaemons",
+				Func: func() *longrunning.Operation_Error {
+					if stopSystemDaemons(c) != nil {
+						return createOperationError(
+							codes.Aborted,
+							"Failed to stop system daemons",
+							tls.ProvisionResponse_REASON_PROVISIONING_FAILED)
+					}
+					return nil
+				},
+			},
+			job{
+				Name: "ProvisionOS",
+				Func: func() *longrunning.Operation_Error {
+					version, err := getOSVersion(c)
+					if err != nil {
+						return createOperationError(
+							codes.Aborted,
+							"Failed to get the OS version from DUT",
+							tls.ProvisionResponse_REASON_PROVISIONING_FAILED)
+					}
+					// Only provision the DUT if it's not on the requested version.
+					if version != targetVersion {
+						if len(provisionOS(c, pathPrefix, partitions)) > 0 {
+							return createOperationError(
+								codes.Aborted,
+								"Failed to provision the OS",
+								tls.ProvisionResponse_REASON_PROVISIONING_FAILED)
+						}
+					}
+					return nil
+				},
+			},
+			job{
+				Name: "SetNextKernel",
+				Func: func() *longrunning.Operation_Error {
+					if setNextKernel(c, partitions) != nil {
+						return createOperationError(
+							codes.Aborted,
+							"Failed to set next kernel",
+							tls.ProvisionResponse_REASON_PROVISIONING_FAILED)
+					}
+					return nil
+				},
+			},
+			job{
+				Name: "RebootDUT",
+				Func: func() *longrunning.Operation_Error {
+					if rebootDUT(c) != nil {
+						return createOperationError(
+							codes.Aborted,
+							"Failed reboot DUT",
+							tls.ProvisionResponse_REASON_PROVISIONING_FAILED)
+					}
+					return nil
+				},
+			},
+			job{
+				Name: "VerifyDUT",
+				Func: func() *longrunning.Operation_Error {
+					if verifyDUT(c) != nil {
+						return createOperationError(
+							codes.Aborted,
+							"DUT unreachable after provisioning",
+							tls.ProvisionResponse_REASON_DUT_UNREACHABLE_POST_PROVISION)
+					}
+					return nil
+				},
+			})
+	}
+	// TODO(crbug.com/1077056): Provision DLCs.
+
+	pipelineIdx := 0
+	pipelineCh := make(chan error)
+	// Start the first in the pipeline of tasks.
+	go func() {
+		pipelineCh <- nil
+	}()
+
+	for {
+		select {
+		case <-ctx.Done():
+			// Wait for the latest running in pipeline to complete.
+			select {
+			case <-pipelineCh:
+				break
+			}
+			updatedOp.Result = createOperationError(
+				codes.DeadlineExceeded,
+				"Provisioning timed out",
+				tls.ProvisionResponse_REASON_PROVISIONING_TIMEDOUT)
+			return
+		case <-pipelineCh:
+			// Check if the pipeline is exhausted.
+			if pipelineIdx == len(pipeline) {
+				updatedOp.Result = createOperationResponse()
+				return
+			}
+			job := pipeline[pipelineIdx]
+			if result := job.Func(); result != nil {
+				updatedOp.Result = result
+				return
+			}
+			go func() {
+				pipelineCh <- nil
+				pipelineIdx++
+			}()
+		}
+	}
+}
+
+func (s *server) Provision(ctx context.Context, req *tls.ProvisionRequest) (*longrunning.Operation, error) {
+	op := s.lroMgr.newOperation()
+	defer func() {
+		// Launch the provisioning in a goroutine.
+		go s.provision(req, op)
+	}()
+	return op, status.Error(codes.OK, "Provisioning started")
 }
 
 func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Common_ExecDutCommandServer) error {
