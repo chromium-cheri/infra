@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0672b76d_bdc3537e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-18T00:54:47Z",
+      "side": 1,
+      "message": "To get implementation of Provisioning rolling that uses GS Cache instead of CacheForDut.\n\nThis is because mocking things in unittests turned out to be more complex especially with third party packages that can\u0027t be easily interfaced.",
+      "revId": "b58386eaf0a130333f116cee302ca6fe7b00fbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
