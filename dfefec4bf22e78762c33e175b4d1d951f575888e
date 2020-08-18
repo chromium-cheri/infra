@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e607db8a_ad6feb04",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-18T22:28:12Z",
+      "side": 1,
+      "message": "We are adding delta blocking/blocked_on issues to conflict_iids\n\nso refs_dict needs refs for these issues for below.",
+      "revId": "dfefec4bf22e78762c33e175b4d1d951f575888e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
