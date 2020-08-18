@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f4e7d44_f65eff48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-18T21:11:02Z",
+      "side": 1,
+      "message": "Import all description fields from crimson - https://godoc.org/go.chromium.org/luci/machine-db/api/crimson/v1#Datacenter",
+      "revId": "d77fcb3bd7fcc2796c3ee7e972e7492bd1a9476d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
