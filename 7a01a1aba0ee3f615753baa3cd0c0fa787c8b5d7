@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "bd61aa79_34042cbe",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/search-hostname.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-18T05:48:02Z",
+      "side": 1,
+      "message": "kk, please add a TODO comment for all console log.",
+      "parentUuid": "5f9cd449_e135e41e",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 48
+      },
+      "revId": "7a01a1aba0ee3f615753baa3cd0c0fa787c8b5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7fb566ea_c2a60d06",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/state/actions.ts",
         "patchSetId": 7
@@ -284,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "ea632a0d_fcbeb11c",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/state/reducer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-18T05:48:02Z",
+      "side": 1,
+      "message": "could you file a bug to track this?",
+      "parentUuid": "82aec9e7_dcb1e748",
+      "range": {
+        "startLine": 11,
+        "startChar": 47,
+        "endLine": 11,
+        "endChar": 53
+      },
+      "revId": "7a01a1aba0ee3f615753baa3cd0c0fa787c8b5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "121580eb_f4f606d4",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/state/reducer.ts",
         "patchSetId": 7
@@ -319,6 +367,30 @@
       "side": 1,
       "message": "When we define an action, the object should never null. So when we dispatch the actions, we will never dispatch null actions. Because of that, most people omit a check here. I can add one if needed though.",
       "parentUuid": "121580eb_f4f606d4",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "7a01a1aba0ee3f615753baa3cd0c0fa787c8b5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d1240c3_cbc7fdd1",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/state/reducer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-18T05:48:02Z",
+      "side": 1,
+      "message": "ack.",
+      "parentUuid": "9b3f41a7_35f17113",
       "range": {
         "startLine": 12,
         "startChar": 10,
