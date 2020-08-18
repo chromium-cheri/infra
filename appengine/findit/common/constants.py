@@ -12,7 +12,7 @@ API_EXPLORER_CLIENT_ID = '292824132082.apps.googleusercontent.com'
 # Names of all modules.
 WATERFALL_BACKEND = 'waterfall-backend'
 FLAKE_DETECTION_BACKEND = 'flake-detection-backend'
-DISABLED_TEST_DETECTION_BACKEND = 'disabled-test-detection-backend'
+DISABLED_TEST_BACKEND = 'disabled-test-backend'
 AUTO_ACTION_BACKEND = 'auto-action-backend'
 
 # Names of all queues.
@@ -25,6 +25,7 @@ RERUN_TRYJOB_QUEUE = 'rerun-tryjob'
 AUTO_ACTION_QUEUE = 'auto-action-queue'
 FLAKE_DETECTION_MULTITASK_QUEUE = 'flake-detection-multitask-queue'
 DISABLED_TEST_DETECTION_QUEUE = 'disabled-test-detection-queue'
+DISABLED_TEST_EXPORT_QUEUE = 'disabled-test-export-queue'
 
 # Waterfall-related.
 WATERFALL_PROCESS_FAILURE_ANALYSIS_REQUESTS_URL = (
