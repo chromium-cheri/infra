@@ -67,6 +67,24 @@
       "revId": "3544582a187fe6cbf79ce5f4f81cfd048de65a2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b83749a_4128bdeb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-drawer/som-drawer.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2020-08-18T04:03:01Z",
+      "side": 1,
+      "message": "Seriously embarrassing. Sorry.",
+      "parentUuid": "24a14af8_3fa25280",
+      "revId": "3544582a187fe6cbf79ce5f4f81cfd048de65a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
