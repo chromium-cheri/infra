@@ -1413,6 +1413,21 @@ def AssertIssueChangesValid(
       iss.issue_id: '%s:%d' % (iss.project_name, iss.local_id)
       for iss, _delta in issue_delta_pairs
   }
+  # Add refs of deltas' blocking/blocked_on issues needed by
+  # _AssertNoConflictingDeltas.
+  relation_iids = set()
+  for _iss, delta in issue_delta_pairs:
+    relation_iids.update(
+        delta.blocked_on_remove + delta.blocking_remove + delta.blocked_on_add +
+        delta.blocking_add)
+  relation_issues_dict, misses = services.issue.GetIssuesDict(
+      cnxn, relation_iids)
+  if misses:
+    raise exceptions.NoSuchIssueException(
+        'Could not find issues with ids: %r' % misses)
+  for iid, iss in relation_issues_dict.items():
+    if iid not in refs_dict:
+      refs_dict[iid] = '%s:%d' % (iss.project_name, iss.local_id)
 
   with exceptions.ErrorAggregator(exceptions.InputException) as err_agg:
     if (comment_content and
