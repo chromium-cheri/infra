@@ -1149,7 +1149,7 @@ class ProjectService(object):
     project.contributor_ids = contributor_ids
 
   def MarkProjectDeletable(
-      self, _cnxn, project_id, _config_service):
+      self, _cnxn, project_id, _config_service, redis_client=None):
     project = self.projects_by_id[project_id]
     project.project_name = 'DELETABLE_%d' % project_id
     project.state = project_pb2.ProjectState.DELETABLE
@@ -1462,10 +1462,12 @@ class ConfigService(object):
         if cd.component_id != component_id]
     self.StoreConfig(cnxn, config)
 
-  def InvalidateMemcache(self, issues, key_prefix=''):
+  def InvalidateSecondLayerCache(
+      self, issues, key_prefix='', use_redis=True, redis_client=None):
     pass
 
-  def InvalidateMemcacheForEntireProject(self, project_id):
+  def InvalidateSecondLayerCacheForProject(
+      self, project_id, use_redis=True, redis_client=None):
     pass
 
 
