@@ -16,7 +16,7 @@ import (
 )
 
 type lroManager struct {
-	mu sync.Mutex
+	sync.Mutex
 	// Mapping of Operation name to Operation.
 	operations map[string]*longrunning.Operation
 }
@@ -28,8 +28,8 @@ func newLROManager() *lroManager {
 }
 
 func (m *lroManager) newOperation() *longrunning.Operation {
-	m.mu.Lock()
-	defer m.mu.Unlock()
+	m.Lock()
+	defer m.Unlock()
 	// Loop few times until a unique UUID is created.
 	for iterations := 0; ; iterations++ {
 		if iterations >= 5 {
@@ -53,8 +53,8 @@ func (m *lroManager) ListOperations(ctx context.Context, in *longrunning.ListOpe
 
 func (m *lroManager) GetOperation(ctx context.Context, in *longrunning.GetOperationRequest) (*longrunning.Operation, error) {
 	name := in.Name
-	m.mu.Lock()
-	defer m.mu.Unlock()
+	m.Lock()
+	defer m.Unlock()
 	v, ok := m.operations[name]
 	if !ok {
 		return nil, status.Error(codes.InvalidArgument, fmt.Sprintf("GetOperation: Operation name %#v does not exist", name))
@@ -64,8 +64,8 @@ func (m *lroManager) GetOperation(ctx context.Context, in *longrunning.GetOperat
 
 func (m *lroManager) DeleteOperation(ctx context.Context, in *longrunning.DeleteOperationRequest) (*empty.Empty, error) {
 	name := in.Name
-	m.mu.Lock()
-	defer m.mu.Unlock()
+	m.Lock()
+	defer m.Unlock()
 	if _, ok := m.operations[name]; !ok {
 		return nil, status.Error(codes.InvalidArgument, fmt.Sprintf("DeleteOperation: Operation name %#v does not exist", name))
 	}

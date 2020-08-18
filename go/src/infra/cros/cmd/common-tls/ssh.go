@@ -41,20 +41,19 @@ func newSSHClientPool(c *ssh.ClientConfig) *sshClientPool {
 
 func (p *sshClientPool) Get(host string) (*ssh.Client, error) {
 	p.Lock()
+	defer p.Unlock()
 	if n := len(p.pool[host]); n > 0 {
 		c := p.pool[host][n-1]
 		p.pool[host] = p.pool[host][:n-1]
-		p.Unlock()
 		return c, nil
 	}
-	p.Unlock()
 	return ssh.Dial("tcp", host, p.config)
 }
 
 func (p *sshClientPool) Put(host string, c *ssh.Client) {
 	p.Lock()
+	defer p.Unlock()
 	p.pool[host] = append(p.pool[host], c)
-	p.Unlock()
 }
 
 func (p *sshClientPool) Close() error {
