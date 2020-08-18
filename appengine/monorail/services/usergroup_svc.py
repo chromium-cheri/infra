@@ -21,6 +21,8 @@ import collections
 import logging
 import re
 
+import settings
+
 from framework import exceptions
 from framework import permissions
 from framework import sql
@@ -43,11 +45,16 @@ GROUP_TYPE_ENUM = (
 
 
 class MembershipTwoLevelCache(caches.AbstractTwoLevelCache):
-  """Class to manage RAM and memcache for each user's memberships."""
+  """Class to manage RAM and second-layer cache for each user's memberships."""
 
-  def __init__(self, cache_manager, usergroup_service, group_dag):
+  def __init__(self, cache_manager, usergroup_service, group_dag, redis_client):
     super(MembershipTwoLevelCache, self).__init__(
-        cache_manager, 'user', 'memberships:', None)
+        cache_manager,
+        'user',
+        'memberships:',
+        None,
+        use_redis=settings.membership_2lc_redis_flag,
+        redis_client=redis_client)
     self.usergroup_service = usergroup_service
     self.group_dag = group_dag
 
@@ -60,13 +67,13 @@ class MembershipTwoLevelCache(caches.AbstractTwoLevelCache):
     return result_dict
 
   def FetchItems(self, cnxn, keys):
-    """On RAM and memcache miss, hit the database to get memberships."""
+    """On RAM and second-layer miss, hit the database to get memberships."""
     direct_memberships_rows = self.usergroup_service.usergroup_tbl.Select(
         cnxn, cols=['user_id', 'group_id'], distinct=True,
         user_id=keys)
     memberships_set = set()
     self.group_dag.MarkObsolete()
-    logging.info('Rebuild group dag on RAM and memcache miss')
+    logging.info('Rebuild group dag on RAM and Redis miss')
     for c_id, p_id in direct_memberships_rows:
       all_parents = self.group_dag.GetAllAncestors(cnxn, p_id, True)
       all_parents.append(p_id)
@@ -83,7 +90,7 @@ class MembershipTwoLevelCache(caches.AbstractTwoLevelCache):
 class UserGroupService(object):
   """The persistence layer for user group data."""
 
-  def __init__(self, cache_manager):
+  def __init__(self, cache_manager, redis_client=None):
     """Initialize this service so that it is ready to use.
 
     Args:
@@ -99,7 +106,7 @@ class UserGroupService(object):
 
     # Like a dictionary {user_id: {group_id}}
     self.memberships_2lc = MembershipTwoLevelCache(
-        cache_manager, self, self.group_dag)
+        cache_manager, self, self.group_dag, redis_client)
     # Like a dictionary {group_email: [group_id]}
     self.group_id_cache = caches.ValueCentricRamCache(
         cache_manager, 'usergroup')
@@ -389,11 +396,11 @@ class UserGroupService(object):
     member_ids_dict, owner_ids_dict = self.LookupAllMembers(cnxn, group_ids)
     indirect_ids = set()
     direct_ids = {uid for uid in user_ids if uid not in group_ids}
-    for gid, settings in group_settings_dict.items():
-      if settings.notify_members:
+    for gid, group_settings in group_settings_dict.items():
+      if group_settings.notify_members:
         indirect_ids.update(member_ids_dict.get(gid, set()))
         indirect_ids.update(owner_ids_dict.get(gid, set()))
-      if settings.notify_group:
+      if group_settings.notify_group:
         direct_ids.add(gid)
 
     return list(direct_ids), list(indirect_ids)
