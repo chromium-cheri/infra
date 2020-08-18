@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "0fdd0417_15f37373",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-18T06:10:36Z",
+      "side": 1,
+      "message": "Mostly resolved comments by fixing, couple of comments unresolved and need some discussion. I will upload the new PS after we have that discussion?",
+      "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e352d1d4_b4a974b2",
         "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
         "patchSetId": 5
@@ -25,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "31f60d71_96cd888e",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-18T06:10:36Z",
+      "side": 1,
+      "message": "I\u0027m inclined towards the second as well. Reading the code I made an assumption that it was a design choice to exclude extra_tags from the key. Explanation that I gave to myself was, CIPD will never build two packages with package_name and symver exactly same.\n\nHowever, the part I am getting a bit confused dealing with extra tags is, if we move it out of spec, then how will we set extra_tags for packages. May be extend the ensure_uploaded method to accept tags?",
+      "parentUuid": "e352d1d4_b4a974b2",
+      "range": {
+        "startLine": 23,
+        "startChar": 53,
+        "endLine": 23,
+        "endChar": 63
+      },
+      "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf8c6732_40f517b0",
         "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
         "patchSetId": 5
@@ -36,6 +77,30 @@
       "writtenOn": "2020-08-17T23:36:35Z",
       "side": 1,
       "message": "why not modify version cache to\n\n  (pkg, symver) -\u003e (instance_id, (tagname -\u003e tag_value_set))\n\n?",
+      "range": {
+        "startLine": 43,
+        "startChar": 26,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0761ecbd_bb46945c",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-18T06:10:36Z",
+      "side": 1,
+      "message": "Originally was intending to just that. Two things I considered here:\n  * instance_id serves mostly all purposes, as tag level manipulation is not overly used, so keeping tag with them might make the code more complex at places than it needs to be. Also this will come with making a mass change across the 3pp repo, as this is being used in multiple places.\n\n  * instance_id of a package identifies a single package in a unique way, hence decided to keep tags separately and used where needed. WDYT?",
+      "parentUuid": "cf8c6732_40f517b0",
       "range": {
         "startLine": 43,
         "startChar": 26,
@@ -71,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "9350b919_f65ccd79",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-18T06:10:36Z",
+      "side": 1,
+      "message": "I am not 100% sure if I understood this correctly. Wouldn\u0027t the spec object have it\u0027s self._tag set and return it if we call resolve_tags?",
+      "parentUuid": "50764641_617fee1a",
+      "range": {
+        "startLine": 94,
+        "startChar": 11,
+        "endLine": 94,
+        "endChar": 16
+      },
+      "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0a4ca05_d3d261ef",
         "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
         "patchSetId": 5
@@ -91,6 +180,30 @@
       "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43aaab4d_26ba85fe",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-18T06:10:36Z",
+      "side": 1,
+      "message": "Done.\n\nYeah, I did a poor job naming here. Tried to make variable name closer to tag_name, i.e. `external_hash`, but this also brings us comparison part, where we are getting hash from external world and comparing it with our cached hash 😞",
+      "parentUuid": "a0a4ca05_d3d261ef",
+      "range": {
+        "startLine": 251,
+        "startChar": 8,
+        "endLine": 251,
+        "endChar": 19
+      },
+      "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +230,30 @@
     },
     {
       "key": {
+        "uuid": "dbdaefc0_a422032e",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-18T06:10:36Z",
+      "side": 1,
+      "message": "I agree. This would make the code a lot simpler. Added a TODO, and will come back to it as we add more source_caches.",
+      "parentUuid": "a77e4e12_8a5d44d5",
+      "range": {
+        "startLine": 165,
+        "startChar": 9,
+        "endLine": 165,
+        "endChar": 29
+      },
+      "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f25a0021_113bc6d9",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 5
@@ -140,6 +277,30 @@
     },
     {
       "key": {
+        "uuid": "ca6941b9_c6a76d23",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-18T06:10:36Z",
+      "side": 1,
+      "message": "SGTM.",
+      "parentUuid": "f25a0021_113bc6d9",
+      "range": {
+        "startLine": 224,
+        "startChar": 9,
+        "endLine": 224,
+        "endChar": 22
+      },
+      "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2daacce3_ded4bed9",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 5
@@ -160,6 +321,30 @@
       "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3c0bf5c_533078ad",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-08-18T06:10:36Z",
+      "side": 1,
+      "message": "Agreed, I kind of got this feeling that doing it overly. Changed the logic to follow the pattern you mentioned.",
+      "parentUuid": "2daacce3_ded4bed9",
+      "range": {
+        "startLine": 282,
+        "startChar": 47,
+        "endLine": 282,
+        "endChar": 52
+      },
+      "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
