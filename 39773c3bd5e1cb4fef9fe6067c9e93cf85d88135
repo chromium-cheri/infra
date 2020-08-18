@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6494785_aba11308",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425234
+      },
+      "writtenOn": "2020-08-18T13:06:00Z",
+      "side": 1,
+      "message": "We will have to wait to submit this until staging is working and a Redis instance is set up on Prod. ",
+      "revId": "39773c3bd5e1cb4fef9fe6067c9e93cf85d88135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
