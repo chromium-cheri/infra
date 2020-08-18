@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52e7f7c7_4e702c5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-18T08:57:39Z",
+      "side": 1,
+      "message": "still LGTM. Please, remember to mark resolved comments appropriately.\n\nI\u0027ve left you a few optional ideas.",
+      "revId": "2abadbb02ede98f755629b886ba4f4103eb206d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63a7a31c_6ab8f348",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-18T08:57:39Z",
+      "side": 1,
+      "message": "After more thought, how does this handle a repo/ref which:\n* was active at first\n* then, was removed from config entirely, but keeping the state in datastore with very old .LastUpdateTime\n* re-added a few days later\n?\n\nAFAIK, pauseRefAuditing will be executed. This isn\u0027t strictly bad, but it should be documented as such.\n\n\nIdea (maybe not a good one): can this if {...} block be moved to happen iff getCommitLog or scanCommits failed?",
+      "revId": "2abadbb02ede98f755629b886ba4f4103eb206d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "139b45e7_65dadae3",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-18T08:57:39Z",
+      "side": 1,
+      "message": "another fresh idea: consider keeping pausing logic entirely in Auditor() and here return a named error:\n\n(top level)\n  var errTooManyCommits \u003d errors.New(\"...\")\n\n\nhere:\n  return nil, errTooManyCommits\n\nand in Auditor:\n\n  fl, err :\u003d getCommitLog(ctx, cfg, repoState, cs)\n  switch{\n  case err \u003d\u003d errTooManyCommits:\n    // pause \u0026 return\n  case err !\u003d nil:\n    // log \u0026 return\n  }",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 207,
+        "endChar": 3
+      },
+      "revId": "2abadbb02ede98f755629b886ba4f4103eb206d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

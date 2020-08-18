@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "48437082_7cd81228",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-18T08:57:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c81803b_e90b5b85",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 36
+      },
+      "revId": "b2c08cc64cf2806aba68ab3446ccfe9e857a48db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0952d50e_9adb7466",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "b2c08cc64cf2806aba68ab3446ccfe9e857a48db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52acf2ad_30c01ed0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-18T08:57:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0952d50e_9adb7466",
+      "range": {
+        "startLine": 205,
+        "startChar": 13,
+        "endLine": 205,
+        "endChar": 14
+      },
+      "revId": "b2c08cc64cf2806aba68ab3446ccfe9e857a48db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3ad383a9_82eb79cc",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-18T08:57:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64d872df_01349fe6",
+      "range": {
+        "startLine": 253,
+        "startChar": 9,
+        "endLine": 253,
+        "endChar": 24
+      },
+      "revId": "b2c08cc64cf2806aba68ab3446ccfe9e857a48db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5505b1e9_46612748",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "fb836042_8c74a3e8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-18T08:57:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5505b1e9_46612748",
+      "range": {
+        "startLine": 507,
+        "startChar": 55,
+        "endLine": 507,
+        "endChar": 58
+      },
+      "revId": "b2c08cc64cf2806aba68ab3446ccfe9e857a48db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "323d250c_f55971ca",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "b2c08cc64cf2806aba68ab3446ccfe9e857a48db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "471c51c0_768b3854",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-18T08:57:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "323d250c_f55971ca",
+      "range": {
+        "startLine": 517,
+        "startChar": 1,
+        "endLine": 518,
+        "endChar": 9
+      },
+      "revId": "b2c08cc64cf2806aba68ab3446ccfe9e857a48db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
