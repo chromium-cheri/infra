@@ -50,6 +50,23 @@
       "revId": "3544582a187fe6cbf79ce5f4f81cfd048de65a2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24a14af8_3fa25280",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-drawer/som-drawer.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-08-18T01:19:36Z",
+      "side": 1,
+      "message": "I think you are missing a comma here, that\u0027s why the test is failing. Sorry for not catching it earlier.",
+      "revId": "3544582a187fe6cbf79ce5f4f81cfd048de65a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
