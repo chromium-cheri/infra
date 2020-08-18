@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4c5dc54e_1dbea9ea",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-18T19:32:14Z",
+      "side": 1,
+      "message": "I\u0027m talking about Read.  What if res.GetState() returns an unknown state?  This can happen if we add a new state to UFS or use an old version of dutstate, for example if we have roll back.",
+      "parentUuid": "45f54e02_ccba92e4",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 13
+      },
+      "revId": "a24b3b3494d23bc6937a4e867891ba596ade0574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf98953f_7287a798",
         "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
         "patchSetId": 12
