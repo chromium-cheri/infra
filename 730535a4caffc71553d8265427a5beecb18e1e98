@@ -33,6 +33,23 @@
       "revId": "730535a4caffc71553d8265427a5beecb18e1e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "652636d8_8dcb6639",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-18T04:52:40Z",
+      "side": 1,
+      "message": "discussed in chat, some high level points:\n  * It may be worth splitting these recipes into Go and Python portions (run concurrently, maintain in parallel, etc.)\n  * Lets get some more OWNERS for the recipes here; In particular I don\u0027t feel like I\u0027m a great reviewer since I\u0027m doing so little python development these days (especially in the \"tooling and infrastructure for python\" sense).\n  * In general repo setup should be done by `gclient sync`, in particular gclient hooks. Can we use a gclient variable/condition to populate these dependencies when in monorail-development mode (similarly to how chromium uses variables to fetch different dependencies depending on OS target/etc)?\n  * I\u0027m glad to see that a security review is pending, I\u0027d love to see their input here, too.\n  * It would be good to make sure that pip is doing whatever\u0027s necessary to manage this cache directory. Can it be corrupted? Does it need cleanup? etc.\n  * Maybe `python2 -m pip` would be better than `pip2` (though I did verify that infra/3pp/tools/cpython actually does contain pip2, to my surprise)",
+      "revId": "730535a4caffc71553d8265427a5beecb18e1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
