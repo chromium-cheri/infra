@@ -5,6 +5,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"sync"
 
@@ -45,6 +46,20 @@ func (m *lroManager) newOperation() *longrunning.Operation {
 		m.operations[name] = op
 		return op
 	}
+}
+
+func (m *lroManager) updateOperation(op *longrunning.Operation, newOp *longrunning.Operation) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	name := op.Name
+	if _, ok := m.operations[name]; !ok {
+		return errors.New("Cannot update an Operation not manged by lroManager")
+	}
+	if name != newOp.Name {
+		return errors.New("Cannot update an Operation with a new Name")
+	}
+	*op = *newOp
+	return nil
 }
 
 func (m *lroManager) ListOperations(ctx context.Context, in *longrunning.ListOperationsRequest) (*longrunning.ListOperationsResponse, error) {
