@@ -16,6 +16,23 @@
       "revId": "b58386eaf0a130333f116cee302ca6fe7b00fbca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "254ccc44_47479649",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-18T20:08:11Z",
+      "side": 1,
+      "message": "I would say let\u0027s start breaking this function into sub moduels for provisioning each section, unless you want to do that in future CLs in which case please add a TODO.\n\nThe benefits of breaking this into different functions is huge. For example we can do retry on different errors based on where the error happened like the stateful or root, etc. We can customize whether we want stateful update or not, etc.",
+      "revId": "b58386eaf0a130333f116cee302ca6fe7b00fbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
