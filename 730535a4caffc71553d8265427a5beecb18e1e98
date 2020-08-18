@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8de2690b_159e0b66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-08-18T04:16:31Z",
+      "side": 1,
+      "message": "We\u0027re adding a requirements.txt to Monorail as part of our migration to Python 3. Also let me know if there\u0027s anything I need to do to ensure that the bots have pip2.",
+      "revId": "730535a4caffc71553d8265427a5beecb18e1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
