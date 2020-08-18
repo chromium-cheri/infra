@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec559982_2ead2ba2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-18T09:19:05Z",
+      "side": 1,
+      "message": "LGTM. I think the test adds the coverage. Thank you for working on this!\n\nI left suggestion how to make it more realistic.",
+      "revId": "04e5b91f7431e9ae6df7261693b01e4a21b11c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2d15add_45c6a2e2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-18T09:19:05Z",
+      "side": 1,
+      "message": "👍 I totally missed it.",
+      "range": {
+        "startLine": 255,
+        "startChar": 2,
+        "endLine": 258,
+        "endChar": 3
+      },
+      "revId": "04e5b91f7431e9ae6df7261693b01e4a21b11c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b09ab94a_44f5886a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-18T09:19:05Z",
+      "side": 1,
+      "message": "FYI for the future(don\u0027t change in this CL. Changing should be done with `sed` or smth similar across the whole app source code):\nFor test hostnames, prefer \"example.com\" and any of its subdomains. \u0027test.com\u0027 is a real domain, it\u0027d be a shame if we ddos it by accident 😊",
+      "range": {
+        "startLine": 288,
+        "startChar": 17,
+        "endLine": 288,
+        "endChar": 31
+      },
+      "revId": "04e5b91f7431e9ae6df7261693b01e4a21b11c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "457839b5_3a70e966",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-18T09:19:05Z",
+      "side": 1,
+      "message": "this is a bit unexpected. Aren\u0027t you saving batches from oldest to newest? If so, \"000001\" and \"000000\" should be written instead.\n\nAlso, for realism, this should contain the very last relevant commit \"999999\".",
+      "range": {
+        "startLine": 323,
+        "startChar": 6,
+        "endLine": 334,
+        "endChar": 8
+      },
+      "revId": "04e5b91f7431e9ae6df7261693b01e4a21b11c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5a9834d_65823180",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-18T09:19:05Z",
+      "side": 1,
+      "message": "why Completed here?",
+      "revId": "04e5b91f7431e9ae6df7261693b01e4a21b11c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06535025_45333787",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-18T09:19:05Z",
+      "side": 1,
+      "message": "I think you can make this shorter with:\n  ds.GetTestable().CatchupIndexes()\n  rcs, err :\u003d ds.GetAll(ds.NewQuery(\"RelevantCommit\").Ancestor(...))\n  // assert rcs items or just outright ShouldResemble.",
+      "range": {
+        "startLine": 344,
+        "startChar": 5,
+        "endLine": 367,
+        "endChar": 72
+      },
+      "revId": "04e5b91f7431e9ae6df7261693b01e4a21b11c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

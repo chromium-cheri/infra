@@ -93,6 +93,30 @@
       "revId": "2c480d5ba5c98c149d5bc1f3ddcd7cbbf448a6a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c432dc58_d919a505",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-18T09:19:05Z",
+      "side": 1,
+      "message": "I think 100 of \u003c100KB objects is fine (note that limit is 10MiB per API call)\nhttps://cloud.google.com/datastore/docs/concepts/limits",
+      "parentUuid": "03b10bf3_becb2903",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 330,
+        "endChar": 1
+      },
+      "revId": "2c480d5ba5c98c149d5bc1f3ddcd7cbbf448a6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
