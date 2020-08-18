@@ -197,6 +197,11 @@ redis_namespace = None
 redis_host = 'localhost'
 redis_port = '6379'
 
+# Flags for enabling Redis features
+project_2lc_redis_flag = False
+issue_2lc_redis_flag = False
+config_2lc_redis_flag = False
+
 # Recompute derived issue fields via work items rather than while
 # the user is waiting for a page to load.
 recompute_derived_fields_in_worker = True
