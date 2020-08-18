@@ -122,6 +122,24 @@
       "revId": "aaefef6ea1011d1c13fbced894d7af08ba963e26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1970c428_9a7a5ca7",
+        "filename": "appengine/monorail/requirements.dev.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-08-18T03:01:33Z",
+      "side": 1,
+      "message": "Good idea. Added `make dev_deps` and added to README.\n\nI\u0027m undecided about whether we want to deal with using a virtualenv in the Makefile. (virtualenv is not installed by default.) Maybe it\u0027s enough to just use Docker in the future.",
+      "parentUuid": "15585f63_87357140",
+      "revId": "aaefef6ea1011d1c13fbced894d7af08ba963e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
