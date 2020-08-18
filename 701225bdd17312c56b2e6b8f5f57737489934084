@@ -662,6 +662,30 @@
     },
     {
       "key": {
+        "uuid": "c0ddc65b_a9278dc2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-18T09:20:17Z",
+      "side": 1,
+      "message": "yup, sgtm.",
+      "parentUuid": "583f3e15_9b0df1a9",
+      "range": {
+        "startLine": 303,
+        "startChar": 35,
+        "endLine": 303,
+        "endChar": 47
+      },
+      "revId": "701225bdd17312c56b2e6b8f5f57737489934084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54466ce3_5afac086",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 2
