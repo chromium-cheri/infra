@@ -47,7 +47,7 @@ TEMPLATE2APPROVALVALUE_TABLE_NAME = 'Template2ApprovalValue'
 
 
 class TemplateSetTwoLevelCache(caches.AbstractTwoLevelCache):
-  """Class to manage RAM and memcache for templates.
+  """Class to manage RAM and second-layer cache for templates.
 
   Holds a dictionary of {project_id: templateset} key value pairs,
   where a templateset is a list of all templates in a project.
@@ -55,7 +55,11 @@ class TemplateSetTwoLevelCache(caches.AbstractTwoLevelCache):
 
   def __init__(self, cache_manager, template_service):
     super(TemplateSetTwoLevelCache, self).__init__(
-        cache_manager, 'project', prefix='templateset:', pb_class=None)
+        cache_manager,
+        'project',
+        prefix='templateset:',
+        pb_class=None,
+        use_redis=settings.template_2lc_redis_flag)
     self.template_service = template_service
 
   def _MakeCache(self, cache_manager, kind, max_size=None):
@@ -63,7 +67,7 @@ class TemplateSetTwoLevelCache(caches.AbstractTwoLevelCache):
     return caches.RamCache(cache_manager, kind, max_size=max_size)
 
   def FetchItems(self, cnxn, keys):
-    """On RAM and memcache miss, hit the database."""
+    """On RAM and second-layer cache miss, hit the database."""
     template_set_dict = {}
 
     for project_id in keys:
@@ -81,7 +85,7 @@ class TemplateSetTwoLevelCache(caches.AbstractTwoLevelCache):
 
 
 class TemplateDefTwoLevelCache(caches.AbstractTwoLevelCache):
-  """Class to manage RAM and memcache for individual TemplateDef.
+  """Class to manage RAM and second-layer cache for individual TemplateDef.
 
   Holds a dictionary of {template_id: TemplateDef} key value pairs.
   """
@@ -90,7 +94,8 @@ class TemplateDefTwoLevelCache(caches.AbstractTwoLevelCache):
         cache_manager,
         'template',
         prefix='templatedef:',
-        pb_class=tracker_pb2.TemplateDef)
+        pb_class=tracker_pb2.TemplateDef,
+        use_redis=settings.template_2lc_redis_flag)
     self.template_service = template_service
 
   def _MakeCache(self, cache_manager, kind, max_size=None):
@@ -98,7 +103,7 @@ class TemplateDefTwoLevelCache(caches.AbstractTwoLevelCache):
     return caches.RamCache(cache_manager, kind, max_size=max_size)
 
   def FetchItems(self, cnxn, keys):
-    """On RAM and memcache miss, hit the database.
+    """On RAM and second-layer cache miss, hit the database.
 
     Args:
       cnxn: A MonorailConnection.

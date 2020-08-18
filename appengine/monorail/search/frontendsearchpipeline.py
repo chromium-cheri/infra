@@ -5,13 +5,14 @@
 
 """The FrontendSearchPipeline class manages issue search and sorting.
 
-The frontend pipeline checks memcache for cached results in each shard.  It
-then calls backend jobs to do any shards that had a cache miss.  On cache hit,
-the cached results must be filtered by permissions, so the at-risk cache and
-backends are consulted.  Next, the sharded results are combined into an overall
-list of IIDs.  Then, that list is paginated and the issues on the current
-pagination page can be shown.  Alternatively, this class can determine just the
-position the currently shown issue would occupy in the overall sorted list.
+The frontend pipeline checks second-layer cache for cached results in each
+shard. It then calls backend jobs to do any shards that had a cache miss.
+On cache hit, the cached results must be filtered by permissions, so the at-risk
+cache and backends are consulted.  Next, the sharded results are combined into
+an overall list of IIDs. Then, that list is paginated and the issues on the
+current pagination page can be shown.  Alternatively, this class can determine
+just the position the currently shown issue would occupy in the overall sorted
+list.
 """
 
 from __future__ import division
@@ -38,6 +39,7 @@ from framework import framework_constants
 from framework import framework_helpers
 from framework import paginate
 from framework import permissions
+from framework import redis_utils
 from framework import sorting
 from framework import urls
 from search import ast2ast
@@ -546,17 +548,33 @@ def _MakeBackendCallback(func, *args):
 
 
 def _StartBackendSearch(
-    cnxn, query_project_names, query_project_ids, harmonized_config,
-    unfiltered_iids_dict, search_limit_reached_dict, nonviewable_iids,
-    error_responses, services, me_user_ids, logged_in_user_id, new_url_num,
-    subqueries, can, group_by_spec, sort_spec, warnings, use_cached_searches):
+    cnxn,
+    query_project_names,
+    query_project_ids,
+    harmonized_config,
+    unfiltered_iids_dict,
+    search_limit_reached_dict,
+    nonviewable_iids,
+    error_responses,
+    services,
+    me_user_ids,
+    logged_in_user_id,
+    new_url_num,
+    subqueries,
+    can,
+    group_by_spec,
+    sort_spec,
+    warnings,
+    use_cached_searches,
+    redis_client=None):
   # type: (MonorailConnection, Sequence[str], Sequence[int],
   #     proto.tracker_pb2.ProjectIssueConfig,
   #     Mapping[Tuple(int, str), Sequence[int]],
   #     Mapping[Tuple(int, str), Sequence[bool]],
   #     Mapping[Tuple(int, str), Collection[int]], Sequence[Tuple(int, str)],
   #     Services, Sequence[int], int, int, Sequence[str], int, str, str,
-  #     Sequence[Tuple(str, Sequence[str])], bool) ->
+  #     Sequence[Tuple(str, Sequence[str])], bool,
+  #     redis.Redis or fakeredis.FakeRedis) ->
   #     Sequence[Tuple(int, Tuple(int, str),
   #         google.appengine.api.apiproxy_stub_map.UserRPC)]
   """Request that our backends search and return a list of matching issue IDs.
@@ -595,7 +613,8 @@ def _StartBackendSearch(
     on any remaining backend calls.
 
   SIDE-EFFECTS:
-    Any data found in memcache is immediately put into unfiltered_iids_dict.
+    Any data found in second-layer cache is immediately put into
+    unfiltered_iids_dict.
     As the backends finish their work, _HandleBackendSearchResponse will update
     unfiltered_iids_dict for those shards.
 
@@ -611,17 +630,26 @@ def _StartBackendSearch(
     for shard_id in range(settings.num_logical_shards):
       needed_shard_keys.add((shard_id, subquery))
 
-  # 1. Get whatever we can from memcache.  Cache hits are only kept if they are
-  # not already expired.
+  # 1. Get whatever we can from second-layer cache. Cache hits are only kept
+  # if they are not already expired.
   project_shard_timestamps = _GetProjectTimestamps(
-      query_project_ids, needed_shard_keys)
+      query_project_ids, needed_shard_keys, redis_client=redis_client)
 
   if use_cached_searches:
     cached_unfiltered_iids_dict, cached_search_limit_reached_dict = (
         _GetCachedSearchResults(
-            cnxn, query_project_ids, needed_shard_keys,
-            harmonized_config, project_shard_timestamps, services, me_user_ids,
-            can, group_by_spec, sort_spec, warnings))
+            cnxn,
+            query_project_ids,
+            needed_shard_keys,
+            harmonized_config,
+            project_shard_timestamps,
+            services,
+            me_user_ids,
+            can,
+            group_by_spec,
+            sort_spec,
+            warnings,
+            redis_client=redis_client))
     unfiltered_iids_dict.update(cached_unfiltered_iids_dict)
     search_limit_reached_dict.update(cached_search_limit_reached_dict)
   for cache_hit_shard_key in unfiltered_iids_dict:
@@ -630,11 +658,15 @@ def _StartBackendSearch(
   # 2. Each kept cache hit will have unfiltered IIDs, so we filter them by
   # removing non-viewable IDs.
   _GetNonviewableIIDs(
-    query_project_ids, logged_in_user_id,
-    set(range(settings.num_logical_shards)),
-    rpc_tuples, nonviewable_iids, project_shard_timestamps,
-    services.cache_manager.processed_invalidations_up_to,
-    use_cached_searches)
+      query_project_ids,
+      logged_in_user_id,
+      set(range(settings.num_logical_shards)),
+      rpc_tuples,
+      nonviewable_iids,
+      project_shard_timestamps,
+      services.cache_manager.processed_invalidations_up_to,
+      use_cached_searches,
+      redis_client=redis_client)
 
   # 3. Hit backends for any shards that are still needed.  When these results
   # come back, they are also put into unfiltered_iids_dict.
@@ -700,7 +732,9 @@ def real_wait_any(active_rpcs):
       return finished
     time.sleep(DELAY_BETWEEN_RPC_COMPLETION_POLLS)
 
-def _GetProjectTimestamps(query_project_ids, needed_shard_keys):
+
+def _GetProjectTimestamps(
+    query_project_ids, needed_shard_keys, redis_client=None):
   """Get a dict of modified_ts values for all specified project-shards."""
   project_shard_timestamps = {}
   if query_project_ids:
@@ -712,22 +746,43 @@ def _GetProjectTimestamps(query_project_ids, needed_shard_keys):
     keys = [('all;%d' % sid)
             for sid, _subquery in needed_shard_keys]
 
-  timestamps_for_project = memcache.get_multi(
-      keys=keys, namespace=settings.memcache_namespace)
-  for key, timestamp in timestamps_for_project.items():
-    pid_str, sid_str = key.split(';')
-    if pid_str == 'all':
-      project_shard_timestamps['all', int(sid_str)] = timestamp
-    else:
-      project_shard_timestamps[int(pid_str), int(sid_str)] = timestamp
+  if settings.search_redis_flag:
+    redis_client = redis_client or redis_utils.CreateRedisClient()
+    timestamps_for_project = redis_client.mget(keys)
+
+    for key, timestamp in zip(keys, timestamps_for_project):
+      if not timestamp:
+        continue
+      pid_str, sid_str = key.split(';')
+      deserialized_timestamp = redis_utils.DeserializeValue(timestamp)
+      if pid_str == 'all':
+        project_shard_timestamps['all', int(sid_str)] = deserialized_timestamp
+      else:
+        project_shard_timestamps[int(pid_str), int(sid_str
+                                                  )] = deserialized_timestamp
+  else:
+    timestamps_for_project = memcache.get_multi(
+        keys=keys, namespace=settings.memcache_namespace)
+    for key, timestamp in timestamps_for_project.items():
+      pid_str, sid_str = key.split(';')
+      if pid_str == 'all':
+        project_shard_timestamps['all', int(sid_str)] = timestamp
+      else:
+        project_shard_timestamps[int(pid_str), int(sid_str)] = timestamp
 
   return project_shard_timestamps
 
 
 def _GetNonviewableIIDs(
-    query_project_ids, logged_in_user_id, needed_shard_ids, rpc_tuples,
-    nonviewable_iids, project_shard_timestamps, invalidation_timestep,
-    use_cached_searches):
+    query_project_ids,
+    logged_in_user_id,
+    needed_shard_ids,
+    rpc_tuples,
+    nonviewable_iids,
+    project_shard_timestamps,
+    invalidation_timestep,
+    use_cached_searches,
+    redis_client=None):
   """Build a set of at-risk IIDs, and accumulate RPCs to get uncached ones."""
   if query_project_ids:
     keys = []
@@ -739,8 +794,23 @@ def _GetNonviewableIIDs(
             for (logged_in_user_id, sid) in needed_shard_ids]
 
   if use_cached_searches:
-    cached_dict = memcache.get_multi(
-        keys, key_prefix='nonviewable:', namespace=settings.memcache_namespace)
+    if settings.search_redis_flag:
+      redis_client = redis_client or redis_utils.CreateRedisClient()
+      cached_results = redis_client.mget(
+          [
+              redis_utils.FormatRedisKey(key, prefix='nonviewable')
+              for key in keys
+          ])
+      cached_dict = {
+          key: redis_utils.DeserializeValue(value)
+          for key, value in zip(keys, cached_results)
+          if value
+      }
+    else:
+      cached_dict = memcache.get_multi(
+          keys,
+          key_prefix='nonviewable:',
+          namespace=settings.memcache_namespace)
   else:
     cached_dict = {}
 
@@ -789,15 +859,24 @@ def _AccumulateNonviewableIIDs(
 
 
 def _GetCachedSearchResults(
-    cnxn, query_project_ids, needed_shard_keys, harmonized_config,
-    project_shard_timestamps, services, me_user_ids, can, group_by_spec,
-    sort_spec, warnings):
+    cnxn,
+    query_project_ids,
+    needed_shard_keys,
+    harmonized_config,
+    project_shard_timestamps,
+    services,
+    me_user_ids,
+    can,
+    group_by_spec,
+    sort_spec,
+    warnings,
+    redis_client=None):
   """Return a dict of cached search results that are not already stale.
 
   If it were not for cross-project search, we would simply cache when we do a
   search and then invalidate when an issue is modified.  But, with
-  cross-project search we don't know all the memcache entries that would
-  need to be invalidated.  So, instead, we write the search result cache
+  cross-project search we don't know all the second-layer cache entries that
+  would need to be invalidated.  So, instead, we write the search result cache
   entries and then an initial modified_ts value for each project if it was
   not already there. And, when we update an issue we write a new
   modified_ts entry, which implicitly invalidate all search result
@@ -823,12 +902,12 @@ def _GetCachedSearchResults(
     group_by_spec: string that lists the grouping order.
     sort_spec: string that lists the sort order.
     warnings: list to accumulate warning messages.
-
+    redis_client: Redis object to be used. If None, a new one will be created.
 
   Returns:
     Tuple consisting of:
       A dictionary {shard_id: [issue_id, ...], ...} of unfiltered search result
-      issue IDs. Only shard_ids found in memcache will be in that dictionary.
+      issue IDs. Only shard_ids found in 2LC will be in that dictionary.
       The result issue IDs must be permission checked before they can be
       considered to be part of the user's result set.
       A dictionary {shard_id: bool, ...}. The boolean is set to True if
@@ -845,32 +924,51 @@ def _GetCachedSearchResults(
   sd = sorting.ComputeSortDirectives(
       harmonized_config, group_by_spec, sort_spec)
   sd_str = ' '.join(sd)
-  memcache_key_prefix = '%s;%s' % (projects_str, canned_query)
+  key_prefix = '%s;%s' % (projects_str, canned_query)
   limit_reached_key_prefix = '%s;%s' % (projects_str, canned_query)
 
-  cached_dict = memcache.get_multi(
-      ['%s;%s;%s;%d' % (memcache_key_prefix, subquery, sd_str, sid)
-       for sid, subquery in needed_shard_keys],
-      namespace=settings.memcache_namespace)
-  cached_search_limit_reached_dict = memcache.get_multi(
-      ['%s;%s;%s;search_limit_reached;%d' % (
-          limit_reached_key_prefix, subquery, sd_str, sid)
-       for sid, subquery in needed_shard_keys],
-      namespace=settings.memcache_namespace)
+  cache_keys = [
+      '%s;%s;%s;%d' % (key_prefix, subquery, sd_str, sid)
+      for sid, subquery in needed_shard_keys
+  ]
+
+  cache_search_limit_keys = [
+      '%s;%s;%s;search_limit_reached;%d' %
+      (limit_reached_key_prefix, subquery, sd_str, sid)
+      for sid, subquery in needed_shard_keys
+  ]
+  if settings.search_redis_flag:
+    redis_client = redis_client or redis_utils.CreateRedisClient()
+    cached_results_list = redis_client.mget(cache_keys)
+    cached_dict = {
+        key: redis_utils.DeserializeValue(result)
+        for key, result in zip(cache_keys, cached_results_list)
+        if result
+    }
+    cached_search_limit_reached_list = redis_client.mget(
+        cache_search_limit_keys)
+    cached_search_limit_reached_dict = {
+        key: redis_utils.DeserializeValue(value) for key, value in zip(
+            cache_search_limit_keys, cached_search_limit_reached_list) if value
+    }
+  else:
+    cached_dict = memcache.get_multi(
+        cache_keys, namespace=settings.memcache_namespace)
+    cached_search_limit_reached_dict = memcache.get_multi(
+        cache_search_limit_keys, namespace=settings.memcache_namespace)
 
   unfiltered_dict = {}
   search_limit_reached_dict = {}
   for shard_key in needed_shard_keys:
     shard_id, subquery = shard_key
-    memcache_key = '%s;%s;%s;%d' % (
-        memcache_key_prefix, subquery, sd_str, shard_id)
+    cache_key = '%s;%s;%s;%d' % (key_prefix, subquery, sd_str, shard_id)
     limit_reached_key = '%s;%s;%s;search_limit_reached;%d' % (
         limit_reached_key_prefix, subquery, sd_str, shard_id)
-    if memcache_key not in cached_dict:
-      logging.info('memcache miss on shard %r', shard_key)
+    if cache_key not in cached_dict:
+      logging.info('Cache miss on shard %r', shard_key)
       continue
 
-    cached_iids, cached_ts = cached_dict[memcache_key]
+    cached_iids, cached_ts = cached_dict[cache_key]
     if cached_search_limit_reached_dict.get(limit_reached_key):
       search_limit_reached, _ = cached_search_limit_reached_dict[
           limit_reached_key]
@@ -883,18 +981,17 @@ def _GetCachedSearchResults(
         modified_ts = project_shard_timestamps.get((project_id, shard_id))
         if modified_ts is None or modified_ts > cached_ts:
           stale = True
-          logging.info('memcache too stale on shard %r because of %r',
-                       shard_id, project_id)
+          logging.info(
+              'Cache too stale on shard %r because of %r', shard_id, project_id)
           break
     else:
       modified_ts = project_shard_timestamps.get(('all', shard_id))
       if modified_ts is None or modified_ts > cached_ts:
         stale = True
-        logging.info('memcache too stale on shard %r because of all',
-                     shard_id)
+        logging.info('Cache too stale on shard %r because of all', shard_id)
 
     if not stale:
-      logging.info('memcache hit on %r', shard_key)
+      logging.info('Cache hit on %r', shard_key)
       unfiltered_dict[shard_key] = cached_iids
       search_limit_reached_dict[shard_key] = search_limit_reached
 

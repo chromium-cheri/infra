@@ -16,9 +16,9 @@ import unittest
 from mock import patch, Mock, ANY
 
 import mox
+import fakeredis
 
 from google.appengine.api import search
-from google.appengine.ext import testbed
 
 import settings
 from framework import exceptions
@@ -42,10 +42,15 @@ class MockIndex(object):
     pass
 
 
-def MakeIssueService(project_service, config_service, cache_manager,
-    chart_service, my_mox):
+def MakeIssueService(
+    project_service, config_service, cache_manager, chart_service, my_mox,
+    redis_client):
   issue_service = issue_svc.IssueService(
-      project_service, config_service, cache_manager, chart_service)
+      project_service,
+      config_service,
+      cache_manager,
+      chart_service,
+      redis_client=redis_client)
   for table_var in [
       'issue_tbl', 'issuesummary_tbl', 'issue2label_tbl',
       'issue2component_tbl', 'issue2cc_tbl', 'issue2notify_tbl',
@@ -64,10 +69,11 @@ class TestableIssueTwoLevelCache(issue_svc.IssueTwoLevelCache):
 
   def __init__(self, issue_list):
     cache_manager = fake.CacheManager()
-    super(TestableIssueTwoLevelCache, self).__init__(
-        cache_manager, None, None, None)
+    redis_client = fakeredis.FakeRedis()
+    super(TestableIssueTwoLevelCache,
+          self).__init__(cache_manager, None, None, None, redis_client)
     self.cache = caches.RamCache(cache_manager, 'issue')
-    self.memcache_prefix = 'issue:'
+    self.prefix = 'issue:'
     self.pb_class = tracker_pb2.Issue
 
     self.issue_dict = {
@@ -86,17 +92,19 @@ class IssueIDTwoLevelCacheTest(unittest.TestCase):
   def setUp(self):
     self.mox = mox.Mox()
     self.cnxn = 'fake connection'
+    self.redis_client = fakeredis.FakeRedis()
     self.project_service = fake.ProjectService()
     self.config_service = fake.ConfigService()
     self.cache_manager = fake.CacheManager()
     self.chart_service = chart_svc.ChartService(self.config_service)
     self.issue_service = MakeIssueService(
         self.project_service, self.config_service, self.cache_manager,
-        self.chart_service, self.mox)
+        self.chart_service, self.mox, self.redis_client)
     self.issue_id_2lc = self.issue_service.issue_id_2lc
     self.spam_service = fake.SpamService()
 
   def tearDown(self):
+    self.redis_client.flushall()
     self.mox.UnsetStubs()
     self.mox.ResetAll()
 
@@ -146,13 +154,14 @@ class IssueTwoLevelCacheTest(unittest.TestCase):
   def setUp(self):
     self.mox = mox.Mox()
     self.cnxn = 'fake connection'
+    self.redis_client = fakeredis.FakeRedis()
     self.project_service = fake.ProjectService()
     self.config_service = fake.ConfigService()
     self.cache_manager = fake.CacheManager()
     self.chart_service = chart_svc.ChartService(self.config_service)
     self.issue_service = MakeIssueService(
         self.project_service, self.config_service, self.cache_manager,
-        self.chart_service, self.mox)
+        self.chart_service, self.mox, self.redis_client)
     self.issue_2lc = self.issue_service.issue_2lc
 
     now = int(time.time())
@@ -185,6 +194,7 @@ class IssueTwoLevelCacheTest(unittest.TestCase):
         (21, 111, 78901), (21, 222, 78901), (21, 333, 78901)]
 
   def tearDown(self):
+    self.redis_client.flushall()
     self.mox.UnsetStubs()
     self.mox.ResetAll()
 
@@ -369,12 +379,9 @@ class IssueTwoLevelCacheTest(unittest.TestCase):
 class IssueServiceTest(unittest.TestCase):
 
   def setUp(self):
-    self.testbed = testbed.Testbed()
-    self.testbed.activate()
-    self.testbed.init_memcache_stub()
-
     self.mox = mox.Mox()
     self.cnxn = self.mox.CreateMock(sql.MonorailConnection)
+    self.redis_client = fakeredis.FakeRedis()
     self.services = service_manager.Services()
     self.services.user = fake.UserService()
     self.reporter = self.services.user.TestAddUser('reporter@example.com', 111)
@@ -387,7 +394,7 @@ class IssueServiceTest(unittest.TestCase):
     self.services.chart = chart_svc.ChartService(self.services.config)
     self.services.issue = MakeIssueService(
         self.services.project, self.services.config, self.cache_manager,
-        self.services.chart, self.mox)
+        self.services.chart, self.mox, self.redis_client)
     self.services.spam = self.mox.CreateMock(spam_svc.SpamService)
     self.now = int(time.time())
     self.patcher = patch('services.tracker_fulltext.IndexIssues')
@@ -399,7 +406,7 @@ class IssueServiceTest(unittest.TestCase):
             'failed_open': failed_open}
 
   def tearDown(self):
-    self.testbed.deactivate()
+    self.redis_client.flushall()
     self.mox.UnsetStubs()
     self.mox.ResetAll()
     self.patcher.stop()
