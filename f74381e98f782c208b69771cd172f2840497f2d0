@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad2e23d4_56f2209f",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/search-hostname.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2020-08-18T16:43:37Z",
+      "side": 1,
+      "message": "Is there any validation to this field what is the expected format for hostname?\n\nMay be for the future,\nI think, we should make search UI to accept hostname different formats\ncrossk-chromeos2-row1-rack2-host1\nchromeos2-row1-rack2-host1\n2,1,2,1 (comma separated format for location, row, rack and host)",
+      "range": {
+        "startLine": 47,
+        "startChar": 11,
+        "endLine": 47,
+        "endChar": 40
+      },
+      "revId": "f74381e98f782c208b69771cd172f2840497f2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
