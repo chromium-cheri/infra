@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "45f54e02_ccba92e4",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-18T17:04:13Z",
+      "side": 1,
+      "message": "Not sure that i got you write.\nRead: gets data from UFS, if status is not supported then return default state.\nUpdate: gets state from process. if state will came wrong it will set UNSPECIFIED.\n\nWhich check are you talking about?",
+      "parentUuid": "838a5a88_631ca63e",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 13
+      },
+      "revId": "a24b3b3494d23bc6937a4e867891ba596ade0574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf98953f_7287a798",
         "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
         "patchSetId": 12
@@ -45,6 +69,30 @@
       "revId": "a24b3b3494d23bc6937a4e867891ba596ade0574",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49a5d243_2ebf0f31",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-18T17:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf98953f_7287a798",
+      "range": {
+        "startLine": 92,
+        "startChar": 52,
+        "endLine": 92,
+        "endChar": 57
+      },
+      "revId": "a24b3b3494d23bc6937a4e867891ba596ade0574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "12ac6f79_4433e656",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-18T17:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a848e80e_182aaf1a",
+      "range": {
+        "startLine": 125,
+        "startChar": 9,
+        "endLine": 125,
+        "endChar": 15
+      },
+      "revId": "a24b3b3494d23bc6937a4e867891ba596ade0574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bb3b016_a79ebdb0",
         "filename": "go/src/infra/libs/cros/dutstate/dutstate_test.go",
         "patchSetId": 12
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "5382fc72_fbee3a1b",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-18T17:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bb3b016_a79ebdb0",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 1
+      },
+      "revId": "a24b3b3494d23bc6937a4e867891ba596ade0574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f414d27d_844c7c39",
         "filename": "go/src/infra/libs/cros/dutstate/dutstate_test.go",
         "patchSetId": 12
@@ -114,6 +210,30 @@
       "revId": "a24b3b3494d23bc6937a4e867891ba596ade0574",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f3cc713_14688fa0",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-18T17:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f414d27d_844c7c39",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 29
+      },
+      "revId": "a24b3b3494d23bc6937a4e867891ba596ade0574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
