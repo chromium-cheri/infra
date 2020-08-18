@@ -16,6 +16,23 @@
       "revId": "cfc7a0266fb6c9b5663d1400b4f628b6cdd46683",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b6d9825_568e33ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2020-08-18T11:48:44Z",
+      "side": 1,
+      "message": "should tclint be house under the platform repo",
+      "revId": "cfc7a0266fb6c9b5663d1400b4f628b6cdd46683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
