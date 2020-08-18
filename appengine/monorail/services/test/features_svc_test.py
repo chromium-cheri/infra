@@ -1297,7 +1297,7 @@ Delete.assert_called_once_with(
     self.features_service.hotlist_2lc.InvalidateKeys = mock.Mock()
     self.features_service.hotlist_id_2lc.InvalidateKeys = mock.Mock()
     self.features_service.hotlist_user_to_ids.InvalidateKeys = mock.Mock()
-    self.config_service.InvalidateMemcacheForEntireProject = mock.Mock()
+    self.config_service.InvalidateSecondLayerCacheForProject = mock.Mock()
 
     hotlists_project_id = 787
     self.features_service.GetProjectIDsFromHotlist = mock.Mock(
@@ -1338,7 +1338,7 @@ Delete.assert_called_once_with(
     self.features_service.hotlist_user_to_ids.InvalidateKeys.\
 assert_called_once_with(
         self.cnxn, [333, 222, 111])
-    self.config_service.InvalidateMemcacheForEntireProject.\
+    self.config_service.InvalidateSecondLayerCacheForProject.\
 assert_called_once_with(hotlists_project_id)
 
   def testExpungeUsersInHotlists(self):
@@ -1359,7 +1359,7 @@ assert_called_once_with(hotlists_project_id)
     delete_hotlist_project_id = 788
     self.features_service.GetProjectIDsFromHotlist = mock.Mock(
         return_value=[delete_hotlist_project_id])
-    self.config_service.InvalidateMemcacheForEntireProject = mock.Mock()
+    self.config_service.InvalidateSecondLayerCacheForProject = mock.Mock()
     hotlists_by_user_id = {
         111: [hotlist1.hotlist_id, hotlist2.hotlist_id],
         222: [hotlist1.hotlist_id, hotlist2.hotlist_id],
