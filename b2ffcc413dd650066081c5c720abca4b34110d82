@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6274f24f_4e580dd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-18T00:55:16Z",
+      "side": 1,
+      "message": "This is now blocked by https://crrev.com/c/2359534 (addresses problems with infra-try-presubmit)",
+      "revId": "b2ffcc413dd650066081c5c720abca4b34110d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
