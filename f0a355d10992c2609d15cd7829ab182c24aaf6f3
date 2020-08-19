@@ -16,6 +16,69 @@
       "revId": "f0a355d10992c2609d15cd7829ab182c24aaf6f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "089360b7_aa41c485",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-19T01:35:23Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "f0a355d10992c2609d15cd7829ab182c24aaf6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "152d69bc_3ae6ed2f",
+        "filename": "go/src/infra/tools/result_uploader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-19T01:35:23Z",
+      "side": 1,
+      "message": "application :\u003d",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "f0a355d10992c2609d15cd7829ab182c24aaf6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac6a6f2b_8f4d923c",
+        "filename": "go/src/infra/tools/result_uploader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-19T01:35:23Z",
+      "side": 1,
+      "message": "i think the primary purpose of this binary is conversion from chromium formats to LUCI format, not uploading (it doesn\u0027t really UPload)\n\nso I\u0027d prefer a name that entails that, e.g. chromium-result-converter or something.\n\nalso I *think* it is underscore, not dash, because the folder has underscore.\n\n---\n\nthis comment also applies to the directory name and title",
+      "range": {
+        "startLine": 23,
+        "startChar": 17,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "f0a355d10992c2609d15cd7829ab182c24aaf6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
