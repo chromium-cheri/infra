@@ -491,6 +491,24 @@
       "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56f93e07_eda93014",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-19T22:15:15Z",
+      "side": 1,
+      "message": "Also you will need in future to bypass some of these steps or add conditional steps like DLC, lacros, etc. I think it would be weird to have those conditions here.",
+      "parentUuid": "c7abf4f9_02fca854",
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
