@@ -259,6 +259,14 @@ common {
 		key: "servo_setup",
 		value: "DUAL_V4",
 	}
+	attributes {
+        key: "dut_storage_state"
+        value: "NORMAL"
+	}
+	attributes {
+        key: "servo_usb_state"
+        value: "NEED_REPLACEMENT"
+	}
 	hostname: "test_host"
 	id: "test_dut"
 	serial_number: "test_serial"

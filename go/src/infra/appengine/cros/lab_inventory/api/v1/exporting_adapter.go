@@ -415,6 +415,7 @@ func AdaptToV1DutSpec(data *ExtendedDeviceData) (dut *inventory.DeviceUnderTest,
 func adaptV2DutToV1DutSpec(data *ExtendedDeviceData) (*inventory.DeviceUnderTest, error) {
 	lc := data.GetLabConfig()
 	p := lc.GetDut().GetPeripherals()
+	ds := data.GetDutState()
 	sn := lc.GetSerialNumber()
 	var attrs attributes
 	attrs.
@@ -426,7 +427,9 @@ func adaptV2DutToV1DutSpec(data *ExtendedDeviceData) (*inventory.DeviceUnderTest
 		append("servo_port", fmt.Sprintf("%v", p.GetServo().GetServoPort())).
 		append("servo_serial", p.GetServo().GetServoSerial()).
 		append("servo_type", p.GetServo().GetServoType()).
-		append("servo_setup", p.GetServo().GetServoSetup().String()[len("SERVO_SETUP_"):])
+		append("servo_setup", p.GetServo().GetServoSetup().String()[len("SERVO_SETUP_"):]).
+		append("dut_storage_state", ds.GetStorageState().String()[len("HARDWARE_"):]).
+		append("servo_usb_state", ds.GetServoUsbState().String()[len("HARDWARE_"):])
 
 	osType := inventory.SchedulableLabels_OS_TYPE_INVALID
 	if board := lc.GetDeviceConfigId().GetPlatformId().GetValue(); board != "" {
@@ -440,7 +443,7 @@ func adaptV2DutToV1DutSpec(data *ExtendedDeviceData) (*inventory.DeviceUnderTest
 
 	setDutPools(labels, lc.GetDut().GetPools())
 	setDutPeripherals(labels, p)
-	setDutState(labels, data.GetDutState())
+	setDutState(labels, ds)
 	setDeviceConfig(labels, data.GetDeviceConfig())
 	setManufacturingConfig(labels, data.GetManufacturingConfig())
 	setHwidData(labels, data.GetHwidData())
