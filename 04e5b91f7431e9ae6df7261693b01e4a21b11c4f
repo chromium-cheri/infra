@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "89588357_404bf5cc",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-19T21:56:50Z",
+      "side": 1,
+      "message": "Track status in bug 1119500.",
+      "parentUuid": "b09ab94a_44f5886a",
+      "range": {
+        "startLine": 288,
+        "startChar": 17,
+        "endLine": 288,
+        "endChar": 31
+      },
+      "revId": "04e5b91f7431e9ae6df7261693b01e4a21b11c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "457839b5_3a70e966",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor_test.go",
         "patchSetId": 8
@@ -88,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "6e000a29_27db5b70",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-19T21:56:50Z",
+      "side": 1,
+      "message": "Fixed. Now saved \"999999\", \"000000\" and \"000001\".",
+      "parentUuid": "457839b5_3a70e966",
+      "range": {
+        "startLine": 323,
+        "startChar": 6,
+        "endLine": 334,
+        "endChar": 8
+      },
+      "revId": "04e5b91f7431e9ae6df7261693b01e4a21b11c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5a9834d_65823180",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor_test.go",
         "patchSetId": 8
@@ -102,6 +150,24 @@
       "revId": "04e5b91f7431e9ae6df7261693b01e4a21b11c4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d656ad54_06fe7d35",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-19T21:56:50Z",
+      "side": 1,
+      "message": "Because the function call in L337 not only went through scanning but also auditing. Since the number of commits is small, Audit App is able to complete the scanning and auditing work of all of them in 9 mins and 30 secs, which is the context timeout.",
+      "parentUuid": "d5a9834d_65823180",
+      "revId": "04e5b91f7431e9ae6df7261693b01e4a21b11c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -125,6 +191,30 @@
       "revId": "04e5b91f7431e9ae6df7261693b01e4a21b11c4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d11cb9ef_cae3089d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-19T21:56:50Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "06535025_45333787",
+      "range": {
+        "startLine": 344,
+        "startChar": 5,
+        "endLine": 367,
+        "endChar": 72
+      },
+      "revId": "04e5b91f7431e9ae6df7261693b01e4a21b11c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
