@@ -16,6 +16,46 @@
       "revId": "ef9e8988c97f75339ff242317003653755e122ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6160df93_6309c453",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-19T01:08:25Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "ef9e8988c97f75339ff242317003653755e122ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de4e0626_510e9e96",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-19T01:08:25Z",
+      "side": 1,
+      "message": "```\n# type: (AuthData, Project, str) -\u003e bool\n```",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 32
+      },
+      "revId": "ef9e8988c97f75339ff242317003653755e122ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
