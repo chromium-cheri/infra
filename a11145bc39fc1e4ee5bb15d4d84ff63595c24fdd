@@ -1,0 +1,239 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8af1cabe_abd46ac9",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-19T20:26:16Z",
+      "side": 1,
+      "message": "is this for efficiency purpose? seems like you can just use runCmdOutput and ignore the output, no?",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 11
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "944ecae0_c1801184",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-19T20:26:16Z",
+      "side": 1,
+      "message": "Sorry, don\u0027t know anything about this, but is it possible to have a global session, something like a master ssh connection to reduce the roundtrip ssh handshaking delays? Is this something like that?",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 23
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b721c29_89bd3ecf",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-19T20:26:16Z",
+      "side": 1,
+      "message": "Can you change both of these commands to accept a string (or object) array and build that into a command instead manually creating the commands? That is the standard in chromite and autotests. The benefits are that you don\u0027t have to manually create the string each time with sprintf, etc. You can pass an array and this function will create it. Although, I suspect similar to chromite and autotest there should be a better common library place for these kind of functions.",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2145c8c5_fd4ae805",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-19T20:26:16Z",
+      "side": 1,
+      "message": "can you comment what exactly is this and give examples? Because chromeos-releases and chromeos-image-archive and different paths.",
+      "range": {
+        "startLine": 86,
+        "startChar": 31,
+        "endLine": 86,
+        "endChar": 44
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d615c03c_6dd40376",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-19T20:26:16Z",
+      "side": 1,
+      "message": "Add what was the bad prefix to the error string too?",
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e385204e_dfbabb01",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-19T20:26:16Z",
+      "side": 1,
+      "message": "nit: let\u0027s go for the full name? kernel and root?",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 5
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5d50c7f_9a5d750b",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-19T20:26:16Z",
+      "side": 1,
+      "message": "can you add a TODO here to not use any file in the chromeos itself? if you\u0027re using it for get_partition_number, it seems like it is quite an easy and simple function that can be implemented here.",
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a45555a_e6f7c72f",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-19T20:26:16Z",
+      "side": 1,
+      "message": "why not just embed that string here?",
+      "range": {
+        "startLine": 168,
+        "startChar": 65,
+        "endLine": 168,
+        "endChar": 71
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8540a322_367de2f9",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-19T20:26:16Z",
+      "side": 1,
+      "message": "Seems like this is common in four places.",
+      "range": {
+        "startLine": 178,
+        "startChar": 13,
+        "endLine": 178,
+        "endChar": 40
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f38f515c_76863b3a",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-19T20:26:16Z",
+      "side": 1,
+      "message": "I don\u0027t really like this way for doing it. Its better to call each function individually so we can do error corrections/retry differently. For example the correction mechanism for stateful update can be different that the root or kernel parttiions.",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 2
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28199f8d_0f1f894a",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-19T20:26:16Z",
+      "side": 1,
+      "message": "why all these provision dependent implementations are here? why they are not in provision.go?",
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
