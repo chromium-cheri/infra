@@ -16,6 +16,24 @@
       "revId": "b0654bab7f659fbf6e2d9d423d95bff7b4212a59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffb4915c_9dc3a9c7",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T01:23:17Z",
+      "side": 1,
+      "message": "Should I make it member for sshPoolClient if that\u0027s the case?",
+      "parentUuid": "1cfc8e2a_f10f6bfa",
+      "revId": "b0654bab7f659fbf6e2d9d423d95bff7b4212a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
