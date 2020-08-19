@@ -16,6 +16,24 @@
       "revId": "704c05dfb136a3fb565acbeb0d26dc8a6ed08aa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5062de02_75995484",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-19T19:27:10Z",
+      "side": 1,
+      "message": "We want to hand it off to engprod eventually, so we put it in infra.git, not inside resultdb.",
+      "parentUuid": "e242e23a_f0d462d4",
+      "revId": "704c05dfb136a3fb565acbeb0d26dc8a6ed08aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
