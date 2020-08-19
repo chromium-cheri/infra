@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cfc8e2a_f10f6bfa",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-19T01:13:37Z",
+      "side": 1,
+      "message": "Prefer not doing this change.  This makes the Lock and Unlock methods publicly accessible on lroManager, even though clients should not be fiddling with the lroManager locking.",
+      "revId": "b0654bab7f659fbf6e2d9d423d95bff7b4212a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
