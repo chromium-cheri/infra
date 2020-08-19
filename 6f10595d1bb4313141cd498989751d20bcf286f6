@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6492a891_71d3e89b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-08-19T16:42:26Z",
+      "side": 1,
+      "message": "Hi\n\nThis CL adds a new recipe that will be used to automate adding skew test versions for new weblayer versions as they reach beta.\n\nPTAL\nRegards\nRakib Hasan",
+      "revId": "6f10595d1bb4313141cd498989751d20bcf286f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
