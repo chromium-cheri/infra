@@ -22,6 +22,30 @@
       "revId": "f74381e98f782c208b69771cd172f2840497f2d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aea2dd34_21692879",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/search-hostname.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-08-19T00:11:58Z",
+      "side": 1,
+      "message": "Ack. Added to doc as a request.",
+      "parentUuid": "ad2e23d4_56f2209f",
+      "range": {
+        "startLine": 47,
+        "startChar": 11,
+        "endLine": 47,
+        "endChar": 40
+      },
+      "revId": "f74381e98f782c208b69771cd172f2840497f2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
