@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e9b0a6c_2215aa52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-19T23:36:36Z",
+      "side": 1,
+      "message": "What\u0027s the reason not to read from datastore and export directly?\n\nI\u0027m wondering will the task that executes the query and do export be slow as the previous big task.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 230
+      },
+      "revId": "64267507297ccc542399e4483bfadac195d313ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
