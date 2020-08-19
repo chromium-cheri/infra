@@ -56,11 +56,16 @@ RECENT_ACTIVITY_THRESHOLD = framework_constants.SECS_PER_HOUR
 
 
 class ProjectTwoLevelCache(caches.AbstractTwoLevelCache):
-  """Class to manage both RAM and memcache for Project PBs."""
+  """Class to manage both RAM and second-layer cache for Project PBs."""
 
-  def __init__(self, cachemanager, project_service):
+  def __init__(self, cachemanager, project_service, redis_client):
     super(ProjectTwoLevelCache, self).__init__(
-        cachemanager, 'project', 'project:', project_pb2.Project)
+        cachemanager,
+        'project',
+        'project:',
+        project_pb2.Project,
+        redis_client=redis_client,
+        use_redis=settings.project_2lc_redis_flag)
     self.project_service = project_service
 
   def _DeserializeProjects(
@@ -127,7 +132,7 @@ class ProjectTwoLevelCache(caches.AbstractTwoLevelCache):
     return project_dict
 
   def FetchItems(self, cnxn, keys):
-    """On RAM and memcache miss, hit the database to get missing projects."""
+    """On RAM and 2lc miss, hit the database to get missing projects."""
     project_rows = self.project_service.project_tbl.Select(
         cnxn, cols=PROJECT_COLS, project_id=keys)
     role_rows = self.project_service.user2project_tbl.Select(
@@ -143,7 +148,7 @@ class ProjectTwoLevelCache(caches.AbstractTwoLevelCache):
 class ProjectService(object):
   """The persistence layer for project data."""
 
-  def __init__(self, cache_manager):
+  def __init__(self, cache_manager, redis_client=None):
     """Initialize this module so that it is ready to use.
 
     Args:
@@ -159,7 +164,7 @@ class ProjectService(object):
         AUTOCOMPLETEEXCLUSION_TABLE_NAME)
 
     # Like a dictionary {project_id: project}
-    self.project_2lc = ProjectTwoLevelCache(cache_manager, self)
+    self.project_2lc = ProjectTwoLevelCache(cache_manager, self, redis_client)
 
     # The project name to ID cache can never be invalidated by individual
     # project changes because it is keyed by strings instead of ints.  In
@@ -493,7 +498,8 @@ class ProjectService(object):
     cnxn.Commit()
     self.project_2lc.InvalidateKeys(cnxn, [project_id])
 
-  def MarkProjectDeletable(self, cnxn, project_id, config_service):
+  def MarkProjectDeletable(
+      self, cnxn, project_id, config_service, redis_client=None):
     """Update the project's state to make it DELETABLE and free up the name.
 
     Args:
@@ -511,7 +517,8 @@ class ProjectService(object):
     # So, tell every job to just drop the whole cache.  It should refill
     # efficiently and incrementally from memcache.
     self.project_2lc.InvalidateAllRamEntries(cnxn)
-    config_service.InvalidateMemcacheForEntireProject(project_id)
+    config_service.InvalidateSecondLayerCacheForProject(
+        project_id, redis_client=redis_client)
 
   def UpdateRecentActivity(self, cnxn, project_id, now=None):
     """Set the project's recent_activity to the current time."""

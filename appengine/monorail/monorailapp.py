@@ -24,7 +24,7 @@ from framework import sorting
 from services import api_svc_v1
 from services import service_manager
 
-
+logging.debug("Starting monorailapp")
 services = service_manager.set_up_services()
 sorting.InitializeArtValues(services)
 registry = registerpages.ServletRegistry()
