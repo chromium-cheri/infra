@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e472c5e3_6739aef8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T20:43:42Z",
+      "side": 1,
+      "message": "Thanks, will address the comments!",
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8af1cabe_abd46ac9",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 7
@@ -13,6 +30,30 @@
       "writtenOn": "2020-08-19T20:26:16Z",
       "side": 1,
       "message": "is this for efficiency purpose? seems like you can just use runCmdOutput and ignore the output, no?",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 11
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d7f860a_3de76f56",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T20:43:42Z",
+      "side": 1,
+      "message": "Since we don\u0027t need the output, we can use runCmd instead of runCmdOutput.",
+      "parentUuid": "8af1cabe_abd46ac9",
       "range": {
         "startLine": 31,
         "startChar": 5,
@@ -48,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "c0e93bdc_54180e86",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T20:43:42Z",
+      "side": 1,
+      "message": "Using a master ssh session is a bit messy from experience.\nIt\u0027s much cleaner and golang style to create a session to run a command on.",
+      "parentUuid": "944ecae0_c1801184",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 23
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b721c29_89bd3ecf",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 7
@@ -71,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "7b0c2463_29652eac",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T20:43:42Z",
+      "side": 1,
+      "message": "Good idea, will make it variadic instead of array/slice.",
+      "parentUuid": "7b721c29_89bd3ecf",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2145c8c5_fd4ae805",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 7
@@ -82,6 +171,30 @@
       "writtenOn": "2020-08-19T20:26:16Z",
       "side": 1,
       "message": "can you comment what exactly is this and give examples? Because chromeos-releases and chromeos-image-archive and different paths.",
+      "range": {
+        "startLine": 86,
+        "startChar": 31,
+        "endLine": 86,
+        "endChar": 44
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee8d6832_d628603d",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T20:43:42Z",
+      "side": 1,
+      "message": "I\u0027ll put some examples, whether it\u0027s chromeos-release or chromeos-image-archive, the regex matches to the cros version.\n\nR86-123.0.0 -\u003e 123.0.0\n123.0.0 -\u003e 123.0.0",
+      "parentUuid": "2145c8c5_fd4ae805",
       "range": {
         "startLine": 86,
         "startChar": 31,
@@ -151,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "c9ea5744_4f55951d",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T20:43:42Z",
+      "side": 1,
+      "message": "Since that script sourced, I preferred not to re implement the partition number getter here in case other partitions are supported in the future.",
+      "parentUuid": "a5d50c7f_9a5d750b",
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a45555a_e6f7c72f",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 7
@@ -162,6 +293,30 @@
       "writtenOn": "2020-08-19T20:26:16Z",
       "side": 1,
       "message": "why not just embed that string here?",
+      "range": {
+        "startLine": 168,
+        "startChar": 65,
+        "endLine": 168,
+        "endChar": 71
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dce123eb_216eba76",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T20:43:42Z",
+      "side": 1,
+      "message": "It gets too long, even though there is no golang wide limit.\nI\u0027d like to use the gptCmd variable.",
+      "parentUuid": "4a45555a_e6f7c72f",
       "range": {
         "startLine": 168,
         "startChar": 65,
@@ -197,6 +352,30 @@
     },
     {
       "key": {
+        "uuid": "3f6b7e8c_fcc5f884",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T20:43:42Z",
+      "side": 1,
+      "message": "Can create variable for it.",
+      "parentUuid": "8540a322_367de2f9",
+      "range": {
+        "startLine": 178,
+        "startChar": 13,
+        "endLine": 178,
+        "endChar": 40
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f38f515c_76863b3a",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 7
@@ -220,6 +399,30 @@
     },
     {
       "key": {
+        "uuid": "7f8c5ed1_93b50995",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T20:43:42Z",
+      "side": 1,
+      "message": "I\u0027ll create channels for each provision, then we could receive the individual errors and retry + still let them run concurrently.\n\nThis concurrency actually reduces the time in half",
+      "parentUuid": "f38f515c_76863b3a",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 2
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28199f8d_0f1f894a",
         "filename": "go/src/infra/cros/cmd/common-tls/server.go",
         "patchSetId": 7
@@ -231,6 +434,24 @@
       "writtenOn": "2020-08-19T20:26:16Z",
       "side": 1,
       "message": "why all these provision dependent implementations are here? why they are not in provision.go?",
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d737f5cf_995f0728",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T20:43:42Z",
+      "side": 1,
+      "message": "This is where updating with lroManager happens as well as the pipeline that\u0027s structured.\n\nSince it needs to deal with lroManager, I chose to keep it here.",
+      "parentUuid": "28199f8d_0f1f894a",
       "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
