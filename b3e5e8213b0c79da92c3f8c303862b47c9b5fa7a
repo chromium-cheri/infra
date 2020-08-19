@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "071db4b4_b9cd97ea",
+        "filename": "appengine/monorail/framework/redis_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-19T17:38:30Z",
+      "side": 1,
+      "message": "I\u0027m curious if you instantiate it here rather than in the method.\n\nredis_client \u003d redis.Redis(\n  host\u003dsettings.redis_host,\n  port\u003dsettings.redis_port)",
+      "range": {
+        "startLine": 14,
+        "startChar": 15,
+        "endLine": 14,
+        "endChar": 19
+      },
+      "revId": "b3e5e8213b0c79da92c3f8c303862b47c9b5fa7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
