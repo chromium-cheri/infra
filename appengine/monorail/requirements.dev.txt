@@ -1,2 +1,4 @@
 # Python 2 packages needed for dev_appserver.py.
+grpcio==1.31.0
 mysqlclient==1.4.6
+protobuf==3.12.4
