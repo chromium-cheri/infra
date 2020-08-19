@@ -455,6 +455,24 @@
       "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "607a9904_6c11cf9d",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-19T22:00:10Z",
+      "side": 1,
+      "message": "So let me ask the question differently 😊\nIs it possible to move this logic to provision.go or is this just out of convenience? Because a lot of calls here can just happen in one function call in provision.go. For example, why does it matter that we have to different calls for GetOsVersion, ProvisionOS, SetNextKernel, etc here? Why not have a function in provision.go that does all of these and is called here instead?\n\nMaybe ayatane@ has better idea?",
+      "parentUuid": "d737f5cf_995f0728",
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
