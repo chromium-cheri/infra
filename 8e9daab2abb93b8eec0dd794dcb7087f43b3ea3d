@@ -16,6 +16,24 @@
       "revId": "8e9daab2abb93b8eec0dd794dcb7087f43b3ea3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19f15088_68c0cc6c",
+        "filename": "go/check_deps.allowlist",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-08-19T19:00:44Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/master/server/tq/submitter.go#69\n\nI think it adds more info to collected traces. I copy-pasted it from pubsub client library.",
+      "parentUuid": "7fd989b2_22ca3cba",
+      "revId": "8e9daab2abb93b8eec0dd794dcb7087f43b3ea3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
