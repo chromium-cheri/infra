@@ -32,5 +32,5 @@ class DisabledTestDetection(BaseHandler):
   PERMISSION_LEVEL = Permission.APP_SELF
 
   def HandleGet(self):
-    detect_disabled_tests.ProcessQueryForDisabledTests()
+    detect_disabled_tests.StoreDisabledTestsInDatastore()
     return {'return_code': 200}
