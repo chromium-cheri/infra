@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d8b6188_7bca91e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-19T00:57:16Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "5a71ad471c3551b9f8a6290a0fff5b9633163c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e34f7ce6_466f8a5e",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-19T00:57:16Z",
+      "side": 1,
+      "message": "\"...approvers do not...\"",
+      "range": {
+        "startLine": 1605,
+        "startChar": 68,
+        "endLine": 1605,
+        "endChar": 77
+      },
+      "revId": "5a71ad471c3551b9f8a6290a0fff5b9633163c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52bbca7b_2b3a98f3",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-19T00:57:16Z",
+      "side": 1,
+      "message": "Could we get a comment noting that `owner_id` is checked right above.\nSame for \"AssertValidIssueForCreate\"",
+      "revId": "5a71ad471c3551b9f8a6290a0fff5b9633163c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
