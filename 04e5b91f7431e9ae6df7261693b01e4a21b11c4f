@@ -171,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "9b7db3be_793879b6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-19T22:42:28Z",
+      "side": 1,
+      "message": "oh, i see. Well, fine. Consider adding a comment for future readers.",
+      "parentUuid": "d656ad54_06fe7d35",
+      "revId": "04e5b91f7431e9ae6df7261693b01e4a21b11c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06535025_45333787",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor_test.go",
         "patchSetId": 8
