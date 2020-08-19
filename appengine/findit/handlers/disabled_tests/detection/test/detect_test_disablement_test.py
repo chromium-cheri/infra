@@ -42,7 +42,7 @@ class DisabledTestDetectionTest(WaterfallTestCase):
 
   @mock.patch.object(BaseHandler, 'IsRequestFromAppSelf', return_value=True)
   @mock.patch.object(disabled_tests.detect_disabled_tests,
-                     'ProcessQueryForDisabledTests')
+                     'StoreDisabledTestsInDatastore')
   def testDisabledTestsDetected(self, mock_detect, _):
     response = self.test_app.get(
         '/disabled-tests/detection/task/detect-test-disablement', status=200)
