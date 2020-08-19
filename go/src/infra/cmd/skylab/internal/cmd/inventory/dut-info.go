@@ -175,6 +175,8 @@ var servoAttributeKeys = map[string]bool{
 	"servo_host":   true,
 	"servo_port":   true,
 	"servo_serial": true,
+	"servo_type":   true,
+	"servo_setup":  true,
 }
 
 func extractServoAttributes(c *inventory.CommonDeviceSpecs) (*inventory.CommonDeviceSpecs, map[string]string) {
@@ -186,6 +188,9 @@ func extractServoAttributes(c *inventory.CommonDeviceSpecs) (*inventory.CommonDe
 		} else {
 			others = append(others, kv)
 		}
+	}
+	if len(sa) > 0 {
+		sa["servo_usb_state"] = c.GetLabels().GetPeripherals().GetServoUsbState().String()[len("HARDWARE_"):]
 	}
 	c.Attributes = others
 	return c, sa
