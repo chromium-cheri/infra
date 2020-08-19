@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2c9000a_22bb1a10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-19T20:20:12Z",
+      "side": 1,
+      "message": "Thank you for tackling this growing issue\na few more comments",
+      "revId": "6de731079c4b50eba9f5b31178bb39b1006dfcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44c91016_a9980de6",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1857,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-19T20:20:12Z",
+      "side": 1,
+      "message": "nit:\n\"..issue to modify.\"",
+      "range": {
+        "startLine": 1857,
+        "startChar": 17,
+        "endLine": 1857,
+        "endChar": 31
+      },
+      "revId": "6de731079c4b50eba9f5b31178bb39b1006dfcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "252a1bad_ba5208f3",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-19T20:20:12Z",
+      "side": 1,
+      "message": "all_involved_iids contains all main issues and impacted issues which can be further separated into\n1) main issues with real changes (in main_issue_ids and changes.issues_to_update)\n2) main issues with noop changes (in main_issue_ids)\n3) impacted issues with real changes (in changes.issues_to_update)\n\nwe want to avoid updating (2)\u0027s modified time_stamp unless there\u0027s comment_content that will trigger a new comment to be added to it. So I think:\n\n```\nfor issue in all_involved_iids:\n      issue \u003d changes.issues_to_update_dict.get(iid, issues_by_id.get(iid))\n      issue_modified \u003d False\n      ...using changes.old_status_by_iid/old_comps_by_iid/etc...\n      ...update status/component/owner_modified and set issue_modified\u003dTrue if applicable...\n\n      if issue_modified or comment_content:\n        issue.modified_timestamp \u003d timestamp\n        issue.issue_id not in changes.issues_to_update:\n          # Adding this issue to issues_to_update, so its modified_timestamp gets\n          # updated in PHASE 7\u0027s UpdateIssues() call.\n          changes.issues_to_update[issue.issue_id] \u003d issue\n```",
+      "revId": "6de731079c4b50eba9f5b31178bb39b1006dfcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79d1600c_c242707d",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1928,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-19T20:20:12Z",
+      "side": 1,
+      "message": "possibly missing something, but what is the effect of checking old_owner \u003d None?\n\nAlso if the old_owner is None and new owner is not None, I would assume we\u0027d want to update owner_modified_timestamp and this prevents that i think\n\nis this to follow some existing behavior?",
+      "range": {
+        "startLine": 1928,
+        "startChar": 9,
+        "endLine": 1928,
+        "endChar": 26
+      },
+      "revId": "6de731079c4b50eba9f5b31178bb39b1006dfcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6b0430f_a63e1fe6",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1952,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-19T20:20:12Z",
+      "side": 1,
+      "message": "With the line 1922 comment\n`changes.issues_to_update_dict` now truly contains all issues we want to create comments for\nso I think this would change to\n```\n# changes.issues_to_update includes all main issues or impacted\n# issues with updated fields and main issues that had noop changes\n# but still need a comment created for `comment_content`.\nfor iid, issue in changes.issues_to_update_dict.items():\n  new_starrers....\n  ....\n```",
+      "range": {
+        "startLine": 1946,
+        "startChar": 2,
+        "endLine": 1952,
+        "endChar": 75
+      },
+      "revId": "6de731079c4b50eba9f5b31178bb39b1006dfcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51b3a2d1_6f996df0",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-19T20:20:12Z",
+      "side": 1,
+      "message": "Should this be deleted?",
+      "range": {
+        "startLine": 1954,
+        "startChar": 42,
+        "endLine": 1954,
+        "endChar": 57
+      },
+      "revId": "6de731079c4b50eba9f5b31178bb39b1006dfcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "767eb21d_826e1846",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1991,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-19T20:20:12Z",
+      "side": 1,
+      "message": "With the line 1922 comment\ni think this can also be replaced with\n```\nfor iid, issue in changes.issues_to_update_dict.items():\n  ...\n```",
+      "range": {
+        "startLine": 1987,
+        "startChar": 4,
+        "endLine": 1991,
+        "endChar": 75
+      },
+      "revId": "6de731079c4b50eba9f5b31178bb39b1006dfcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d9d35ea_13852a6a",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-19T20:20:12Z",
+      "side": 1,
+      "message": "I think this is just \n`Mapping[int, str]`",
+      "range": {
+        "startLine": 1264,
+        "startChar": 19,
+        "endLine": 1264,
+        "endChar": 28
+      },
+      "revId": "6de731079c4b50eba9f5b31178bb39b1006dfcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
