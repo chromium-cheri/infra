@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "f372058e_54ab968e",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T22:54:51Z",
+      "side": 1,
+      "message": "SG, will change it to |update(...)|",
+      "parentUuid": "bbcd015a_93279542",
+      "range": {
+        "startLine": 51,
+        "startChar": 21,
+        "endLine": 51,
+        "endChar": 36
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de7f033e_8238fb91",
         "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
         "patchSetId": 7
@@ -136,6 +160,24 @@
       "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84da541f_5d15216d",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T22:54:51Z",
+      "side": 1,
+      "message": "This make things more modular.\n\nWe\u0027ll be adding DLCs + LaCros provisioning support and would be better to have the logic here than updating quick-provision or a fork of it.",
+      "parentUuid": "211ec122_e3b1cdc2",
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -677,6 +719,24 @@
     },
     {
       "key": {
+        "uuid": "0e32cfa2_956db988",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T22:54:51Z",
+      "side": 1,
+      "message": "Going to make runCmdOutput and runCmd take variadic strings that will be joined.",
+      "parentUuid": "f92910dd_f6c3c10a",
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a45555a_e6f7c72f",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 7
@@ -782,6 +842,24 @@
       "writtenOn": "2020-08-19T22:25:43Z",
       "side": 1,
       "message": "This is too complicated, just do\n\n provisionKern()\n provisionRoot()\n provisionStateful()\n\nnormally without the loops",
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f0d2a10_8ce4170a",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T22:54:51Z",
+      "side": 1,
+      "message": "Going to make each write into each error channel, other comment about this same thing.",
+      "parentUuid": "1a8cdcae_81081d2f",
       "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -1021,6 +1099,30 @@
     },
     {
       "key": {
+        "uuid": "8a5c6e1b_004ad069",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T22:54:51Z",
+      "side": 1,
+      "message": "I can tie the contexts to the operations in another CL for cancellation.\nAck\u0027ing for now.",
+      "parentUuid": "889d9932_e5429442",
+      "range": {
+        "startLine": 54,
+        "startChar": 44,
+        "endLine": 54,
+        "endChar": 54
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "803a2fcb_34f2a604",
         "filename": "go/src/infra/cros/cmd/common-tls/server.go",
         "patchSetId": 7
@@ -1038,6 +1140,24 @@
     },
     {
       "key": {
+        "uuid": "0eed0ba4_23cb0a0e",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T22:54:51Z",
+      "side": 1,
+      "message": "We can make it return a copy for GetOperation.\nRelates back to other comment about defer in Provision(...) as well.",
+      "parentUuid": "803a2fcb_34f2a604",
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a5c8c81_e9c23476",
         "filename": "go/src/infra/cros/cmd/common-tls/server.go",
         "patchSetId": 7
@@ -1049,6 +1169,30 @@
       "writtenOn": "2020-08-19T22:25:43Z",
       "side": 1,
       "message": "cross-CL comment: it\u0027s redundant to pass in both the old op and the new op, since the new op also has the same name.  Passing just the new op is better.",
+      "range": {
+        "startLine": 64,
+        "startChar": 21,
+        "endLine": 64,
+        "endChar": 36
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6e6d645_323c012d",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T22:54:51Z",
+      "side": 1,
+      "message": "SG, will pass copy of newop",
+      "parentUuid": "1a5c8c81_e9c23476",
       "range": {
         "startLine": 64,
         "startChar": 21,
@@ -1112,6 +1256,24 @@
     },
     {
       "key": {
+        "uuid": "e617dc65_68ab61a8",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T22:54:51Z",
+      "side": 1,
+      "message": "It\u0027s part of a TODO that will be removed once CacheForDut is used.",
+      "parentUuid": "44854fcf_294ef4ac",
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5670fe4e_5a8af702",
         "filename": "go/src/infra/cros/cmd/common-tls/server.go",
         "patchSetId": 7
@@ -1163,6 +1325,24 @@
     },
     {
       "key": {
+        "uuid": "c6c711e0_056a3328",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T22:54:51Z",
+      "side": 1,
+      "message": "If it\u0027s called in sequence, there would be a check for context timing out after each \"job\" instead of selecting the nonblocking channel to read from.",
+      "parentUuid": "0594dc86_90a27bcb",
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30edfbb8_57f4c02b",
         "filename": "go/src/infra/cros/cmd/common-tls/server.go",
         "patchSetId": 7
@@ -1174,6 +1354,24 @@
       "writtenOn": "2020-08-19T22:25:43Z",
       "side": 1,
       "message": "Why is this in a defer?",
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cf3cfda_412cd444",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T22:54:51Z",
+      "side": 1,
+      "message": "It\u0027s defer since we\u0027re directly returning the point to longrunning.Operation that\u0027s in lroManager.\n\nAs per the other comment, if lroManger returns a copy of Operation, it doesn\u0027t need to be deferred anymore.",
+      "parentUuid": "30edfbb8_57f4c02b",
       "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
