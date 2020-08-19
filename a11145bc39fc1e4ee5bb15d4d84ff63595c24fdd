@@ -473,6 +473,24 @@
       "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7abf4f9_02fca854",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-19T22:13:12Z",
+      "side": 1,
+      "message": "Yes it could be moved into provision.go or any other file.\n\nI can definitely move it if that\u0027s what\u0027s preferred. 😊\nMinor argument passing would solve it.",
+      "parentUuid": "607a9904_6c11cf9d",
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
