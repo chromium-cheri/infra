@@ -22,6 +22,30 @@
       "revId": "c3436c70cbb6ed0ac9f55083546cd3f212e69bdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14adbee3_1168a2fd",
+        "filename": "appengine/findit/dispatch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-08-20T19:03:51Z",
+      "side": 1,
+      "message": "It shouldn\u0027t \n\nAsterisk at the start of the url matches only domain/subdomain.\n\n-https://stackoverflow.com/questions/40312446/semantics-of-dispatch-yaml",
+      "parentUuid": "cc03fd1e_1c381e81",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 12
+      },
+      "revId": "c3436c70cbb6ed0ac9f55083546cd3f212e69bdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
