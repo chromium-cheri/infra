@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c333638d_b209ab6e",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-20T20:56:52Z",
+      "side": 1,
+      "message": "if !foundCros || !foundFw {\n    logging...\n}",
+      "range": {
+        "startLine": 174,
+        "startChar": 3,
+        "endLine": 179,
+        "endChar": 4
+      },
+      "revId": "025639c6cb8c7a92f5206b718e4222c1594c0c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75cb2b4d_88f52505",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/filebuilder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-20T20:56:52Z",
+      "side": 1,
+      "message": "it\u0027s pretty vulnerable, please return a special error type for this",
+      "range": {
+        "startLine": 264,
+        "startChar": 13,
+        "endLine": 264,
+        "endChar": 31
+      },
+      "revId": "025639c6cb8c7a92f5206b718e4222c1594c0c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
