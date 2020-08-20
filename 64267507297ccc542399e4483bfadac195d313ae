@@ -46,6 +46,93 @@
       "revId": "64267507297ccc542399e4483bfadac195d313ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34679979_918390a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-20T02:54:07Z",
+      "side": 1,
+      "message": "OK.",
+      "parentUuid": "a1729d03_c099f1c0",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 230
+      },
+      "revId": "64267507297ccc542399e4483bfadac195d313ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f383e95e_3a45b0de",
+        "filename": "appengine/findit/handlers/disabled_tests/export/export_test_disablement.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-20T02:54:07Z",
+      "side": 1,
+      "message": "Since in the current approach the task just runs the query and export data in memory to bq, it seems this comment is not relevant.\n\nAnd in retrospect, if the task is to read from datastore, then maybe we should do this in the same queue as detection, otherwise we may need to do transactional reads.",
+      "range": {
+        "startLine": 22,
+        "startChar": 56,
+        "endLine": 22,
+        "endChar": 72
+      },
+      "revId": "64267507297ccc542399e4483bfadac195d313ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bffac4aa_0df11648",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-20T02:54:07Z",
+      "side": 1,
+      "message": "Nit: Change it back to 2019? This file is not new",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "64267507297ccc542399e4483bfadac195d313ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01b81c52_d2b0ac44",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-20T02:54:07Z",
+      "side": 1,
+      "message": "Nit: remove the lines",
+      "revId": "64267507297ccc542399e4483bfadac195d313ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
