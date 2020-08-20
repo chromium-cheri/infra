@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef27cc65_55e3146d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-08-20T19:15:30Z",
+      "side": 1,
+      "message": "Thanks for the review! Responded to comments and also added a new test to cover the case when there\u0027s a comment change with no delta. ",
+      "revId": "972d9a27cd1086a85e631e476450504fca89bf5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
