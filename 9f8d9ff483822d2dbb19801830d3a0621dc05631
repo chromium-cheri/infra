@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baefcb7e_33003314",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/configuration/update_chrome_platform.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-20T01:16:09Z",
+      "side": 1,
+      "message": "Is it necessary to print for update cmd?",
+      "revId": "9f8d9ff483822d2dbb19801830d3a0621dc05631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18fbcbe7_e794dee6",
+        "filename": "go/src/infra/cmd/shivas/utils/transaction_output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-20T01:16:09Z",
+      "side": 1,
+      "message": "Why the name transaction?",
+      "revId": "9f8d9ff483822d2dbb19801830d3a0621dc05631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d3e1f84_d59880a5",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-20T01:16:09Z",
+      "side": 1,
+      "message": "Why these extra characters?",
+      "revId": "9f8d9ff483822d2dbb19801830d3a0621dc05631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
