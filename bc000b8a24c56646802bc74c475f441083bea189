@@ -16,6 +16,24 @@
       "revId": "bc000b8a24c56646802bc74c475f441083bea189",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fca91af5_c3965258",
+        "filename": "recipes/recipes/build_weblayer_version_tests_apk_cipd_pkg.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-08-20T21:10:27Z",
+      "side": 1,
+      "message": "That sounds like a good suggestion. My main concern is that I want reviewers that are familiar with weblayer skew tests. I believe that I will need to add per file owners for the variants.pyl and chromium.android.fyi.json buildbot json files in order to get reviewers that are familiar with skew tests. I will explore this option further and work on this in follow up CL\u0027s. Thank you.",
+      "parentUuid": "24f8ec14_10bfc3ba",
+      "revId": "bc000b8a24c56646802bc74c475f441083bea189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
