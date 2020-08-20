@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e611920d_1646aee3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-20T05:58:11Z",
+      "side": 1,
+      "message": "LGTM % the existing comments",
+      "revId": "261397279a151930d1d3ecf95743d543024a4299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc742f8b_7e0086c3",
         "filename": "go/src/infra/cmd/shivas/ufs/cmds/state/dut-state.go",
         "patchSetId": 13
