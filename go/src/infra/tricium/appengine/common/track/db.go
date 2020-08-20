@@ -7,7 +7,7 @@ package track
 import (
 	"context"
 
-	ds "go.chromium.org/gae/service/datastore"
+	ds "go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/common/logging"
 
 	tricium "infra/tricium/api/v1"

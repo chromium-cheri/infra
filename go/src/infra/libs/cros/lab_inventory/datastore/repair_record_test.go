@@ -7,7 +7,7 @@ import (
 	timestamp "github.com/golang/protobuf/ptypes/timestamp"
 
 	. "github.com/smartystreets/goconvey/convey"
-	"go.chromium.org/gae/service/datastore"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/appengine/gaetesting"
 
 	invlibs "infra/libs/cros/lab_inventory/protos"

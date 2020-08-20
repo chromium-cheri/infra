@@ -16,7 +16,7 @@ import (
 
 	"google.golang.org/grpc"
 
-	ds "go.chromium.org/gae/service/datastore"
+	ds "go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/common/api/gerrit"
 
 	mr "infra/monorail"
