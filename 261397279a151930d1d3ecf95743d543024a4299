@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc742f8b_7e0086c3",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/state/dut-state.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-20T01:29:04Z",
+      "side": 1,
+      "message": "Where are we using this?",
+      "revId": "261397279a151930d1d3ecf95743d543024a4299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7382c744_addc5fec",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/state/dut-state.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-20T01:29:04Z",
+      "side": 1,
+      "message": "Can move the checks to validate func",
+      "revId": "261397279a151930d1d3ecf95743d543024a4299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
