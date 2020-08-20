@@ -95,6 +95,7 @@ func (c *updateRack) innerRun(a subcommands.Application, args []string, env subc
 		if err = utils.ParseJSONFile(c.newSpecsFile, &rack); err != nil {
 			return err
 		}
+		rack.Realm = ufsUtil.ToUFSRealm(rack.GetLocation().GetZone().String())
 	} else {
 		c.parseArgs(&rack)
 	}
@@ -138,14 +139,26 @@ func (c *updateRack) parseArgs(rack *ufspb.Rack) {
 	} else {
 		rack.CapacityRu = int32(c.capacity)
 	}
+	rack.Realm = ufsUtil.ToUFSRealm(rack.GetLocation().GetZone().String())
 }
 
 func (c *updateRack) validateArgs() error {
 	if c.newSpecsFile != "" && c.interactive {
 		return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive & JSON mode cannot be specified at the same time.")
 	}
-	if c.zoneName != "" && !ufsUtil.IsUFSZone(ufsUtil.RemoveZonePrefix(c.zoneName)) {
-		return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid zone name, please check help info for '-zone'.", c.zoneName)
+	if c.newSpecsFile != "" || c.interactive {
+		if c.rackName != "" {
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON input file is already specified. '-name' cannot be specified at the same time.")
+		}
+		if c.zoneName != "" {
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON input file is already specified. '-zone' cannot be specified at the same time.")
+		}
+		if c.capacity != 0 {
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON input file is already specified. '-capacity' cannot be specified at the same time.")
+		}
+		if c.tags != "" {
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON input file is already specified. '-tags' cannot be specified at the same time.")
+		}
 	}
 	if c.newSpecsFile == "" && !c.interactive {
 		if c.rackName == "" {
@@ -153,6 +166,9 @@ func (c *updateRack) validateArgs() error {
 		}
 		if c.zoneName == "" && c.capacity == 0 && c.tags == "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nNothing to update. Please provide any field to update")
+		}
+		if c.zoneName != "" && !ufsUtil.IsUFSZone(ufsUtil.RemoveZonePrefix(c.zoneName)) {
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid zone name, please check help info for '-zone'.", c.zoneName)
 		}
 	}
 	return nil
