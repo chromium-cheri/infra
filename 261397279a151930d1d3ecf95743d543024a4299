@@ -33,6 +33,23 @@
       "revId": "261397279a151930d1d3ecf95743d543024a4299",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a647c21_601d0dbe",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/state/dut-state.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-20T01:31:05Z",
+      "side": 1,
+      "message": "We do this just in case user wants to check against which service he is running the command.\n\n\te :\u003d c.envFlags.Env()\n\tif c.commonFlags.Verbose() {\n\t\tfmt.Printf(\"Using UnifiedFleet service %s\\n\", e.UnifiedFleetService)\n\t}\n\tic :\u003d ufsAPI.NewFleetPRPCClient(\u0026prpc.Client{\n\t\tC:       hc,\n\t\tHost:    e.UnifiedFleetService,\n\t\tOptions: site.DefaultPRPCOptions,\n\t})",
+      "revId": "261397279a151930d1d3ecf95743d543024a4299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
