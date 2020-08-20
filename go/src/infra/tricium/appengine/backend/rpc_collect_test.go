@@ -10,7 +10,7 @@ import (
 	"time"
 
 	. "github.com/smartystreets/goconvey/convey"
-	tq "go.chromium.org/gae/service/taskqueue"
+	tq "go.chromium.org/luci/gae/service/taskqueue"
 	"go.chromium.org/luci/common/clock"
 
 	admin "infra/tricium/api/admin/v1"

@@ -10,9 +10,9 @@ import (
 	"infra/appengine/sheriff-o-matic/som/analyzer"
 	"infra/monitoring/messages"
 
-	"go.chromium.org/gae/impl/dummy"
-	"go.chromium.org/gae/service/datastore"
-	"go.chromium.org/gae/service/info"
+	"go.chromium.org/luci/gae/impl/dummy"
+	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/clock"
 

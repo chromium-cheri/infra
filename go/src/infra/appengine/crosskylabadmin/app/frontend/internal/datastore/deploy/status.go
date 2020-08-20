@@ -20,7 +20,7 @@ import (
 	"infra/appengine/crosskylabadmin/api/fleet/v1"
 
 	"github.com/google/uuid"
-	"go.chromium.org/gae/service/datastore"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/common/errors"
 )
 

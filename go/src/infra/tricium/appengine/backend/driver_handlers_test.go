@@ -10,8 +10,8 @@ import (
 	"time"
 
 	. "github.com/smartystreets/goconvey/convey"
-	ds "go.chromium.org/gae/service/datastore"
-	tq "go.chromium.org/gae/service/taskqueue"
+	ds "go.chromium.org/luci/gae/service/datastore"
+	tq "go.chromium.org/luci/gae/service/taskqueue"
 	"go.chromium.org/luci/common/clock"
 	"google.golang.org/api/pubsub/v1"
 

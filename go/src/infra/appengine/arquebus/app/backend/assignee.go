@@ -21,7 +21,7 @@ import (
 	"time"
 
 	"github.com/golang/protobuf/ptypes"
-	"go.chromium.org/gae/service/memcache"
+	"go.chromium.org/luci/gae/service/memcache"
 	"go.chromium.org/luci/common/logging"
 
 	"infra/appengine/arquebus/app/backend/model"
