@@ -5,8 +5,12 @@
 package main
 
 import (
+	"fmt"
+	"io"
+	"os"
 	"sync"
 
+	"github.com/pkg/sftp"
 	"golang.org/x/crypto/ssh"
 )
 
@@ -67,4 +71,26 @@ func (p *sshClientPool) Close() error {
 		delete(p.pool, hostname)
 	}
 	return nil
+}
+
+// copyFileToRemote copy a local file to remote host using stfp client.
+// if the destination file existed, it will get overwritten.
+func copyFileToRemote(c *sftp.Client, src string, dest string) error {
+	destFile, err := c.Create(dest)
+	if err != nil {
+		return fmt.Errorf("copyFileToRemote create remote file %s: %s", dest, err)
+	}
+
+	srcFile, err := os.Open(src)
+	if err != nil {
+		return fmt.Errorf("copyFileToRemote open source file %s: %s", src, err)
+	}
+	defer srcFile.Close()
+
+	_, err = io.Copy(destFile, srcFile)
+	if err != nil {
+		return fmt.Errorf("copyFileToRemote copy to remote host: %s", err)
+	}
+
+	return destFile.Close()
 }
