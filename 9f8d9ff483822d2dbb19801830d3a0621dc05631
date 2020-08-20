@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "45ffabab_4e8e630d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-20T06:33:21Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "9f8d9ff483822d2dbb19801830d3a0621dc05631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "baefcb7e_33003314",
         "filename": "go/src/infra/cmd/shivas/ufs/cmds/configuration/update_chrome_platform.go",
         "patchSetId": 1
@@ -34,6 +51,24 @@
       "revId": "9f8d9ff483822d2dbb19801830d3a0621dc05631",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d6e7ea3_addb027a",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/configuration/update_chrome_platform.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-20T06:33:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "85031f35_b2b6d65f",
+      "revId": "9f8d9ff483822d2dbb19801830d3a0621dc05631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -72,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "35aefb46_7294ec1d",
+        "filename": "go/src/infra/cmd/shivas/utils/transaction_output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-20T06:33:21Z",
+      "side": 1,
+      "message": "No preference. Initially i thought we are doing in a datastore transaction, so got confused.",
+      "parentUuid": "d74902b9_ef955c9e",
+      "revId": "9f8d9ff483822d2dbb19801830d3a0621dc05631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4d3e1f84_d59880a5",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
         "patchSetId": 1
@@ -101,6 +154,24 @@
       "side": 1,
       "message": "it confuses me a little bit about the error msg. I want these special characters to be quoted....probably directly use single quote is misleading.",
       "parentUuid": "4d3e1f84_d59880a5",
+      "revId": "9f8d9ff483822d2dbb19801830d3a0621dc05631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c01acf76_b947027e",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-20T06:33:21Z",
+      "side": 1,
+      "message": "Yeah. No single quotes in resource name.",
+      "parentUuid": "71666a0e_6552a4b5",
       "revId": "9f8d9ff483822d2dbb19801830d3a0621dc05631",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
