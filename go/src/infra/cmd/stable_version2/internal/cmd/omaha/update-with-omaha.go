@@ -11,6 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"encoding/json"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
@@ -26,6 +27,8 @@ import (
 	svlib "infra/libs/cros/stableversion"
 
 	sv "go.chromium.org/chromiumos/infra/proto/go/lab_platform"
+
+	"infra/cmd/stable_version2/internal/cmd/validateconfig/querygs"
 )
 
 // UpdateWithOmaha subcommand: read stable version in omaha json file in GS.
@@ -121,6 +124,22 @@ func (c *updateWithOmahaRun) innerRun(a subcommands.Application, args []string, 
 		return err
 	}
 
+	// validate config before committing it
+	var r querygs.Reader
+	if err := r.Init(ctx, t, utils.Unmarshaller, "validate-config"); err != nil {
+		return fmt.Errorf("initializing Google Storage client: %s", err)
+	}
+
+	res, err := r.ValidateConfig(newSV)
+	if err != nil {
+		return fmt.Errorf("valdating config using Google Storage: %s", err)
+	}
+	res.RemoveAllowedDUTs()
+	msg, err := json.MarshalIndent(res, "", "    ")
+	if err != nil {
+		panic("failed to marshal JSON")
+	}
+
 	if c.dryRun {
 		content, err := svlib.WriteSVToString(newSV)
 		if err != nil {
@@ -128,6 +147,11 @@ func (c *updateWithOmahaRun) innerRun(a subcommands.Application, args []string, 
 		}
 		fmt.Printf("%s\n", content)
 		return nil
+	}
+
+	if count := res.AnomalyCount(); count > 0 {
+		fmt.Printf("%s\n", msg)
+		return fmt.Errorf("(%d) errors detected", count)
 	}
 
 	changeURL, err := commitNew(ctx, gc, newSV)
