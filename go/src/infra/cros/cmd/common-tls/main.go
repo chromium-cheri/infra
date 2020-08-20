@@ -19,9 +19,10 @@ import (
 )
 
 var (
-	port       = flag.Int("port", 0, "Port to listen to")
-	wiringPort = flag.Int("wiring-port", 0, "Port for the TLS wiring service")
-	sshKey     = flag.String("ssh-key", "", "Path to SSH key for DUTs (no auth if unset)")
+	port                  = flag.Int("port", 0, "Port to listen to")
+	wiringPort            = flag.Int("wiring-port", 0, "Port for the TLS wiring service")
+	sshKey                = flag.String("ssh-key", "", "Path to SSH key for DUTs (no auth if unset)")
+	execDutCommandWrapper = flag.String("exec-dut-command-wrapper", "", "Path to command runner wrapper for DUTs")
 )
 
 func main() {
