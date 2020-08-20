@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "4c94e0ea_bff21286",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-20T20:30:00Z",
+      "side": 1,
+      "message": "yeah LG!",
+      "parentUuid": "c9134554_0e54c92b",
+      "revId": "6de731079c4b50eba9f5b31178bb39b1006dfcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79d1600c_c242707d",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 6
@@ -310,6 +328,30 @@
       "revId": "6de731079c4b50eba9f5b31178bb39b1006dfcb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae0bd255_cc9c5982",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1991,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-20T20:30:00Z",
+      "side": 1,
+      "message": "got it!\nleft some comments in the code for how to resolve this.\nOtherwise I think leaving as is will hinder readability of an already complicated thing.",
+      "parentUuid": "6acf24b4_0baf69ab",
+      "range": {
+        "startLine": 1987,
+        "startChar": 4,
+        "endLine": 1991,
+        "endChar": 75
+      },
+      "revId": "6de731079c4b50eba9f5b31178bb39b1006dfcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

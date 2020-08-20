@@ -16,6 +16,195 @@
       "revId": "972d9a27cd1086a85e631e476450504fca89bf5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6114772e_c05f2228",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1927,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-20T20:30:00Z",
+      "side": 1,
+      "message": "nit:\nI think more readable (and accurate?)\n\"..that have neither amendments or comment changes.\"\"",
+      "range": {
+        "startLine": 1927,
+        "startChar": 27,
+        "endLine": 1927,
+        "endChar": 44
+      },
+      "revId": "972d9a27cd1086a85e631e476450504fca89bf5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d63a0229_6466b816",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1998,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-20T20:30:00Z",
+      "side": 1,
+      "message": "```\nfor iid, issue in changes.issues_to_update_dict.items():\n```",
+      "range": {
+        "startLine": 1998,
+        "startChar": 4,
+        "endLine": 1998,
+        "endChar": 33
+      },
+      "revId": "972d9a27cd1086a85e631e476450504fca89bf5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7987a6fb_d0678bb7",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-20T20:30:00Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "972d9a27cd1086a85e631e476450504fca89bf5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49ebaace_2dce35b6",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 2021,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-20T20:30:00Z",
+      "side": 1,
+      "message": "pass in \n```\nhostports_by_pid\n```",
+      "range": {
+        "startLine": 2021,
+        "startChar": 55,
+        "endLine": 2021,
+        "endChar": 63
+      },
+      "revId": "972d9a27cd1086a85e631e476450504fca89bf5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4918e97d_32ee3cc4",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 2025,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-20T20:30:00Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 2025,
+        "startChar": 39,
+        "endLine": 2025,
+        "endChar": 47
+      },
+      "revId": "972d9a27cd1086a85e631e476450504fca89bf5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84557957_3ba65d6e",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 2044,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-20T20:30:00Z",
+      "side": 1,
+      "message": "update to\n```\nhostports_by_pid\n```\nand type annotations",
+      "range": {
+        "startLine": 2044,
+        "startChar": 45,
+        "endLine": 2044,
+        "endChar": 53
+      },
+      "revId": "972d9a27cd1086a85e631e476450504fca89bf5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31883605_f4d00314",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-20T20:30:00Z",
+      "side": 1,
+      "message": "```\nif comment_pb:\n  ...\n  hostport \u003d hostports_by_pid[issue.project_id]\n  send_notifications...\n```",
+      "revId": "972d9a27cd1086a85e631e476450504fca89bf5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c0dc984_c6d4e28a",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-20T20:30:00Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 2062,
+        "startChar": 29,
+        "endLine": 2062,
+        "endChar": 37
+      },
+      "revId": "972d9a27cd1086a85e631e476450504fca89bf5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3174dd4e_a5cd4140",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 2084,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-20T20:30:00Z",
+      "side": 1,
+      "message": "```\nhostport \u003d hostports_by_pid[issues.pop().project_id]\n```",
+      "revId": "972d9a27cd1086a85e631e476450504fca89bf5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
