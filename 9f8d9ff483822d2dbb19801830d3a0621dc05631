@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "85031f35_b2b6d65f",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/configuration/update_chrome_platform.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-20T06:20:53Z",
+      "side": 1,
+      "message": "it\u0027s in the user request, plus there\u0027s no harm for it?",
+      "parentUuid": "baefcb7e_33003314",
+      "revId": "9f8d9ff483822d2dbb19801830d3a0621dc05631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18fbcbe7_e794dee6",
         "filename": "go/src/infra/cmd/shivas/utils/transaction_output.go",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "d74902b9_ef955c9e",
+        "filename": "go/src/infra/cmd/shivas/utils/transaction_output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-20T06:20:53Z",
+      "side": 1,
+      "message": "just mean it\u0027s printing the machine in this transaction. other naming suggestion?",
+      "parentUuid": "18fbcbe7_e794dee6",
+      "revId": "9f8d9ff483822d2dbb19801830d3a0621dc05631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4d3e1f84_d59880a5",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2020-08-20T01:16:09Z",
       "side": 1,
       "message": "Why these extra characters?",
+      "revId": "9f8d9ff483822d2dbb19801830d3a0621dc05631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71666a0e_6552a4b5",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-20T06:20:53Z",
+      "side": 1,
+      "message": "it confuses me a little bit about the error msg. I want these special characters to be quoted....probably directly use single quote is misleading.",
+      "parentUuid": "4d3e1f84_d59880a5",
       "revId": "9f8d9ff483822d2dbb19801830d3a0621dc05631",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
