@@ -22,6 +22,30 @@
       "revId": "3d654453e18e8732a2eaa8fedbe448c44a611b7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "380e80a9_4a46d44a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/internalcmds/internal-print-bot-info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-08-20T00:33:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a75e7e15_80a4e823",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 53
+      },
+      "revId": "3d654453e18e8732a2eaa8fedbe448c44a611b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
