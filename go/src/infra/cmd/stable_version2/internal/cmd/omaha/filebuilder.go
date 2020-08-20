@@ -132,7 +132,14 @@ func getCrosFirmwareVersion(
 	for model := range allModels {
 		crosv, err := versionMap.bestVersion(model)
 		if err != nil {
+			if err.Error() == "SKIP" {
+				logging.Infof(ctx, "skipping model %q", model)
+				continue
+			}
 			return nil, nil, err
+		}
+		if crosv == "" {
+			panic(fmt.Sprintf("best version is blank for %s", model))
 		}
 
 		// allFirmwareVersions[crosv] will definitely exist
@@ -144,17 +151,31 @@ func getCrosFirmwareVersion(
 		// all the old firmware versions.
 		if firmwareEntry == nil {
 			logging.Infof(ctx, "Falling back to linear scan for model %q", model)
+			foundFw := false
+			foundCros := false
 			for _, fw := range oldSV.Firmware {
 				b := fw.GetKey().GetBuildTarget().GetName()
 				m := fw.GetKey().GetModelId().GetValue()
 				if b == board && m == model {
 					firmwareEntry = fw
-					// if we are falling back to the old version explicitly,
-					// then it is safe to assume that the oldBoardVersion that
-					// we were given is compatible with the entry in oldSV.
-					crosEntry = utils.MakeSpecificCrOSSV(b, m, versionMap.oldBoardVersion)
+					foundFw = true
 					break
 				}
+			}
+			for _, crosv := range oldSV.Cros {
+				b := crosv.GetKey().GetBuildTarget().GetName()
+				m := crosv.GetKey().GetModelId().GetValue()
+				if b == board && m == model {
+					crosEntry = crosv
+					foundCros = true
+					break
+				}
+			}
+			if foundCros && foundFw {
+				// do nothing
+			} else {
+				logging.Infof(ctx, "Linear scan failed for model %q", model)
+				continue
 			}
 		}
 		if firmwareEntry == nil {
@@ -234,6 +255,13 @@ func (m *boardVersionMap) bestVersion(model string) (string, error) {
 		oldVersion = v
 	} else {
 		oldVersion = m.oldBoardVersion
+	}
+
+	// allow skipping some nonexistent boards like
+	// *_kernelnext if no version exists in the old file
+	// or in GS.
+	if newVersion == "" && oldVersion == "" {
+		return "", fmt.Errorf("SKIP")
 	}
 
 	newVersionValid := versionOk(newVersion)
