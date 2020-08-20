@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24f8ec14_10bfc3ba",
+        "filename": "recipes/recipes/build_weblayer_version_tests_apk_cipd_pkg.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2020-08-20T17:57:00Z",
+      "side": 1,
+      "message": "Rather than hard-coding reviewers here, would it be better to add \"--r-owners\" to the git-cl upload step, and add appropriate settings to the OWNERS file?",
+      "revId": "bc000b8a24c56646802bc74c475f441083bea189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
