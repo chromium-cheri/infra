@@ -1851,6 +1851,16 @@ class WorkEnv(object):
 
     Note: Issues with NOOP deltas and no comment_content to add will not be
         updated and will not be returned.
+
+    Args:
+      issue_id_delta_pairs: List of Tuples containing IDs and IssueDeltas, one
+        for each issue to modify.
+      is_description: Whether this is a description update or not.
+      comment_content: The text for the comment this issue change will use.
+      send_email: Whether this change sends an email or not.
+
+    Returns:
+      List of modified issues.
     """
 
     main_issue_ids = {issue_id for issue_id, _delta in issue_id_delta_pairs}
@@ -1876,7 +1886,6 @@ class WorkEnv(object):
     # PHASE 3-4: Modify issues in RAM.
     changes = tracker_helpers.ApplyAllIssueChanges(
         self.mc.cnxn, issue_delta_pairs, self.services)
-    # TODO(crbug.com/monorail/8111): Update *_timestamp fields.
 
     # PHASE 5: Apply filter rules.
     inflight_issues = changes.issues_to_update_dict.values()
@@ -1887,14 +1896,60 @@ class WorkEnv(object):
     with exceptions.ErrorAggregator(exceptions.FilterRuleException) as err_agg:
       for issue in inflight_issues:
         config = configs_by_id[issue.project_id]
-        # TODO(crbug.com/monorail/8182): Update closed_timestamp.
+
+        # Update closed timestamp before filter rules because filter rules
+        # may affect them.
+        old_effective_status = changes.old_statuses_by_iid.get(issue.issue_id)
+        tracker_helpers.UpdateClosedTimestamp(
+            config, issue, old_effective_status)
+
         filterrules_helpers.ApplyFilterRules(
               self.mc.cnxn, self.services, issue, config)
         if issue.derived_errors:
           err_agg.AddErrorMessage('/n'.join(issue.derived_errors))
-        # TODO(crbug.com/monorail/8182): Update closed_timestamp.
 
-    # PHASE 6: Apply changes to DB: update issues, combine starrers
+        # Update closed timestamp after filter rules because filter rules
+        # could change effective status.
+        tracker_helpers.UpdateClosedTimestamp(
+            config, issue, old_effective_status)
+
+    # PHASE 6: Update modified timestamps for issues in RAM.
+    all_involved_iids = main_issue_ids.union(
+        changes.issues_to_update_dict.keys())
+
+    now_timestamp = int(time.time())
+    # Add modified timestamps for issues with amendments.
+    for iid in all_involved_iids:
+      issue = changes.issues_to_update_dict.get(iid, issues_by_id.get(iid))
+      issue_modified = iid in changes.issues_to_update_dict
+
+      if not (issue_modified or comment_content):
+        # Skip issues that either don't have amendments or comment changes.
+        continue
+
+      old_owner = changes.old_owners_by_iid.get(issue.issue_id)
+      old_status = changes.old_statuses_by_iid.get(issue.issue_id)
+      old_components = changes.old_components_by_iid.get(issue.issue_id)
+
+      # Adding this issue to issues_to_update, so its modified_timestamp gets
+      # updated in PHASE 7's UpdateIssues() call.
+      changes.issues_to_update_dict[issue.issue_id] = issue
+
+      issue.modified_timestamp = now_timestamp
+
+      if (iid in changes.old_owners_by_iid and
+          old_owner != tracker_bizobj.GetOwnerId(issue)):
+        issue.owner_modified_timestamp = now_timestamp
+
+      if (iid in changes.old_statuses_by_iid and
+          old_status != tracker_bizobj.GetStatus(issue)):
+        issue.status_modified_timestamp = now_timestamp
+
+      if (iid in changes.old_components_by_iid and
+          set(old_components) != set(issue.component_ids)):
+        issue.component_modified_timestamp = now_timestamp
+
+    # PHASE 7: Apply changes to DB: update issues, combine starrers
     # for merged issues, create issue comments, enqueue issues for
     # re-indexing.
     if changes.issues_to_update_dict:
@@ -1902,16 +1957,11 @@ class WorkEnv(object):
           self.mc.cnxn, changes.issues_to_update_dict.values(), commit=False)
     comments_by_iid = {}
     impacted_comments_by_iid = {}
-    # changes.issues_to_update includes all main issues or impacted
-    # issues with updated fields. However, it does not contain main issues
-    # where there were no field value changes, but should still have
-    # new comments with `comment_content` added. So we combine iids
-    # in issues_to_update and main_issue_ids.
-    all_involved_iids = main_issue_ids.union(
-        changes.issues_to_update_dict.keys())
-    for iid in all_involved_iids:
-      issue = changes.issues_to_update_dict.get(iid, issues_by_id.get(iid))
 
+    # changes.issues_to_update includes all main issues or impacted
+    # issues with updated fields and main issues that had noop changes
+    # but still need a comment created for `comment_content`.
+    for iid, issue in changes.issues_to_update_dict.items():
       # Update starrers for merged issues.
       new_starrers = changes.new_starrers_by_iid.get(iid)
       if new_starrers:
@@ -1927,6 +1977,7 @@ class WorkEnv(object):
             commit=False)
 
       # Create new issue comment for impacted issue changes.
+      # ie: when an issue is marked as blockedOn another or similar.
       imp_amendments = changes.imp_amendments_by_iid.get(iid)
       if imp_amendments:
         impacted_comments_by_iid[iid] = self.services.issue.CreateIssueComment(
@@ -1941,7 +1992,7 @@ class WorkEnv(object):
       # means there were no updates that need a commit.
       self.mc.cnxn.Commit()
 
-    # PHASE 7: Send notifications for each group of issues from Phase 2.
+    # PHASE 8: Send notifications for each group of issues from Phase 2.
     # Fetch hostports.
     hostports_by_pid = {}
     for iid in all_involved_iids:
@@ -1949,6 +2000,7 @@ class WorkEnv(object):
       # If iid is not in issues_to_update, the issue may still have a new
       # comment that we want to send notifications for.
       issue = changes.issues_to_update_dict.get(iid, issues_by_id.get(iid))
+
       if issue.project_id not in hostports_by_pid:
         hostports_by_pid[issue.project_id] = framework_helpers.GetHostPort(
             project_name=issue.project_name)
