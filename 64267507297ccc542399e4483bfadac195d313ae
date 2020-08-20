@@ -22,6 +22,30 @@
       "revId": "64267507297ccc542399e4483bfadac195d313ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1729d03_c099f1c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-08-20T01:02:52Z",
+      "side": 1,
+      "message": "I am not sure of the value of effort required in reading from Datastore directly, as this pipeline is only needed for some time until we would infer disabled tests directly from checked in TestExpectations files, which us per my discussion with Dirk should be about 3-4 months away.",
+      "parentUuid": "3e9b0a6c_2215aa52",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 230
+      },
+      "revId": "64267507297ccc542399e4483bfadac195d313ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
