@@ -46,6 +46,7 @@ func FileBuilder(
 	if err != nil {
 		return nil, err
 	}
+	svlib.SortSV(stableVersions)
 	return stableVersions, nil
 }
 
