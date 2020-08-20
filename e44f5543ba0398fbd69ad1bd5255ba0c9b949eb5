@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "8b63a3ec_5e46d4d6",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-20T21:19:49Z",
+      "side": 1,
+      "message": "Nice catch! 😊",
+      "parentUuid": "1bb2ab6b_0227c965",
+      "range": {
+        "startLine": 593,
+        "startChar": 68,
+        "endLine": 593,
+        "endChar": 69
+      },
+      "revId": "e44f5543ba0398fbd69ad1bd5255ba0c9b949eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a4c6317_e64e13d7",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 2
@@ -53,6 +77,30 @@
       "writtenOn": "2020-08-20T16:14:37Z",
       "side": 1,
       "message": "nit: remove `s`",
+      "range": {
+        "startLine": 1556,
+        "startChar": 37,
+        "endLine": 1556,
+        "endChar": 38
+      },
+      "revId": "e44f5543ba0398fbd69ad1bd5255ba0c9b949eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6603f6e_f0e8c939",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-20T21:19:49Z",
+      "side": 1,
+      "message": "again good catch, thank you",
+      "parentUuid": "5a4c6317_e64e13d7",
       "range": {
         "startLine": 1556,
         "startChar": 37,
