@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab5644a0_57e71901",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-08-20T21:02:28Z",
+      "side": 1,
+      "message": "Not sure why we would prefer this pattern. Since there is a global singleton of redis_client, we probably don\u0027t need to pass it in. Is this here only for tests?",
+      "range": {
+        "startLine": 569,
+        "startChar": 4,
+        "endLine": 569,
+        "endChar": 16
+      },
+      "revId": "263715ec37be1b2e641603c03c0de03e66c7e1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4202ccc6_11959607",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-08-20T21:02:28Z",
+      "side": 1,
+      "message": "This diff should exist for all in flight CLs using _WriteToRedis",
+      "range": {
+        "startLine": 429,
+        "startChar": 17,
+        "endLine": 429,
+        "endChar": 21
+      },
+      "revId": "263715ec37be1b2e641603c03c0de03e66c7e1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
