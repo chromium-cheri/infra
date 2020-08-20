@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package chromeperf.engine;
+
+message Commit {
+  string repository = 1;
+  string git_hash = 2;
+}
+
+message Change {
+  // First element is the base commit, subsequent are deps.
+  repeated Commit commits = 1;
+  Commit patch = 2;
+}

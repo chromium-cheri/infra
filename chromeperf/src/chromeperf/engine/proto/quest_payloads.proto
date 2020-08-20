@@ -1,10 +1,18 @@
 // Task payloads for the current (i.e. legacy) list of "quests" in Pinpoint.
 syntax = "proto3";
 
+import "commit.proto";
+
 package chromeperf.engine.task_payload;
 
+
 message FindIsolate {
-  // ...
+  chromeperf.engine.Change change = 1;
+  string patch = 2;  // TODO: confirm field type
+  string builder = 3;
+  string target = 4;
+  string isolate_server = 5;
+  string isolate_hash = 6;
 }
 
 

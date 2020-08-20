@@ -11,6 +11,7 @@ from google.protobuf import symbol_database as _symbol_database
 _sym_db = _symbol_database.Default()
 
 
+import commit_pb2 as commit__pb2
 
 
 DESCRIPTOR = _descriptor.FileDescriptor(
@@ -19,8 +20,9 @@ DESCRIPTOR = _descriptor.FileDescriptor(
   syntax='proto3',
   serialized_options=None,
   create_key=_descriptor._internal_create_key,
-  serialized_pb=b'\n\x14quest_payloads.proto\x12\x1e\x63hromeperf.engine.task_payload\"\r\n\x0b\x46indIsolate\"\t\n\x07RunTest\"\x0c\n\nReadValuesb\x06proto3'
-)
+  serialized_pb=b'\n\x14quest_payloads.proto\x12\x1e\x63hromeperf.engine.task_payload\x1a\x0c\x63ommit.proto\"\x96\x01\n\x0b\x46indIsolate\x12)\n\x06\x63hange\x18\x01 \x01(\x0b\x32\x19.chromeperf.engine.Change\x12\r\n\x05patch\x18\x02 \x01(\t\x12\x0f\n\x07\x62uilder\x18\x03 \x01(\t\x12\x0e\n\x06target\x18\x04 \x01(\t\x12\x16\n\x0eisolate_server\x18\x05 \x01(\t\x12\x14\n\x0cisolate_hash\x18\x06 \x01(\t\"\t\n\x07RunTest\"\x0c\n\nReadValuesb\x06proto3'
+  ,
+  dependencies=[commit__pb2.DESCRIPTOR,])
 
 
 
@@ -33,6 +35,48 @@ _FINDISOLATE = _descriptor.Descriptor(
   containing_type=None,
   create_key=_descriptor._internal_create_key,
   fields=[
+    _descriptor.FieldDescriptor(
+      name='change', full_name='chromeperf.engine.task_payload.FindIsolate.change', index=0,
+      number=1, type=11, cpp_type=10, label=1,
+      has_default_value=False, default_value=None,
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+    _descriptor.FieldDescriptor(
+      name='patch', full_name='chromeperf.engine.task_payload.FindIsolate.patch', index=1,
+      number=2, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+    _descriptor.FieldDescriptor(
+      name='builder', full_name='chromeperf.engine.task_payload.FindIsolate.builder', index=2,
+      number=3, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+    _descriptor.FieldDescriptor(
+      name='target', full_name='chromeperf.engine.task_payload.FindIsolate.target', index=3,
+      number=4, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+    _descriptor.FieldDescriptor(
+      name='isolate_server', full_name='chromeperf.engine.task_payload.FindIsolate.isolate_server', index=4,
+      number=5, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+    _descriptor.FieldDescriptor(
+      name='isolate_hash', full_name='chromeperf.engine.task_payload.FindIsolate.isolate_hash', index=5,
+      number=6, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
   ],
   extensions=[
   ],
@@ -45,8 +89,8 @@ _FINDISOLATE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=56,
-  serialized_end=69,
+  serialized_start=71,
+  serialized_end=221,
 )
 
 
@@ -70,8 +114,8 @@ _RUNTEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=71,
-  serialized_end=80,
+  serialized_start=223,
+  serialized_end=232,
 )
 
 
@@ -95,10 +139,11 @@ _READVALUES = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=82,
-  serialized_end=94,
+  serialized_start=234,
+  serialized_end=246,
 )
 
+_FINDISOLATE.fields_by_name['change'].message_type = commit__pb2._CHANGE
 DESCRIPTOR.message_types_by_name['FindIsolate'] = _FINDISOLATE
 DESCRIPTOR.message_types_by_name['RunTest'] = _RUNTEST
 DESCRIPTOR.message_types_by_name['ReadValues'] = _READVALUES
