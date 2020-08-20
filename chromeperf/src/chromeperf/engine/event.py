@@ -4,11 +4,15 @@
 """Event model for Task evaluation."""
 import collections
 
+from chromeperf.engine.pb import event_pb2
 
-class Event(
-    collections.namedtuple('Event', ('type', 'target_task', 'payload'))):
-  __slots__ = ()
+
+Event = event_pb2.Event
 
 
 def SelectEvent(target_task=None):
-  return Event(type='select', target_task=target_task, payload={})
+  event = event_pb2.Event()
+  event.type = 'select'
+  event.target_task = target_task
+  # event.payload is not set.
+  return event
