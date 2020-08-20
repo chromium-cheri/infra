@@ -96,9 +96,11 @@ func (c *getKVM) printFull(ctx context.Context, ic ufsAPI.FleetClient, kvm *ufsp
 	s, _ := ic.GetState(ctx, &ufsAPI.GetStateRequest{
 		ResourceName: ufsUtil.AddPrefix(ufsUtil.KVMCollection, kvm.GetName()),
 	})
-	if !c.outputFlags.Tsv() {
-		utils.PrintTitle(utils.KvmFullTitle)
+	if c.outputFlags.Tsv() {
+		utils.PrintTSVKVMFull(kvm, dhcp, s)
+		return nil
 	}
+	utils.PrintTitle(utils.KvmFullTitle)
 	utils.PrintKVMFull(kvm, dhcp, s)
 	return nil
 }
