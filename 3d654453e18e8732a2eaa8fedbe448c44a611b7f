@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a75e7e15_80a4e823",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/internalcmds/internal-print-bot-info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-20T00:28:29Z",
+      "side": 1,
+      "message": "can you also add UFSPRPCOptions also to other ufsAPI.NewFleetPRPCClient users?\n\n\u003e\u003e\u003e git grep \u0027ufsAPI.NewFleetPRPCClient\u0027\ninternal/cmd/internalcmds/internal-print-bot-info.go:   ufsClient :\u003d ufsAPI.NewFleetPRPCClient(\u0026prpc.Client{\ninternal/cmd/inventory/add-dut.go:      ufsClient :\u003d ufsAPI.NewFleetPRPCClient(\u0026prpc.Client{\ninternal/cmd/inventory/add-labstation.go:       ufsClient :\u003d ufsAPI.NewFleetPRPCClient(\u0026prpc.Client{\ninternal/cmd/inventory/remove-duts.go:  ufsClient :\u003d ufsAPI.NewFleetPRPCClient(\u0026prpc.Client{\ninternal/cmd/inventory/update-dut.go:   ufsClient :\u003d ufsAPI.NewFleetPRPCClient(\u0026prpc.Client{",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 53
+      },
+      "revId": "3d654453e18e8732a2eaa8fedbe448c44a611b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
