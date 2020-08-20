@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc03fd1e_1c381e81",
+        "filename": "appengine/findit/dispatch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-20T18:49:47Z",
+      "side": 1,
+      "message": "To double check, will this affect line 72?",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 12
+      },
+      "revId": "c3436c70cbb6ed0ac9f55083546cd3f212e69bdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
