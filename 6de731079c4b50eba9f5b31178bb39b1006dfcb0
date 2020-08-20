@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "5b469341_6f3136dc",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1928,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-08-20T23:58:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62cfdc82_0499c92a",
+      "range": {
+        "startLine": 1928,
+        "startChar": 9,
+        "endLine": 1928,
+        "endChar": 26
+      },
+      "revId": "6de731079c4b50eba9f5b31178bb39b1006dfcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6b0430f_a63e1fe6",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 6
@@ -352,6 +376,30 @@
       "revId": "6de731079c4b50eba9f5b31178bb39b1006dfcb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96feec41_409c4e98",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1991,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-08-20T23:58:10Z",
+      "side": 1,
+      "message": "Done, thanks for the walkthrough! I hadn\u0027t traced through the code in enough detail yet to realize that _ModifyIssuesNotifyForDelta() et al could be easily edited, so that\u0027s super helpful. :)",
+      "parentUuid": "ae0bd255_cc9c5982",
+      "range": {
+        "startLine": 1987,
+        "startChar": 4,
+        "endLine": 1991,
+        "endChar": 75
+      },
+      "revId": "6de731079c4b50eba9f5b31178bb39b1006dfcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
