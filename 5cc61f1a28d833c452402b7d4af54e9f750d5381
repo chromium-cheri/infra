@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5874ed44_2c58365c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-08-20T21:22:13Z",
+      "side": 1,
+      "message": "Mostly LGTM",
+      "revId": "5cc61f1a28d833c452402b7d4af54e9f750d5381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebdcd9c0_ea67302c",
+        "filename": "appengine/monorail/services/usergroup_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-08-20T21:22:13Z",
+      "side": 1,
+      "message": "Not sure about this pattern. cache_manager does not initialize UserGroupService() with redis_client in this CL, nor in https://chromium-review.googlesource.com/c/infra/infra/+/2363020",
+      "range": {
+        "startLine": 93,
+        "startChar": 36,
+        "endLine": 93,
+        "endChar": 48
+      },
+      "revId": "5cc61f1a28d833c452402b7d4af54e9f750d5381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
