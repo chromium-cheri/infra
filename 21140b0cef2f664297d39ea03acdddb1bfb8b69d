@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "747a3c94_1ff5a0b8",
+        "filename": "appengine/monorail/requirements.dev.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-08-21T21:34:59Z",
+      "side": 1,
+      "message": "Does 2.0.1 not work in python 2?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 18
+      },
+      "revId": "21140b0cef2f664297d39ea03acdddb1bfb8b69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
