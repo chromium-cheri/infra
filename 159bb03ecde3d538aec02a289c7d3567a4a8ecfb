@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ad5db6d_cb27d49e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-21T20:21:52Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "159bb03ecde3d538aec02a289c7d3567a4a8ecfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02b386ab_4b975cd8",
+        "filename": "go/src/infra/tools/result_adapter/cmd_gtest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-21T20:21:52Z",
+      "side": 1,
+      "message": "nit: you probably want to do this in a streaming fashion (for memory conservation if nothing else)?",
+      "range": {
+        "startLine": 70,
+        "startChar": 19,
+        "endLine": 70,
+        "endChar": 38
+      },
+      "revId": "159bb03ecde3d538aec02a289c7d3567a4a8ecfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
