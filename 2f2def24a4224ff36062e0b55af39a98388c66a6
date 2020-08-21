@@ -22,6 +22,30 @@
       "revId": "2f2def24a4224ff36062e0b55af39a98388c66a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3de6bcf0_c5d67e65",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_repository.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-21T23:48:10Z",
+      "side": 1,
+      "message": "Config can be found here: https://chromium.googlesource.com/infra/infra/+/HEAD/go/src/infra/appengine/cr-rev/config/config.proto#13\n\nI think we should be able to drop config, and use Config.Get(ctx) to fetch it where needed. I think context is passed everywhere where this is used.",
+      "parentUuid": "48fe26f1_1dc05a7b",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "2f2def24a4224ff36062e0b55af39a98388c66a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
