@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afe89ac2_b5ca9bea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-21T18:26:18Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "872a18526bf6904f7a942e665914f35e3a8be886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8149a1f1_978c9046",
+        "filename": "go/src/infra/tools/result_adapter/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-21T18:26:18Z",
+      "side": 1,
+      "message": "something about adapt?",
+      "range": {
+        "startLine": 24,
+        "startChar": 24,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "872a18526bf6904f7a942e665914f35e3a8be886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
