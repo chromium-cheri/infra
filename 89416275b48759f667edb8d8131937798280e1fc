@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40046d3e_cfacd262",
+        "filename": "go/src/infra/appengine/cr-rev/backend/gitiles/limiter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1367760
+      },
+      "writtenOn": "2020-08-21T22:51:59Z",
+      "side": 1,
+      "message": "since I read this 3-4 times before I realzied this was an \"l\" not  \"1\u0027 it might be worth using a different letter, or \"lim\" or something. (I know I know, go is suppsoed to have short short variables.)\n\n(Also if ctx has a \"gitiles.limiter\" that isn\u0027t a Limiter is it worth returning an error and/or killing the process because something BAD is happening?)  Also other cases like this...",
+      "revId": "89416275b48759f667edb8d8131937798280e1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
