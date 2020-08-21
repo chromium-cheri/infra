@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e01ebe4c_86f4aee5",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/machine/add_machine.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-21T05:37:12Z",
+      "side": 1,
+      "message": "user probably needs a list of valid enum if they fail to pass a valid enum for zone.",
+      "range": {
+        "startLine": 100,
+        "startChar": 13,
+        "endLine": 100,
+        "endChar": 72
+      },
+      "revId": "dc8928e257d92398da953e3109c17f9ad35cf9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
