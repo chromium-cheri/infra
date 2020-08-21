@@ -160,6 +160,30 @@
     },
     {
       "key": {
+        "uuid": "6579d3d2_5ad46659",
+        "filename": "go/src/infra/tools/result_uploader/baserun.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-21T20:14:20Z",
+      "side": 1,
+      "message": "Scott, where does\n\n\u003e  don\u0027t necessarily need to be placed under the same folder.\n\ncome from? I don\u0027t see this rule anywhere.\n\nbut +1 to renaming to artifact-directory, to avoid anyone to think that such rule exists, and also because this dir is indeed for artifacts",
+      "parentUuid": "41197c6a_e7296f47",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 35
+      },
+      "revId": "71a771990711ecda123a1d144450deed2e03898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6178fc35_fc07e1e4",
         "filename": "go/src/infra/tools/result_uploader/cmd_gtest.go",
         "patchSetId": 3
@@ -365,6 +389,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "a5f6e758_36055ccc",
+      "revId": "71a771990711ecda123a1d144450deed2e03898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "deac135a_84868837",
+        "filename": "go/src/infra/tools/result_uploader/cmd_gtest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-21T20:14:20Z",
+      "side": 1,
+      "message": "where was it added?",
+      "parentUuid": "649dbbed_a6cd7900",
       "revId": "71a771990711ecda123a1d144450deed2e03898d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
