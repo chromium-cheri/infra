@@ -22,6 +22,30 @@
       "revId": "dc8928e257d92398da953e3109c17f9ad35cf9da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3f2b099_49b8a924",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/registration/machine/add_machine.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-21T06:19:41Z",
+      "side": 1,
+      "message": "Done. Added more info the zone parameter help message.",
+      "parentUuid": "e01ebe4c_86f4aee5",
+      "range": {
+        "startLine": 100,
+        "startChar": 13,
+        "endLine": 100,
+        "endChar": 72
+      },
+      "revId": "dc8928e257d92398da953e3109c17f9ad35cf9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
