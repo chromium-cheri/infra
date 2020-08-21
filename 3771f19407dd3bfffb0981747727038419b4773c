@@ -22,6 +22,30 @@
       "revId": "3771f19407dd3bfffb0981747727038419b4773c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e43e0f0a_eca3b411",
+        "filename": "3pp/pip_bootstrap/fetch.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-08-21T02:17:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50ac839f_bb1cc608",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "3771f19407dd3bfffb0981747727038419b4773c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
