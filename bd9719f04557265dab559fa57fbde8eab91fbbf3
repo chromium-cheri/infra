@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60cf272d_68fb88c4",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/build/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-21T18:01:20Z",
+      "side": 1,
+      "message": "+iannucci this doesn\u0027t seem to have worked.\n\nLooks like MILO strips all newlines while rendering the summary_markdown: https://screenshot.googleplex.com/8ee73f32-45bb-49d3-b14d-050ab8f04ed7\n\nOTOH, recipe_engine render() does something similar: It uses \\n as newline and a bullet list for the links.\nhttps://source.chromium.org/chromium/infra/infra/+/master:recipes-py/recipe_engine/internal/stream/luci.py;l\u003d46?q\u003dfile:recipes-py%20step_link\u0026ss\u003dchromium%2Finfra%2Finfra\n\nPerhaps MILO renders bulleted lists correctly, while eating up newlines?",
+      "revId": "bd9719f04557265dab559fa57fbde8eab91fbbf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
