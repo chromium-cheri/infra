@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48fe26f1_1dc05a7b",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_repository.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1367760
+      },
+      "writtenOn": "2020-08-21T22:43:32Z",
+      "side": 1,
+      "message": "it feels a bit strange to me that the config is part of the repo structure, I\u0027m not quite sure waht this struct is.  Are two repos cosidered the same if they have the same host/name pair?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "2f2def24a4224ff36062e0b55af39a98388c66a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
