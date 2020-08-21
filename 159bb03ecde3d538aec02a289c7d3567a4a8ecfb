@@ -39,6 +39,30 @@
       "revId": "159bb03ecde3d538aec02a289c7d3567a4a8ecfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f863239_941b3443",
+        "filename": "go/src/infra/tools/result_adapter/cmd_gtest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-21T20:27:22Z",
+      "side": 1,
+      "message": "above i suggest batching.\n\ni think it will be hard to conserve on memory because we have to non-streamingly parse entire JSON document and because the requests to ResultSink are instantaneous",
+      "parentUuid": "02b386ab_4b975cd8",
+      "range": {
+        "startLine": 70,
+        "startChar": 19,
+        "endLine": 70,
+        "endChar": 38
+      },
+      "revId": "159bb03ecde3d538aec02a289c7d3567a4a8ecfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
