@@ -62,6 +62,30 @@
       "revId": "32ff67198e2cf20a1cc8bcf0069133bb18fa7860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9959aba3_7f766628",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1367760
+      },
+      "writtenOn": "2020-08-21T20:46:26Z",
+      "side": 1,
+      "message": "considering how confusing I find gitles urls when editing them by hand... +1 (at least)",
+      "parentUuid": "8030a1f8_85989936",
+      "range": {
+        "startLine": 30,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "32ff67198e2cf20a1cc8bcf0069133bb18fa7860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
