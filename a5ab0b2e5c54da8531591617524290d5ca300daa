@@ -22,6 +22,30 @@
       "revId": "a5ab0b2e5c54da8531591617524290d5ca300daa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa64319c_f1e174fa",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-21T05:47:31Z",
+      "side": 1,
+      "message": "Line 75/76 adds back the nics/drac.",
+      "parentUuid": "21f16576_0e55bfbc",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 15
+      },
+      "revId": "a5ab0b2e5c54da8531591617524290d5ca300daa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
