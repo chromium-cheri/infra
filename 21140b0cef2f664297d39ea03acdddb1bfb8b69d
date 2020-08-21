@@ -22,6 +22,30 @@
       "revId": "21140b0cef2f664297d39ea03acdddb1bfb8b69d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e305e37a_fbef57bc",
+        "filename": "appengine/monorail/requirements.dev.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-08-21T21:43:57Z",
+      "side": 1,
+      "message": "It doesn\u0027t! Last version supporting Python 2 is 1.4.6.\nI was gonna put 1.4.6 for Python 3 as well to make the versions consistent, but 2.0.1 is much easier to install 🙃",
+      "parentUuid": "747a3c94_1ff5a0b8",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 18
+      },
+      "revId": "21140b0cef2f664297d39ea03acdddb1bfb8b69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
