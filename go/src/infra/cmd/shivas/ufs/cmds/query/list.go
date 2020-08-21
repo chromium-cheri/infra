@@ -30,7 +30,7 @@ type list struct {
 // ListCmd contains list command specification
 var ListCmd = &subcommands.Command{
 	UsageLine: "list <sub-command>",
-	ShortDesc: "List entries for hardware asset/deployed asset/configuration",
+	ShortDesc: "List entries for resources/entities",
 	LongDesc: `List entries for:
 	machine/rack/kvm/rpm/switch/drac/nic
 	host/vm/vm-slots
