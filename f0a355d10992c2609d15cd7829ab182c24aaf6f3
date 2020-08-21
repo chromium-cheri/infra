@@ -151,6 +151,30 @@
       "revId": "f0a355d10992c2609d15cd7829ab182c24aaf6f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7be0fd7_c3e06b1b",
+        "filename": "go/src/infra/tools/result_uploader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-21T18:26:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "476f6fc1_e55d25de",
+      "range": {
+        "startLine": 23,
+        "startChar": 17,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "f0a355d10992c2609d15cd7829ab182c24aaf6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
