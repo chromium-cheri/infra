@@ -95,6 +95,7 @@ func createLabstation(ctx context.Context, lse *ufspb.MachineLSE, machineNames [
 func createBrowserServer(ctx context.Context, lse *ufspb.MachineLSE, machineNames []string, nwOpt *ufsAPI.NetworkOption) (*ufspb.MachineLSE, error) {
 	vms := lse.GetChromeBrowserMachineLse().GetVms()
 	f := func(ctx context.Context) error {
+		logging.Debugf(ctx, "111")
 		hc := getHostHistoryClient(lse)
 
 		// Validate input
@@ -107,6 +108,9 @@ func createBrowserServer(ctx context.Context, lse *ufspb.MachineLSE, machineName
 		machine, err := GetMachine(ctx, machineNames[0])
 		if err != nil {
 			return errors.Annotate(err, "unable to get machine %s", machineNames[0]).Err()
+		}
+		if err := setNicIfNeeded(lse, machine, nwOpt); err != nil {
+			return err
 		}
 		// Fill the rack/zone OUTPUT only fields for indexing machinelse table/vm table
 		setOutputField(ctx, machine, lse)
@@ -848,6 +852,13 @@ func UpdateMachineLSEHost(ctx context.Context, machinelseName string, nwOpt *ufs
 		}
 		// this is for logging changes
 		oldMachinelse = proto.Clone(machinelse).(*ufspb.MachineLSE)
+		machine, err := GetMachine(ctx, machinelse.GetMachines()[0])
+		if err != nil {
+			return errors.Annotate(err, "unable to get machine of host %s", machinelseName).Err()
+		}
+		if err := setNicIfNeeded(machinelse, machine, nwOpt); err != nil {
+			return err
+		}
 
 		// Find free ip, set IP and DHCP config
 		if err := hc.netUdt.addLseHostHelper(ctx, nwOpt, machinelse); err != nil {
@@ -1055,6 +1066,22 @@ func validateDeleteMachineLSE(ctx context.Context, id string) error {
 				id, strings.Join(nonDeletedHosts, ", "))
 			logging.Errorf(ctx, errorMsg)
 			return status.Errorf(codes.FailedPrecondition, errorMsg)
+		}
+	}
+	return nil
+}
+
+func setNicIfNeeded(lse *ufspb.MachineLSE, machine *ufspb.Machine, nwOpt *ufsAPI.NetworkOption) error {
+	if nwOpt.GetVlan() != "" || nwOpt.GetIp() != "" {
+		if nwOpt.GetNic() == "" {
+			nics := machine.GetChromeBrowserMachine().GetNicObjects()
+			if len(nics) != 1 {
+				return status.Errorf(codes.InvalidArgument,
+					"The attached machine %s has more than 1 nic (%s), please specify the nic for ip assignment",
+					machine.GetName(),
+					strings.Join(ufsAPI.ParseResources(nics, "Name"), ","))
+			}
+			nwOpt.Nic = machine.GetChromeBrowserMachine().GetNicObjects()[0].GetName()
 		}
 	}
 	return nil

@@ -29,7 +29,7 @@ func verifyLSEPrototype(ctx context.Context, lse *ufspb.MachineLSE) error {
 		}
 		resp, err := controller.GetMachineLSEPrototype(ctx, lse.GetMachineLsePrototype())
 		if err != nil {
-			return err
+			return grpcStatus.Errorf(codes.InvalidArgument, "Prototype %s doesn't exist", lse.GetMachineLsePrototype())
 		}
 		for _, v := range resp.GetVirtualRequirements() {
 			if v.GetVirtualType() == ufspb.VirtualType_VIRTUAL_TYPE_VM {
@@ -55,6 +55,7 @@ func (fs *FleetServerImpl) CreateMachineLSE(ctx context.Context, req *ufsAPI.Cre
 		return nil, err
 	}
 	req.MachineLSE.Name = req.MachineLSEId
+	logging.Debugf(ctx, "116")
 	machineLSE, err := controller.CreateMachineLSE(ctx, req.MachineLSE, req.Machines, req.GetNetworkOption())
 	if err != nil {
 		return nil, err
