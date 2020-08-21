@@ -127,6 +127,30 @@
       "revId": "f0a355d10992c2609d15cd7829ab182c24aaf6f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "476f6fc1_e55d25de",
+        "filename": "go/src/infra/tools/result_uploader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-21T05:35:13Z",
+      "side": 1,
+      "message": "yes, it does upload, but the main point is the conversion from chromium formats. \ne.g. Robbie called it adapter because in his head this binary adapts existing format to resultdb format.\n\ni am not asking it to call adapter or any specific set of words, but i think the name must entail the purpose, e.g.\nwhat you respond if someone asks \"what is it doing?\". If you say \"it upload results, the person will think that it uploads results to resultdb. What you actually we respond is something like \"it converts from chromium test result format to result sink format\"\n\nit also reads files, but we don\u0027t call it file_reader or something.",
+      "parentUuid": "61293eb9_ebcde654",
+      "range": {
+        "startLine": 23,
+        "startChar": 17,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "f0a355d10992c2609d15cd7829ab182c24aaf6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
