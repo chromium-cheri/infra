@@ -208,6 +208,30 @@
     },
     {
       "key": {
+        "uuid": "7d0a614e_6a3f2578",
+        "filename": "go/src/infra/tools/result_uploader/baserun.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-21T21:32:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28f83076_160b7fa7",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 35
+      },
+      "revId": "71a771990711ecda123a1d144450deed2e03898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6178fc35_fc07e1e4",
         "filename": "go/src/infra/tools/result_uploader/cmd_gtest.go",
         "patchSetId": 3
@@ -431,6 +455,24 @@
       "side": 1,
       "message": "where was it added?",
       "parentUuid": "649dbbed_a6cd7900",
+      "revId": "71a771990711ecda123a1d144450deed2e03898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1988e1bb_4dc2e678",
+        "filename": "go/src/infra/tools/result_uploader/cmd_gtest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-21T21:32:43Z",
+      "side": 1,
+      "message": "Replied too soon, now it\u0027s really added.",
+      "parentUuid": "deac135a_84868837",
       "revId": "71a771990711ecda123a1d144450deed2e03898d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
