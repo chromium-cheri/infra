@@ -158,6 +158,30 @@
       "revId": "32ff67198e2cf20a1cc8bcf0069133bb18fa7860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "781dbf7d_01e20572",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-21T23:45:34Z",
+      "side": 1,
+      "message": "Sorry, I meant frontend service (the package is main). If we move it to its own package, I\u0027m not sure where to place it. Any suggestions? I think the interface would be\n\nProjectUrl(host) string;\nRepositoryUrl(host, repository) string;\nCommitUrl(host, repository, committish string) string;",
+      "parentUuid": "ba77d19e_46f02c36",
+      "range": {
+        "startLine": 30,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "32ff67198e2cf20a1cc8bcf0069133bb18fa7860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
