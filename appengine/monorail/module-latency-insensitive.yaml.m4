@@ -59,6 +59,9 @@ ifdef(`PROD', `
 ifdef(`STAGING', `
 - warmup
 ')
+ifdef(`DEV', `
+- warmup
+')
 
 libraries:
 - name: endpoints

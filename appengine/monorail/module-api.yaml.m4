@@ -26,6 +26,9 @@ automatic_scaling:
 
 ifdef(`DEV', `
 instance_class: F4
+automatic_scaling:
+  min_idle_instances: 25
+  max_pending_latency: 0.2s
 ')
 
 handlers:
@@ -35,6 +38,8 @@ handlers:
 - url: /_ah/warmup
   script: monorailapp.app
   login: admin
+- url: /_ah/api/.*
+  script: monorailapp.endpoints
 
 inbound_services:
 ifdef(`PROD', `
@@ -43,6 +48,10 @@ ifdef(`PROD', `
 ifdef(`STAGING', `
 - warmup
 ')
+ifdef(`DEV', `
+- warmup
+')
+
 
 libraries:
 - name: endpoints

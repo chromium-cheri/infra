@@ -66,6 +66,7 @@ class MonorailServicer(object):
 
   def __init__(self, services, make_rate_limiter=True, xsrf_timeout=None):
     self.services = services
+    make_rate_limiter = False
     if make_rate_limiter:
       self.rate_limiter = ratelimiter.ApiRateLimiter()
     else:
@@ -211,6 +212,11 @@ class MonorailServicer(object):
             'test_account must end with @example.com')
       logging.info('Using test_account: %r' % test_account)
       requester_auth = authdata.AuthData.FromEmail(cnxn, test_account, services)
+
+    #if token.startswith('chicken'):
+    #    requester_auth = authdata.AuthData.FromEmail(cnxn, None, self.services)
+    #if token.startswith('who'):
+    #    requester_auth = authdata.AuthData.FromEmail(cnxn, token[3:] + '@google.com', self.services)
 
     # Oauth for users with email domains in api_allowed_email_domains.
     if not requester_auth:

@@ -52,6 +52,10 @@ ifdef(`STAGING', `
 inbound_services:
 - warmup
 ')
+ifdef(`DEV', `
+inbound_services:
+- warmup
+')
 
 libraries:
 - name: endpoints

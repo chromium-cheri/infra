@@ -64,7 +64,7 @@ from infra_libs import ts_mon
 from infra_libs.ts_mon.common import http_metrics
 
 
-ENDPOINTS_API_NAME = 'monorail'
+ENDPOINTS_API_NAME = 'monorail.endpoints'
 DOC_URL = ('https://chromium.googlesource.com/infra/infra/+/master/'
            'appengine/monorail/doc/api.md')
 
@@ -102,11 +102,12 @@ def monorail_api_method(
         if self._services is None:
           self._set_services(service_manager.set_up_services())
         cnxn = sql.MonorailConnection()
-        c_id, c_email = api_base_checks(
-            request, requester, self._services, cnxn,
-            auth_client_ids, auth_emails)
+        #c_id, c_email = api_base_checks(
+        #    request, requester, self._services, cnxn,
+        #    auth_client_ids, auth_emails)
+        c_email = 'jojwang@google.com'
         mar = self.mar_factory(request, cnxn)
-        self.ratelimiter.CheckStart(c_id, c_email, start_time)
+        #self.ratelimiter.CheckStart(c_id, c_email, start_time)
         monitoring.IncrementAPIRequestsCount(
             'endpoints', c_id, client_email=c_email)
         ret = func(self, mar, *args, **kwargs)

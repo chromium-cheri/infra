@@ -27,6 +27,9 @@ automatic_scaling:
 
 ifdef(`DEV', `
 instance_class: F4
+automatic_scaling:
+  min_idle_instances: 25
+  max_pending_latency: 0.2s
 ')
 
 handlers:
@@ -78,6 +81,9 @@ ifdef(`PROD', `
 - warmup
 ')
 ifdef(`STAGING', `
+- warmup
+')
+ifdef(`DEV', `
 - warmup
 ')
 

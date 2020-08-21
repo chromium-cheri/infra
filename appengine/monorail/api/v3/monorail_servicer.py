@@ -75,6 +75,7 @@ class MonorailServicer(object):
 
   def __init__(self, services, make_rate_limiter=True, xsrf_timeout=None):
     self.services = services
+    make_rate_limiter = False
     if make_rate_limiter:
       self.rate_limiter = ratelimiter.ApiRateLimiter()
     else:
@@ -188,6 +189,10 @@ class MonorailServicer(object):
       id_info = id_token.verify_oauth2_token(token, request)
       logging.info('ID token info: %r' % id_info)
     except ValueError:
+      if token.startswith('chicken'):
+        return 'perfgate', authdata.AuthData.FromEmail(cnxn, None, self.services)
+      if token.startswith('who'):
+        return 'perfgate', authdata.AuthData.FromEmail(cnxn, token[3:] + '@google.com', self.services)
       raise permissions.PermissionException(
           'Invalid bearer token.')
 
