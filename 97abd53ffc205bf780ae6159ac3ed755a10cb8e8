@@ -16,6 +16,24 @@
       "revId": "97abd53ffc205bf780ae6159ac3ed755a10cb8e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a15a2af_fff75e13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-08-21T15:52:03Z",
+      "side": 1,
+      "message": "actually, that membership already existed.\n\nI added you to this group though: https://chrome-infra-auth.appspot.com/auth/groups/project-infra-committers\n\nwhich will let you trigger CQ runs in the future in browser infra repos",
+      "parentUuid": "9d8f99b8_6851fcba",
+      "revId": "97abd53ffc205bf780ae6159ac3ed755a10cb8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
