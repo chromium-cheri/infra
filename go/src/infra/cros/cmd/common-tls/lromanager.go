@@ -5,6 +5,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"sync"
 
@@ -27,7 +28,7 @@ func newLROManager() *lroManager {
 	}
 }
 
-func (m *lroManager) newOperation() *longrunning.Operation {
+func (m *lroManager) newOperation() longrunning.Operation {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	// Loop few times until a unique UUID is created.
@@ -43,8 +44,19 @@ func (m *lroManager) newOperation() *longrunning.Operation {
 			Name: name,
 		}
 		m.operations[name] = op
-		return op
+		return *op
 	}
+}
+
+func (m *lroManager) update(newOp *longrunning.Operation) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	name := newOp.Name
+	if _, ok := m.operations[name]; !ok {
+		return errors.New("cannot update an Operation not managed by lroManager")
+	}
+	m.operations[name] = newOp
+	return nil
 }
 
 func (m *lroManager) ListOperations(ctx context.Context, in *longrunning.ListOperationsRequest) (*longrunning.ListOperationsResponse, error) {
