@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "e5333a63_eb2a8d5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-08-21T08:05:13Z",
+      "side": 1,
+      "message": "LGTM % a few comments",
+      "revId": "71a771990711ecda123a1d144450deed2e03898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "060cabcf_edbc5659",
+        "filename": "go/src/infra/tools/result_uploader/baserun.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-08-21T08:05:13Z",
+      "side": 1,
+      "message": "This code reminded me the bug that I found a month ago, but totally forgot. 😊\nCould you change the value of this constant from 1001 to 1? Here is why.\n\n---------------------------------------------\nIn POSIX, the lower 8 bits of a process status is used as the exit code. Thus, even if this program exists with 1001, 1001 \u0026 255 will be returned.\n\n```\n$ rdb stream asdsad\nthe environment does not have an existing invocation; use -new to create a new one\n$ echo $?\n233\n```\n\nhttps://golang.org/pkg/os/#Exit states that the exit-code should be [0, 125] for portability.\nWe could use any positive number within the range, but I\u0027d pick 1, just because that\u0027s the value of EXIT_FAILURES in glibc on POSIX systems.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "71a771990711ecda123a1d144450deed2e03898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64680e39_a7b1fb72",
         "filename": "go/src/infra/tools/result_uploader/baserun.go",
         "patchSetId": 3
@@ -18,6 +58,29 @@
         "startChar": 22,
         "endLine": 37,
         "endChar": 31
+      },
+      "revId": "71a771990711ecda123a1d144450deed2e03898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78c295a1_fbf0290a",
+        "filename": "go/src/infra/tools/result_uploader/baserun.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-08-21T08:05:13Z",
+      "side": 1,
+      "message": "At L38, -results-directory is the directory of \"the result output file and artifacts\".\nAt L41, -results-file is the path to \"the result output file\".\n\nMy understanding is that\n-results-directory is the base directory to look for the output file under, and\n-results-file is the relative path of the output file from the base directory.\n\nHow about separating out the paths of result output file and artifacts with the following options?\n\n```\n-artifacts-directory # the path of the base directory where artifacts are located\n-result-output-file  # the path of a result output file to read test results from.\n```\n\nThen, they don\u0027t necessarily need to be placed under the same folder.",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 35
       },
       "revId": "71a771990711ecda123a1d144450deed2e03898d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
