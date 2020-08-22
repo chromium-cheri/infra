@@ -16,6 +16,235 @@
       "revId": "dafaace7e61434ad40fed3d7bbee4112784b4cd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6cb8d9f1_2e88b693",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-22T19:20:31Z",
+      "side": 1,
+      "message": "do you plan to copy gtest_test.go?",
+      "revId": "dafaace7e61434ad40fed3d7bbee4112784b4cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9346b6f8_2a4bdf0d",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-22T19:20:31Z",
+      "side": 1,
+      "message": "hmm, this means we might end up with errors\n\n  result_adapter: foo: result_adapter: bar: result_adapter baz\n\nalso if the intention to create a generic func, then we need to accept variadic format args",
+      "revId": "dafaace7e61434ad40fed3d7bbee4112784b4cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fecb614a_43ea4cbf",
+        "filename": "go/src/infra/tools/result_adapter/cmd_gtest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-22T19:20:31Z",
+      "side": 1,
+      "message": "if the intention is to ensure that all fatal error message are prefixed with \"result_adapter\", then why not place that logic inside done()?",
+      "revId": "dafaace7e61434ad40fed3d7bbee4112784b4cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27a75bdd_33058acc",
+        "filename": "go/src/infra/tools/result_adapter/cmd_gtest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-22T19:20:31Z",
+      "side": 1,
+      "message": "defer f.Close()",
+      "revId": "dafaace7e61434ad40fed3d7bbee4112784b4cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "915ed971_e43dc706",
+        "filename": "go/src/infra/tools/result_adapter/cmd_gtest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-22T19:20:31Z",
+      "side": 1,
+      "message": "why this is needed? an explanatory comment might help\n\ndoes this improve performance?",
+      "range": {
+        "startLine": 81,
+        "startChar": 38,
+        "endLine": 81,
+        "endChar": 56
+      },
+      "revId": "dafaace7e61434ad40fed3d7bbee4112784b4cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "311064ed_cbaf2c96",
+        "filename": "go/src/infra/tools/result_adapter/cmd_gtest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-22T19:20:31Z",
+      "side": 1,
+      "message": "why not\n\n  trs, err :\u003d ...\n\notherwise, why not\n\n  if trs, err :\u003d ...; err !\u003d nil {",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 11
+      },
+      "revId": "dafaace7e61434ad40fed3d7bbee4112784b4cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3afe4897_555ae01c",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-22T19:20:31Z",
+      "side": 1,
+      "message": "we should use package \"context\"",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "dafaace7e61434ad40fed3d7bbee4112784b4cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "636aee67_403961f5",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-22T19:20:31Z",
+      "side": 1,
+      "message": "should this be a field of GTestResults instead?",
+      "range": {
+        "startLine": 250,
+        "startChar": 107,
+        "endLine": 250,
+        "endChar": 110
+      },
+      "revId": "dafaace7e61434ad40fed3d7bbee4112784b4cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2925604_189af2ea",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-22T19:20:31Z",
+      "side": 1,
+      "message": "file",
+      "range": {
+        "startLine": 280,
+        "startChar": 54,
+        "endLine": 280,
+        "endChar": 74
+      },
+      "revId": "dafaace7e61434ad40fed3d7bbee4112784b4cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54327f29_599f0bc3",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-22T19:20:31Z",
+      "side": 1,
+      "message": "why not reuse https://godoc.org/go.chromium.org/luci/resultdb/pbutil#StringPair\nand https://godoc.org/go.chromium.org/luci/resultdb/pbutil#StringPairs\n?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "dafaace7e61434ad40fed3d7bbee4112784b4cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e2b3946_8d87d404",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-22T19:20:31Z",
+      "side": 1,
+      "message": "why not reuse https://godoc.org/github.com/golang/protobuf/ptypes#DurationProto",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 1
+      },
+      "revId": "dafaace7e61434ad40fed3d7bbee4112784b4cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
