@@ -169,9 +169,10 @@ func (c *pipeTestRunnerDataRun) pipelineRun(ctx context.Context, ch chan state) 
 			logging.Infof(ctx, "skip build %d: the build finished running tests but is not marked complete yet", build.Id)
 			continue
 		}
-		p, err := message.ExtractParentUID(msgsByBuildID[build.Id])
-		if err != nil {
-			logging.Errorf(ctx, "Failed to extract parent TestPlanRun UID, err: %v", err)
+		p := message.GetParentUID(msgsByBuildID[build.Id])
+		if p == "" {
+			logging.Errorf(ctx, "failed to extract parent TestPlanRun UID from msg by Build %d", build.Id)
+
 		}
 		runner, err := transform.LoadTestRunnerBuild(ctx, p, build, c.source.GetBb())
 		if err != nil {
