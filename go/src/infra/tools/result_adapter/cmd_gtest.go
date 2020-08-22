@@ -5,12 +5,15 @@
 package main
 
 import (
+	"bufio"
+	"context"
+	"os"
+
 	"github.com/maruel/subcommands"
 	"google.golang.org/grpc/metadata"
 
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/text"
-	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/system/exitcode"
 	sinkpb "go.chromium.org/luci/resultdb/sink/proto/v1"
 )
@@ -49,11 +52,11 @@ func (r *gtestRun) Run(a subcommands.Application, args []string, env subcommands
 	err := r.runTestCmd(ctx, args)
 	ec, ok := exitcode.Get(err)
 	if !ok {
-		return r.done(errors.Annotate(err, "result_adapter: test command failed").Err())
+		return r.done(r.annotateError(err, "test command failed"))
 	}
 
 	var trs []*sinkpb.TestResult
-	trs, err = r.generateTestResults()
+	trs, err = r.generateTestResults(ctx)
 	if err != nil {
 		return r.done(err)
 	}
@@ -67,7 +70,22 @@ func (r *gtestRun) Run(a subcommands.Application, args []string, env subcommands
 }
 
 // generateTestResults converts test results from results file to sinkpb.TestResult.
-// TODO(crbug.com/1108016): Implement.
-func (r *gtestRun) generateTestResults() ([]*sinkpb.TestResult, error) {
-	return nil, errors.New("not implemented yet")
+func (r *gtestRun) generateTestResults(ctx context.Context) ([]*sinkpb.TestResult, error) {
+	f, err := os.Open(r.resultFile)
+	if err != nil {
+		return nil, r.annotateError(err, "open result file")
+	}
+
+	// convert the results to ResultSink native format.
+	gtestFormat := &GTestResults{}
+	if err = gtestFormat.ConvertFromJSON(bufio.NewReader(f)); err != nil {
+		return nil, r.annotateError(err, "did not recognize as GTest")
+	}
+
+	var trs []*sinkpb.TestResult
+	trs, err = gtestFormat.ToProtos(ctx)
+	if err != nil {
+		return nil, r.annotateError(err, "converting as GTest results format")
+	}
+	return trs, nil
 }

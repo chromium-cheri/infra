@@ -72,3 +72,7 @@ func (r *baseRun) done(err error) int {
 	}
 	return 0
 }
+
+func (r *baseRun) annotateError(err error, annotation string) error {
+	return errors.Annotate(err, fmt.Sprintf("result_adapter %s", annotation)).Err()
+}
