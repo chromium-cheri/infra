@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b2ffbf9_c4deb58d",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-24T18:24:55Z",
+      "side": 1,
+      "message": "This doesn\u0027t sound right to me. If resp.Result is nil, we probably still want t.autotestResult to be set to \u0026skylab_test_runner.Result_Autotest{Incomplete: true}\n\nBut I\u0027m not sure that\u0027s the right thing to do either:\n\nCan you add a test to:\nhttps://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/cmd/cros_test_platform/internal/execution/execution_test.go\n\nWhen test_runner quits with INFRA_FAILURE, I think we want:\n- the test lifecycle \u003d\u003d LIFE_CYCLE_ABORTED, verdict \u003d\u003d VERDICT_UNSPECIFIED\n- there are no test cases.\n\nAdditionally, I\u0027d want (perhaps in a follow up CL \u0026\u0026 subject to debate about whether this is the right behaviour)\n- The task does not count towards per-test max retries (this ain\u0027t the test\u0027s fault)\n- The task does count towards global retries (so that we don\u0027t end up with unbounded number of retries when test_runner has an outage).\n\n^^ there should be tests for these retry behaviours separately (https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/cmd/cros_test_platform/internal/execution/execution_test.go;l\u003d724)",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 2
+      },
+      "revId": "7ea70953a5a35bb7bc44a0422c79eac79aeff252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
