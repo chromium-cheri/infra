@@ -1174,6 +1174,19 @@ class ProjectService(object):
 
     return owned_project_ids, membered_project_ids, contrib_project_ids
 
+  def GetProjectMemberships(self, _cnxn, effective_ids, use_cache=True):
+    # type: MonorailConnection, Collection[int], bool ->
+    #     Mapping[int, Collection[int]]
+    projects_by_user_id = collections.defaultdict(set)
+
+    for project in self.projects_by_id.values():
+      all_member_ids = set().union(project.owner_ids).union(
+          project.committer_ids).union(project.contributor_ids)
+      for user_id in effective_ids:
+        if user_id in all_member_ids:
+          projects_by_user_id[user_id].add(project.project_id)
+    return projects_by_user_id
+
   def ExpungeUsersInProjects(self, cnxn, user_ids, limit=None):
     for project in self.projects_by_id.values():
       project.owner_ids = [owner_id for owner_id in project.owner_ids
