@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ad9649b_2d64b632",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-24T17:07:04Z",
+      "side": 1,
+      "message": "lgtm for now, but this feels like a band-aid.",
+      "revId": "48ecff6ca68b45360a654dc376c6fc08591fa98d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bbb0b42_d98c59ea",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-24T17:07:04Z",
+      "side": 1,
+      "message": "please add a comment here for why; Specifically you\u0027re trying to control the max memory usage for some tests. My gut feeling is that we should adjust these tests instead to not consume so much memory. I don\u0027t suppose go test can output memory usage after each test so we can fail these at the CQ level?",
+      "range": {
+        "startLine": 45,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "48ecff6ca68b45360a654dc376c6fc08591fa98d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
