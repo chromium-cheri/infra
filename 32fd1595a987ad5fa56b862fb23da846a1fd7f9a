@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17cab3f3_5e5e7a4c",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-08-24T18:10:51Z",
+      "side": 1,
+      "message": "I had messed up min-\u003emax. Fixed.",
+      "range": {
+        "startLine": 51,
+        "startChar": 22,
+        "endLine": 51,
+        "endChar": 25
+      },
+      "revId": "32fd1595a987ad5fa56b862fb23da846a1fd7f9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
