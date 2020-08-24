@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "827e325d_2b7b2b0b",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-08-24T21:26:31Z",
+      "side": 1,
+      "message": "nit; this is opinionated, please feel free to disagree.\n\nbut I\u0027d reorder theses by the index in match to have the assignments matched with the order of the grouping appeared in the regex expressions.\n\ne.g.,\n\n```\ninstantiation \u003d match[2]\nsuite \u003d match[3]\nid \u003d match[4]\nname \u003d match[5]\n```\n\nOptionally, I\u0027d consider packing them up into one line in this case.\n```\ninstantiation, suite, id, name \u003d match[2], match[3], match[4], match[5]\n```",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 15
+      },
+      "revId": "d022c89188c09ca1bc23ec1c3b91c47958986925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b141742_879b3185",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-08-24T21:26:31Z",
+      "side": 1,
+      "message": "If this function changes as following,\n```\nfunc stripRepeatedPrefixes(str string, prefixes ...string) {\n   ....\n}\n```\n\nAt L228,\n```\n  name \u003d stripRepeatedPrefixes(name, prefixes...)\n```\n\nAt L302,\n```\n  file :\u003d stripRepeatedPrefixes(loc.File, \"../\")\n```",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 0
+      },
+      "revId": "d022c89188c09ca1bc23ec1c3b91c47958986925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ebc84f6d_101f2b34",
         "filename": "go/src/infra/tools/result_adapter/util.go",
         "patchSetId": 3
