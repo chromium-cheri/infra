@@ -42,6 +42,7 @@ def RunSteps(api, GOARCH, run_integration_tests):
     env['GOARCH'] = GOARCH
   if run_integration_tests:
     env['INTEGRATION_TESTS'] = '1'
+  env['GOMAXPROCS'] = min(api.platform.cpu_count / 2, 2)
 
   with api.context(env=env), api.osx_sdk('mac'):
     co.ensure_go_env()
