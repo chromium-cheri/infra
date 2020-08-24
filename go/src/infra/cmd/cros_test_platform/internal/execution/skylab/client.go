@@ -25,6 +25,8 @@ func NewTaskReference() TaskReference {
 // FetchResultsResponse is an implementation-independent container for
 // information about running and finished tasks.
 type FetchResultsResponse struct {
+	// Result contains details from the test_runner execution. It will be nil in some cases when test_runner output
+	// properties are unavailable.
 	Result    *skylab_test_runner.Result
 	LifeCycle test_platform.TaskState_LifeCycle
 }

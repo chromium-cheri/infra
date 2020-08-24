@@ -188,6 +188,10 @@ var bbStatusToLifeCycle = map[buildbucket_pb.Status]test_platform.TaskState_Life
 func extractResult(from *buildbucket_pb.Build) (*skylab_test_runner.Result, error) {
 	op := from.GetOutput().GetProperties().GetFields()
 	if op == nil {
+		if from.Status == buildbucket_pb.Status_INFRA_FAILURE {
+			// There may not be any output properties in the event of an INFRA_FAILURE. This is fine.
+			return nil, nil
+		}
 		return nil, fmt.Errorf("extract results from build %d: missing output properties", from.Id)
 	}
 	cr := op["compressed_result"].GetStringValue()
