@@ -22,6 +22,30 @@
       "revId": "7ea70953a5a35bb7bc44a0422c79eac79aeff252",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e330851e_3e3e5bd3",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-08-24T19:55:21Z",
+      "side": 1,
+      "message": "that raises some interesting questions. PTAL https://crbug.com/1120123 again",
+      "parentUuid": "4b2ffbf9_c4deb58d",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 2
+      },
+      "revId": "7ea70953a5a35bb7bc44a0422c79eac79aeff252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
