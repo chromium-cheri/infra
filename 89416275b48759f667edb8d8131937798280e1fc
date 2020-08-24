@@ -16,6 +16,24 @@
       "revId": "89416275b48759f667edb8d8131937798280e1fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a5dedf3_435d4bc2",
+        "filename": "go/src/infra/appengine/cr-rev/backend/gitiles/limiter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-24T17:17:52Z",
+      "side": 1,
+      "message": "Done. Robbie, let me know if that\u0027s not recommended. I\u0027ve seen only errors being returned, but I think panic makes sense in this case.",
+      "parentUuid": "40046d3e_cfacd262",
+      "revId": "89416275b48759f667edb8d8131937798280e1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
