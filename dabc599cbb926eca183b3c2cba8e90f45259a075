@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fff7518a_1c55e097",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-08-24T19:35:14Z",
+      "side": 1,
+      "message": "I confirmed it didn\u0027t help enough. :(\nhttps://ci.chromium.org/p/infra/builders/try/luci-go-try-xenial-64/b8871059681806558688\nhttps://ci.chromium.org/p/infra/builders/try/luci-go-try-trusty-64/b8871059681806558720\nhttps://ci.chromium.org/p/infra/builders/try/luci-go-try-mac/b8871059681806558752\nhttps://ci.chromium.org/p/infra/builders/try/luci-go-try-win/b8871059681806558704 (not complete yet, but I have little hope)\n\nGOMAXPROCS\u003d2 works fine here, makes memory usage to be much lower and it takes than 1 minute so I\u0027ll try that instead. I prefer to not use GOMAXPROCS\u003d1 since it\u0027ll effectively disable race detection.\n\nFTR, go.chromium.org/luci/buildbucket/appengine/rpc.TestCancelBuild is very flaky for me.",
+      "revId": "dabc599cbb926eca183b3c2cba8e90f45259a075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
