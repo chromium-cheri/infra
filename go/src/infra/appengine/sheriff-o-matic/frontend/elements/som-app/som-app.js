@@ -46,11 +46,6 @@ class SomApp extends Polymer.mixinBehaviors([TimeBehavior], Polymer.Element) {
         value: false,
         computed: '_computeShowAlertView(_selectedPage)',
       },
-      _showTestExpectations: {
-        type: Boolean,
-        value: false,
-        computed: '_computeShowTestExpectations(_selectedPage)',
-      },
       _showTreeStatusAll: {
         type: Boolean,
         value: false,
@@ -83,10 +78,6 @@ class SomApp extends Polymer.mixinBehaviors([TimeBehavior], Polymer.Element) {
           'help-som': {
             pageId: 'helpSOM',
             displayText: 'Help',
-          },
-          'test-expectations': {
-            pageId: 'testExpectations',
-            displayText: 'Layout Test Expectations',
           },
           'status': {
             pageId: 'treeStatusAll',
@@ -219,10 +210,6 @@ class SomApp extends Polymer.mixinBehaviors([TimeBehavior], Polymer.Element) {
 
   _computeShowAlertView(selectedPage) {
     return selectedPage == 'alertView';
-  }
-
-  _computeShowTestExpectations(selectedPage) {
-    return selectedPage == 'testExpectations';
   }
 
   _computeShowTreeStatusAll(selectedPage) {
