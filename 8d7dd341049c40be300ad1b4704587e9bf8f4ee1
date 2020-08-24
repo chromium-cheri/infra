@@ -16,6 +16,24 @@
       "revId": "8d7dd341049c40be300ad1b4704587e9bf8f4ee1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd4ef32e_64db5aca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2020-08-24T15:02:36Z",
+      "side": 1,
+      "message": "\u003e You can have GitHub give you something that’s formatted more easily to help you\n\u003e break things into commits by using a .patch URL in place of the .diff URL that I\n\u003e suggested to you before.\n\nhttps://github.com/python/cpython/pull/21249.patch in this case.\n\n\u003e The other suggestion I have: the large-scale removal of the broken in-Python\n\u003e tree macOS libffi shouldn’t strictly be necessary. Specifying\n\u003e --with-system-libffi should cause that entire thing to be ignored. Unless an\n\u003e upstream diff that you’re trying to apply mostly as-is also does that, I’d leave\n\u003e it out of the patch, which would cut down on the patch volume considerably,\n\u003e which is also much better for review and maintenance.\n\nThe removal is in the upstream patch (as you can see from the above), but at least it’d be mostly confined to a single file (unfortunately, it’s still mixed in with a couple of other things not strictly related to the removal).\n\nAnyway, back to why this is helpful: the upstream thing hasn’t even been merged yet, and if further changes are needed (some of which may even be substantive) it’d be much easier to work through if we don’t have to essentially redo all of this work from scratch, trying to separate out the different bits that came from different changes upstream and those that were homegrown.",
+      "parentUuid": "727433ad_49a19539",
+      "revId": "8d7dd341049c40be300ad1b4704587e9bf8f4ee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
