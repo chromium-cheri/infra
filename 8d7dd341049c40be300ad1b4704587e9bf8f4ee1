@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "727433ad_49a19539",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2020-08-24T14:54:23Z",
+      "side": 1,
+      "message": "LGTM.\n\nI’d suggest breaking the rather large monolithic .patch out into a series that tracks the upstream commits one-for-one, each one carrying a reference to the upstream commit that it’s derived from. That should be easier to follow, validate, review, and maintain. If further changes are needed in the future, it’d be easier to apply those too. (It’d also be easier to deal with removing patches if any of this were ever committed upstream, but for Python 2.7 that’s not really a consideration.)\n\nYou can have GitHub give you something that’s formatted more easily to help you break things into commits by using a .patch URL in place of the .diff URL that I suggested to you before.\n\nThe other suggestion I have: the large-scale removal of the broken in-Python-tree macOS libffi shouldn’t strictly be necessary. Specifying —-with-system-libffi should cause that entire thing to be ignored. Unless an upstream diff that you’re trying to apply mostly as-is also does that, I’d leave it out of the patch, which would cut down on the patch volume considerably, which is also much better for review and maintenance.",
+      "revId": "8d7dd341049c40be300ad1b4704587e9bf8f4ee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
