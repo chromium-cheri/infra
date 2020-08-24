@@ -134,7 +134,7 @@ func runTestStep(ctx context.Context, r phosphorus.RunTestRequest) (*autoservRes
 		Keyvals:          r.GetAutotest().GetKeyvals(),
 		Name:             r.GetAutotest().GetDisplayName(),
 		OffloadDir:       r.Config.GetTask().GetSynchronousOffloadDir(),
-		RequireSSP:       !r.GetAutotest().GetIsClientTest(),
+		RequireSSP:       true,
 		ResultsDir:       dir,
 		SSPBaseImageName: r.Config.GetTask().GetSspBaseImageName(),
 	}
