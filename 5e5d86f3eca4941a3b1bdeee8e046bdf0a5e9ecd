@@ -16,6 +16,23 @@
       "revId": "5e5d86f3eca4941a3b1bdeee8e046bdf0a5e9ecd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9438a5d5_932ccbab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-24T23:51:12Z",
+      "side": 1,
+      "message": "Need to go check that the client_trampoline control file is part of SSP packages, or else the ghost of christmas past will pay me a visit: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d883403#c48\n\n(don\u0027t read through that bug if you care for your sanity)",
+      "revId": "5e5d86f3eca4941a3b1bdeee8e046bdf0a5e9ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
