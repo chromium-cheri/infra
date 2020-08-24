@@ -107,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "48314489_761065f3",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "new isn\u0027t a keyword, it\u0027s just a regular builtin.  And anyway, this is a method name so it\u0027s always accessed as m.new",
+      "parentUuid": "27d7be79_27513810",
+      "range": {
+        "startLine": 51,
+        "startChar": 21,
+        "endLine": 51,
+        "endChar": 36
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de7f033e_8238fb91",
         "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
         "patchSetId": 7
@@ -528,6 +552,30 @@
       "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f214e21_b0e1c54c",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "This is bad because this takes a shell command and not arguments for exec.  This also makes it really easy to not escape things.  For example, [\"cat\", \"foo.txt\", \"bar.txt\"] is the same as [\"cat\", \"foo.txt bar.txt\"] without escaping.  If one of the argument accidentally contains a space, it can screw things up horribly.  There are many, many ways for this to blow up.  Another example: [\"cat\", \"$(rm\", \"-rf\", \"*\", \") foo.txt\"] This deletes all files.",
+      "parentUuid": "aca3b86d_a1679a6d",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -1162,6 +1210,30 @@
       "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2ecd283_2f3b7f9d",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "You should generally avoid using nil in the first place.  The point of the error+multiple return is so you don\u0027t have to return nil and check for it.\n\nYou can return partitionsToUpdate{} instead.\n\ngo/go-style/decisions#in-band-errors",
+      "parentUuid": "6f8c8730_d6035fd3",
+      "range": {
+        "startLine": 119,
+        "startChar": 44,
+        "endLine": 119,
+        "endChar": 62
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -2189,6 +2261,24 @@
       "side": 1,
       "message": "If it\u0027s called in sequence, there would be a check for context timing out after each \"job\" instead of selecting the nonblocking channel to read from.",
       "parentUuid": "0594dc86_90a27bcb",
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a72b1423_918c3ca7",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "That\u0027s fine.  Do not complicate code just to save some typing.",
+      "parentUuid": "c6c711e0_056a3328",
       "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

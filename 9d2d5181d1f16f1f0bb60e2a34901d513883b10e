@@ -16,6 +16,360 @@
       "revId": "9d2d5181d1f16f1f0bb60e2a34901d513883b10e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fae4b6be_a5d4692e",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "Since all of the methods on Operation have pointer receives, it\u0027s best practice to always pass it via pointer.\n\nI\u0027m guessing this is in order to make a copy?  You should use proto.Clone()",
+      "range": {
+        "startLine": 31,
+        "startChar": 36,
+        "endLine": 31,
+        "endChar": 57
+      },
+      "revId": "9d2d5181d1f16f1f0bb60e2a34901d513883b10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9b07c49_8f8e7979",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "You might want to make a clone here as well, although cloning is somewhat expensive.  I think your API may be generally over-designed here.  All you need is a new() that returns the name and a setDone(name) that sets done\u003dTrue.",
+      "revId": "9d2d5181d1f16f1f0bb60e2a34901d513883b10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a72af5b0_68179d94",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "Whether this uses a shell (it does) and whether it does any escaping (it doesn\u0027t) should be clearly documented.  I also recommend keeping the original just taking a single string argument for that reason.",
+      "revId": "9d2d5181d1f16f1f0bb60e2a34901d513883b10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c937cb89_00d846cd",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "This is pretty bad/ugly, better to go back to what you had before.",
+      "range": {
+        "startLine": 83,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 88
+      },
+      "revId": "9d2d5181d1f16f1f0bb60e2a34901d513883b10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec46df7b_6eab4b19",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "move the MustCompile to the top level so we don\u0027t run it repeatedly, and use + instead of Sprintf as these are all constant literals",
+      "revId": "9d2d5181d1f16f1f0bb60e2a34901d513883b10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "567fca3f_46006785",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "errors should include context of the current function\n\n fmt.Errorf(\"get os version: %s\", err)\n\nrecommend not using errors.Wrap as stdlib now supports wrapping with fmt.Errorf(\"%w\") but you also don\u0027t want to use wrapping here.",
+      "revId": "9d2d5181d1f16f1f0bb60e2a34901d513883b10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "843cef03_b8bbb91e",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "errors should include context of the current function\n\n fmt.Errorf(\"get os version: missing %s in lsb-release\")",
+      "revId": "9d2d5181d1f16f1f0bb60e2a34901d513883b10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b09fff1_a27e942b",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "only one period",
+      "range": {
+        "startLine": 104,
+        "startChar": 92,
+        "endLine": 104,
+        "endChar": 94
+      },
+      "revId": "9d2d5181d1f16f1f0bb60e2a34901d513883b10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2057b05b_f8d5d58e",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "You use the name pathOneOf in many places but it\u0027s not clear what that means.",
+      "range": {
+        "startLine": 105,
+        "startChar": 19,
+        "endLine": 105,
+        "endChar": 28
+      },
+      "revId": "9d2d5181d1f16f1f0bb60e2a34901d513883b10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8339ccef_9b5162ad",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "This can be constant",
+      "revId": "9d2d5181d1f16f1f0bb60e2a34901d513883b10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3055dbc7_1e524d35",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "These errors should be annotated.  You don\u0027t have to use different varnames, both errors can be err",
+      "range": {
+        "startLine": 109,
+        "startChar": 13,
+        "endLine": 109,
+        "endChar": 21
+      },
+      "revId": "9d2d5181d1f16f1f0bb60e2a34901d513883b10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90ebc72e_81df3532",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "It doesn\u0027t look like there\u0027s a need to make these fields exported, so better to default to private.  Usually only need to export if using them for json unmarshal (because json is a different package so it needs visibility).",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 7
+      },
+      "revId": "9d2d5181d1f16f1f0bb60e2a34901d513883b10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e89df130_66072ca7",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "This block can be moved to a helper function (getting parts A/B).  It doesn\u0027t use any other variables here.",
+      "revId": "9d2d5181d1f16f1f0bb60e2a34901d513883b10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23dbc813_29635373",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "It\u0027s inefficient to run the command multiple times.  Better to run once and read all the vars.",
+      "revId": "9d2d5181d1f16f1f0bb60e2a34901d513883b10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45938e70_5840ddf5",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "Use time.Sleep",
+      "revId": "9d2d5181d1f16f1f0bb60e2a34901d513883b10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d173d76a_32f0e32e",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "better to return a regular error here and convert it in the caller",
+      "range": {
+        "startLine": 284,
+        "startChar": 61,
+        "endLine": 284,
+        "endChar": 89
+      },
+      "revId": "9d2d5181d1f16f1f0bb60e2a34901d513883b10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c9afa28_628f3144",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "Do compile at package level",
+      "revId": "9d2d5181d1f16f1f0bb60e2a34901d513883b10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7895bedb_8548eea4",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-24T23:09:23Z",
+      "side": 1,
+      "message": "If you aren\u0027t going to add the context now, use TODO()",
+      "range": {
+        "startLine": 424,
+        "startChar": 36,
+        "endLine": 424,
+        "endChar": 53
+      },
+      "revId": "9d2d5181d1f16f1f0bb60e2a34901d513883b10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
