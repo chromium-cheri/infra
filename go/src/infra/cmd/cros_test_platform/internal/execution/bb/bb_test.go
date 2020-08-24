@@ -304,6 +304,34 @@ func TestCompletedTaskMissingResults(t *testing.T) {
 	})
 }
 
+func TestInfraFailureTaskMissingResults(t *testing.T) {
+	Convey("When a task is launched, completes with INFRA_FAILURE and has no results", t, func() {
+		tf, cleanup := newTestFixture(t)
+		defer cleanup()
+
+		tf.bb.EXPECT().ScheduleBuild(
+			gomock.Any(),
+			gomock.Any(),
+		).Return(&buildbucket_pb.Build{Id: 42}, nil)
+
+		tf.bb.EXPECT().GetBuild(
+			gomock.Any(),
+			gomock.Any(),
+		).Return(&buildbucket_pb.Build{
+			Id:     42,
+			Status: buildbucket_pb.Status_INFRA_FAILURE,
+		}, nil)
+
+		task, err := tf.skylab.LaunchTask(tf.ctx, newArgs())
+		So(err, ShouldBeNil)
+		Convey("a nil result is returned.", func() {
+			fr, err := tf.skylab.FetchResults(tf.ctx, task)
+			So(err, ShouldBeNil)
+			So(fr.Result, ShouldBeNil)
+		})
+	})
+}
+
 func TestAbortedTask(t *testing.T) {
 	Convey("When a task is launched and reports an infra failure", t, func() {
 		tf, cleanup := newTestFixture(t)

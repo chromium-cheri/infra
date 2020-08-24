@@ -162,11 +162,13 @@ func (t *Task) Refresh(ctx context.Context, c Client) error {
 		return nil
 	}
 
-	t.autotestResult = resp.Result.GetAutotestResult()
+	if resp.Result != nil {
+		t.autotestResult = resp.Result.GetAutotestResult()
 
-	// If the result is missing, treat the task as incomplete.
-	if t.autotestResult == nil {
-		t.autotestResult = &skylab_test_runner.Result_Autotest{Incomplete: true}
+		// If the result is missing, treat the task as incomplete.
+		if t.autotestResult == nil {
+			t.autotestResult = &skylab_test_runner.Result_Autotest{Incomplete: true}
+		}
 	}
 
 	return nil
