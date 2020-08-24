@@ -97,7 +97,7 @@ func (r *baseRun) runTestCmd(ctx context.Context, args []string) (err error) {
 
 func (r *baseRun) done(err error) int {
 	if err != nil {
-		fmt.Fprintln(os.Stderr, err)
+		fmt.Fprintln(os.Stderr, errors.Annotate(err, "result_adapter").Err())
 		return ExitCodeCommandFailure
 	}
 	return 0
