@@ -94,6 +94,30 @@
       "revId": "2f2def24a4224ff36062e0b55af39a98388c66a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "742e3201_ab77853a",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_repository.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-25T23:35:14Z",
+      "side": 1,
+      "message": "The config should remain fairly constant. It\u0027s possible it changes while import is ongoing, but in that case we should either use old config (preferred) or cancel existing import via context and restart it. I don\u0027t expect that to happen that frequently so I\u0027m thinking about documenting this scenario in playbook.\n\nconfig.Repository is pb message and it doesn\u0027t have information about host.",
+      "parentUuid": "175fedce_b8e82185",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "2f2def24a4224ff36062e0b55af39a98388c66a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
