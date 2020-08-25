@@ -273,9 +273,9 @@ class CompletedBuildPubsubIngestorTest(AppengineTestCase):
     mock_build = Build()
     mock_build.id = 8945610992972640896
     mock_build.status = 12
-    mock_build.output.properties['mastername'] = 'luci.chromium.findit'
+    mock_build.output.properties['builder_group'] = 'luci.chromium.findit'
     mock_build.output.properties['buildername'] = ('findit_variable')
-    mock_build.output.properties['target_mastername'] = 'chromium.linux'
+    mock_build.output.properties['target_builder_group'] = 'chromium.linux'
     mock_build.output.properties['target_buildername'] = (
         'linux_chromium_compile_dbg_ng')
     mock_build.output.properties.get_or_create_struct(
