@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7e0a39df_21ce3f8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-08-25T19:38:42Z",
+      "side": 1,
+      "message": "Done. https://screenshot.googleplex.com/BeSCG8fMj8VXBrk.png This is an older iteration of the form. I\u0027ll add new screenshots to CL every time it\u0027s changed.",
+      "parentUuid": "7fe0c633_6c918fff",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "revId": "e8bb9947737a7d20b1f8d9f1566b0fcd303a22f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2edca666_b9a92054",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/repair-form.ts",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e772067f_d0dbd082",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/repair-form.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-08-25T19:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2edca666_b9a92054",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 13
+      },
+      "revId": "e8bb9947737a7d20b1f8d9f1566b0fcd303a22f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "383141c1_1df2606a",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/state/actions.ts",
         "patchSetId": 11
@@ -68,6 +116,30 @@
       "revId": "e8bb9947737a7d20b1f8d9f1566b0fcd303a22f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2a85136_af6ead77",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/state/actions.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-08-25T19:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "383141c1_1df2606a",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 46
+      },
+      "revId": "e8bb9947737a7d20b1f8d9f1566b0fcd303a22f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
