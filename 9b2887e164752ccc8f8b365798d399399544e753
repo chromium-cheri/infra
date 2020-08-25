@@ -16,6 +16,24 @@
       "revId": "9b2887e164752ccc8f8b365798d399399544e753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bcadba4_5515f0f3",
+        "filename": "appengine/cr-buildbucket/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-08-25T00:42:52Z",
+      "side": 1,
+      "message": "Since I had to upload a new patch anyway I removed this.",
+      "parentUuid": "e4e65d98_f4fadc10",
+      "revId": "9b2887e164752ccc8f8b365798d399399544e753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
