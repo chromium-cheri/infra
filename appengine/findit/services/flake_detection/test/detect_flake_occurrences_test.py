@@ -805,7 +805,7 @@ class DetectFlakesOccurrencesTest(WaterfallTestCase):
     )
     build = Build(id=build_id, builder=builder, number=build_id)
     build.steps.extend([findit_step, step1])
-    build.input.properties['mastername'] = legacy_master_name
+    build.input.properties['builder_group'] = legacy_master_name
     build.input.properties['patch_project'] = 'chromium/src'
     mock_change = build.input.gerrit_changes.add()
     mock_change.host = 'mock.gerrit.host'
@@ -877,7 +877,7 @@ class DetectFlakesOccurrencesTest(WaterfallTestCase):
     )
     build = Build(id=build_id, builder=builder, number=build_id)
     build.steps.extend([findit_step, step1])
-    build.input.properties['mastername'] = legacy_master_name
+    build.input.properties['builder_group'] = legacy_master_name
     build.input.properties['patch_project'] = 'chromium/src'
     mock_change = build.input.gerrit_changes.add()
     mock_change.host = 'mock.gerrit.host'
@@ -938,7 +938,7 @@ class DetectFlakesOccurrencesTest(WaterfallTestCase):
     )
     build = Build(id=build_id, builder=builder, number=build_id)
     build.steps.extend([findit_step, step1])
-    build.input.properties['mastername'] = legacy_master_name
+    build.input.properties['builder_group'] = legacy_master_name
     build.input.properties['patch_project'] = 'chromium/src'
     mock_change = build.input.gerrit_changes.add()
     mock_change.host = 'mock.gerrit.host'

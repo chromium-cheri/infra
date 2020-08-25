@@ -737,7 +737,10 @@ def ProcessBuildForFlakes(task_param):
   luci_project = build_pb.builder.project
   luci_bucket = build_pb.builder.bucket
   luci_builder = build_pb.builder.builder
-  legacy_master_name = build_pb.input.properties['mastername']
+  # TODO Do not check mastername property
+  legacy_master_name = (
+      build_pb.input.properties.get('builder_group') or
+      build_pb.input.properties['mastername'])
   legacy_build_number = build_pb.number
   gerrit_changes = build_pb.input.gerrit_changes
 

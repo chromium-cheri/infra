@@ -242,7 +242,7 @@ class ChromiumProjectAPITest(WaterfallTestCase):
     build.input.gitiles_commit.project = 'project/name'
     build.input.gitiles_commit.ref = 'ref/heads/master'
     build.input.gitiles_commit.id = 'git_sha'
-    build.input.properties['mastername'] = master
+    build.input.properties['builder_group'] = master
     build.builder.builder = builder
     for d in (dimensions or []):
       new_d = build.infra.swarming.task_dimensions.add()
@@ -490,10 +490,10 @@ class ChromiumProjectAPITest(WaterfallTestCase):
         'compile': ['bad_target1', 'bad_tests']
     }, 800000001234)
     self.assertEqual(props['target_builder'], {
-        'master': 'chromium.linux',
+        'group': 'chromium.linux',
         'builder': 'Linux Builder'
     })
-    self.assertEqual(props['mastername'], 'chromium.linux')
+    self.assertEqual(props['builder_group'], 'chromium.linux')
     self.assertEqual(
         sorted(props['compile_targets']), ['bad_target1', 'bad_tests'])
 
@@ -523,10 +523,10 @@ class ChromiumProjectAPITest(WaterfallTestCase):
         },
     }, 800000009999)
     self.assertEqual(props['target_builder'], {
-        'master': 'chromium.linux',
+        'group': 'chromium.linux',
         'builder': 'Linux Tests'
     })
-    self.assertEqual(props['mastername'], 'chromium.linux')
+    self.assertEqual(props['builder_group'], 'chromium.linux')
     self.assertEqual(props['tests'], {
         'complexitor_tests': ['TestTrueNatureOf42', 'ValidateFTLCommunication']
     })

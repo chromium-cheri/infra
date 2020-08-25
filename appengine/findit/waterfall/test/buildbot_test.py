@@ -66,7 +66,7 @@ class BuildBotTest(wf_testcase.WaterfallTestCase):
         id=8000000000000001,
         number=321,
         builder=BuilderID(project='chromium', bucket='ci', builder='b'))
-    build.input.properties['mastername'] = 'm'
+    build.input.properties['builder_group'] = 'm'
     mock_build.return_value = build
 
     cases = {
@@ -100,7 +100,7 @@ class BuildBotTest(wf_testcase.WaterfallTestCase):
 
     master_name = 'chromium.sandbox'
     mock_build = Build()
-    mock_build.input.properties['mastername'] = master_name
+    mock_build.input.properties['builder_group'] = master_name
     mock_get_master.return_value = mock_build
 
     cases = {
@@ -187,7 +187,7 @@ class BuildBotTest(wf_testcase.WaterfallTestCase):
     build.input.gitiles_commit.id = gitiles_id
     build.input.properties['$recipe_engine/runtime'] = {'is_luci': True}
     build.input.properties['parent_buildername'] = 'Linux Builder'
-    build.input.properties['parent_mastername'] = 'chromium.linux'
+    build.input.properties['parent_builder_group'] = 'chromium.linux'
 
     build.create_time.FromDatetime(build_start_time)
     build.end_time.FromDatetime(build_end_time)
@@ -249,7 +249,7 @@ class BuildBotTest(wf_testcase.WaterfallTestCase):
     build.input.gitiles_commit.id = gitiles_id
     build.input.properties['$recipe_engine/runtime'] = {'is_luci': True}
     build.input.properties['parent_buildername'] = 'Linux Builder'
-    build.input.properties['parent_mastername'] = 'chromium.linux'
+    build.input.properties['parent_builder_group'] = 'chromium.linux'
 
     build.create_time.FromDatetime(build_start_time)
     build.end_time.FromDatetime(build_end_time)
