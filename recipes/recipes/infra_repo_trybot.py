@@ -45,6 +45,13 @@ def RunSteps(api):
     with api.step.defer_results():
       with api.context(cwd=co.path.join(patch_root)):
         if api.platform.arch != 'arm':
+          with api.context(
+              cwd=api.path['checkout'].join('appengine', 'monorail')):
+            api.python('monorail pip install', '-m', [
+                'pip', 'install', '--upgrade', '-t', 'lib', '-r',
+                'requirements.py2.txt'
+            ])
+
           api.python('python tests', 'test.py', ['test'])
           # To preserve high CQ coverage vs very low coverage in infra_internal,
           # test CQ separately. But only if CQ code is modified.

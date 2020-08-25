@@ -111,6 +111,27 @@
     "cmd": [
       "python",
       "-u",
+      "-m",
+      "pip",
+      "install",
+      "--upgrade",
+      "-t",
+      "lib",
+      "-r",
+      "requirements.py2.txt"
+    ],
+    "cwd": "[CACHE]/infra_internal_gclient_with_go/infra_internal/appengine/monorail",
+    "env_prefixes": {
+      "PATH": [
+        "/opt/infra-system/bin"
+      ]
+    },
+    "name": "monorail pip install"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
       "test.py",
       "test"
     ],
