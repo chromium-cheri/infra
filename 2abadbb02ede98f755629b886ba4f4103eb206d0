@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "59b07bca_5b700d60",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-25T02:44:48Z",
+      "side": 1,
+      "message": "I didn\u0027t move the if{...} block because one case is that suppose the app always fails to audit a ref due to an error (e.g. Gitiles API fails for 2 hours), the getCommitLog/scanCommits will return errors, and the Audit function will stop there, instead of reaching the if{...} block and file a bug to say that the ref is paused.\n\nI will document this \"removing repo from config and moving it back\" behavior in the playbook.",
+      "parentUuid": "63a7a31c_6ab8f348",
+      "revId": "2abadbb02ede98f755629b886ba4f4103eb206d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "139b45e7_65dadae3",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 4
@@ -56,6 +74,30 @@
       "revId": "2abadbb02ede98f755629b886ba4f4103eb206d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea81c828_b737de3e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-25T02:44:48Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "139b45e7_65dadae3",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 207,
+        "endChar": 3
+      },
+      "revId": "2abadbb02ede98f755629b886ba4f4103eb206d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

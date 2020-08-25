@@ -278,6 +278,30 @@
     },
     {
       "key": {
+        "uuid": "482c2577_8e111287",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-25T02:44:48Z",
+      "side": 1,
+      "message": "Track status in bug 1121424.",
+      "parentUuid": "36fe6de7_46db977d",
+      "range": {
+        "startLine": 95,
+        "startChar": 33,
+        "endLine": 95,
+        "endChar": 36
+      },
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfc19b1e_45661e87",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 1
@@ -489,6 +513,30 @@
     },
     {
       "key": {
+        "uuid": "3bb64fab_08ec30a6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-25T02:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ded182e_5fe0c831",
+      "range": {
+        "startLine": 509,
+        "startChar": 7,
+        "endLine": 509,
+        "endChar": 23
+      },
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6351af6f_9b0c21d3",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 1
@@ -521,6 +569,24 @@
       "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e056409_213cb697",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-25T02:44:48Z",
+      "side": 1,
+      "message": "Track status in bug 1119495.",
+      "parentUuid": "a1e033c1_d1ab7169",
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -592,6 +658,30 @@
       "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "854eecf0_b34874b6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-08-25T02:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccfcc874_36124a69",
+      "range": {
+        "startLine": 521,
+        "startChar": 53,
+        "endLine": 521,
+        "endChar": 58
+      },
+      "revId": "5264e11f0cd56a4f97b533773e980058f1752617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
