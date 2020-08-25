@@ -5,6 +5,7 @@
 package cmd
 
 import (
+	"context"
 	"fmt"
 	"io/ioutil"
 	"os"
@@ -13,16 +14,21 @@ import (
 	"time"
 
 	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/auth/client/authcli"
+	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 
 	"go.chromium.org/chromiumos/infra/proto/go/lab_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_local_state"
 
 	"infra/cros/cmd/skylab_local_state/internal/location"
+	"infra/cros/cmd/skylab_local_state/internal/ufs"
+	"infra/libs/cros/dutstate"
 )
 
 // Save subcommand: Update the bot state json file.
-func Save() *subcommands.Command {
+func Save(authOpts auth.Options) *subcommands.Command {
 	return &subcommands.Command{
 		UsageLine: "save -input_json /path/to/input.json",
 		ShortDesc: "Update the DUT state json file.",
@@ -34,6 +40,8 @@ and provisionable labels and attributes from the host info file.
 		CommandRun: func() subcommands.CommandRun {
 			c := &saveRun{}
 
+			c.authFlags.Register(&c.Flags, authOpts)
+
 			c.Flags.StringVar(&c.inputPath, "input_json", "", "Path to JSON SaveRequest to read.")
 			return c
 		},
@@ -42,6 +50,8 @@ and provisionable labels and attributes from the host info file.
 
 type saveRun struct {
 	subcommands.CommandRunBase
+
+	authFlags authcli.Flags
 
 	inputPath string
 }
@@ -102,6 +112,19 @@ func (c *saveRun) innerRun(a subcommands.Application, args []string, env subcomm
 		}
 	}
 
+	ctx := cli.GetContext(a, c, env)
+	return updateDutStateToUFS(ctx, &c.authFlags, request.DutName, request.DutState)
+}
+
+func updateDutStateToUFS(ctx context.Context, authFlags *authcli.Flags, dutName, dutState string) error {
+	ufsClient, err := ufs.NewClient(ctx, authFlags)
+	if err != nil {
+		return errors.Annotate(err, "save DUT state").Err()
+	}
+	err = dutstate.Update(ctx, ufsClient, dutName, dutstate.State(dutState))
+	if err != nil {
+		return errors.Annotate(err, "save DUT state").Err()
+	}
 	return nil
 }
 
