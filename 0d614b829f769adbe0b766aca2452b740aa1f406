@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b48d8e5b_f36e7462",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-08-26T22:13:13Z",
+      "side": 1,
+      "message": "Well this apparently causes some kind of unexpected failure.\n\nThis isn\u0027t important at the moment since I\u0027m trying to just get Tricium bots back, although this should be investigated later. I\u0027ll leave this CL alone for a little while.",
+      "revId": "0d614b829f769adbe0b766aca2452b740aa1f406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
