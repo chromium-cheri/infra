@@ -34,6 +34,24 @@
       "revId": "84f2afe61918da8c4d5f3fba43e64963bb6f4285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39b1204b_5362aa05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-08-26T23:52:41Z",
+      "side": 1,
+      "message": "See https://chromium-review.googlesource.com/c/infra/infra/+/2378247 for reference",
+      "parentUuid": "6a0d4475_7832070c",
+      "revId": "84f2afe61918da8c4d5f3fba43e64963bb6f4285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
