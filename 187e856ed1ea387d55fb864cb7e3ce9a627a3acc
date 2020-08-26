@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "4c848e25_19ffac98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-08-26T00:21:10Z",
+      "side": 1,
+      "message": "Thinking about this a bit more I realize that you probably don\u0027t even need the update to cron.yaml, since you\u0027ll be able to visit that URL from browser, so long as you\u0027re logged in as jessan@google.com",
+      "revId": "187e856ed1ea387d55fb864cb7e3ce9a627a3acc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3029cae9_022d411c",
         "filename": "appengine/monorail/framework/warmup.py",
         "patchSetId": 1
