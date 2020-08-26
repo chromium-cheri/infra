@@ -26,10 +26,17 @@ func NewClient(ctx context.Context, ufsService string, authFlags *authcli.Flags)
 	if ufsService == "" {
 		return nil, errors.Reason("UFS service path not provided.").Err()
 	}
-	authOpts, err := authFlags.Options()
-	if err != nil {
-		return nil, errors.Annotate(err, "create UFS client").Err()
+	authOpts := auth.Options{
+		Method: auth.LUCIContextMethod,
+		Scopes: []string{
+			auth.OAuthScopeEmail,
+			"https://www.googleapis.com/auth/cloud-platform",
+		},
 	}
+	// authOpts, err := authFlags.Options()
+	// if err != nil {
+	// 	return nil, errors.Annotate(err, "create UFS client").Err()
+	// }
 	a := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts)
 	httpClient, err := a.Client()
 	if err != nil {
