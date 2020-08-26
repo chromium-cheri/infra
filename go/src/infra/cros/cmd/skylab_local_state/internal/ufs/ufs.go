@@ -12,7 +12,6 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
-	"go.chromium.org/luci/lucictx"
 
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 )
@@ -30,13 +29,6 @@ func NewClient(ctx context.Context, ufsService string, authFlags *authcli.Flags)
 	authOpts, err := authFlags.Options()
 	if err != nil {
 		return nil, errors.Annotate(err, "create UFS client").Err()
-	}
-	authCtx, err := lucictx.SwitchLocalAccount(ctx, "system")
-	if err == nil {
-		// If there's a system account use it (the case of running on Swarming).
-		// Otherwise default to user credentials (the local development case).
-		ctx = authCtx
-		authOpts.Method = auth.LUCIContextMethod
 	}
 	a := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts)
 	httpClient, err := a.Client()
