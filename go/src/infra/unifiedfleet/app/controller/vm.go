@@ -205,7 +205,7 @@ func processVMUpdateMask(ctx context.Context, oldVM *ufspb.VM, vm *ufspb.VM, mas
 		case "machineLseId":
 			lse, err := inventory.GetMachineLSE(ctx, vm.GetMachineLseId())
 			if err != nil {
-				return nil, errors.Annotate(err, "fail to get host by %s", vm.GetMachineLseId()).Err()
+				return oldVM, errors.Annotate(err, "fail to get host by %s", vm.GetMachineLseId()).Err()
 			}
 			oldVM.MachineLseId = vm.GetMachineLseId()
 			oldVM.Zone = lse.GetZone()
