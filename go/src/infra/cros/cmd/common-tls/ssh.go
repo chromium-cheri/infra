@@ -5,8 +5,12 @@
 package main
 
 import (
+	"bytes"
+	"fmt"
+	"io"
 	"sync"
 
+	"github.com/pkg/sftp"
 	"golang.org/x/crypto/ssh"
 )
 
@@ -67,4 +71,24 @@ func (p *sshClientPool) Close() error {
 		delete(p.pool, hostname)
 	}
 	return nil
+}
+
+func copyWrapperToDUT(c *sftp.Client, dest string) error {
+	destFile, err := c.Create(dest)
+	if err != nil {
+		return fmt.Errorf("copyWrapperToDUT create remote file %s: %s", dest, err)
+	}
+
+	w, err := Asset("wrapper/dut_command_runner.py")
+	if err != nil {
+		return fmt.Errorf("copyWrapperToDUT create remote file %s: %s", dest, err)
+	}
+	s := bytes.NewReader(w)
+
+	_, err = io.Copy(destFile, s)
+	if err != nil {
+		return fmt.Errorf("copyFileToRemote copy to remote host: %s", err)
+	}
+
+	return destFile.Close()
 }
