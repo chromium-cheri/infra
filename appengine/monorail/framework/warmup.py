@@ -10,7 +10,9 @@ from __future__ import absolute_import
 
 import logging
 
+import settings
 from framework import jsonfeed
+from framework import redis_utils
 
 
 class Warmup(jsonfeed.InternalTask):
@@ -49,3 +51,21 @@ class Stop(jsonfeed.InternalTask):
     return {
       'success': 1,
       }
+
+class RedisVerification(jsonfeed.InternalTask):
+  """Tests the connection to redis."""
+
+  def HandleRequest(self, _mr):
+    logging.info('Beginning to test Redis.')
+    redis_client = redis_utils.CreateRedisClient()
+
+    logging.info('Redis client initialized.')
+    connection_verified = redis_utils.VerifyRedisConnection(redis_client)
+    logging.info('Redis connection verified: %s', connection_verified)
+    # Go ahead and try to read/write anyway even if ping failed.
+    redis_client.set('test', '1')
+    logging.info('Redis write completed.')
+    redis_client.get('test')
+    logging.info('Redis read completed.')
+
+    return {'success': 1}

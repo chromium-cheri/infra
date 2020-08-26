@@ -45,3 +45,6 @@ cron:
 - description: sync monorail's user lists with wipeout-lite
   url: /_cron/wipeoutSync
   schedule: every day 09:00
+- description: TODO(crbug/monorail/8224) - Remove this unnecessary verification
+  url: /_cron/verifyRedis
+  schedule: every 30 minutes

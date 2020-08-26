@@ -367,7 +367,8 @@ class ServletRegistry(object):
         urls.TS_MON_JS: ts_mon_js.MonorailTSMonJSHandler,
         urls.WARMUP: warmup.Warmup,
         urls.START: warmup.Start,
-        urls.STOP: warmup.Stop
+        urls.STOP: warmup.Stop,
+        urls.VERIFY_REDIS_CRON: warmup.RedisVerification,
         })
 
   def _RegisterSitewideHandlers(self):

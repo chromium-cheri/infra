@@ -24,13 +24,12 @@ class RedisHelperTest(unittest.TestCase):
     self.assertEqual('bar:333', redis_key)
 
   def testCreateRedisClient(self):
-    self.assertIsNone(redis_utils.connection_pool)
+    self.assertIsNone(redis_utils.redis_client)
     redis_client_1 = redis_utils.CreateRedisClient()
     self.assertIsNotNone(redis_client_1)
-    self.assertIsNotNone(redis_utils.connection_pool)
+    self.assertIs(redis_client_1, redis_utils.redis_client)
     redis_client_2 = redis_utils.CreateRedisClient()
-    self.assertIsNotNone(redis_client_2)
-    self.assertIsNot(redis_client_1, redis_client_2)
+    self.assertIs(redis_client_1, redis_client_2)
 
   def testConnectionVerification(self):
     server = fakeredis.FakeServer()

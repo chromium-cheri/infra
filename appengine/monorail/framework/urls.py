@@ -79,6 +79,7 @@ DATE_ACTION_CRON = '/_cron/dateAction'
 SPAM_TRAINING_CRON = '/_cron/spamTraining'
 COMPONENT_DATA_EXPORT_CRON = '/_cron/componentDataExport'
 WIPEOUT_SYNC_CRON = '/_cron/wipeoutSync'
+VERIFY_REDIS_CRON = '/_cron/verifyRedis'
 
 # URLs of handlers needed for GAE instance management.
 WARMUP = '/_ah/warmup'

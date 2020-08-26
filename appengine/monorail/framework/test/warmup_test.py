@@ -10,6 +10,10 @@ from __future__ import absolute_import
 
 import unittest
 
+import fakeredis
+import mock
+import redis
+
 from testing import testing_helpers
 
 from framework import sql
@@ -34,3 +38,35 @@ class WarmupTest(unittest.TestCase):
     self.assertEqual(
         {'success': 1},
         actual_json_data)
+
+class RedisVerificationTest(unittest.TestCase):
+
+  @mock.patch('framework.redis_utils.CreateRedisClient')
+  def testTestRedis(self, createRedisClient):
+    self.services = service_manager.Services()
+    self.servlet = warmup.RedisVerification(
+        'req', 'res', services=self.services)
+    mr = testing_helpers.MakeMonorailRequest()
+
+    server = fakeredis.FakeServer()
+    server.connected = True
+    createRedisClient.return_value = fakeredis.FakeRedis(server=server)
+
+    actual_json_data = self.servlet.HandleRequest(mr)
+    self.assertEqual(
+        {'success': 1},
+        actual_json_data)
+
+  @mock.patch('framework.redis_utils.CreateRedisClient')
+  def testTestRedis_verificationFails(self, createRedisClient):
+    self.services = service_manager.Services()
+    self.servlet = warmup.RedisVerification(
+        'req', 'res', services=self.services)
+    mr = testing_helpers.MakeMonorailRequest()
+
+    server = fakeredis.FakeServer()
+    server.connected = False
+    createRedisClient.return_value = fakeredis.FakeRedis(server=server)
+
+    with self.assertRaises(redis.ConnectionError):
+      self.servlet.HandleRequest(mr)
