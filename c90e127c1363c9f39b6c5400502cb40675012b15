@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7fb51648_7eaed94b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-08-26T23:50:01Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/2378145/2 This is an ongoing change depending on the emulator.\n\n`docker-compose` is a bit heavy for unit testing. So I checked the way google-cloud-python testing their code. Also we can still run tests in the container and start emulator in the same container in the same way for enviroment isolation.",
+      "parentUuid": "f35912e4_0704f57b",
+      "revId": "c90e127c1363c9f39b6c5400502cb40675012b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfb9dd66_b6c4cba6",
         "filename": "chromeperf/tests/scripts/run_emulator.py",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "c90e127c1363c9f39b6c5400502cb40675012b15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d195f56e_f13707c9",
+        "filename": "chromeperf/tests/scripts/run_emulator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-08-26T23:50:01Z",
+      "side": 1,
+      "message": "You are right. `run_emulator` is a confusing name. Changed to `run_with_emulator`.",
+      "parentUuid": "bfb9dd66_b6c4cba6",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 25
+      },
+      "revId": "c90e127c1363c9f39b6c5400502cb40675012b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
