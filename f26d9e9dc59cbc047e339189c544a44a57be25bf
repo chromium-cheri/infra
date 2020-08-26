@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5560849_a672b4a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-08-26T07:28:21Z",
+      "side": 1,
+      "message": "LGTM but I\u0027m curious to see Allen\u0027s opinion on whether it makes more sense to use system or task account here.\nArgument in favor of task: some tasks (e.g. deploy) may require a larger set of privileges in UFS.\nArgument in favor of system: all users of Skylab bots need to be able to update DUT state in UFS.",
+      "revId": "f26d9e9dc59cbc047e339189c544a44a57be25bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
