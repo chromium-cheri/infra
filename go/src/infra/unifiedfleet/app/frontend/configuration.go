@@ -119,6 +119,26 @@ func (fs *FleetServerImpl) GetDHCPConfig(ctx context.Context, req *ufsAPI.GetDHC
 	return dhcp, err
 }
 
+// BatchGetDHCPConfigs gets a dhcp record from database.
+func (fs *FleetServerImpl) BatchGetDHCPConfigs(ctx context.Context, req *ufsAPI.BatchGetDHCPConfigsRequest) (rsp *ufsAPI.BatchGetDHCPConfigsResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	names := make([]string, 0)
+	for _, n := range req.GetNames() {
+		if n != "" {
+			names = append(names, n)
+		}
+	}
+	dhcps, err := controller.BatchGetDhcpConfigs(ctx, names)
+	if err != nil {
+		return nil, err
+	}
+	return &ufsAPI.BatchGetDHCPConfigsResponse{
+		DhcpConfigs: dhcps,
+	}, nil
+}
+
 // ListChromePlatforms list the chromeplatforms information from database.
 func (fs *FleetServerImpl) ListChromePlatforms(ctx context.Context, req *ufsAPI.ListChromePlatformsRequest) (rsp *ufsAPI.ListChromePlatformsResponse, err error) {
 	defer func() {
