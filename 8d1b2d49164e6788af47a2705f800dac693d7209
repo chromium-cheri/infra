@@ -93,6 +93,23 @@
       "revId": "8d1b2d49164e6788af47a2705f800dac693d7209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "272a3f65_ef4f697c",
+        "filename": "go/src/infra/appengine/cr-rev/backend/gitiles/limiter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-26T02:38:26Z",
+      "side": 1,
+      "message": "this is fine; \u0026limiterKey exists only in this package, and it only puts rate.Limiter there. IMO I would just do `return v.(*rate.Limiter)` and let the natural panic happen. You\u0027re essentially reimplementing the type check assertion here :)",
+      "revId": "8d1b2d49164e6788af47a2705f800dac693d7209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
