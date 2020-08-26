@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a4cfd3b_6d540f17",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/ufs/ufs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-26T23:19:42Z",
+      "side": 1,
+      "message": "Please add a constant, at least common to skylab_local_state/internal",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 51
+      },
+      "revId": "88669be2938e8b46ac17ff3d847f359bbfa80a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
