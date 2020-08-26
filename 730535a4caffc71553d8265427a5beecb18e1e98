@@ -50,6 +50,24 @@
       "revId": "730535a4caffc71553d8265427a5beecb18e1e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6388664_439e7082",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-08-26T00:38:59Z",
+      "side": 1,
+      "message": "\u003e I can rubber stamp this, though I\u0027m not sure why? 😄\n\u003e \n\u003e Surely someone who is more involved with python development should be the reviewer?\n\nYou\u0027re listed as the first OWNER of this file. I\u0027ll add the other OWNERS.\n\n\u003e discussed in chat, some high level points:\n\u003e   * It may be worth splitting these recipes into Go and Python portions (run concurrently, maintain in parallel, etc.)\n\nI\u0027d prefer not to do this as it\u0027s out of scope for this CL.\n\n\u003e   * Lets get some more OWNERS for the recipes here; In particular I don\u0027t feel like I\u0027m a great reviewer since I\u0027m doing so little python development these days (especially in the \"tooling and infrastructure for python\" sense).\n\nAdded tandrii and vadimsh.\n\n\u003e   * In general repo setup should be done by `gclient sync`, in particular gclient hooks. Can we use a gclient variable/condition to populate these dependencies when in monorail-development mode (similarly to how chromium uses variables to fetch different dependencies depending on OS target/etc)?\n\nI see that there\u0027s precedent for this in the chromium repo (examples: checkout_fuchsia and checkout_nacl) but am wary about this, since I don\u0027t see this used in the infra repo. It increases coupling with gclient and makes the workflow more complicated, since we\u0027d have to enable the custom_var in the developer docs, LUCI, and Spinnaker deployment.\n\n\u003e   * I\u0027m glad to see that a security review is pending, I\u0027d love to see their input here, too.\n\nI asked the security reviewers about the issue we discussed in chat. They LGTM\u0027d the approach, with the constraint that we only use releases that are at least 3 weeks old. https://crbug.com/1117193\n\n\u003e   * It would be good to make sure that pip is doing whatever\u0027s necessary to manage this cache directory. Can it be corrupted? Does it need cleanup? etc.\n\nAdded an rmtree to clean up the dir beforehand. This shouldn\u0027t be too costly since pip maintains a local wheel cache.\n\n\u003e   * Maybe `python2 -m pip` would be better than `pip2` (though I did verify that infra/3pp/tools/cpython actually does contain pip2, to my surprise)\n\nDone!",
+      "parentUuid": "652636d8_8dcb6639",
+      "revId": "730535a4caffc71553d8265427a5beecb18e1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
