@@ -22,7 +22,7 @@ class ExportTestDisablementCronJob(BaseHandler):
     # can be executed at any time.
     taskqueue.add(
         method='GET',
-        queue_name=constants.DISABLED_TEST_EXPORT_QUEUE,
+        queue_name=constants.DISABLED_TEST_DETECTION_QUEUE,
         target=constants.DISABLED_TEST_BACKEND,
         url='/disabled-tests/export/task/export-test-disablement')
     return {'return_code': 200}

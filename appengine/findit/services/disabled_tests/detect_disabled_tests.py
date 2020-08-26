@@ -6,8 +6,9 @@ import logging
 import os
 import re
 
+from datetime import datetime
+from datetime import timedelta
 from google.appengine.ext import ndb
-
 from gae_libs import appengine_util
 from libs import test_name_util
 from libs import time_util
@@ -81,20 +82,22 @@ def _ExecuteQueryAndReturnDataStoreEntities():
   return local_tests
 
 
-def _ExecuteQueryAndStoreInBigQuery():
-  component_mapping = test_tag_util.GetChromiumDirectoryToComponentMapping()
-  team_mapping = test_tag_util.GetChromiumDirectoryToTeamMapping()
-  query = _GetQuery()
+def _ExportDataFromDatstoreToBigquery():
+
+  _PAGE_SIZE = 100
+  query = LuciTest.query(
+      ndb.AND(LuciTest.last_updated_time >= datetime.now() - timedelta(days=2),
+              LuciTest.disabled == True))
+  results, cursor, more = query.fetch_page(_PAGE_SIZE)
   total_rows = 0
   bigquery_rows = []
-  for row in bigquery_helper.QueryResultIterator(
-      appengine_util.GetApplicationId(), query):
-    total_rows += 1
-    bigquery_rows.append(
-        _CreateBigqueryRow(row, component_mapping, team_mapping))
-
-  assert total_rows > 0, '0 rows fetched for disabled tests from BigQuery.'
-
+  while True:
+    for result in results:
+      bigquery_rows.append(_CreateBigqueryRow(result))
+      total_rows += 1
+    results, cursor, more = query.fetch_page(_PAGE_SIZE, start_cursor=cursor)
+    if not cursor or not more:
+      break
   logging.info('Total fetched %d rows for disabled tests from BigQuery.',
                total_rows)
   bigquery_helper.ReportRowsToBigquery(bigquery_rows, 'findit-for-me',
@@ -102,59 +105,30 @@ def _ExecuteQueryAndStoreInBigQuery():
                                        'disabled_tests')
 
 
-def _CreateBigqueryRow(row, component_mapping, team_mapping):
+def _CreateBigqueryRow(lucitest):
   """ Create a bigquery row for disabled tests.
 
   Returns a dict whose keys are column names and values are column values
   corresponding to the schema of the disabled tests bigquery table.
+
+  Args:
+    lucitest (LuciTest): The LuciTest object fetched from Datastore
+
   """
-  step_name = row['step_name']
-  test_name = row['test_name']
-  build_id = row['build_id']
-  builder_name = row['builder_name']
-  test_location = test_tag_util.GetTestLocation(
-      build_id, step_name, test_name,
-      Flake.NormalizeTestName(test_name, step_name))
-
-  if test_location is not None:
-    directory = test_tag_util.GetTestDirectoryFromLocation(test_location)
-    component = test_tag_util.GetTestComponentFromLocation(
-        test_location, component_mapping)
-    team = test_tag_util.GetTestTeamFromLocation(test_location, team_mapping)
-  else:
-    directory = ""
-    component = ""
-    team = ""
-    logging.debug("Failed to get test_name: %s and step_name: %s", test_name,
-                  step_name)
-
-  bqrow = {
-      'test_location':
-          str(test_location.to_dict()) if test_location else '',
-      'step_name':
-          step_name,
-      'test_name':
-          test_name,
-      'build_id':
-          build_id,
-      'builder_name':
-          builder_name,
-      'bucket':
-          row['bucket'],
-      'project':
-          row['project'],
-      'OS':
-          step_util.GetOS(
-              build_id, builder_name, step_name, partial_match=True),
-      'directory':
-          directory,
-      'component':
-          component,
-      'team':
-          team,
-      'insert_time':
-          time_util.GetUTCNow().strftime('%Y-%m-%d %H:%M:%S.%f%z')
+  datastore_to_bqkeys = {
+      'test_location': 'test_location',
+      'step': 'step_name',
+      'test_name': 'test_name',
+      'directory': 'directory',
+      'component': 'component',
+      'team': 'team'
   }
+  bqrow = {}
+  for tag in lucitest.tags:
+    key = tag.split('::')[0]
+    value = tag.split('::')[1]
+    if key in datastore_to_bqkeys.keys():
+      bqrow[datastore_to_bqkeys[key]] = value
   return bqrow
 
 
@@ -571,4 +545,4 @@ def StoreDisabledTestsInDatastore():
 
 
 def StoreDisabledTestsInBigQuery():
-  _ExecuteQueryAndStoreInBigQuery()
+  _ExportDataFromDatstoreToBigquery()
