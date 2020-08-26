@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "10e973ec_245ab936",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-26T23:19:50Z",
+      "side": 1,
+      "message": "You probably want to include the name in the error for debugging\n\n fmt.Errorf(\"lroManager update operation: unknown name %s\", name)",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b086fb2_864ca88d",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 13
@@ -13,6 +30,63 @@
       "writtenOn": "2020-08-26T23:17:32Z",
       "side": 1,
       "message": "Hehe we shoud probably call this class quicker-provision since its faster than quick-provision. 😂\n\nDon\u0027t do it. I\u0027m just kidding ;)",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5525e73_b2ef30f6",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-26T23:19:50Z",
+      "side": 1,
+      "message": "Many of these constants can be moved closer to where they are used.  For example, fetchUngzipConvertCmd can be defined just before the two functions that use it, which is better for the reader.\n\nThe partition nums are only used in one place, so the definitions can be moved there.  You can define constants inside functions and it probably makes sense for the nums\n\nreleaseVersion is only used in one place which is right here, so I suggest inlining it since having a named constant doesn\u0027t make it easier to understand for a reader; it\u0027s pretty clear as-is.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 5
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0126602c_154c1f39",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-26T23:19:50Z",
+      "side": 1,
+      "message": "I recommend refactoring this directly into the client pool to simplify the client logic handling in the provision code.\n\ne.g., clientPool.Get returns a\n\n type client struct {\n  *ssh.Client\n  knownGood bool\n }\n\nand clientPool.Put(*client) will no-op internally if knownGood is false.\n\nSo the callers just do:\n\n c, err :\u003d clientPool.Get()  // combined with comment below about health check\n defer clientPool.Put(c)\n // do stuff\n // if good\n c.knownGood \u003d true",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2b1212e_6cffc895",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-26T23:19:50Z",
+      "side": 1,
+      "message": "The reusable field should have a comment explaining it to a new reader.",
       "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -42,6 +116,86 @@
     },
     {
       "key": {
+        "uuid": "5e754cd6_8df03c53",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-26T23:19:50Z",
+      "side": 1,
+      "message": "I think it\u0027d be helpful to have a short comment on these fields to explain they are paths to the corresponding block storage device file (IIUC).",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d12aacb_6364c5f7",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-26T23:19:50Z",
+      "side": 1,
+      "message": "All of this logic seems very complicated with the multiple string manipulations for what it\u0027s doing (splitting up the rootfs path into prefix and partition number).\n\nSuggestion #1: Use a regexp on rootdev -s to get the current partition number and prefix.  Also saves multiple SSH commands.  Amin to comment on how safe this is (there are only a handful of formats that Linux uses, unsure how many we would need to support for Chrome OS)\n\nSuggestion #2 (fallback): Make a helper function that returns the partition number and prefix.",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfeb7ef2_95d54c06",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-26T23:19:50Z",
+      "side": 1,
+      "message": "suggest renaming this and other \"atomic\" helpers below to install rather than provision to distinguish the concept of \"provision \u003d entire multi step process which includes multiple install steps\".",
+      "range": {
+        "startLine": 199,
+        "startChar": 5,
+        "endLine": 199,
+        "endChar": 20
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8067122_e56039ce",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-26T23:19:50Z",
+      "side": 1,
+      "message": "Suggest renaming to installPartitions to accommodate other comments about making more helper functions.",
+      "range": {
+        "startLine": 219,
+        "startChar": 5,
+        "endLine": 219,
+        "endChar": 16
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f4ae5ca_d35d57a3",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 13
@@ -59,6 +213,23 @@
         "endLine": 253,
         "endChar": 18
       },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "721d8bec_f4527dd0",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-26T23:19:50Z",
+      "side": 1,
+      "message": "|| and \u0026\u0026 have same precedence in bash (and left associative).  Therefore, this entire command will never fail since it ends in || true.\n\nIt\u0027s difficult to understand the current behavior and similarly difficult to tell if the behavior is as intended.  For example the umount will be skipped if postinst fails but the rmdir will run (and probably fail).",
       "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -111,6 +282,103 @@
     },
     {
       "key": {
+        "uuid": "6bd400ca_2bb7f2a7",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-26T23:19:50Z",
+      "side": 1,
+      "message": "Suggest including the type in the error with %T",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6a58dea_08adc081",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-26T23:19:50Z",
+      "side": 1,
+      "message": "Suggest parse rather than get as get implies that it\u0027s cheap, and parse better indicates that this requires string parsing.",
+      "range": {
+        "startLine": 283,
+        "startChar": 5,
+        "endLine": 283,
+        "endChar": 21
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5a959fb_b142b796",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-26T23:19:50Z",
+      "side": 1,
+      "message": "Use context.TODO()",
+      "range": {
+        "startLine": 299,
+        "startChar": 44,
+        "endLine": 299,
+        "endChar": 54
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "256421e4_fdb1948a",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-26T23:19:50Z",
+      "side": 1,
+      "message": "log should include some more context, e.g., provision goroutine (not fatal): %s",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7882491_22b86ad3",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-26T23:19:50Z",
+      "side": 1,
+      "message": "This code copied from ExecDutCommand isn\u0027t a great match because ExecDutCommand is only running one command and it\u0027s trying to get a good session out of the retry loop, whereas this code is trying to get a good client out of the retry loop.\n\nI don\u0027t know how good opening and closing a session is for testing client health, but if we\u0027re going to do that, it\u0027s better to move the client health check into the clientPool.Get rather than have all callers do the retry.\n\ncomment: note that any SSH retries that we will want to do has to be done by this code.  This concern doesn\u0027t affect ExecDutCommand since it only does one command, but if we want to reconnect the SSH connection here we need error handling around each SSH command here.  This work can be punted to the future, but we do NOT want clients getting clever by retrying the provision TLS call.",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfa9a09b_f7911fe2",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 13
@@ -128,6 +396,23 @@
         "endLine": 349,
         "endChar": 4
       },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9d6deac_ce96d0f3",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-26T23:19:50Z",
+      "side": 1,
+      "message": "Suggest passing cInfo in as an argument to the deferred function, as you redefine cInfo below when reconnecting after reboot, which makes it hard to keep track of the resource lifetime and proper cleanup.  By \"pinning\" this defer to the first client and my other advice about merging clientInfo into clientPool, it will make it easier to reason about.",
       "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -180,6 +465,57 @@
     },
     {
       "key": {
+        "uuid": "8799bdb2_20fcebe4",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-26T23:19:50Z",
+      "side": 1,
+      "message": "Having this super long conditional block with further nested conditional is bad for readability.\n\nSuggest breaking the block out into a helper function provisionOSImage, although you need to fine tune the function names along with the other provision* functions above so that they aren\u0027t easily confused with one another.",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b1a3fc4_f3a88811",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-26T23:19:50Z",
+      "side": 1,
+      "message": "This comment seems superfluous since the function name says the same thing.",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "523b2152_e571a209",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-26T23:19:50Z",
+      "side": 1,
+      "message": "This is a bug because we may end up putting this back into the pool, e.g., if we return from the deadline just below, the defer above can put this client back if the last command marked it reusable.  Need to mark it not reusable.",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c829057_5e442f5c",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 13
@@ -197,6 +533,23 @@
         "endLine": 431,
         "endChar": 21
       },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f853199_8f6f7545",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-26T23:19:50Z",
+      "side": 1,
+      "message": "It seems like this code isn\u0027t used yet?  Better to move to the DLC CL.",
       "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
