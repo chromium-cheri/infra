@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae76ebd0_f0f310c8",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-26T01:29:28Z",
+      "side": 1,
+      "message": "we don\u0027t need to change the name?",
+      "range": {
+        "startLine": 53,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "707ee28fd9d45bab5e6b30207299e7b9e7679488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
