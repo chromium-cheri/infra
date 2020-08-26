@@ -172,6 +172,8 @@ class TestTagUtilTest(WaterfallTestCase):
             'source::base/feature/url_test.cc',
             'component::root>a>b',
             'team::abc@chromium.org',
+            "test_location::{'line_number': None, " +
+            "'file_path': 'base/feature/url_test.cc'}",
             'parent_component::root>a>b',
             'parent_component::root>a',
             'parent_component::root',
