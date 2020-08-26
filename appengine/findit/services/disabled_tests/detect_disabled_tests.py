@@ -276,9 +276,13 @@ def _GetLocationBasedTagsFromFlake(luci_project, normalized_step_name,
                              normalized_test_name)).get()
   if not flake:
     return set()
-  return set([
+  tags = [
       t for t in (flake.tags or []) if t.split('::')[0] in _LOCATION_BASED_TAGS
-  ])
+  ]
+  test_location = str(flake.test_location.to_dict()
+                     ) if flake.test_location else test_tag_util.DEFAULT_VALUE
+  tags.append("test_location::%s" % test_location)
+  return set(tags)
 
 
 def _CreateLocationBasedTags(build_id, step_name, test_name,
@@ -295,6 +299,7 @@ def _CreateLocationBasedTags(build_id, step_name, test_name,
     return test_tag_util.GetTagsFromLocation(set(), location, component, team,
                                              watchlists)
   return {
+      'test_location::%s' % test_tag_util.DEFAULT_VALUE,
       'team::%s' % test_tag_util.DEFAULT_VALUE,
       'component::%s' % test_tag_util.DEFAULT_VALUE,
       'parent_component::%s' % test_tag_util.DEFAULT_VALUE
