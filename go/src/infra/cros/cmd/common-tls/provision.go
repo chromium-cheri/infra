@@ -25,6 +25,14 @@ import (
 )
 
 const (
+	dlcCacheDir           = "/var/cache/dlc"
+	dlcImage              = "dlc.img"
+	dlcLibDir             = "/var/lib/dlcservice/dlc"
+	dlcPackage            = "package"
+	dlcSlotA              = "dlc_a"
+	dlcSlotB              = "dlc_b"
+	dlcVerified           = "verified"
+	dlcserviceUtil        = "dlcservice_util"
 	fetchUngzipConvertCmd = "curl %s | gzip -d | dd of=%s obs=2M"
 	partitionNumKernelA   = "2"
 	partitionNumKernelB   = "4"
@@ -264,6 +272,83 @@ func rebootDUT(cInfo *clientInfo) error {
 	return runCmd(cInfo, "(sleep 2 && reboot) &")
 }
 
+func isDLCVerified(cInfo *clientInfo, spec dlcSpec, dlcSlot string) (bool, error) {
+	isVerified, err := runCmdOutput(cInfo, fmt.Sprintf("[ -f %s ] && echo -n verified || echo -n missing", path.Join(dlcLibDir, spec.id, dlcSlot, dlcVerified)))
+	if err != nil {
+		return false, fmt.Errorf("is DLC verified: failed to verify DLC %s, %s", spec.id, err)
+	}
+	return isVerified == "verified", nil
+}
+
+func provisionDLC(cInfo *clientInfo, spec dlcSpec, dlcArtifactURL, dlcOutputDir string) error {
+	if err := runCmd(
+		cInfo, fmt.Sprintf("mkdir -p %s && curl --output %s %s", dlcOutputDir, path.Join(dlcOutputDir, dlcImage), dlcArtifactURL)); err != nil {
+		return fmt.Errorf("provision DLC: failed to provision DLC %s, %s", spec.id, err)
+	}
+	return nil
+}
+
+func provisionDLCs(cInfo *clientInfo, imagePath string, specs []dlcSpec) error {
+	// Stop dlcservice daemon in order to not interfere with provisioning DLCs.
+	if err := runCmd(cInfo, "stop dlcservice ||true"); err != nil {
+		return fmt.Errorf("provision DLCs: failed to stop dlcservice daemon, %s", err)
+	}
+
+	// TODO(crbug.com/1077056): Use CacheForDut from TLW server for images that
+	// need to be fetched. (e.g. kernel, root, stateful, DLCs, etc)
+	pathPrefix, err := getGsCacheURL(imagePath)
+	if err != nil {
+		return fmt.Errorf("provision DLCs: cannot get GS cache URL, %s", err)
+	}
+
+	curRoot, err := runCmdOutput(cInfo, "rootdev -s")
+	if err != nil {
+		return fmt.Errorf("provision DLCs: failed to get rootdev, %s", err)
+	}
+	curRoot = strings.TrimSpace(curRoot)
+
+	var dlcSlot string
+	switch string(curRoot[len(curRoot)-1]) {
+	case partitionNumRootA:
+		dlcSlot = dlcSlotA
+	case partitionNumRootB:
+		dlcSlot = dlcSlotB
+	default:
+		return fmt.Errorf("provision DLCs: invalid partition number for active root %s", curRoot)
+	}
+
+	for _, spec := range specs {
+		isVerified, err := isDLCVerified(cInfo, spec, dlcSlot)
+		if err != nil {
+			return fmt.Errorf("provision DLC: verification failed, %s", err)
+		}
+		// Skip provisioning the DLC if already verified.
+		if isVerified {
+			continue
+		}
+		if err := provisionDLC(
+			cInfo, spec,
+			path.Join(pathPrefix, "dlc", spec.id, dlcPackage, dlcImage),
+			path.Join(dlcCacheDir, spec.id, dlcPackage, dlcSlot)); err != nil {
+			return fmt.Errorf("provision DLCs: %s", err)
+		}
+	}
+
+	if err := runCmd(cInfo, "start dlcservice"); err != nil {
+		return fmt.Errorf("provision DLCs: failed to start dlcservice daemon, %s", err)
+	}
+
+	// Slight delay for dlcservice to register with DBus.
+	time.Sleep(500 * time.Millisecond)
+	for _, spec := range specs {
+		if err := runCmd(cInfo, fmt.Sprintf("%s --install --id=%s", dlcserviceUtil, spec.id)); err != nil {
+			return fmt.Errorf("provision DLCs: failed to complete provision for DLC %s, %s", spec.id, err)
+		}
+	}
+
+	return nil
+}
+
 // parseImagePathOneOf on successfully parsing Image path oneof returns the path.
 func parseImagePathOneOf(req *tls.ProvisionRequest) (string, error) {
 	// Verify the incoming request path oneof is valid.
@@ -276,6 +361,21 @@ func parseImagePathOneOf(req *tls.ProvisionRequest) (string, error) {
 	default:
 		return "", errors.New("parse image path oneof: unsupported ImagePathOneof in ProvisionRequest")
 	}
+}
+
+type dlcSpec struct {
+	id string
+}
+
+// parseDLCSpecs converts the DLCSpecs in req to a slice of dlcSpec.
+func parseDLCSpecs(req *tls.ProvisionRequest) []dlcSpec {
+	var specs []dlcSpec
+	for _, spec := range req.GetDlcSpecs() {
+		specs = append(specs, dlcSpec{
+			id: spec.GetId(),
+		})
+	}
+	return specs
 }
 
 // getTargetVersion returns the Chrome OS version in the format xxx.yy.z
@@ -462,5 +562,15 @@ func (s *server) provision(req *tls.ProvisionRequest, op *longrunning.Operation)
 		}
 	}
 
-	// TODO(crbug.com/1077056): Provision DLCs.
+	// Provision DLCs.
+	dlcSpecs := parseDLCSpecs(req)
+	if len(dlcSpecs) > 0 {
+		if err := provisionDLCs(cInfo, imagePath, dlcSpecs); err != nil {
+			op.Result = newOperationError(
+				codes.Aborted,
+				fmt.Sprintf("provision: failed to provision the DLCs, %s", err),
+				tls.ProvisionResponse_REASON_PROVISIONING_FAILED)
+			return
+		}
+	}
 }
