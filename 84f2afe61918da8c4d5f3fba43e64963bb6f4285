@@ -16,6 +16,24 @@
       "revId": "84f2afe61918da8c4d5f3fba43e64963bb6f4285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a0d4475_7832070c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-08-26T21:03:56Z",
+      "side": 1,
+      "message": "Will modify the pipeline code to read from datastore. This is to bring parity between the fields available in datastore and current bigquery table",
+      "parentUuid": "5b85d6a0_aa7c7a14",
+      "revId": "84f2afe61918da8c4d5f3fba43e64963bb6f4285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
