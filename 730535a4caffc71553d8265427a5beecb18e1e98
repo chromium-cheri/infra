@@ -68,6 +68,24 @@
       "revId": "730535a4caffc71553d8265427a5beecb18e1e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6588c47f_dad11767",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-26T00:59:24Z",
+      "side": 1,
+      "message": "\u003e \u003e I can rubber stamp this, though I\u0027m not sure why? 😄\n\u003e \u003e \n\u003e \u003e Surely someone who is more involved with python development should be the reviewer?\n\u003e \n\u003e You\u0027re listed as the first OWNER of this file. I\u0027ll add the other OWNERS.\n\nAh; can you please add yourself as an owner then? I think some folks that are actively working on python development should assume ownership over the python portions of this recipe. I suspect that tandrii and vadim will be in the same boat as me.",
+      "parentUuid": "c6388664_439e7082",
+      "revId": "730535a4caffc71553d8265427a5beecb18e1e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
