@@ -9,7 +9,6 @@ import (
 	"context"
 
 	"go.chromium.org/luci/auth"
-	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 
@@ -22,13 +21,16 @@ var prpcOptions = &prpc.Options{
 }
 
 // NewClient initialize and return new client to work with UFS service.
-func NewClient(ctx context.Context, ufsService string, authFlags *authcli.Flags) (ufsAPI.FleetClient, error) {
+func NewClient(ctx context.Context, ufsService string) (ufsAPI.FleetClient, error) {
 	if ufsService == "" {
 		return nil, errors.Reason("UFS service path not provided.").Err()
 	}
-	authOpts, err := authFlags.Options()
-	if err != nil {
-		return nil, errors.Annotate(err, "create UFS client").Err()
+	authOpts := auth.Options{
+		Method: auth.LUCIContextMethod,
+		Scopes: []string{
+			auth.OAuthScopeEmail,
+			"https://www.googleapis.com/auth/cloud-platform",
+		},
 	}
 	a := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts)
 	httpClient, err := a.Client()

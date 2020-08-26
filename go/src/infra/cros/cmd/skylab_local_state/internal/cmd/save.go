@@ -113,7 +113,7 @@ func (c *saveRun) innerRun(a subcommands.Application, args []string, env subcomm
 	}
 
 	ctx := cli.GetContext(a, c, env)
-	return updateDutStateToUFS(ctx, &c.authFlags, request.Config.CrosUfsService, request.DutName, request.DutState)
+	return updateDutStateToUFS(ctx, request.Config.CrosUfsService, request.DutName, request.DutState)
 }
 
 func validateSaveRequest(request *skylab_local_state.SaveRequest) error {
@@ -240,8 +240,8 @@ func sealResultsDir(dir string) error {
 }
 
 // updateDutStateToUFS send DUT state to the UFS service.
-func updateDutStateToUFS(ctx context.Context, authFlags *authcli.Flags, crosUfsService, dutName, dutState string) error {
-	ufsClient, err := ufs.NewClient(ctx, crosUfsService, authFlags)
+func updateDutStateToUFS(ctx context.Context, crosUfsService, dutName, dutState string) error {
+	ufsClient, err := ufs.NewClient(ctx, crosUfsService)
 	if err != nil {
 		return errors.Annotate(err, "save local state").Err()
 	}
