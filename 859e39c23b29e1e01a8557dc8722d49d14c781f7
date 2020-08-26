@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b086fb2_864ca88d",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-26T23:17:32Z",
+      "side": 1,
+      "message": "Hehe we shoud probably call this class quicker-provision since its faster than quick-provision. 😂\n\nDon\u0027t do it. I\u0027m just kidding ;)",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31c5699f_83d5011c",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-26T23:17:32Z",
+      "side": 1,
+      "message": "sorry, it took me a while to figure out what parameter inside lsb-release are you looking for. Maybe worthwhile mentioning that we\u0027re looking for the os version.",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 35
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f4ae5ca_d35d57a3",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-26T23:17:32Z",
+      "side": 1,
+      "message": "Although, I\u0027d call this like RunPostinst because that\u0027s what we\u0027re doing here. Setting next kernel is one of the things postinst does.",
+      "range": {
+        "startLine": 253,
+        "startChar": 5,
+        "endLine": 253,
+        "endChar": 18
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "254a442a_78a7c254",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-26T23:17:32Z",
+      "side": 1,
+      "message": "in quick-provision there is clear comment on why we need to sleep here. Can you add those comments here? also anywhere else that you missed to bring valuable comments from quick-provision will be super will be super :)",
+      "range": {
+        "startLine": 264,
+        "startChar": 23,
+        "endLine": 264,
+        "endChar": 42
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "018ac495_3862773b",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-26T23:17:32Z",
+      "side": 1,
+      "message": "Is \u0027Oneof\" keyword is adding any real value here? you just want to parse the image path, right?",
+      "range": {
+        "startLine": 268,
+        "startChar": 19,
+        "endLine": 268,
+        "endChar": 24
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfa9a09b_f7911fe2",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-26T23:17:32Z",
+      "side": 1,
+      "message": "seems like it can got into its own function?",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 4
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "decae863_3d8c7359",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-26T23:17:32Z",
+      "side": 1,
+      "message": "would it be better to do this (and fail) before we get into the device?",
+      "range": {
+        "startLine": 371,
+        "startChar": 1,
+        "endLine": 379,
+        "endChar": 0
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebc43cef_95278dd3",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-26T23:17:32Z",
+      "side": 1,
+      "message": "can we do the reverse?\nif version \u003d\u003d targetversion {\nreturn\n}\n\nreset of the logic here\n\nso there is less indentation and cleaner.",
+      "range": {
+        "startLine": 391,
+        "startChar": 4,
+        "endLine": 391,
+        "endChar": 28
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c829057_5e442f5c",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-26T23:17:32Z",
+      "side": 1,
+      "message": "where is this number coming from? can you comment? do we need a timeout instead of arbittary retries?",
+      "range": {
+        "startLine": 431,
+        "startChar": 18,
+        "endLine": 431,
+        "endChar": 21
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
