@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e49c3a05_85c87e1e",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-26T00:19:50Z",
+      "side": 1,
+      "message": "e.g. why not pass client in explicitly? We often have a pattern like\n\ntype ThingOptions struct {\n  DocumentedOption someType\n \n  OtherDocumentedOption someType\n}\n\nfunc NewThing(ctx, ThingOptions) (Thing, err)\n\nOccasionally we even just make a copy of ThingOptions, initialize defaults on the copy, and then embed it as a field in Thing.",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "cdac5b0eb3cf2d83209c9366279b15368fb0713e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afec0cad_cfcf578b",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-26T00:19:50Z",
+      "side": 1,
+      "message": "I would maybe formulate this like\n\n  err :\u003d imp.withLease(ctx, func(ctx) error {\n    // do body here\n  })\n\nwhere withLease:\n  * has a goroutine to refresh the lock in a loop\n  * releases the lock if the function panics/exits\n  * cancels the inner ctx if the lock is lost for some reason",
+      "range": {
+        "startLine": 87,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 12
+      },
+      "revId": "cdac5b0eb3cf2d83209c9366279b15368fb0713e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a047679d_a27d6b89",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-26T00:19:50Z",
+      "side": 1,
+      "message": "why not have this live on gitilesImporter (e.g. on that options struct I mentioned above)?",
+      "range": {
+        "startLine": 210,
+        "startChar": 1,
+        "endLine": 210,
+        "endChar": 8
+      },
+      "revId": "cdac5b0eb3cf2d83209c9366279b15368fb0713e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e3561d3_e9ef19be",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-26T00:19:50Z",
+      "side": 1,
+      "message": "recommendation: since the data you\u0027re persisting is idempotent, I would recommend doing these persist calls in the background and waiting for them to finish at the end of the loop. That way you can stream data into the application from gitiles and flush to datastore in parallel.\n\nIf you\u0027re worried about having too many persist routines at a time, you could use https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/common/sync/parallel/semaphore.go;l\u003d29?q\u003dsemaphore%20filepath:.*%5C.go\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 239,
+        "startChar": 6,
+        "endLine": 239,
+        "endChar": 13
+      },
+      "revId": "cdac5b0eb3cf2d83209c9366279b15368fb0713e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
