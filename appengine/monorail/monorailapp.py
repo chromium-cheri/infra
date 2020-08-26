@@ -29,6 +29,25 @@ services = service_manager.set_up_services()
 sorting.InitializeArtValues(services)
 registry = registerpages.ServletRegistry()
 app_routes = registry.Register(services)
+from framework import redis_utils
+
+class RedisVerifyHandler(webapp2.RequestHandler):
+  def get(self):
+
+    logging.info('Beginning to test Redis.')
+    redis_client = redis_utils.CreateRedisClient()
+
+    logging.info('Redis client initialized.')
+    connection_verified = redis_utils.VerifyRedisConnection(redis_client)
+    logging.info('Redis connection verified: %s', connection_verified)
+    # Go ahead and try to read/write anyway even if ping failed.
+    redis_client.set('test', '1')
+    logging.info('Redis write completed.')
+    redis_client.get('test')
+    logging.info('Redis read completed.')
+
+route = webapp2.Route('/verifyRedis', handler=RedisVerifyHandler, methods=['GET'])
+app_routes.append(route)
 app = webapp2.WSGIApplication(
     app_routes, config={'services': services})
 gae_ts_mon.initialize(app)
