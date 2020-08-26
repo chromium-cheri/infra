@@ -511,6 +511,8 @@ class DetectTestDisablementTest(WaterfallTestCase):
       (
           TestLocation(file_path='base/feature/url_test.cc'),
           {
+              "test_location::{'line_number': None, " +
+              "'file_path': 'base/feature/url_test.cc'}",
               'test_type::step',
               'step::step (with patch)',
               'watchlist::feature',
@@ -530,6 +532,7 @@ class DetectTestDisablementTest(WaterfallTestCase):
           {
               'test_type::step',
               'step::step (with patch)',
+              'test_location::%s' % test_tag_util.DEFAULT_VALUE,
               'component::%s' % test_tag_util.DEFAULT_VALUE,
               'parent_component::%s' % test_tag_util.DEFAULT_VALUE,
               'team::%s' % test_tag_util.DEFAULT_VALUE,
@@ -820,6 +823,7 @@ class DetectTestDisablementTest(WaterfallTestCase):
                       )},
                       issue_keys=[ndb.Key('FlakeIssue', 'chromium@123')],
                       tags=sorted({
+                          'test_location::%s' % test_tag_util.DEFAULT_VALUE,
                           'component::%s' % test_tag_util.DEFAULT_VALUE,
                           'parent_component::%s' % test_tag_util.DEFAULT_VALUE,
                           'team::%s' % test_tag_util.DEFAULT_VALUE,
@@ -838,6 +842,7 @@ class DetectTestDisablementTest(WaterfallTestCase):
                       )},
                       issue_keys=[ndb.Key('FlakeIssue', 'chromium@123')],
                       tags=sorted({
+                          'test_location::%s' % test_tag_util.DEFAULT_VALUE,
                           'component::%s' % test_tag_util.DEFAULT_VALUE,
                           'parent_component::%s' % test_tag_util.DEFAULT_VALUE,
                           'team::%s' % test_tag_util.DEFAULT_VALUE,
@@ -855,6 +860,7 @@ class DetectTestDisablementTest(WaterfallTestCase):
                       disabled_test_variants={('os:os2',)},
                       issue_keys=[ndb.Key('FlakeIssue', 'chromium@123')],
                       tags=sorted({
+                          'test_location::%s' % test_tag_util.DEFAULT_VALUE,
                           'component::%s' % test_tag_util.DEFAULT_VALUE,
                           'parent_component::%s' % test_tag_util.DEFAULT_VALUE,
                           'team::%s' % test_tag_util.DEFAULT_VALUE,
@@ -872,6 +878,7 @@ class DetectTestDisablementTest(WaterfallTestCase):
                           'os:os1',
                       )},
                       tags=sorted({
+                          'test_location::%s' % test_tag_util.DEFAULT_VALUE,
                           'component::%s' % test_tag_util.DEFAULT_VALUE,
                           'parent_component::%s' % test_tag_util.DEFAULT_VALUE,
                           'team::%s' % test_tag_util.DEFAULT_VALUE,
@@ -894,6 +901,7 @@ class DetectTestDisablementTest(WaterfallTestCase):
                       )},
                       issue_keys=[],
                       tags=sorted({
+                          'test_location::%s' % test_tag_util.DEFAULT_VALUE,
                           'component::%s' % test_tag_util.DEFAULT_VALUE,
                           'parent_component::%s' % test_tag_util.DEFAULT_VALUE,
                           'team::%s' % test_tag_util.DEFAULT_VALUE,
@@ -912,6 +920,7 @@ class DetectTestDisablementTest(WaterfallTestCase):
                       )},
                       issue_keys=[ndb.Key('FlakeIssue', 'chromium@123')],
                       tags=sorted({
+                          'test_location::%s' % test_tag_util.DEFAULT_VALUE,
                           'component::%s' % test_tag_util.DEFAULT_VALUE,
                           'parent_component::%s' % test_tag_util.DEFAULT_VALUE,
                           'team::%s' % test_tag_util.DEFAULT_VALUE,
@@ -933,6 +942,7 @@ class DetectTestDisablementTest(WaterfallTestCase):
                       )},
                       issue_keys=[ndb.Key('FlakeIssue', 'chromium@123')],
                       tags=sorted({
+                          'test_location::tag',
                           'watchlist::tag',
                           'directory::tag',
                           'source::tag',
@@ -952,6 +962,7 @@ class DetectTestDisablementTest(WaterfallTestCase):
                           'os:os1',
                       )},
                       tags=sorted({
+                          'test_location::%s' % test_tag_util.DEFAULT_VALUE,
                           'component::%s' % test_tag_util.DEFAULT_VALUE,
                           'parent_component::%s' % test_tag_util.DEFAULT_VALUE,
                           'team::%s' % test_tag_util.DEFAULT_VALUE,
@@ -969,6 +980,7 @@ class DetectTestDisablementTest(WaterfallTestCase):
                                   'chromium@normal_step_name@test_name1'),
                       disabled_test_variants={('os:os2',)},
                       tags=sorted({
+                          'test_location::tag',
                           'watchlist::tag',
                           'directory::tag',
                           'source::tag',
@@ -989,6 +1001,7 @@ class DetectTestDisablementTest(WaterfallTestCase):
                           'os:os1',
                       )},
                       tags=sorted({
+                          'test_location::%s' % test_tag_util.DEFAULT_VALUE,
                           'component::%s' % test_tag_util.DEFAULT_VALUE,
                           'parent_component::%s' % test_tag_util.DEFAULT_VALUE,
                           'team::%s' % test_tag_util.DEFAULT_VALUE,

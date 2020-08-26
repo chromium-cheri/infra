@@ -199,10 +199,13 @@ def GetTagsFromLocation(tags, test_location, component, team, watchlists):
   """
   new_tags = set([
       t for t in (tags or [])
-      if not t.startswith(('watchlist::', 'directory::', 'source::',
-                           'parent_component::', 'component::', 'team::'))
+      if not t.startswith(('test_location::', 'watchlist::', 'directory::',
+                           'source::', 'parent_component::', 'component::',
+                           'team::'))
   ])
 
+  new_tags.add('test_location::%s' %
+               str(test_location.to_dict()) if test_location else '')
   file_path = test_location.file_path
   index = len(file_path)
   while index > 0:
