@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 """This module is for test results related operations."""
 
+import logging
 from libs.test_results.gtest_test_results import GtestTestResults
 from libs.test_results.blink_web_test_results import BlinkWebTestResults
 
@@ -14,6 +15,7 @@ _TEST_RESULTS = [GtestTestResults, BlinkWebTestResults]
 def GetTestResultObject(test_results_json, partial_result=False):
   for format_class in _TEST_RESULTS:
     if format_class.IsTestResultsInExpectedFormat(test_results_json):
+      logging.info(format_class)
       return format_class(test_results_json, partial_result)
   return None
 

@@ -125,8 +125,9 @@ def _CreateBigqueryRow(row, component_mapping, team_mapping):
     directory = ""
     component = ""
     team = ""
-    logging.debug("Failed to get test_name: %s and step_name: %s", test_name,
-                  step_name)
+    logging.debug("Failed to get TestLocation for test_name: %s, step_name: %s and build_id: %s" , test_name,
+                  step_name, build_id)
+    raise Exception()
 
   bqrow = {
       'test_location':

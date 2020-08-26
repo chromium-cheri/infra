@@ -125,6 +125,8 @@ def GetTestLocation(build_id, step_name, test_name, normalized_test_name):
         "Failed to get step_metadata for  build_id : %s and step_name : %s",
         build_id, step_name)
     return None
+  logging.info("Task ids for test_name:%s, step_name:%s and build_id: %s", test_name, step_name, build_id)
+  logging.info(task_ids)
   for task_id in task_ids:
     test_path = swarmed_test_util.GetTestLocation(task_id, test_name)
     if test_path:

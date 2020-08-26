@@ -89,10 +89,14 @@ def GetTestLocation(task_id, test_name):
 
   """
   test_results_log = GetTestResultForSwarmingTask(task_id, _FINDIT_HTTP_CLIENT)
+  logging.info('test_results_log %s', test_results_log)
+  logging.info('test_results_log_keys %s', test_results_log.keys())
   test_results = test_results_util.GetTestResultObject(test_results_log)
+  logging.info(test_results)
   test_location, error = test_results.GetTestLocation(
       test_name) if test_results else (None, constants.WRONG_FORMAT_LOG)
   if error:
+    logging.info(error)
     return None
   return TestLocation.FromSerializable(test_location or {})
 
