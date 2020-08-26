@@ -22,6 +22,30 @@
       "revId": "707ee28fd9d45bab5e6b30207299e7b9e7679488",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "895b9606_81dc61c9",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-26T01:30:38Z",
+      "side": 1,
+      "message": "just found the type is changed..",
+      "parentUuid": "ae76ebd0_f0f310c8",
+      "range": {
+        "startLine": 53,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "707ee28fd9d45bab5e6b30207299e7b9e7679488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
