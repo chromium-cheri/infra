@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e38279c3_128c0efc",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-08-26T21:14:19Z",
+      "side": 1,
+      "message": "Do you mind adding a comment saying something to the effect of\nMust match HOST address of `gcloud redis instances list --project monorail-staging --region us-central1`",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 32
+      },
+      "revId": "ae4eaf96b2f2b0f63c055fa97c61aab830239fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
