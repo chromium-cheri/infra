@@ -70,6 +70,23 @@ func GetDHCPConfig(ctx context.Context, id string) (*ufspb.DHCPConfig, error) {
 	return nil, err
 }
 
+// BatchGetDHCPConfigs returns a batch of dhcp configs
+func BatchGetDHCPConfigs(ctx context.Context, ids []string) ([]*ufspb.DHCPConfig, error) {
+	protos := make([]proto.Message, len(ids))
+	for i, n := range ids {
+		protos[i] = &ufspb.DHCPConfig{Hostname: n}
+	}
+	pms, err := ufsds.BatchGet(ctx, protos, newDHCPEntity)
+	if err != nil {
+		return nil, err
+	}
+	res := make([]*ufspb.DHCPConfig, len(pms))
+	for i, pm := range pms {
+		res[i] = pm.(*ufspb.DHCPConfig)
+	}
+	return res, nil
+}
+
 // QueryDHCPConfigByPropertyName query dhcp entity in the datastore.
 func QueryDHCPConfigByPropertyName(ctx context.Context, propertyName, id string) ([]*ufspb.DHCPConfig, error) {
 	q := datastore.NewQuery(DHCPKind).FirestoreMode(true)

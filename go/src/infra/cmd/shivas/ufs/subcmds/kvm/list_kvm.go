@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/golang/protobuf/proto"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
@@ -81,6 +82,24 @@ func (c *listKVM) innerRun(a subcommands.Application, args []string, env subcomm
 	return utils.PrintListTableFormat(ctx, ic, printKVMs, false, int32(c.pageSize), c.filter, c.keysOnly, utils.KvmTitle, c.outputFlags.Tsv())
 }
 
+func listKVMs(ctx context.Context, ic ufsAPI.FleetClient, pageSize int32, pageToken, filter string, keysOnly bool) ([]proto.Message, string, error) {
+	req := &ufsAPI.ListKVMsRequest{
+		PageSize:  pageSize,
+		PageToken: pageToken,
+		Filter:    filter,
+		KeysOnly:  keysOnly,
+	}
+	res, err := ic.ListKVMs(ctx, req)
+	if err != nil {
+		return nil, "", err
+	}
+	protos := make([]proto.Message, len(res.GetKVMs()))
+	for i, kvm := range res.GetKVMs() {
+		protos[i] = kvm
+	}
+	return protos, res.GetNextPageToken(), nil
+}
+
 func printKVMs(ctx context.Context, ic ufsAPI.FleetClient, json bool, pageSize int32, pageToken, filter string, keysOnly, tsv, emit bool) (string, error) {
 	req := &ufsAPI.ListKVMsRequest{
 		PageSize:  pageSize,
@@ -92,13 +111,13 @@ func printKVMs(ctx context.Context, ic ufsAPI.FleetClient, json bool, pageSize i
 	if err != nil {
 		return "", err
 	}
-	if json {
-		utils.PrintKVMsJSON(res.KVMs, emit)
-	} else if tsv {
-		utils.PrintTSVKVMs(res.KVMs, keysOnly)
-	} else {
-		utils.PrintKVMs(res.KVMs, keysOnly)
-	}
+	// if json {
+	// 	utils.PrintKVMsJSON(res.KVMs, emit)
+	// } else if tsv {
+	// 	utils.PrintTSVKVMs(res.KVMs, keysOnly)
+	// } else {
+	// 	utils.PrintKVMs(res.KVMs, keysOnly)
+	// }
 	return res.GetNextPageToken(), nil
 }
 

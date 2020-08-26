@@ -264,38 +264,35 @@ func GetAll(ctx context.Context, qf QueryAllFunc) (*OpResults, error) {
 }
 
 // BatchGet returns all entities in table for given IDs.
-func BatchGet(ctx context.Context, es []proto.Message, nf NewFunc) *OpResults {
+func BatchGet(ctx context.Context, es []proto.Message, nf NewFunc) ([]proto.Message, error) {
 	// TODO: (eshwarn)return array of Machines
-	allRes := make(OpResults, len(es))
-	checkRes := make(OpResults, 0, len(es))
+	res := make([]proto.Message, 0)
 	entities := make([]FleetEntity, 0, len(es))
-	for i, e := range es {
-		allRes[i] = &OpResult{}
+	for _, e := range es {
 		entity, err := nf(ctx, e)
 		if err != nil {
-			allRes[i].LogError(err)
-			continue
+			return nil, err
 		}
 		entities = append(entities, entity)
-		checkRes = append(checkRes, allRes[i])
 	}
 
 	if err := datastore.Get(ctx, entities); err != nil {
-		for i, e := range err.(errors.MultiError) {
+		for _, e := range err.(errors.MultiError) {
 			if e != nil {
-				checkRes[i].LogError(e)
+				logging.Debugf(ctx, "BatchGet: ", e.Error())
+				return nil, e
 			}
 		}
 	}
 
-	for i, e := range entities {
+	for _, e := range entities {
 		pm, err := e.GetProto()
 		if err != nil {
-			checkRes[i].LogError(err)
+			return nil, err
 		}
-		checkRes[i].Data = pm
+		res = append(res, pm)
 	}
-	return &allRes
+	return res, nil
 }
 
 // BatchDelete removes the entities from the datastore

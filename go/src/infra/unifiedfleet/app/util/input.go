@@ -86,6 +86,7 @@ var (
 	OSVersionFilterName         string = "osversion"
 	OSFilterName                string = "os"
 	VirtualDatacenterFilterName string = "vdc"
+	PlainName                   string = "name"
 )
 
 const separator string = "/"
