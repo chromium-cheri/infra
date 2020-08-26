@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fb26747f_496d9c5c",
+        "filename": "go/src/infra/appengine/cr-rev/backend/gitiles/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-26T02:22:58Z",
+      "side": 1,
+      "message": "There are three cases: initial list of projects and repos, repo importer and pubsub receiver. Last two will be going through some initialization steps and eventually they will start their own goroutine and get gitiles client depending on host.\n\nI don\u0027t think I can easily pass client around so I would need factory function that will accept host. But then, I also need a way to make it testable. So, I think it falls under category where we would need to pass this around in a good chunk of unrelated bits of code.",
+      "parentUuid": "c6e2de91_5aa1b12b",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "8d1b2d49164e6788af47a2705f800dac693d7209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dbd49f0e_fc471530",
         "filename": "go/src/infra/appengine/cr-rev/backend/gitiles/limiter.go",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-08-26T00:09:30Z",
       "side": 1,
       "message": "Why not make a GitilesClient struct which associates this with the client? It seems a bit odd to me to have the limiter live in context separately from the client it\u0027s (presumably?) limiting.",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "revId": "8d1b2d49164e6788af47a2705f800dac693d7209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c52246d1_b6fe2611",
+        "filename": "go/src/infra/appengine/cr-rev/backend/gitiles/limiter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-26T02:22:58Z",
+      "side": 1,
+      "message": "That\u0027s a good point. I was thinking about global rate limiter for gitiles (not per host). However, given the quota is per server, we should be able to associate that with gitiles client.\n\nI\u0027ll make necessary changes.",
+      "parentUuid": "dbd49f0e_fc471530",
       "range": {
         "startLine": 17,
         "startChar": 5,
