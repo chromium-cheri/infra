@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c3e237e_41c39401",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2020-08-26T20:11:43Z",
+      "side": 1,
+      "message": "I think the examples look good. I would ask one thing to be changed though. For a given resource, do not require the -name flag. Instead, assume any non flag arguments that are left over after flag processing are names that correspond to that resource. So, in your first example:\n\n./shivas get kvm -full -name ax101-kvm1 -name ax107-kvm1 -name ax207-kvm1\n\nwould be\n\n./shivas get kvm -full ax101-kvm1 ax107-kvm1 ax207-kvm1\n\nSo all flags would either be global/common/formatting flags (e.g. -full or -json) or they would be filters (e.g. -platform, -rack, -zone).",
+      "revId": "49bb8d9dc797c4be2390d60bee0acd323934dcd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
