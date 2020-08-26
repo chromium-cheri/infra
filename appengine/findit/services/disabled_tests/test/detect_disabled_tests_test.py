@@ -286,58 +286,96 @@ class DetectTestDisablementTest(WaterfallTestCase):
     }
     self.assertEqual(expected_local_test, local_tests)
 
-  @mock.patch.object(
-      test_tag_util, 'GetChromiumDirectoryToComponentMapping', return_value={})
-  @mock.patch.object(
-      test_tag_util, 'GetChromiumDirectoryToTeamMapping', return_value={})
-  @mock.patch.object(test_tag_util, '_GetChromiumWATCHLISTS', return_value={})
-  @mock.patch.object(
-      test_tag_util,
-      'GetTestLocation',
-      return_value=TestLocation(file_path='path/a.cc'))
-  @mock.patch.object(
-      test_tag_util, 'GetTestDirectoryFromLocation', return_value='base/')
-  @mock.patch.object(
-      test_tag_util, 'GetTestComponentFromLocation', return_value='root>a>b')
-  @mock.patch.object(
-      test_tag_util,
-      'GetTestTeamFromLocation',
-      return_value='infra-dev@chromium.org')
-  @mock.patch.object(step_util, 'GetOS', return_value='os1')
-  @mock.patch.object(
-      time_util, 'GetUTCNow', return_value=datetime(2019, 6, 29, 0, 0, 0))
+  @parameterized.expand([
+      (  #currently disabled, should get exported
+          {
+              'datastore_entity':
+                  LuciTest(
+                      key=ndb.Key('LuciTest',
+                                  'chromium@normal_step_name@test_name1'),
+                      disabled_test_variants={(
+                          'ASan:True',
+                          'MSan:True',
+                          'os:os1',
+                      )},
+                      tags=sorted({
+                          "test_location::{'line_number': None, " +
+                          "'file_path': 'base/feature/url_test.cc'}",
+                          'test_type::step',
+                          'step::step (with patch)',
+                          'test_name::test_name1',
+                          'directory::base/feature/',
+                          'component::root>a>b',
+                          'team::abc@chromium.org',
+                      }),
+                      last_updated_time=datetime.now()),
+              'expected_bqrows': [{
+                  'test_location':
+                      "{'line_number': None, " +
+                      "'file_path': 'base/feature/url_test.cc'}",
+                  'team':
+                      'abc@chromium.org',
+                  'component':
+                      'root>a>b',
+                  'step_name':
+                      'step (with patch)',
+                  'test_name':
+                      'test_name1',
+                  'directory':
+                      'base/feature/'
+              }]
+          },),
+      (  # not disabled, shouldn't get exported
+          {
+              'datastore_entity':
+                  LuciTest(
+                      key=ndb.Key('LuciTest',
+                                  'chromium@normal_step_name@test_name1'),
+                      tags=sorted({
+                          "test_location::{'line_number': None, " +
+                          "'file_path': 'base/feature/url_test.cc'}",
+                          'test_type::step',
+                          'step::step (with patch)',
+                          'test_name::test_name1',
+                          'directory::base/feature/',
+                          'component::root>a>b',
+                          'team::abc@chromium.org',
+                      }),
+                      last_updated_time=datetime.now()),
+              'expected_bqrows': []
+          },),
+      (  # disabled but old, shouldn't be exported.
+          {
+              'datastore_entity':
+                  LuciTest(
+                      key=ndb.Key('LuciTest',
+                                  'chromium@normal_step_name@test_name1'),
+                      disabled_test_variants={(
+                          'ASan:True',
+                          'MSan:True',
+                          'os:os1',
+                      )},
+                      tags=sorted({
+                          "test_location::{'line_number': None, " +
+                          "'file_path': 'base/feature/url_test.cc'}",
+                          'test_type::step',
+                          'step::step (with patch)',
+                          'test_name::test_name1',
+                          'directory::base/feature/',
+                          'component::root>a>b',
+                          'team::abc@chromium.org',
+                      }),
+                      last_updated_time=datetime(2019, 6, 28, 0, 0, 0)),
+              'expected_bqrows': []
+          },)
+  ])
   @mock.patch.object(bigquery_helper, 'ReportRowsToBigquery', return_value={})
   @mock.patch.object(bigquery_helper, '_GetBigqueryClient')
-  def testStoreDisabledTestsInBigQuery(self, mocked_get_client,
-                                       mocked_report_rows, *_):
-    query_response = self._GetEmptyDisabledTestQueryResponse()
-    self._AddRowToDisabledTestQueryResponse(
-        query_response=query_response,
-        step_name='step_name (full)',
-        test_name='test_name1',
-        builder_name='msan_asan_builder1',
-        build_id=123)
-    mocked_client = mock.Mock()
-    mocked_get_client.return_value = mocked_client
-    mocked_client.jobs().query().execute.return_value = query_response
-    mocked_client.jobs().getQueryResults().execute.return_value = query_response
-    expected_bqrow = {
-        'test_location': "{'line_number': None, 'file_path': 'path/a.cc'}",
-        'component': 'root>a>b',
-        'builder_name': 'msan_asan_builder1',
-        'test_name': 'test_name1',
-        'build_id': 123,
-        'bucket': 'bucket',
-        'project': 'project',
-        'step_name': 'step_name (full)',
-        'insert_time': '2019-06-29 00:00:00.000000',
-        'team': 'infra-dev@chromium.org',
-        'directory': 'base/',
-        'OS': 'os1'
-    }
-
+  def testStoreDisabledTestsInBigQuery(self, cases, *_):
+    cases['datastore_entity'].put()
     detect_disabled_tests.StoreDisabledTestsInBigQuery()
-    mocked_report_rows.assert_called_with([expected_bqrow], 'findit-for-me',
+    mocked_report_rows.assert_called_with(cases['expected_bqrows'],
+                                          'findit-for-me',
                                           'disabled_tests_summaries',
                                           'disabled_tests')
 
