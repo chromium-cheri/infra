@@ -22,6 +22,30 @@
       "revId": "dabc599cbb926eca183b3c2cba8e90f45259a075",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad7d74d9_67fb9287",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/asset.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-08-26T20:04:46Z",
+      "side": 0,
+      "message": "It is being used. But, as I merely changed the file name from asset.proto to chopsasset.proto and the generated files are in the same package. There is no breakage as it can still be accessed as ufspb.ChopsAsset wherever required. We will be deprecating ChopsAsset when we eventually deprecate inventory in IV2. So the filename change makes sense",
+      "parentUuid": "408e9bbd_23415741",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 19
+      },
+      "revId": "dabc599cbb926eca183b3c2cba8e90f45259a075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
