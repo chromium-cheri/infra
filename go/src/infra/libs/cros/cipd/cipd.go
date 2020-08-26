@@ -165,6 +165,26 @@ func UpdatePackage(cipdInstalledPath string, outWriter io.Writer, errWriter io.W
 	return nil
 }
 
+// UpdatePackageToProd updates a given package by its cipd path to prod tag.
+func UpdatePackageToProd(cipdInstalledPath string, outWriter io.Writer, errWriter io.Writer) error {
+	d, err := executableDir()
+	if err != nil {
+		return err
+	}
+	root, err := findCIPDRootDir(d)
+	if err != nil {
+		return err
+	}
+	cmd := exec.Command("cipd", "ensure", "-root", root, "-ensure-file", "-")
+	cmd.Stdin = strings.NewReader(fmt.Sprintf("%s${platform} prod", cipdInstalledPath))
+	cmd.Stdout = outWriter
+	cmd.Stderr = errWriter
+	if err := cmd.Run(); err != nil {
+		return err
+	}
+	return nil
+}
+
 func findCIPDRootDir(dir string) (string, error) {
 	a, err := filepath.Abs(dir)
 	if err != nil {
