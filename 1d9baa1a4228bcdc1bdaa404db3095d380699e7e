@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1ee00a6_b8c8e8de",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-27T06:50:47Z",
+      "side": 1,
+      "message": "where does it install them from? The internet? If so, this is not LGTM as this step runs on *important* bots.\nping me in IM if you want to know more",
+      "revId": "1d9baa1a4228bcdc1bdaa404db3095d380699e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
