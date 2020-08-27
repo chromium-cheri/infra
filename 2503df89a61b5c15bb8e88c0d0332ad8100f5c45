@@ -16,6 +16,57 @@
       "revId": "2503df89a61b5c15bb8e88c0d0332ad8100f5c45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8eb7a09f_a5b72f7a",
+        "filename": "appengine/monorail/appengine_config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-08-27T19:58:18Z",
+      "side": 1,
+      "message": "nit: already included this line above (sorry, I changed this since you wrote this CL)",
+      "revId": "2503df89a61b5c15bb8e88c0d0332ad8100f5c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dacfb452_77f73027",
+        "filename": "appengine/monorail/appengine_config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-08-27T19:58:18Z",
+      "side": 1,
+      "message": "Since the recipe change is taking longer than expected, I don\u0027t want to block this CL on it. If you commit an __init__.py to lib/, that should resolve the error here.",
+      "revId": "2503df89a61b5c15bb8e88c0d0332ad8100f5c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d2e96af_6bb85cfb",
+        "filename": "appengine/monorail/requirements.dev.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-08-27T19:58:18Z",
+      "side": 1,
+      "message": "One of the security requirements is to include sha256 hashes for the deps. You can find them on the #files page on PyPI (example: https://pypi.org/project/grpcio/1.31.0/#files)\n\nYou can specify multiple hashes, and for the binary dependencies, we\u0027ll have to provide one for each platform. We\u0027re targeting:\n* Python: cp27m, cp27mu (CPython 2.7)\n* OS: macosx_10_* and manylinux*\n* Architecture: x86_64\n\n```\ngrpcio\u003d\u003d1.31.0 --hash\u003dsha256:e8c3264b0fd728aadf3f0324471843f65bd3b38872bdab2a477e31ffb685dd5b\n               --hash\u003dsha256:58d7121f48cb94535a4cedcce32921d0d0a78563c7372a143dedeec196d1c637\n               --hash\u003dsha256:92e54ab65e782f227e751c7555918afaba8d1229601687e89b80c2b65d2f6642\n```",
+      "revId": "2503df89a61b5c15bb8e88c0d0332ad8100f5c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
