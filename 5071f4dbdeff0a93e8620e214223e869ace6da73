@@ -52,6 +52,24 @@
       "revId": "5071f4dbdeff0a93e8620e214223e869ace6da73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c7d689b_55327439",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-08-27T17:34:53Z",
+      "side": 1,
+      "message": "For more context on this change: mysqlclient is a Python 3-compatible fork of MySQLdb, so we\u0027re switching over as part of migrating to Python 3. mysqlclient 1.4.6 (the last py2-compatible version) is a little easier to install than MySQLdb, so I\u0027m removing some of the instructions here. And mysqlclient 2.0.1 (py3) seems to have fixed most of the remaining build issues, so it\u0027ll be way easier in our grand py3 future.",
+      "parentUuid": "ac64164c_52e10cfe",
+      "revId": "5071f4dbdeff0a93e8620e214223e869ace6da73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
