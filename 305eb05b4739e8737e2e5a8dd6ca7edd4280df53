@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b41cd352_8453e1c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-27T17:17:09Z",
+      "side": 1,
+      "message": "Actually I want to know the use case of BigQuery. I suspect that it should be sufficient to track disabled tests, not occurrences. If my suspicion is correct, then probably we should change the schema of the bq table.\n\n+Veenita",
+      "parentUuid": "999848eb_64273575",
+      "revId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "39cb79fe_7e2d0002",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 4
