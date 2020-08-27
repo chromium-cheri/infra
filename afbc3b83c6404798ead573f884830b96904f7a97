@@ -16,6 +16,41 @@
       "revId": "afbc3b83c6404798ead573f884830b96904f7a97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d18b2f2e_c5b9c75b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-08-27T22:04:08Z",
+      "side": 1,
+      "message": "Thanks :-)\n\nI sometimes forget who\u0027s allowed to review where, I assume you don\u0027t have the CR+1 button for this repo :-/",
+      "parentUuid": "f64f915e_76141f06",
+      "revId": "afbc3b83c6404798ead573f884830b96904f7a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4c777ff_7830f3d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-08-27T22:04:08Z",
+      "side": 1,
+      "message": "Now deployed (low risk minor change)\n\nAsking Marc-Antoine to review again, sorry for the trouble",
+      "revId": "afbc3b83c6404798ead573f884830b96904f7a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
