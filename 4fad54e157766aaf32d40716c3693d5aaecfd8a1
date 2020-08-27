@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f57cf68d_e5abffdb",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-08-27T22:40:15Z",
+      "side": 1,
+      "message": "this line broke tryjobs, e.g.: https://ci.chromium.org/p/infra/builders/try/infra-try-xenial-64/b8870774083800679920\n\nI\u0027ll rollback this CL for now to fix tryjobs.",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 64
+      },
+      "revId": "4fad54e157766aaf32d40716c3693d5aaecfd8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
