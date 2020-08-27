@@ -34,6 +34,24 @@
       "revId": "1d9baa1a4228bcdc1bdaa404db3095d380699e7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7e8003e_0f1be7a5",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-08-27T21:09:12Z",
+      "side": 1,
+      "message": "Pinged over chat. If the concern is about reliability, pip maintains a local wheel cache, so it would mostly go to the Internet for package changes.\n\nGood call on `--require-hashes`. I omitted it because it\u0027s implied by the presence of hashes in requirements.txt, but it\u0027s better to be explicit.",
+      "parentUuid": "eecfc11a_d13eda38",
+      "revId": "1d9baa1a4228bcdc1bdaa404db3095d380699e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
