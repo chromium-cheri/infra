@@ -94,6 +94,30 @@
       "revId": "2ecb360ce25829ccbd6f0d37a63fa0b38c606911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2c9801ec_e1a8d937",
+        "filename": "3pp/cpython/mac_patches/0003-count-fds.patch",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2020-08-27T13:28:41Z",
+      "side": 1,
+      "message": "\u003e note that os.listdir does a stat(2) for every file it finds in the directory. If\n\u003e there are a lot of file descriptors, this could be quite slow.\n\nI think that this is a little backwards. os.listdir is just opendir/readdir/closedir, returning a list. The problem with os.listdir is that if you do want any file attributes other than the name, you have to stat them individually.\n\nos.scandir returns an iterator over filenames in a directory along with their attributes, and is, in theory, a performance improvement when file attributes are needed. In practice, it’s still just opendir/readdir/closedir on POSIX, and since readdir returns dirents and dirents only carry the name, inode number, and file type, it still devolves to a stat call for any other attribute fetch, including uid, gid, mode, and times. os.scandir can usually do better on Windows, where FindFirstFile/FindNextFile are used and they return a handful of attributes. On macOS, os.scandir could use getattrlistbulk, which conceptually merges readdir and stat, and uses a user-sized buffer to reduce the number of calls into the kernel, but it doesn’t.\n\nWe don’t need any file attributes here (not even the scant few that os.scandir gives for “free” on POSIX), we just need a count, so os.listdir may be better even if this were Python 3 and os.scandir was available. (But os.scandir returning an iterator rather than a list sure is nice.)",
+      "parentUuid": "9a238b5d_d6c2a189",
+      "range": {
+        "startLine": 27,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "2ecb360ce25829ccbd6f0d37a63fa0b38c606911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
