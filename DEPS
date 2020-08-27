@@ -29,7 +29,11 @@ deps = {
 
   "infra/go/src/go.chromium.org/luci":
      "{chromium_git}/infra/luci/luci-go@" +
+<<<<<<< HEAD
      "eb6b36a6d9f8528096bfcd33c4ef38fbd686e8ed",
+=======
+     "1c4052f517f9ffd7b3c743a74b6349d6f878d744",
+>>>>>>> be718a19e4... result_flow: removed the code parsing msg body to extract parent UID
 
   "infra/go/src/go.chromium.org/chromiumos/config":
      "{chromium_git}/chromiumos/config@" +
