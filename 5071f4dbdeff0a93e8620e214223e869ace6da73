@@ -34,6 +34,24 @@
       "revId": "5071f4dbdeff0a93e8620e214223e869ace6da73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac64164c_52e10cfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-08-27T17:32:27Z",
+      "side": 1,
+      "message": "We\u0027ve gone ahead and updated that Issue to no longer be restricted. If there are other Issues you\u0027d like to request access to, please go through the Monorail Issue entry page.",
+      "parentUuid": "f40017d3_0074f7a8",
+      "revId": "5071f4dbdeff0a93e8620e214223e869ace6da73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
