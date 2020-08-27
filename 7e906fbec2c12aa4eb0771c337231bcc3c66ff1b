@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71cf0e4b_3631b9b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-27T21:50:53Z",
+      "side": 1,
+      "message": "lgtm to unblock, but I think it\u0027s time to split up these recipes for python+go; I think it\u0027ll be faster and a better development experience all-around.\n\nNot sure who should do this or when though 😜.",
+      "revId": "7e906fbec2c12aa4eb0771c337231bcc3c66ff1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
