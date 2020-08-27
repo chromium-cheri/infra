@@ -15,8 +15,7 @@ _NOT_EVALUATED, _CHILDREN_PENDING, _EVALUATION_DONE = (0, 1, 2)
 
 
 class TaskVertex(
-    collections.namedtuple('TaskVertex',
-                           ('id', 'vertex_type', 'state', 'payload'))):
+    collections.namedtuple('TaskVertex', ('id', 'vertex_type', 'payload'))):
   __slots__ = ()
 
 
@@ -153,7 +152,7 @@ def evaluate_graph(event, evaluator, load_graph):
         # cannot modify the graph we're working with directly.
         result_actions = evaluator(
             NormalizedTask(
-                copy.copy(task.id), copy.copy(task.vertex_type),
+                copy.copy(task.id), copy.copy(task.task_type),
                 copy.deepcopy(task.payload), copy.copy(task.state),
                 copy.deepcopy(deps)), event, context)
         if result_actions:

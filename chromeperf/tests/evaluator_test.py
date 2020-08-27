@@ -13,7 +13,7 @@ from chromeperf.engine import evaluator
 FakeEvent = collections.namedtuple('Event', ('type', 'status', 'payload'))
 
 
-class TestEvaluator:
+class TestEvaluator(unittest.TestCase):
 
   def test_simple_case(self):
     task_graph = evaluator.TaskGraph(

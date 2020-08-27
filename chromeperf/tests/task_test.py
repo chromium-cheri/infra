@@ -1,0 +1,342 @@
+# Copyright 2019 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+from __future__ import print_function
+from __future__ import division
+from __future__ import absolute_import
+
+import collections
+import functools
+import logging
+import os
+import unittest
+import urllib
+
+from google.cloud import datastore
+
+from chromeperf.engine import evaluator as evaluator_module
+from chromeperf.pinpoint.models import task as task_module
+
+FakeEvent = collections.namedtuple('Event', ('type', 'status', 'payload'))
+
+MockJob = collections.namedtuple('MockJob', ('key'))
+
+
+def TaskStatusGetter(task_status, task, event, _):
+  if event.type == 'test':
+    task_status[task.id] = task.status
+  return None
+
+
+def UpdateTask(job, task_id, new_state, _):
+  logging.debug('Updating task "%s" to "%s"', task_id, new_state)
+  task_module.UpdateTask(job, task_id, new_state=new_state)
+
+
+class PopulateTests(unittest.TestCase):
+
+  def setUp(self):
+    # Cleanup datastore before every test run
+    urllib.request.urlopen(
+        urllib.request.Request(
+            f'http://{os.getenv("DATASTORE_EMULATOR_HOST")}/reset',
+            method="POST"))
+    self.maxDiff = None
+
+  def testPopulateAndEvaluateAdderGraph(self):
+    client = datastore.Client()
+    job = MockJob(client.key('Job', 'key'))
+    task_graph = evaluator_module.TaskGraph(
+        vertices=[
+            evaluator_module.TaskVertex(
+                id='input0', vertex_type='constant', payload={'value': 0}),
+            evaluator_module.TaskVertex(
+                id='input1', vertex_type='constant', payload={'value': 1}),
+            evaluator_module.TaskVertex(
+                id='plus', vertex_type='operator+', payload={}),
+        ],
+        edges=[
+            evaluator_module.Dependency(from_='plus', to='input0'),
+            evaluator_module.Dependency(from_='plus', to='input1'),
+        ],
+    )
+    task_module.PopulateTaskGraph(client, job, task_graph)
+
+    def AdderEvaluator(task, _, accumulator):
+      if task.task_type == 'constant':
+        accumulator[task.id] = task.payload.get('value', 0)
+      elif task.task_type == 'operator+':
+        inputs = [accumulator.get(dep) for dep in task.dependencies]
+        accumulator[task.id] = functools.reduce(lambda a, v: a + v, inputs)
+
+    accumulator = evaluator_module.evaluate_graph(
+        {},
+        AdderEvaluator,
+        task_module.TaskGraphLoader(client, job),
+    )
+    self.assertEqual(1, accumulator.get('plus'))
+
+  def testPouplateAndEvaluateGrowingGraph(self):
+    client = datastore.Client()
+    job = MockJob(client.key('Job', 'key'))
+    task_module.PopulateTaskGraph(
+        client,
+        job,
+        evaluator_module.TaskGraph(
+            vertices=[
+                evaluator_module.TaskVertex(
+                    id='rev_0',
+                    vertex_type='revision',
+                    payload={
+                        'revision': '0',
+                        'position': 0
+                    }),
+                evaluator_module.TaskVertex(
+                    id='rev_100',
+                    vertex_type='revision',
+                    payload={
+                        'revision': '100',
+                        'position': 100
+                    }),
+                evaluator_module.TaskVertex(
+                    id='bisection', vertex_type='bisection', payload={}),
+            ],
+            edges=[
+                evaluator_module.Dependency(from_='bisection', to='rev_0'),
+                evaluator_module.Dependency(from_='bisection', to='rev_100'),
+            ],
+        ),
+    )
+
+  def testPopulateEvaluateCallCounts(self):
+    client = datastore.Client()
+    job = MockJob(client.key('Job', 'key'))
+    task_module.PopulateTaskGraph(
+        client,
+        job,
+        evaluator_module.TaskGraph(
+            vertices=[
+                evaluator_module.TaskVertex(
+                    id='leaf_0', vertex_type='node', payload={}),
+                evaluator_module.TaskVertex(
+                    id='leaf_1', vertex_type='node', payload={}),
+                evaluator_module.TaskVertex(
+                    id='parent', vertex_type='node', payload={}),
+            ],
+            edges=[
+                evaluator_module.Dependency(from_='parent', to='leaf_0'),
+                evaluator_module.Dependency(from_='parent', to='leaf_1'),
+            ],
+        ),
+    )
+    calls = {}
+
+    def CallCountEvaluator(task, event, accumulator):
+      logging.debug('Evaluate(%s, %s, %s) called.', task.id, event, accumulator)
+      calls[task.id] = calls.get(task.id, 0) + 1
+      return None
+
+    evaluator_module.evaluate_graph(
+        'test',
+        CallCountEvaluator,
+        task_module.TaskGraphLoader(client, job),
+    )
+    self.assertDictEqual({
+        'leaf_0': 1,
+        'leaf_1': 1,
+        'parent': 1,
+    }, calls)
+
+  def testPopulateEmptyGraph(self):
+    client = datastore.Client()
+    job = MockJob(client.key('Job', 'key'))
+    task_graph = evaluator_module.TaskGraph(vertices=[], edges=[])
+    task_module.PopulateTaskGraph(client, job, task_graph)
+    evaluator = unittest.mock.MagicMock()
+    evaluator.assert_not_called()
+    with self.assertRaises(evaluator_module.MalformedGraphError):
+      evaluator_module.evaluate_graph(
+          'test',
+          evaluator,
+          task_module.TaskGraphLoader(client, job),
+      )
+
+  def testPopulateCycles(self):
+    client = datastore.Client()
+    job = MockJob(client.key('Job', 'key'))
+    task_graph = evaluator_module.TaskGraph(
+        vertices=[
+            evaluator_module.TaskVertex(
+                id='node_0', vertex_type='process', payload={}),
+            evaluator_module.TaskVertex(
+                id='node_1', vertex_type='process', payload={})
+        ],
+        edges=[
+            evaluator_module.Dependency(from_='node_0', to='node_1'),
+            evaluator_module.Dependency(from_='node_1', to='node_0')
+        ])
+    task_module.PopulateTaskGraph(client, job, task_graph)
+
+    evaluator = unittest.mock.MagicMock()
+    evaluator.assert_not_called()
+    with self.assertRaises(evaluator_module.MalformedGraphError):
+      evaluator_module.evaluate_graph(
+          'test',
+          evaluator,
+          task_module.TaskGraphLoader(client, job),
+      )
+
+  def testPopulateIslands(self):
+    self.skipTest('Not implemented yet')
+
+
+def TransitionEvaluator(job, task, event, accumulator):
+  accumulator[task.id] = task.status
+  if task.id != event.get('target'):
+    if task.dependencies and any(
+        accumulator.get(dep) == 'ongoing'
+        for dep in task.dependencies) and task.status != 'ongoing':
+      return [functools.partial(UpdateTask, job, task.id, 'ongoing')]
+    if len(task.dependencies) and all(
+        accumulator.get(dep) == 'completed'
+        for dep in task.dependencies) and task.status != 'completed':
+      return [functools.partial(UpdateTask, job, task.id, 'completed')]
+    return None
+
+  if task.status == event.get('current_state'):
+    return [functools.partial(UpdateTask, job, task.id, event.get('new_state'))]
+
+
+class EvaluateTest(unittest.TestCase):
+
+  def setUp(self):
+    super(EvaluateTest, self).setUp()
+    self.maxDiff = None
+    self.job = MockJob(client.key('Job', 'key'))
+    task_module.PopulateTaskGraph(
+        self.job,
+        evaluator_module.TaskGraph(
+            vertices=[
+                evaluator_module.TaskVertex(
+                    id='task_0', vertex_type='task', payload={}),
+                evaluator_module.TaskVertex(
+                    id='task_1', vertex_type='task', payload={}),
+                evaluator_module.TaskVertex(
+                    id='task_2', vertex_type='task', payload={}),
+            ],
+            edges=[
+                evaluator_module.Dependency(from_='task_2', to='task_0'),
+                evaluator_module.Dependency(from_='task_2', to='task_1'),
+            ]))
+
+  def testEvaluateStateTransitionProgressions(self):
+    self.assertDictEqual(
+        {
+            'task_0': 'ongoing',
+            'task_1': 'pending',
+            'task_2': 'ongoing'
+        },
+        task_module.Evaluate(self.job, {
+            'target': 'task_0',
+            'current_state': 'pending',
+            'new_state': 'ongoing'
+        }, functools.partial(TransitionEvaluator, self.job)))
+    self.assertDictEqual(
+        {
+            'task_0': 'ongoing',
+            'task_1': 'ongoing',
+            'task_2': 'ongoing'
+        },
+        task_module.Evaluate(self.job, {
+            'target': 'task_1',
+            'current_state': 'pending',
+            'new_state': 'ongoing'
+        }, functools.partial(TransitionEvaluator, self.job)))
+    self.assertDictEqual(
+        {
+            'task_0': 'completed',
+            'task_1': 'ongoing',
+            'task_2': 'ongoing'
+        },
+        task_module.Evaluate(
+            self.job, {
+                'target': 'task_0',
+                'current_state': 'ongoing',
+                'new_state': 'completed'
+            }, functools.partial(TransitionEvaluator, self.job)))
+    self.assertDictEqual(
+        {
+            'task_0': 'completed',
+            'task_1': 'completed',
+            'task_2': 'completed'
+        },
+        task_module.Evaluate(
+            self.job, {
+                'target': 'task_1',
+                'current_state': 'ongoing',
+                'new_state': 'completed'
+            }, functools.partial(TransitionEvaluator, self.job)))
+
+  def testEvaluateInvalidTransition(self):
+    with self.assertRaises(task_module.InvalidTransition):
+      self.assertDictEqual(
+          {
+              'task_0': 'failed',
+              'task_1': 'pending',
+              'task_2': 'pending',
+          },
+          task_module.Evaluate(self.job, {
+              'target': 'task_0',
+              'current_state': 'pending',
+              'new_state': 'failed'
+          }, functools.partial(TransitionEvaluator, self.job)))
+      task_module.Evaluate(self.job, {
+          'target': 'task_0',
+          'current_state': 'failed',
+          'new_state': 'ongoing'
+      }, functools.partial(TransitionEvaluator, self.job))
+
+  def testEvaluateInvalidAmendment_ExistingTask(self):
+    with self.assertRaises(task_module.InvalidAmendment):
+
+      def AddExistingTaskEvaluator(task, event, _):
+        if event.get('target') == task.id:
+
+          def GraphExtender(_):
+            task_module.ExtendTaskGraph(
+                self.job,
+                vertices=[
+                    evaluator_module.TaskVertex(
+                        id=task.id, vertex_type='duplicate', payload={})
+                ],
+                dependencies=[
+                    evaluator_module.Dependency(from_='task_2', to=task.id)
+                ])
+
+          return [GraphExtender]
+
+      task_module.Evaluate(self.job, {'target': 'task_0'},
+                           AddExistingTaskEvaluator)
+
+  def testEvaluateInvalidAmendment_BrokenDependency(self):
+    with self.assertRaises(task_module.InvalidAmendment):
+
+      def AddExistingTaskEvaluator(task, event, _):
+        if event.get('target') == task.id:
+
+          def GraphExtender(_):
+            task_module.ExtendTaskGraph(
+                self.job,
+                vertices=[],
+                dependencies=[
+                    evaluator_module.Dependency(from_='unknown', to=task.id)
+                ])
+
+          return [GraphExtender]
+
+      task_module.Evaluate(self.job, {'target': 'task_0'},
+                           AddExistingTaskEvaluator)
+
+  def testEvaluateConverges(self):
+    self.skipTest('Not implemented yet')
