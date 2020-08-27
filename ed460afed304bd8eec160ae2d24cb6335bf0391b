@@ -16,6 +16,46 @@
       "revId": "ed460afed304bd8eec160ae2d24cb6335bf0391b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "001efa3e_f88aedcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-27T23:18:24Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "ed460afed304bd8eec160ae2d24cb6335bf0391b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7cb8dc5_db833c03",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-27T23:18:24Z",
+      "side": 1,
+      "message": "exactly what I was going to suggest 👍",
+      "range": {
+        "startLine": 233,
+        "startChar": 52,
+        "endLine": 233,
+        "endChar": 68
+      },
+      "revId": "ed460afed304bd8eec160ae2d24cb6335bf0391b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
