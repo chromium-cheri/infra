@@ -892,8 +892,11 @@ class FindItApi(remote.Service):
 
     properties = json_format.MessageToDict(build.output.properties)
     build_number = build.number
-    master_name = properties.get('target_mastername',
-                                 properties.get('mastername'))
+    # TODO Stop checking the mastername properties
+    master_name = (
+        properties.get('target_builder_group') or
+        properties.get('target_mastername') or
+        properties.get('builder_group') or properties.get('mastername'))
     if not build_number or not master_name:
       logging.error('Missing master_name or build_number for build %d',
                     build.id)
