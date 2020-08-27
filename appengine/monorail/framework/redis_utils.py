@@ -10,8 +10,6 @@ import redis
 import settings
 from protorpc import protobuf
 
-connection_pool = None
-
 def CreateRedisClient():
   # type: () -> redis.Redis
   """Creates a Redis object which implements Redis protocol and connection.
@@ -20,14 +18,11 @@ def CreateRedisClient():
     redis.Redis object initialized with a connection pool.
     None on failure.
   """
-  global connection_pool
-  if not connection_pool:
-    connection_pool = redis.BlockingConnectionPool(
-        host=settings.redis_host,
-        port=settings.redis_port,
-        max_connections=1,
-        timeout=2)
-  return redis.Redis(connection_pool=connection_pool)
+  client = redis.Redis(
+      host=settings.redis_host,
+      port=settings.redis_port
+  )
+  return client
 
 
 def FormatRedisKey(key, prefix=None):
