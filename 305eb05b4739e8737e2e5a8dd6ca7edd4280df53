@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "999848eb_64273575",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-08-27T16:42:21Z",
+      "side": 1,
+      "message": "Hmm..I think you are right.\n\nDoes this mean that it is wrong to export data as-is from Datastore to Bigquery? If so, I think it is fruitless to separate out Datastore and Bigquery job as same query is input to both (appengine/findit/services/disabled_tests/disabled_tests.sql), just processed different way",
+      "parentUuid": "062f343e_b440091b",
+      "revId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "39cb79fe_7e2d0002",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 4
