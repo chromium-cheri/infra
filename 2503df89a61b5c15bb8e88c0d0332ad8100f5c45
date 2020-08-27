@@ -67,6 +67,24 @@
       "revId": "2503df89a61b5c15bb8e88c0d0332ad8100f5c45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4214b8d2_738fac31",
+        "filename": "appengine/monorail/requirements.dev.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-08-27T21:36:13Z",
+      "side": 1,
+      "message": "Oh, sorry, one more thing: the resolution in https://crbug.com/1117193#c5 was that we\u0027ll only use releases that are at least 3 weeks old. Could you verify that these packages are aged enough? 🍷 And would you mind also adding comments to the 3 requirements files that remind us to check?",
+      "parentUuid": "1d2e96af_6bb85cfb",
+      "revId": "2503df89a61b5c15bb8e88c0d0332ad8100f5c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
