@@ -16,6 +16,91 @@
       "revId": "cad70df789aa6e8db9a43e19029e12e0e3dc66cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e900634_e67e6116",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-27T19:52:51Z",
+      "side": 1,
+      "message": "Keep this comment with the pool type",
+      "revId": "cad70df789aa6e8db9a43e19029e12e0e3dc66cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "490827a2_a3d3350a",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-27T19:52:51Z",
+      "side": 1,
+      "message": "This comment needs updating for the new behavior.",
+      "revId": "cad70df789aa6e8db9a43e19029e12e0e3dc66cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9ca3f13_cedade71",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-27T19:52:51Z",
+      "side": 1,
+      "message": "If you\u0027re looping over this, it\u0027s much clearer to shift n down (start with len() - 1, n \u003e\u003d 0).\n\nThe original code probably would have also benefited from doing that but since it\u0027s wasn\u0027t a loop there\u0027s fewer edge cases to verify mentally.",
+      "revId": "cad70df789aa6e8db9a43e19029e12e0e3dc66cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3af8d7b3_bdeca698",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-27T19:52:51Z",
+      "side": 1,
+      "message": "You should set knownGood explicitly to some value (likely false) and document it clearly.",
+      "revId": "cad70df789aa6e8db9a43e19029e12e0e3dc66cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e794b10b_66915f28",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-27T19:52:51Z",
+      "side": 1,
+      "message": "You should add a comment documenting how this behaves.",
+      "revId": "cad70df789aa6e8db9a43e19029e12e0e3dc66cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
