@@ -16,6 +16,24 @@
       "revId": "61caac7b2b1554c0acf356d6a3aa8c39b8ee948f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfe9a858_390fd1cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-08-27T21:40:42Z",
+      "side": 1,
+      "message": "`all_users \u003d issue.cc_ids`\ndoes not create a new list, it just makes all_users point to issue.cc_ids\nso anything we add in all_users also gets added to issue.cc_ids",
+      "parentUuid": "3f47dbea_4c7f4965",
+      "revId": "61caac7b2b1554c0acf356d6a3aa8c39b8ee948f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
