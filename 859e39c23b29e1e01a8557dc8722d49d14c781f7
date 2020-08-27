@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "167b6370_b78dd32f",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10e973ec_245ab936",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b086fb2_864ca88d",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 13
@@ -33,6 +51,24 @@
       "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2243e41b_00c7b631",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "😂 👍",
+      "parentUuid": "3b086fb2_864ca88d",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "bc5a833f_38ff013a",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5525e73_b2ef30f6",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 5
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0126602c_154c1f39",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 13
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "ae2aa5ca_21af6988",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "Opened CL to for sshClientPool",
+      "parentUuid": "0126602c_154c1f39",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2b1212e_6cffc895",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 13
@@ -90,6 +168,24 @@
       "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d57de649_195ed12b",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "sshClientPool CL addresses this",
+      "parentUuid": "c2b1212e_6cffc895",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "92b3a492_455c26bc",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "comment added",
+      "parentUuid": "31c5699f_83d5011c",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 35
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e754cd6_8df03c53",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 13
@@ -133,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "4ab772c8_768c8dfc",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "comments added",
+      "parentUuid": "5e754cd6_8df03c53",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d12aacb_6364c5f7",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 13
@@ -144,6 +282,24 @@
       "writtenOn": "2020-08-26T23:19:50Z",
       "side": 1,
       "message": "All of this logic seems very complicated with the multiple string manipulations for what it\u0027s doing (splitting up the rootfs path into prefix and partition number).\n\nSuggestion #1: Use a regexp on rootdev -s to get the current partition number and prefix.  Also saves multiple SSH commands.  Amin to comment on how safe this is (there are only a handful of formats that Linux uses, unsure how many we would need to support for Chrome OS)\n\nSuggestion #2 (fallback): Make a helper function that returns the partition number and prefix.",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "426cfa22_6866033a",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "Sticking with the ssh connections for getting curRoot and rootDisk seems to be light.\nReduced the sessions from 3 -\u003e 2.\n\nConverted to use regexp matching for getting partitionNum.",
+      "parentUuid": "3d12aacb_6364c5f7",
       "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -173,6 +329,30 @@
     },
     {
       "key": {
+        "uuid": "d43edbb8_06927638",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "renamed",
+      "parentUuid": "cfeb7ef2_95d54c06",
+      "range": {
+        "startLine": 199,
+        "startChar": 5,
+        "endLine": 199,
+        "endChar": 20
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8067122_e56039ce",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 13
@@ -193,6 +373,30 @@
       "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd26f3ba_84f21e81",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "renamed",
+      "parentUuid": "e8067122_e56039ce",
+      "range": {
+        "startLine": 219,
+        "startChar": 5,
+        "endLine": 219,
+        "endChar": 16
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -219,6 +423,30 @@
     },
     {
       "key": {
+        "uuid": "49860ff7_9eb151de",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "renamed",
+      "parentUuid": "8f4ae5ca_d35d57a3",
+      "range": {
+        "startLine": 253,
+        "startChar": 5,
+        "endLine": 253,
+        "endChar": 18
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "721d8bec_f4527dd0",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 13
@@ -233,6 +461,24 @@
       "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "760e906a_badd7606",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "grouped together, thanks for pointing this out\ngood find",
+      "parentUuid": "721d8bec_f4527dd0",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -259,6 +505,30 @@
     },
     {
       "key": {
+        "uuid": "de76540b_73429ddc",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "Brought the other ones still relevant, Done!",
+      "parentUuid": "254a442a_78a7c254",
+      "range": {
+        "startLine": 264,
+        "startChar": 23,
+        "endLine": 264,
+        "endChar": 42
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "018ac495_3862773b",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 13
@@ -282,6 +552,30 @@
     },
     {
       "key": {
+        "uuid": "85d8da59_a4d27543",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "removed the suffix",
+      "parentUuid": "018ac495_3862773b",
+      "range": {
+        "startLine": 268,
+        "startChar": 19,
+        "endLine": 268,
+        "endChar": 24
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bd400ca_2bb7f2a7",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 13
@@ -296,6 +590,24 @@
       "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "258c19fe_03652f8d",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bd400ca_2bb7f2a7",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -322,6 +634,30 @@
     },
     {
       "key": {
+        "uuid": "48bc3b30_a1738a5a",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "renamed",
+      "parentUuid": "c6a58dea_08adc081",
+      "range": {
+        "startLine": 283,
+        "startChar": 5,
+        "endLine": 283,
+        "endChar": 21
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5a959fb_b142b796",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 13
@@ -333,6 +669,30 @@
       "writtenOn": "2020-08-26T23:19:50Z",
       "side": 1,
       "message": "Use context.TODO()",
+      "range": {
+        "startLine": 299,
+        "startChar": 44,
+        "endLine": 299,
+        "endChar": 54
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aa9a9fb_6d48742c",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "Why not use Background()?\nThere is the current handling of cancelling and timeout checked for timeout",
+      "parentUuid": "e5a959fb_b142b796",
       "range": {
         "startLine": 299,
         "startChar": 44,
@@ -362,6 +722,24 @@
     },
     {
       "key": {
+        "uuid": "6162ae8b_a0cc4f3a",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "Added more info, good find",
+      "parentUuid": "256421e4_fdb1948a",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7882491_22b86ad3",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 13
@@ -376,6 +754,24 @@
       "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61214c3c_15d3b4d8",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "SSH CL addresses this.\nThe sessions checks should still be made, as Dial might not be successful.\nClosing",
+      "parentUuid": "f7882491_22b86ad3",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -419,6 +815,48 @@
     },
     {
       "key": {
+        "uuid": "26fd0506_27636422",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "It should be clear with the current structure now.",
+      "parentUuid": "b9d6deac_ce96d0f3",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "922f5d6b_1936fc9a",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "Since I handle the context timeout and creating a new SSH client, I\u0027ll keep this here for now.\nI\u0027ll create a TODO to move this into a function later.",
+      "parentUuid": "dfa9a09b_f7911fe2",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 4
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "decae863_3d8c7359",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 13
@@ -439,6 +877,30 @@
       "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce76b177_07247de8",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "Good idea, done",
+      "parentUuid": "decae863_3d8c7359",
+      "range": {
+        "startLine": 371,
+        "startChar": 1,
+        "endLine": 379,
+        "endChar": 0
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -482,6 +944,48 @@
     },
     {
       "key": {
+        "uuid": "8a21b5df_cc07ba14",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "Will break into even more functions.",
+      "parentUuid": "ebc43cef_95278dd3",
+      "range": {
+        "startLine": 391,
+        "startChar": 4,
+        "endLine": 391,
+        "endChar": 28
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "033f04dd_847555d2",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8799bdb2_20fcebe4",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b1a3fc4_f3a88811",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 13
@@ -499,6 +1003,24 @@
     },
     {
       "key": {
+        "uuid": "cd9bfe13_a2fbbc7e",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b1a3fc4_f3a88811",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "523b2152_e571a209",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 13
@@ -513,6 +1035,24 @@
       "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c8821c5_698ce7bd",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "Good fine, fixed.",
+      "parentUuid": "523b2152_e571a209",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -553,6 +1093,48 @@
       "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bbcab92_06044827",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "It\u0027s at least 300 seconds, I\u0027ve added a comment for now.\nWill improve when needed.",
+      "parentUuid": "5c829057_5e442f5c",
+      "range": {
+        "startLine": 431,
+        "startChar": 18,
+        "endLine": 431,
+        "endChar": 21
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce5ce984_01a0cae5",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T04:51:52Z",
+      "side": 1,
+      "message": "This code is used in waiting for the device to come up.\nAck",
+      "parentUuid": "6f853199_8f6f7545",
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
