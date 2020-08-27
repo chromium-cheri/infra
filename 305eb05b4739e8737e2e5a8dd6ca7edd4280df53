@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "70bb15af_1254de25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-27T21:00:02Z",
+      "side": 1,
+      "message": "The use case you described is around *disabled tests*, not *disabled test occurrences*, isn\u0027t it?",
+      "parentUuid": "bfd0c25d_8024ada4",
+      "revId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "39cb79fe_7e2d0002",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 4
