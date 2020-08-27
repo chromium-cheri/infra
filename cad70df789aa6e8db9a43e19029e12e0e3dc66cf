@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "f977e78e_6a2222f5",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T20:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e900634_e67e6116",
+      "revId": "cad70df789aa6e8db9a43e19029e12e0e3dc66cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "490827a2_a3d3350a",
         "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
         "patchSetId": 1
@@ -50,6 +68,24 @@
       "revId": "cad70df789aa6e8db9a43e19029e12e0e3dc66cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28e7623f_bc07ac5c",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T20:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "490827a2_a3d3350a",
+      "revId": "cad70df789aa6e8db9a43e19029e12e0e3dc66cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "ae2c85e5_7b0039c6",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T20:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6be3284_c7efb047",
+      "revId": "cad70df789aa6e8db9a43e19029e12e0e3dc66cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9ca3f13_cedade71",
         "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
         "patchSetId": 1
@@ -84,6 +138,24 @@
       "revId": "cad70df789aa6e8db9a43e19029e12e0e3dc66cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98090896_06780225",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T20:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9ca3f13_cedade71",
+      "revId": "cad70df789aa6e8db9a43e19029e12e0e3dc66cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "d59a8f96_72d2bbaf",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T20:14:32Z",
+      "side": 1,
+      "message": "Default is false, but left a comment so users explicitly set the knownGood before Putting back into ssh Pool.",
+      "parentUuid": "3af8d7b3_bdeca698",
+      "revId": "cad70df789aa6e8db9a43e19029e12e0e3dc66cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e794b10b_66915f28",
         "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
         "patchSetId": 1
@@ -118,6 +208,24 @@
       "revId": "cad70df789aa6e8db9a43e19029e12e0e3dc66cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91c6ac27_5b02acd0",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-27T20:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e794b10b_66915f28",
+      "revId": "cad70df789aa6e8db9a43e19029e12e0e3dc66cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
