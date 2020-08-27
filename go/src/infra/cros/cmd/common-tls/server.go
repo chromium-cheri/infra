@@ -6,11 +6,12 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"net"
-	"strings"
 	"sync"
 
+	"github.com/pkg/sftp"
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 	"go.chromium.org/chromiumos/config/go/api/test/tls/dependencies/longrunning"
 	"golang.org/x/crypto/ssh"
@@ -47,8 +48,11 @@ func (s *server) Serve(l net.Listener) error {
 }
 
 func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Common_ExecDutCommandServer) error {
-	// Batch size of stdout, stderr.
-	const messageSize = 5000
+	const (
+		// Batch size of stdout, stderr.
+		messageSize = 5000
+		wrapperDest = "/tmp/dut_command_runner.py"
+	)
 
 	ctx := stream.Context()
 
@@ -105,6 +109,21 @@ func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), err))
 	}
 
+	sftpClient, err := sftp.NewClient(c)
+	if err != nil {
+		resp.ExitInfo.ErrorMessage = err.Error()
+		_ = stream.Send(resp)
+		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), err))
+	}
+
+	err = copyWrapperToDUT(sftpClient, wrapperDest)
+	if err != nil {
+		resp.ExitInfo.ErrorMessage = err.Error()
+		_ = stream.Send(resp)
+		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), err))
+	}
+	sftpClient.Close()
+
 	var wg sync.WaitGroup
 	defer wg.Wait()
 
@@ -136,6 +155,7 @@ func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 	if stderrReaderErr != nil {
 		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), stderrReaderErr))
 	}
+
 	wg.Add(1)
 	go func() {
 		defer wg.Done()
@@ -155,12 +175,9 @@ func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 
 	defer session.Close()
 
-	args := req.GetArgs()
-	if len(args) == 0 {
-		err = session.Run(req.GetCommand())
-	} else {
-		err = session.Run(req.GetCommand() + " " + strings.Join(args, " "))
-	}
+	reqConfig, _ := json.Marshal(req)
+	cmd := fmt.Sprintf("python3 %s '%s'", wrapperDest, reqConfig)
+	err = session.Run(cmd)
 
 	resp.ExitInfo.Started = true
 
