@@ -651,6 +651,30 @@
     },
     {
       "key": {
+        "uuid": "85935102_1178f532",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-27T20:26:24Z",
+      "side": 1,
+      "message": "Because the code you cite either uses exec which does not involve shell interpretation or attempts to do shell escaping.  The code here is affected by shell interpretation and does no escaping.\n\n\u003e I don\u0027t see how one argument having a space can mess things up\n\nEasy example, you run [\"rm\", \"-rf\", tempdir].  It turns out that tempdir is \"/some/dir /tmp/logs\" due to a bug.  So now you run in Bash \"rm -rf /some/dir /tmp/logs\".  Do you see how this can mess things up?",
+      "parentUuid": "030b5d77_72bd52e7",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b82f8b6b_fedaa362",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 7
