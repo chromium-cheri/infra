@@ -292,7 +292,22 @@ func (r *GTestResults) convertTestResult(ctx context.Context, testID, name strin
 	if err != nil {
 		return nil, err
 	}
-	tr.SummaryHtml = r.buf.String()
+	//tr.SummaryHtml = r.buf.String()
+
+	stackTrace := r.buf.String()
+
+	if tr.Expected && len(stackTrace) <= maxSummaryLength {
+		tr.SummaryHtml = stackTrace
+	} else if len(stackTrace) > 0 {
+		a := &sinkpb.Artifact{
+			Body:        &sinkpb.Artifact_Contents{Contents: []byte(stackTrace)},
+			ContentType: "text/plain",
+		}
+
+		// TODO(crbug.com/1099606): Remove this summaryHtml when artifact embedding is done.
+		tr.SummaryHtml = "Please check stack_trace artifact for details."
+		tr.Artifacts = map[string]*sinkpb.Artifact{"stack_trace": a}
+	}
 
 	// Store the test code location.
 	if loc, ok := r.TestLocations[name]; ok {
