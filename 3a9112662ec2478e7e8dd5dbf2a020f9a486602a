@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfce9812_37f5e3af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-27T19:35:38Z",
+      "side": 1,
+      "message": "add screenshot in commit message? I cannot clearly see what\u0027s the diff..",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "revId": "3a9112662ec2478e7e8dd5dbf2a020f9a486602a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb69c47d_33dd1346",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/repair-form.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-27T19:35:38Z",
+      "side": 1,
+      "message": "as you already define const like TYPE_DUT, should this be a const?",
+      "range": {
+        "startLine": 130,
+        "startChar": 35,
+        "endLine": 130,
+        "endChar": 40
+      },
+      "revId": "3a9112662ec2478e7e8dd5dbf2a020f9a486602a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff547238_39d5bb88",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/state/actions.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-27T19:35:38Z",
+      "side": 1,
+      "message": "return directly?",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 69,
+        "endChar": 28
+      },
+      "revId": "3a9112662ec2478e7e8dd5dbf2a020f9a486602a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3c63a97_c96508d3",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/state/actions.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-27T19:35:38Z",
+      "side": 1,
+      "message": "return directly?",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 28
+      },
+      "revId": "3a9112662ec2478e7e8dd5dbf2a020f9a486602a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
