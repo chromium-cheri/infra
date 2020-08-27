@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77ae7bc3_2d4c4238",
+        "filename": "3pp/cpython/mac_patches/0003-count-fds.patch",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-27T06:18:30Z",
+      "side": 1,
+      "message": "😮\n\nnote that os.listdir does a stat(2) for every file it finds in the directory. If there are a lot of file descriptors, this could be quite slow.\n\nIt may be worth considering a ctypes implementation using opendir/readdir/closedir instead (e.g. https://github.com/benhoyt/scandir/blob/master/scandir.py#L452)",
+      "range": {
+        "startLine": 27,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "2ecb360ce25829ccbd6f0d37a63fa0b38c606911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
