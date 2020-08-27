@@ -16,6 +16,24 @@
       "revId": "1d9baa1a4228bcdc1bdaa404db3095d380699e7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eecfc11a_d13eda38",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-27T07:28:23Z",
+      "side": 1,
+      "message": "I believe that these use hash-pinning.\n\nCan we just add `--require-hashes` to this command?",
+      "parentUuid": "c1ee00a6_b8c8e8de",
+      "revId": "1d9baa1a4228bcdc1bdaa404db3095d380699e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
