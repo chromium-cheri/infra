@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e32d9cc_f6b1341f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-08-27T21:02:55Z",
+      "side": 1,
+      "message": "This change should have no effect for dev, staging, and prod, merely updating config so we *may* connect to redis in the future.\n\nVerified that it has no effect on staging: https://34643-2c243b7-tainted-kweng-monorail-8218-dot-monorail-staging.appspot.com/",
+      "revId": "afcead9febe211d33754115a135ef6ff2a112879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
