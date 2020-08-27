@@ -70,6 +70,30 @@
       "revId": "2ecb360ce25829ccbd6f0d37a63fa0b38c606911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a238b5d_d6c2a189",
+        "filename": "3pp/cpython/mac_patches/0003-count-fds.patch",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2020-08-27T11:59:31Z",
+      "side": 1,
+      "message": "\u003e Ah, I missed that bit... probably fine then. Still... I loathe os.listdir :). It\u0027s at least fixed in python3 (with os.scandir).\n\nThis is tenable in test_support.",
+      "parentUuid": "f2609caf_a9e53d63",
+      "range": {
+        "startLine": 27,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "2ecb360ce25829ccbd6f0d37a63fa0b38c606911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
