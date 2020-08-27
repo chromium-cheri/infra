@@ -1647,12 +1647,30 @@ class CreateIssueHelpersTest(unittest.TestCase):
       tracker_helpers.AssertValidIssueForCreate(
           self.cnxn, self.services, input_issue, 'nonempty description')
 
-  def testAssertValidIssueForCreate_ValidatesOwner(self):
+  def testAssertValidIssueForCreate_ValidatesUsers(self):
+    user_fd = tracker_bizobj.MakeFieldDef(
+        123, 789, 'CPU', tracker_pb2.FieldTypes.INT_TYPE, None, '', False,
+        False, False, None, None, '', False, '', '',
+        tracker_pb2.NotifyTriggers.NEVER, 'no_action', 'doc', False)
+    self.services.config.TestAddFieldDef(user_fd)
+
     input_issue = tracker_pb2.Issue(
-        summary='sum', status='New', owner_id=111, project_id=789, cc_ids=[123])
-    with self.assertRaisesRegexp(exceptions.InputException, 'users/123'):
+        summary='sum', status='New', owner_id=111, project_id=789, cc_ids=[123],
+        field_values = [tracker_bizobj.MakeFieldValue(
+            user_fd.field_id, None, None, 124, None, None, False)]
+    )
+    copied_issue = copy.deepcopy(input_issue)
+    with self.assertRaisesRegexp(exceptions.InputException,
+                                 r'users/123: .+\nusers/124: .+'):
       tracker_helpers.AssertValidIssueForCreate(
           self.cnxn, self.services, input_issue, 'nonempty description')
+    self.assertEqual(input_issue, copied_issue)
+
+    self.services.user.TestAddUser('a@test.com', 123)
+    self.services.user.TestAddUser('a@test.com', 124)
+    tracker_helpers.AssertValidIssueForCreate(
+        self.cnxn, self.services, input_issue, 'nonempty description')
+    self.assertEqual(input_issue, copied_issue)
 
 
 class ModifyIssuesHelpersTest(unittest.TestCase):
