@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b34f0753_302722ce",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-27T05:00:02Z",
+      "side": 1,
+      "message": "There will very likely be multiple test_name tags, since multiple tests can be using the same LuciTest entity (if they all have the same normalized_step_name and normalized_test_name). Will that be expected to you?\n\nI\u0027m asking because you\u0027re using the tag values to construct bq rows in https://chromium-review.googlesource.com/c/infra/infra/+/2378247/4/appengine/findit/services/disabled_tests/detect_disabled_tests.py#128.",
+      "range": {
+        "startLine": 220,
+        "startChar": 7,
+        "endLine": 220,
+        "endChar": 16
+      },
+      "revId": "c234a197e469397dc10c43066181298f1eb304b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
