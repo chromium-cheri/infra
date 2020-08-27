@@ -16,6 +16,24 @@
       "revId": "5071f4dbdeff0a93e8620e214223e869ace6da73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f40017d3_0074f7a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-08-27T14:39:45Z",
+      "side": 1,
+      "message": "Hey Andrew, that particular issue you linked is restricted. Is there another Issue you wanted to know about? It might be best to file a new Issue via our online feedback at https://bugs.chromium.org/p/monorail/issues/entry?template\u003dOnline+Feedback and someone from the Monorail engineering team will be able to assist you instead of doing it through comments in this review tool.",
+      "parentUuid": "703bbe87_b083eae9",
+      "revId": "5071f4dbdeff0a93e8620e214223e869ace6da73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
