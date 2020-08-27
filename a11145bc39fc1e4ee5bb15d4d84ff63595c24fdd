@@ -699,6 +699,30 @@
     },
     {
       "key": {
+        "uuid": "b28b99d6_f6e22f65",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-27T20:38:06Z",
+      "side": 1,
+      "message": "It is more obvious that escaping is not happening.  As another point of reference, this is how the Python subprocess API works when shell\u003dTrue.\n\nhttps://docs.python.org/3/library/subprocess.html?highlight\u003dsubprocess#popen-constructor\n\nIf shell is True, it is recommended to pass args as a string rather than as a sequence.\n\nOn POSIX with shell\u003dTrue, the shell defaults to /bin/sh. If args is a string, the string specifies the command to execute through the shell. This means that the string must be formatted exactly as it would be when typed at the shell prompt. This includes, for example, quoting or backslash escaping filenames with spaces in them. If args is a sequence, the first item specifies the command string, and any additional items will be treated as additional arguments to the shell itself. That is to say, Popen does the equivalent of:\n\nPopen([\u0027/bin/sh\u0027, \u0027-c\u0027, args[0], args[1], ...])",
+      "parentUuid": "1f462a61_71264145",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b82f8b6b_fedaa362",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 7
