@@ -675,6 +675,30 @@
     },
     {
       "key": {
+        "uuid": "1f462a61_71264145",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-27T20:32:00Z",
+      "side": 1,
+      "message": "How is that different than this:?\n\"rm -rf %s\" % tempdir\nwhere tempdir is \"/some/dir /tmp/logs\" due to some bug?",
+      "parentUuid": "85935102_1178f532",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b82f8b6b_fedaa362",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 7
