@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "062f343e_b440091b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-27T04:59:57Z",
+      "side": 1,
+      "message": "What exactly is tracked in the BigQuery table? I\u0027m asking because the bq schema makes me think it\u0027s tracking different information from datastore.\n\nThe data store entities are tracking *disabled tests*, so there is only one entity for each test (normalized), regardless the occurrences (for example in which builds we found the tests are disabled).\n\nBut BQ is tracking *disabled tests occurrences*, isn\u0027t it. And that means there will be multiple rows for the same test, just because different build_ides, etc.\n",
+      "revId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39cb79fe_7e2d0002",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-27T04:59:57Z",
+      "side": 1,
+      "message": "1? Since the task runs once per day.",
+      "range": {
+        "startLine": 89,
+        "startChar": 76,
+        "endLine": 89,
+        "endChar": 77
+      },
+      "revId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d96ab72a_0dce5a31",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-27T04:59:57Z",
+      "side": 1,
+      "message": "No need to call it first before the while loop.\n\nexample: https://source.chromium.org/chromium/infra/infra/+/master:appengine/findit/services/flake_failure/flake_bug_util.py;l\u003d103;bpv\u003d0;bpt\u003d0?q\u003dwhile%20more\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Ffindit%2F",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 54
+      },
+      "revId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3fe29c9_f52fea14",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-27T04:59:57Z",
+      "side": 1,
+      "message": "while more",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 12
+      },
+      "revId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63162dbd_fdc18c23",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-27T04:59:57Z",
+      "side": 1,
+      "message": "If all StoreDisabledTestsInBigQuery does is calling _ExportDataFromDatstoreToBigquery, why not fold _ExportDataFromDatstoreToBigquery into StoreDisabledTestsInBigQuery?",
+      "range": {
+        "startLine": 548,
+        "startChar": 2,
+        "endLine": 548,
+        "endChar": 35
+      },
+      "revId": "305eb05b4739e8737e2e5a8dd6ca7edd4280df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
