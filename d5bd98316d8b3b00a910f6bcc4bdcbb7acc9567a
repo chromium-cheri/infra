@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "1bac65f9_13336ab8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-28T06:20:56Z",
+      "side": 1,
+      "message": "I see you resolved comments, but I don\u0027t see a new patchset... maybe missed an upload?",
+      "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e352d1d4_b4a974b2",
         "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
         "patchSetId": 5
@@ -113,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "e0475a2a_4af13307",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-28T06:20:56Z",
+      "side": 1,
+      "message": "I don\u0027t think so; this is all confined to the support_3pp module here. If it seems like a big change, then maybe just pull it out into a separate CL prior to this one?\n\nAs it stands right now, version_cache is shared between all CIPDSpec instances, but _tags is not, meaning that as written, this code is incorrect (i.e. it would be possible to have two CIPDSpec\u0027s for the same package, both with an instance_id, but only one with tags)",
+      "parentUuid": "0761ecbd_bb46945c",
+      "range": {
+        "startLine": 43,
+        "startChar": 26,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50764641_617fee1a",
         "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
         "patchSetId": 5
@@ -148,6 +189,30 @@
       "side": 1,
       "message": "I am not 100% sure if I understood this correctly. Wouldn\u0027t the spec object have it\u0027s self._tag set and return it if we call resolve_tags?",
       "parentUuid": "50764641_617fee1a",
+      "range": {
+        "startLine": 94,
+        "startChar": 11,
+        "endLine": 94,
+        "endChar": 16
+      },
+      "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57d8f65f_22a1381e",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-28T06:20:56Z",
+      "side": 1,
+      "message": "See my comment above",
+      "parentUuid": "9350b919_f65ccd79",
       "range": {
         "startLine": 94,
         "startChar": 11,
@@ -242,6 +307,30 @@
       "side": 1,
       "message": "I agree. This would make the code a lot simpler. Added a TODO, and will come back to it as we add more source_caches.",
       "parentUuid": "a77e4e12_8a5d44d5",
+      "range": {
+        "startLine": 165,
+        "startChar": 9,
+        "endLine": 165,
+        "endChar": 29
+      },
+      "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c02086a6_9278cf70",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-28T06:20:56Z",
+      "side": 1,
+      "message": "I would just do it as an immediate followup CL to this one; it will be easier to do this now, harder to do after adding more source caches.",
+      "parentUuid": "dbdaefc0_a422032e",
       "range": {
         "startLine": 165,
         "startChar": 9,
