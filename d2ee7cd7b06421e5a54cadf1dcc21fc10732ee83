@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90daf091_ac3da722",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-28T17:46:19Z",
+      "side": 1,
+      "message": "I think maybe add the builder_group mask here, and in GetV2BuildByBuilderAndBuildNumber to accept the value of builder group first?",
+      "range": {
+        "startLine": 132,
+        "startChar": 5,
+        "endLine": 132,
+        "endChar": 49
+      },
+      "revId": "d2ee7cd7b06421e5a54cadf1dcc21fc10732ee83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
