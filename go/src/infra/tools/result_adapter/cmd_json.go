@@ -1,0 +1,126 @@
+// Copyright 2020 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+package main
+
+import (
+	"context"
+	"os"
+	"path/filepath"
+
+	"github.com/maruel/subcommands"
+	"google.golang.org/grpc/metadata"
+
+	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/common/data/text"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/system/exitcode"
+	sinkpb "go.chromium.org/luci/resultdb/sink/proto/v1"
+)
+
+func cmdJSON() *subcommands.Command {
+	return &subcommands.Command{
+		UsageLine: `json [flags] TEST_CMD [TEST_ARG]...`,
+		ShortDesc: "Batch upload results of json test result format to ResultSink",
+		LongDesc: text.Doc(`
+			Reads the json test results, converts them to ResultSink native format
+      and uploads them to ResultDB via ResultSink.
+		`),
+		CommandRun: func() subcommands.CommandRun {
+			r := &jsonRun{}
+			r.baseRun.RegisterGlobalFlags()
+			return r
+		},
+	}
+}
+
+type jsonRun struct {
+	baseRun
+}
+
+func (r *jsonRun) Run(a subcommands.Application, args []string, env subcommands.Env) (ret int) {
+	ctx := cli.GetContext(a, r, env)
+
+	if err := r.validate(); err != nil {
+		return r.done(err)
+	}
+
+	if err := r.initSinkClient(ctx); err != nil {
+		return r.done(err)
+	}
+
+	err := r.runTestCmd(ctx, args)
+	ec, ok := exitcode.Get(err)
+	if !ok {
+		return r.done(errors.Annotate(err, "test command failed").Err())
+	}
+
+	var trs []*sinkpb.TestResult
+	trs, err = r.generateTestResults(ctx)
+	if err != nil {
+		return r.done(err)
+	}
+
+	ctx = metadata.AppendToOutgoingContext(ctx, "Authorization", "ResultSink "+r.sinkCtx.AuthToken)
+	if _, err := r.sinkC.ReportTestResults(ctx, &sinkpb.ReportTestResultsRequest{TestResults: trs}); err != nil {
+		return r.done(err)
+	}
+	return ec
+}
+
+// generateTestResults converts test results from results file to sinkpb.TestResult.
+func (r *jsonRun) generateTestResults(ctx context.Context) ([]*sinkpb.TestResult, error) {
+	// Get artifacts.
+	availableArtifacts, normPathToFullPath, err := r.processArtifacts()
+	if err != nil {
+		return nil, errors.Annotate(err, "open artifact directory").Err()
+	}
+
+	// Get results.
+	f, err := os.Open(r.resultFile)
+	if err != nil {
+		return nil, errors.Annotate(err, "open result file").Err()
+	}
+	defer f.Close()
+
+	jsonFormat := &JSONTestResults{}
+	if err = jsonFormat.ConvertFromJSON(f); err != nil {
+		return nil, errors.Annotate(err, "did not recognize as json test result format").Err()
+	}
+
+	// Convert the results to ResultSink native format.
+	trs, err := jsonFormat.ToProtos(ctx, availableArtifacts, normPathToFullPath)
+	if err != nil {
+		return nil, errors.Annotate(err, "converting as json results format").Err()
+	}
+	return trs, nil
+}
+
+// processArtifacts walks the files in r.artifactDir and returns processed artifact information.
+func (r *jsonRun) processArtifacts() (stringset.Set, map[string]string, error) {
+	availableArtifacts := stringset.Set{}
+	normPathToFullPath := map[string]string{}
+	err := filepath.Walk(r.artifactDir, func(path string, info os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+		if info.Mode().IsRegular() {
+			// normPath is the normalized relative path to r.artifactDir.
+			relPath, err := filepath.Rel(r.artifactDir, path)
+			if err != nil {
+				return err
+			}
+			normPath := normalizePath(relPath)
+			normPathToFullPath[normPath] = path
+			availableArtifacts.Add(normPath)
+		}
+		return nil
+	})
+
+	if err != nil {
+		return nil, nil, err
+	}
+	return availableArtifacts, normPathToFullPath, err
+}
