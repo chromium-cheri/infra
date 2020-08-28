@@ -747,6 +747,30 @@
     },
     {
       "key": {
+        "uuid": "27da2fa4_a9aa28c8",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T21:25:21Z",
+      "side": 1,
+      "message": "\u003e the solution is proper documentation of this semantics (as it is done for everything else), not to necessarily involve these worries into the API design. \n\nI disagree, API design is very important and should take into account the possibility of misuse.  One of the principles of good API design is to make APIs that are hard to misuse.  A subprocess API that takes a list of argument is implicitly telling the user that escaping is done.\n\n\u003e \"cat\" + filename\n\nI have not ever seen or done that, but that is much easier to catch during code review than a reviewer having to look up the documentation for every function that is called in a CL for any gotchas.  It should be obvious from the call site alone that a bug exists, instead of requiring cross-referencing with the function documentation.\n\n\u003e However, with an array based approach you can eliminate this danger and have the cake and eat it too.\n\nAnd with the string based approach, you can simply do RunCommand(strings.Join(args, \" \")).  The advantage is that you can tell from the call site alone whether escaping is done.",
+      "parentUuid": "997ec0a6_06e8371d",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b82f8b6b_fedaa362",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 7
