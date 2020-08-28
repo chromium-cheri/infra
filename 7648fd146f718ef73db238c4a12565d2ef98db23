@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "463ab6d1_4061461c",
+        "filename": "go/src/infra/tools/result_adapter/cmd_json.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-08-28T21:37:42Z",
+      "side": 1,
+      "message": "logging.Warningf() would be helpful here. Then, a list of the skipped artifacts can be found in the logs.\n\n```\nif info.Mode().IsRegular() {\n  ...\n} else {\n  logging.Warningf(\"%q(%s) is not a regular file; skipping\", path, info)\n}\n```",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 3
+      },
+      "revId": "7648fd146f718ef73db238c4a12565d2ef98db23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
