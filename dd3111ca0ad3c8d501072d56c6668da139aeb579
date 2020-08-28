@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53c2abcb_2ca934e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T22:27:42Z",
+      "side": 1,
+      "message": "Defer to Amin for DLC business logic details.",
+      "revId": "dd3111ca0ad3c8d501072d56c6668da139aeb579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eeb7fb3b_e3df64bd",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T22:27:42Z",
+      "side": 1,
+      "message": "If it\u0027s too long, better to put the err :\u003d runCmd() on its own line.\ngo/go-style/decisions#indentation-confusion",
+      "revId": "dd3111ca0ad3c8d501072d56c6668da139aeb579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5bca8cd_806d1a2e",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T22:27:42Z",
+      "side": 1,
+      "message": "space after || for consistency",
+      "range": {
+        "startLine": 351,
+        "startChar": 39,
+        "endLine": 351,
+        "endChar": 42
+      },
+      "revId": "dd3111ca0ad3c8d501072d56c6668da139aeb579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "771a1b6a_268cc4c5",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T22:27:42Z",
+      "side": 1,
+      "message": "Move this to line 362 to a helper getCurrentDLCSlot()",
+      "revId": "dd3111ca0ad3c8d501072d56c6668da139aeb579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06f58570_1e323298",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T22:27:42Z",
+      "side": 1,
+      "message": "Better to put the err :\u003d foo() on its own line.\ngo/go-style/decisions#indentation-confusion",
+      "revId": "dd3111ca0ad3c8d501072d56c6668da139aeb579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e89d9171_33480458",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T22:27:42Z",
+      "side": 1,
+      "message": "Suggest making helper functions for the path.Join with \u003e3 items for better documentation, e.g.\n\n gsDLCPath(pathPrefix, spec.id)\n dlcInstallPath(dlcCacheDir, spec.id)",
+      "revId": "dd3111ca0ad3c8d501072d56c6668da139aeb579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e47c1ea_00f35ee4",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T22:27:42Z",
+      "side": 1,
+      "message": "What\u0027s the point of moving the data to a near-identical struct?  Maybe you need in the future, but it\u0027s not needed now.",
+      "revId": "dd3111ca0ad3c8d501072d56c6668da139aeb579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
