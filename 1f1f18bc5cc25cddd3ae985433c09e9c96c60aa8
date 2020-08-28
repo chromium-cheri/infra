@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f09a3c21_003f503a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-28T07:18:38Z",
+      "side": 1,
+      "message": "it is hard to tell where is \"here and there\" :) next time please upload the original file as the first patchset, and then upload your modifications in subsequent patchsets, so that reviewers can compare in Gerrit. I used an online tool to see what changed https://editor.mergely.com/ODDOV9aV/",
+      "range": {
+        "startLine": 13,
+        "startChar": 21,
+        "endLine": 13,
+        "endChar": 35
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3b5a044_d94ae7de",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -69,6 +92,236 @@
       "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56c0b447_a1dba969",
+        "filename": "go/src/infra/tools/result_adapter/cmd_json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-28T07:18:38Z",
+      "side": 1,
+      "message": "first of all, it runs the test command",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 4
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a00513d1_f6369060",
+        "filename": "go/src/infra/tools/result_adapter/cmd_json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-28T07:18:38Z",
+      "side": 1,
+      "message": "spaces",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 6
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "329a0f14_7a656d30",
+        "filename": "go/src/infra/tools/result_adapter/cmd_json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-28T07:18:38Z",
+      "side": 1,
+      "message": "trs, err :\u003d\n\nsame as in https://chromium-review.googlesource.com/c/infra/infra/+/2370178/2..5/go/src/infra/tools/result_adapter/cmd_gtest.go",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 12
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb20c6c2_b576ba0f",
+        "filename": "go/src/infra/tools/result_adapter/cmd_json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-28T07:18:38Z",
+      "side": 1,
+      "message": "i think the only difference between this and (*gtestRun).Run is that we call a different parser? Should we dedupe?\n\n  type resultParser func(ctx context.Context resultFile, artifactDir string) ([]*sinkpb.TestResult, error)\n\n  func (*baseRun) run(a subcommands.Application, args []string, env subcommands.Env, parser resultParser) (ret int) {\n\n\n\n  func (r *jsonRun) Run(a subcommands.Application, args []string, env subcommands.Env) (ret int) {\n    return r.run(a, args, env, r.generateTestResults)\n  }\n\nor something else that doesn\u0027t copy-paste this code.\n\nanother alternative is to pass a flag, e.g. `-format json` or `-format gtest`",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 1
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa621a28_7f88c71d",
+        "filename": "go/src/infra/tools/result_adapter/cmd_json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-28T07:18:38Z",
+      "side": 1,
+      "message": "this doesn\u0027t tell much",
+      "range": {
+        "startLine": 101,
+        "startChar": 65,
+        "endLine": 101,
+        "endChar": 95
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b762f44f_cdbac259",
+        "filename": "go/src/infra/tools/result_adapter/cmd_json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-28T07:18:38Z",
+      "side": 1,
+      "message": "this doesn\u0027t tell the reader what is this. consider\n\n  (available stringset.Set, normPathToFullPath map[string]string, err error)",
+      "range": {
+        "startLine": 102,
+        "startChar": 38,
+        "endLine": 102,
+        "endChar": 70
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f7d4209_60427b1a",
+        "filename": "go/src/infra/tools/result_adapter/json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-28T07:18:38Z",
+      "side": 1,
+      "message": "\"context\"",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c94ff52_846b9e72",
+        "filename": "go/src/infra/tools/result_adapter/json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-28T07:18:38Z",
+      "side": 1,
+      "message": "nit: combine?",
+      "range": {
+        "startLine": 422,
+        "startChar": 5,
+        "endLine": 423,
+        "endChar": 7
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76490f8a_a872b727",
+        "filename": "go/src/infra/tools/result_adapter/json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-28T07:18:38Z",
+      "side": 1,
+      "message": "should this code be in ResultSink instead?",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 2
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dc4c1bb_bfb6ff72",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-28T07:18:38Z",
+      "side": 1,
+      "message": "artifact",
+      "range": {
+        "startLine": 65,
+        "startChar": 30,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
