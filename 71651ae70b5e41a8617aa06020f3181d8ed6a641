@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19cbde52_a817d703",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-08-28T18:32:08Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "71651ae70b5e41a8617aa06020f3181d8ed6a641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d141704_0550ac0a",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/kvm/get_kvm.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-08-28T18:32:08Z",
+      "side": 1,
+      "message": "Change \"Can be specified multiple times\" for every option to \"Name(s) of a ... to filter by\"",
+      "range": {
+        "startLine": 48,
+        "startChar": 51,
+        "endLine": 48,
+        "endChar": 112
+      },
+      "revId": "71651ae70b5e41a8617aa06020f3181d8ed6a641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1ed3ced_2ce563b5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dhcp_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-08-28T18:32:08Z",
+      "side": 1,
+      "message": "This isn\u0027t required. Why check if the entity is named in err message?",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 42,
+        "endChar": 72
+      },
+      "revId": "71651ae70b5e41a8617aa06020f3181d8ed6a641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41905b9d_2a3622fc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/kvm_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-08-28T18:32:08Z",
+      "side": 1,
+      "message": "Same comment from DHCP test",
+      "range": {
+        "startLine": 567,
+        "startChar": 3,
+        "endLine": 567,
+        "endChar": 71
+      },
+      "revId": "71651ae70b5e41a8617aa06020f3181d8ed6a641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "309fe4ce_9e9ff7fe",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/configuration.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-08-28T18:32:08Z",
+      "side": 1,
+      "message": "gets dhcp record(s) from database",
+      "range": {
+        "startLine": 122,
+        "startChar": 23,
+        "endLine": 122,
+        "endChar": 55
+      },
+      "revId": "71651ae70b5e41a8617aa06020f3181d8ed6a641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
