@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47793603_63ae60c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-08-28T20:34:09Z",
+      "side": 1,
+      "message": "Hi Michael\n\nThis CL adds the ability to the skew test recipe to wait for a CL to merge before exiting. This ability is necessary in order to \n\nPTAL\nRegards\nRakib",
+      "revId": "221e813532ef07b4ecdc21b6fc0d0634742a2a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
