@@ -705,6 +705,30 @@
     },
     {
       "key": {
+        "uuid": "2cdef474_081dd28b",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T00:12:07Z",
+      "side": 1,
+      "message": "context.TODO is intended to use if we aren\u0027t using the right context yet (which we aren\u0027t since we still need to thread the context cancellation through the longrunning operation).",
+      "parentUuid": "5aa9a9fb_6d48742c",
+      "range": {
+        "startLine": 299,
+        "startChar": 44,
+        "endLine": 299,
+        "endChar": 54
+      },
+      "revId": "859e39c23b29e1e01a8557dc8722d49d14c781f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "256421e4_fdb1948a",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 13

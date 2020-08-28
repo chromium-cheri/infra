@@ -16,6 +16,171 @@
       "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a19c2705_6525738c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T00:12:07Z",
+      "side": 1,
+      "message": "As a general rule, because declaration order does not matter to the compiler in Go, files should be organized for the reader.  This usually means putting the main functions at the top rather than at the bottom.\n\ngo/go-style/guide#simplicity\n\nsimple code: Is easy to read from top to bottom\n\nBetter (like table of contents):\n\n main() {\n   step1()\n   step2()\n   step3()\n }\n step1() {}\n step2() {}\n step3() {}\n\nWorse:\n\n step1() {}\n step2() {}\n step3() {}\n main() {\n   step1()\n   step2()\n   step3()\n }",
+      "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bdd67b78_cc7c9c7c",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T00:12:07Z",
+      "side": 1,
+      "message": "Suggest moving everything from here to beginning of function to a helper getCurrentPartition\n\n rootDiskPartDelim, RootPartNum, err :\u003d getCurrentPartition(...)\n\n(you can return either a struct or two string, not too significant)",
+      "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09026344_9e77bb20",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T00:12:07Z",
+      "side": 1,
+      "message": "These names can be shorter, e.g.\n\nkernelErr\nrootErr\n\nGenerally, don\u0027t include type name in variable name.\n\nThis function is fairly straightforward now so it\u0027s easy to see how the channels are used, so a long varname isn\u0027t necessar.",
+      "range": {
+        "startLine": 232,
+        "startChar": 1,
+        "endLine": 232,
+        "endChar": 19
+      },
+      "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "542a324d_bfcf8022",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T00:12:07Z",
+      "side": 1,
+      "message": "cross-CL comment: are you cleaning up the operations in lroMgr in any way?  If not, we will leak memory over time.  It\u0027s not guaranteed that the client will call delete.\n\nhttps://google.aip.dev/151#expiration",
+      "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d933397a_3b4d7834",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T00:12:07Z",
+      "side": 1,
+      "message": "Suggest capitalizing log messages as a style point.  Note that this is different from error values, which should not be capitalized\n\ngo/go-style/decisions#error-strings",
+      "range": {
+        "startLine": 344,
+        "startChar": 15,
+        "endLine": 344,
+        "endChar": 24
+      },
+      "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff600ce9_64adb001",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T00:12:07Z",
+      "side": 1,
+      "message": "You don\u0027t need this check anymore?  pool.Get is doing it.",
+      "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "855b9e7b_1ed56db7",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T00:12:07Z",
+      "side": 1,
+      "message": "You don\u0027t need the close here since pool.Put will do it.",
+      "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abaf707d_49672230",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T00:12:07Z",
+      "side": 1,
+      "message": "You need to defer another Put here for the new client.",
+      "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebb69f65_a6d590bd",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T00:12:07Z",
+      "side": 1,
+      "message": "You don\u0027t need this check anymore?  pool.Get is doing it.",
+      "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
