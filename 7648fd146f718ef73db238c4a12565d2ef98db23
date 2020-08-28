@@ -46,6 +46,30 @@
       "revId": "7648fd146f718ef73db238c4a12565d2ef98db23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "578b233a_d780ec7f",
+        "filename": "go/src/infra/tools/result_adapter/cmd_json.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-08-28T22:00:08Z",
+      "side": 1,
+      "message": "Ah discard my comment. It walks the file tree, not the artifact json map.",
+      "parentUuid": "0f318a24_63f919ba",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 3
+      },
+      "revId": "7648fd146f718ef73db238c4a12565d2ef98db23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
