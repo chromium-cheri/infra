@@ -7,6 +7,7 @@ import (
 	"context"
 	"fmt"
 	"sync"
+	"time"
 
 	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes/empty"
@@ -16,16 +17,55 @@ import (
 	"google.golang.org/grpc/status"
 )
 
+// operation is used by lroManager to hold extra metadata.
+type operation struct {
+	op           *longrunning.Operation
+	creationTime time.Time
+}
+
 type lroManager struct {
 	mu sync.Mutex
 	// Mapping of Operation name to Operation.
-	operations map[string]*longrunning.Operation
+	operations map[string]*operation
+	// Operation expiry related fields.
+	expiryCtx context.Context
+	expiryCxl context.CancelFunc
 }
 
 func newLROManager() *lroManager {
 	return &lroManager{
-		operations: make(map[string]*longrunning.Operation),
+		operations: make(map[string]*operation),
 	}
+}
+
+func (m *lroManager) startExpiry(ctx context.Context, expirationDuration time.Duration) {
+	// If expiry is already running, don't start another.
+	if m.expiryCxl != nil {
+		return
+	}
+	m.expiryCtx, m.expiryCxl = context.WithCancel(ctx)
+	go func() {
+		for {
+			select {
+			case <-m.expiryCtx.Done():
+				return
+			case <-time.After(time.Hour):
+				expiration := time.Now().Add(expirationDuration)
+				for k, op := range m.operations {
+					if op.creationTime.After(expiration) {
+						delete(m.operations, k)
+					}
+				}
+			}
+		}
+	}()
+}
+
+func (m *lroManager) stopExpiry() {
+	if m.expiryCxl == nil {
+		return
+	}
+	m.expiryCxl()
 }
 
 func (m *lroManager) new() *longrunning.Operation {
@@ -40,11 +80,13 @@ func (m *lroManager) new() *longrunning.Operation {
 		if _, ok := m.operations[name]; ok {
 			continue
 		}
-		op := &longrunning.Operation{
-			Name: name,
+		m.operations[name] = &operation{
+			op: &longrunning.Operation{
+				Name: name,
+			},
+			creationTime: time.Now(),
 		}
-		m.operations[name] = op
-		return proto.Clone(op).(*longrunning.Operation)
+		return proto.Clone(m.operations[name].op).(*longrunning.Operation)
 	}
 }
 
@@ -55,7 +97,7 @@ func (m *lroManager) update(newOp *longrunning.Operation) error {
 	if _, ok := m.operations[name]; !ok {
 		return fmt.Errorf("lroManager update: unknown name %s", name)
 	}
-	m.operations[name] = proto.Clone(newOp).(*longrunning.Operation)
+	m.operations[name].op = proto.Clone(newOp).(*longrunning.Operation)
 	return nil
 }
 
@@ -71,7 +113,7 @@ func (m *lroManager) GetOperation(ctx context.Context, in *longrunning.GetOperat
 	if !ok {
 		return nil, status.Error(codes.InvalidArgument, fmt.Sprintf("GetOperation: Operation name %#v does not exist", name))
 	}
-	return v, nil
+	return v.op, nil
 }
 
 func (m *lroManager) DeleteOperation(ctx context.Context, in *longrunning.DeleteOperationRequest) (*empty.Empty, error) {
