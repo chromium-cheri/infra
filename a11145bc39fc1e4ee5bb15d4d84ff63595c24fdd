@@ -723,6 +723,30 @@
     },
     {
       "key": {
+        "uuid": "997ec0a6_06e8371d",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-28T20:02:04Z",
+      "side": 1,
+      "message": "If its the semantics of the function in regards to escaping you\u0027re worried about, the solution is proper documentation of this semantics (as it is done for everything else), not to necessarily involve these worries into the API design. \n\nThe dangers of string based run command is the formatting of the command. I\u0027ve seen numerous times this happening by other people including myself. things like:\n\"cat\" + filename\n\nwhich results in (assuming filename\u003d\"/blah\") \"cat/blah\". There is no clear way we can prevent this (not even by documentation) and its even hard to catch it in reviews. This will happen and has happened before. However, with an array based approach you can eliminate this danger and have the cake and eat it too. You can simply pass the entire command in one string as one element of array if you really want special kind of escaping:\nRunCommand([\"cat /blah\"]). Also this allows us to do escaping on parameters that have like space in them selectively. This allows us to add options to construct and run the command for different purposes.\n\nBut when was the last time you see Chrome OS really have file names with space on them? (there might be a few, but not a majority) I think this is nothing serious to be worried about IMO.",
+      "parentUuid": "b28b99d6_f6e22f65",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b82f8b6b_fedaa362",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 7
