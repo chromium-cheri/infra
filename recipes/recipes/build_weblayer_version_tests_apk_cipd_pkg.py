@@ -19,6 +19,8 @@ DEPS = [
   'recipe_engine/path',
   'recipe_engine/properties',
   'recipe_engine/python',
+  'recipe_engine/step',
+  'recipe_engine/time',
   'recipe_engine/url'
 ]
 
@@ -281,8 +283,11 @@ def build_cipd_pkgs(api, cipd_pkgs_to_create):
       api.zip.unzip('Uncompressing build files for version %s' % version,
                     zip_path, extract_dir)
       api.cipd.build(extract_dir, cipd_out, CIPD_PKG_NAME)
-      api.cipd.register(CIPD_PKG_NAME, cipd_out, tags={'version': version},
-                        refs=['m%s' % version[:version.index('.')]])
+      # User property below to tell recipe to not upload CIPD packages.
+      # Use property when debugging recipe.
+      if not api.properties.get('dont_upload_cipd_pkg'):
+        api.cipd.register(CIPD_PKG_NAME, cipd_out, tags={'version': version},
+                          refs=['m%s' % version[:version.index('.')]])
 
 
 def upload_changes(api, new_variants_lines, variants_pyl_path,
@@ -302,11 +307,33 @@ def upload_changes(api, new_variants_lines, variants_pyl_path,
   description = CL_DESC % '\n'.join(
       '%d, %s' % (idx + 1, ver)
       for idx, ver in enumerate(cipd_pkgs_to_create))
-  # TODO(rmhasan): Add code to wait for CL to be submitted.
+
   upload_args = ['--force', '--tbr-owners']
+  land_cl_arg = '--use-commit-queue'
   if api.properties.get('submit_cl'):
-    upload_args.append('--use-commit-queue')
+    upload_args.append(land_cl_arg)
   api.git_cl.upload(description, upload_args=upload_args)
+
+  if land_cl_arg in upload_args:
+    with api.step.nest('Landing CL'):
+      wait_for_cl_to_land(api)
+
+
+def wait_for_cl_to_land(api):
+  total_checks = api.properties.get('total_cq_checks')
+  # Time sleeping in between CL status checks
+  interval = api.properties.get('interval_between_checks_in_secs')
+  # Attempt to land the CL in 15 minutes
+  for _ in range(total_checks):
+    status = api.git_cl('status', ['--field', 'status'], 'git cl status',
+                        stdout=api.git_cl.m.raw_io.output()).stdout.strip()
+    # TODO(rmhasan) Add code to differentiate between CL's that were
+    # merged and CL's that were abandoned.
+    if status == 'closed':
+      return
+    api.time.sleep(interval)
+  api.git_cl('set-close', [])
+  api.python.failing_step('CQ timed out', 'CQ timed out; Abandoning CL')
 
 
 def RunSteps(api):
