@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3b8ed81_2b51c238",
+        "filename": "chromeperf/src/chromeperf/pinpoint/models/task.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-08-28T02:45:38Z",
+      "side": 1,
+      "message": "New naming guide suggests this should be `populate_task_graph(...)` instead.",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 21
+      },
+      "revId": "9a06e5d8b6cc12255b3bb8eca4f2e8e507de3b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6adf38a_d1bb19d1",
+        "filename": "chromeperf/src/chromeperf/pinpoint/models/task.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-08-28T02:45:38Z",
+      "side": 1,
+      "message": "Same with this, should be `extend_task_graph(...)` instead.",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 19
+      },
+      "revId": "9a06e5d8b6cc12255b3bb8eca4f2e8e507de3b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "603eadd6_c47d1bce",
+        "filename": "chromeperf/src/chromeperf/pinpoint/models/task.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-08-28T02:45:38Z",
+      "side": 1,
+      "message": "Should be named `update_task(...)` instead.",
+      "range": {
+        "startLine": 197,
+        "startChar": 4,
+        "endLine": 197,
+        "endChar": 14
+      },
+      "revId": "9a06e5d8b6cc12255b3bb8eca4f2e8e507de3b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ef36b0c_34e7da58",
+        "filename": "chromeperf/src/chromeperf/pinpoint/models/task.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-08-28T02:45:38Z",
+      "side": 1,
+      "message": "This should be `append_task_log(...)`.",
+      "range": {
+        "startLine": 233,
+        "startChar": 4,
+        "endLine": 233,
+        "endChar": 17
+      },
+      "revId": "9a06e5d8b6cc12255b3bb8eca4f2e8e507de3b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1237431_75e8959b",
+        "filename": "chromeperf/tests/evaluator_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-08-28T02:45:38Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this change anymore?",
+      "range": {
+        "startLine": 16,
+        "startChar": 19,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "9a06e5d8b6cc12255b3bb8eca4f2e8e507de3b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
