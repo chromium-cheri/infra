@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "645fb9aa_5e40af3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-08-28T09:23:04Z",
+      "side": 1,
+      "message": "Btw we respawn bots often (GCE Provider), so they have cold cache, and we updated go versions numerous times (also ~\u003d cold cache) and never had any issues with RAM usage of timeouts for tests.",
+      "revId": "38dddc5f1319e8df121e8fd27bb5224fdfc0553b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faa6af20_c93d5efb",
         "filename": "recipes/recipes/luci_go.py",
         "patchSetId": 1
