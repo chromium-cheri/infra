@@ -193,7 +193,7 @@ class IssuesServicerTest(unittest.TestCase):
       self.CallWrapped(self.issues_svcr.BatchGetIssues, mc, request)
 
   @mock.patch('search.frontendsearchpipeline.FrontendSearchPipeline')
-  @mock.patch('tracker.tracker_constants.MAX_ISSUES_PER_PAGE', 2)
+  @mock.patch('api.v3.api_constants.MAX_ISSUES_PER_PAGE', 2)
   def testSearchIssues(self, mock_pipeline):
     """We can search for issues in some projects."""
     request = issues_pb2.SearchIssuesRequest(
