@@ -866,6 +866,40 @@
     "name": "git_cl upload"
   },
   {
+    "cmd": [],
+    "name": "Landing CL"
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_REPO[depot_tools]/git_cl.py",
+      "status",
+      "--field",
+      "status"
+    ],
+    "cwd": "[START_DIR]/src",
+    "name": "Landing CL.git cl status",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_REPO[depot_tools]/git_cl.py",
+      "status",
+      "--field",
+      "status"
+    ],
+    "cwd": "[START_DIR]/src",
+    "name": "Landing CL.git cl status (2)",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
     "name": "$result"
   }
 ]
