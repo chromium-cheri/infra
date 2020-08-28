@@ -16,6 +16,24 @@
       "revId": "76fbb26dcddc824084eb2a5ebdfc536411f9ec7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0e4b37c_726edf97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-28T23:24:31Z",
+      "side": 1,
+      "message": "or there\u0027s a cron job to validate the asset with (?) and register it later?",
+      "parentUuid": "87276c83_af7b199e",
+      "revId": "76fbb26dcddc824084eb2a5ebdfc536411f9ec7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
