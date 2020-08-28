@@ -16,6 +16,69 @@
       "revId": "f0f87736b7a5e6bc688758e707dbd0d112f6976b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce0bebe2_fd1c9ce7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-28T06:24:28Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "f0f87736b7a5e6bc688758e707dbd0d112f6976b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ca7250_0903f0d3",
+        "filename": "go/src/infra/appengine/cr-rev/backend/gitiles/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-28T06:24:28Z",
+      "side": 1,
+      "message": "this should be updated to \"PANICk!1!one\"",
+      "range": {
+        "startLine": 15,
+        "startChar": 49,
+        "endLine": 16,
+        "endChar": 29
+      },
+      "revId": "f0f87736b7a5e6bc688758e707dbd0d112f6976b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86595692_7a9acd73",
+        "filename": "go/src/infra/appengine/cr-rev/backend/gitiles/throttling_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-28T06:24:28Z",
+      "side": 1,
+      "message": "imo this is a bit presumptuous; This makes the client useless for non googlesource.com instances (for example, one running on localhost). I would prefer that the full hostname is passed as host.",
+      "range": {
+        "startLine": 22,
+        "startChar": 29,
+        "endLine": 22,
+        "endChar": 41
+      },
+      "revId": "f0f87736b7a5e6bc688758e707dbd0d112f6976b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
