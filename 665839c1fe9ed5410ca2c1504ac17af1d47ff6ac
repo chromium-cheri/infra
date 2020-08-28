@@ -36,6 +36,41 @@
     },
     {
       "key": {
+        "uuid": "9f3cd729_31a0c107",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-08-28T23:23:49Z",
+      "side": 1,
+      "message": "Deployed a version to https://34614-a0bdb1a-andrew-add-cache-for-user2projec-dot-monorail-dev.appspot.com/p/monorail/issues/list (Looking for whether it loads and GetVisibleMembers doesn\u0027t time out). The deployed version has a modified framework_views that always uses the new logic. For bonus points, use your chromium account if you have one.",
+      "revId": "665839c1fe9ed5410ca2c1504ac17af1d47ff6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "662abbab_f348d585",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-08-28T23:23:49Z",
+      "side": 1,
+      "message": "Invalidation happens in project_svc.py under CreateProject, UpdateProjectRoles, MarkProjectDeletable, and UpdateExtraPerms.",
+      "parentUuid": "059a7807_d6242eaf",
+      "revId": "665839c1fe9ed5410ca2c1504ac17af1d47ff6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3f0b0ac_f0ff6678",
         "filename": "appengine/monorail/framework/framework_bizobj.py",
         "patchSetId": 5
@@ -56,6 +91,30 @@
       "revId": "665839c1fe9ed5410ca2c1504ac17af1d47ff6ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ffe5ba0_2a7a82bd",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-08-28T23:23:49Z",
+      "side": 1,
+      "message": "Done.\n\nAt some point a linter yelled at me for redefining a builtin for using the reduce from functools. I guess we\u0027ll try again!",
+      "parentUuid": "c3f0b0ac_f0ff6678",
+      "range": {
+        "startLine": 122,
+        "startChar": 25,
+        "endLine": 122,
+        "endChar": 31
+      },
+      "revId": "665839c1fe9ed5410ca2c1504ac17af1d47ff6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "01c9b635_e12fa487",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-08-28T23:23:49Z",
+      "side": 1,
+      "message": "I\u0027ve added comments. If it\u0027s still hitting readability limits, I\u0027d be happy to factor it out further.",
+      "parentUuid": "9335ff6c_d09031ef",
+      "range": {
+        "startLine": 448,
+        "startChar": 26,
+        "endLine": 448,
+        "endChar": 45
+      },
+      "revId": "665839c1fe9ed5410ca2c1504ac17af1d47ff6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "006b8986_a6eef078",
         "filename": "appengine/monorail/framework/framework_bizobj.py",
         "patchSetId": 5
@@ -105,6 +188,30 @@
     },
     {
       "key": {
+        "uuid": "4e411c0c_76e6066a",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-08-28T23:23:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "006b8986_a6eef078",
+      "range": {
+        "startLine": 459,
+        "startChar": 22,
+        "endLine": 459,
+        "endChar": 33
+      },
+      "revId": "665839c1fe9ed5410ca2c1504ac17af1d47ff6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f36ed1c2_76063c5b",
         "filename": "appengine/monorail/services/project_svc.py",
         "patchSetId": 5
@@ -125,6 +232,30 @@
       "revId": "665839c1fe9ed5410ca2c1504ac17af1d47ff6ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46eab5f0_6c05ea18",
+        "filename": "appengine/monorail/services/project_svc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-08-28T23:23:49Z",
+      "side": 1,
+      "message": "Oops, good catch. This was from an earlier iteration of the caching. I intend to fetch and cache the whole table, not to cache only these few keys.",
+      "parentUuid": "f36ed1c2_76063c5b",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 35
+      },
+      "revId": "665839c1fe9ed5410ca2c1504ac17af1d47ff6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
