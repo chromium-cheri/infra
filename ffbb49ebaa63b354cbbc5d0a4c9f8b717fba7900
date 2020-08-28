@@ -33,6 +33,24 @@
       "revId": "ffbb49ebaa63b354cbbc5d0a4c9f8b717fba7900",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ed3f27b_94b9ca52",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-28T19:59:49Z",
+      "side": 1,
+      "message": "CL opened: crrev.com/c/2382496",
+      "parentUuid": "ffa07ceb_07a35b6d",
+      "revId": "ffbb49ebaa63b354cbbc5d0a4c9f8b717fba7900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
