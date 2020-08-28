@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7a03b46_35761e52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-08-28T19:08:13Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "0505f3154337e8cc19438ca36db6b23d549ae71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0fa45e0_74be29b2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/chrome_platform_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-08-28T19:08:13Z",
+      "side": 1,
+      "message": "Not required?",
+      "range": {
+        "startLine": 191,
+        "startChar": 3,
+        "endLine": 191,
+        "endChar": 76
+      },
+      "revId": "0505f3154337e8cc19438ca36db6b23d549ae71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "738d761c_e29499c8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-08-28T19:08:13Z",
+      "side": 1,
+      "message": "Not required?",
+      "range": {
+        "startLine": 608,
+        "startChar": 3,
+        "endLine": 608,
+        "endChar": 72
+      },
+      "revId": "0505f3154337e8cc19438ca36db6b23d549ae71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a67c7802_4f11fa86",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_prototype_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-08-28T19:08:13Z",
+      "side": 1,
+      "message": "Not required?",
+      "range": {
+        "startLine": 117,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 87
+      },
+      "revId": "0505f3154337e8cc19438ca36db6b23d549ae71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4235eab0_35d2f428",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-08-28T19:08:13Z",
+      "side": 1,
+      "message": "Not required?",
+      "range": {
+        "startLine": 621,
+        "startChar": 3,
+        "endLine": 621,
+        "endChar": 75
+      },
+      "revId": "0505f3154337e8cc19438ca36db6b23d549ae71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8baaace0_ea966714",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack_lse_prototype_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-08-28T19:08:13Z",
+      "side": 1,
+      "message": "Please remove all such occurrences. We should not be testing if the error message contains the name of the entity",
+      "range": {
+        "startLine": 117,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 84
+      },
+      "revId": "0505f3154337e8cc19438ca36db6b23d549ae71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
