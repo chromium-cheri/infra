@@ -33,6 +33,24 @@
       "revId": "0d614b829f769adbe0b766aca2452b740aa1f406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e85286e9_6dce0da1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-08-28T18:15:46Z",
+      "side": 1,
+      "message": "Thanks for help Vadim!\n\nAlso this CL still isn\u0027t ready because go vet reports a bunch of instances of implicit proto struct value copying, so I\u0027ll upload another patchset before requesting review again.",
+      "parentUuid": "ef01c77f_e3b320f4",
+      "revId": "0d614b829f769adbe0b766aca2452b740aa1f406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
