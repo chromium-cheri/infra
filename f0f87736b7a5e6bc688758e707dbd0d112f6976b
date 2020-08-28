@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "e2192236_1c60d2a1",
+        "filename": "go/src/infra/appengine/cr-rev/backend/gitiles/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-28T19:45:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ca7250_0903f0d3",
+      "range": {
+        "startLine": 15,
+        "startChar": 49,
+        "endLine": 16,
+        "endChar": 29
+      },
+      "revId": "f0f87736b7a5e6bc688758e707dbd0d112f6976b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86595692_7a9acd73",
         "filename": "go/src/infra/appengine/cr-rev/backend/gitiles/throttling_client.go",
         "patchSetId": 3
@@ -79,6 +103,30 @@
       "revId": "f0f87736b7a5e6bc688758e707dbd0d112f6976b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82e53c4e_7dcf579c",
+        "filename": "go/src/infra/appengine/cr-rev/backend/gitiles/throttling_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-28T19:45:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86595692_7a9acd73",
+      "range": {
+        "startLine": 22,
+        "startChar": 29,
+        "endLine": 22,
+        "endChar": 41
+      },
+      "revId": "f0f87736b7a5e6bc688758e707dbd0d112f6976b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
