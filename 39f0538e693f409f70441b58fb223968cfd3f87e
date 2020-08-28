@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5d289a8_ee3a4476",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-28T16:28:00Z",
+      "side": 1,
+      "message": "It\u0027s OK to land this without the renaming of the Parent* fields and then uploading a CL that renames all three together.",
+      "revId": "39f0538e693f409f70441b58fb223968cfd3f87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c64a21c3_6b429ecc",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-28T16:28:00Z",
+      "side": 1,
+      "message": "tbh, ParentBuildID is a bad name in this place. This is part of the cros_test_platform build, so \"parent\" would refer to, say the orchestrator build that kicked us off.\n\nBuildbucketBuildID, or just BuildID is better.\nTo stay consistent though, recommend also renaming: s/ParentTaskID/SwarmingTaskID/g and s/ParentRequestUID/RequestUID/g",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 14
+      },
+      "revId": "39f0538e693f409f70441b58fb223968cfd3f87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1ab18e4_de19e4d9",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-28T16:28:00Z",
+      "side": 1,
+      "message": "Looking at tags for test_runner, the word \"parent\" may not be fully obvious (assumes that you\u0027ll connect parent to cros_test_platform, while looking at a different builder).\n\nI\u0027d recommend cros_test_platform_build_id, or ctp_build_id if the former is a mouthful.",
+      "range": {
+        "startLine": 390,
+        "startChar": 23,
+        "endLine": 390,
+        "endChar": 44
+      },
+      "revId": "39f0538e693f409f70441b58fb223968cfd3f87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fe0c9f8_baf30529",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-28T16:28:00Z",
+      "side": 1,
+      "message": "nit: I\u0027d just sort these at this point. The order doesn\u0027t reflect anything meaningful.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "39f0538e693f409f70441b58fb223968cfd3f87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
