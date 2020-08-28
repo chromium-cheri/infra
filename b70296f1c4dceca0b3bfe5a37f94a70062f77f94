@@ -1,0 +1,210 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c64abea2_d92a3db7",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T21:01:43Z",
+      "side": 1,
+      "message": "Move these constants to just before where they are used for easier reading",
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f02f5ec_c5dcc4cf",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T21:01:43Z",
+      "side": 1,
+      "message": "join with if statement per style guide",
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10319fdf_2fe4a153",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T21:01:43Z",
+      "side": 1,
+      "message": "You should defer the close right after making the client",
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86446a3f_6e5a7ab1",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T21:01:43Z",
+      "side": 1,
+      "message": "Use https://godoc.org/github.com/golang/protobuf/jsonpb for proto -\u003e json",
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef76b122_20659f21",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T21:01:43Z",
+      "side": 1,
+      "message": "suggest reqJSON instead",
+      "range": {
+        "startLine": 178,
+        "startChar": 1,
+        "endLine": 178,
+        "endChar": 10
+      },
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d602b65f_22bc974f",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T21:01:43Z",
+      "side": 1,
+      "message": "This is not safe escaping.  suggest passing the JSON in via stdin.",
+      "range": {
+        "startLine": 179,
+        "startChar": 32,
+        "endLine": 179,
+        "endChar": 36
+      },
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e7fe477_d3f403ec",
+        "filename": "go/src/infra/cros/cmd/common-tls/wrapper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T21:01:43Z",
+      "side": 1,
+      "message": "You need to add a go:generate line somewhere\nhttps://blog.golang.org/generate",
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a40d4ba8_302a653c",
+        "filename": "go/src/infra/cros/cmd/common-tls/wrapper/dut_command_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T21:01:43Z",
+      "side": 1,
+      "message": "\u003e Missing copyright statement.\n\u003e Use the following for BSD:\n\u003e Copyright \u003cyear\u003e The \u003cgroup\u003e Authors. All rights reserved.\n\u003e Use of this source code is governed by a BSD-style license that can be\n\u003e found in the LICENSE file.\n\u003e \n\u003e See: https://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++.md#file-headers\n\u003e \n\u003e Or the following for MIT: Copyright \u003cyear\u003e The \u003cgroup\u003e Authors\n\u003e \n\u003e Use of this source code is governed by a MIT-style\n\u003e license that can be found in the LICENSE file or at\n\u003e https://opensource.org/licenses/MIT.\n\nPlease fix.",
+      "parentUuid": "294e6972_9d1c9e88",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a29e2fb_b0a6db6c",
+        "filename": "go/src/infra/cros/cmd/common-tls/wrapper/dut_command_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T21:01:43Z",
+      "side": 1,
+      "message": "Probably better to parse this from signal\n\nSIGNAL_LIST \u003d [n for n in dir(signal) if n.startswith(\u0027SIG\u0027) and not n[3] \u003d\u003d \u0027_\u0027]",
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1c3278a_36615e90",
+        "filename": "go/src/infra/cros/cmd/common-tls/wrapper/dut_command_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T21:01:43Z",
+      "side": 1,
+      "message": "also reset the mask signal.pthread_sigmask",
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c0b2558_0975a056",
+        "filename": "go/src/infra/cros/cmd/common-tls/wrapper/dut_command_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T21:01:43Z",
+      "side": 1,
+      "message": "Need to pass in stdin, probably easiest way is to write a temp file and hook that up to fd 0.",
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
