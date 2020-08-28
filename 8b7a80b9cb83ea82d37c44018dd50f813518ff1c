@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "884fe418_70e71195",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-28T00:55:03Z",
+      "side": 1,
+      "message": "Will shorten",
+      "parentUuid": "09026344_9e77bb20",
+      "range": {
+        "startLine": 232,
+        "startChar": 1,
+        "endLine": 232,
+        "endChar": 19
+      },
+      "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "542a324d_bfcf8022",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 14
@@ -105,6 +129,24 @@
       "writtenOn": "2020-08-28T00:12:07Z",
       "side": 1,
       "message": "cross-CL comment: are you cleaning up the operations in lroMgr in any way?  If not, we will leak memory over time.  It\u0027s not guaranteed that the client will call delete.\n\nhttps://google.aip.dev/151#expiration",
+      "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "443b6608_21d4351c",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-28T00:55:03Z",
+      "side": 1,
+      "message": "I\u0027ll implement this in followups as lroManager would be used by other APIs as well.\n\n\"Note: A good rule of thumb for operation expiry is 30 days\"\n\nThanks for reference AIP",
+      "parentUuid": "542a324d_bfcf8022",
       "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -134,6 +176,30 @@
     },
     {
       "key": {
+        "uuid": "c80b5eed_f691d3f8",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-28T00:55:03Z",
+      "side": 1,
+      "message": "Good to know! Thanks for reference\nWill Capitalized",
+      "parentUuid": "d933397a_3b4d7834",
+      "range": {
+        "startLine": 344,
+        "startChar": 15,
+        "endLine": 344,
+        "endChar": 24
+      },
+      "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff600ce9_64adb001",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 14
@@ -145,6 +211,24 @@
       "writtenOn": "2020-08-28T00:12:07Z",
       "side": 1,
       "message": "You don\u0027t need this check anymore?  pool.Get is doing it.",
+      "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8dfc170_da0611ae",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-28T00:55:03Z",
+      "side": 1,
+      "message": "It\u0027s still required, as Dial returns a client, but no saying that session will work for it.\nA sanity check here.\n\nPlease Ack",
+      "parentUuid": "ff600ce9_64adb001",
       "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -168,6 +252,24 @@
     },
     {
       "key": {
+        "uuid": "a801c124_0e36c90b",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-28T00:55:03Z",
+      "side": 1,
+      "message": "This is after a reboot when the client connection is known to be bad.\nThe deferred Put() will only close the latest of what \"c\" is set to.\nSo explicitly closing this client is required as another Get() is done on addr.",
+      "parentUuid": "855b9e7b_1ed56db7",
+      "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "abaf707d_49672230",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 14
@@ -185,6 +287,24 @@
     },
     {
       "key": {
+        "uuid": "468e405f_bde6e319",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-28T00:55:03Z",
+      "side": 1,
+      "message": "Comment above on why using single defer ^",
+      "parentUuid": "abaf707d_49672230",
+      "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebb69f65_a6d590bd",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 14
@@ -196,6 +316,24 @@
       "writtenOn": "2020-08-28T00:12:07Z",
       "side": 1,
       "message": "You don\u0027t need this check anymore?  pool.Get is doing it.",
+      "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a4e0b79_e8524e06",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-28T00:55:03Z",
+      "side": 1,
+      "message": "It\u0027s still required as Dial might return a non sessionable?",
+      "parentUuid": "ebb69f65_a6d590bd",
       "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
