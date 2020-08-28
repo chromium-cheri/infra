@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5668af5d_3b5921e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-08-28T14:47:22Z",
+      "side": 1,
+      "message": "Robbie, Vadim, I confirmed it didn\u0027t help.\n\nSee from https://crrev.com/c/2372702 patchset #2:\n\nhttps://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket.appspot.com/8870716346371939296/+/u/go_test/stdout\n\n    fatal error: runtime: out of memory\n\nIt\u0027s unfortunate.\n\nHere\u0027s a comparison with and without GOMAXPROCS. For folks reading at home, you can confirm by clicking through \"execution details\".\n\nhttps://crrev.com/c/2372702/2 with GOMAXPROCS\u003d2\nhttps://ci.chromium.org/p/infra/builders/try/luci-go-try-mac/b8870716346371939360?\ngo test: 29:25 (task timeout)\nhttps://ci.chromium.org/p/infra/builders/try/luci-go-try-trusty-64/b8870716346371939328?\ngo test: 14:28\nhttps://ci.chromium.org/p/infra/builders/try/luci-go-try-win/b8870716346371939312?\ngo test: 27:12 (task timeout)\nhttps://ci.chromium.org/p/infra/builders/try/luci-go-try-xenial-64/b8870716346371939296?\ngo test: 13:57\n\nhttps://crrev.com/c/2372702/1 without GOMAXPROCS\nhttps://ci.chromium.org/p/infra/builders/try/luci-go-try-mac/b8871077253102799328?\ngo test: 24:46\nhttps://ci.chromium.org/p/infra/builders/try/luci-go-try-trusty-64/b8871077253102799296?\ngo test: 16:09\nhttps://ci.chromium.org/p/infra/builders/try/luci-go-try-win/b8871077253102799280?\ngo test: 24:22\nhttps://ci.chromium.org/p/infra/builders/try/luci-go-try-xenial-64/b8871077253102799264?\ngo test: 9:00\n\nThe data is inconclusive, so I\u0027ll revert. For my go generate CL, I think I\u0027ll split it up and move on.",
+      "revId": "59adfabeba0a014b93da19694413a688dcfa1ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
