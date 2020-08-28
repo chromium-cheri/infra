@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e97de018_7e453b31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T19:50:19Z",
+      "side": 1,
+      "message": "Something about the Gerrit UI makes me accidentally +1 CLs.",
+      "revId": "ffbb49ebaa63b354cbbc5d0a4c9f8b717fba7900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffa07ceb_07a35b6d",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-28T19:50:19Z",
+      "side": 1,
+      "message": "You should close the new session here.",
+      "revId": "ffbb49ebaa63b354cbbc5d0a4c9f8b717fba7900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
