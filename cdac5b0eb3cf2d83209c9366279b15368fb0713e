@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "140fefce_a8af1707",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-28T21:35:27Z",
+      "side": 1,
+      "message": "With gitiles package refactoring, do you still think we should do this? This will require another round of refactoring to properly propagate gitiles client to newGitilesImporter and its factory in importer.go as otherwise it won\u0027t be testable.",
+      "parentUuid": "e49c3a05_85c87e1e",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "cdac5b0eb3cf2d83209c9366279b15368fb0713e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afec0cad_cfcf578b",
         "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6ec4cffe_9f8ebb0e",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-28T21:35:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afec0cad_cfcf578b",
+      "range": {
+        "startLine": 87,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 12
+      },
+      "revId": "cdac5b0eb3cf2d83209c9366279b15368fb0713e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a047679d_a27d6b89",
         "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2020-08-26T00:19:50Z",
       "side": 1,
       "message": "why not have this live on gitilesImporter (e.g. on that options struct I mentioned above)?",
+      "range": {
+        "startLine": 210,
+        "startChar": 1,
+        "endLine": 210,
+        "endChar": 8
+      },
+      "revId": "cdac5b0eb3cf2d83209c9366279b15368fb0713e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43128596_1e74403d",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-28T21:35:27Z",
+      "side": 1,
+      "message": "This has been refactored in previous cl and it\u0027s no longer used.",
+      "parentUuid": "a047679d_a27d6b89",
       "range": {
         "startLine": 210,
         "startChar": 1,
@@ -91,6 +163,30 @@
       "revId": "cdac5b0eb3cf2d83209c9366279b15368fb0713e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d33c3f5b_c955b628",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-28T21:35:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e3561d3_e9ef19be",
+      "range": {
+        "startLine": 239,
+        "startChar": 6,
+        "endLine": 239,
+        "endChar": 13
+      },
+      "revId": "cdac5b0eb3cf2d83209c9366279b15368fb0713e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
