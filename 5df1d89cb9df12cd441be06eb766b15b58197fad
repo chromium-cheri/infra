@@ -16,6 +16,24 @@
       "revId": "5df1d89cb9df12cd441be06eb766b15b58197fad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f054d48_66cba965",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-08-28T17:17:38Z",
+      "side": 1,
+      "message": "Just about to update, should have updated the commit message after uploading new patchset... :-)",
+      "parentUuid": "7239c363_0ae1e0ac",
+      "revId": "5df1d89cb9df12cd441be06eb766b15b58197fad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
