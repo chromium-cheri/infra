@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a1df9743_8ba854d8",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/controller.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-28T22:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b39c59e_97454cbe",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "revId": "21f77fbfb45bb50a1cbb6071cd8a987c03b7f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27d72501_314f0c40",
         "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/controller.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "21f77fbfb45bb50a1cbb6071cd8a987c03b7f8de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08a2caac_ce355813",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/controller.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-08-28T22:28:48Z",
+      "side": 1,
+      "message": "Done. I checked dispatcher package and it would complicate setup while providing only little benefit. In case we need to get fancy here, we can revisit.",
+      "parentUuid": "27d72501_314f0c40",
+      "range": {
+        "startLine": 34,
+        "startChar": 38,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "21f77fbfb45bb50a1cbb6071cd8a987c03b7f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
