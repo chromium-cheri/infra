@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d5dc6ab_fbdb3be7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-08-28T16:21:41Z",
+      "side": 1,
+      "message": "nit: The commit message could be more informative.\n\n    cros_test_platform: Make args.Generator directly instantiable\n\n    There is no value in the args.NewGenerator() function since it simply sets all arguments in the struct.\n\nThe problem with \"Refactor generator\" is that I expect to see that commit message O(10) times at least in a year, especially if it\u0027s me writing the code ;)",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "1372afcbf7a18fa86470396877e0be798e5444c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
