@@ -16,6 +16,29 @@
       "revId": "13d14bc1723820416f543c27e05235b5372088c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9a143f6_165ff713",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-28T16:11:08Z",
+      "side": 1,
+      "message": "the problem is that _version_cache may already have _cache_key in it; self._tags will never be populated. I really believe that _version_cache should be updated to store instance id + tags and self._tags should go away. There is no reason to have a parallel cache, and many reasons not to.",
+      "range": {
+        "startLine": 82,
+        "startChar": 35,
+        "endLine": 82,
+        "endChar": 49
+      },
+      "revId": "13d14bc1723820416f543c27e05235b5372088c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
