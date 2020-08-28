@@ -19,10 +19,10 @@ type contextMap map[common.GitRepository]callbackFunc
 //
 // Callbacks are used to test call expectations, set via SetFakeRunCallback
 // method.
-func newFakeImporter(ctx context.Context, repo common.GitRepository) (importer, error) {
+func newFakeImporter(ctx context.Context, repo common.GitRepository) importer {
 	return &fakeImporter{
 		repo: repo,
-	}, nil
+	}
 }
 
 // Run starts import of desired repository.
