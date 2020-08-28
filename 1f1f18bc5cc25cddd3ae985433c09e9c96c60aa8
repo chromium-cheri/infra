@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f3be3466_54ecdd8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-28T21:31:10Z",
+      "side": 1,
+      "message": "Ah that\u0027s a great idea, thanks! I wanted to be more specific on what else has changed, nut I lost track myself... Uploading the original one as the first patch will solve this perfectly.",
+      "parentUuid": "f09a3c21_003f503a",
+      "range": {
+        "startLine": 13,
+        "startChar": 21,
+        "endLine": 13,
+        "endChar": 35
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3b5a044_d94ae7de",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -136,6 +160,30 @@
     },
     {
       "key": {
+        "uuid": "3d8d1a8c_d6ea0c0e",
+        "filename": "go/src/infra/tools/result_adapter/cmd_json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-28T21:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56c0b447_a1dba969",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 4
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a00513d1_f6369060",
         "filename": "go/src/infra/tools/result_adapter/cmd_json.go",
         "patchSetId": 3
@@ -156,6 +204,30 @@
       "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ba802e6_e42d598a",
+        "filename": "go/src/infra/tools/result_adapter/cmd_json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-28T21:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a00513d1_f6369060",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 6
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -182,6 +254,30 @@
     },
     {
       "key": {
+        "uuid": "8a2193d5_f0d3db41",
+        "filename": "go/src/infra/tools/result_adapter/cmd_json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-28T21:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "329a0f14_7a656d30",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 12
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb20c6c2_b576ba0f",
         "filename": "go/src/infra/tools/result_adapter/cmd_json.go",
         "patchSetId": 3
@@ -205,6 +301,30 @@
     },
     {
       "key": {
+        "uuid": "4e430496_7e356893",
+        "filename": "go/src/infra/tools/result_adapter/cmd_json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-28T21:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb20c6c2_b576ba0f",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 1
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa621a28_7f88c71d",
         "filename": "go/src/infra/tools/result_adapter/cmd_json.go",
         "patchSetId": 3
@@ -216,6 +336,30 @@
       "writtenOn": "2020-08-28T07:18:38Z",
       "side": 1,
       "message": "this doesn\u0027t tell much",
+      "range": {
+        "startLine": 101,
+        "startChar": 65,
+        "endLine": 101,
+        "endChar": 95
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a480b183_66ef3ffd",
+        "filename": "go/src/infra/tools/result_adapter/cmd_json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-28T21:31:10Z",
+      "side": 1,
+      "message": "Done. But actually I don\u0027t like the new comment either.  Any suggestions to make it better? Or should I just remove it since it doesn\u0027t provide any additional information?",
+      "parentUuid": "aa621a28_7f88c71d",
       "range": {
         "startLine": 101,
         "startChar": 65,
@@ -251,6 +395,30 @@
     },
     {
       "key": {
+        "uuid": "1cb85eb1_00b06b38",
+        "filename": "go/src/infra/tools/result_adapter/cmd_json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-28T21:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b762f44f_cdbac259",
+      "range": {
+        "startLine": 102,
+        "startChar": 38,
+        "endLine": 102,
+        "endChar": 70
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f7d4209_60427b1a",
         "filename": "go/src/infra/tools/result_adapter/json.go",
         "patchSetId": 3
@@ -271,6 +439,30 @@
       "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd835475_70157152",
+        "filename": "go/src/infra/tools/result_adapter/json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-28T21:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f7d4209_60427b1a",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -297,6 +489,30 @@
     },
     {
       "key": {
+        "uuid": "9d28a907_c9cc2286",
+        "filename": "go/src/infra/tools/result_adapter/json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-28T21:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c94ff52_846b9e72",
+      "range": {
+        "startLine": 422,
+        "startChar": 5,
+        "endLine": 423,
+        "endChar": 7
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76490f8a_a872b727",
         "filename": "go/src/infra/tools/result_adapter/json.go",
         "patchSetId": 3
@@ -320,6 +536,30 @@
     },
     {
       "key": {
+        "uuid": "e88714d4_37add079",
+        "filename": "go/src/infra/tools/result_adapter/json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-28T21:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76490f8a_a872b727",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 2
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6dc4c1bb_bfb6ff72",
         "filename": "go/src/infra/tools/result_adapter/util.go",
         "patchSetId": 3
@@ -340,6 +580,30 @@
       "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a91eab8_509e51da",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-08-28T21:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dc4c1bb_bfb6ff72",
+      "range": {
+        "startLine": 65,
+        "startChar": 30,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
