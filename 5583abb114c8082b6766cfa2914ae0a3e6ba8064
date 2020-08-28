@@ -16,6 +16,109 @@
       "revId": "5583abb114c8082b6766cfa2914ae0a3e6ba8064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0aa3dc8d_f2363e5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-28T20:18:04Z",
+      "side": 1,
+      "message": "In general I don\u0027t see any logging happens on the healthy pass. Correct me if I\u0027m wrong on this. But I don\u0027t think its quite healthy to have no logs at all. For example quick-provision logs quite a few important things like the progress of the partition updates, etc.",
+      "revId": "5583abb114c8082b6766cfa2914ae0a3e6ba8064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a7627fc_3e684e1f",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-28T20:18:04Z",
+      "side": 1,
+      "message": "Are you sure about this? Looking for example a CQ run for a CL:\nhttps://ci.chromium.org/p/chromeos/builders/cq/edgar-cq/b8871069258533901472?\n\nThe version specified is:\nR87-13428.0.0-37051\n\nLooking at the gsbucket for that built, its even worse:\nR87-13428.0.0-37051-8871069258533901472\nhttps://pantheon.corp.google.com/storage/browser/chromeos-image-archive/edgar-cq/R87-13428.0.0-37051-8871069258533901472;tab\u003dobjects?prefix\u003d\n\nYou can probably mount one of these images and look to see what is the version too.\n\nSo I don\u0027t think you have make any assumption about the format of the version. You just have to grab whatever it is in the image.",
+      "range": {
+        "startLine": 28,
+        "startChar": 16,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "5583abb114c8082b6766cfa2914ae0a3e6ba8064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f3ce27f_5238ec76",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-28T20:18:04Z",
+      "side": 1,
+      "message": "why are we trying to ignore the error at this level? can\u0027t we just let this command fail and handle the failure (ignore) here?",
+      "range": {
+        "startLine": 97,
+        "startChar": 26,
+        "endLine": 97,
+        "endChar": 34
+      },
+      "revId": "5583abb114c8082b6766cfa2914ae0a3e6ba8064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e82ac22_5c9828e9",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-28T20:18:04Z",
+      "side": 1,
+      "message": "for the first version I\u0027m really afraid this parallelisim might cause problems since we have never tested this in the lab. is it possible to do this sequential for now and once we settled down the lab with this implementation switch it to parallel?",
+      "revId": "5583abb114c8082b6766cfa2914ae0a3e6ba8064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c804d997_4f41bc16",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-28T20:18:04Z",
+      "side": 1,
+      "message": "Can you at least log it when the versions are equal?",
+      "range": {
+        "startLine": 433,
+        "startChar": 4,
+        "endLine": 433,
+        "endChar": 29
+      },
+      "revId": "5583abb114c8082b6766cfa2914ae0a3e6ba8064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
