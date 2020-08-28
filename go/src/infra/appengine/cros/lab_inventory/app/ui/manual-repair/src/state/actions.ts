@@ -54,7 +54,7 @@ export const getRepairRecord =
  * @param hostname - The hostname of the device.
  * @param headers - The additional HTML headers to be passed. These will include
  *     auth headers for user auth.
- * @returns The response from the RPC.
+ * @returns         The response from the RPC.
  */
 export const getRecordInfo =
     (hostname: string, headers: {[key: string]: string}) => dispatch => {
@@ -74,7 +74,7 @@ export const getRecordInfo =
  * @param hostname - The hostname of the device.
  * @param headers - The additional HTML headers to be passed. These will include
  *     auth headers for user auth.
- * @returns The response from the RPC.
+ * @returns         The response from the RPC.
  */
 export const getDeviceInfo =
     (hostname: string, headers: {[key: string]: string}) => dispatch => {
@@ -85,4 +85,24 @@ export const getDeviceInfo =
           .call('inventory.Inventory', 'GetCrosDevices', deviceMsg, headers)
           .then(res => dispatch(receiveDeviceInfo(res.data[0])))
           .catch(err => dispatch(receiveDeviceInfoError(err)));
+    };
+
+/**
+ * Call inventory.Inventory/CreateDeviceManualRepairRecord rpc for manual repair
+ * record information.
+ *
+ * @param record  Record object of the record to be created in datastore.
+ * @param headers The additional HTML headers to be passed. These will include
+ *     auth headers for user auth.
+ * @returns       The response from the RPC.
+ */
+export const createRepairRecord =
+    (record: Object, headers: {[key: string]: string}) => dispatch => {
+      const recordMsg:
+          {[key: string]: Object} = {'device_repair_record': record};
+      return prpcClient
+          .call(
+              'inventory.Inventory', 'CreateDeviceManualRepairRecord',
+              recordMsg, headers)
+          .catch(err => dispatch(receiveRecordInfoError(err)));
     };
