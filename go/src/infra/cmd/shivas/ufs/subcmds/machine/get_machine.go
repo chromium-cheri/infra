@@ -141,7 +141,7 @@ func printMachineNormal(entities []proto.Message, tsv, keysOnly bool) error {
 		return nil
 	}
 	if tsv {
-		utils.PrintTSVMachines(entities, false)
+		utils.PrintTSVPlatforms(entities, false)
 		return nil
 	}
 	machine := entities[0].(*ufspb.Machine)
