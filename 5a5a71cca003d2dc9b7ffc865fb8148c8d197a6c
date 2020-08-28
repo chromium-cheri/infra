@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed3f2fc8_15f664a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-08-28T18:57:28Z",
+      "side": 1,
+      "message": "LGTM + Can you avoid the string \"Can be specified multiple times\" for every option",
+      "revId": "5a5a71cca003d2dc9b7ffc865fb8148c8d197a6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
