@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "96265105_af36c85f",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-28T23:04:24Z",
+      "side": 1,
+      "message": "Done\nThanks for refence!",
+      "parentUuid": "eeb7fb3b_e3df64bd",
+      "revId": "dd3111ca0ad3c8d501072d56c6668da139aeb579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5bca8cd_806d1a2e",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 4
@@ -59,6 +77,30 @@
     },
     {
       "key": {
+        "uuid": "4e630717_119873fd",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-28T23:04:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5bca8cd_806d1a2e",
+      "range": {
+        "startLine": 351,
+        "startChar": 39,
+        "endLine": 351,
+        "endChar": 42
+      },
+      "revId": "dd3111ca0ad3c8d501072d56c6668da139aeb579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "771a1b6a_268cc4c5",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 4
@@ -73,6 +115,24 @@
       "revId": "dd3111ca0ad3c8d501072d56c6668da139aeb579",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f92739b4_be955cb7",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-28T23:04:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "771a1b6a_268cc4c5",
+      "revId": "dd3111ca0ad3c8d501072d56c6668da139aeb579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +153,24 @@
     },
     {
       "key": {
+        "uuid": "9fd31a3c_5736459f",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-28T23:04:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06f58570_1e323298",
+      "revId": "dd3111ca0ad3c8d501072d56c6668da139aeb579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e89d9171_33480458",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 4
@@ -110,6 +188,24 @@
     },
     {
       "key": {
+        "uuid": "ef9c900d_d775d849",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-28T23:04:24Z",
+      "side": 1,
+      "message": "Instead of helpers, decided to use local variables.",
+      "parentUuid": "e89d9171_33480458",
+      "revId": "dd3111ca0ad3c8d501072d56c6668da139aeb579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e47c1ea_00f35ee4",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 4
@@ -124,6 +220,24 @@
       "revId": "dd3111ca0ad3c8d501072d56c6668da139aeb579",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "005ea9ba_04420256",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-28T23:04:24Z",
+      "side": 1,
+      "message": "SG, inlined",
+      "parentUuid": "2e47c1ea_00f35ee4",
+      "revId": "dd3111ca0ad3c8d501072d56c6668da139aeb579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
