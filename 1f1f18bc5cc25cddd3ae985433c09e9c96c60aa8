@@ -95,6 +95,24 @@
     },
     {
       "key": {
+        "uuid": "fdccf553_563bf425",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-28T07:21:57Z",
+      "side": 1,
+      "message": "that\u0027s 1.5K files. https://screenshot.googleplex.com/78HFQg2P7FoSdfA\n\nSELECT COUNT(*) FROM Artifacts \nWHERE InvocationId\u003d\"dae8b134:u-chanli-2020-08-28-06-40-00-e3d544d9d146168e\"\n\nOur artifact uploading is very slow.",
+      "parentUuid": "b14edf91_3a541580",
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56c0b447_a1dba969",
         "filename": "go/src/infra/tools/result_adapter/cmd_json.go",
         "patchSetId": 3
