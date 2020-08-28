@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 
 	"encoding/json"
 	tricium "infra/tricium/api/v1"
@@ -402,7 +403,7 @@ func TestAdjustCommitMessage(t *testing.T) {
 			},
 		}
 		adjustCommitMessageComment(comment)
-		So(comment, ShouldResemble, &tricium.Data_Comment{
+		So(comment, ShouldResembleProto, &tricium.Data_Comment{
 			Category:  "Foo",
 			Message:   "Bar",
 			StartLine: 5 + numHeaderLines,
@@ -430,7 +431,7 @@ func TestAdjustCommitMessage(t *testing.T) {
 			Message:  "Bar",
 		}
 		adjustCommitMessageComment(comment)
-		So(comment, ShouldResemble, &tricium.Data_Comment{
+		So(comment, ShouldResembleProto, &tricium.Data_Comment{
 			Category: "Foo",
 			Message:  "Bar",
 		})

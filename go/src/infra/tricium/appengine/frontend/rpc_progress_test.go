@@ -11,6 +11,7 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/luci/auth/identity"
+	. "go.chromium.org/luci/common/testing/assertions"
 	ds "go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/auth"
@@ -109,7 +110,7 @@ func TestProgress(t *testing.T) {
 			}
 			response, err := server.Progress(ctx, request)
 			So(err, ShouldBeNil)
-			So(response, ShouldResemble, &tricium.ProgressResponse{
+			So(response, ShouldResembleProto, &tricium.ProgressResponse{
 				RunId: strconv.FormatInt(runID, 10),
 				State: tricium.State_SUCCESS,
 				FunctionProgress: []*tricium.FunctionProgress{
@@ -138,7 +139,7 @@ func TestProgress(t *testing.T) {
 				},
 			}
 			response, err := server.Progress(ctx, request)
-			So(response, ShouldResemble, &tricium.ProgressResponse{})
+			So(response, ShouldResembleProto, &tricium.ProgressResponse{})
 			So(err, ShouldBeNil)
 		})
 

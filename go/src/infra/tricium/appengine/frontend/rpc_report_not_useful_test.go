@@ -10,6 +10,7 @@ import (
 
 	"github.com/golang/protobuf/jsonpb"
 	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 	ds "go.chromium.org/luci/gae/service/datastore"
 	tq "go.chromium.org/luci/gae/service/taskqueue"
 
@@ -64,7 +65,7 @@ func TestReportNotUseful(t *testing.T) {
 			request := &tricium.ReportNotUsefulRequest{CommentId: commentID}
 			response, err := server.ReportNotUseful(ctx, request)
 			So(err, ShouldBeNil)
-			So(response, ShouldResemble, &tricium.ReportNotUsefulResponse{
+			So(response, ShouldResembleProto, &tricium.ReportNotUsefulResponse{
 				Owner:             "qyearsley@chromium.org",
 				MonorailComponent: "Infra>Platform>Tricium",
 			})
@@ -102,13 +103,13 @@ func TestReportNotUseful(t *testing.T) {
 			request := &tricium.ReportNotUsefulRequest{CommentId: commentID}
 			response, err := server.ReportNotUseful(ctx, request)
 			So(err, ShouldBeNil)
-			So(response, ShouldResemble, &tricium.ReportNotUsefulResponse{
+			So(response, ShouldResembleProto, &tricium.ReportNotUsefulResponse{
 				Owner:             "qyearsley@chromium.org",
 				MonorailComponent: "Infra>Platform>Tricium",
 			})
 			response, err = server.ReportNotUseful(ctx, request)
 			So(err, ShouldBeNil)
-			So(response, ShouldResemble, &tricium.ReportNotUsefulResponse{
+			So(response, ShouldResembleProto, &tricium.ReportNotUsefulResponse{
 				Owner:             "qyearsley@chromium.org",
 				MonorailComponent: "Infra>Platform>Tricium",
 			})

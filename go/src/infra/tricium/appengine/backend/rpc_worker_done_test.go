@@ -12,6 +12,7 @@ import (
 	"github.com/golang/protobuf/jsonpb"
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/luci/common/data/stringset"
+	. "go.chromium.org/luci/common/testing/assertions"
 	ds "go.chromium.org/luci/gae/service/datastore"
 
 	"infra/qscheduler/qslib/tutils"
@@ -20,8 +21,6 @@ import (
 	"infra/tricium/appengine/common/gerrit"
 	"infra/tricium/appengine/common/track"
 	"infra/tricium/appengine/common/triciumtest"
-
-	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 // MockIsolator mocks the Isolator interface for testing.
@@ -585,7 +584,7 @@ func TestCreateAnalysisResults(t *testing.T) {
 		So(tutils.Timestamp(result.RequestedTime), ShouldEqual, areq.Received)
 		So(len(result.Files), ShouldEqual, len(areq.Files))
 		for i := 0; i < len(result.Files); i++ {
-			So(result.Files[i], ShouldResemble, &areq.Files[i])
+			So(result.Files[i], ShouldResembleProto, &areq.Files[i])
 		}
 		So(len(result.Comments), ShouldEqual, len(comments))
 		for i, gcomment := range result.Comments {

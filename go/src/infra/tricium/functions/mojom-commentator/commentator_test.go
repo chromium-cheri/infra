@@ -10,7 +10,9 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
-	"infra/tricium/api/v1"
+	. "go.chromium.org/luci/common/testing/assertions"
+
+	tricium "infra/tricium/api/v1"
 )
 
 func analyzeTestFile(t *testing.T, name string) []*tricium.Data_Comment {
@@ -44,7 +46,7 @@ func TestMojomCommentator(t *testing.T) {
 
 	Convey("Missing a method comment on an otherwise-commeneted interface", t, func() {
 		results := analyzeTestFile(t, "partial_comments.mojom")
-		So(results, ShouldResemble, []*tricium.Data_Comment{{
+		So(results, ShouldResembleProto, []*tricium.Data_Comment{{
 			Category:  "MojomCommentator/method",
 			Message:   methodError,
 			StartLine: 7,
@@ -55,7 +57,7 @@ func TestMojomCommentator(t *testing.T) {
 	Convey("Missing comments on multiple interfaces and methods", t, func() {
 		path := "bad.mojom"
 		results := analyzeTestFile(t, path)
-		So(results, ShouldResemble, []*tricium.Data_Comment{
+		So(results, ShouldResembleProto, []*tricium.Data_Comment{
 			{
 				Category:  "MojomCommentator/interface",
 				Message:   `Interface "Foo"` + interfaceErrorFragment,

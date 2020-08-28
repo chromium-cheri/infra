@@ -10,8 +10,9 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 
-	"infra/tricium/api/v1"
+	tricium "infra/tricium/api/v1"
 )
 
 func TestPylintParsingFunctions(t *testing.T) {
@@ -111,7 +112,7 @@ func TestPylintParsingFunctions(t *testing.T) {
 
 		Convey("Parsing valid line gives a comment", func() {
 			line := "src/foo.py:45:12 [warning/unused-argument] Unused argument 'z'"
-			So(parsePylintLine(line), ShouldResemble, &tricium.Data_Comment{
+			So(parsePylintLine(line), ShouldResembleProto, &tricium.Data_Comment{
 				Category: "Pylint/warning/unused-argument",
 				Message: "Unused argument 'z'.\n" +
 					"To disable, add: # pylint: disable=unused-argument",
@@ -123,7 +124,7 @@ func TestPylintParsingFunctions(t *testing.T) {
 
 		Convey("Unused variable gives a special-case warning", func() {
 			line := "src/foo.py:45:12 [warning/undefined-variable] Undefined variable 'z'"
-			So(parsePylintLine(line), ShouldResemble, &tricium.Data_Comment{
+			So(parsePylintLine(line), ShouldResembleProto, &tricium.Data_Comment{
 				Category: "Pylint/warning/undefined-variable",
 				Message: "Undefined variable 'z'.\n" +
 					"This check could give false positives when there are wildcard imports\n" +

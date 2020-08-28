@@ -10,8 +10,9 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 
-	"infra/tricium/api/v1"
+	tricium "infra/tricium/api/v1"
 )
 
 func TestSpellCheckerAnalyzeFiles(t *testing.T) {
@@ -58,7 +59,7 @@ func TestSpellCheckerAnalyzeFiles(t *testing.T) {
 	Convey("Analyzing simple file with one misspelling generates one comment", t, func() {
 		results := &tricium.Data_Results{}
 		analyzeFile(bufio.NewScanner(strings.NewReader("Updat the thing")), "", true, nil, results)
-		So(results, ShouldResemble, &tricium.Data_Results{
+		So(results, ShouldResembleProto, &tricium.Data_Results{
 			Comments: []*tricium.Data_Comment{
 				{
 					Path:      "",
@@ -109,7 +110,7 @@ func TestSpellCheckerAnalyzeFiles(t *testing.T) {
 		fileContent := "TODO(nams): do someting\nFIXME(zuser): fix me\n"
 		results := &tricium.Data_Results{}
 		analyzeFile(bufio.NewScanner(strings.NewReader(fileContent)), "test.txt", true, cp[".txt"], results)
-		So(results.Comments, ShouldResemble, []*tricium.Data_Comment{
+		So(results.Comments, ShouldResembleProto, []*tricium.Data_Comment{
 			{
 				Path:      "test.txt",
 				Message:   `"someting" is a possible misspelling of "something".`,

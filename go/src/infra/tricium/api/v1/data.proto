@@ -6,6 +6,8 @@ syntax = "proto3";
 
 package tricium;
 
+option go_package = "infra/tricium/api/v1;tricium";
+
 // Tricium data types.
 //
 // Any data type provided or needed by a Tricium function.

@@ -17,6 +17,7 @@ import (
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
+	. "go.chromium.org/luci/common/testing/assertions"
 	ds "go.chromium.org/luci/gae/service/datastore"
 	tq "go.chromium.org/luci/gae/service/taskqueue"
 	"go.chromium.org/luci/server/auth"
@@ -360,7 +361,7 @@ func TestPollProjectBasicBehavior(t *testing.T) {
 						return ar.Files[i].Path < ar.Files[j].Path
 					})
 					So(err, ShouldBeNil)
-					So(ar.Files, ShouldResemble, []*tricium.Data_File{
+					So(ar.Files, ShouldResembleProto, []*tricium.Data_File{
 						{
 							Path:     "binary.png",
 							IsBinary: true,

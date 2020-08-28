@@ -5,17 +5,19 @@
 package main
 
 import (
+	"bufio"
+	"strings"
 	"testing"
 
-	"bufio"
 	. "github.com/smartystreets/goconvey/convey"
-	"infra/tricium/api/v1"
-	"strings"
+	. "go.chromium.org/luci/common/testing/assertions"
+
+	tricium "infra/tricium/api/v1"
 )
 
 func TestCheckSpaceMix(t *testing.T) {
 	Convey("Finds tab + single space mix", t, func() {
-		So(checkSpaceMix("test.file", "\t code", 1), ShouldResemble, &tricium.Data_Comment{
+		So(checkSpaceMix("test.file", "\t code", 1), ShouldResembleProto, &tricium.Data_Comment{
 			Path:      "test.file",
 			Category:  "Spacey/SpaceMix",
 			Message:   "Found mix of white space characters",
@@ -55,7 +57,7 @@ func TestCheckSpaceMix(t *testing.T) {
 	})
 
 	Convey("Finds tab + multiple space mix", t, func() {
-		So(checkSpaceMix("test.file", "\t  code", 1), ShouldResemble, &tricium.Data_Comment{
+		So(checkSpaceMix("test.file", "\t  code", 1), ShouldResembleProto, &tricium.Data_Comment{
 			Path:      "test.file",
 			Category:  "Spacey/SpaceMix",
 			Message:   "Found mix of white space characters",
@@ -95,7 +97,7 @@ func TestCheckSpaceMix(t *testing.T) {
 	})
 
 	Convey("Finds space + tab mix", t, func() {
-		So(checkSpaceMix("test.file", " \tcode", 1), ShouldResemble, &tricium.Data_Comment{
+		So(checkSpaceMix("test.file", " \tcode", 1), ShouldResembleProto, &tricium.Data_Comment{
 			Path:      "test.file",
 			Category:  "Spacey/SpaceMix",
 			Message:   "Found mix of white space characters",
@@ -135,7 +137,7 @@ func TestCheckSpaceMix(t *testing.T) {
 	})
 
 	Convey("Finds other whitespace mix", t, func() {
-		So(checkSpaceMix("test.file", "\t\v\f...", 1), ShouldResemble, &tricium.Data_Comment{
+		So(checkSpaceMix("test.file", "\t\v\f...", 1), ShouldResembleProto, &tricium.Data_Comment{
 			Path:      "test.file",
 			Category:  "Spacey/SpaceMix",
 			Message:   "Found mix of white space characters",
@@ -193,7 +195,7 @@ func TestCheckSpaceMix(t *testing.T) {
 
 func TestCheckTrailingSpace(t *testing.T) {
 	Convey("Finds single trailing space", t, func() {
-		So(checkTrailingSpace("test.file", "code ", 1), ShouldResemble, &tricium.Data_Comment{
+		So(checkTrailingSpace("test.file", "code ", 1), ShouldResembleProto, &tricium.Data_Comment{
 			Path:      "test.file",
 			Category:  "Spacey/TrailingSpace",
 			Message:   "Found trailing space",
@@ -220,7 +222,7 @@ func TestCheckTrailingSpace(t *testing.T) {
 	})
 
 	Convey("Finds multiple trailing spaces", t, func() {
-		So(checkTrailingSpace("test.file", "code  ", 1), ShouldResemble, &tricium.Data_Comment{
+		So(checkTrailingSpace("test.file", "code  ", 1), ShouldResembleProto, &tricium.Data_Comment{
 			Path:      "test.file",
 			Category:  "Spacey/TrailingSpace",
 			Message:   "Found trailing space",
@@ -255,7 +257,7 @@ func TestCheckTrailingSpace(t *testing.T) {
 func TestCheckTrailingLines(t *testing.T) {
 	Convey("Finds trailing lines at the end of a file", t, func() {
 		So(analyzeFile(bufio.NewScanner(strings.NewReader("some code\nsome more code\n\n\n")),
-			"file.path"), ShouldResemble, []*tricium.Data_Comment{
+			"file.path"), ShouldResembleProto, []*tricium.Data_Comment{
 			{
 				Category:  "Spacey/TrailingLines",
 				Message:   "Found empty line(s) at the end of the file",

@@ -10,8 +10,9 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 
-	"infra/tricium/api/v1"
+	tricium "infra/tricium/api/v1"
 )
 
 func TestPylintParsingFunctions(t *testing.T) {
@@ -72,7 +73,7 @@ func TestPylintParsingFunctions(t *testing.T) {
 
 		Convey("Parsing valid line gives a comment", func() {
 			line := "test.cc:148:  This is the helpful explanation  [readability/foo] [4]"
-			So(parseCpplintLine(line), ShouldResemble, &tricium.Data_Comment{
+			So(parseCpplintLine(line), ShouldResembleProto, &tricium.Data_Comment{
 				Category: "Cpplint/readability/foo",
 				Message: "This is the helpful explanation (confidence 4/5).\n" +
 					"To disable, add: // NOLINT(readability/foo)",
@@ -92,7 +93,7 @@ func TestPylintParsingFunctions(t *testing.T) {
 
 		Convey("An extra note is added for include_what_you_use", func() {
 			line := "test.cc:148:  Add #include <foo> for foo  [build/include_what_you_use] [4]"
-			So(parseCpplintLine(line), ShouldResemble, &tricium.Data_Comment{
+			So(parseCpplintLine(line), ShouldResembleProto, &tricium.Data_Comment{
 				Category: "Cpplint/build/include_what_you_use",
 				Message: ("Add #include <foo> for foo\n" +
 					"Note: This check is known to produce false positives, " +

@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 
 	tricium "infra/tricium/api/v1"
 )
@@ -35,7 +36,7 @@ func TestConfigCheck(t *testing.T) {
 
 	Convey("Analyze Config JSON file with warning: many experiments", t, func() {
 		results := analyzeJSONTestFile(t, "configs/many_experiments.json")
-		So(results, ShouldResemble, []*tricium.Data_Comment{
+		So(results, ShouldResembleProto, []*tricium.Data_Comment{
 			{
 				Category:  category + "/Experiments",
 				Message:   fmt.Sprintf(manyExperimentsWarning, "TestConfig1"),
@@ -47,7 +48,7 @@ func TestConfigCheck(t *testing.T) {
 
 	Convey("Analyze Config JSON file with two warnings: many configs many experiments", t, func() {
 		results := analyzeJSONTestFile(t, "configs/many_configs_many_exp.json")
-		So(results, ShouldResemble, []*tricium.Data_Comment{
+		So(results, ShouldResembleProto, []*tricium.Data_Comment{
 			{
 				Category:  category + "/Experiments",
 				Message:   fmt.Sprintf(manyExperimentsWarning, "TestConfig1"),
