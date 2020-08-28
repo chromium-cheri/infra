@@ -118,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "1df00aaf_1d32bd28",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-08-28T23:43:59Z",
+      "side": 1,
+      "message": "Ah, the linter yelled at me for: W: 23, 0: Redefining built-in \u0027reduce\u0027 (redefined-builtin)",
+      "parentUuid": "3ffe5ba0_2a7a82bd",
+      "range": {
+        "startLine": 122,
+        "startChar": 25,
+        "endLine": 122,
+        "endChar": 31
+      },
+      "revId": "665839c1fe9ed5410ca2c1504ac17af1d47ff6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9335ff6c_d09031ef",
         "filename": "appengine/monorail/framework/framework_bizobj.py",
         "patchSetId": 5
