@@ -19,6 +19,92 @@
     },
     {
       "key": {
+        "uuid": "d68d61dd_32a6d244",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-08-28T18:29:57Z",
+      "side": 1,
+      "message": "High level, this direction seems reasonable.\n\nAlso interested in response to Jessan\u0027s question re: caching only requested keys in FetchItems.\n\nA few other knits inline.",
+      "revId": "665839c1fe9ed5410ca2c1504ac17af1d47ff6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3f0b0ac_f0ff6678",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-08-28T18:29:57Z",
+      "side": 1,
+      "message": "This is a concise and reasonable way to express this behavior and I appreciate what this does for readability by removing the awkward line continuations.\n\nFYI, reduce() is being moved from builtins to functools module in Python3. I\u0027m not sure if functools.reduce() is available as a transitional aid but if so should use.",
+      "range": {
+        "startLine": 122,
+        "startChar": 25,
+        "endLine": 122,
+        "endChar": 31
+      },
+      "revId": "665839c1fe9ed5410ca2c1504ac17af1d47ff6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9335ff6c_d09031ef",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-08-28T18:29:57Z",
+      "side": 1,
+      "message": "I always feel guilty for this sort of critique, but the combination of nesting and density here is approaching some readability limits for me in comparison to surrounding code.\n\nPossible solution I could see is related_ids computation being factored out. Alternatively, a comment or two to break up the distinct phases of this would be helpful.",
+      "range": {
+        "startLine": 448,
+        "startChar": 26,
+        "endLine": 448,
+        "endChar": 45
+      },
+      "revId": "665839c1fe9ed5410ca2c1504ac17af1d47ff6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "006b8986_a6eef078",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-08-28T18:29:57Z",
+      "side": 1,
+      "message": "You can also use `related_ids +\u003d ...` to be more concise or `related_ids.extend(...)` for more consistency with the use of `related_ids.append()` above.",
+      "range": {
+        "startLine": 459,
+        "startChar": 22,
+        "endLine": 459,
+        "endChar": 33
+      },
+      "revId": "665839c1fe9ed5410ca2c1504ac17af1d47ff6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f36ed1c2_76063c5b",
         "filename": "appengine/monorail/services/project_svc.py",
         "patchSetId": 5
