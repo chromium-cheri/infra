@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c749c9a7_17a5ef44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-28T17:41:04Z",
+      "side": 1,
+      "message": "SG, I\u0027ll make a follow CLs for this.",
+      "parentUuid": "d2395727_10177671",
+      "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdd67b78_cc7c9c7c",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 14
@@ -68,6 +86,24 @@
       "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8d8b9c3_ab43bb13",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-28T17:41:04Z",
+      "side": 1,
+      "message": "Done, instead of rootDiskPartDelim/rootPartNum, using rootDisk/rootPartDelim/rootPartNum",
+      "parentUuid": "bdd67b78_cc7c9c7c",
+      "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "15643b00_c119e980",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-28T17:41:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "884fe418_70e71195",
+      "range": {
+        "startLine": 232,
+        "startChar": 1,
+        "endLine": 232,
+        "endChar": 19
+      },
+      "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "542a324d_bfcf8022",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 14
@@ -150,6 +210,24 @@
       "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48394aa8_69de847f",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-28T17:41:04Z",
+      "side": 1,
+      "message": "Bug opened at: crbug.com/1123065",
+      "parentUuid": "443b6608_21d4351c",
+      "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +275,30 @@
       "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52240fb4_90e54242",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-28T17:41:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c80b5eed_f691d3f8",
+      "range": {
+        "startLine": 344,
+        "startChar": 15,
+        "endLine": 344,
+        "endChar": 24
+      },
+      "revId": "8b7a80b9cb83ea82d37c44018dd50f813518ff1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
