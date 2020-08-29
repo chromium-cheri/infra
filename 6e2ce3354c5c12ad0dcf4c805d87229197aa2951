@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ff56d90_1bba1668",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-08-29T07:42:35Z",
+      "side": 1,
+      "message": "FYI: Robbie has landed a fix: https://crrev.com/c/2381897, so this CL is no longer needed.\nBut, 👍 for keeping the tree green.",
+      "revId": "6e2ce3354c5c12ad0dcf4c805d87229197aa2951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
