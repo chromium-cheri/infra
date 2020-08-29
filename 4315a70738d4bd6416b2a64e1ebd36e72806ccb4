@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "864155cb_7907cce9",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/fake_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-29T07:42:32Z",
+      "side": 1,
+      "message": "consideration: it\u0027s reasonable to have \u0027test\u0027 fields in your production struct for this purpose. For example gitilesImporter could have a `fakeRun` private method which the real Run implementation checks and calls if set.\n\nThis could even be in the Options struct, too :)",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "4315a70738d4bd6416b2a64e1ebd36e72806ccb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
