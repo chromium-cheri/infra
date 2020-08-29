@@ -144,6 +144,24 @@
     },
     {
       "key": {
+        "uuid": "074188dc_a8d08cad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-29T19:34:55Z",
+      "side": 1,
+      "message": "i think there is a slight chance that we will have to port fixes, but what I was trying to say is that the chances are small because the both copies will exist for a relatively short period of time, and we didn\u0027t change this code a lot for the past 6mo. Even if we encounter a bug which we need to apply in both places, I think the amount of that the extra work is less than building abstractions and refactoring existing code.\n\nso the reason is that the expected amount of bugfixing work is less than the expected amount of refactoring work (plus extra complexity after one of the copies is removed)",
+      "parentUuid": "c6999d9d_44093c05",
+      "revId": "b2158855bd31b36ab6a0f02c1d7e008d5169e4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acfacc9d_622ca4ce",
         "filename": "go/src/infra/tools/result_adapter/cmd_gtest.go",
         "patchSetId": 7
