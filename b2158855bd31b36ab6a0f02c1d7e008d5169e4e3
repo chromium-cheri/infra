@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "10f60152_397c2dc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-29T07:51:44Z",
+      "side": 1,
+      "message": "I\u0027m a bit surprised that we copied the code here instead of:\n  * move deriver code to a commonly accessible package\n  * use the same package for the cli tool and deriver (so that if we need to _fix_ something we only fix it once)\n  * when we turn down deriver, move the code fully into the cli tool (or a library in the cli tool)\n\n?",
+      "revId": "b2158855bd31b36ab6a0f02c1d7e008d5169e4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acfacc9d_622ca4ce",
         "filename": "go/src/infra/tools/result_adapter/cmd_gtest.go",
         "patchSetId": 7
@@ -39,6 +56,29 @@
       "revId": "b2158855bd31b36ab6a0f02c1d7e008d5169e4e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "753093c0_2696c0fa",
+        "filename": "go/src/infra/tools/result_adapter/cmd_json.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-29T07:51:44Z",
+      "side": 1,
+      "message": "it looks like available is duplicating data in normPathToFullPath?",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 12
+      },
+      "revId": "b2158855bd31b36ab6a0f02c1d7e008d5169e4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
