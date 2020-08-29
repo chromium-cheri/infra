@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9e18b0f_459a7d6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-29T01:05:34Z",
+      "side": 1,
+      "message": "LGTM. This is just nits",
+      "revId": "b2158855bd31b36ab6a0f02c1d7e008d5169e4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "acfacc9d_622ca4ce",
+        "filename": "go/src/infra/tools/result_adapter/cmd_gtest.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-29T01:05:34Z",
+      "side": 1,
+      "message": "the point of text.Doc is that you can break lines (in a readable way), but the end result will look like they were written joined",
+      "range": {
+        "startLine": 24,
+        "startChar": 60,
+        "endLine": 24,
+        "endChar": 61
+      },
+      "revId": "b2158855bd31b36ab6a0f02c1d7e008d5169e4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

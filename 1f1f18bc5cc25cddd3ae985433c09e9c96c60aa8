@@ -372,6 +372,30 @@
     },
     {
       "key": {
+        "uuid": "7241edea_d651cfc7",
+        "filename": "go/src/infra/tools/result_adapter/cmd_json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-29T01:05:34Z",
+      "side": 1,
+      "message": "i this ps7 is better than before. i think either what you have in ps7 or no comment at all.",
+      "parentUuid": "a480b183_66ef3ffd",
+      "range": {
+        "startLine": 101,
+        "startChar": 65,
+        "endLine": 101,
+        "endChar": 95
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b762f44f_cdbac259",
         "filename": "go/src/infra/tools/result_adapter/cmd_json.go",
         "patchSetId": 3
@@ -501,6 +525,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "1c94ff52_846b9e72",
+      "range": {
+        "startLine": 422,
+        "startChar": 5,
+        "endLine": 423,
+        "endChar": 7
+      },
+      "revId": "1f1f18bc5cc25cddd3ae985433c09e9c96c60aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5b246bf_023a9584",
+        "filename": "go/src/infra/tools/result_adapter/json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-29T01:05:34Z",
+      "side": 1,
+      "message": "nice. could you inline `a` even further though :)",
+      "parentUuid": "9d28a907_c9cc2286",
       "range": {
         "startLine": 422,
         "startChar": 5,
