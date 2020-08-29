@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6034398_16f40261",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-29T07:40:50Z",
+      "side": 1,
+      "message": "lgtm, but please split this struct up into separate pieces; it\u0027s doing quite a lot right now (and seems to have some logical split)",
+      "revId": "f9e2e15bd9e062a8134924a12aa6b6886a0a7ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09e42789_e4c17ace",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-29T07:40:50Z",
+      "side": 1,
+      "message": "why doesn\u0027t `withLease` do this? If acquireLease must be separate, I would expect that it returns some handle to the acquired lease, and this handle would have `withLease` on it. I don\u0027t like that acquireLease is mutating `imp`. imo it would be better to have `withLease` keep all lease-related state internal to itself.\n\nIn fact, I think that the whole \u0027lease\u0027 business should be decoupled from the scanning stuff. Right now they\u0027re all smooshed together in one object. I could see 3 objects:\n  importLeaser\n  gitilesScanner\n  gitilesImporter (uses the other two)",
+      "range": {
+        "startLine": 79,
+        "startChar": 12,
+        "endLine": 79,
+        "endChar": 24
+      },
+      "revId": "f9e2e15bd9e062a8134924a12aa6b6886a0a7ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "736ab603_2f6d302a",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-29T07:40:50Z",
+      "side": 1,
+      "message": "imo just `clock.Now(ctx)` would be fine?",
+      "range": {
+        "startLine": 94,
+        "startChar": 30,
+        "endLine": 94,
+        "endChar": 38
+      },
+      "revId": "f9e2e15bd9e062a8134924a12aa6b6886a0a7ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdcee19d_d2455d57",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-29T07:40:50Z",
+      "side": 1,
+      "message": "same (note that clock value is still in a cancel\u0027d context, in case that\u0027s what you\u0027re trying to avoid. The same is true for logging, for example)",
+      "range": {
+        "startLine": 112,
+        "startChar": 11,
+        "endLine": 112,
+        "endChar": 14
+      },
+      "revId": "f9e2e15bd9e062a8134924a12aa6b6886a0a7ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad01b6f0_0cceb795",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-29T07:40:50Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 141,
+        "startChar": 9,
+        "endLine": 141,
+        "endChar": 12
+      },
+      "revId": "f9e2e15bd9e062a8134924a12aa6b6886a0a7ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba223469_5910dd5d",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-29T07:40:50Z",
+      "side": 1,
+      "message": "you get the idea :)",
+      "range": {
+        "startLine": 169,
+        "startChar": 28,
+        "endLine": 169,
+        "endChar": 31
+      },
+      "revId": "f9e2e15bd9e062a8134924a12aa6b6886a0a7ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01fafe42_c9a3cf4a",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-29T07:40:50Z",
+      "side": 1,
+      "message": "This seems potentially gigantic? Maybe do a size estimate for chromium\u0027s main ref and include that here?\n\nWhat if, instead, you just did one datastore read for every 100 (or 500, or whatever) writes? If the entity is already there then you\u0027re done. At most you could waste \u003cbatchsize\u003e writes. You could even be fancy and grow the batch size for each iteration (e.g. 32 -\u003e 64 -\u003e 128 -\u003e etc.) so that in the steady state you don\u0027t overshoot by much, but in a \u0027fresh import\u0027 of a big repo you don\u0027t blow out memory keeping every commit.",
+      "range": {
+        "startLine": 212,
+        "startChar": 3,
+        "endLine": 212,
+        "endChar": 63
+      },
+      "revId": "f9e2e15bd9e062a8134924a12aa6b6886a0a7ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b7ca651_a3466867",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-29T07:40:50Z",
+      "side": 1,
+      "message": "this needs a lock. maps are not goroutine safe",
+      "range": {
+        "startLine": 241,
+        "startChar": 19,
+        "endLine": 241,
+        "endChar": 34
+      },
+      "revId": "f9e2e15bd9e062a8134924a12aa6b6886a0a7ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e704443_84787ad5",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-29T07:40:50Z",
+      "side": 1,
+      "message": "note that go.chromium.org/luci/common/data/stringset is a bit easier to use.",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 48
+      },
+      "revId": "f9e2e15bd9e062a8134924a12aa6b6886a0a7ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
