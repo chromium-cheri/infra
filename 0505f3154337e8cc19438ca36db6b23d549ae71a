@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "5ee6b8ef_d861c1b6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/chrome_platform_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-29T00:35:35Z",
+      "side": 1,
+      "message": "same as the last CL, want to make sure the id is populated to user in error msg.",
+      "parentUuid": "a0fa45e0_74be29b2",
+      "range": {
+        "startLine": 191,
+        "startChar": 3,
+        "endLine": 191,
+        "endChar": 76
+      },
+      "revId": "0505f3154337e8cc19438ca36db6b23d549ae71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "738d761c_e29499c8",
         "filename": "go/src/infra/unifiedfleet/app/controller/drac_test.go",
         "patchSetId": 4
@@ -53,6 +77,30 @@
       "writtenOn": "2020-08-28T19:08:13Z",
       "side": 1,
       "message": "Not required?",
+      "range": {
+        "startLine": 608,
+        "startChar": 3,
+        "endLine": 608,
+        "endChar": 72
+      },
+      "revId": "0505f3154337e8cc19438ca36db6b23d549ae71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35308f8c_beeeb8f9",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-29T00:35:35Z",
+      "side": 1,
+      "message": "same as the last CL, want to make sure the id is populated to user in error msg.",
+      "parentUuid": "738d761c_e29499c8",
       "range": {
         "startLine": 608,
         "startChar": 3,
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "14320678_f99aba3a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_prototype_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-29T00:35:35Z",
+      "side": 1,
+      "message": "same as the last CL, want to make sure the id is populated to user in error msg.",
+      "parentUuid": "a67c7802_4f11fa86",
+      "range": {
+        "startLine": 117,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 87
+      },
+      "revId": "0505f3154337e8cc19438ca36db6b23d549ae71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4235eab0_35d2f428",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_test.go",
         "patchSetId": 4
@@ -111,6 +183,30 @@
     },
     {
       "key": {
+        "uuid": "0f754eba_db3b2990",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-29T00:35:35Z",
+      "side": 1,
+      "message": "same as the last CL, want to make sure the id is populated to user in error msg.",
+      "parentUuid": "4235eab0_35d2f428",
+      "range": {
+        "startLine": 621,
+        "startChar": 3,
+        "endLine": 621,
+        "endChar": 75
+      },
+      "revId": "0505f3154337e8cc19438ca36db6b23d549ae71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8baaace0_ea966714",
         "filename": "go/src/infra/unifiedfleet/app/controller/rack_lse_prototype_test.go",
         "patchSetId": 4
@@ -122,6 +218,30 @@
       "writtenOn": "2020-08-28T19:08:13Z",
       "side": 1,
       "message": "Please remove all such occurrences. We should not be testing if the error message contains the name of the entity",
+      "range": {
+        "startLine": 117,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 84
+      },
+      "revId": "0505f3154337e8cc19438ca36db6b23d549ae71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ff59aa5_b1099493",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack_lse_prototype_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-29T00:35:35Z",
+      "side": 1,
+      "message": "same as the last CL, want to make sure the id is populated to user in error msg.",
+      "parentUuid": "8baaace0_ea966714",
       "range": {
         "startLine": 117,
         "startChar": 3,
