@@ -16,6 +16,24 @@
       "revId": "5a5a71cca003d2dc9b7ffc865fb8148c8d197a6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da5ce7fe_e684a19f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-29T00:21:31Z",
+      "side": 1,
+      "message": "add Name(s) for every help str. Keep this for more obvious notice to users.",
+      "parentUuid": "ed3f2fc8_15f664a5",
+      "revId": "5a5a71cca003d2dc9b7ffc865fb8148c8d197a6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
