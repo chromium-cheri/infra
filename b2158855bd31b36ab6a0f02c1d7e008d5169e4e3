@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "37e34e3b_ed348a79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-29T16:57:53Z",
+      "side": 1,
+      "message": "kitchen and led coexist since 2017, and when led was developed, we didn\u0027t have plans to delete kitchen.\n\nunlike kitchen, the two copies of this code are expected to co-exist only for a quarter: it is a KR to delete the other copy: https://screenshot.googleplex.com/64SGZnDyzV6YhR3\nbesides Chan, Scott is also working in the same direction because his task is to start using resultSink in web tests, bypassing deriver (which hosts the other copy)\n\ni think these cases have different requirements",
+      "parentUuid": "d485ffed_e1a94173",
+      "revId": "b2158855bd31b36ab6a0f02c1d7e008d5169e4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acfacc9d_622ca4ce",
         "filename": "go/src/infra/tools/result_adapter/cmd_gtest.go",
         "patchSetId": 7
