@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "fc306e6d_f9010239",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-29T08:26:59Z",
+      "side": 1,
+      "message": "I think this was mean we\u0027d need to pull code out of internal package, pick which symbols should be public, introduce a new abstraction for TestResult and Artifact protos (the two pieces of code produces different protos: pb.TestResults vs sinkpb.TestResult). After all of this, we\u0027d start using this in one place, and remove the usage in another, so the abstract interface would have only one implementation, and a *single* caller of the code would live in a different repo (related code is better be closer to each other).\n\noverall, i think it would be more work than necessary given that we are trying only to move this code (not share), and this isn\u0027t code that we want to advertise (we really want to delete it)",
+      "parentUuid": "54784d8e_6e65b64f",
+      "revId": "b2158855bd31b36ab6a0f02c1d7e008d5169e4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acfacc9d_622ca4ce",
         "filename": "go/src/infra/tools/result_adapter/cmd_gtest.go",
         "patchSetId": 7
