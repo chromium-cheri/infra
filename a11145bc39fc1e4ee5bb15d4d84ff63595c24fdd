@@ -771,6 +771,30 @@
     },
     {
       "key": {
+        "uuid": "a54e2d10_5cc4fe1b",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-29T00:38:24Z",
+      "side": 1,
+      "message": "Let\u0027s agree to disagree then. The problem you\u0027re trying to solve doesn\u0027t really manifest anywhere, but the problem I was trying to get happens and I\u0027ve done it. And I think you\u0027re contradicting yourself. If the API should account the possibility of misuse, then \"cat\" + filename is a misuse that could be prevented by allowing array list instead.\n\nCheers 😎",
+      "parentUuid": "27da2fa4_a9aa28c8",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "a11145bc39fc1e4ee5bb15d4d84ff63595c24fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b82f8b6b_fedaa362",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 7

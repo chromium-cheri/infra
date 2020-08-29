@@ -22,6 +22,30 @@
       "revId": "a7e91647fbfd0a6a05d3d9229ad9d4dfe18222bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8f4a991_f0aa47a3",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-29T00:38:24Z",
+      "side": 1,
+      "message": "I didn\u0027t say to raise error for failures. I also suggested to ignore the failure. But do the ignore in the golang side, not the bash side and just log it. This way if for some reason one of these system daemons are not stopping and causing issues later, we can see it from the logs.",
+      "parentUuid": "67d2e37d_8ddf60bd",
+      "range": {
+        "startLine": 97,
+        "startChar": 19,
+        "endLine": 97,
+        "endChar": 48
+      },
+      "revId": "a7e91647fbfd0a6a05d3d9229ad9d4dfe18222bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -165,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "93c4e1fd_e65bb726",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-29T00:38:24Z",
+      "side": 1,
+      "message": "This regex is not used for the version you read from the DUT. its used for parsing the given image path in the proto. In the example you gave the image path is:\n\ngs://chromeos-image-archive/eve-cq/R86-13400.0.0-36428-8872309070162097040\n\nThat\u0027s a totally different version number. I think we should figure out how they are different and how they can get converted to each other. Did I miss anything?",
+      "parentUuid": "2412e150_901c1de4",
+      "range": {
+        "startLine": 28,
+        "startChar": 16,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "5583abb114c8082b6766cfa2914ae0a3e6ba8064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f3ce27f_5238ec76",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 16
@@ -365,6 +389,24 @@
       "side": 1,
       "message": "The bottleneck is the network not disk writes.\nThis concurrency allows concurrent download of root (~1.2GB compressed) + stateful (~800MB compressed).\n\nI hope this can stick and revert if it doesn\u0027t work well, but since they write to completely different partitions I don\u0027t see a problem.",
       "parentUuid": "ad21afab_ed39cf42",
+      "revId": "5583abb114c8082b6766cfa2914ae0a3e6ba8064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06cd8b0e_e489ff28",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-08-29T00:38:24Z",
+      "side": 1,
+      "message": "\u003e The bottleneck is the network not disk writes.\n\nWhat is your evidence of that given in the lab environment?\n\nI\u0027m also not worried much about it, but since it is never been used in the lab, I\u0027m not sure how it would work overall. But I think as long as we are rolling this out gradually, it should be fine. We can see the results with this.",
+      "parentUuid": "bd940001_2d336da3",
       "revId": "5583abb114c8082b6766cfa2914ae0a3e6ba8064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
