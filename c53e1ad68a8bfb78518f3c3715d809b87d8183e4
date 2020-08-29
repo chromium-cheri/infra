@@ -16,6 +16,23 @@
       "revId": "c53e1ad68a8bfb78518f3c3715d809b87d8183e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de60a87f_c6f0ca42",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/controller_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-29T07:46:12Z",
+      "side": 1,
+      "message": "this all seems very complicated to me; It would be clearer, imo to:\n\n   repo :\u003d common.GitRepository{}\n   fi :\u003d newFakeImporter()\n   fi[repo] \u003d func(...) {\n    called++ ...\n   }\n   repo.testImporter \u003d fi\n \n?",
+      "revId": "c53e1ad68a8bfb78518f3c3715d809b87d8183e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
