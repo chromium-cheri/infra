@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "185b2938_32dc902e",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-29T07:19:24Z",
+      "side": 1,
+      "message": "imo we should prefer passing explicitly unless we don\u0027t have a choice (e.g. we have to pass through a layer which we don\u0027t control that doesn\u0027t care about gitiles clients).\n\nCan be a followup cl to the chain tho.\n\nUltimately the choice is yours, but that\u0027s my recommendation.",
+      "parentUuid": "140fefce_a8af1707",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "cdac5b0eb3cf2d83209c9366279b15368fb0713e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afec0cad_cfcf578b",
         "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
         "patchSetId": 1
@@ -140,6 +164,30 @@
       "revId": "cdac5b0eb3cf2d83209c9366279b15368fb0713e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c61fb711_96108707",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-08-29T07:19:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "43128596_1e74403d",
+      "range": {
+        "startLine": 210,
+        "startChar": 1,
+        "endLine": 210,
+        "endChar": 8
+      },
+      "revId": "cdac5b0eb3cf2d83209c9366279b15368fb0713e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
