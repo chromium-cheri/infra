@@ -903,6 +903,7 @@ func DeleteMachineLSEHost(ctx context.Context, machinelseName string) error {
 		}
 		lseCopy := proto.Clone(lse).(*ufspb.MachineLSE)
 		lse.Nic = ""
+		lse.Vlan = ""
 		lse.ResourceState = ufspb.State_STATE_DEPLOYED_PRE_SERVING
 		if _, err := inventory.BatchUpdateMachineLSEs(ctx, []*ufspb.MachineLSE{lse}); err != nil {
 			return errors.Annotate(err, "Failed to update host %q", machinelseName).Err()
