@@ -30,9 +30,9 @@ func importCrimson(ctx context.Context) (err error) {
 	}
 	logging.Infof(ctx, "Querying host %s", machineDBHost)
 	logging.Infof(ctx, "Comparing crimson with UFS before importing")
-	if err := compareCrimson(ctx, machineDBHost); err != nil {
-		logging.Warningf(ctx, "Fail to generate sync diff: %s", err.Error())
-	}
+	// if err := compareCrimson(ctx, machineDBHost); err != nil {
+	// 	logging.Warningf(ctx, "Fail to generate sync diff: %s", err.Error())
+	// }
 	logging.Infof(ctx, "Finish exporting diff from crimson to UFS to Google Storage")
 	sv := &frontend.FleetServerImpl{}
 	logging.Infof(ctx, "Importing chrome platforms")
