@@ -42,7 +42,7 @@ type MachineLSEEntity struct {
 	State                 string   `gae:"state"`
 	OS                    []string `gae:"os"`
 	VirtualDatacenter     string   `gae:"virtualdatacenter"`
-	Nic                   string   `gae:"nic"`
+	//Nic                   string   `gae:"nic"`
 	// ufspb.MachineLSE cannot be directly used as it contains pointer.
 	MachineLSE []byte `gae:",noindex"`
 }
@@ -81,8 +81,8 @@ func newMachineLSEEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEnti
 		State:                 p.GetResourceState().String(),
 		OS:                    ufsds.GetOSIndex(p.GetChromeBrowserMachineLse().GetOsVersion().GetValue()),
 		VirtualDatacenter:     p.GetChromeBrowserMachineLse().GetVirtualDatacenter(),
-		Nic:                   p.GetNic(),
-		MachineLSE:            machineLSE,
+		//Nic:                   p.GetNic(),
+		MachineLSE: machineLSE,
 	}, nil
 }
 

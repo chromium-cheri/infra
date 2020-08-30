@@ -43,11 +43,11 @@ func checkAccess(ctx context.Context, rpcName string, _ proto.Message) (context.
 	cfg := config.Get(ctx)
 	var accessGroup *config.LuciAuthGroup
 	switch rpcName {
-	case "AddCrosDevices", "UpdateCrosDevicesSetup", "BatchUpdateDevices", "CreateDeviceManualRepairRecord", "UpdateDeviceManualRepairRecord":
+	case "AddCrosDevices", "UpdateCrosDevicesSetup", "BatchUpdateDevices":
 		accessGroup = cfg.GetSetupWriters()
 	case "GetCrosDevices", "DeviceConfigsExists", "ListCrosDevicesLabConfig", "GetDeviceManualRepairRecord":
 		accessGroup = cfg.GetReaders()
-	case "UpdateDutsStatus":
+	case "UpdateDutsStatus", "CreateDeviceManualRepairRecord", "UpdateDeviceManualRepairRecord":
 		accessGroup = cfg.GetStatusWriters()
 	case "DeleteCrosDevices":
 		accessGroup = cfg.GetPrivilegedWriters()

@@ -137,7 +137,7 @@ func (fs *FleetServerImpl) GetDHCPConfig(ctx context.Context, req *ufsAPI.GetDHC
 	return dhcp, err
 }
 
-// BatchGetDHCPConfigs gets a batch of dhcp records from database.
+// BatchGetDHCPConfigs gets a dhcp record from database.
 func (fs *FleetServerImpl) BatchGetDHCPConfigs(ctx context.Context, req *ufsAPI.BatchGetDHCPConfigsRequest) (rsp *ufsAPI.BatchGetDHCPConfigsResponse, err error) {
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)

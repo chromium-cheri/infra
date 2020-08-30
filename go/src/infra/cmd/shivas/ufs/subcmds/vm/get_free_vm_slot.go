@@ -42,13 +42,13 @@ Fetches 5 vm slots by manufacturer of chrome platform.
 
 		c.Flags.IntVar(&c.number, "n", 0, "the number of free vm slots to fetch.")
 
-		c.Flags.Var(flag.StringSlice(&c.zones), "zone", "Name(s) of a zone to filter by. Can be specified multiple times."+cmdhelp.ZoneFilterHelpText)
-		c.Flags.Var(flag.StringSlice(&c.racks), "rack", "Name(s) of a rack to filter by. Can be specified multiple times.")
-		c.Flags.Var(flag.StringSlice(&c.machines), "machine", "Name(s) of a machine to filter by. Can be specified multiple times.")
-		c.Flags.Var(flag.StringSlice(&c.manufacturers), "man", "Name(s) of a manufacturer to filter by. Can be specified multiple times.")
-		c.Flags.Var(flag.StringSlice(&c.oses), "os", "Name(s) of a tag to filter by. Can be specified multiple times.")
-		c.Flags.Var(flag.StringSlice(&c.vdcs), "vdc", "Name(s) of a virtual datacenter to filter by. Can be specified multiple times.")
-		c.Flags.Var(flag.StringSlice(&c.states), "state", "Name(s) of a state to filter by. Can be specified multiple times."+cmdhelp.StateFilterHelpText)
+		c.Flags.Var(flag.StringSlice(&c.zones), "zone", "Name of a zone to filter by. Can be specified multiple times."+cmdhelp.ZoneFilterHelpText)
+		c.Flags.Var(flag.StringSlice(&c.racks), "rack", "Name of a rack to filter by. Can be specified multiple times.")
+		c.Flags.Var(flag.StringSlice(&c.machines), "machine", "Name of a machine to filter by. Can be specified multiple times.")
+		c.Flags.Var(flag.StringSlice(&c.manufacturers), "man", "Name of a manufacturer to filter by. Can be specified multiple times.")
+		c.Flags.Var(flag.StringSlice(&c.oses), "os", "Name of a tag to filter by. Can be specified multiple times.")
+		c.Flags.Var(flag.StringSlice(&c.vdcs), "vdc", "Name of a virtual datacenter to filter by. Can be specified multiple times.")
+		c.Flags.Var(flag.StringSlice(&c.states), "state", "Name of a state to filter by. Can be specified multiple times."+cmdhelp.StateFilterHelpText)
 		return c
 	},
 }

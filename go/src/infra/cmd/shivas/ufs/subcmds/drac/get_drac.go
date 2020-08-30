@@ -47,13 +47,13 @@ Gets the drac and prints the output in the user-specified format.`,
 		c.Flags.IntVar(&c.pageSize, "n", 0, cmdhelp.ListPageSizeDesc)
 		c.Flags.BoolVar(&c.keysOnly, "keys", false, cmdhelp.KeysOnlyText)
 
-		c.Flags.Var(flag.StringSlice(&c.zones), "zone", "Name(s) of a zone to filter by. Can be specified multiple times."+cmdhelp.ZoneFilterHelpText)
-		c.Flags.Var(flag.StringSlice(&c.racks), "rack", "Name(s) of a rack to filter by. Can be specified multiple times.")
-		c.Flags.Var(flag.StringSlice(&c.machines), "machine", "Name(s) of a machine to filter by. Can be specified multiple times.")
-		c.Flags.Var(flag.StringSlice(&c.switches), "switch", "Name(s) of a switch to filter by. Can be specified multiple times.")
-		c.Flags.Var(flag.StringSlice(&c.switchPorts), "switchport", "Name(s) of a switch port to filter by. Can be specified multiple times.")
-		c.Flags.Var(flag.StringSlice(&c.macs), "mac", "Name(s) of a mac to filter by. Can be specified multiple times.")
-		c.Flags.Var(flag.StringSlice(&c.tags), "tag", "Name(s) of a tag to filter by. Can be specified multiple times.")
+		c.Flags.Var(flag.StringSlice(&c.zones), "zone", "Name of a zone to filter by. Can be specified multiple times."+cmdhelp.ZoneFilterHelpText)
+		c.Flags.Var(flag.StringSlice(&c.racks), "rack", "Name of a rack to filter by. Can be specified multiple times.")
+		c.Flags.Var(flag.StringSlice(&c.machines), "machine", "Name of a machine to filter by. Can be specified multiple times.")
+		c.Flags.Var(flag.StringSlice(&c.switches), "switch", "Name of a switch to filter by. Can be specified multiple times.")
+		c.Flags.Var(flag.StringSlice(&c.switchPorts), "switchport", "Name of a switch port to filter by. Can be specified multiple times.")
+		c.Flags.Var(flag.StringSlice(&c.macs), "mac", "Name of a mac to filter by. Can be specified multiple times.")
+		c.Flags.Var(flag.StringSlice(&c.tags), "tag", "Name of a tag to filter by. Can be specified multiple times.")
 		return c
 	},
 }

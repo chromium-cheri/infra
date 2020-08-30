@@ -31,7 +31,8 @@ func main() {
 		},
 		Commands: []*subcommands.Command{
 			cmdGtest(),
-			cmdJSON(),
+			// TODO(crbug.com/1108016): add cmdJson.
+			// cmdJson(),
 
 			{}, // a separator
 			subcommands.CmdHelp,
