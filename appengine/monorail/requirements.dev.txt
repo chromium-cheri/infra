@@ -1,4 +1,20 @@
 # Python 2 packages needed for dev_appserver.py. During deployment, these
 # packages are built into App Engine and included by declaring them in app.yaml.
 # https://cloud.google.com/appengine/docs/standard/python/tools/using-libraries-python-27#local_development
+
+# For binary dependencies, we'll have to provide one for each platform. We're targeting:
+# * Python: cp27m, but prefer cp27mu (CPython 2.7)
+# * OS: macosx_10_* and manylinux*
+# * Architecture: x86_64
+# All packages must be at least 3 weeks old, crbug.com/1117193#c5
+
+# Uploaded August 5, 2020
+grpcio==1.31.0 --hash=sha256:e8c3264b0fd728aadf3f0324471843f65bd3b38872bdab2a477e31ffb685dd5b
+               --hash=sha256:92e54ab65e782f227e751c7555918afaba8d1229601687e89b80c2b65d2f6642
+
+# Uploaded Nov 21, 2019
 mysqlclient==1.4.6 --hash=sha256:f3fdaa9a38752a3b214a6fe79d7cae3653731a53e577821f9187e67cbecb2e16
+
+# Uploaded Jul 29, 2020
+protobuf==3.12.4 --hash=sha256:3d59825cba9447e8f4fcacc1f3c892cafd28b964e152629b3f420a2fb5918b5a
+                 --hash=sha256:6009f3ebe761fad319b52199a49f1efa7a3729302947a78a3f5ea8e7e89e3ac2

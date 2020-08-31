@@ -1,1 +1,7 @@
 # Python 2 packages needed for production.
+
+# Uploaded Feb 24, 2020
+google-cloud-tasks==1.5.0 --hash=sha256:36aa16f0c52aa9a292b1f919d2582725731e9760393c9ca98ce599c68cbf9996
+
+# Uploaded Jun 3, 2020
+googleapis-common-protos==1.52.0 --hash=sha256:c8961760f5aad9a711d37b675be103e0cc4e9a39327e0d6d857872f698403e24
