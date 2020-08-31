@@ -11,11 +11,13 @@ import (
 	"os"
 	"strings"
 	"text/tabwriter"
+	"time"
 
 	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes"
 	"go.chromium.org/luci/common/errors"
 	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	ufspb "infra/unifiedfleet/api/v1/proto"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
@@ -281,7 +283,7 @@ func switchOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.Switch)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.GetName()),
@@ -314,6 +316,7 @@ func PrintSwitchesJSON(res []proto.Message, emit bool) {
 	fmt.Print("[")
 	for i, s := range switches {
 		s.Name = ufsUtil.RemovePrefix(s.Name)
+		s.UpdateTime = convertToLocalTimeStamp(s.GetUpdateTime())
 		PrintProtoJSON(s, emit)
 		if i < len(switches)-1 {
 			fmt.Print(",")
@@ -326,7 +329,7 @@ func PrintSwitchesJSON(res []proto.Message, emit bool) {
 func kvmFullOutputStrs(kvm *ufspb.KVM, dhcp *ufspb.DHCPConfig) []string {
 	var ts string
 	if t, err := ptypes.Timestamp(kvm.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(kvm.Name),
@@ -370,7 +373,7 @@ func kvmOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.KVM)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.GetName()),
@@ -405,6 +408,7 @@ func PrintKVMsJSON(res []proto.Message, emit bool) {
 	fmt.Print("[")
 	for i, s := range kvms {
 		s.Name = ufsUtil.RemovePrefix(s.Name)
+		s.UpdateTime = convertToLocalTimeStamp(s.GetUpdateTime())
 		PrintProtoJSON(s, emit)
 		if i < len(kvms)-1 {
 			fmt.Print(",")
@@ -430,7 +434,7 @@ func rpmOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.RPM)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.GetName()),
@@ -464,6 +468,7 @@ func PrintRPMsJSON(res []proto.Message, emit bool) {
 	fmt.Print("[")
 	for i, s := range rpms {
 		s.Name = ufsUtil.RemovePrefix(s.Name)
+		s.UpdateTime = convertToLocalTimeStamp(s.GetUpdateTime())
 		PrintProtoJSON(s, emit)
 		if i < len(rpms)-1 {
 			fmt.Print(",")
@@ -476,7 +481,7 @@ func PrintRPMsJSON(res []proto.Message, emit bool) {
 func dracFullOutputStrs(m *ufspb.Drac, dhcp *ufspb.DHCPConfig) []string {
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.Name),
@@ -521,7 +526,7 @@ func dracOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.Drac)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.Name),
@@ -558,6 +563,7 @@ func PrintDracsJSON(res []proto.Message, emit bool) {
 	fmt.Print("[")
 	for i, s := range dracs {
 		s.Name = ufsUtil.RemovePrefix(s.Name)
+		s.UpdateTime = convertToLocalTimeStamp(s.GetUpdateTime())
 		PrintProtoJSON(s, emit)
 		if i < len(dracs)-1 {
 			fmt.Print(",")
@@ -583,7 +589,7 @@ func nicOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.Nic)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.GetName()),
@@ -618,6 +624,7 @@ func PrintNicsJSON(res []proto.Message, emit bool) {
 	fmt.Print("[")
 	for i, s := range nics {
 		s.Name = ufsUtil.RemovePrefix(s.Name)
+		s.UpdateTime = convertToLocalTimeStamp(s.GetUpdateTime())
 		PrintProtoJSON(s, emit)
 		if i < len(nics)-1 {
 			fmt.Print(",")
@@ -631,7 +638,7 @@ func machineOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.Machine)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	if m.GetChromeBrowserMachine() != nil {
 		return []string{
@@ -689,6 +696,7 @@ func PrintMachinesJSON(res []proto.Message, emit bool) {
 	fmt.Print("[")
 	for i, m := range machines {
 		m.Name = ufsUtil.RemovePrefix(m.Name)
+		m.UpdateTime = convertToLocalTimeStamp(m.GetUpdateTime())
 		PrintProtoJSON(m, emit)
 		if i < len(machines)-1 {
 			fmt.Print(",")
@@ -715,7 +723,7 @@ func machineLSEPrototypeOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.MachineLSEPrototype)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	res := []string{
 		ufsUtil.RemovePrefix(m.GetName()),
@@ -758,6 +766,7 @@ func PrintMachineLSEPrototypesJSON(res []proto.Message, emit bool) {
 	fmt.Print("[")
 	for i, m := range entities {
 		m.Name = ufsUtil.RemovePrefix(m.Name)
+		m.UpdateTime = convertToLocalTimeStamp(m.GetUpdateTime())
 		PrintProtoJSON(m, emit)
 		if i < len(entities)-1 {
 			fmt.Print(",")
@@ -783,7 +792,7 @@ func rackLSEPrototypeOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.RackLSEPrototype)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	res := []string{ufsUtil.RemovePrefix(m.GetName())}
 	var peripheralTypes string
@@ -817,6 +826,7 @@ func PrintRackLSEPrototypesJSON(res []proto.Message, emit bool) {
 	fmt.Print("[")
 	for i, m := range rlseps {
 		m.Name = ufsUtil.RemovePrefix(m.Name)
+		m.UpdateTime = convertToLocalTimeStamp(m.GetUpdateTime())
 		PrintProtoJSON(m, emit)
 		if i < len(rlseps)-1 {
 			fmt.Print(",")
@@ -835,6 +845,7 @@ func PrintVlansJSON(res []proto.Message, emit bool) {
 	fmt.Print("[")
 	for i, m := range vlans {
 		m.Name = ufsUtil.RemovePrefix(m.Name)
+		m.UpdateTime = convertToLocalTimeStamp(m.GetUpdateTime())
 		PrintProtoJSON(m, emit)
 		if i < len(vlans)-1 {
 			fmt.Print(",")
@@ -860,7 +871,7 @@ func vlanOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.Vlan)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.GetName()),
@@ -900,7 +911,7 @@ func platformOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.ChromePlatform)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.GetName()),
@@ -931,6 +942,7 @@ func PrintChromePlatformsJSON(res []proto.Message, emit bool) {
 	fmt.Print("[")
 	for i, m := range platforms {
 		m.Name = ufsUtil.RemovePrefix(m.Name)
+		m.UpdateTime = convertToLocalTimeStamp(m.GetUpdateTime())
 		PrintProtoJSON(m, emit)
 		if i < len(platforms)-1 {
 			fmt.Print(",")
@@ -949,6 +961,7 @@ func PrintMachineLSEsJSON(res []proto.Message, emit bool) {
 	fmt.Print("[")
 	for i, m := range machinelses {
 		m.Name = ufsUtil.RemovePrefix(m.Name)
+		m.UpdateTime = convertToLocalTimeStamp(m.GetUpdateTime())
 		PrintProtoJSON(m, emit)
 		if i < len(machinelses)-1 {
 			fmt.Print(",")
@@ -961,7 +974,7 @@ func PrintMachineLSEsJSON(res []proto.Message, emit bool) {
 func machineLSEFullOutputStrs(lse *ufspb.MachineLSE, dhcp *ufspb.DHCPConfig) []string {
 	var ts string
 	if t, err := ptypes.Timestamp(lse.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(lse.GetName()),
@@ -1011,7 +1024,7 @@ func machineLSEOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.MachineLSE)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	machine := ""
 	if len(m.GetMachines()) == 1 {
@@ -1071,7 +1084,7 @@ func printFreeVM(host *ufspb.MachineLSE, dhcp *ufspb.DHCPConfig) {
 func vmFullOutputStrs(vm *ufspb.VM, dhcp *ufspb.DHCPConfig) []string {
 	var ts string
 	if t, err := ptypes.Timestamp(vm.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(vm.GetName()),
@@ -1115,7 +1128,7 @@ func vmOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.VM)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.GetName()),
@@ -1151,6 +1164,7 @@ func PrintVMsJSON(res []proto.Message, emit bool) {
 	fmt.Print("[")
 	for i, m := range vms {
 		m.Name = ufsUtil.RemovePrefix(m.Name)
+		m.UpdateTime = convertToLocalTimeStamp(m.GetUpdateTime())
 		PrintProtoJSON(m, emit)
 		if i < len(vms)-1 {
 			fmt.Print(",")
@@ -1176,7 +1190,7 @@ func rackOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.Rack)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.GetName()),
@@ -1210,6 +1224,7 @@ func PrintRacksJSON(res []proto.Message, emit bool) {
 	fmt.Print("[")
 	for i, m := range racks {
 		m.Name = ufsUtil.RemovePrefix(m.Name)
+		m.UpdateTime = convertToLocalTimeStamp(m.GetUpdateTime())
 		PrintProtoJSON(m, emit)
 		if i < len(racks)-1 {
 			fmt.Print(",")
@@ -1221,4 +1236,14 @@ func PrintRacksJSON(res []proto.Message, emit bool) {
 
 func strSlicesToStr(slices []string) string {
 	return strings.Join(slices, ",")
+}
+
+func convertToLocalTimeStamp(ts *timestamppb.Timestamp) *timestamppb.Timestamp {
+	tstr := ts.AsTime().Local().Format(timeFormat)
+	tlocal, err := time.Parse(timeFormat, tstr)
+	if err != nil {
+		fmt.Println("Failed to convert to local timezone")
+		return ts
+	}
+	return timestamppb.New(tlocal)
 }
