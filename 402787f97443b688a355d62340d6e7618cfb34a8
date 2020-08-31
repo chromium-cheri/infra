@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b3f8455_1dc816b0",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1545,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-31T18:00:44Z",
+      "side": 1,
+      "message": "We can skip this as MachineLSE is a top-level resource.",
+      "revId": "402787f97443b688a355d62340d6e7618cfb34a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82daac32_e2138981",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-31T18:00:44Z",
+      "side": 1,
+      "message": "BatchGet doesn\u0027t return partial result? So if one entity is not found in the batch of ids, then operations return err? Instead they want partial result in batch get.",
+      "revId": "402787f97443b688a355d62340d6e7618cfb34a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
