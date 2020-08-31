@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "074d5d16_c16d5f13",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-08-31T05:37:55Z",
+      "side": 1,
+      "message": "Ack. IMO BuildID, SwarmingTaskID and *especially* RequestUID are even worse since a Generator object generates a single build *request*. From the perspective of the to-be-created request, this is all parent info. In particular, if I read RequestUID I would assume it referred to the UID of the to-be-created request. Similarly, someone who is not extremely familiar with LUCI may assume that BuildID, SwarmingTaskID refer to the various IDs of the to-be-created test build.\n\nMy alternative suggestions:\n- \"honest\": CTPBuildID, CTPTaskID and CTPRequestUID (still confusing);\n- \"verbose\": TestPlanBuildID, TestPlanTaskID, TestPlanRequestUID.\n\nWDYT? I\u0027ll change it to whatever we decide on in a follow up CL.",
+      "parentUuid": "c64a21c3_6b429ecc",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 14
+      },
+      "revId": "39f0538e693f409f70441b58fb223968cfd3f87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1ab18e4_de19e4d9",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
         "patchSetId": 3
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "3f636111_00e0ee9b",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-08-31T05:37:55Z",
+      "side": 1,
+      "message": "I chose \"parent_buildbucket_id\" to stay consistent with the CI builders: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/master:infra/recipes/recipe_modules/cros_tags/api.py;l\u003d25;drc\u003d3a782a5100a9af0a54c80e942d757960d5e81367",
+      "parentUuid": "c1ab18e4_de19e4d9",
+      "range": {
+        "startLine": 390,
+        "startChar": 23,
+        "endLine": 390,
+        "endChar": 44
+      },
+      "revId": "39f0538e693f409f70441b58fb223968cfd3f87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fe0c9f8_baf30529",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
         "patchSetId": 3
@@ -85,6 +133,30 @@
       "revId": "39f0538e693f409f70441b58fb223968cfd3f87e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6411c95e_ff7ea7b8",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-08-31T05:37:55Z",
+      "side": 1,
+      "message": "Ack. Will reorder in a follow up CL once we decide on the names (see reply to the other comment).",
+      "parentUuid": "3fe0c9f8_baf30529",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "39f0538e693f409f70441b58fb223968cfd3f87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
