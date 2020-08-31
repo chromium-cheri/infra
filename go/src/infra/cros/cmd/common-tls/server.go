@@ -10,6 +10,7 @@ import (
 	"net"
 	"strings"
 	"sync"
+	"time"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 	"go.chromium.org/chromiumos/config/go/api/test/tls/dependencies/longrunning"
@@ -38,7 +39,8 @@ func newServer(c *grpc.ClientConn, sshConfig *ssh.ClientConfig) server {
 func (s *server) Serve(l net.Listener) error {
 	s.clientPool = newSSHClientPool(s.sshConfig)
 	defer s.clientPool.Close()
-	s.lroMgr = newLROManager()
+	s.lroMgr = newLROManager(24 * time.Hour)
+	defer s.lroMgr.Close()
 
 	server := grpc.NewServer()
 	tls.RegisterCommonServer(server, s)
