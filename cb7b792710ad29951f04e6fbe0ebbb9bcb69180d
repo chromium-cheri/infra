@@ -16,6 +16,57 @@
       "revId": "cb7b792710ad29951f04e6fbe0ebbb9bcb69180d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5f9465f_23e2d47d",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-31T20:55:20Z",
+      "side": 1,
+      "message": "The use case here is simple enough that you can use a channel rather than a context.\n\n stop :\u003d make(chan struct{})\n\n \u003c-stop\n close(stop)",
+      "revId": "cb7b792710ad29951f04e6fbe0ebbb9bcb69180d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7d38a26_8af3b8ae",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-31T20:55:20Z",
+      "side": 1,
+      "message": "Need to lock before touching the map.  Suggest moving the single cleanup into a helper method.",
+      "revId": "cb7b792710ad29951f04e6fbe0ebbb9bcb69180d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b71c95dc_167fe3a1",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-08-31T20:55:20Z",
+      "side": 1,
+      "message": "suggest starting the goroutine in new() and using Close() to stop it so the API is simpler/easier to understand.",
+      "revId": "cb7b792710ad29951f04e6fbe0ebbb9bcb69180d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
