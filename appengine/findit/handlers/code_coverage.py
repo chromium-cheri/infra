@@ -1581,3 +1581,29 @@ class ServeCodeCoverageData(BaseHandler):
         },
         'template': template,
     }
+
+
+class GeneratePerClCoverageMetricsCron(BaseHandler):
+  PERMISSION_LEVEL = Permission.APP_SELF
+
+  def HandleGet(self):
+    # Cron jobs run independently of each other. Therefore, there is no
+    # guarantee that they will run either sequentially or simultaneously.
+    #
+    # Executing per CL metrics concurrently doesn't bring much
+    # benefits, so use task queue to enforce that at most one  task
+    # can be executed at any time.
+    taskqueue.add(
+        method='GET',
+        queue_name=constants.PER_CL_COVERAGE_METRICS_QUEUE,
+        target=constants.CODE_COVERAGE_BACKEND,
+        url='/coverage/task/per-cl-coverage')
+    return {'return_code': 200}
+
+
+class GeneratePerClCoverageMetrics(BaseHandler):
+  PERMISSION_LEVEL = Permission.APP_SELF
+
+  def HandleGet(self):
+    detect_disabled_tests.StoreDisabledTestsInBigQuery()
+    return {'return_code': 200}
