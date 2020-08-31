@@ -26,6 +26,9 @@ DISABLED_PROJECTS = [
     'appengine/*',
     'infra/services/lkgr_finder',
 
+    # Taken care of by chromeperf/PRESUBMIT.py
+    'chromeperf/*',
+
     # Don't bother pylinting (these could also move to .gitignore):
     '.*/__pycache__',
     '\.git',
