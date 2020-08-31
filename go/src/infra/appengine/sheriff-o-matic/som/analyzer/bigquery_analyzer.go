@@ -149,10 +149,6 @@ var iosFilterFunc = func(r failureRow) bool {
 	return false
 }
 
-var chromeBrowserReleaseFilterFunc = func(r failureRow) bool {
-	return r.Project == "chromium" && strings.HasPrefix(r.Bucket, "ci-m")
-}
-
 var chromiumClangFilterFunc = func(r failureRow) bool {
 	if strings.Contains(r.Builder, "bisect") {
 		return false
@@ -244,6 +240,9 @@ func generateSQLQuery(ctx context.Context, tree string, appID string) (string, e
 	if tree == "fuchsia" {
 		return fmt.Sprintf(fuchsiaFailuresQuery, appID, "fuchsia", bbProjectFilter), nil
 	}
+	if tree == "chrome_browser_release" {
+		return fmt.Sprintf(selectFrom, appID, "chrome_browser_release"), nil
+	}
 	return "", fmt.Errorf("invalid tree %q", tree)
 }
 
@@ -278,7 +277,7 @@ func GetBigQueryAlerts(ctx context.Context, tree string) ([]*messages.BuildFailu
 }
 
 func shouldUseCache(tree string) bool {
-	trees := []string{"android", "chromium", "chromium.gpu", "ios", "chromium.perf", "chrome_browser_release", "chromium.clang"}
+	trees := []string{"android", "chromium", "chromium.gpu", "ios", "chromium.perf", "chromium.clang"}
 	return sliceContains(trees, tree)
 }
 
@@ -294,8 +293,6 @@ func getFilterFuncForTree(tree string) (func(failureRow) bool, error) {
 		return chromiumPerfFilterFunc, nil
 	case "ios":
 		return iosFilterFunc, nil
-	case "chrome_browser_release":
-		return chromeBrowserReleaseFilterFunc, nil
 	case "chromium.clang":
 		return chromiumClangFilterFunc, nil
 	default:

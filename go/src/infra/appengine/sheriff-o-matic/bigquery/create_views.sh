@@ -5,7 +5,7 @@
 
 # Change these values as required to set up new views.
 APP_ID=sheriff-o-matic-staging
-project_names_with_test_results=("chrome" "chromium")
+project_names_with_test_results=("chrome" "chromium" "chrome_browser_release")
 project_names_without_test_results=("chromeos" "fuchsia")
 
 resultdb_project="luci-resultdb-dev"

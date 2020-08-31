@@ -227,6 +227,42 @@ func TestGenerateSQLQuery(t *testing.T) {
 		So(err, ShouldBeNil)
 	})
 
+	Convey("Test generate SQL query for chrome browser release", t, func() {
+		treeName := "chrome_browser_release"
+		tree := &model.Tree{
+			Name: treeName,
+		}
+		So(datastore.Put(c, tree), ShouldBeNil)
+		datastore.GetTestable(c).CatchupIndexes()
+		expected := `
+			SELECT
+			  Project,
+			  Bucket,
+			  Builder,
+			  MasterName,
+			  StepName,
+			  TestNamesFingerprint,
+			  TestNamesTrunc,
+			  NumTests,
+			  BuildIdBegin,
+			  BuildIdEnd,
+			  BuildNumberBegin,
+			  BuildNumberEnd,
+			  CPRangeOutputBegin,
+			  CPRangeOutputEnd,
+			  CPRangeInputBegin,
+			  CPRangeInputEnd,
+			  CulpritIdRangeBegin,
+			  CulpritIdRangeEnd,
+			  StartTime,
+			  BuildStatus
+			FROM
+				` + "`sheriff-o-matic.chrome_browser_release.sheriffable_failures`"
+		actual, err := generateSQLQuery(c, treeName, "sheriff-o-matic")
+		So(formatQuery(actual), ShouldEqual, formatQuery(expected))
+		So(err, ShouldBeNil)
+	})
+
 	Convey("Test generate SQL query for invalid tree", t, func() {
 		_, err := generateSQLQuery(c, "abc", "sheriff-o-matic")
 		So(err, ShouldNotBeNil)
@@ -1310,8 +1346,6 @@ func TestGetFilterFuncForTree(t *testing.T) {
 		_, err = getFilterFuncForTree("chromium.perf")
 		So(err, ShouldBeNil)
 		_, err = getFilterFuncForTree("ios")
-		So(err, ShouldBeNil)
-		_, err = getFilterFuncForTree("chrome_browser_release")
 		So(err, ShouldBeNil)
 		_, err = getFilterFuncForTree("chromium.clang")
 		So(err, ShouldBeNil)
