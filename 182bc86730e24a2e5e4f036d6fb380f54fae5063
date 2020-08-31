@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1ab262c_9035e110",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/query/get.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-31T18:09:33Z",
+      "side": 0,
+      "message": "nit: We can move this file to operations package. Now query package has only get",
+      "revId": "182bc86730e24a2e5e4f036d6fb380f54fae5063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
