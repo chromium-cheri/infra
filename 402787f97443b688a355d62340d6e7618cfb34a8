@@ -50,6 +50,24 @@
       "revId": "402787f97443b688a355d62340d6e7618cfb34a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26d50fe5_282a4099",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-08-31T20:57:45Z",
+      "side": 1,
+      "message": "For BatchGet API:\n\nThe operation must be atomic: it must fail for all resources or succeed for all resources (no partial success). For situations requiring partial failures",
+      "parentUuid": "82daac32_e2138981",
+      "revId": "402787f97443b688a355d62340d6e7618cfb34a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
