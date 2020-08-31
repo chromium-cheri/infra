@@ -189,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "bdd6c377_d4bdf966",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-31T17:14:54Z",
+      "side": 1,
+      "message": "Yes you are correct in that this |versionRegex| is used for matching the proto image path, but it\u0027s also used to find the version in CHROMEOS_RELEASE_VERSION.\n\nSo, same regex is used to match the both imagepath and CHROMEOS_RELEASE_VERSION versions.\n\nI don\u0027t know of an easy way to map from build of R86-13400.0.0-36428-8872309070162097040 --\u003e 13400.0.2020_08_10_1841.\n\nOne way I can see working is to fetch the target root blob, mounting it locally and then compare the CHROMEOS_RELEASE_VERSION to see if it matches the current active CHROMEOS_RELEASE_VERSION.\n\nOr against CHROMEOS_RELEASE_BUILDER_PATH.\n\nThe current way, works nicely with builds with clean version\u0027ings.",
+      "parentUuid": "93c4e1fd_e65bb726",
+      "range": {
+        "startLine": 28,
+        "startChar": 16,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "5583abb114c8082b6766cfa2914ae0a3e6ba8064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f3ce27f_5238ec76",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 16
@@ -410,6 +434,24 @@
       "revId": "5583abb114c8082b6766cfa2914ae0a3e6ba8064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44b65226_6c57fe28",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-31T17:14:54Z",
+      "side": 1,
+      "message": "Testing lab DUTs + different GS Cache servers, the networking speeds vary.\n\nI\u0027ll follow the gradual rollout with CacheForDut API implementation + TLS overall.\n\nWill have followups CLs once that work is in place.\nThank you! Ack\u0027ed",
+      "parentUuid": "06cd8b0e_e489ff28",
+      "revId": "5583abb114c8082b6766cfa2914ae0a3e6ba8064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
