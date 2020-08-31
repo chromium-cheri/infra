@@ -16,6 +16,29 @@
       "revId": "9b8c798343a84a2d85bf21f7bc2f6f1fee7ffe34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88d99e5d_1f8fc31c",
+        "filename": "go/src/infra/tools/result_adapter/json.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-08-31T18:48:44Z",
+      "side": 1,
+      "message": "nit: space after //",
+      "range": {
+        "startLine": 425,
+        "startChar": 6,
+        "endLine": 425,
+        "endChar": 7
+      },
+      "revId": "9b8c798343a84a2d85bf21f7bc2f6f1fee7ffe34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
