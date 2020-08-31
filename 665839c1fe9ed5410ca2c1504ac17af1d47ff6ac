@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "17043dea_8beb7d11",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-08-31T18:20:23Z",
+      "side": 1,
+      "message": "Ahhh that works. I was doing\n\n```\nfrom functools import reduce\n```\nand running into warnings.",
+      "parentUuid": "ca2f59d4_3e42e30e",
+      "range": {
+        "startLine": 122,
+        "startChar": 25,
+        "endLine": 122,
+        "endChar": 31
+      },
+      "revId": "665839c1fe9ed5410ca2c1504ac17af1d47ff6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9335ff6c_d09031ef",
         "filename": "appengine/monorail/framework/framework_bizobj.py",
         "patchSetId": 5
