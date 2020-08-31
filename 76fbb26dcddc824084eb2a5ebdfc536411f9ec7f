@@ -34,6 +34,24 @@
       "revId": "76fbb26dcddc824084eb2a5ebdfc536411f9ec7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8cbdb5ee_5c610292",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-08-31T21:39:21Z",
+      "side": 1,
+      "message": "From a design standpoint. I\u0027d like to separate machine and asset, asset mainly contains info from HaRT. Machine would contain everything else, it\u0027s state, RPMs, switches, servos etc. Ideally AssetRegistration would be called once for each asset. We wouldn\u0027t need the lab folks to register the asset separately, we could just check if the asset exists in machine registration and do it in the background. \n\nThe intention of this API was however to provide an asset registration API that would validate rack and location during registration. If we do decide not to use it, It can be removed once the sync job from IV2 is removed.",
+      "parentUuid": "b0e4b37c_726edf97",
+      "revId": "76fbb26dcddc824084eb2a5ebdfc536411f9ec7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
