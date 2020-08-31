@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "25262e14_face8f0e",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-31T21:19:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5f9465f_23e2d47d",
+      "revId": "cb7b792710ad29951f04e6fbe0ebbb9bcb69180d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7d38a26_8af3b8ae",
         "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
         "patchSetId": 1
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "b8d78eff_a25d2b5e",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-31T21:19:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7d38a26_8af3b8ae",
+      "revId": "cb7b792710ad29951f04e6fbe0ebbb9bcb69180d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b71c95dc_167fe3a1",
         "filename": "go/src/infra/cros/cmd/common-tls/server.go",
         "patchSetId": 1
@@ -67,6 +103,24 @@
       "revId": "cb7b792710ad29951f04e6fbe0ebbb9bcb69180d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56a6892f_45ae4fc0",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-08-31T21:19:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b71c95dc_167fe3a1",
+      "revId": "cb7b792710ad29951f04e6fbe0ebbb9bcb69180d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
