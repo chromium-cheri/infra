@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "4c3f3651_b93bc617",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/host/get_host.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-08-31T18:06:25Z",
+      "side": 1,
+      "message": "-rack rack2",
+      "revId": "402787f97443b688a355d62340d6e7618cfb34a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b3f8455_1dc816b0",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
         "patchSetId": 4
