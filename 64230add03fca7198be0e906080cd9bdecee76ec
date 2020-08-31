@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "07256a52_28e2eff6",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-31T18:29:31Z",
+      "side": 1,
+      "message": "My mistake, because the values are sets themselves you\u0027ll need to import and use itertools\n\nm \u003d services.project.GetProjectMemberships(cnxn, other_user_effective_ids).values()\nset(itertools.chain.from_iterable(m.values())",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 63
+      },
+      "revId": "64230add03fca7198be0e906080cd9bdecee76ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0f9583d6_26786893",
         "filename": "appengine/monorail/framework/framework_bizobj.py",
         "patchSetId": 6
@@ -76,6 +99,30 @@
       "writtenOn": "2020-08-31T18:16:24Z",
       "side": 1,
       "message": "Consider\nother_user_projects \u003d set(services.project.GetProjectMemberships(cnxn, other_user_effective_ids).values())\n\nalso in the same usage above.",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 68
+      },
+      "revId": "64230add03fca7198be0e906080cd9bdecee76ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9791112_7085ff26",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-08-31T18:29:31Z",
+      "side": 1,
+      "message": "My mistake on this comment // another thing I realized: I don\u0027t think there\u0027s a benefit from creating a set here.\n\nI think the following should work well.\n\n```\nother_user_projects \u003d itertools.chain.from_iterable(...)\nif any(project in authed_user_projects for project in other_user_projects):\n   ...\n```",
+      "parentUuid": "0657be64_4b689a98",
       "range": {
         "startLine": 67,
         "startChar": 4,
