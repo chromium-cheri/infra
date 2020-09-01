@@ -513,6 +513,30 @@
     },
     {
       "key": {
+        "uuid": "9ec056e0_137eacb3",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-09-01T22:18:30Z",
+      "side": 1,
+      "message": "it would be my preference, although this area of the code tends to prefer the _pb suffix. Your call.\n\nIn our more modern code I think we use _id and otherwise assume it is a pb.",
+      "parentUuid": "bb902871_f50b2dba",
+      "range": {
+        "startLine": 447,
+        "startChar": 2,
+        "endLine": 447,
+        "endChar": 21
+      },
+      "revId": "64230add03fca7198be0e906080cd9bdecee76ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d40180b_5e200922",
         "filename": "appengine/monorail/framework/framework_bizobj.py",
         "patchSetId": 6
@@ -889,6 +913,30 @@
     },
     {
       "key": {
+        "uuid": "1f68478d_2093f525",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-09-01T22:18:30Z",
+      "side": 1,
+      "message": "You did the right thing here",
+      "parentUuid": "b69b6e33_8fdb96fb",
+      "range": {
+        "startLine": 1183,
+        "startChar": 0,
+        "endLine": 1184,
+        "endChar": 63
+      },
+      "revId": "64230add03fca7198be0e906080cd9bdecee76ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f46a4b40_815042fb",
         "filename": "appengine/monorail/testing/fake.py",
         "patchSetId": 6
@@ -933,6 +981,30 @@
       "revId": "64230add03fca7198be0e906080cd9bdecee76ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f71d58a_ce7937a8",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-09-01T22:18:30Z",
+      "side": 1,
+      "message": "Yep, my mistake.",
+      "parentUuid": "01675332_fbf7a132",
+      "range": {
+        "startLine": 1185,
+        "startChar": 0,
+        "endLine": 1186,
+        "endChar": 37
+      },
+      "revId": "64230add03fca7198be0e906080cd9bdecee76ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
