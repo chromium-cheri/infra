@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9605fdb7_a1d3a6cb",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/drac/add_drac.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-01T18:10:50Z",
+      "side": 1,
+      "message": "1. change needed for json input.\n2. update-drac cmd takes -name. Need change there as well.\n3. delete commands take name as well.",
+      "revId": "0e2b8b5af8f4b869e4dc0b06ec648cddd62264d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
