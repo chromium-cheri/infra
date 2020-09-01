@@ -22,6 +22,30 @@
       "revId": "8c4b9f7a72dc0fc085a3c9fc7a90f9a33e7513a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "079c1216_6ff85c50",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/fake_importer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-01T00:09:24Z",
+      "side": 1,
+      "message": "Yeah, definitely a mock, not a fake. We can use gomock to generate it so I added that to controller CL",
+      "parentUuid": "976e27d8_7afeb7f9",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "8c4b9f7a72dc0fc085a3c9fc7a90f9a33e7513a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
