@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "00eb72a2_84579646",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-01T23:50:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "022f9a97_59537716",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 29
+      },
+      "revId": "16cebc248c4c6105f5bc06a53ad604f23d7eb8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "109354c2_72391763",
         "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "16cebc248c4c6105f5bc06a53ad604f23d7eb8bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "996e49a4_726bb406",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-01T23:50:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "109354c2_72391763",
+      "range": {
+        "startLine": 35,
+        "startChar": 42,
+        "endLine": 35,
+        "endChar": 76
+      },
+      "revId": "16cebc248c4c6105f5bc06a53ad604f23d7eb8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fc771c8c_6f81eacb",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-01T23:50:26Z",
+      "side": 1,
+      "message": "SG, making it 1 Day expiration at a check interval every hour.",
+      "parentUuid": "506b1e0a_363be84c",
+      "range": {
+        "startLine": 36,
+        "startChar": 19,
+        "endLine": 36,
+        "endChar": 51
+      },
+      "revId": "16cebc248c4c6105f5bc06a53ad604f23d7eb8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33dc9e13_f25fc1b2",
         "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
         "patchSetId": 2
@@ -85,6 +157,24 @@
       "revId": "16cebc248c4c6105f5bc06a53ad604f23d7eb8bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a96f628_cb20c7bc",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-01T23:50:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33dc9e13_f25fc1b2",
+      "revId": "16cebc248c4c6105f5bc06a53ad604f23d7eb8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "e59af4ed_fd4c1c01",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-01T23:50:26Z",
+      "side": 1,
+      "message": "Good idea in grabbing lock once, didn\u0027t see that.\nCreated `deleteInternal` called by `delete` and `deleteExpiredOperations`.",
+      "parentUuid": "6fa3dbe9_5ccc6c7f",
+      "revId": "16cebc248c4c6105f5bc06a53ad604f23d7eb8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e25ec55_d2b0ab9f",
         "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
         "patchSetId": 2
@@ -119,6 +227,24 @@
       "revId": "16cebc248c4c6105f5bc06a53ad604f23d7eb8bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85115dca_d1560099",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-01T23:50:26Z",
+      "side": 1,
+      "message": "Ack for now",
+      "parentUuid": "6e25ec55_d2b0ab9f",
+      "revId": "16cebc248c4c6105f5bc06a53ad604f23d7eb8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
