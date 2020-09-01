@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66b1da6d_fb52b870",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-09-01T00:30:19Z",
+      "side": 1,
+      "message": "At least we should add a TODO here to change it to call TLW caching API in later.",
+      "revId": "a6420ca94c86509d01f0bcf33fcbf0bb3f6f46b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
