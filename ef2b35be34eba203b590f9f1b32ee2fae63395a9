@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59878a4a_cfc4ef3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-09-01T00:39:15Z",
+      "side": 1,
+      "message": "historically deploying staging and prod was done with the same yaml files:\nthis is no longer possible with: https://chromium-review.googlesource.com/c/infra/infra/+/2380427",
+      "revId": "ef2b35be34eba203b590f9f1b32ee2fae63395a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
