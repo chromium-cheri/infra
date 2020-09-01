@@ -461,6 +461,13 @@ func (r *CreateVMRequest) Validate() error {
 	if !IDRegex.MatchString(id) {
 		return status.Errorf(codes.InvalidArgument, "Host name is invalid: %s", InvalidCharacters)
 	}
+	if r.Vm.GetMacAddress() != "" {
+		newMac, err := util.ParseMac(r.Vm.GetMacAddress())
+		if err != nil {
+			return status.Errorf(codes.InvalidArgument, err.Error())
+		}
+		r.Vm.MacAddress = newMac
+	}
 	if err := validateNetworkOption(r.GetNetworkOption()); err != nil {
 		return err
 	}
@@ -481,6 +488,13 @@ func validateNetworkOption(opt *NetworkOption) error {
 func (r *UpdateVMRequest) Validate() error {
 	if r.GetVm() == nil {
 		return status.Errorf(codes.InvalidArgument, NilEntity)
+	}
+	if r.Vm.GetMacAddress() != "" {
+		newMac, err := util.ParseMac(r.Vm.GetMacAddress())
+		if err != nil {
+			return status.Errorf(codes.InvalidArgument, err.Error())
+		}
+		r.Vm.MacAddress = newMac
 	}
 	if err := validateNetworkOption(r.GetNetworkOption()); err != nil {
 		return err
@@ -572,6 +586,11 @@ func validateNic(nic *ufspb.Nic) error {
 	if nic.GetMacAddress() == "" {
 		return status.Errorf(codes.InvalidArgument, "nic macAddress cannot be empty")
 	}
+	newMac, err := util.ParseMac(nic.GetMacAddress())
+	if err != nil {
+		return status.Errorf(codes.InvalidArgument, err.Error())
+	}
+	nic.MacAddress = newMac
 	if nic.GetSwitchInterface().GetSwitch() == "" {
 		return status.Errorf(codes.InvalidArgument, "the attached switch name for the nic cannot be empty")
 	}
@@ -608,6 +627,13 @@ func (r *GetStateRequest) Validate() error {
 func (r *UpdateNicRequest) Validate() error {
 	if r.Nic == nil {
 		return status.Errorf(codes.InvalidArgument, NilEntity)
+	}
+	if r.Nic.GetMacAddress() != "" {
+		newMac, err := util.ParseMac(r.Nic.GetMacAddress())
+		if err != nil {
+			return status.Errorf(codes.InvalidArgument, err.Error())
+		}
+		r.Nic.MacAddress = newMac
 	}
 	return validateResourceName(nicRegex, NicNameFormat, r.Nic.GetName())
 }
@@ -740,6 +766,11 @@ func validateDrac(drac *ufspb.Drac) error {
 	if drac.GetMacAddress() == "" {
 		return status.Errorf(codes.InvalidArgument, "drac macAddress cannot be empty")
 	}
+	newMac, err := util.ParseMac(drac.GetMacAddress())
+	if err != nil {
+		return status.Errorf(codes.InvalidArgument, err.Error())
+	}
+	drac.MacAddress = newMac
 	if drac.GetSwitchInterface().GetSwitch() == "" {
 		return status.Errorf(codes.InvalidArgument, "the attached switch name for the drac cannot be empty")
 	}
@@ -753,6 +784,13 @@ func validateDrac(drac *ufspb.Drac) error {
 func (r *UpdateDracRequest) Validate() error {
 	if r.Drac == nil {
 		return status.Errorf(codes.InvalidArgument, NilEntity)
+	}
+	if r.Drac.GetMacAddress() != "" {
+		newMac, err := util.ParseMac(r.Drac.GetMacAddress())
+		if err != nil {
+			return status.Errorf(codes.InvalidArgument, err.Error())
+		}
+		r.Drac.MacAddress = newMac
 	}
 	return validateResourceName(dracRegex, DracNameFormat, r.Drac.GetName())
 }
