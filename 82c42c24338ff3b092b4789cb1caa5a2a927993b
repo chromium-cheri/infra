@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2ba6b18_12f2a31c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-09-01T00:09:43Z",
+      "side": 1,
+      "message": "NOTE: This is not an RPC exposed to shivas yet, I\u0027ll address workflow concerns about having such an RPC if and when it is added as an RPC. Until then it\u0027s just a registration function and controller seems to be a good place to put it, as that\u0027s where rest of the registration APIs are.",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "82c42c24338ff3b092b4789cb1caa5a2a927993b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
