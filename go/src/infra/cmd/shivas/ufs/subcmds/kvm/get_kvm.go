@@ -126,6 +126,7 @@ func (c *getKVM) formatFilters() []string {
 }
 
 func (c *getKVM) batchGet(ctx context.Context, ic ufsAPI.FleetClient, names []string) ([]proto.Message, error) {
+	names = ufsUtil.FormatDHCPHostnames(names)
 	res, err := ic.BatchGetKVMs(ctx, &ufsAPI.BatchGetKVMsRequest{
 		Names: names,
 	})

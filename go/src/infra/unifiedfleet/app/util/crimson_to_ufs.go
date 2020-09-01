@@ -85,7 +85,7 @@ func ProcessDatacenters(dc *crimsonconfig.Datacenter) ([]*ufspb.Rack, []*ufspb.R
 	kvms := make([]*ufspb.KVM, 0)
 	dhcps := make([]*ufspb.DHCPConfig, 0)
 	for _, oldKVM := range dc.GetKvm() {
-		name := oldKVM.GetName()
+		name := strings.ToLower(oldKVM.GetName())
 		k := &ufspb.KVM{
 			Name:           name,
 			MacAddress:     oldKVM.GetMacAddress(),
@@ -208,7 +208,7 @@ func ProcessNetworkInterfaces(nics []*crimson.NIC, dracs []*crimson.DRAC, machin
 			rack = machine.GetRack()
 			zone = ToZone(strings.ToLower(machine.GetDatacenter())).String()
 		}
-		hostname := FormatResourceName(drac.GetName())
+		hostname := strings.ToLower(FormatResourceName(drac.GetName()))
 		d := &ufspb.Drac{
 			Name: hostname,
 			// Inject machine name to display name
@@ -255,7 +255,7 @@ func ToMachineLSEs(hosts []*crimson.PhysicalHost, vms []*crimson.VM, machines []
 		hostToMachine[h.GetName()] = machineMap[h.GetMachine()]
 	}
 	for _, vm := range vms {
-		name := vm.GetName()
+		name := strings.ToLower(vm.GetName())
 		var zone string
 		if machine, ok := hostToMachine[vm.GetHost()]; ok {
 			zone = ToZone(strings.ToLower(machine.GetDatacenter())).String()
@@ -295,7 +295,7 @@ func ToMachineLSEs(hosts []*crimson.PhysicalHost, vms []*crimson.VM, machines []
 			rack = machine.GetRack()
 			zone = ToZone(strings.ToLower(machine.GetDatacenter())).String()
 		}
-		name := h.GetName()
+		name := strings.ToLower(h.GetName())
 		vms := hostToVMs[name]
 		if len(vms) > 0 {
 			lsePrototype = "browser-lab:vm"

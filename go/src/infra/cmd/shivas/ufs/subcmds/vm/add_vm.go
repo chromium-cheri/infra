@@ -141,7 +141,7 @@ func (c *addVM) printRes(ctx context.Context, ic ufsAPI.FleetClient, res *ufspb.
 }
 
 func (c *addVM) parseArgs(vm *ufspb.VM) {
-	vm.Name = c.vmName
+	vm.Name = ufsUtil.FormatDHCPHostname(c.vmName)
 	vm.Hostname = c.vmName
 	vm.MacAddress = c.macAddress
 	vm.MachineLseId = c.hostName

@@ -113,6 +113,14 @@ func FormatInputNames(names []string) []string {
 	return res
 }
 
+// FormatDHCPHostnames formats a given array of resource names which could be used as dhcp hostnames
+func FormatDHCPHostnames(names []string) []string {
+	for i, n := range names {
+		names[i] = FormatDHCPHostname(n)
+	}
+	return names
+}
+
 // RemovePrefix extracts string appearing after a "/"
 func RemovePrefix(name string) string {
 	// Get substring after a string.
@@ -151,6 +159,11 @@ func GetRackHostname(rackName string) string {
 func FormatResourceName(old string) string {
 	str := strings.Replace(old, " ", "_", -1)
 	return strings.Replace(str, ",", "_", -1)
+}
+
+// FormatDHCPHostname formats a name which will be a dhcp host
+func FormatDHCPHostname(old string) string {
+	return strings.ToLower(old)
 }
 
 // StrToUFSState refers a map between a string to a UFS defined state map.

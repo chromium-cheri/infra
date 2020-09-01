@@ -481,7 +481,7 @@ func (fs *FleetServerImpl) CreateKVM(ctx context.Context, req *ufsAPI.CreateKVMR
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
-	req.KVM.Name = req.KVMId
+	req.KVM.Name = util.FormatDHCPHostname(req.KVMId)
 	kvm, err := controller.CreateKVM(ctx, req.KVM, req.Rack)
 	if err != nil {
 		return nil, err
@@ -566,7 +566,7 @@ func (fs *FleetServerImpl) BatchGetKVMs(ctx context.Context, req *ufsAPI.BatchGe
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
-	kvms, err := controller.BatchGetKVMs(ctx, util.FormatInputNames(req.GetNames()))
+	kvms, err := controller.BatchGetKVMs(ctx, util.FormatDHCPHostnames(util.FormatInputNames(req.GetNames())))
 	if err != nil {
 		return nil, err
 	}
@@ -731,7 +731,7 @@ func (fs *FleetServerImpl) CreateDrac(ctx context.Context, req *ufsAPI.CreateDra
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
-	req.Drac.Name = req.DracId
+	req.Drac.Name = util.FormatDHCPHostname(req.DracId)
 	drac, err := controller.CreateDrac(ctx, req.Drac, req.Machine)
 	if err != nil {
 		return nil, err
@@ -816,7 +816,7 @@ func (fs *FleetServerImpl) BatchGetDracs(ctx context.Context, req *ufsAPI.BatchG
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
-	dracs, err := controller.BatchGetDracs(ctx, util.FormatInputNames(req.GetNames()))
+	dracs, err := controller.BatchGetDracs(ctx, util.FormatDHCPHostnames(util.FormatInputNames(req.GetNames())))
 	if err != nil {
 		return nil, err
 	}

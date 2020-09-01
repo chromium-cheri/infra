@@ -54,7 +54,8 @@ func (fs *FleetServerImpl) CreateMachineLSE(ctx context.Context, req *ufsAPI.Cre
 	if err := verifyLSEPrototype(ctx, req.GetMachineLSE()); err != nil {
 		return nil, err
 	}
-	req.MachineLSE.Name = req.MachineLSEId
+	req.MachineLSE.Name = util.FormatDHCPHostname(req.MachineLSEId)
+	req.MachineLSE.Hostname = util.FormatDHCPHostname(req.MachineLSE.Hostname)
 	req.NetworkOption = updateNetworkOpt(req.MachineLSE.GetVlan(), req.GetNetworkOption())
 	machineLSE, err := controller.CreateMachineLSE(ctx, req.MachineLSE, req.GetNetworkOption())
 	if err != nil {
@@ -139,7 +140,7 @@ func (fs *FleetServerImpl) BatchGetMachineLSEs(ctx context.Context, req *ufsAPI.
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
-	lses, err := controller.BatchGetMachineLSEs(ctx, util.FormatInputNames(req.GetNames()))
+	lses, err := controller.BatchGetMachineLSEs(ctx, util.FormatDHCPHostnames(util.FormatInputNames(req.GetNames())))
 	if err != nil {
 		return nil, err
 	}
@@ -196,7 +197,7 @@ func (fs *FleetServerImpl) CreateVM(ctx context.Context, req *ufsAPI.CreateVMReq
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
-	req.Vm.Name = util.RemovePrefix(req.Vm.Name)
+	req.Vm.Name = util.FormatDHCPHostname(util.RemovePrefix(req.Vm.Name))
 	req.NetworkOption = updateNetworkOpt(req.Vm.GetVlan(), req.GetNetworkOption())
 	vm, err := controller.CreateVM(ctx, req.GetVm(), req.GetNetworkOption())
 	if err != nil {
@@ -293,7 +294,7 @@ func (fs *FleetServerImpl) BatchGetVMs(ctx context.Context, req *ufsAPI.BatchGet
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
-	vms, err := controller.BatchGetVMs(ctx, util.FormatInputNames(req.GetNames()))
+	vms, err := controller.BatchGetVMs(ctx, util.FormatDHCPHostnames(util.FormatInputNames(req.GetNames())))
 	if err != nil {
 		return nil, err
 	}
