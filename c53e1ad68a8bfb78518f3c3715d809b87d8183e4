@@ -33,6 +33,24 @@
       "revId": "c53e1ad68a8bfb78518f3c3715d809b87d8183e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c34748b_806c0a04",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/controller_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-01T21:23:41Z",
+      "side": 1,
+      "message": "This has been simplified with refactor of previous cl. If importer variable in common.GitRepository, it would create a circular dependency unless there is significant refactoring. I also don\u0027t want to expose such functionality to frontend service.",
+      "parentUuid": "de60a87f_c6f0ca42",
+      "revId": "c53e1ad68a8bfb78518f3c3715d809b87d8183e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
