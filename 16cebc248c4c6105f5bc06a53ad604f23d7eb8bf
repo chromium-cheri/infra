@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "022f9a97_59537716",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-01T20:53:50Z",
+      "side": 1,
+      "message": "Suggest \"expiryStopper signals the expiration goroutine to terminate.\"",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 29
+      },
+      "revId": "16cebc248c4c6105f5bc06a53ad604f23d7eb8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "109354c2_72391763",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-01T20:53:50Z",
+      "side": 1,
+      "message": "s/and must be closed when done using/which must be closed after use.",
+      "range": {
+        "startLine": 35,
+        "startChar": 42,
+        "endLine": 35,
+        "endChar": 76
+      },
+      "revId": "16cebc248c4c6105f5bc06a53ad604f23d7eb8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "506b1e0a_363be84c",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-01T20:53:50Z",
+      "side": 1,
+      "message": "comment: I don\u0027t think it\u0027s useful to expose this as an argument right now since 1) there\u0027s no other uses and 2) the interval is hard coded below, it doesn\u0027t really make sense to make the interval hard coded and the expiration customizable vs vice versa or both.",
+      "range": {
+        "startLine": 36,
+        "startChar": 19,
+        "endLine": 36,
+        "endChar": 51
+      },
+      "revId": "16cebc248c4c6105f5bc06a53ad604f23d7eb8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33dc9e13_f25fc1b2",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-01T20:53:50Z",
+      "side": 1,
+      "message": "Merge this with the literal construction above?",
+      "revId": "16cebc248c4c6105f5bc06a53ad604f23d7eb8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fa3dbe9_5ccc6c7f",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-01T20:53:50Z",
+      "side": 1,
+      "message": "Recommend moving this entire loop and expiration calculation into the delete method and renaming it to expireOldOperations()  Grabbing locks is somewhat expensive so it\u0027s better to grab once and loop over everything than do it for each loop iteration.",
+      "revId": "16cebc248c4c6105f5bc06a53ad604f23d7eb8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e25ec55_d2b0ab9f",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-01T20:53:50Z",
+      "side": 1,
+      "message": "nit: you can put the literal on a single line since it\u0027s short\n\n op: \u0026lr.Op{name: name},",
+      "revId": "16cebc248c4c6105f5bc06a53ad604f23d7eb8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
