@@ -55,9 +55,8 @@ export default class SearchHostname extends connect
     `;
   }
 
-  handleInput(e: InputEvent) {
-    this.input = (<HTMLTextAreaElement>e.target!).value;
-  }
+  handleInput = (e: InputEvent) => this.input =
+      (<HTMLTextAreaElement>e.target!).value;
 
   keyboardListener(e: KeyboardEvent) {
     if (e.key === 'Enter') {
