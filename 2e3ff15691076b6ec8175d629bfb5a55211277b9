@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a0c40f26_5262533d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-09-01T19:27:18Z",
+      "side": 1,
+      "message": "I started leaving comments in the code until I realized chromeperf/PRESUBMIT.py is a fork of root PRESUBMIT.py, even with stale TODOs copied.\n\nThis is the same repo. I think we should try harder to reuse code. FWIU the main diff is that we call pylint from a different path, and with vpython3. Why not instead modify //PRESUBMIT.py to include a list of patterns of Python3 projects, and for them use vpython3? I think this would be much less code to maintain.\n\nIn the meantime, I sent https://chromium-review.googlesource.com/c/infra/infra/+/2386473 to unblock you faster.",
+      "revId": "2e3ff15691076b6ec8175d629bfb5a55211277b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faaea762_6afc01f6",
         "filename": "chromeperf/PRESUBMIT.py",
         "patchSetId": 2
