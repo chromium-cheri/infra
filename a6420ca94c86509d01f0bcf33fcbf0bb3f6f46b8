@@ -34,6 +34,24 @@
       "revId": "a6420ca94c86509d01f0bcf33fcbf0bb3f6f46b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "527cb8ff_e07e198f",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-09-01T00:41:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c5a49578_71c78100",
+      "revId": "a6420ca94c86509d01f0bcf33fcbf0bb3f6f46b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
