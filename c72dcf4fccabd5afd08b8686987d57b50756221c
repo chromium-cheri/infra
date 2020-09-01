@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9956525_401e45fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-01T21:51:17Z",
+      "side": 1,
+      "message": "\u003e \"Disble\" is a possible misspelling of \"Disable\".\n\nPlease fix.",
+      "parentUuid": "cddda51d_1f755e85",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "c72dcf4fccabd5afd08b8686987d57b50756221c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
