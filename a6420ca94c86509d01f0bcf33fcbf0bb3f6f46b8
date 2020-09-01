@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "42eef1b4_db51da7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-01T17:32:11Z",
+      "side": 1,
+      "message": "Provisioning part SGTM. Although I don\u0027t have permission to CR+X here. So CR+2",
+      "revId": "a6420ca94c86509d01f0bcf33fcbf0bb3f6f46b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66b1da6d_fb52b870",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 22
@@ -52,6 +69,52 @@
       "revId": "a6420ca94c86509d01f0bcf33fcbf0bb3f6f46b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4322114e_d7ddb1ce",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-01T17:32:11Z",
+      "side": 1,
+      "message": "can you just pass the pathprefix here and let the installer kernel to choose the full_dev_part_KERN.bin.gz? same for others. You have different functions for them anyway.",
+      "range": {
+        "startLine": 249,
+        "startChar": 32,
+        "endLine": 249,
+        "endChar": 42
+      },
+      "revId": "a6420ca94c86509d01f0bcf33fcbf0bb3f6f46b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75b384e0_55f1b516",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-01T17:32:11Z",
+      "side": 1,
+      "message": "I don\u0027t we can pass paths like this anymore because the CHROMEOS_RELEASE_BUILDER_PATH has this version: eve-release/R84-13388.0.0",
+      "range": {
+        "startLine": 319,
+        "startChar": 26,
+        "endLine": 319,
+        "endChar": 54
+      },
+      "revId": "a6420ca94c86509d01f0bcf33fcbf0bb3f6f46b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
