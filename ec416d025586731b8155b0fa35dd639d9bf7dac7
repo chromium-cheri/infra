@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2796a8de_810818f7",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-09-01T18:11:08Z",
+      "side": 1,
+      "message": "Can you move this to a separate line? Like: https://source.chromium.org/chromium/infra/infra/+/master:appengine/findit/services/code_coverage/code_coverage_util.py;l\u003d15",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "ec416d025586731b8155b0fa35dd639d9bf7dac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9bfe185_cc7204ad",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-09-01T18:11:08Z",
+      "side": 1,
+      "message": "When will this function be invoked? Are you looking at something like a cron job? And it seems that this function always reports the past 7 days\u0027 data, which could results in a lot of duplicate insert operations, why not make a function to insert the coverage data of a specific CL/patchset and invoke it whenever new coverage data is processed?",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 30
+      },
+      "revId": "ec416d025586731b8155b0fa35dd639d9bf7dac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f1a2c72_d0649d2b",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-09-01T18:11:08Z",
+      "side": 1,
+      "message": "Remove empty line? And maybe add some docstring?",
+      "revId": "ec416d025586731b8155b0fa35dd639d9bf7dac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa18d5bc_b5161a2b",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-09-01T18:11:08Z",
+      "side": 1,
+      "message": "Can you move constant to be above all the function definitions?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "ec416d025586731b8155b0fa35dd639d9bf7dac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1789c18_270f0e65",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-09-01T18:11:08Z",
+      "side": 1,
+      "message": "Unnecessary space.",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "ec416d025586731b8155b0fa35dd639d9bf7dac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57dbc5fe_d148d2ec",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-09-01T18:11:08Z",
+      "side": 1,
+      "message": "This is hard-coding the total total lines, and it would be less flexible if you want to experiment other ways of aggregation, such as weighted, would it make sense to store a list of |total_lines| and |covered_lines|, and you can aggregate them in the query instead of here.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 60
+      },
+      "revId": "ec416d025586731b8155b0fa35dd639d9bf7dac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "058f81a7_62544e7b",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-09-01T18:11:08Z",
+      "side": 1,
+      "message": "Other projects are also using this service, such as Fuchsia, so you probably want to include more information such as host and project, you may take a look at PresubmitCoverageData model to see what unique identifies a patchset.",
+      "revId": "ec416d025586731b8155b0fa35dd639d9bf7dac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
