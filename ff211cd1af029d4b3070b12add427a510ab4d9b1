@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a437e802_fc1f0d56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-09-01T19:25:39Z",
+      "side": 1,
+      "message": "Split disabling out of https://chromium-review.googlesource.com/c/infra/infra/+/2385021 to unblock https://chromium-review.googlesource.com/c/infra/infra/+/2378145 faster",
+      "revId": "ff211cd1af029d4b3070b12add427a510ab4d9b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
