@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02bcd1b3_4ffd4691",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-01T21:21:49Z",
+      "side": 1,
+      "message": "Some comments that got dropped from previously",
+      "revId": "ecc51c4b8a5b0d65d9f1f88fedc4b7d2c09b4366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8cb68e9_9d4e991a",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-01T21:21:49Z",
+      "side": 1,
+      "message": "comment: sanikak is implementing CacheForDut, so coordinate as needed to integrate",
+      "revId": "ecc51c4b8a5b0d65d9f1f88fedc4b7d2c09b4366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "29c08cb5_68c687bc",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-01T21:21:49Z",
+      "side": 1,
+      "message": "You don\u0027t need to test the session again.  You should assume if it\u0027s a fresh connection that this works fine.  The test in pool.Get is for recycled connections to make sure they\u0027re still alive.  In any case, if opening a session fails, you would get the same error anyway the first time you try to run a command.",
+      "revId": "ecc51c4b8a5b0d65d9f1f88fedc4b7d2c09b4366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53ea28ef_7ebf1b6e",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-01T21:21:49Z",
+      "side": 1,
+      "message": "The deferred put above has already evaluated c.  Setting c again below does not affect the previous defer.  You don\u0027t need this close here, but you do need to defer another put for the new client below.\n\nhttps://golang.org/ref/spec#Defer_statements",
+      "revId": "ecc51c4b8a5b0d65d9f1f88fedc4b7d2c09b4366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17fe1ce2_9bd2b143",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-01T21:21:49Z",
+      "side": 1,
+      "message": "Same comment as above",
+      "revId": "ecc51c4b8a5b0d65d9f1f88fedc4b7d2c09b4366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
