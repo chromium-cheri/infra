@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "605992b1_3e1b69d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-01T18:36:49Z",
+      "side": 1,
+      "message": "@ayatane for +2 and CQ\nThank you for the reviews!",
+      "revId": "a6420ca94c86509d01f0bcf33fcbf0bb3f6f46b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66b1da6d_fb52b870",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 22
@@ -95,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "a5caf4de_4eaa27ce",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-01T18:36:49Z",
+      "side": 1,
+      "message": "SG, I\u0027ll pass the imagePath, since when using CacheForDUT each will need to get artifact URLs anyways.",
+      "parentUuid": "4322114e_d7ddb1ce",
+      "range": {
+        "startLine": 249,
+        "startChar": 32,
+        "endLine": 249,
+        "endChar": 42
+      },
+      "revId": "a6420ca94c86509d01f0bcf33fcbf0bb3f6f46b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75b384e0_55f1b516",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 22
@@ -115,6 +156,30 @@
       "revId": "a6420ca94c86509d01f0bcf33fcbf0bb3f6f46b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a702ec3_a4226379",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-01T18:36:49Z",
+      "side": 1,
+      "message": "I\u0027ll remove the comment as a valid format.\n+ update common.proto in the other repo.\nThe provisioning would technically work, but would re-provision as builder path wouldn\u0027t be correct even if already on request builder path version.\n\nThanks!",
+      "parentUuid": "75b384e0_55f1b516",
+      "range": {
+        "startLine": 319,
+        "startChar": 26,
+        "endLine": 319,
+        "endChar": 54
+      },
+      "revId": "a6420ca94c86509d01f0bcf33fcbf0bb3f6f46b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
