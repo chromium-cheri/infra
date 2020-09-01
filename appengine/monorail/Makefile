@@ -137,7 +137,7 @@ pylint:
 py3lint:
 	pylint --py3k *py {$(PY_DIRS)}{/,/test/}*py
 
-config: config_prod_cloud config_dev_cloud
+config: config_prod_cloud config_staging_cloud config_dev_cloud
 
 # Service yaml files used by gae.py are expected to be named module-<service-name>.yaml
 config_prod:
@@ -160,6 +160,12 @@ config_staging:
 	m4 -DSTAGING < module-besearch.yaml.m4 > module-besearch.yaml
 	m4 -DSTAGING < module-latency-insensitive.yaml.m4 > module-latency-insensitive.yaml
 	m4 -DSTAGING < module-api.yaml.m4 > module-api.yaml
+
+config_staging_cloud:
+	m4 -DSTAGING < app.yaml.m4 > app.staging.yaml
+	m4 -DSTAGING < module-besearch.yaml.m4 > module-besearch.staging.yaml
+	m4 -DSTAGING < module-latency-insensitive.yaml.m4 > module-latency-insensitive.staging.yaml
+	m4 -DSTAGING < module-api.yaml.m4 > module-api.staging.yaml
 
 config_dev:
 	m4 -DDEV < app.yaml.m4 > app.yaml
