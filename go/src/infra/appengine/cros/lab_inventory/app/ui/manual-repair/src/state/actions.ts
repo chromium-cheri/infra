@@ -54,7 +54,7 @@ export const getRepairRecord =
  * @param hostname - The hostname of the device.
  * @param headers - The additional HTML headers to be passed. These will include
  *     auth headers for user auth.
- * @returns The response from the RPC.
+ * @returns         The response from the RPC.
  */
 export const getRecordInfo =
     (hostname: string, headers: {[key: string]: string}) => dispatch => {
@@ -74,7 +74,7 @@ export const getRecordInfo =
  * @param hostname - The hostname of the device.
  * @param headers - The additional HTML headers to be passed. These will include
  *     auth headers for user auth.
- * @returns The response from the RPC.
+ * @returns         The response from the RPC.
  */
 export const getDeviceInfo =
     (hostname: string, headers: {[key: string]: string}) => dispatch => {
@@ -86,3 +86,47 @@ export const getDeviceInfo =
           .then(res => dispatch(receiveDeviceInfo(res.data[0])))
           .catch(err => dispatch(receiveDeviceInfoError(err)));
     };
+
+/**
+ * Call inventory.Inventory/CreateDeviceManualRepairRecord rpc for manual repair
+ * record information.
+ *
+ * @param record  Record object of the record to be created in datastore.
+ * @param headers The additional HTML headers to be passed. These will include
+ *     auth headers for user auth.
+ * @returns       The response from the RPC.
+ */
+export const createRepairRecord =
+    (record: Object, headers: {[key: string]: string}) => dispatch => {
+      const recordMsg:
+          {[key: string]: Object} = {'device_repair_record': record};
+      return prpcClient
+          .call(
+              'inventory.Inventory', 'CreateDeviceManualRepairRecord',
+              recordMsg, headers)
+          .catch(err => dispatch(receiveRecordInfoError(err)));
+    };
+
+/**
+ * Call inventory.Inventory/UpdateDeviceManualRepairRecord rpc for manual repair
+ * record information.
+ *
+ * @param recordId  Record ID of the record to be updated in datastore.
+ * @param record    Record object of the record to be updated in datastore.
+ * @param headers   The additional HTML headers to be passed. These will include
+ *     auth headers for user auth.
+ * @returns       The response from the RPC.
+ */
+export const updateRepairRecord =
+    (recordId: string, record: Object, headers: {[key: string]: string}) =>
+        dispatch => {
+          const recordMsg: {[key: string]: Object} = {
+            'id': recordId,
+            'device_repair_record': record,
+          };
+          return prpcClient
+              .call(
+                  'inventory.Inventory', 'UpdateDeviceManualRepairRecord',
+                  recordMsg, headers)
+              .catch(err => dispatch(receiveRecordInfoError(err)));
+        };
