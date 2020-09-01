@@ -39,9 +39,9 @@ type gitilesImporter struct {
 	importedCommits stringset.Set
 }
 
-// newGitilesImporter initializes gitilesImporter struct and returns its
+// NewGitilesImporter initializes gitilesImporter struct and returns its
 // pointer.
-func newGitilesImporter(ctx context.Context, repo common.GitRepository) importer {
+func NewGitilesImporter(ctx context.Context, repo common.GitRepository) Importer {
 	return &gitilesImporter{
 		gitiesClient:    gitiles.GetClient(ctx),
 		leaser:          newLeaser(repo),

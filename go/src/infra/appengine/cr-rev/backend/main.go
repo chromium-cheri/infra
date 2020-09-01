@@ -17,6 +17,7 @@ import (
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
 
+	"infra/appengine/cr-rev/backend/repoimport"
 	"infra/appengine/cr-rev/config"
 )
 
@@ -31,8 +32,17 @@ func main() {
 		cfgmodule.NewModuleFromFlags(),
 		gaeemulation.NewModuleFromFlags(),
 	}
+	importController := repoimport.NewController(repoimport.NewGitilesImporter)
 
 	server.Main(nil, modules, func(srv *server.Server) error {
+		cfg, err := config.Get(srv.Context)
+		if err != nil {
+			panic("Couldn't load configuration file")
+		}
+
+		go importController.Start(srv.Context)
+		initialImport(srv.Context, importController, cfg)
+
 		// TODO(https://crbug.com/1109358): Consume pubsub
 		srv.Routes.GET("/_ah/start", mw, handleStartup)
 		srv.Routes.GET("/internal/cron/import-config", cron, func(c *router.Context) {
