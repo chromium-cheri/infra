@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "70e817e8_f4b0a413",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-01T23:35:53Z",
+      "side": 1,
+      "message": "Thanks Allen, I\u0027ll coordinate with @sanikak",
+      "parentUuid": "a8cb68e9_9d4e991a",
+      "revId": "ecc51c4b8a5b0d65d9f1f88fedc4b7d2c09b4366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29c08cb5_68c687bc",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 23
@@ -50,6 +68,24 @@
       "revId": "ecc51c4b8a5b0d65d9f1f88fedc4b7d2c09b4366",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35d28a20_8b61d68b",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-01T23:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29c08cb5_68c687bc",
+      "revId": "ecc51c4b8a5b0d65d9f1f88fedc4b7d2c09b4366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "0ba2394e_14b90ee6",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-01T23:35:53Z",
+      "side": 1,
+      "message": "Thanks for the reference, done.\n\nnote: the reason for setting knownGood to true in this reset of `c` is because it\u0027s a client freshly returned from the SSH client pool.\nSame for previous `Get`",
+      "parentUuid": "53ea28ef_7ebf1b6e",
+      "revId": "ecc51c4b8a5b0d65d9f1f88fedc4b7d2c09b4366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17fe1ce2_9bd2b143",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 23
@@ -84,6 +138,24 @@
       "revId": "ecc51c4b8a5b0d65d9f1f88fedc4b7d2c09b4366",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b3e6500_255e7d3b",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-01T23:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17fe1ce2_9bd2b143",
+      "revId": "ecc51c4b8a5b0d65d9f1f88fedc4b7d2c09b4366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
