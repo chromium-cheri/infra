@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f7f50ad_307ecc25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-01T22:01:08Z",
+      "side": 1,
+      "message": "Nice division of responsibility :)\n\nSome comments",
+      "revId": "8534ed26826d0081b81f2eda6989e8d75ae4a759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ea0dc9a_51df95ab",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/leaser.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-01T22:01:08Z",
+      "side": 1,
+      "message": "imo I would move this into the code which uses WithLease",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 92
+      },
+      "revId": "8534ed26826d0081b81f2eda6989e8d75ae4a759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52b87a10_2411b4a3",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/leaser.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-01T22:01:08Z",
+      "side": 1,
+      "message": "why not use https://godoc.org/go.chromium.org/luci/common/clock#NewTimer directly?",
+      "range": {
+        "startLine": 66,
+        "startChar": 11,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "8534ed26826d0081b81f2eda6989e8d75ae4a759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80423958_e70d4d8c",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/leaser.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-01T22:01:08Z",
+      "side": 1,
+      "message": "similarly clock.Now",
+      "range": {
+        "startLine": 95,
+        "startChar": 30,
+        "endLine": 95,
+        "endChar": 50
+      },
+      "revId": "8534ed26826d0081b81f2eda6989e8d75ae4a759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
