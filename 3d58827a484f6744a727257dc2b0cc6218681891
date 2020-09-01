@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "d8e6d50c_ded48348",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-01T17:17:09Z",
+      "side": 1,
+      "message": "Also update kvm operations",
+      "revId": "3d58827a484f6744a727257dc2b0cc6218681891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "736613cb_de8c5d08",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/drac/update_drac.go",
         "patchSetId": 1
@@ -33,6 +50,24 @@
       "revId": "3d58827a484f6744a727257dc2b0cc6218681891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63757d13_ec8bb5d0",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/drac/update_drac.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-01T17:17:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "736613cb_de8c5d08",
+      "revId": "3d58827a484f6744a727257dc2b0cc6218681891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "79edd97f_82b77b52",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/nic/add_nic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-01T17:17:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73a100b5_456a2c26",
+      "revId": "3d58827a484f6744a727257dc2b0cc6218681891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63c5034b_8425dcea",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/nic/update_nic.go",
         "patchSetId": 1
@@ -67,6 +120,24 @@
       "revId": "3d58827a484f6744a727257dc2b0cc6218681891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25095316_98a214d9",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/nic/update_nic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-01T17:17:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63c5034b_8425dcea",
+      "revId": "3d58827a484f6744a727257dc2b0cc6218681891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
