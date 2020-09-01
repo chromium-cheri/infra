@@ -121,6 +121,7 @@ func (c *getVM) formatFilters() []string {
 }
 
 func (c *getVM) batchGet(ctx context.Context, ic ufsAPI.FleetClient, names []string) ([]proto.Message, error) {
+	names = ufsUtil.FormatDHCPHostnames(names)
 	res, err := ic.BatchGetVMs(ctx, &ufsAPI.BatchGetVMsRequest{
 		Names: names,
 	})

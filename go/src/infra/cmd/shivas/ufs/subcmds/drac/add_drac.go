@@ -123,7 +123,7 @@ func (c *addDrac) innerRun(a subcommands.Application, args []string, env subcomm
 }
 
 func (c *addDrac) parseArgs(drac *ufspb.Drac) {
-	drac.Name = c.dracName
+	drac.Name = ufsUtil.FormatDHCPHostname(c.dracName)
 	drac.MacAddress = c.macAddress
 	drac.SwitchInterface = &ufspb.SwitchInterface{
 		Switch:   c.switchName,

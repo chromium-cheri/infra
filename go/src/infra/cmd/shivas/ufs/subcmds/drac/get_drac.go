@@ -131,6 +131,7 @@ func (c *getDrac) formatFilters() []string {
 }
 
 func (c *getDrac) batchGet(ctx context.Context, ic ufsAPI.FleetClient, names []string) ([]proto.Message, error) {
+	names = ufsUtil.FormatDHCPHostnames(names)
 	res, err := ic.BatchGetDracs(ctx, &ufsAPI.BatchGetDracsRequest{
 		Names: names,
 	})

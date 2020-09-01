@@ -150,8 +150,8 @@ func (c *addHost) printRes(ctx context.Context, ic ufsAPI.FleetClient, res *ufsp
 }
 
 func (c *addHost) parseArgs(lse *ufspb.MachineLSE, ufsZone ufspb.Zone) {
-	lse.Hostname = c.hostName
-	lse.Name = c.hostName
+	lse.Hostname = ufsUtil.FormatDHCPHostname(c.hostName)
+	lse.Name = ufsUtil.FormatDHCPHostname(c.hostName)
 	lse.MachineLsePrototype = c.prototype
 	lse.Tags = utils.GetStringSlice(c.tags)
 	lse.Machines = []string{c.machineName}

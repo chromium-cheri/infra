@@ -121,7 +121,7 @@ func (c *addKVM) innerRun(a subcommands.Application, args []string, env subcomma
 }
 
 func (c *addKVM) parseArgs(kvm *ufspb.KVM) {
-	kvm.Name = c.kvmName
+	kvm.Name = ufsUtil.FormatDHCPHostname(c.kvmName)
 	kvm.ChromePlatform = c.platform
 	kvm.MacAddress = c.macAddress
 	kvm.Tags = utils.GetStringSlice(c.tags)
