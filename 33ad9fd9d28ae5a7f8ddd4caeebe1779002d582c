@@ -16,6 +16,24 @@
       "revId": "33ad9fd9d28ae5a7f8ddd4caeebe1779002d582c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12d4ee1f_383ce9e4",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/asset.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-09-01T21:02:27Z",
+      "side": 1,
+      "message": "Yes, Will modify it later. Need to remove servo option there as I don\u0027t plan on including servos in machines table. But, I\u0027m renaming this to AssetType as Type seems too generic",
+      "parentUuid": "afc8a447_2a00f906",
+      "revId": "33ad9fd9d28ae5a7f8ddd4caeebe1779002d582c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -90,6 +90,30 @@
     },
     {
       "key": {
+        "uuid": "e0837059_3619dcc3",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-09-01T21:02:27Z",
+      "side": 1,
+      "message": "I\u0027d prefer googler_desk because if we need this functionality for chrome browser labs (in future) the divison of chromeos and chrome browser googlers would seem unnecessary. If the functionality is not required for chrome browser lab, then there is no point in changing it to chromeos_googlers_desk as there is no other user for it",
+      "parentUuid": "6385bb9d_a63e8f98",
+      "range": {
+        "startLine": 314,
+        "startChar": 17,
+        "endLine": 314,
+        "endChar": 39
+      },
+      "revId": "22ead15dbdc4287b597f61df31b41a4134f0c815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "214ceded_e224a754",
         "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
         "patchSetId": 7
