@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "6385bb9d_a63e8f98",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-01T17:53:23Z",
+      "side": 1,
+      "message": "Lets keep GOOGLE_DESK. shivas command line can use googler_desk as an argument else it should be chromeos_google_desk.",
+      "parentUuid": "c9bd40d4_46906917",
+      "range": {
+        "startLine": 314,
+        "startChar": 17,
+        "endLine": 314,
+        "endChar": 39
+      },
+      "revId": "22ead15dbdc4287b597f61df31b41a4134f0c815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "214ceded_e224a754",
         "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
         "patchSetId": 7
