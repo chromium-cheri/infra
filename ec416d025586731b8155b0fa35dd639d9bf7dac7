@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "f66786fa_4c1b558a",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-09-02T18:22:51Z",
+      "side": 1,
+      "message": "This job would run at least at a daily interval. 7 day is just kept as a safe guard against any production issue - if anything goes wrong, hopefully it can be fixed within a week, redeployed without much fuss",
+      "parentUuid": "c91d018c_4da43be8",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 30
+      },
+      "revId": "ec416d025586731b8155b0fa35dd639d9bf7dac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f1a2c72_d0649d2b",
         "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
         "patchSetId": 2
@@ -346,6 +370,24 @@
       "revId": "ec416d025586731b8155b0fa35dd639d9bf7dac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e53c9e9_d6fb775b",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-09-02T18:22:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99bea75b_a75ed010",
+      "revId": "ec416d025586731b8155b0fa35dd639d9bf7dac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
