@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6ad56c4_17e326bb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2020-09-02T14:54:26Z",
+      "side": 1,
+      "message": "m85 is still in project chromium, and the filter should restrict to bucket ci for the milestone specific projects so this should be\nreturn (r.Project \u003d\u003d \"chromium\" \u0026\u0026 strings.HasPrefix(r.Bucket, \"ci-m\")) || (srings.HasPrefix(r.Project, \"chromium-m\") \u0026\u0026 r.Bucket \u003d\u003d \"ci\")",
+      "range": {
+        "startLine": 172,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 50
+      },
+      "revId": "7e46ab21a6b42ba80da747de0e70c092d82822b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
