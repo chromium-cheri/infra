@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "c91d018c_4da43be8",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-09-02T16:59:40Z",
+      "side": 1,
+      "message": "It\u0027s up to you if you want to use cron job, but 7 days sounds like a long time, are you sure stakeholders would accept a dashboard with 1 week\u0027s staleness of data?",
+      "parentUuid": "0cfdb623_5a8cefcb",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 30
+      },
+      "revId": "ec416d025586731b8155b0fa35dd639d9bf7dac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f1a2c72_d0649d2b",
         "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
         "patchSetId": 2
@@ -301,6 +325,24 @@
       "side": 1,
       "message": "I\u0027m not sure if other projects are using this service at the moment.\nhttps://screenshot.googleplex.com/4xnVETWkPBnBpch",
       "parentUuid": "058f81a7_62544e7b",
+      "revId": "ec416d025586731b8155b0fa35dd639d9bf7dac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99bea75b_a75ed010",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-09-02T16:59:40Z",
+      "side": 1,
+      "message": "Fuchsia is already using postsubmit coverage data, and they\u0027re onboarding presubmit data.",
+      "parentUuid": "306fceb7_6a1c1911",
       "revId": "ec416d025586731b8155b0fa35dd639d9bf7dac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
