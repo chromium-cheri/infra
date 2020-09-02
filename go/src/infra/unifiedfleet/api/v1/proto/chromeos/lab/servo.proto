@@ -19,6 +19,8 @@ message Servo {
   // servo_type will contain different setup of servos. So string is recommended than enum.
   string servo_type = 5;
   ServoSetupType servo_setup = 7;
+  // string representation of the json structure to provide information about all devices (http://b/166680257)
+  string servo_topology = 8;
 }
 
 // Servo Setup Type describes the capabilities of servos.
