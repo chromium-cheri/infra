@@ -22,6 +22,30 @@
       "revId": "0232a3ae096397fbb4650f82410b82df28b6a988",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e0df73e_c250701f",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_run.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-09-02T01:53:11Z",
+      "side": 0,
+      "message": "Only the dashboard needs some minor changes, which I will do after the BQ tables migrated.",
+      "parentUuid": "8dee9c59_7d5b69ca",
+      "range": {
+        "startLine": 116,
+        "startChar": 23,
+        "endLine": 116,
+        "endChar": 31
+      },
+      "revId": "0232a3ae096397fbb4650f82410b82df28b6a988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
