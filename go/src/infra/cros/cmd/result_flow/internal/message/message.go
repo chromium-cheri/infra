@@ -50,6 +50,7 @@ func PublishBuild(ctx context.Context, attr map[string]string, conf *result_flow
 type Client interface {
 	PullMessages(context.Context) ([]*pubsubpb.ReceivedMessage, error)
 	AckMessages(context.Context, []*pubsubpb.ReceivedMessage) error
+	ExtendAckDeadline(context.Context, []*pubsubpb.ReceivedMessage) error
 	Close() error
 }
 
@@ -97,6 +98,23 @@ func (m *messageClient) AckMessages(c context.Context, msgs []*pubsubpb.Received
 	return m.client.Acknowledge(c, &pubsubpb.AcknowledgeRequest{
 		Subscription: m.subscription,
 		AckIds:       AckIDs,
+	})
+}
+
+// Extend the ACK deadline for the messages we are processing.
+func (m *messageClient) ExtendAckDeadline(c context.Context, msgs []*pubsubpb.ReceivedMessage) error {
+	if len(msgs) == 0 {
+		return nil
+	}
+	AckIDs := make([]string, len(msgs))
+	for i, msg := range msgs {
+		AckIDs[i] = msg.AckId
+	}
+	logging.Infof(c, "Extend ACK deadline for messages still processing")
+	return m.client.ModifyAckDeadline(c, &pubsubpb.ModifyAckDeadlineRequest{
+		Subscription:       m.subscription,
+		AckIds:             AckIDs,
+		AckDeadlineSeconds: 600,
 	})
 }
 

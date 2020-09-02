@@ -54,6 +54,7 @@ type pipeTestRunnerDataRun struct {
 	testRun        *result_flow.Target
 	testCaseResult *result_flow.Target
 
+	msgs             []*pubsubpb.ReceivedMessage
 	mClient          message.Client
 	bbClient         bb.Client
 	bqTestRunClient  bq.Inserter
@@ -95,6 +96,7 @@ func (c *pipeTestRunnerDataRun) innerRun(a subcommands.Application, args []strin
 		return err
 	}
 	defer c.mClient.Close()
+	c.msgs = make([]*pubsubpb.ReceivedMessage, 0, int(c.source.GetPubsub().GetMaxReceivingMessages()))
 
 	// Buildbucket client
 	c.bbClient, err = bb.NewClient(
@@ -136,6 +138,11 @@ func (c *pipeTestRunnerDataRun) innerRun(a subcommands.Application, args []strin
 		func(ch chan state) {
 			c.pipelineRun(ctx, ch)
 		},
+		func() {
+			if err := c.mClient.ExtendAckDeadline(ctx, c.msgs); err != nil {
+				logging.Errorf(ctx, "Failed to extend message's ACK deadline, error: %v", err)
+			}
+		},
 	)
 	werr := writeJSONPb(c.outputPath, &result_flow.TestRunnerResponse{State: s})
 	if err != nil {
@@ -150,6 +157,7 @@ func (c *pipeTestRunnerDataRun) pipelineRun(ctx context.Context, ch chan state) 
 	builds, msgsByBuildID, err := fetchBuilds(
 		ctx,
 		int(c.source.GetPubsub().GetMaxReceivingMessages()),
+		c.msgs,
 		c.mClient,
 		c.bbClient,
 	)
@@ -220,7 +228,7 @@ func (c *pipeTestRunnerDataRun) loadTestRunnerRequest() error {
 
 func toTestRunRow(ctx context.Context, b transform.TestRunnerBuild) bigquery.ValueSaver {
 	row := b.ToTestRun(ctx)
-	return &lucibq.Row{Message: row, InsertID: fmt.Sprintf("%d", row.GetBuildId())}
+	return &lucibq.Row{Message: row, InsertID: fmt.Sprintf("%d/%s", row.GetBuildId(), row.GetStatus().GetValue())}
 }
 
 func toTestCaseRows(b transform.TestRunnerBuild) []bigquery.ValueSaver {
