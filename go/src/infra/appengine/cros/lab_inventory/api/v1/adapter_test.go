@@ -22,6 +22,7 @@ var servoInV2 = lab.Servo{
 	ServoSerial:   "test_servo_serial",
 	ServoType:     "v3",
 	ServoSetup:    lab.ServoSetupType_SERVO_SETUP_DUAL_V4,
+	ServoTopology: "{\"serial\": \"main v4 serial\", \"type\": \"servo_v4\", \"children\": [{ \"serial\": \"ccd serial\", \"type\": \"ccd_cr50\", \"children\": null }",
 }
 
 var devInV2 = lab.ChromeOSDevice{
@@ -306,6 +307,7 @@ common {
 			camerabox_facing: CAMERABOX_FACING_BACK
 			camerabox_light: CAMERABOX_LIGHT_LED
 			servo: true
+			servo_topology: "{\"serial\": \"main v4 serial\", \"type\": \"servo_v4\", \"children\": [{ \"serial\": \"ccd serial\", \"type\": \"ccd_cr50\", \"children\": null }"
 			servo_state: BROKEN
 			servo_type: "v3"
 			smart_usbhub: true

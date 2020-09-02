@@ -105,6 +105,8 @@ func importServo(servo *lab.Servo, key string, value string) error {
 			servoSetup = lab.ServoSetupType(ss)
 		}
 		servo.ServoSetup = servoSetup
+	case "servo_topology":
+		servo.ServoTopology = value
 	}
 	return nil
 }
@@ -282,6 +284,7 @@ func createDut(devices *[]*lab.ChromeOSDevice, servoHostRegister servoHostRegist
 	peri := getPeripherals(olddata.GetLabels())
 	if servo != nil {
 		servo.ServoType = olddata.GetLabels().GetPeripherals().GetServoType()
+		servo.ServoTopology = olddata.GetLabels().GetPeripherals().GetServoTopology()
 		peri.Servo = servo
 		servoHostRegister.addServo(servo)
 	}

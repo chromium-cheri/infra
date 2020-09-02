@@ -163,6 +163,8 @@ func setDutPeripherals(labels *inventory.SchedulableLabels, d *lab.Peripherals) 
 	if servo := d.GetServo(); servo != nil {
 		servoType := servo.GetServoType()
 		p.ServoType = &servoType
+		servoTopology := servo.GetServoTopology()
+		p.ServoTopology = &servoTopology
 	}
 
 	if facing := d.GetCameraboxInfo().GetFacing(); facing != lab.Camerabox_FACING_UNKNOWN {
