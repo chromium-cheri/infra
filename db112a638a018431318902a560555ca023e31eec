@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a830416_0501453d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-02T18:18:47Z",
+      "side": 1,
+      "message": "Updated to no longer include C extension required dependencies in py2.txt.\nUpdated to include base requirements for local dev in dev.txt\nUpdated Make commands to skip nested dependencies via --no-deps\n\nCL will not pass trybot tests until https://chromium-review.googlesource.com/c/infra/infra/+/2391163 merges",
+      "revId": "db112a638a018431318902a560555ca023e31eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
