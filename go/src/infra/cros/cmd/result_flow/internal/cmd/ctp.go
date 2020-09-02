@@ -199,7 +199,7 @@ func (c *pipeCTPDataRun) loadCTPRequest() error {
 func toRows(ctx context.Context, b transform.CTPBuildResults) []bigquery.ValueSaver {
 	var rows []bigquery.ValueSaver
 	for _, t := range b.ToTestPlanRuns(ctx) {
-		rows = append(rows, &lucibq.Row{Message: t, InsertID: t.GetUid()})
+		rows = append(rows, &lucibq.Row{Message: t, InsertID: fmt.Sprintf("%s/%s", t.GetUid(), t.GetStatus().GetValue())})
 	}
 	return rows
 }

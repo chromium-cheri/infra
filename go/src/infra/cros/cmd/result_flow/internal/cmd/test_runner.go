@@ -220,7 +220,7 @@ func (c *pipeTestRunnerDataRun) loadTestRunnerRequest() error {
 
 func toTestRunRow(ctx context.Context, b transform.TestRunnerBuild) bigquery.ValueSaver {
 	row := b.ToTestRun(ctx)
-	return &lucibq.Row{Message: row, InsertID: fmt.Sprintf("%d", row.GetBuildId())}
+	return &lucibq.Row{Message: row, InsertID: fmt.Sprintf("%d/%s", row.GetBuildId(), row.GetStatus().GetValue())}
 }
 
 func toTestCaseRows(b transform.TestRunnerBuild) []bigquery.ValueSaver {
