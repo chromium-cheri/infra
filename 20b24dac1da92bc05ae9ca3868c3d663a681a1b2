@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "432264de_2c3912c5",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/controller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-02T17:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6229f7cf_bc952874",
+      "range": {
+        "startLine": 18,
+        "startChar": 18,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "20b24dac1da92bc05ae9ca3868c3d663a681a1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbd03d4a_070fae75",
         "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/controller.go",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "20b24dac1da92bc05ae9ca3868c3d663a681a1b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "557b05bb_06b06bcf",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/controller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-02T17:51:31Z",
+      "side": 1,
+      "message": "I didn\u0027t split CL properly and that change is present in:\nhttps://crrev.com/c/2369734\n\nLet me know if you insist in fixing in this one, or it\u0027s fine to leave it in cl 2369734",
+      "parentUuid": "dbd03d4a_070fae75",
+      "range": {
+        "startLine": 29,
+        "startChar": 21,
+        "endLine": 29,
+        "endChar": 36
+      },
+      "revId": "20b24dac1da92bc05ae9ca3868c3d663a681a1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
