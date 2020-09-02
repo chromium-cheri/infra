@@ -16,6 +16,46 @@
       "revId": "1834375cb45918ed7ac1993bf4780a7bf28fb6a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7811f5fd_e916287e",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-02T20:46:47Z",
+      "side": 1,
+      "message": "I don\u0027t think you\u0027re gaining much from adding these two helper functions (delete, deleteInternal).  From a LoC perspective you\u0027re definitely adding more lines.  You\u0027re not really deduplicating much either, since delete() is only used in one place.  For a reader it\u0027s inconvenient to have to jump through 2 functions to see how a delete works; it\u0027s not clear from the names what the difference between delete() and deleteInternal() is.\n\nBasically, it\u0027ll be simpler to just inline the code rather than define helper methods here.",
+      "revId": "1834375cb45918ed7ac1993bf4780a7bf28fb6a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8446bea6_fe126619",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-02T20:46:47Z",
+      "side": 1,
+      "message": "double check the logic here?  if the op was created after tomorrow?",
+      "range": {
+        "startLine": 99,
+        "startChar": 5,
+        "endLine": 99,
+        "endChar": 38
+      },
+      "revId": "1834375cb45918ed7ac1993bf4780a7bf28fb6a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
