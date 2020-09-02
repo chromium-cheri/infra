@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "19920e85_56f7ca58",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-02T23:47:25Z",
+      "side": 1,
+      "message": "That\u0027s not safe though as future users might not be setting a bad connection to knownGood \u003d false.",
+      "parentUuid": "9212348c_41a6c5c8",
+      "revId": "ecc51c4b8a5b0d65d9f1f88fedc4b7d2c09b4366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "17fe1ce2_9bd2b143",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 23
