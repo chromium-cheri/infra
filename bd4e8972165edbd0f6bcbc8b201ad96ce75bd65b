@@ -16,6 +16,24 @@
       "revId": "bd4e8972165edbd0f6bcbc8b201ad96ce75bd65b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "013dffa2_aa50aa4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-02T01:23:39Z",
+      "side": 1,
+      "message": "I tried adding the tar.gz sha, but the build failed, cuz it was missing some bin\n\n```\n /b/s/w/ir/x/t/easy_install-lD40SE/Cython-3.0a6/Cython/Plex/Scanners.c:29:20: fatal error: Python.h: No such file or directory\n     #include \"Python.h\"\n                        ^\n    compilation terminated.\n    Traceback (most recent call last):\n      File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n      File \"/b/s/w/ir/x/t/pip-build-LABhMe/grpcio/setup.py\", line 427, in \u003cmodule\u003e\n        cmdclass\u003dCOMMAND_CLASS,\n      File \"/opt/infra-system/lib/python2.7/distutils/core.py\", line 111, in setup\n        _setup_distribution \u003d dist \u003d klass(attrs)\n      File \"/opt/infra-system/lib/python2.7/site-packages/setuptools/dist.py\", line 320, in __init__\n        self.fetch_build_eggs(attrs[\u0027setup_requires\u0027])\n      File \"/opt/infra-system/lib/python2.7/site-packages/setuptools/dist.py\", line 377, in fetch_build_eggs\n        replace_conflicting\u003dTrue,\n      File \"/opt/infra-system/lib/python2.7/site-packages/pkg_resources/__init__.py\", line 852, in resolve\n        dist \u003d best[req.key] \u003d env.best_match(req, ws, installer)\n      File \"/opt/infra-system/lib/python2.7/site-packages/pkg_resources/__init__.py\", line 1124, in best_match\n        return self.obtain(req, installer)\n      File \"/opt/infra-system/lib/python2.7/site-packages/pkg_resources/__init__.py\", line 1136, in obtain\n        return installer(requirement)\n      File \"/opt/infra-system/lib/python2.7/site-packages/setuptools/dist.py\", line 445, in fetch_build_egg\n        return cmd.easy_install(req)\n      File \"/opt/infra-system/lib/python2.7/site-packages/setuptools/command/easy_install.py\", line 673, in easy_install\n        return self.install_item(spec, dist.location, tmpdir, deps)\n      File \"/opt/infra-system/lib/python2.7/site-packages/setuptools/command/easy_install.py\", line 699, in install_item\n        dists \u003d self.install_eggs(spec, download, tmpdir)\n      File \"/opt/infra-system/lib/python2.7/site-packages/setuptools/command/easy_install.py\", line 880, in install_eggs\n        return self.build_and_install(setup_script, setup_base)\n      File \"/opt/infra-system/lib/python2.7/site-packages/setuptools/command/easy_install.py\", line 1119, in build_and_install\n        self.run_setup(setup_script, setup_base, args)\n      File \"/opt/infra-system/lib/python2.7/site-packages/setuptools/command/easy_install.py\", line 1107, in run_setup\n        raise DistutilsError(\"Setup script exited with %s\" % (v.args[0],))\n    distutils.errors.DistutilsError: Setup script exited with error: command \u0027gcc\u0027 failed with exit status 1\n```",
+      "parentUuid": "6a44037e_df8e61f5",
+      "revId": "bd4e8972165edbd0f6bcbc8b201ad96ce75bd65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
