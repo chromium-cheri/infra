@@ -4,6 +4,7 @@
 
 import collections
 import copy
+import dataclasses
 import logging
 
 from chromeperf.engine import actions
@@ -14,10 +15,12 @@ from chromeperf.engine import actions
 _NOT_EVALUATED, _CHILDREN_PENDING, _EVALUATION_DONE = (0, 1, 2)
 
 
-class TaskVertex(
-    collections.namedtuple('TaskVertex',
-                           ('id', 'vertex_type', 'state', 'payload'))):
-  __slots__ = ()
+@dataclasses.dataclass
+class TaskVertex:
+  id: str
+  vertex_type: str
+  payload: str
+  state: str = 'unknown'
 
 
 class Dependency(collections.namedtuple('Dependency', ('from_', 'to'))):
