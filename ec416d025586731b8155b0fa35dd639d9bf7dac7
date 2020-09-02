@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "a5987243_1353bce5",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-09-02T18:29:52Z",
+      "side": 1,
+      "message": "Even 1 day\u0027s staleness sounds not ideal to me, but I\u0027m not a stakeholder on business requirements, I\u0027d suggest double-checking with Yang and Alex to adjust the frequency as necessary.",
+      "parentUuid": "f66786fa_4c1b558a",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 30
+      },
+      "revId": "ec416d025586731b8155b0fa35dd639d9bf7dac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f1a2c72_d0649d2b",
         "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
         "patchSetId": 2
