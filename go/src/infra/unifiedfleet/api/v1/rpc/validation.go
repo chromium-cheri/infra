@@ -454,12 +454,6 @@ func (r *CreateVMRequest) Validate() error {
 	if !IDRegex.MatchString(r.GetVm().GetName()) {
 		return status.Errorf(codes.InvalidArgument, "VM name is invalid: %s", InvalidCharacters)
 	}
-	if r.GetVm().GetZone() != "" {
-		return status.Errorf(codes.InvalidArgument, "Zone for vm is output-only")
-	}
-	if r.GetVm().GetVlan() != "" {
-		return status.Errorf(codes.InvalidArgument, "Cannot set vlan when adding vm")
-	}
 	id := strings.TrimSpace(r.GetVm().GetMachineLseId())
 	if id == "" {
 		return status.Errorf(codes.InvalidArgument, EmptyHostName)
@@ -568,7 +562,7 @@ func (r *CreateNicRequest) Validate() error {
 	if err := validateNic(r.GetNic()); err != nil {
 		return err
 	}
-	if r.Machine == "" {
+	if r.GetNic().GetMachine() == "" {
 		return status.Errorf(codes.InvalidArgument, EmptyMachineName)
 	}
 	return nil
@@ -648,7 +642,7 @@ func (r *CreateKVMRequest) Validate() error {
 	if !IDRegex.MatchString(id) {
 		return status.Errorf(codes.InvalidArgument, InvalidCharacters)
 	}
-	if r.Rack == "" {
+	if r.GetKVM().GetRack() == "" {
 		return status.Errorf(codes.InvalidArgument, EmptyRackName)
 	}
 	return nil
@@ -736,7 +730,7 @@ func (r *CreateDracRequest) Validate() error {
 	if err := validateDrac(r.GetDrac()); err != nil {
 		return err
 	}
-	if r.Machine == "" {
+	if r.GetDrac().GetMachine() == "" {
 		return status.Errorf(codes.InvalidArgument, EmptyMachineName)
 	}
 	return nil
@@ -793,7 +787,7 @@ func (r *CreateSwitchRequest) Validate() error {
 	if !IDRegex.MatchString(id) {
 		return status.Errorf(codes.InvalidArgument, InvalidCharacters)
 	}
-	if r.Rack == "" {
+	if r.GetSwitch().GetRack() == "" {
 		return status.Errorf(codes.InvalidArgument, EmptyRackName)
 	}
 	return nil

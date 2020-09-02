@@ -38,7 +38,7 @@ var AddDracCmd = &subcommands.Command{
 
 		c.Flags.StringVar(&c.machineName, "machine", "", "name of the machine to associate the drac")
 		c.Flags.StringVar(&c.dracName, "name", "", "the name of the drac to add")
-		c.Flags.StringVar(&c.macAddress, "mac-address", "", "the mac address of the drac to add")
+		c.Flags.StringVar(&c.macAddress, "mac", "", "the mac address of the drac to add")
 		c.Flags.StringVar(&c.switchName, "switch", "", "the name of the switch that this drac is connected to")
 		c.Flags.StringVar(&c.switchPort, "switch-port", "", "the port of the switch that this drac is connected to")
 		c.Flags.StringVar(&c.tags, "tags", "", "comma separated tags. You can only append/add new tags here.")
@@ -91,9 +91,8 @@ func (c *addDrac) innerRun(a subcommands.Application, args []string, env subcomm
 	})
 
 	var drac ufspb.Drac
-	var machineName string
 	if c.interactive {
-		machineName = utils.GetDracInteractiveInput(ctx, ic, &drac, false)
+		utils.GetDracInteractiveInput(ctx, ic, &drac, false)
 	} else {
 		if c.newSpecsFile != "" {
 			if err := utils.ParseJSONFile(c.newSpecsFile, &drac); err != nil {
@@ -102,28 +101,26 @@ func (c *addDrac) innerRun(a subcommands.Application, args []string, env subcomm
 			if drac.GetMachine() == "" {
 				return errors.New(fmt.Sprintf("machine field is empty in json. It is a required parameter for json input."))
 			}
-			machineName = drac.GetMachine()
 		} else {
 			c.parseArgs(&drac)
-			machineName = c.machineName
 		}
 	}
 	res, err := ic.CreateDrac(ctx, &ufsAPI.CreateDracRequest{
-		Drac:    &drac,
-		DracId:  drac.GetName(),
-		Machine: machineName,
+		Drac:   &drac,
+		DracId: drac.GetName(),
 	})
 	if err != nil {
 		return err
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	utils.PrintProtoJSON(res, !utils.NoEmitMode(false))
-	fmt.Printf("Successfully added the drac %s to machine %s\n", res.Name, machineName)
+	fmt.Printf("Successfully added the drac %s to machine %s\n", res.Name, res.GetMachine())
 	return nil
 }
 
 func (c *addDrac) parseArgs(drac *ufspb.Drac) {
 	drac.Name = c.dracName
+	drac.Machine = c.machineName
 	drac.MacAddress = c.macAddress
 	drac.SwitchInterface = &ufspb.SwitchInterface{
 		Switch:   c.switchName,
@@ -147,7 +144,7 @@ func (c *addDrac) validateArgs() error {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON mode is specified. '-switch-port' cannot be specified at the same time.")
 		}
 		if c.macAddress != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON mode is specified. '-mac-address' cannot be specified at the same time.")
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON mode is specified. '-mac' cannot be specified at the same time.")
 		}
 		if c.tags != "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON mode is specified. '-tags' cannot be specified at the same time.")
@@ -164,7 +161,7 @@ func (c *addDrac) validateArgs() error {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n'-switch' is required, no mode ('-f' or '-i') is specified.")
 		}
 		if c.macAddress == "" {
-			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n'-mac-address' is required, no mode ('-f' or '-i') is specified.")
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n'-mac' is required, no mode ('-f' or '-i') is specified.")
 		}
 		if c.machineName == "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nMachine name (-machine) is required.")

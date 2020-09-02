@@ -38,7 +38,7 @@ var AddKVMCmd = &subcommands.Command{
 
 		c.Flags.StringVar(&c.rackName, "rack", "", "name of the rack to associate the kvm")
 		c.Flags.StringVar(&c.kvmName, "name", "", "the name of the kvm to add")
-		c.Flags.StringVar(&c.macAddress, "mac-address", "", "the mac address of the kvm to add")
+		c.Flags.StringVar(&c.macAddress, "mac", "", "the mac address of the kvm to add")
 		c.Flags.StringVar(&c.platform, "platform", "", "the platform of the kvm to add")
 		c.Flags.StringVar(&c.tags, "tags", "", "comma separated tags. You can only append/add new tags here.")
 		return c
@@ -89,9 +89,8 @@ func (c *addKVM) innerRun(a subcommands.Application, args []string, env subcomma
 	})
 
 	var kvm ufspb.KVM
-	var rackName string
 	if c.interactive {
-		c.rackName = utils.GetKVMInteractiveInput(ctx, ic, &kvm, false)
+		utils.GetKVMInteractiveInput(ctx, ic, &kvm, false)
 	} else {
 		if c.newSpecsFile != "" {
 			if err = utils.ParseJSONFile(c.newSpecsFile, &kvm); err != nil {
@@ -100,23 +99,20 @@ func (c *addKVM) innerRun(a subcommands.Application, args []string, env subcomma
 			if kvm.GetRack() == "" {
 				return errors.New(fmt.Sprintf("rack field is empty in json. It is a required parameter for json input."))
 			}
-			rackName = kvm.GetRack()
 		} else {
 			c.parseArgs(&kvm)
-			rackName = c.rackName
 		}
 	}
 	res, err := ic.CreateKVM(ctx, &ufsAPI.CreateKVMRequest{
 		KVM:   &kvm,
 		KVMId: kvm.GetName(),
-		Rack:  rackName,
 	})
 	if err != nil {
 		return err
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	utils.PrintProtoJSON(res, !utils.NoEmitMode(false))
-	fmt.Printf("Successfully added the kvm %s to rack %s\n", res.Name, c.rackName)
+	fmt.Printf("Successfully added the kvm %s to rack %s\n", res.Name, res.GetRack())
 	return nil
 }
 
@@ -125,6 +121,7 @@ func (c *addKVM) parseArgs(kvm *ufspb.KVM) {
 	kvm.ChromePlatform = c.platform
 	kvm.MacAddress = c.macAddress
 	kvm.Tags = utils.GetStringSlice(c.tags)
+	kvm.Rack = c.rackName
 }
 
 func (c *addKVM) validateArgs() error {
@@ -139,7 +136,7 @@ func (c *addKVM) validateArgs() error {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON mode is specified. '-platform' cannot be specified at the same time.")
 		}
 		if c.macAddress != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON mode is specified. '-mac-address' cannot be specified at the same time.")
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON mode is specified. '-mac' cannot be specified at the same time.")
 		}
 		if c.tags != "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON mode is specified. '-tags' cannot be specified at the same time.")
@@ -156,7 +153,7 @@ func (c *addKVM) validateArgs() error {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n'-platform' is required, no mode ('-f' or '-i') is specified.")
 		}
 		if c.macAddress == "" {
-			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n'-mac-address' is required, no mode ('-f' or '-i') is specified.")
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n'-mac' is required, no mode ('-f' or '-i') is specified.")
 		}
 		if c.rackName == "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nRack name (-rack) is required.")

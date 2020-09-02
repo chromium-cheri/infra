@@ -88,6 +88,24 @@ func (fs *FleetServerImpl) GetMachine(ctx context.Context, req *ufsAPI.GetMachin
 	return machine, err
 }
 
+// BatchGetMachines gets a batch of machines in batch from database.
+func (fs *FleetServerImpl) BatchGetMachines(ctx context.Context, req *ufsAPI.BatchGetMachinesRequest) (rsp *ufsAPI.BatchGetMachinesResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	machines, err := controller.BatchGetMachines(ctx, util.FormatInputNames(req.GetNames()))
+	if err != nil {
+		return nil, err
+	}
+	// https://aip.dev/122 - as per AIP guideline
+	for _, v := range machines {
+		v.Name = util.AddPrefix(util.MachineCollection, v.Name)
+	}
+	return &ufsAPI.BatchGetMachinesResponse{
+		Machines: machines,
+	}, nil
+}
+
 // ListMachines list the machines information from database.
 func (fs *FleetServerImpl) ListMachines(ctx context.Context, req *ufsAPI.ListMachinesRequest) (rsp *ufsAPI.ListMachinesResponse, err error) {
 	defer func() {
@@ -208,6 +226,24 @@ func (fs *FleetServerImpl) GetRack(ctx context.Context, req *ufsAPI.GetRackReque
 	return rack, err
 }
 
+// BatchGetRacks gets racks in batch from database.
+func (fs *FleetServerImpl) BatchGetRacks(ctx context.Context, req *ufsAPI.BatchGetRacksRequest) (rsp *ufsAPI.BatchGetRacksResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	racks, err := controller.BatchGetRacks(ctx, util.FormatInputNames(req.GetNames()))
+	if err != nil {
+		return nil, err
+	}
+	// https://aip.dev/122 - as per AIP guideline
+	for _, v := range racks {
+		v.Name = util.AddPrefix(util.RackCollection, v.Name)
+	}
+	return &ufsAPI.BatchGetRacksResponse{
+		Racks: racks,
+	}, nil
+}
+
 // ListRacks list the racks information from database.
 func (fs *FleetServerImpl) ListRacks(ctx context.Context, req *ufsAPI.ListRacksRequest) (rsp *ufsAPI.ListRacksResponse, err error) {
 	defer func() {
@@ -253,7 +289,7 @@ func (fs *FleetServerImpl) CreateNic(ctx context.Context, req *ufsAPI.CreateNicR
 		return nil, err
 	}
 	req.Nic.Name = req.NicId
-	nic, err := controller.CreateNic(ctx, req.Nic, req.Machine)
+	nic, err := controller.CreateNic(ctx, req.Nic)
 	if err != nil {
 		return nil, err
 	}
@@ -271,7 +307,7 @@ func (fs *FleetServerImpl) UpdateNic(ctx context.Context, req *ufsAPI.UpdateNicR
 		return nil, err
 	}
 	req.Nic.Name = util.RemovePrefix(req.Nic.Name)
-	nic, err := controller.UpdateNic(ctx, req.Nic, req.Machine, req.UpdateMask)
+	nic, err := controller.UpdateNic(ctx, req.Nic, req.UpdateMask)
 	if err != nil {
 		return nil, err
 	}
@@ -296,6 +332,24 @@ func (fs *FleetServerImpl) GetNic(ctx context.Context, req *ufsAPI.GetNicRequest
 	// https://aip.dev/122 - as per AIP guideline
 	nic.Name = util.AddPrefix(util.NicCollection, nic.Name)
 	return nic, err
+}
+
+// BatchGetNics gets nics in batch from database.
+func (fs *FleetServerImpl) BatchGetNics(ctx context.Context, req *ufsAPI.BatchGetNicsRequest) (rsp *ufsAPI.BatchGetNicsResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	nics, err := controller.BatchGetNics(ctx, util.FormatInputNames(req.GetNames()))
+	if err != nil {
+		return nil, err
+	}
+	// https://aip.dev/122 - as per AIP guideline
+	for _, v := range nics {
+		v.Name = util.AddPrefix(util.NicCollection, v.Name)
+	}
+	return &ufsAPI.BatchGetNicsResponse{
+		Nics: nics,
+	}, nil
 }
 
 // ListNics list the nics information from database.
@@ -428,7 +482,7 @@ func (fs *FleetServerImpl) CreateKVM(ctx context.Context, req *ufsAPI.CreateKVMR
 		return nil, err
 	}
 	req.KVM.Name = req.KVMId
-	kvm, err := controller.CreateKVM(ctx, req.KVM, req.Rack)
+	kvm, err := controller.CreateKVM(ctx, req.KVM)
 	if err != nil {
 		return nil, err
 	}
@@ -447,11 +501,12 @@ func (fs *FleetServerImpl) UpdateKVM(ctx context.Context, req *ufsAPI.UpdateKVMR
 	}
 	req.KVM.Name = util.RemovePrefix(req.KVM.Name)
 
-	if req.GetNetworkOption() != nil {
+	if req.GetNetworkOption() != nil &&
+		(req.GetNetworkOption().GetDelete() || req.GetNetworkOption().GetVlan() != "" || req.GetNetworkOption().GetIp() != "") {
 		var kvm *ufspb.KVM
 		var err error
 		if req.UpdateMask != nil && len(req.UpdateMask.Paths) > 0 {
-			kvm, err = controller.UpdateKVM(ctx, req.KVM, req.Rack, req.UpdateMask)
+			kvm, err = controller.UpdateKVM(ctx, req.KVM, req.UpdateMask)
 			if err != nil {
 				return nil, err
 			}
@@ -480,7 +535,7 @@ func (fs *FleetServerImpl) UpdateKVM(ctx context.Context, req *ufsAPI.UpdateKVMR
 		return kvm, nil
 	}
 
-	kvm, err := controller.UpdateKVM(ctx, req.KVM, req.Rack, req.UpdateMask)
+	kvm, err := controller.UpdateKVM(ctx, req.KVM, req.UpdateMask)
 	if err != nil {
 		return nil, err
 	}
@@ -505,6 +560,24 @@ func (fs *FleetServerImpl) GetKVM(ctx context.Context, req *ufsAPI.GetKVMRequest
 	// https://aip.dev/122 - as per AIP guideline
 	kvm.Name = util.AddPrefix(util.KVMCollection, kvm.Name)
 	return kvm, err
+}
+
+// BatchGetKVMs gets the kvm information in batch from database.
+func (fs *FleetServerImpl) BatchGetKVMs(ctx context.Context, req *ufsAPI.BatchGetKVMsRequest) (rsp *ufsAPI.BatchGetKVMsResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	kvms, err := controller.BatchGetKVMs(ctx, util.FormatInputNames(req.GetNames()))
+	if err != nil {
+		return nil, err
+	}
+	// https://aip.dev/122 - as per AIP guideline
+	for _, kvm := range kvms {
+		kvm.Name = util.AddPrefix(util.KVMCollection, kvm.Name)
+	}
+	return &ufsAPI.BatchGetKVMsResponse{
+		KVMs: kvms,
+	}, nil
 }
 
 // ListKVMs list the kvms information from database.
@@ -597,6 +670,24 @@ func (fs *FleetServerImpl) GetRPM(ctx context.Context, req *ufsAPI.GetRPMRequest
 	return rpm, err
 }
 
+// BatchGetRPMs gets rpms in batch from database.
+func (fs *FleetServerImpl) BatchGetRPMs(ctx context.Context, req *ufsAPI.BatchGetRPMsRequest) (rsp *ufsAPI.BatchGetRPMsResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	rpms, err := controller.BatchGetRPMs(ctx, util.FormatInputNames(req.GetNames()))
+	if err != nil {
+		return nil, err
+	}
+	// https://aip.dev/122 - as per AIP guideline
+	for _, v := range rpms {
+		v.Name = util.AddPrefix(util.RPMCollection, v.Name)
+	}
+	return &ufsAPI.BatchGetRPMsResponse{
+		Rpms: rpms,
+	}, nil
+}
+
 // ListRPMs list the rpms information from database.
 func (fs *FleetServerImpl) ListRPMs(ctx context.Context, req *ufsAPI.ListRPMsRequest) (rsp *ufsAPI.ListRPMsResponse, err error) {
 	defer func() {
@@ -642,7 +733,7 @@ func (fs *FleetServerImpl) CreateDrac(ctx context.Context, req *ufsAPI.CreateDra
 		return nil, err
 	}
 	req.Drac.Name = req.DracId
-	drac, err := controller.CreateDrac(ctx, req.Drac, req.Machine)
+	drac, err := controller.CreateDrac(ctx, req.Drac)
 	if err != nil {
 		return nil, err
 	}
@@ -661,11 +752,12 @@ func (fs *FleetServerImpl) UpdateDrac(ctx context.Context, req *ufsAPI.UpdateDra
 	}
 	req.Drac.Name = util.RemovePrefix(req.Drac.Name)
 
-	if req.GetNetworkOption() != nil {
+	if req.GetNetworkOption() != nil &&
+		(req.GetNetworkOption().GetDelete() || req.GetNetworkOption().GetVlan() != "" || req.GetNetworkOption().GetIp() != "") {
 		var drac *ufspb.Drac
 		var err error
 		if req.UpdateMask != nil && len(req.UpdateMask.Paths) > 0 {
-			drac, err = controller.UpdateDrac(ctx, req.Drac, req.Machine, req.UpdateMask)
+			drac, err = controller.UpdateDrac(ctx, req.Drac, req.UpdateMask)
 			if err != nil {
 				return nil, err
 			}
@@ -694,7 +786,7 @@ func (fs *FleetServerImpl) UpdateDrac(ctx context.Context, req *ufsAPI.UpdateDra
 		return drac, nil
 	}
 
-	drac, err := controller.UpdateDrac(ctx, req.Drac, req.Machine, req.UpdateMask)
+	drac, err := controller.UpdateDrac(ctx, req.Drac, req.UpdateMask)
 	if err != nil {
 		return nil, err
 	}
@@ -719,6 +811,24 @@ func (fs *FleetServerImpl) GetDrac(ctx context.Context, req *ufsAPI.GetDracReque
 	// https://aip.dev/122 - as per AIP guideline
 	drac.Name = util.AddPrefix(util.DracCollection, drac.Name)
 	return drac, err
+}
+
+// BatchGetDracs gets a batch of dracs in batch from database.
+func (fs *FleetServerImpl) BatchGetDracs(ctx context.Context, req *ufsAPI.BatchGetDracsRequest) (rsp *ufsAPI.BatchGetDracsResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	dracs, err := controller.BatchGetDracs(ctx, util.FormatInputNames(req.GetNames()))
+	if err != nil {
+		return nil, err
+	}
+	// https://aip.dev/122 - as per AIP guideline
+	for _, v := range dracs {
+		v.Name = util.AddPrefix(util.DracCollection, v.Name)
+	}
+	return &ufsAPI.BatchGetDracsResponse{
+		Dracs: dracs,
+	}, nil
 }
 
 // ListDracs list the dracs information from database.
@@ -766,7 +876,7 @@ func (fs *FleetServerImpl) CreateSwitch(ctx context.Context, req *ufsAPI.CreateS
 		return nil, err
 	}
 	req.Switch.Name = req.SwitchId
-	s, err := controller.CreateSwitch(ctx, req.Switch, req.Rack)
+	s, err := controller.CreateSwitch(ctx, req.Switch)
 	if err != nil {
 		return nil, err
 	}
@@ -784,7 +894,7 @@ func (fs *FleetServerImpl) UpdateSwitch(ctx context.Context, req *ufsAPI.UpdateS
 		return nil, err
 	}
 	req.Switch.Name = util.RemovePrefix(req.Switch.Name)
-	s, err := controller.UpdateSwitch(ctx, req.Switch, req.Rack, req.UpdateMask)
+	s, err := controller.UpdateSwitch(ctx, req.Switch, req.UpdateMask)
 	if err != nil {
 		return nil, err
 	}
@@ -809,6 +919,24 @@ func (fs *FleetServerImpl) GetSwitch(ctx context.Context, req *ufsAPI.GetSwitchR
 	// https://aip.dev/122 - as per AIP guideline
 	s.Name = util.AddPrefix(util.SwitchCollection, s.Name)
 	return s, err
+}
+
+// BatchGetSwitches gets switches in batch from database.
+func (fs *FleetServerImpl) BatchGetSwitches(ctx context.Context, req *ufsAPI.BatchGetSwitchesRequest) (rsp *ufsAPI.BatchGetSwitchesResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	switches, err := controller.BatchGetSwitches(ctx, util.FormatInputNames(req.GetNames()))
+	if err != nil {
+		return nil, err
+	}
+	// https://aip.dev/122 - as per AIP guideline
+	for _, v := range switches {
+		v.Name = util.AddPrefix(util.SwitchCollection, v.Name)
+	}
+	return &ufsAPI.BatchGetSwitchesResponse{
+		Switches: switches,
+	}, nil
 }
 
 // ListSwitches list the switches information from database.

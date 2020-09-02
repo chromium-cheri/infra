@@ -229,6 +229,8 @@ func processMachineUpdateMask(ctx context.Context, oldMachine *ufspb.Machine, ma
 			oldMachine.SerialNumber = machine.GetSerialNumber()
 		case "resourceState":
 			oldMachine.ResourceState = machine.GetResourceState()
+		case "description":
+			oldMachine.GetChromeBrowserMachine().Description = machine.GetChromeBrowserMachine().GetDescription()
 		}
 	}
 	// return existing/old machine with new updated values
@@ -327,6 +329,11 @@ func GetMachine(ctx context.Context, id string) (*ufspb.Machine, error) {
 		setMachine(ctx, machine)
 	}
 	return machine, nil
+}
+
+// BatchGetMachines returns a batch of machines from datastore.
+func BatchGetMachines(ctx context.Context, ids []string) ([]*ufspb.Machine, error) {
+	return registration.BatchGetMachines(ctx, ids)
 }
 
 // ListMachines lists the machines
@@ -707,6 +714,10 @@ func validateMachineUpdateMask(machine *ufspb.Machine, mask *field_mask.FieldMas
 					return status.Error(codes.InvalidArgument, "validateMachineUpdateMask - kvm interface cannot be empty/nil.")
 				}
 			case "ticket":
+				if machine.GetChromeBrowserMachine() == nil {
+					return status.Error(codes.InvalidArgument, "validateMachineUpdateMask - browser machine cannot be empty/nil.")
+				}
+			case "description":
 				if machine.GetChromeBrowserMachine() == nil {
 					return status.Error(codes.InvalidArgument, "validateMachineUpdateMask - browser machine cannot be empty/nil.")
 				}

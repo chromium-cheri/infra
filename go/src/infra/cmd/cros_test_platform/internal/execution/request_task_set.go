@@ -43,9 +43,10 @@ type RequestTaskSet struct {
 
 // TaskSetConfig is a wrapper for the parameters common to the testTaskSets.
 type TaskSetConfig struct {
-	ParentTaskID string
-	RequestUID   string
-	Deadline     time.Time
+	ParentTaskID  string
+	ParentBuildID int64
+	RequestUID    string
+	Deadline      time.Time
 }
 
 // NewRequestTaskSet creates a new RequestTaskSet.
@@ -67,7 +68,16 @@ func NewRequestTaskSet(
 	for i, test := range tests {
 		iid := types.NewInvocationID(i, test)
 		invocationIDs[i] = iid
-		argsGenerators[iid] = args.NewGenerator(test, params, workerConfig, tc.ParentTaskID, tc.RequestUID, tc.Deadline)
+		argsGenerators[iid] = &args.Generator{
+			Invocation:       test,
+			Params:           params,
+			WorkerConfig:     workerConfig,
+			ParentTaskID:     tc.ParentTaskID,
+			ParentBuildID:    tc.ParentBuildID,
+			ParentRequestUID: tc.RequestUID,
+			Deadline:         tc.Deadline,
+		}
+		// test, params, workerConfig, tc.ParentTaskID, tc.RequestUID, tc.Deadline)
 		invocationResponses[iid] = response.NewInvocation(test.GetTest().GetName())
 		invocationSteps[iid] = step.NewInvocationStep(test.GetTest().GetName())
 		tm[iid] = test

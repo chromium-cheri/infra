@@ -14,6 +14,7 @@ import (
 
 	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes"
+	"go.chromium.org/luci/common/errors"
 	"google.golang.org/protobuf/encoding/protojson"
 
 	ufspb "infra/unifiedfleet/api/v1/proto"
@@ -23,48 +24,127 @@ import (
 
 // Titles for printing table format list
 var (
-	SwitchTitle     = []string{"Switch Name", "CapacityPort", "Zone", "Rack", "State", "UpdateTime"}
-	SwitchFullTitle = []string{"Switch Name", "CapacityPort", "Zone", "Rack", "State", "nics", "dracs", "UpdateTime"}
-	KvmTitle        = []string{"KVM Name", "MAC Address", "ChromePlatform", "CapacityPort", "Zone", "Rack", "State", "UpdateTime"}
-	KvmFullTitle    = []string{"KVM Name", "MAC Address", "ChromePlatform", "CapacityPort", "IP", "Vlan", "State", "Zone", "Rack", "UpdateTime"}
-	RpmTitle        = []string{"RPM Name", "MAC Address", "CapacityPort",
-		"UpdateTime"}
-	DracTitle = []string{"Drac Name", "Display name", "MAC Address", "Switch",
-		"Switch Port", "Password", "Zone", "Rack", "Machine", "UpdateTime"}
-	DracFullTitle = []string{"Drac Name", "MAC Address", "Switch", "Switch Port", "Attached Host", "IP", "Vlan", "Zone", "Rack", "Machine", "UpdateTime"}
-	NicTitle      = []string{"Nic Name", "MAC Address", "Switch", "Switch Port", "Zone", "Rack", "Machine", "UpdateTime"}
-	NicFullTitle  = []string{"Nic Name", "MAC Address", "Switch", "Switch Port", "Attached Host", "IP", "Vlan", "Zone", "Rack", "Machine", "UpdateTime"}
-	MachineTitle  = []string{"Machine Name", "Serial Number", "Zone", "Rack", "ChromePlatform",
-		"Nics", "Drac", "DeploymentTicket", "Description", "State", "Realm", "UpdateTime"}
-	BrowserMachineFullTitle = []string{
-		"Machine Name", "Serial Number", "Host", "Zone", "Rack", "ChromePlatform",
-		"Nics", "Drac", "kvms", "switches", "DeploymentTicket", "Description", "State", "Realm", "UpdateTime",
-	}
-	OSMachineFullTitle = []string{
-		"Machine Name", "Zone", "Rack", "Barcode", "UpdateTime",
-	}
-	MachinelseprototypeTitle = []string{"Machine Prototype Name",
-		"Occupied Capacity", "PeripheralTypes", "VirtualTypes",
-		"Tags", "UpdateTime"}
-	RacklseprototypeTitle = []string{"Rack Prototype Name", "PeripheralTypes",
-		"Tags", "UpdateTime"}
-	ChromePlatformTitle = []string{"Platform Name", "Manufacturer", "Description", "UpdateTime"}
-	VlanTitle           = []string{"Vlan Name", "CIDR Block", "IP Capacity", "Description", "State", "UpdateTime"}
-	VMTitle             = []string{"VM Name", "OS Version", "MAC Address", "Zone", "Host", "Vlan", "State", "Description", "UpdateTime"}
-	VMFullTitle         = []string{"VM Name", "OS Version", "MAC Address", "Zone", "Host", "Vlan", "IP", "State", "Description", "UpdateTime"}
-	RackTitle           = []string{"Rack Name", "Zone", "KVMs", "Switches", "RPMs", "Capacity", "State", "Realm", "UpdateTime"}
-	MachineLSETitle     = []string{"Host", "OS Version", "Zone", "Virtual Datacenter", "Rack", "Machine(s)", "Nic", "State", "VM capacity", "VMs", "Description", "UpdateTime"}
-	MachineLSETFullitle = []string{"Host", "OS Version", "Manufacturer", "Machine", "Zone", "Virtual Datacenter", "Rack", "Nic", "IP", "Vlan", "State", "VM capacity", "VMs", "Description", "UpdateTime"}
+	SwitchTitle              = []string{"Switch Name", "CapacityPort", "Zone", "Rack", "State", "UpdateTime"}
+	KvmTitle                 = []string{"KVM Name", "MAC Address", "ChromePlatform", "CapacityPort", "Zone", "Rack", "State", "UpdateTime"}
+	KvmFullTitle             = []string{"KVM Name", "MAC Address", "ChromePlatform", "CapacityPort", "IP", "Vlan", "State", "Zone", "Rack", "UpdateTime"}
+	RpmTitle                 = []string{"RPM Name", "MAC Address", "CapacityPort", "UpdateTime"}
+	DracTitle                = []string{"Drac Name", "Display name", "MAC Address", "Switch", "Switch Port", "Password", "Zone", "Rack", "Machine", "UpdateTime"}
+	DracFullTitle            = []string{"Drac Name", "MAC Address", "Switch", "Switch Port", "Attached Host", "IP", "Vlan", "Zone", "Rack", "Machine", "UpdateTime"}
+	NicTitle                 = []string{"Nic Name", "MAC Address", "Switch", "Switch Port", "Zone", "Rack", "Machine", "UpdateTime"}
+	BrowserMachineTitle      = []string{"Machine Name", "Serial Number", "Zone", "Rack", "ChromePlatform", "DeploymentTicket", "Description", "State", "Realm", "UpdateTime"}
+	OSMachineTitle           = []string{"Machine Name", "Zone", "Rack", "Barcode", "UpdateTime"}
+	MachinelseprototypeTitle = []string{"Machine Prototype Name", "Occupied Capacity", "PeripheralTypes", "VirtualTypes", "Tags", "UpdateTime"}
+	RacklseprototypeTitle    = []string{"Rack Prototype Name", "PeripheralTypes", "Tags", "UpdateTime"}
+	ChromePlatformTitle      = []string{"Platform Name", "Manufacturer", "Description", "UpdateTime"}
+	VlanTitle                = []string{"Vlan Name", "CIDR Block", "IP Capacity", "Description", "State", "UpdateTime"}
+	VMTitle                  = []string{"VM Name", "OS Version", "MAC Address", "Zone", "Host", "Vlan", "State", "Description", "UpdateTime"}
+	VMFullTitle              = []string{"VM Name", "OS Version", "MAC Address", "Zone", "Host", "Vlan", "IP", "State", "Description", "UpdateTime"}
+	RackTitle                = []string{"Rack Name", "Zone", "Capacity", "State", "Realm", "UpdateTime"}
+	MachineLSETitle          = []string{"Host", "OS Version", "Zone", "Virtual Datacenter", "Rack", "Machine(s)", "Nic", "Vlan", "State", "VM capacity", "Description", "UpdateTime"}
+	MachineLSETFullitle      = []string{"Host", "OS Version", "Manufacturer", "Machine", "Zone", "Virtual Datacenter", "Rack", "Nic", "IP", "Vlan", "MAC Address", "State", "VM capacity", "Description", "UpdateTime"}
 )
 
 // TimeFormat for all timestamps handled by shivas
-var timeFormat = "2006-01-02T15:04:05Z"
+var timeFormat = "02 Jan 06 15:04 MST"
 
 // The tab writer which defines the write format
 var tw = tabwriter.NewWriter(os.Stdout, 0, 0, 3, ' ', 0)
 
 // The io writer for json output
 var bw = bufio.NewWriter(os.Stdout)
+
+type listAll func(ctx context.Context, ic ufsAPI.FleetClient, pageSize int32, pageToken, filter string, keysOnly bool) ([]proto.Message, string, error)
+type printJSONFunc func(res []proto.Message, emit bool)
+type printFullFunc func(ctx context.Context, ic ufsAPI.FleetClient, res []proto.Message, tsv bool) error
+type printNormalFunc func(res []proto.Message, tsv, keysOnly bool) error
+
+// PrintEntities a batch of entities based on user parameters
+func PrintEntities(ctx context.Context, ic ufsAPI.FleetClient, res []proto.Message, printJSON printJSONFunc, printFull printFullFunc, printNormal printNormalFunc, json, emit, full, tsv, keysOnly bool) error {
+	if json {
+		printJSON(res, emit)
+		return nil
+	}
+	if full {
+		return printFull(ctx, ic, res, tsv)
+	}
+	printNormal(res, tsv, keysOnly)
+	return nil
+}
+
+// BatchList returns the all listed entities by filters
+func BatchList(ctx context.Context, ic ufsAPI.FleetClient, listFunc listAll, filters []string, pageSize int, keysOnly bool) ([]proto.Message, error) {
+	errs := make(map[string]error)
+	res := make([]proto.Message, 0)
+	if len(filters) == 0 {
+		protos, err := DoList(ctx, ic, listFunc, int32(pageSize), "", keysOnly)
+		if err != nil {
+			errs["emptyFilter"] = err
+		}
+		res = append(res, protos...)
+		if pageSize > 0 && len(res) >= pageSize {
+			res = res[0:pageSize]
+		}
+	}
+	for _, filter := range filters {
+		protos, err := DoList(ctx, ic, listFunc, int32(pageSize), filter, keysOnly)
+		if err != nil {
+			errs[filter] = err
+		}
+		res = append(res, protos...)
+		if pageSize > 0 && len(res) >= pageSize {
+			res = res[0:pageSize]
+			break
+		}
+	}
+	if len(errs) > 0 {
+		fmt.Println("Fail to do some queries:")
+		resErr := make([]error, 0, len(errs))
+		for f, err := range errs {
+			fmt.Printf("Filter %s: %s\n", f, err.Error())
+			resErr = append(resErr, err)
+		}
+		return nil, errors.MultiError(resErr)
+	}
+	return res, nil
+}
+
+// DoList lists the outputs
+func DoList(ctx context.Context, ic ufsAPI.FleetClient, listFunc listAll, pageSize int32, filter string, keysOnly bool) ([]proto.Message, error) {
+	var pageToken string
+	res := make([]proto.Message, 0)
+	if pageSize == 0 {
+		for {
+			protos, token, err := listFunc(ctx, ic, ufsUtil.MaxPageSize, pageToken, filter, keysOnly)
+			if err != nil {
+				return nil, err
+			}
+			res = append(res, protos...)
+			if token == "" {
+				break
+			}
+			pageToken = token
+		}
+	} else {
+		for i := int32(0); i < pageSize; i = i + ufsUtil.MaxPageSize {
+			var size int32
+			if pageSize-i < ufsUtil.MaxPageSize {
+				size = pageSize % ufsUtil.MaxPageSize
+			} else {
+				size = ufsUtil.MaxPageSize
+			}
+			protos, token, err := listFunc(ctx, ic, size, pageToken, filter, keysOnly)
+			if err != nil {
+				return nil, err
+			}
+			res = append(res, protos...)
+			if token == "" {
+				break
+			}
+			pageToken = token
+		}
+	}
+	return res, nil
+}
 
 type printAll func(context.Context, ufsAPI.FleetClient, bool, int32, string, string, bool, bool, bool) (string, error)
 
@@ -106,6 +186,17 @@ func PrintListJSONFormat(ctx context.Context, ic ufsAPI.FleetClient, f printAll,
 	}
 	fmt.Println("]")
 	return nil
+}
+
+// PrintTableTitle prints the table title with parameters
+func PrintTableTitle(title []string, tsv, keysOnly bool) {
+	if !tsv {
+		if keysOnly {
+			PrintTitle(title[0:1])
+		} else {
+			PrintTitle(title)
+		}
+	}
 }
 
 // PrintListTableFormat prints list output in Table format
@@ -175,52 +266,29 @@ func PrintTitle(title []string) {
 }
 
 // PrintSwitches prints the all switches in table form.
-func PrintSwitches(switches []*ufspb.Switch, keysOnly bool) {
+func PrintSwitches(res []proto.Message, keysOnly bool) {
+	switches := make([]*ufspb.Switch, len(res))
+	for i, r := range res {
+		switches[i] = r.(*ufspb.Switch)
+	}
 	defer tw.Flush()
 	for _, s := range switches {
 		printSwitch(s, keysOnly)
 	}
 }
 
-func switchFullOutputStrs(sw *ufspb.Switch, nics []*ufspb.Nic, dracs []*ufspb.Drac) []string {
-	var ts string
-	if t, err := ptypes.Timestamp(sw.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
-	}
-	return []string{
-		ufsUtil.RemovePrefix(sw.GetName()),
-		fmt.Sprintf("%d", sw.GetCapacityPort()),
-		sw.GetZone(),
-		sw.GetRack(),
-		sw.GetState(),
-		strSlicesToStr(ufsAPI.ParseResources(nics, "Name")),
-		strSlicesToStr(ufsAPI.ParseResources(dracs, "Name")),
-		ts,
-	}
-}
-
-// PrintSwitchFull prints the full related msg for a switch
-func PrintSwitchFull(sw *ufspb.Switch, nics []*ufspb.Nic, dracs []*ufspb.Drac) {
-	defer tw.Flush()
-	var out string
-	for _, s := range switchFullOutputStrs(sw, nics, dracs) {
-		out += fmt.Sprintf("%s\t", s)
-	}
-	fmt.Fprintln(tw, out)
-}
-
 func switchOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.Switch)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.GetName()),
 		fmt.Sprintf("%d", m.GetCapacityPort()),
 		m.GetZone(),
 		m.GetRack(),
-		m.GetState(),
+		m.GetResourceState().String(),
 		ts,
 	}
 }
@@ -238,22 +306,27 @@ func printSwitch(sw *ufspb.Switch, keysOnly bool) {
 }
 
 // PrintSwitchesJSON prints the switch details in json format.
-func PrintSwitchesJSON(switches []*ufspb.Switch, emit bool) {
-	len := len(switches) - 1
+func PrintSwitchesJSON(res []proto.Message, emit bool) {
+	switches := make([]*ufspb.Switch, len(res))
+	for i, r := range res {
+		switches[i] = r.(*ufspb.Switch)
+	}
+	fmt.Print("[")
 	for i, s := range switches {
 		s.Name = ufsUtil.RemovePrefix(s.Name)
 		PrintProtoJSON(s, emit)
-		if i < len {
+		if i < len(switches)-1 {
 			fmt.Print(",")
 			fmt.Println()
 		}
 	}
+	fmt.Println("]")
 }
 
 func kvmFullOutputStrs(kvm *ufspb.KVM, dhcp *ufspb.DHCPConfig) []string {
 	var ts string
 	if t, err := ptypes.Timestamp(kvm.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(kvm.Name),
@@ -262,7 +335,7 @@ func kvmFullOutputStrs(kvm *ufspb.KVM, dhcp *ufspb.DHCPConfig) []string {
 		fmt.Sprintf("%d", kvm.GetCapacityPort()),
 		dhcp.GetIp(),
 		dhcp.GetVlan(),
-		kvm.GetState(),
+		kvm.GetResourceState().String(),
 		kvm.GetZone(),
 		kvm.GetRack(),
 		ts,
@@ -270,17 +343,23 @@ func kvmFullOutputStrs(kvm *ufspb.KVM, dhcp *ufspb.DHCPConfig) []string {
 }
 
 // PrintKVMFull prints the full info for kvm
-func PrintKVMFull(kvm *ufspb.KVM, dhcp *ufspb.DHCPConfig) {
+func PrintKVMFull(kvms []*ufspb.KVM, dhcps map[string]*ufspb.DHCPConfig) {
 	defer tw.Flush()
-	var out string
-	for _, s := range kvmFullOutputStrs(kvm, dhcp) {
-		out += fmt.Sprintf("%s\t", s)
+	for i := range kvms {
+		var out string
+		for _, s := range kvmFullOutputStrs(kvms[i], dhcps[kvms[i].GetName()]) {
+			out += fmt.Sprintf("%s\t", s)
+		}
+		fmt.Fprintln(tw, out)
 	}
-	fmt.Fprintln(tw, out)
 }
 
 // PrintKVMs prints the all kvms in table form.
-func PrintKVMs(kvms []*ufspb.KVM, keysOnly bool) {
+func PrintKVMs(res []proto.Message, keysOnly bool) {
+	kvms := make([]*ufspb.KVM, len(res))
+	for i, r := range res {
+		kvms[i] = r.(*ufspb.KVM)
+	}
 	defer tw.Flush()
 	for _, kvm := range kvms {
 		printKVM(kvm, keysOnly)
@@ -291,7 +370,7 @@ func kvmOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.KVM)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.GetName()),
@@ -300,7 +379,7 @@ func kvmOutputStrs(pm proto.Message) []string {
 		fmt.Sprintf("%d", m.GetCapacityPort()),
 		m.GetZone(),
 		m.GetRack(),
-		m.GetState(),
+		m.GetResourceState().String(),
 		ts,
 	}
 }
@@ -318,20 +397,29 @@ func printKVM(kvm *ufspb.KVM, keysOnly bool) {
 }
 
 // PrintKVMsJSON prints the kvm details in json format.
-func PrintKVMsJSON(kvms []*ufspb.KVM, emit bool) {
-	len := len(kvms) - 1
+func PrintKVMsJSON(res []proto.Message, emit bool) {
+	kvms := make([]*ufspb.KVM, len(res))
+	for i, r := range res {
+		kvms[i] = r.(*ufspb.KVM)
+	}
+	fmt.Print("[")
 	for i, s := range kvms {
 		s.Name = ufsUtil.RemovePrefix(s.Name)
 		PrintProtoJSON(s, emit)
-		if i < len {
+		if i < len(kvms)-1 {
 			fmt.Print(",")
 			fmt.Println()
 		}
 	}
+	fmt.Println("]")
 }
 
 // PrintRPMs prints the all rpms in table form.
-func PrintRPMs(rpms []*ufspb.RPM, keysOnly bool) {
+func PrintRPMs(res []proto.Message, keysOnly bool) {
+	rpms := make([]*ufspb.RPM, len(res))
+	for i, r := range res {
+		rpms[i] = r.(*ufspb.RPM)
+	}
 	defer tw.Flush()
 	for _, rpm := range rpms {
 		printRPM(rpm, keysOnly)
@@ -342,7 +430,7 @@ func rpmOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.RPM)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.GetName()),
@@ -350,7 +438,7 @@ func rpmOutputStrs(pm proto.Message) []string {
 		fmt.Sprintf("%d", m.GetCapacityPort()),
 		m.GetZone(),
 		m.GetRack(),
-		m.GetState(),
+		m.GetResourceState().String(),
 		ts,
 	}
 }
@@ -368,22 +456,27 @@ func printRPM(rpm *ufspb.RPM, keysOnly bool) {
 }
 
 // PrintRPMsJSON prints the rpm details in json format.
-func PrintRPMsJSON(rpms []*ufspb.RPM, emit bool) {
-	len := len(rpms) - 1
+func PrintRPMsJSON(res []proto.Message, emit bool) {
+	rpms := make([]*ufspb.RPM, len(res))
+	for i, r := range res {
+		rpms[i] = r.(*ufspb.RPM)
+	}
+	fmt.Print("[")
 	for i, s := range rpms {
 		s.Name = ufsUtil.RemovePrefix(s.Name)
 		PrintProtoJSON(s, emit)
-		if i < len {
+		if i < len(rpms)-1 {
 			fmt.Print(",")
 			fmt.Println()
 		}
 	}
+	fmt.Println("]")
 }
 
 func dracFullOutputStrs(m *ufspb.Drac, dhcp *ufspb.DHCPConfig) []string {
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.Name),
@@ -401,17 +494,23 @@ func dracFullOutputStrs(m *ufspb.Drac, dhcp *ufspb.DHCPConfig) []string {
 }
 
 // PrintDracFull prints the full related msg for drac
-func PrintDracFull(drac *ufspb.Drac, dhcp *ufspb.DHCPConfig) {
+func PrintDracFull(entities []*ufspb.Drac, dhcps map[string]*ufspb.DHCPConfig) {
 	defer tw.Flush()
-	var out string
-	for _, s := range dracFullOutputStrs(drac, dhcp) {
-		out += fmt.Sprintf("%s\t", s)
+	for i := range entities {
+		var out string
+		for _, s := range dracFullOutputStrs(entities[i], dhcps[entities[i].GetName()]) {
+			out += fmt.Sprintf("%s\t", s)
+		}
+		fmt.Fprintln(tw, out)
 	}
-	fmt.Fprintln(tw, out)
 }
 
 // PrintDracs prints the all dracs in table form.
-func PrintDracs(dracs []*ufspb.Drac, keysOnly bool) {
+func PrintDracs(res []proto.Message, keysOnly bool) {
+	dracs := make([]*ufspb.Drac, len(res))
+	for i, r := range res {
+		dracs[i] = r.(*ufspb.Drac)
+	}
 	defer tw.Flush()
 	for _, drac := range dracs {
 		printDrac(drac, keysOnly)
@@ -422,7 +521,7 @@ func dracOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.Drac)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.Name),
@@ -451,50 +550,29 @@ func printDrac(drac *ufspb.Drac, keysOnly bool) {
 }
 
 // PrintDracsJSON prints the drac details in json format.
-func PrintDracsJSON(dracs []*ufspb.Drac, emit bool) {
-	len := len(dracs) - 1
+func PrintDracsJSON(res []proto.Message, emit bool) {
+	dracs := make([]*ufspb.Drac, len(res))
+	for i, r := range res {
+		dracs[i] = r.(*ufspb.Drac)
+	}
+	fmt.Print("[")
 	for i, s := range dracs {
 		s.Name = ufsUtil.RemovePrefix(s.Name)
 		PrintProtoJSON(s, emit)
-		if i < len {
+		if i < len(dracs)-1 {
 			fmt.Print(",")
 			fmt.Println()
 		}
 	}
-}
-
-func nicFullOutputStrs(nic *ufspb.Nic, dhcp *ufspb.DHCPConfig) []string {
-	var ts string
-	if t, err := ptypes.Timestamp(nic.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
-	}
-	return []string{
-		ufsUtil.RemovePrefix(nic.Name),
-		nic.GetMacAddress(),
-		nic.GetSwitchInterface().GetSwitch(),
-		nic.GetSwitchInterface().GetPortName(),
-		dhcp.GetHostname(),
-		dhcp.GetIp(),
-		dhcp.GetVlan(),
-		nic.GetZone(),
-		nic.GetRack(),
-		nic.GetMachine(),
-		ts,
-	}
-}
-
-// PrintNicFull prints the full related msg for nic
-func PrintNicFull(nic *ufspb.Nic, dhcp *ufspb.DHCPConfig) {
-	defer tw.Flush()
-	var out string
-	for _, s := range nicFullOutputStrs(nic, dhcp) {
-		out += fmt.Sprintf("%s\t", s)
-	}
-	fmt.Fprintln(tw, out)
+	fmt.Println("]")
 }
 
 // PrintNics prints the all nics in table form.
-func PrintNics(nics []*ufspb.Nic, keysOnly bool) {
+func PrintNics(res []proto.Message, keysOnly bool) {
+	nics := make([]*ufspb.Nic, len(res))
+	for i, r := range res {
+		nics[i] = r.(*ufspb.Nic)
+	}
 	defer tw.Flush()
 	for _, nic := range nics {
 		printNic(nic, keysOnly)
@@ -505,7 +583,7 @@ func nicOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.Nic)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.GetName()),
@@ -532,45 +610,36 @@ func printNic(nic *ufspb.Nic, keysOnly bool) {
 }
 
 // PrintNicsJSON prints the nic details in json format.
-func PrintNicsJSON(nics []*ufspb.Nic, emit bool) {
-	len := len(nics) - 1
+func PrintNicsJSON(res []proto.Message, emit bool) {
+	nics := make([]*ufspb.Nic, len(res))
+	for i, r := range res {
+		nics[i] = r.(*ufspb.Nic)
+	}
+	fmt.Print("[")
 	for i, s := range nics {
 		s.Name = ufsUtil.RemovePrefix(s.Name)
 		PrintProtoJSON(s, emit)
-		if i < len {
+		if i < len(nics)-1 {
 			fmt.Print(",")
 			fmt.Println()
 		}
 	}
+	fmt.Println("]")
 }
 
-// PrintMachineFull prints the full machine info.
-func PrintMachineFull(m *ufspb.Machine, lse *ufspb.MachineLSE, rack *ufspb.Rack) {
-	defer tw.Flush()
-	var out string
-	for _, s := range machineFullOutputStrs(m, lse, rack) {
-		out += fmt.Sprintf("%s\t", s)
-	}
-	fmt.Fprintln(tw, out)
-}
-
-func machineFullOutputStrs(m *ufspb.Machine, lse *ufspb.MachineLSE, rack *ufspb.Rack) []string {
+func machineOutputStrs(pm proto.Message) []string {
+	m := pm.(*ufspb.Machine)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	if m.GetChromeBrowserMachine() != nil {
 		return []string{
 			ufsUtil.RemovePrefix(m.GetName()),
 			m.GetSerialNumber(),
-			lse.GetName(),
 			m.GetLocation().GetZone().String(),
 			m.GetLocation().GetRack(),
 			m.GetChromeBrowserMachine().GetChromePlatform(),
-			strSlicesToStr(ufsAPI.ParseResources(m.GetChromeBrowserMachine().GetNicObjects(), "Name")),
-			m.GetChromeBrowserMachine().GetDracObject().GetName(),
-			strSlicesToStr(ufsAPI.ParseResources(rack.GetChromeBrowserRack().GetKvmObjects(), "Name")),
-			strSlicesToStr(ufsAPI.ParseResources(rack.GetChromeBrowserRack().GetSwitchObjects(), "Name")),
 			m.GetChromeBrowserMachine().GetDeploymentTicket(),
 			m.GetChromeBrowserMachine().GetDescription(),
 			m.GetResourceState().String(),
@@ -588,32 +657,14 @@ func machineFullOutputStrs(m *ufspb.Machine, lse *ufspb.MachineLSE, rack *ufspb.
 }
 
 // PrintMachines prints the all machines in table form.
-func PrintMachines(machines []*ufspb.Machine, keysOnly bool) {
+func PrintMachines(res []proto.Message, keysOnly bool) {
+	machines := make([]*ufspb.Machine, len(res))
+	for i, r := range res {
+		machines[i] = r.(*ufspb.Machine)
+	}
 	defer tw.Flush()
 	for _, m := range machines {
 		printMachine(m, keysOnly)
-	}
-}
-
-func machineOutputStrs(pm proto.Message) []string {
-	m := pm.(*ufspb.Machine)
-	var ts string
-	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
-	}
-	return []string{
-		ufsUtil.RemovePrefix(m.GetName()),
-		m.GetSerialNumber(),
-		m.GetLocation().GetZone().String(),
-		m.GetLocation().GetRack(),
-		m.GetChromeBrowserMachine().GetChromePlatform(),
-		strSlicesToStr(ufsAPI.ParseResources(m.GetChromeBrowserMachine().GetNicObjects(), "Name")),
-		m.GetChromeBrowserMachine().GetDracObject().GetName(),
-		m.GetChromeBrowserMachine().GetDeploymentTicket(),
-		m.GetChromeBrowserMachine().GetDescription(),
-		m.GetResourceState().String(),
-		m.GetRealm(),
-		ts,
 	}
 }
 
@@ -630,22 +681,32 @@ func printMachine(m *ufspb.Machine, keysOnly bool) {
 }
 
 // PrintMachinesJSON prints the machine details in json format.
-func PrintMachinesJSON(machines []*ufspb.Machine, emit bool) {
-	len := len(machines) - 1
+func PrintMachinesJSON(res []proto.Message, emit bool) {
+	machines := make([]*ufspb.Machine, len(res))
+	for i, r := range res {
+		machines[i] = r.(*ufspb.Machine)
+	}
+	fmt.Print("[")
 	for i, m := range machines {
 		m.Name = ufsUtil.RemovePrefix(m.Name)
 		PrintProtoJSON(m, emit)
-		if i < len {
+		if i < len(machines)-1 {
 			fmt.Print(",")
 			fmt.Println()
 		}
 	}
+	fmt.Println("]")
 }
 
 // PrintMachineLSEPrototypes prints the all msleps in table form.
-func PrintMachineLSEPrototypes(msleps []*ufspb.MachineLSEPrototype, keysOnly bool) {
+func PrintMachineLSEPrototypes(res []proto.Message, keysOnly bool) {
+	entities := make([]*ufspb.MachineLSEPrototype, len(res))
+	for i, r := range res {
+		entities[i] = r.(*ufspb.MachineLSEPrototype)
+	}
 	defer tw.Flush()
-	for _, m := range msleps {
+	for _, m := range entities {
+		m.Name = ufsUtil.RemovePrefix(m.Name)
 		printMachineLSEPrototype(m, keysOnly)
 	}
 }
@@ -654,7 +715,7 @@ func machineLSEPrototypeOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.MachineLSEPrototype)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	res := []string{
 		ufsUtil.RemovePrefix(m.GetName()),
@@ -689,22 +750,31 @@ func printMachineLSEPrototype(m *ufspb.MachineLSEPrototype, keysOnly bool) {
 }
 
 // PrintMachineLSEPrototypesJSON prints the mslep details in json format.
-func PrintMachineLSEPrototypesJSON(msleps []*ufspb.MachineLSEPrototype, emit bool) {
-	len := len(msleps) - 1
-	for i, m := range msleps {
+func PrintMachineLSEPrototypesJSON(res []proto.Message, emit bool) {
+	entities := make([]*ufspb.MachineLSEPrototype, len(res))
+	for i, r := range res {
+		entities[i] = r.(*ufspb.MachineLSEPrototype)
+	}
+	fmt.Print("[")
+	for i, m := range entities {
 		m.Name = ufsUtil.RemovePrefix(m.Name)
 		PrintProtoJSON(m, emit)
-		if i < len {
+		if i < len(entities)-1 {
 			fmt.Print(",")
 			fmt.Println()
 		}
 	}
+	fmt.Println("]")
 }
 
 // PrintRackLSEPrototypes prints the all msleps in table form.
-func PrintRackLSEPrototypes(msleps []*ufspb.RackLSEPrototype, keysOnly bool) {
+func PrintRackLSEPrototypes(res []proto.Message, keysOnly bool) {
+	rlseps := make([]*ufspb.RackLSEPrototype, len(res))
+	for i, r := range res {
+		rlseps[i] = r.(*ufspb.RackLSEPrototype)
+	}
 	defer tw.Flush()
-	for _, m := range msleps {
+	for _, m := range rlseps {
 		printRackLSEPrototype(m, keysOnly)
 	}
 }
@@ -713,7 +783,7 @@ func rackLSEPrototypeOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.RackLSEPrototype)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	res := []string{ufsUtil.RemovePrefix(m.GetName())}
 	var peripheralTypes string
@@ -739,35 +809,49 @@ func printRackLSEPrototype(m *ufspb.RackLSEPrototype, keysOnly bool) {
 }
 
 // PrintRackLSEPrototypesJSON prints the mslep details in json format.
-func PrintRackLSEPrototypesJSON(rlseps []*ufspb.RackLSEPrototype, emit bool) {
-	len := len(rlseps) - 1
+func PrintRackLSEPrototypesJSON(res []proto.Message, emit bool) {
+	rlseps := make([]*ufspb.RackLSEPrototype, len(res))
+	for i, r := range res {
+		rlseps[i] = r.(*ufspb.RackLSEPrototype)
+	}
+	fmt.Print("[")
 	for i, m := range rlseps {
 		m.Name = ufsUtil.RemovePrefix(m.Name)
 		PrintProtoJSON(m, emit)
-		if i < len {
+		if i < len(rlseps)-1 {
 			fmt.Print(",")
 			fmt.Println()
 		}
 	}
+	fmt.Println("]")
 }
 
 // PrintVlansJSON prints the vlan details in json format.
-func PrintVlansJSON(vlans []*ufspb.Vlan, emit bool) {
-	len := len(vlans) - 1
+func PrintVlansJSON(res []proto.Message, emit bool) {
+	vlans := make([]*ufspb.Vlan, len(res))
+	for i, r := range res {
+		vlans[i] = r.(*ufspb.Vlan)
+	}
+	fmt.Print("[")
 	for i, m := range vlans {
 		m.Name = ufsUtil.RemovePrefix(m.Name)
 		PrintProtoJSON(m, emit)
-		if i < len {
+		if i < len(vlans)-1 {
 			fmt.Print(",")
 			fmt.Println()
 		}
 	}
+	fmt.Println("]")
 }
 
 // PrintVlans prints the all vlans in table form.
-func PrintVlans(vs []*ufspb.Vlan, keysOnly bool) {
+func PrintVlans(res []proto.Message, keysOnly bool) {
+	vlans := make([]*ufspb.Vlan, len(res))
+	for i, r := range res {
+		vlans[i] = r.(*ufspb.Vlan)
+	}
 	defer tw.Flush()
-	for _, v := range vs {
+	for _, v := range vlans {
 		printVlan(v, keysOnly)
 	}
 }
@@ -776,7 +860,7 @@ func vlanOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.Vlan)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.GetName()),
@@ -801,9 +885,13 @@ func printVlan(m *ufspb.Vlan, keysOnly bool) {
 }
 
 // PrintChromePlatforms prints the all msleps in table form.
-func PrintChromePlatforms(msleps []*ufspb.ChromePlatform, keysOnly bool) {
+func PrintChromePlatforms(res []proto.Message, keysOnly bool) {
+	platforms := make([]*ufspb.ChromePlatform, len(res))
+	for i, r := range res {
+		platforms[i] = r.(*ufspb.ChromePlatform)
+	}
 	defer tw.Flush()
-	for _, m := range msleps {
+	for _, m := range platforms {
 		printChromePlatform(m, keysOnly)
 	}
 }
@@ -812,7 +900,7 @@ func platformOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.ChromePlatform)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.GetName()),
@@ -835,69 +923,85 @@ func printChromePlatform(m *ufspb.ChromePlatform, keysOnly bool) {
 }
 
 // PrintChromePlatformsJSON prints the mslep details in json format.
-func PrintChromePlatformsJSON(msleps []*ufspb.ChromePlatform, emit bool) {
-	len := len(msleps) - 1
-	for i, m := range msleps {
+func PrintChromePlatformsJSON(res []proto.Message, emit bool) {
+	platforms := make([]*ufspb.ChromePlatform, len(res))
+	for i, r := range res {
+		platforms[i] = r.(*ufspb.ChromePlatform)
+	}
+	fmt.Print("[")
+	for i, m := range platforms {
 		m.Name = ufsUtil.RemovePrefix(m.Name)
 		PrintProtoJSON(m, emit)
-		if i < len {
+		if i < len(platforms)-1 {
 			fmt.Print(",")
 			fmt.Println()
 		}
 	}
+	fmt.Println("]")
 }
 
 // PrintMachineLSEsJSON prints the machinelse details in json format.
-func PrintMachineLSEsJSON(machinelses []*ufspb.MachineLSE, emit bool) {
-	len := len(machinelses) - 1
+func PrintMachineLSEsJSON(res []proto.Message, emit bool) {
+	machinelses := make([]*ufspb.MachineLSE, len(res))
+	for i, r := range res {
+		machinelses[i] = r.(*ufspb.MachineLSE)
+	}
+	fmt.Print("[")
 	for i, m := range machinelses {
 		m.Name = ufsUtil.RemovePrefix(m.Name)
 		PrintProtoJSON(m, emit)
-		if i < len {
+		if i < len(machinelses)-1 {
 			fmt.Print(",")
 			fmt.Println()
 		}
 	}
+	fmt.Println("]")
 }
 
-func machineLSEFullOutputStrs(lse *ufspb.MachineLSE, machine *ufspb.Machine, dhcp *ufspb.DHCPConfig) []string {
+func machineLSEFullOutputStrs(lse *ufspb.MachineLSE, dhcp *ufspb.DHCPConfig) []string {
 	var ts string
 	if t, err := ptypes.Timestamp(lse.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(lse.GetName()),
 		lse.GetChromeBrowserMachineLse().GetOsVersion().GetValue(),
 		lse.GetManufacturer(),
-		machine.GetName(),
+		strSlicesToStr(lse.GetMachines()),
 		lse.GetZone(),
 		lse.GetChromeBrowserMachineLse().GetVirtualDatacenter(),
 		lse.GetRack(),
 		lse.GetNic(),
 		dhcp.GetIp(),
 		dhcp.GetVlan(),
+		dhcp.GetMacAddress(),
 		lse.GetResourceState().String(),
 		fmt.Sprintf("%d", lse.GetChromeBrowserMachineLse().GetVmCapacity()),
-		strSlicesToStr(ufsAPI.ParseResources(lse.GetChromeBrowserMachineLse().GetVms(), "Name")),
 		lse.GetDescription(),
 		ts,
 	}
 }
 
 // PrintMachineLSEFull prints the full info for a host
-func PrintMachineLSEFull(lse *ufspb.MachineLSE, machine *ufspb.Machine, dhcp *ufspb.DHCPConfig) {
+func PrintMachineLSEFull(entities []*ufspb.MachineLSE, dhcps map[string]*ufspb.DHCPConfig) {
 	defer tw.Flush()
-	var out string
-	for _, s := range machineLSEFullOutputStrs(lse, machine, dhcp) {
-		out += fmt.Sprintf("%s\t", s)
+	for i := range entities {
+		var out string
+		for _, s := range machineLSEFullOutputStrs(entities[i], dhcps[entities[i].GetName()]) {
+			out += fmt.Sprintf("%s\t", s)
+		}
+		fmt.Fprintln(tw, out)
 	}
-	fmt.Fprintln(tw, out)
 }
 
 // PrintMachineLSEs prints the all machinelses in table form.
-func PrintMachineLSEs(machinelses []*ufspb.MachineLSE, keysOnly bool) {
+func PrintMachineLSEs(res []proto.Message, keysOnly bool) {
+	entities := make([]*ufspb.MachineLSE, len(res))
+	for i, r := range res {
+		entities[i] = r.(*ufspb.MachineLSE)
+	}
 	defer tw.Flush()
-	for _, m := range machinelses {
+	for _, m := range entities {
 		m.Name = ufsUtil.RemovePrefix(m.Name)
 		printMachineLSE(m, keysOnly)
 	}
@@ -907,7 +1011,7 @@ func machineLSEOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.MachineLSE)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	machine := ""
 	if len(m.GetMachines()) == 1 {
@@ -924,9 +1028,9 @@ func machineLSEOutputStrs(pm proto.Message) []string {
 		m.GetRack(),
 		machine,
 		m.GetNic(),
+		m.GetVlan(),
 		m.GetResourceState().String(),
 		fmt.Sprintf("%d", m.GetChromeBrowserMachineLse().GetVmCapacity()),
-		strSlicesToStr(ufsAPI.ParseResources(m.GetChromeBrowserMachineLse().GetVms(), "Name")),
 		m.GetDescription(),
 		ts,
 	}
@@ -945,23 +1049,20 @@ func printMachineLSE(m *ufspb.MachineLSE, keysOnly bool) {
 }
 
 // PrintFreeVMs prints the all free slots in table form.
-func PrintFreeVMs(ctx context.Context, ic ufsAPI.FleetClient, hosts []*ufspb.MachineLSE) {
+func PrintFreeVMs(entities []*ufspb.MachineLSE, dhcps map[string]*ufspb.DHCPConfig) {
 	defer tw.Flush()
 	PrintTitle([]string{"Host", "Os Version", "Manufacturer", "Vlan", "Zone", "Free slots", "State"})
-	for _, h := range hosts {
+	for _, h := range entities {
 		h.Name = ufsUtil.RemovePrefix(h.Name)
-		printFreeVM(ctx, ic, h)
+		printFreeVM(h, dhcps[h.Name])
 	}
 }
 
-func printFreeVM(ctx context.Context, ic ufsAPI.FleetClient, host *ufspb.MachineLSE) {
-	res, _ := ic.GetDHCPConfig(ctx, &ufsAPI.GetDHCPConfigRequest{
-		Hostname: host.GetName(),
-	})
+func printFreeVM(host *ufspb.MachineLSE, dhcp *ufspb.DHCPConfig) {
 	out := fmt.Sprintf("%s\t", host.GetName())
 	out += fmt.Sprintf("%s\t", host.GetChromeBrowserMachineLse().GetOsVersion().GetValue())
 	out += fmt.Sprintf("%s\t", host.GetManufacturer())
-	out += fmt.Sprintf("%s\t", res.GetVlan())
+	out += fmt.Sprintf("%s\t", dhcp.GetVlan())
 	out += fmt.Sprintf("%s\t", host.GetZone())
 	out += fmt.Sprintf("%d\t", host.GetChromeBrowserMachineLse().GetVmCapacity())
 	out += fmt.Sprintf("%s\t", host.GetResourceState().String())
@@ -971,7 +1072,7 @@ func printFreeVM(ctx context.Context, ic ufsAPI.FleetClient, host *ufspb.Machine
 func vmFullOutputStrs(vm *ufspb.VM, dhcp *ufspb.DHCPConfig) []string {
 	var ts string
 	if t, err := ptypes.Timestamp(vm.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(vm.GetName()),
@@ -988,17 +1089,23 @@ func vmFullOutputStrs(vm *ufspb.VM, dhcp *ufspb.DHCPConfig) []string {
 }
 
 // PrintVMFull prints the full info for vm
-func PrintVMFull(vm *ufspb.VM, dhcp *ufspb.DHCPConfig) {
+func PrintVMFull(entities []*ufspb.VM, dhcps map[string]*ufspb.DHCPConfig) {
 	defer tw.Flush()
-	var out string
-	for _, s := range vmFullOutputStrs(vm, dhcp) {
-		out += fmt.Sprintf("%s\t", s)
+	for i := range entities {
+		var out string
+		for _, s := range vmFullOutputStrs(entities[i], dhcps[entities[i].GetName()]) {
+			out += fmt.Sprintf("%s\t", s)
+		}
+		fmt.Fprintln(tw, out)
 	}
-	fmt.Fprintln(tw, out)
 }
 
 // PrintVMs prints the all vms in table form.
-func PrintVMs(vms []*ufspb.VM, keysOnly bool) {
+func PrintVMs(res []proto.Message, keysOnly bool) {
+	vms := make([]*ufspb.VM, len(res))
+	for i, r := range res {
+		vms[i] = r.(*ufspb.VM)
+	}
 	defer tw.Flush()
 	for _, vm := range vms {
 		printVM(vm, keysOnly)
@@ -1009,7 +1116,7 @@ func vmOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.VM)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.GetName()),
@@ -1037,20 +1144,29 @@ func printVM(vm *ufspb.VM, keysOnly bool) {
 }
 
 // PrintVMsJSON prints the vm details in json format.
-func PrintVMsJSON(vms []*ufspb.VM, emit bool) {
-	len := len(vms) - 1
+func PrintVMsJSON(res []proto.Message, emit bool) {
+	vms := make([]*ufspb.VM, len(res))
+	for i, r := range res {
+		vms[i] = r.(*ufspb.VM)
+	}
+	fmt.Print("[")
 	for i, m := range vms {
 		m.Name = ufsUtil.RemovePrefix(m.Name)
 		PrintProtoJSON(m, emit)
-		if i < len {
+		if i < len(vms)-1 {
 			fmt.Print(",")
 			fmt.Println()
 		}
 	}
+	fmt.Println("]")
 }
 
 // PrintRacks prints the all racks in table form.
-func PrintRacks(racks []*ufspb.Rack, keysOnly bool) {
+func PrintRacks(res []proto.Message, keysOnly bool) {
+	racks := make([]*ufspb.Rack, len(res))
+	for i, r := range res {
+		racks[i] = r.(*ufspb.Rack)
+	}
 	defer tw.Flush()
 	for _, m := range racks {
 		printRack(m, keysOnly)
@@ -1061,16 +1177,13 @@ func rackOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.Rack)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
-		ts = t.Format(timeFormat)
+		ts = t.Local().Format(timeFormat)
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.GetName()),
 		m.GetLocation().GetZone().String(),
-		strSlicesToStr(ufsAPI.ParseResources(m.GetChromeBrowserRack().GetKvmObjects(), "Name")),
-		strSlicesToStr(ufsAPI.ParseResources(m.GetChromeBrowserRack().GetSwitchObjects(), "Name")),
-		strSlicesToStr(ufsAPI.ParseResources(m.GetChromeBrowserRack().GetRpmObjects(), "Name")),
 		fmt.Sprintf("%d", m.GetCapacityRu()),
-		m.GetState(),
+		m.GetResourceState().String(),
 		m.GetRealm(),
 		ts,
 	}
@@ -1090,16 +1203,21 @@ func printRack(m *ufspb.Rack, keysOnly bool) {
 }
 
 // PrintRacksJSON prints the rack details in json format.
-func PrintRacksJSON(racks []*ufspb.Rack, emit bool) {
-	len := len(racks) - 1
+func PrintRacksJSON(res []proto.Message, emit bool) {
+	racks := make([]*ufspb.Rack, len(res))
+	for i, r := range res {
+		racks[i] = r.(*ufspb.Rack)
+	}
+	fmt.Print("[")
 	for i, m := range racks {
 		m.Name = ufsUtil.RemovePrefix(m.Name)
 		PrintProtoJSON(m, emit)
-		if i < len {
+		if i < len(racks)-1 {
 			fmt.Print(",")
 			fmt.Println()
 		}
 	}
+	fmt.Println("]")
 }
 
 func strSlicesToStr(slices []string) string {

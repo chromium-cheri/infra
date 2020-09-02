@@ -904,11 +904,14 @@ func TestUpdateMachineLSE(t *testing.T) {
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/machinelse-update-host")
 			So(err, ShouldBeNil)
-			So(changes, ShouldHaveLength, 1)
-			// nic info is changed
+			So(changes, ShouldHaveLength, 2)
+			// nic & vlan info is changed
 			So(changes[0].GetEventLabel(), ShouldEqual, "machine_lse.nic")
 			So(changes[0].GetOldValue(), ShouldEqual, "")
 			So(changes[0].GetNewValue(), ShouldEqual, "eth0")
+			So(changes[1].GetEventLabel(), ShouldEqual, "machine_lse.vlan")
+			So(changes[1].GetOldValue(), ShouldEqual, "")
+			So(changes[1].GetNewValue(), ShouldEqual, "vlan-1")
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "states/hosts/machinelse-update-host")
 			So(err, ShouldBeNil)
 			So(changes, ShouldHaveLength, 0)
@@ -993,11 +996,14 @@ func TestUpdateMachineLSE(t *testing.T) {
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/machinelse-update-host-user")
 			So(err, ShouldBeNil)
-			So(changes, ShouldHaveLength, 1)
-			// nic info is changed
+			So(changes, ShouldHaveLength, 2)
+			// nic & vlan info is changed
 			So(changes[0].GetEventLabel(), ShouldEqual, "machine_lse.nic")
 			So(changes[0].GetOldValue(), ShouldEqual, "")
 			So(changes[0].GetNewValue(), ShouldEqual, "eth0-user")
+			So(changes[1].GetEventLabel(), ShouldEqual, "machine_lse.vlan")
+			So(changes[1].GetOldValue(), ShouldEqual, "")
+			So(changes[1].GetNewValue(), ShouldEqual, "vlan-1")
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "states/hosts/machinelse-update-host-user")
 			So(err, ShouldBeNil)
 			So(changes, ShouldHaveLength, 0)
@@ -1381,6 +1387,44 @@ func TestListMachineLSEs(t *testing.T) {
 			for _, r := range resp {
 				So(r.GetName(), ShouldBeIn, []string{"machineLSE-free-5", "machineLSE-free-6"})
 			}
+		})
+	})
+}
+
+func TestBatchGetMachineLSEs(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	Convey("BatchGetMachineLSEs", t, func() {
+		Convey("Batch get machine lses - happy path", func() {
+			lses := make([]*ufspb.MachineLSE, 4)
+			for i := 0; i < 4; i++ {
+				lse := &ufspb.MachineLSE{
+					Name: fmt.Sprintf("lse-batchGet-%d", i),
+				}
+				lses[i] = lse
+			}
+			_, err := inventory.BatchUpdateMachineLSEs(ctx, lses)
+			So(err, ShouldBeNil)
+			resp, err := inventory.BatchGetMachineLSEs(ctx, []string{"lse-batchGet-0", "lse-batchGet-1", "lse-batchGet-2", "lse-batchGet-3"})
+			So(err, ShouldBeNil)
+			So(resp, ShouldHaveLength, 4)
+			So(resp, ShouldResembleProto, lses)
+		})
+		Convey("Batch get machine lses - missing id", func() {
+			resp, err := inventory.BatchGetMachineLSEs(ctx, []string{"lse-batchGet-non-existing"})
+			So(err, ShouldNotBeNil)
+			So(resp, ShouldBeNil)
+			So(err.Error(), ShouldContainSubstring, "lse-batchGet-non-existing")
+		})
+		Convey("Batch get machine lses - empty input", func() {
+			resp, err := inventory.BatchGetMachineLSEs(ctx, nil)
+			So(err, ShouldBeNil)
+			So(resp, ShouldHaveLength, 0)
+
+			input := make([]string, 0)
+			resp, err = inventory.BatchGetMachineLSEs(ctx, input)
+			So(err, ShouldBeNil)
+			So(resp, ShouldHaveLength, 0)
 		})
 	})
 }

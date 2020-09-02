@@ -62,7 +62,7 @@ func newRackEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, er
 		Zone:  p.GetLocation().GetZone().String(),
 		Tags:  p.GetTags(),
 		Rack:  rack,
-		State: p.GetState(),
+		State: p.GetResourceState().String(),
 	}, nil
 }
 
@@ -116,6 +116,28 @@ func GetRack(ctx context.Context, id string) (*ufspb.Rack, error) {
 		return pm.(*ufspb.Rack), err
 	}
 	return nil, err
+}
+
+func getRackID(pm proto.Message) string {
+	p := pm.(*ufspb.Rack)
+	return p.GetName()
+}
+
+// BatchGetRacks returns a batch of racks from datastore.
+func BatchGetRacks(ctx context.Context, ids []string) ([]*ufspb.Rack, error) {
+	protos := make([]proto.Message, len(ids))
+	for i, n := range ids {
+		protos[i] = &ufspb.Rack{Name: n}
+	}
+	pms, err := ufsds.BatchGet(ctx, protos, newRackEntity, getRackID)
+	if err != nil {
+		return nil, err
+	}
+	res := make([]*ufspb.Rack, len(pms))
+	for i, pm := range pms {
+		res[i] = pm.(*ufspb.Rack)
+	}
+	return res, nil
 }
 
 // ListRacks lists the racks

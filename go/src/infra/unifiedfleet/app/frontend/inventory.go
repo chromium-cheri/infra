@@ -55,6 +55,7 @@ func (fs *FleetServerImpl) CreateMachineLSE(ctx context.Context, req *ufsAPI.Cre
 		return nil, err
 	}
 	req.MachineLSE.Name = req.MachineLSEId
+	req.NetworkOption = updateNetworkOpt(req.MachineLSE.GetVlan(), req.GetNetworkOption())
 	machineLSE, err := controller.CreateMachineLSE(ctx, req.MachineLSE, req.GetNetworkOption())
 	if err != nil {
 		return nil, err
@@ -74,6 +75,7 @@ func (fs *FleetServerImpl) UpdateMachineLSE(ctx context.Context, req *ufsAPI.Upd
 	}
 	req.MachineLSE.Name = util.RemovePrefix(req.MachineLSE.Name)
 	nwOpt := req.GetNetworkOptions()[req.MachineLSE.Name]
+	nwOpt = updateNetworkOpt(req.MachineLSE.GetVlan(), nwOpt)
 	if nwOpt != nil {
 		machinelse := req.MachineLSE
 		var err error
@@ -132,6 +134,24 @@ func (fs *FleetServerImpl) GetMachineLSE(ctx context.Context, req *ufsAPI.GetMac
 	return machineLSE, err
 }
 
+// BatchGetMachineLSEs gets a batch of machineLSE information from database.
+func (fs *FleetServerImpl) BatchGetMachineLSEs(ctx context.Context, req *ufsAPI.BatchGetMachineLSEsRequest) (rsp *ufsAPI.BatchGetMachineLSEsResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	lses, err := controller.BatchGetMachineLSEs(ctx, util.FormatInputNames(req.GetNames()))
+	if err != nil {
+		return nil, err
+	}
+	// https://aip.dev/122 - as per AIP guideline
+	for _, lse := range lses {
+		lse.Name = util.AddPrefix(util.MachineLSECollection, lse.Name)
+	}
+	return &ufsAPI.BatchGetMachineLSEsResponse{
+		MachineLses: lses,
+	}, nil
+}
+
 // ListMachineLSEs list the machineLSEs information from database.
 func (fs *FleetServerImpl) ListMachineLSEs(ctx context.Context, req *ufsAPI.ListMachineLSEsRequest) (rsp *ufsAPI.ListMachineLSEsResponse, err error) {
 	defer func() {
@@ -155,6 +175,19 @@ func (fs *FleetServerImpl) ListMachineLSEs(ctx context.Context, req *ufsAPI.List
 	}, nil
 }
 
+func updateNetworkOpt(userVlan string, nwOpt *ufsAPI.NetworkOption) *ufsAPI.NetworkOption {
+	if userVlan == "" {
+		return nwOpt
+	}
+	if nwOpt == nil {
+		return &ufsAPI.NetworkOption{
+			Vlan: userVlan,
+		}
+	}
+	nwOpt.Vlan = userVlan
+	return nwOpt
+}
+
 // CreateVM creates a vm entry in database.
 func (fs *FleetServerImpl) CreateVM(ctx context.Context, req *ufsAPI.CreateVMRequest) (rsp *ufspb.VM, err error) {
 	defer func() {
@@ -164,6 +197,7 @@ func (fs *FleetServerImpl) CreateVM(ctx context.Context, req *ufsAPI.CreateVMReq
 		return nil, err
 	}
 	req.Vm.Name = util.RemovePrefix(req.Vm.Name)
+	req.NetworkOption = updateNetworkOpt(req.Vm.GetVlan(), req.GetNetworkOption())
 	vm, err := controller.CreateVM(ctx, req.GetVm(), req.GetNetworkOption())
 	if err != nil {
 		return nil, err
@@ -182,7 +216,7 @@ func (fs *FleetServerImpl) UpdateVM(ctx context.Context, req *ufsAPI.UpdateVMReq
 		return nil, err
 	}
 	req.Vm.Name = util.RemovePrefix(req.Vm.Name)
-
+	req.NetworkOption = updateNetworkOpt(req.Vm.GetVlan(), req.GetNetworkOption())
 	if req.GetNetworkOption() != nil {
 		vm := req.Vm
 		var err error
@@ -252,6 +286,24 @@ func (fs *FleetServerImpl) GetVM(ctx context.Context, req *ufsAPI.GetVMRequest) 
 	// https://aip.dev/122 - as per AIP guideline
 	vm.Name = util.AddPrefix(util.VMCollection, vm.Name)
 	return vm, err
+}
+
+// BatchGetVMs gets a batch of vms from database.
+func (fs *FleetServerImpl) BatchGetVMs(ctx context.Context, req *ufsAPI.BatchGetVMsRequest) (rsp *ufsAPI.BatchGetVMsResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	vms, err := controller.BatchGetVMs(ctx, util.FormatInputNames(req.GetNames()))
+	if err != nil {
+		return nil, err
+	}
+	// https://aip.dev/122 - as per AIP guideline
+	for _, v := range vms {
+		v.Name = util.AddPrefix(util.VMCollection, v.Name)
+	}
+	return &ufsAPI.BatchGetVMsResponse{
+		Vms: vms,
+	}, nil
 }
 
 // ListVMs list the vms information from database.

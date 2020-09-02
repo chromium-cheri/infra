@@ -756,7 +756,7 @@ shivas add nic -f nic.json
 Add a nic by reading a JSON file input.
 [WARNING]: machine is a required field in json, all other output only fields will be ignored.
 
-shivas add nic -name machine0:eth0 -switch switch0 -mac-address 123456 -machine machine0 -switch-port 1
+shivas add nic -name machine0:eth0 -switch switch0 -mac 123456 -machine machine0 -switch-port 1
 Add a nic by specifying several attributes directly.
 
 shivas add nic -i
@@ -773,7 +773,7 @@ Update a nic by reading a JSON file input.
 shivas update nic -i
 Update a nic by reading input through interactive mode.
 
-shivas update nic -name machine0:eth0 -switch switch0 -mac-address 12345
+shivas update nic -name machine0:eth0 -switch switch0 -mac 12345
 Partial update a nic by parameters. Only specified parameters will be updated in the nic.`
 
 	// NicFileText description for nic file input
@@ -803,7 +803,7 @@ shivas add drac -f drac.json
 Add a drac by reading a JSON file input.
 [WARNING]: machine is a required field in json, all other output only fields will be ignored.
 
-shivas add drac -name machine0:drac -switch switch0 -mac-address 123456 -machine machine0 -switch-port 1
+shivas add drac -name machine0:drac -switch switch0 -mac 123456 -machine machine0 -switch-port 1
 Add a drac by specifying several attributes directly.
 
 shivas add drac -i
@@ -818,7 +818,7 @@ shivas update drac -f drac.json
 Update a drac by reading a JSON file input.
 [WARNING]: machine is a required field in json, all other output only fields will be ignored.
 
-shivas update drac -name machine0:drac -switch switch0 -mac-address 123456
+shivas update drac -name machine0:drac -switch switch0 -mac 123456
 Partial update a drac by parameters. Only specified parameters will be updated in the drac.
 
 shivas update drac -name drac0 -delete-vlan
@@ -859,7 +859,7 @@ shivas add kvm -f kvm.json
 Add a kvm by reading a JSON file input.
 [WARNING]: rack is a required field in json, all other output only fields will be ignored.
 
-shivas add kvm -rack {Rack name} -name {kvm name} -mac-address {mac} -platform {platform}
+shivas add kvm -rack {Rack name} -name {kvm name} -mac {mac} -platform {platform}
 Add a kvm by specifying several attributes directly.
 
 shivas add kvm -i
@@ -877,7 +877,7 @@ Specify additional settings, e.g. vlan, ip via command line parameters along wit
 shivas update kvm -i
 Update a kvm by reading input through interactive mode.
 
-shivas update kvm -rack {Rack name} -name {kvm name} -mac-address {mac} -platform {platform}
+shivas update kvm -rack {Rack name} -name {kvm name} -mac {mac} -platform {platform}
 Partial updates a kvm by parameters. Only specified parameters will be udpated in the kvm.`
 
 	// KVMFileText description for kvm file input
@@ -1029,102 +1029,6 @@ https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/u
 	// KeysOnlyText help text for keysOnly option
 	KeysOnlyText string = `get only the keys and not the entire object.
 Operation will be faster as only primary keys/ids will be retrieved from the service.`
-
-	// FilterText Common filter text for all list filter option
-	FilterText string = "filtering option to filter the results.\n"
-
-	// FilterCondition Common filter condition for all list filter option
-	FilterCondition string = "\nAll the filter options(separated by comma) are AND and not OR. If you need OR, please run separate list commands."
-
-	// MachineFilterHelp help text for list machine filtering
-	MachineFilterHelp string = FilterText + `You can filter machines by kvm/rpm/zone/rack/platform/tag/state` + "\n" + ZoneFilterHelpText + StateFilterHelpText +
-		`Filter format Egs:
-'zone=atl97'
-'nic=nic-1,nic-2'
-'zone=atl97 & nic=nic-1'
-'zone=atl97 & nic=nic-1 & kvm=kvm-1,kvm-2'` + FilterCondition
-
-	// VMSlotFilterHelp help text for list free vm slots filtering
-	VMSlotFilterHelp string = FilterText + `You can filter free vm slots by man(manufacturer)/zone/rack/state/machine/os/vdc(virtualdatacenter)` + "\n" + ZoneFilterHelpText + StateFilterHelpText +
-		`Filter format Egs:
-'zone=atl97'
-'man=apple'
-'os=macos,10.13.6'
-'zone=atl97 & man=apple'` + FilterCondition
-
-	// RackFilterHelp help text for list rack filtering
-	RackFilterHelp string = FilterText + `You can filter racks by tag/zone/state` + "\n" + ZoneFilterHelpText + StateFilterHelpText +
-		`Filter format Egs:
-'zone=atl97'
-'kvm=kvm-1,kvm-2'
-'zone=atl97 & kvm=kvm-1'` + FilterCondition
-
-	// NicFilterHelp help text for list rack filtering
-	NicFilterHelp string = FilterText + `You can filter nics by zone/rack/switch/switchport/mac(macaddress)/machine/tag` + "\n" + ZoneFilterHelpText +
-		`Filter format Egs:
-'zone=atl97'
-'zone=atl97 & rack=rack-1'` + FilterCondition
-
-	// DracFilterHelp help text for list rack filtering
-	DracFilterHelp string = FilterText + `You can filter dracs by zone/rack/switch/switchport/mac(macaddress)/machine/tag` + "\n" + ZoneFilterHelpText +
-		`Filter format Egs:
-'zone=atl97'
-'zone=atl97 & rack=rack-1'` + FilterCondition
-
-	// MachineLSEFilterHelp help text for list machinelse filtering
-	MachineLSEFilterHelp string = FilterText + `You can filter hosts by machine/machineprototype/rpm/vlan/servo/zone/rack/switch/tag/state/man(manufacturer)/os/vdc(virtualdatacenter)` + "\n" + ZoneFilterHelpText + StateFilterHelpText +
-		`Filter format Egs:
-'zone=atl97'
-'os=esxi,6.7.0'
-'zone=atl97 & rack=rack-1'` + FilterCondition
-
-	// VMFilterHelp help text for list vm filtering
-	VMFilterHelp string = FilterText + `You can filter hosts by vlan/state/host/zone/tag/os` + "\n" + ZoneFilterHelpText + StateFilterHelpText +
-		`Filter format Egs:
-'zone=atl97'
-'os=esxi,6.7.0'
-'zone=atl97 & vlan=browser-lab:vlan-1'` + FilterCondition
-
-	// KVMFilterHelp help text for list rack filtering
-	KVMFilterHelp string = FilterText + `You can filter kvms by zone/rack/platform/tag/mac(macaddress)/state` + "\n" + ZoneFilterHelpText + StateFilterHelpText +
-		`Filter format Egs:
-'zone=atl97'
-'zone=atl97 & rack=rack-1 & platform=p-1'` + FilterCondition
-
-	// RPMFilterHelp help text for list rack filtering
-	RPMFilterHelp string = FilterText + `You can filter rpms by zone/rack/tag/state` + "\n" + ZoneFilterHelpText + StateFilterHelpText +
-		`Filter format Egs:
-'zone=atl97'
-'zone=atl97 & rack=rack-1'` + FilterCondition
-
-	// SwitchFilterHelp help text for list rack filtering
-	SwitchFilterHelp string = FilterText + `You can filter switches by zone/rack/tag/state` + "\n" + ZoneFilterHelpText + StateFilterHelpText +
-		`Filter format Egs:
-'zone=atl97'
-'zone=atl97 & rack=rack-1'` + FilterCondition
-
-	// MachineLSEPrototypeFilterHelp help text for list MachineLSEPrototype filtering
-	MachineLSEPrototypeFilterHelp string = FilterText + `You can filter machineprototypes by tag
-Filter format Egs:
-'tag=acs,wificell'
-'tag=browser` + FilterCondition
-
-	// RackLSEPrototypeFilterHelp help text for list RackLSEPrototype filtering
-	RackLSEPrototypeFilterHelp string = FilterText + `You can filter rackprototypes by tag
-Filter format Egs:
-'tag=acs'
-'tag=browser` + FilterCondition
-
-	// ChromePlatformFilterHelp help text for list ChromePlatform filtering
-	ChromePlatformFilterHelp string = FilterText + `You can filter platforms by man(manufacturer)/tag
-Filter format Egs:
-'tag=dell, 8g'
-'tag=iphone & man=Apple` + FilterCondition
-
-	// VlanFilterHelp help text for list vlan filtering
-	VlanFilterHelp string = FilterText + `You can filter vlans by state` + StateFilterHelpText +
-		`Filter format Egs:
-'state=serving'` + FilterCondition
 
 	// StateHelp help text for filter '-state'
 	StateHelp string = "the state to assign this entity to. Valid state strings: [" + strings.Join(ufsUtil.ValidStateStr(), ", ") + "]"
