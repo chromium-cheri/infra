@@ -97,7 +97,7 @@ func SyncAssetsFromIV2(ctx context.Context) error {
 			}
 			continue
 		}
-		if !Cmp(iv2Asset, ufsAsset) {
+		if iv2Asset != nil && ufsAsset != nil && !Cmp(iv2Asset, ufsAsset) {
 			// Avoid updating assetinfo from IV2. It will be updated directly
 			iv2Asset.Info = ufsAsset.Info
 			iv2Asset.UpdateTime = ut
