@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64ae4426_208694f4",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-02T22:47:28Z",
+      "side": 1,
+      "message": "I would suggest you check for the image too. Since these are in different directories, there could be a possibility that this the image is missing but the verfied mark is still alive.\n\nAlso there is a bigger problem here. Here is the scenario:\n\nwe\u0027re in partition A:\n - install DLC X\n\nlater provision to another image in partition B:\n - but don\u0027t install DLC X\n\nlater again provision a new image in partition A:\n - install DLC X. However, at this point DLC X is verified on partition A but it is not the same version. So the install will fail. Even worse than that, the install might not fail because the verified flag is there and mount succeeded, but since the image is not correct, the tests are gonna get panicked later and it would be hard to figure out what went wrong.\n\nI\u0027m not sure if installing the stateful partitition deletes the verified flags (I don\u0027t think it does). If it would, then we won\u0027t have this problem.\n\nSo one solution is that if the DLC fails to install, you have to do another attempt by forcing the copy to actually happen.",
+      "range": {
+        "startLine": 336,
+        "startChar": 5,
+        "endLine": 336,
+        "endChar": 18
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6632521f_76cb170d",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-02T22:47:28Z",
+      "side": 1,
+      "message": "isn\u0027t just running this and assuming err means the file doesn\u0027t exist gives you want you want? Why do you need to echo strings and do string matching later?",
+      "range": {
+        "startLine": 338,
+        "startChar": 49,
+        "endLine": 338,
+        "endChar": 58
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d985dd3a_39443813",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-02T22:47:28Z",
+      "side": 1,
+      "message": "define this as a const?",
+      "range": {
+        "startLine": 353,
+        "startChar": 41,
+        "endLine": 353,
+        "endChar": 46
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d932abe3_4e4f2997",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-02T22:47:28Z",
+      "side": 1,
+      "message": "Can we just do this once and cache it somewhere? you\u0027re calling this once for provisioning the platform and once for dlc.",
+      "range": {
+        "startLine": 362,
+        "startChar": 1,
+        "endLine": 362,
+        "endChar": 46
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cefad1b8_829afd4e",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-02T22:47:28Z",
+      "side": 1,
+      "message": "same here? move the ignore logic to the go side.",
+      "range": {
+        "startLine": 380,
+        "startChar": 38,
+        "endLine": 380,
+        "endChar": 45
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "067e95b7_f7829d26",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-02T22:47:28Z",
+      "side": 1,
+      "message": "what is spec? isn\u0027t this like dlc ID?",
+      "range": {
+        "startLine": 390,
+        "startChar": 38,
+        "endLine": 390,
+        "endChar": 42
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f00a03cd_5c208d34",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-02T22:47:28Z",
+      "side": 1,
+      "message": "you can probably do this in parallel too like what you did for root/kernel/stateful. Just a suggestion, not a necessity.",
+      "range": {
+        "startLine": 400,
+        "startChar": 12,
+        "endLine": 400,
+        "endChar": 22
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e925950_78b22a86",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-02T22:47:28Z",
+      "side": 1,
+      "message": "don\u0027t you have to do this always when you exist this function? (defer). Otherwise if something goes wrong, dlcservice stays off.",
+      "range": {
+        "startLine": 405,
+        "startChar": 22,
+        "endLine": 405,
+        "endChar": 38
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
