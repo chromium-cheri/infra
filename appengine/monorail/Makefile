@@ -120,10 +120,10 @@ node_deps:
 	npm ci --no-save
 
 python_deps:
-	python -m pip install -t lib -r requirements.py2.txt
+	python -m pip install --no-deps -t lib -r requirements.py2.txt
 
 dev_deps:
-	python -m pip install -r requirements.dev.txt
+	python -m pip install --no-deps -r requirements.dev.txt
 
 karma:
 	npx karma start --debug --coverage
