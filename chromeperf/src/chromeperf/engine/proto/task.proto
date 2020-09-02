@@ -12,7 +12,7 @@ message Task {
   string id = 1;
 
   enum TaskState {
-    UNKNOWN_TASKSTATE = 0;
+    UNSPECIFIED_TASKSTATE = 0;
     PENDING = 1;
     ONGOING = 2;
     FAILED = 3;
