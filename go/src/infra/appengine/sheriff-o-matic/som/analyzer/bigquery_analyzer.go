@@ -169,8 +169,7 @@ var iosFilterFunc = func(r failureRow) bool {
 }
 
 var chromeBrowserReleaseFilterFunc = func(r failureRow) bool {
-	// TODO (nqmtuan): Need update once crbug.com/1123446 is fixed
-	return r.Project == "chromium" && strings.HasPrefix(r.Bucket, "ci-m")
+	return strings.HasPrefix(r.Project, "chromium-m")
 }
 
 var chromiumClangFilterFunc = func(r failureRow) bool {
