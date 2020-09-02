@@ -49,6 +49,7 @@ peripherals: {
   servo: true
   servo_state: 3
   servo_type: "servo_v3"
+  servo_topology: "{\"serial\": \"main v4 serial\", \"type\": \"servo_v4\", \"children\": [{ \"serial\": \"ccd serial\", \"type\": \"ccd_cr50\", \"children\": null }"
   smart_usbhub: true
   storage_state: 1
   servo_usb_state: 3
@@ -172,6 +173,7 @@ var fullLabels = []string{
 	"router_802_11ax",
 	"servo",
 	"servo_state:BROKEN",
+	"servo_topology:{\"serial\": \"main v4 serial\", \"type\": \"servo_v4\", \"children\": [{ \"serial\": \"ccd serial\", \"type\": \"ccd_cr50\", \"children\": null }",
 	"servo_type:servo_v3",
 	"servo_usb_state:NEED_REPLACEMENT",
 	"sku:eve_IntelR_CoreTM_i7_7Y75_CPU_1_30GHz_16GB",

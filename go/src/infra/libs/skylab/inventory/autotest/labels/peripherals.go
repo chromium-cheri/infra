@@ -91,6 +91,10 @@ func otherPeripheralsConverter(ls *inventory.SchedulableLabels) []string {
 		labels = append(labels, fmt.Sprintf("servo_type:%s", servoType))
 	}
 
+	if servoTopology := p.GetServoTopology(); servoTopology != "" {
+		labels = append(labels, fmt.Sprintf("servo_topology:%s", servoTopology))
+	}
+
 	if servoUSBState := p.GetServoUsbState(); servoUSBState != inventory.HardwareState_HARDWARE_UNKNOWN {
 		if labState, ok := lab.HardwareState_name[int32(p.GetServoUsbState())]; ok {
 			name := labState[len("HARDWARE_"):]
@@ -205,6 +209,8 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, labels []string) 
 			}
 		case "servo_type":
 			p.ServoType = &v
+		case "servo_topology":
+			p.ServoTopology = &v
 		case "working_bluetooth_btpeer":
 			i, err := strconv.Atoi(v)
 			if err != nil {
