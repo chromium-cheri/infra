@@ -168,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "3cb17a6d_6e16bda2",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-09-02T19:26:55Z",
+      "side": 1,
+      "message": "Sure, will do.",
+      "parentUuid": "a5987243_1353bce5",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 30
+      },
+      "revId": "ec416d025586731b8155b0fa35dd639d9bf7dac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f1a2c72_d0649d2b",
         "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
         "patchSetId": 2
