@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cc94f5e_bee5646d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-02T00:51:32Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "1cef9e9a83e73a0c71a6cf525a32de3735a387ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60913e7b_00a6c415",
+        "filename": "chromeperf/src/chromeperf/engine/evaluator.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-02T00:51:32Z",
+      "side": 1,
+      "message": "Should we turn these into dataclasses too at some point? Maybe worth leaving a TODO?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 16
+      },
+      "revId": "1cef9e9a83e73a0c71a6cf525a32de3735a387ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
