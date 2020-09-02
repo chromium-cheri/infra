@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9c47ca91_5b14c1cb",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-02T23:53:08Z",
+      "side": 1,
+      "message": "I absolutely don\u0027t prefer the first one! its not really about the one time headache we get here. Its gonna have really bad performance down the road. Each test is gonna reinstall it again and again even if the test are testing the same thing. For example consider similar tests on parallels that are batched. Each of the tests is gonna download a huge file even though they are not changed in between. So I think we should bring a better solution here.\n\nI would suggest not to go down deep into the hashing schemes, etc. How about this?\n\nuse the dlcservice_util to figure out if the DLC is already installed. If it was installed, don\u0027t do anything. That\u0027s problematic because you\u0027re killing dlcservice at the beginning (maybe we should reconsider that). or just get the list of dlc\u0027s first, then stop the dlcservice. This won\u0027t work if we\u0027re just rebooted, but its better than nothing.\n\nThen if it wasn\u0027t installed, remove the verified flag. However, if you don\u0027t shut down the dlcservice the verified notation will stay in dlcsrvice\u0027s memory, so we need to change dlcservice to rely only on the verified file and not cache it in memory as we do now.\n\nThen create one function that accepts a \"force\" argument. The first time call it with force\u003dFalse. the dlcservice will do the hashing, etc and will fail/succeed otherwise. If it fails, call it again with force\u003dTrue, this time the file will get downloaded properly. if fails abandon.\n\nWDYT?",
+      "parentUuid": "2a4e49e2_a8b94087",
+      "range": {
+        "startLine": 336,
+        "startChar": 5,
+        "endLine": 336,
+        "endChar": 18
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6632521f_76cb170d",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 6
@@ -93,6 +117,30 @@
       "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ec45103_00960a83",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-02T23:53:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "05e79d2e_85d58190",
+      "range": {
+        "startLine": 338,
+        "startChar": 49,
+        "endLine": 338,
+        "endChar": 58
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -143,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "c119af64_48f84bb1",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-02T23:53:08Z",
+      "side": 1,
+      "message": "I\u0027m not sure if defining consts is really about shortness or longness though. Defining this to something like dlcBaseDir or somerhing makes it more readable and understandable.",
+      "parentUuid": "2e30f07d_1518994b",
+      "range": {
+        "startLine": 353,
+        "startChar": 41,
+        "endLine": 353,
+        "endChar": 46
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d932abe3_4e4f2997",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 6
@@ -178,6 +250,30 @@
       "side": 1,
       "message": "This operation is not something heavy so I don\u0027t see the benefit in passing this to function arguments.\n\nCan we just stick with this?",
       "parentUuid": "d932abe3_4e4f2997",
+      "range": {
+        "startLine": 362,
+        "startChar": 1,
+        "endLine": 362,
+        "endChar": 46
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0ed5ce4_1672cc8f",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-02T23:53:08Z",
+      "side": 1,
+      "message": "up to you. I\u0027m just trying to reduce the chances of error.",
+      "parentUuid": "16fd510a_850d7c95",
       "range": {
         "startLine": 362,
         "startChar": 1,
@@ -281,6 +377,30 @@
       "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b73823dd_566b42bd",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-02T23:53:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cb4e76a6_c335d1d1",
+      "range": {
+        "startLine": 390,
+        "startChar": 38,
+        "endLine": 390,
+        "endChar": 42
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
