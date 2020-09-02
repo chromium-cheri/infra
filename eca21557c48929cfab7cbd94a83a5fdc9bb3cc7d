@@ -22,6 +22,30 @@
       "revId": "eca21557c48929cfab7cbd94a83a5fdc9bb3cc7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "505a3b1c_1eef3f92",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/gitiles_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-02T22:01:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be3b4a7a_0873e622",
+      "range": {
+        "startLine": 68,
+        "startChar": 27,
+        "endLine": 68,
+        "endChar": 35
+      },
+      "revId": "eca21557c48929cfab7cbd94a83a5fdc9bb3cc7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
