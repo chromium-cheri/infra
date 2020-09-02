@@ -93,6 +93,30 @@
       "revId": "20b24dac1da92bc05ae9ca3868c3d663a681a1b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e3d5a5e_43cfaeb9",
+        "filename": "go/src/infra/appengine/cr-rev/backend/repoimport/controller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-02T18:05:34Z",
+      "side": 1,
+      "message": "ah, that\u0027s fine",
+      "parentUuid": "557b05bb_06b06bcf",
+      "range": {
+        "startLine": 29,
+        "startChar": 21,
+        "endLine": 29,
+        "endChar": 36
+      },
+      "revId": "20b24dac1da92bc05ae9ca3868c3d663a681a1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
