@@ -53,6 +53,7 @@ type pipeCTPDataRun struct {
 	source   *result_flow.Source
 	target   *result_flow.Target
 
+	msgs     []*pubsubpb.ReceivedMessage
 	mClient  message.Client
 	bbClient bb.Client
 	bqClient bq.Inserter
@@ -91,6 +92,7 @@ func (c *pipeCTPDataRun) innerRun(a subcommands.Application, args []string, env 
 		return err
 	}
 	defer c.mClient.Close()
+	c.msgs = make([]*pubsubpb.ReceivedMessage, 0, int(c.source.GetPubsub().GetMaxReceivingMessages()))
 
 	// Buildbucket client
 	c.bbClient, err = bb.NewClient(
@@ -125,6 +127,11 @@ func (c *pipeCTPDataRun) innerRun(a subcommands.Application, args []string, env 
 		func(ch chan state) {
 			c.pipelineRun(ctx, ch)
 		},
+		func() {
+			if err := c.mClient.ExtendAckDeadline(ctx, c.msgs); err != nil {
+				logging.Errorf(ctx, "Failed to extend message's ACK deadline, error: %v", err)
+			}
+		},
 	)
 	werr := writeJSONPb(c.outputPath, &result_flow.CTPResponse{State: s})
 	if err != nil {
@@ -139,6 +146,7 @@ func (c *pipeCTPDataRun) pipelineRun(ctx context.Context, ch chan state) {
 	builds, msgsByBuildID, err := fetchBuilds(
 		ctx,
 		int(c.source.GetPubsub().GetMaxReceivingMessages()),
+		c.msgs,
 		c.mClient,
 		c.bbClient,
 	)

@@ -34,14 +34,19 @@ type state struct {
 	e error
 }
 
-func runWithDeadline(ctx context.Context, f func(chan state)) (result_flow.State, error) {
+func runWithDeadline(ctx context.Context, f func(chan state), m func()) (result_flow.State, error) {
 	ch := make(chan state, 1)
 	go f(ch)
-	select {
-	case <-ctx.Done():
-		return result_flow.State_TIMED_OUT, fmt.Errorf("pipeline hit the deadline")
-	case res := <-ch:
-		return res.r, res.e
+	for {
+		select {
+		// The max deadline of the subscriber is 600 sec.
+		case <-time.After(500 * time.Second):
+			m()
+		case <-ctx.Done():
+			return result_flow.State_TIMED_OUT, fmt.Errorf("pipeline hit the deadline")
+		case res := <-ch:
+			return res.r, res.e
+		}
 	}
 }
 
@@ -173,12 +178,12 @@ func newGRPCClientOptions(ctx context.Context, a auth.Options) (option.ClientOpt
 	return option.WithGRPCDialOption(grpc.WithPerRPCCredentials(grpcCreds)), nil
 }
 
-func fetchBuilds(ctx context.Context, expectedSize int, mClient message.Client, bbClient bb.Client) ([]*pb.Build, map[int64]*pubsubpb.ReceivedMessage, error) {
+func fetchBuilds(ctx context.Context, expectedSize int, msgs []*pubsubpb.ReceivedMessage, mClient message.Client, bbClient bb.Client) ([]*pb.Build, map[int64]*pubsubpb.ReceivedMessage, error) {
 	var (
 		builds        = make([]*pb.Build, 0, expectedSize)
-		msgs          = make([]*pubsubpb.ReceivedMessage, 0, expectedSize)
 		msgsByBuildID = make(map[int64]*pubsubpb.ReceivedMessage, expectedSize)
 	)
+
 	// Cloud PubSub does NOT guarantee to return the max receiving messages specified in the pull
 	// request. Loop the pull operation to ensure we have more messages than expected.
 	for {
