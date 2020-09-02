@@ -16,6 +16,29 @@
       "revId": "70a8df6f9769b3d5be9c536f6da31e639be77607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "385503aa_4c5fd7fa",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-09-02T21:54:36Z",
+      "side": 1,
+      "message": "Add a comment above explaining why you need both UID and status here (basically what is in the commit message).\n\nIt is non-trivial business logic, not clear from the code.",
+      "range": {
+        "startLine": 202,
+        "startChar": 69,
+        "endLine": 202,
+        "endChar": 113
+      },
+      "revId": "70a8df6f9769b3d5be9c536f6da31e639be77607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
