@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a44037e_df8e61f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-02T01:20:44Z",
+      "side": 1,
+      "message": "Hmm... for grpcio the try bot seems to pick up tar.gz source instead of the wheels:\n\n```\nTHESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE. If you have updated the package versions, please update the hashes. Otherwise, examine the package contents carefully; someone may have tampered with them.\n    grpcio\u003d\u003d1.31.0 from https://files.pythonhosted.org/packages/e3/0e/f56aa1f8200ae3c5d38305e69f5920caa480c7ff54ae4d8a5f57d1d69fa4/grpcio-1.31.0.tar.gz#sha256\u003d5043440c45c0a031f387e7f48527541c65d672005fb24cf18ef6857483557d39 (from -r requirements.py2.txt (line 29)):\n        Expected sha256 e8c3264b0fd728aadf3f0324471843f65bd3b38872bdab2a477e31ffb685dd5b\n        Expected     or 92e54ab65e782f227e751c7555918afaba8d1229601687e89b80c2b65d2f6642\n        Expected     or 58d7121f48cb94535a4cedcce32921d0d0a78563c7372a143dedeec196d1c637\n             Got        5043440c45c0a031f387e7f48527541c65d672005fb24cf18ef6857483557d39\n```\n\nHere are the sha\u0027s I added:\n# first sha is for cp27m-macosx_10_9_x86\n# second sha is for cp27mu-manylinux2010_x86\n# third sha is for cp27m-manylinux2010_x86\ngrpcio\u003d\u003d1.31.0 --hash\u003dsha256:e8c3264b0fd728aadf3f0324471843f65bd3b38872bdab2a477e31ffb685dd5b \\\n               --hash\u003dsha256:92e54ab65e782f227e751c7555918afaba8d1229601687e89b80c2b65d2f6642 \\\n               --hash\u003dsha256:58d7121f48cb94535a4cedcce32921d0d0a78563c7372a143dedeec196d1c637\n\nSee the tryjob: https://ci.chromium.org/p/infra/builders/try/infra-try-trusty-64/b8870311495944642288?\n\nInterestingly the tryjob\u0027s bot details: https://chromium-swarm.appspot.com/bot?id\u003dluci-flex-try-trusty-0-sdwi shows x86 Linux with Python 2.7.6\n\nNot sure why it picked the source instead of the wheel",
+      "revId": "bd4e8972165edbd0f6bcbc8b201ad96ce75bd65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
