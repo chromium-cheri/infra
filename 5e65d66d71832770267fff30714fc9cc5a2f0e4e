@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "1f821ba7_993329bd",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-03T00:13:41Z",
+      "side": 1,
+      "message": "Is there actually a way not to use dlc_service_util at all? Keep in mind that any future changes to the output of dlc_service_util (Even the recent ones we have changed) can cause this not to function anymore and will stay dormant because nobody will notice it (it always goes through the hash checking part).",
+      "parentUuid": "e7181f39_4540d748",
+      "range": {
+        "startLine": 336,
+        "startChar": 5,
+        "endLine": 336,
+        "endChar": 18
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6632521f_76cb170d",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 6
