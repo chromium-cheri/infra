@@ -22,6 +22,30 @@
       "revId": "dddcc6607380b1a677b8e57989bbd98d05636527",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07f0714e_7a33991a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/step_status_transitions_chrome.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-09-03T01:42:11Z",
+      "side": 1,
+      "message": "I think in this CL, we need to leave it as \"mastername\", as there are other places that refer to \"mastername\". I will make the change in another CL.",
+      "parentUuid": "67d2b547_7a5dae6a",
+      "range": {
+        "startLine": 16,
+        "startChar": 128,
+        "endLine": 16,
+        "endChar": 141
+      },
+      "revId": "dddcc6607380b1a677b8e57989bbd98d05636527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
