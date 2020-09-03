@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "fedcc68d_1051125e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-03T20:56:38Z",
+      "side": 1,
+      "message": "Yes, it\u0027s fine to return an HTTP error, it\u0027s just that nothing happens by default with it.",
+      "parentUuid": "5f87e78a_9d9290e9",
+      "range": {
+        "startLine": 42,
+        "startChar": 18,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "dcb73a267341bf69fc9ae1d467893b0abe7ec0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2253ee92_15b22c33",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.go",
         "patchSetId": 2

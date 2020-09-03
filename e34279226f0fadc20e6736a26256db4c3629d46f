@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1223945d_db8e526e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-03T20:56:38Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of this field? Users can construct it from the other fields.",
+      "revId": "e34279226f0fadc20e6736a26256db4c3629d46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0de45de7_7db92dba",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-03T20:56:38Z",
+      "side": 1,
+      "message": "I\u0027d prefer something like configpb. proto doesn\u0027t provide information.",
+      "revId": "e34279226f0fadc20e6736a26256db4c3629d46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
