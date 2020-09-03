@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "71ccbbc4_45762ab8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-03T21:17:40Z",
+      "side": 1,
+      "message": "gerrit_url is like \"https://chromium-review.googlesource.com\" or \"https://chrome-internal-review.googlesource.com\", e.g. in https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/appengine/cr-audit-commits/app/config/rules_config.go;drc\u003dd517f80be6b8ba3c52fcd4f22c009c3cc2b6ed96;l\u003d100.",
+      "parentUuid": "1223945d_db8e526e",
+      "revId": "e34279226f0fadc20e6736a26256db4c3629d46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0de45de7_7db92dba",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/gen.go",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2020-09-03T20:56:38Z",
       "side": 1,
       "message": "I\u0027d prefer something like configpb. proto doesn\u0027t provide information.",
+      "revId": "e34279226f0fadc20e6736a26256db4c3629d46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14cbf66e_afb20554",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-03T21:17:40Z",
+      "side": 1,
+      "message": "I\u0027m wondering whether I\u0027ll put more protos under this package? like a `rule.proto` which gives definitions of rules.",
+      "parentUuid": "0de45de7_7db92dba",
       "revId": "e34279226f0fadc20e6736a26256db4c3629d46f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
