@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67d2b547_7a5dae6a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/step_status_transitions_chrome.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-09-03T01:38:09Z",
+      "side": 1,
+      "message": "\"as builder_group\" instead?",
+      "range": {
+        "startLine": 16,
+        "startChar": 128,
+        "endLine": 16,
+        "endChar": 141
+      },
+      "revId": "dddcc6607380b1a677b8e57989bbd98d05636527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
