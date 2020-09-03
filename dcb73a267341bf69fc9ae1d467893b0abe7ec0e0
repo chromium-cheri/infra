@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a078be3_c4b0ba0a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-03T14:23:48Z",
+      "side": 1,
+      "message": "Go style guide is to repeat the symbol name, even for private symbols, so this should read:\n\n    // ctxKeyConfig is used to store and retrieve context values with regards to context",
+      "revId": "dcb73a267341bf69fc9ae1d467893b0abe7ec0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a25079f_c6793fa8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-03T14:23:48Z",
+      "side": 1,
+      "message": "Note that a returning an error from a cron job has no effect. You can still monitor for it, but we generally don\u0027t (oops)",
+      "range": {
+        "startLine": 42,
+        "startChar": 18,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "dcb73a267341bf69fc9ae1d467893b0abe7ec0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2253ee92_15b22c33",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-03T14:23:48Z",
+      "side": 1,
+      "message": "I\u0027d vote to inline it into Middleware since it\u0027s short.",
+      "revId": "dcb73a267341bf69fc9ae1d467893b0abe7ec0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad732224_5bea37b2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-03T14:23:48Z",
+      "side": 1,
+      "message": "Generally we put the protos in a separate subdirectory. I\u0027d prefer that, it makes things clearer about what is generated Go code.",
+      "revId": "dcb73a267341bf69fc9ae1d467893b0abe7ec0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d7c714e_7ec70323",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-03T14:23:48Z",
+      "side": 1,
+      "message": "Eventually we may want to make it a bit more hierarchical, i.e. group by monorail_project as something like:\n\nmessage Config {\n  map\u003cstring, Project\u003e projects \u003d 1;\n}\n\nmessage Project {\n  string monorail_project \u003d 1;\n  repeated string owner \u003d 2;  // Who \u0027owns\u0027 the rules.\n  repeated RefConfig checks \u003d 3;\n}\n\n...\n\nbut that can be refactored later.",
+      "revId": "dcb73a267341bf69fc9ae1d467893b0abe7ec0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfb5d938_d210e008",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-03T14:23:48Z",
+      "side": 1,
+      "message": "Let\u0027s clean this up;\n\nstring gerrit_host \u003d 1;\nstring gerrit_repo \u003d 2;\nstring ref \u003d 3;\n\nTanking https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/appengine/cr-audit-commits/app/config/rules_config.go;l\u003d98 as an example, this would look like:\n\ngerrit_host \u003d \"chromium.googlesource.com\"\ngerrit_repo \u003d \"chromium/src\"\nref \u003d \"master\"",
+      "revId": "dcb73a267341bf69fc9ae1d467893b0abe7ec0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccf5b9d3_28b9060d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-03T14:23:48Z",
+      "side": 1,
+      "message": "This is not used anywhere *in the config*; it\u0027s only used as a processed unit, i.e.\nhttps://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/appengine/cr-audit-commits/app/rules/rules.go;l\u003d72\n\nAs such, this is not a configuration data, so this can be removed.",
+      "revId": "dcb73a267341bf69fc9ae1d467893b0abe7ec0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1331f577_d8255c94",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-03T14:23:48Z",
+      "side": 1,
+      "message": "Since \u0027git grep MonorailAPIURL\u0027 only shows a single constant being used, let\u0027s hardcode it in the code and not add it here yet.",
+      "revId": "dcb73a267341bf69fc9ae1d467893b0abe7ec0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
