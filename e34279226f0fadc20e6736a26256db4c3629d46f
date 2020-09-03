@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "189d8452_dd6b1c5d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-03T22:03:28Z",
+      "side": 1,
+      "message": "Oh I see. Fixed in patchset 4.",
+      "parentUuid": "fe13fe55_8e485483",
+      "revId": "e34279226f0fadc20e6736a26256db4c3629d46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0de45de7_7db92dba",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/gen.go",
         "patchSetId": 3
@@ -105,6 +123,24 @@
       "revId": "e34279226f0fadc20e6736a26256db4c3629d46f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0124eba6_c283bcae",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-03T22:03:28Z",
+      "side": 1,
+      "message": "Fixed in patchset 4.",
+      "parentUuid": "47d37846_9e79eff7",
+      "revId": "e34279226f0fadc20e6736a26256db4c3629d46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
