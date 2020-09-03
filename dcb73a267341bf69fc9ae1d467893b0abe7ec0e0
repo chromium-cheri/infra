@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c047f242_5de62850",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-03T18:47:42Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "6a078be3_c4b0ba0a",
+      "revId": "dcb73a267341bf69fc9ae1d467893b0abe7ec0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a25079f_c6793fa8",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.go",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2020-09-03T14:23:48Z",
       "side": 1,
       "message": "Note that a returning an error from a cron job has no effect. You can still monitor for it, but we generally don\u0027t (oops)",
+      "range": {
+        "startLine": 42,
+        "startChar": 18,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "dcb73a267341bf69fc9ae1d467893b0abe7ec0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f87e78a_9d9290e9",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-03T18:47:42Z",
+      "side": 1,
+      "message": "I\u0027m having doubt with this? since I think cron job will indicate whether it succeeded or failed based on the HTTP response.",
+      "parentUuid": "0a25079f_c6793fa8",
       "range": {
         "startLine": 42,
         "startChar": 18,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "ea2a671b_63506263",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-03T18:47:42Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "2253ee92_15b22c33",
+      "revId": "dcb73a267341bf69fc9ae1d467893b0abe7ec0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad732224_5bea37b2",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.proto",
         "patchSetId": 2
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "d298d2c2_1cedb0be",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-03T18:47:42Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "ad732224_5bea37b2",
+      "revId": "dcb73a267341bf69fc9ae1d467893b0abe7ec0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d7c714e_7ec70323",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.proto",
         "patchSetId": 2
@@ -87,6 +165,24 @@
       "writtenOn": "2020-09-03T14:23:48Z",
       "side": 1,
       "message": "Eventually we may want to make it a bit more hierarchical, i.e. group by monorail_project as something like:\n\nmessage Config {\n  map\u003cstring, Project\u003e projects \u003d 1;\n}\n\nmessage Project {\n  string monorail_project \u003d 1;\n  repeated string owner \u003d 2;  // Who \u0027owns\u0027 the rules.\n  repeated RefConfig checks \u003d 3;\n}\n\n...\n\nbut that can be refactored later.",
+      "revId": "dcb73a267341bf69fc9ae1d467893b0abe7ec0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "630b3a04_26fdb7f6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-03T18:47:42Z",
+      "side": 1,
+      "message": "Track status in bug 1124842(https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1124842).",
+      "parentUuid": "8d7c714e_7ec70323",
       "revId": "dcb73a267341bf69fc9ae1d467893b0abe7ec0e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "caf380b1_36dbabb8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-03T18:47:42Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "dfb5d938_d210e008",
+      "revId": "dcb73a267341bf69fc9ae1d467893b0abe7ec0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccf5b9d3_28b9060d",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.proto",
         "patchSetId": 2
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "91ffff3b_096e212a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-03T18:47:42Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "ccf5b9d3_28b9060d",
+      "revId": "dcb73a267341bf69fc9ae1d467893b0abe7ec0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1331f577_d8255c94",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.proto",
         "patchSetId": 2
@@ -141,6 +273,24 @@
       "revId": "dcb73a267341bf69fc9ae1d467893b0abe7ec0e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a833f08_4cd3ca6b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-03T18:47:42Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "1331f577_d8255c94",
+      "revId": "dcb73a267341bf69fc9ae1d467893b0abe7ec0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
