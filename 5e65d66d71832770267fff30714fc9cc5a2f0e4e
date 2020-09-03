@@ -193,6 +193,30 @@
     },
     {
       "key": {
+        "uuid": "17bd9b20_1ba2cb5b",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-03T01:22:57Z",
+      "side": 1,
+      "message": "Jae, I think I thought about this wrong and confused you too. So if you look at what we do for the normal updates, when we want to update the platform, we remove the verified flags for the inactive partition DLCs. Provisioning is the same as updating and we should do similar thing here and stay dependent on the verified flag which means:\n\nAfter a platform provision that actually installs the image (after the reboot) we should remove all DLC verified flags because non of them are quite correct. So the DLC provisions will have to re-install the images.\n\nIf the platform provision was skipped due to version match, then again you can assume the verification flags are correct and you can install based on those without rehashing. \n\nSo I think you only need to delete the verification flags after a successful provision (keep them if failed).\n\nDid I get it right this time? wdyt?",
+      "parentUuid": "1ae0bb13_f649bd9b",
+      "range": {
+        "startLine": 336,
+        "startChar": 5,
+        "endLine": 336,
+        "endChar": 18
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6632521f_76cb170d",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 6
