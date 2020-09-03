@@ -28,6 +28,7 @@
   * [cloudkms:examples/usage](#recipes-cloudkms_examples_usage)
   * [depot_tools_builder](#recipes-depot_tools_builder) &mdash; Recipe to build windows depot_tools bootstrap zipfile.
   * [docker_image_builder](#recipes-docker_image_builder)
+  * [fake_flutter](#recipes-fake_flutter)
   * [gae_tarball_uploader](#recipes-gae_tarball_uploader)
   * [gerrit_hello_world](#recipes-gerrit_hello_world) &mdash; Pushes a trivial CL to Gerrit to verify git authentication works on LUCI.
   * [git_cache_updater](#recipes-git_cache_updater) &mdash; Updates the Git Cache zip files.
@@ -858,6 +859,19 @@ Recipe to build windows depot_tools bootstrap zipfile.
 [DEPS](/recipes/recipes/docker_image_builder.py#8): [build/docker][build/recipe_modules/docker], [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/runtime][recipe_engine/recipe_modules/runtime], [recipe\_engine/service\_account][recipe_engine/recipe_modules/service_account], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/time][recipe_engine/recipe_modules/time]
 
 &mdash; **def [RunSteps](/recipes/recipes/docker_image_builder.py#37)(api, arch_type):**
+### *recipes* / [fake\_flutter](/recipes/recipes/fake_flutter.py)
+
+[DEPS](/recipes/recipes/fake_flutter.py#8): [recipe\_engine/buildbucket][recipe_engine/recipe_modules/buildbucket], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/futures][recipe_engine/recipe_modules/futures], [recipe\_engine/isolated][recipe_engine/recipe_modules/isolated], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/swarming][recipe_engine/recipe_modules/swarming], [recipe\_engine/url][recipe_engine/recipe_modules/url]
+
+&mdash; **def [RunSteps](/recipes/recipes/fake_flutter.py#22)(api, inputs):**
+
+&mdash; **def [checkoutRepo](/recipes/recipes/fake_flutter.py#66)(api, config):**
+
+&mdash; **def [doBuild](/recipes/recipes/fake_flutter.py#89)(api, checkout_location, config):**
+
+&mdash; **def [readConfig](/recipes/recipes/fake_flutter.py#42)(api, place):**
+
+&mdash; **def [runTest](/recipes/recipes/fake_flutter.py#119)(api, test):**
 ### *recipes* / [gae\_tarball\_uploader](/recipes/recipes/gae_tarball_uploader.py)
 
 [DEPS](/recipes/recipes/gae_tarball_uploader.py#10): [cloudbuildhelper](#recipe_modules-cloudbuildhelper), [infra\_checkout](#recipe_modules-infra_checkout), [recipe\_engine/buildbucket][recipe_engine/recipe_modules/buildbucket], [recipe\_engine/commit\_position][recipe_engine/recipe_modules/commit_position], [recipe\_engine/futures][recipe_engine/recipe_modules/futures], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/time][recipe_engine/recipe_modules/time]
@@ -1166,6 +1180,7 @@ Runs a step which adds a link to the current CL if there is one.
 [recipe_engine/recipe_modules/context]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f3cd3581d21f3d3e719096839f3c0186c001d6be/README.recipes.md#recipe_modules-context
 [recipe_engine/recipe_modules/file]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f3cd3581d21f3d3e719096839f3c0186c001d6be/README.recipes.md#recipe_modules-file
 [recipe_engine/recipe_modules/futures]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f3cd3581d21f3d3e719096839f3c0186c001d6be/README.recipes.md#recipe_modules-futures
+[recipe_engine/recipe_modules/isolated]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f3cd3581d21f3d3e719096839f3c0186c001d6be/README.recipes.md#recipe_modules-isolated
 [recipe_engine/recipe_modules/json]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f3cd3581d21f3d3e719096839f3c0186c001d6be/README.recipes.md#recipe_modules-json
 [recipe_engine/recipe_modules/path]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f3cd3581d21f3d3e719096839f3c0186c001d6be/README.recipes.md#recipe_modules-path
 [recipe_engine/recipe_modules/platform]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f3cd3581d21f3d3e719096839f3c0186c001d6be/README.recipes.md#recipe_modules-platform
@@ -1178,6 +1193,7 @@ Runs a step which adds a link to the current CL if there is one.
 [recipe_engine/recipe_modules/scheduler]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f3cd3581d21f3d3e719096839f3c0186c001d6be/README.recipes.md#recipe_modules-scheduler
 [recipe_engine/recipe_modules/service_account]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f3cd3581d21f3d3e719096839f3c0186c001d6be/README.recipes.md#recipe_modules-service_account
 [recipe_engine/recipe_modules/step]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f3cd3581d21f3d3e719096839f3c0186c001d6be/README.recipes.md#recipe_modules-step
+[recipe_engine/recipe_modules/swarming]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f3cd3581d21f3d3e719096839f3c0186c001d6be/README.recipes.md#recipe_modules-swarming
 [recipe_engine/recipe_modules/time]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f3cd3581d21f3d3e719096839f3c0186c001d6be/README.recipes.md#recipe_modules-time
 [recipe_engine/recipe_modules/url]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f3cd3581d21f3d3e719096839f3c0186c001d6be/README.recipes.md#recipe_modules-url
 [recipe_engine/recipe_modules/uuid]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f3cd3581d21f3d3e719096839f3c0186c001d6be/README.recipes.md#recipe_modules-uuid
