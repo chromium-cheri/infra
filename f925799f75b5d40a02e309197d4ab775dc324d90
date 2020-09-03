@@ -276,6 +276,24 @@
       "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a8b3dff_97d73863",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-03T18:59:06Z",
+      "side": 1,
+      "message": "So a few things that I think is missing looking at the autoupdater.py:\n\n1) PROVISION_FAILED: this seems to be used for device repair. I\u0027m not sure if the current architecture for F20 needs this or not (probably repair can be triggered if provision fails), but that would be something maybe Alen can comment.\n\n2) Reverting boot partition\nhttps://source.corp.google.com/chromeos_public/src/third_party/autotest/files/server/cros/autoupdater.py;l\u003d305?q\u003dautoupdater.py\u0026ss\u003dpiper%2FGoogle%2Fchromeos_public\n\nSo if the update fails after the postinst, you have to revert the boot partition if the priority of the inactive partition is higher. Otherwise if the device gets rebooted again it tries to jump into the inactive partition. Same for removing any pending stateful update (reset_stateful_update).\n\n3) Removing extra large files:\nhttps://source.corp.google.com/chromeos_public/src/third_party/autotest/files/server/cros/autoupdater.py;l\u003d287?q\u003dautoupdater.py\u0026ss\u003dpiper%2FGoogle%2Fchromeos_public\n\nBasically I added this line in there because one of the boards that had only 16 GB disk but 4GB rootfs, was failing because of lack of space in the stateful partition. I\u0027m not sure if the test lab has any plan to address this by repair or not. Basically allow the provision to fail and let the following repair to do the job. But we could also make it happen by checking the remaining size on the stateful partition and guestimating whether there is enough space for the new stateful partition and if not delete some of those files. This is not (yet) a problem for other boards, but for that specific board it was becoming an issue. I\u0027m pretty sure if you deploy this on that board, it will fail once in a while. you can leave it as is for now if you don\u0027t want to address it.\n\n4) crossystem clear_tpm_owner_request\u003d1 that you mentioned.\n\n5) _LAB_MACHINE_FILE: https://source.corp.google.com/search?q\u003dpackage:%5Echromeos_(public%7Cinternal)$%20%22%2Fmnt%2Fstateful_partition%2F.labmachine%22\u0026sq\u003d\n\nAlen should comment whether this is something lab uses.\n\n\nThat\u0027s all I could find :)",
+      "parentUuid": "e9517069_5c10af1b",
+      "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
