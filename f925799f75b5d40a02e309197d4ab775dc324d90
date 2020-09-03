@@ -88,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "323cbc05_7e79e340",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-03T21:38:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9384f74b_b3f99c2e",
+      "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9855d40_f4dab549",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 24
@@ -415,6 +433,24 @@
       "side": 1,
       "message": "1) The error codes should be enough to determine a repair or not as was initially chosen.\nAs long as it\u0027s not a timeout/invalid request, a repair should happen.\n\n5) ( Will do )",
       "parentUuid": "59a69a7b_a606f545",
+      "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a69c3304_6a145d87",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-03T21:38:53Z",
+      "side": 1,
+      "message": "1) for @ayatane\n\n2) done\n3) ack\n4) ack\n5) done",
+      "parentUuid": "5725122f_c48e929d",
       "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
