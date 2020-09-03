@@ -11,6 +11,7 @@ import logging
 
 from chromeperf.engine import combinators
 from chromeperf.engine import predicates
+from chromeperf.engine.pb import task_pb2
 from chromeperf.pinpoint.actions import builds
 from chromeperf.pinpoint.actions import updates
 from chromeperf.pinpoint.models import change as change_module
@@ -31,8 +32,7 @@ class InitiateEvaluator(object):
 
   @updates.log_transition_failures
   def __call__(self, task, _, change):
-    # TODO(abennetts): Port this part to use Pinpoint Task protobufs.
-    if task.status == 'ongoing':
+    if task.status == task_pb2.Task.TaskStatus.ONGOING:
       logging.warning(
           'Ignoring an initiate event on an ongoing task; task = %s', task.id)
       return None
@@ -43,20 +43,17 @@ class InitiateEvaluator(object):
     #       result for this task.
     #     - If not found, schedule a build for this revision, update the task
     #       payload with the build details, wait for updates.
+    payload = find_isolate_pb2.FindIsolatePayload()
+    if not task.payload.Unpack(payload):
+      logging.error('Payload type mismatch for task = %s', task.id)
+      return None   # TODO: is the correct way to signal fatal error in task?
+
     try:
-      change = change_module.Change(
-          commits=[
-              commit_module.Commit(c['repository'], c['git_hash'])
-              for c in task.payload.get('change', {}).get('commits', [])
-          ],
-          patch=task.payload.get('patch'))
+      change = commit_module.Change.FromProto(payload.change)
       logging.debug('Looking up isolate for change = %s', change)
-      isolate_server, isolate_hash = isolate.Get(
-          task.payload.get('builder'), change, task.payload.get('target'))
-      task.payload.update({
-          'isolate_server': isolate_server,
-          'isolate_hash': isolate_hash,
-      })
+      payload.isolate_server, payload.isolate_hash = isolate.Get(
+          payload.builder, change, payload.target)
+      task.payload.Pack(payload)
 
       # At this point we've found an isolate from a previous build, so we mark
       # the task 'completed' and allow tasks that depend on the isolate to see

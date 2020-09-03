@@ -152,7 +152,7 @@ class ScheduleBuildBucketBuild(object):
     return 'Build Action(job = %s, task = %s)' % (self.job.job_id, self.task.id)
 
 
-class UpdateBuildStatus(
+class UpdateBuildStatusAction(
     collections.namedtuple('UpdateBuildStatusAction',
                            ('job', 'task', 'change', 'event'))):
   __slots__ = ()

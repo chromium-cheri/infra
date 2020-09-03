@@ -10,6 +10,7 @@ import datetime
 import re
 import urllib
 
+from chromeperf.engine.pb import change_pb2
 from chromeperf.pinpoint import errors
 from chromeperf.pinpoint.models import commit
 from chromeperf.services import gerrit_service
@@ -28,6 +29,20 @@ class GerritPatch(
 
   def __str__(self):
     return self.revision[:7]
+
+  @classmethod
+  def FromProto(cls, proto: change_pb2.GerritPatch):
+    return cls(
+        server=proto.server,
+        change=proto.change,
+        revision=proto.revision)
+
+  def ToProto(self) -> change_pb2.GerritPatch:
+    return change_pb2.GerritPatch(
+        server=self.server,
+        change=self.change,
+        revision=self.revision
+    )
 
   @property
   def id_string(self):
@@ -204,6 +219,17 @@ class Change(collections.namedtuple('Change', ('commits', 'patch'))):
   """
 
   __slots__ = ()
+
+  @classmethod
+  def FromProto(cls, proto: change_pb2.Change):
+    return cls(
+        commits=[Commit.FromProto(commit) for commit in proto.commits],
+        patch=GerritPatch.FromProto(proto.patch))
+
+  def ToProto(self) -> change_pb2.Change:
+    return change_pb2.Change(
+        commits=[commit.ToProto() for commit in self.commits],
+        patch=self.patch.ToProto())
 
   def __str__(self):
     """Returns an informal short string representation of this Change."""

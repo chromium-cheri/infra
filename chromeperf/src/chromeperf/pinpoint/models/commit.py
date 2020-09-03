@@ -7,6 +7,8 @@
 
 import collections
 
+from chromeperf.engine.pb import change_pb2
+
 
 class Dep(collections.namedtuple('Dep', ('repository_url', 'git_hash'))):
   __slots__ = ()
@@ -16,6 +18,18 @@ class Commit(collections.namedtuple('Commit', ('repository', 'git_hash'))):
   """A git repository pinned to a particular commit."""
 
   __slots__ = ()
+
+  @classmethod
+  def FromProto(cls, proto: change_pb2.Commit):
+    return cls(
+        repository=proto.repository,
+        git_hash=proto.git_hash)
+
+  def ToProto(self) -> change_pb2.Commit:
+    return change_pb2.Commit(
+        repository=self.repository,
+        git_hash=self.git_hash)
+
 
   def __str__(self):
     """Returns an informal short string representation of this Commit."""
