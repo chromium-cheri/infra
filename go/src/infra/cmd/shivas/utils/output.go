@@ -152,19 +152,28 @@ func DoList(ctx context.Context, ic ufsAPI.FleetClient, listFunc listAll, pageSi
 // ConcurrentGet runs multiple goroutines making Get calls to UFS
 func ConcurrentGet(ctx context.Context, ic ufsAPI.FleetClient, names []string, getSingle getSingleFunc) []proto.Message {
 	var res []proto.Message
+	queue := make(chan proto.Message, 1)
 	var wg sync.WaitGroup
 	wg.Add(len(names))
 	for i := 0; i < len(names); i++ {
 		go func(i int) {
-			defer wg.Done()
 			m, err := getSingle(ctx, ic, names[i])
 			if err != nil {
 				fmt.Println(err.Error() + " => " + names[i])
+				wg.Done()
 			} else {
-				res = append(res, m)
+				queue <- m
 			}
 		}(i)
 	}
+
+	go func() {
+		for pm := range queue {
+			res = append(res, pm)
+			wg.Done()
+		}
+	}()
+
 	wg.Wait()
 	return res
 }
