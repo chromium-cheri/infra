@@ -615,6 +615,29 @@
       "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ad8b84c_8cab86bf",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-03T00:18:19Z",
+      "side": 1,
+      "message": "Also do we really have to call the install? I really want us not to be reliant on dlcservice_util at all because it would be hard to do any format changes and we will be on the verge of bugs in it contaminating the entire infra. Once we put the images there, if any test wants to install it, they have to call install anyway. So I don\u0027t really see the point of this.",
+      "range": {
+        "startLine": 413,
+        "startChar": 35,
+        "endLine": 413,
+        "endChar": 56
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
