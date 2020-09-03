@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d8ca8d8_72305143",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-09-03T17:26:59Z",
+      "side": 1,
+      "message": "PTAL, I finally found time to debug the CL we had to roll back ~2 weeks ago. This was able to be fixed without having to change the logic much - more details in the comments. There was a bug I made when moving lines around because I didn\u0027t realize a particular function edited form data in place. \n\nDemo here: https://34497-7e8ef59-tainted-zhangtiff-required-dot-monorail-dev.appspot.com/p/chromium/issues/entry",
+      "revId": "647471b740e996fa3bb4c4a23d6992ea4669e1bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10477295_fa2995c4",
+        "filename": "appengine/monorail/tracker/issueentry.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-09-03T17:26:59Z",
+      "side": 1,
+      "message": "This was the bug - in my past CL:\n\nlabels \u003d _DiscardUnusedTemplateLabelPrefixes(parsed.labels)\n\ncame before this line, \"labels\" didn\u0027t include the custom enum field values. In addition, because field_helpers.ShiftEnumFieldsIntoLabels removes enum values from custom fields, our fallback to check custom field values for enum values as well didn\u0027t work either, because from the perspective of ValidateCustomFields, the enum field values were removed but never added to the list of labels.",
+      "revId": "647471b740e996fa3bb4c4a23d6992ea4669e1bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
