@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "fe13fe55_8e485483",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-03T21:36:01Z",
+      "side": 1,
+      "message": "Ok that is redundant with gerrit_host. The idea is that the URL can then be constructed, reducing duplication of info.",
+      "parentUuid": "71ccbbc4_45762ab8",
+      "revId": "e34279226f0fadc20e6736a26256db4c3629d46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0de45de7_7db92dba",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/gen.go",
         "patchSetId": 3
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I\u0027m wondering whether I\u0027ll put more protos under this package? like a `rule.proto` which gives definitions of rules.",
       "parentUuid": "0de45de7_7db92dba",
+      "revId": "e34279226f0fadc20e6736a26256db4c3629d46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47d37846_9e79eff7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-03T21:36:01Z",
+      "side": 1,
+      "message": "It\u0027s still going to be \"configuration\"",
+      "parentUuid": "14cbf66e_afb20554",
       "revId": "e34279226f0fadc20e6736a26256db4c3629d46f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
