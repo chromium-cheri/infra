@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91505d5b_03310d70",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-03T21:23:28Z",
+      "side": 1,
+      "message": "delete",
+      "revId": "fdb8b33372d076883e4b751e9808ee076aaef32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd470136_750c796a",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-03T21:23:28Z",
+      "side": 1,
+      "message": "cutoff :\u003d time.Now().Add(-24*time.Hour)\n\nif op.creationTime.Before(cutoff)",
+      "revId": "fdb8b33372d076883e4b751e9808ee076aaef32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
