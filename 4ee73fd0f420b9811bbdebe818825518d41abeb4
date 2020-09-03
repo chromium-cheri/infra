@@ -16,6 +16,23 @@
       "revId": "4ee73fd0f420b9811bbdebe818825518d41abeb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f15df8d7_a9af1e16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-03T03:08:28Z",
+      "side": 1,
+      "message": "Pathset 13 deployed at https://34817-92afabc-kweng-cloud-tasks-testing-1-dot-monorail-dev.appspot.com on 9/2/2020 6:25PM PDT, with all google-cloud-tasks sub dependencies installed in lib.\n\nTests:\n* [YES] can load detail page\n* [YES] can load list page, this tests v0 prpc API\n* [YES] can comment\n* [YES] comment triggers notifications, check emails: https://groups.google.com/a/google.com/g/monorail-staging-emails\n  * Verified can send notification as expected.\n  * However there is a one time error after startup, [log](https://pantheon.corp.google.com/logs/viewer?src\u003dac\u0026project\u003dmonorail-dev\u0026minLogLevel\u003d0\u0026expandAll\u003dfalse\u0026timestamp\u003d2020-09-03T01%3A39%3A18.994000000Z\u0026customFacets\u0026limitCustomFacetWidth\u003dtrue\u0026advancedFilter\u003dresource.type%3D%22gae_app%22%0Aresource.labels.zone%3D%22us16%22%0Aresource.labels.project_id%3D%22monorail-dev%22%0Aresource.labels.module_id%3D%22latency-insensitive%22%0Aresource.labels.version_id%3D%2234734-3b0c8f8-kweng-cloud-tasks-testing-1%22%0Atimestamp%3D%222020-09-03T01%3A27%3A57.142579000Z%22%0AinsertId%3D%225f50469d0006bca3f04f4a2e%22\u0026dateRangeStart\u003d2020-09-03T01%3A24%3A31.731Z\u0026interval\u003dCUSTOM\u0026scrollTimestamp\u003d2020-09-03T01%3A27%3A57.142579000Z\u0026dateRangeEnd\u003d2020-09-03T01%3A39%3A31.731Z)\n    * This *could* be due to stale job retrying? To verify\n* [YES] can search\n* [YES] can run cron.yaml, [log](https://pantheon.corp.google.com/logs/viewer?project\u003dmonorail-dev\u0026src\u003dac\u0026resource\u003dgae_app%2Fmodule_id%2Fdefault%2Fversion_id%2F34817-92afabc-kweng-cloud-tasks-testing-1\u0026minLogLevel\u003d0\u0026expandAll\u003dfalse\u0026timestamp\u003d2020-09-03T02%3A57%3A26.350000000Z\u0026customFacets\u0026limitCustomFacetWidth\u003dtrue\u0026interval\u003dPT1H\u0026logName\u003dprojects%2Fmonorail-dev%2Flogs%2Fappengine.googleapis.com%252Frequest_log\u0026scrollTimestamp\u003d2020-09-03T03%3A07%3A00.206372000Z\u0026advancedFilter\u003dresource.type%3D%22gae_app%22%0Aresource.labels.zone%3D%22us16%22%0Aresource.labels.version_id%3D%22monorail-dev-latency-insensitive-v072%22%0Aresource.labels.module_id%3D%22latency-insensitive%22%0Aresource.labels.project_id%3D%22monorail-dev%22%0Atimestamp%3D%222020-09-03T03%3A00%3A00.019637000Z%22%0AinsertId%3D%225f505c3000060e3df98784d5%22\u0026dateRangeStart\u003d2020-09-03T02%3A07%3A41.369Z\u0026dateRangeEnd\u003d2020-09-03T03%3A07%3A41.369Z)\n* can comment from appscript, this tests Endpoints API\n* [YES] can get issue from v3, this tests google-auth dependency\n* [YES] can modify issue from v3, this tests google-auth dependency, [log](https://pantheon.corp.google.com/logs/viewer?project\u003dmonorail-dev\u0026src\u003dac\u0026resource\u003dgae_app%2Fmodule_id%2Fdefault%2Fversion_id%2F34817-92afabc-kweng-cloud-tasks-testing-1\u0026minLogLevel\u003d0\u0026expandAll\u003dfalse\u0026timestamp\u003d2020-09-03T02%3A57%3A26.350000000Z\u0026customFacets\u0026limitCustomFacetWidth\u003dtrue\u0026interval\u003dPT1H\u0026logName\u003dprojects%2Fmonorail-dev%2Flogs%2Fappengine.googleapis.com%252Frequest_log\u0026scrollTimestamp\u003d2020-09-03T02%3A52%3A55.045798000Z\u0026advancedFilter\u003dresource.type%3D%22gae_app%22%0Aresource.labels.version_id%3D%2234817-92afabc-kweng-cloud-tasks-testing-1%22%0Aresource.labels.zone%3D%22us16%22%0Aresource.labels.module_id%3D%22default%22%0Aresource.labels.project_id%3D%22monorail-dev%22%0Atimestamp%3D%222020-09-03T02%3A52%3A55.045798000Z%22%0AinsertId%3D%225f505a87000c96071f313ede%22\u0026dateRangeStart\u003d2020-09-03T01%3A57%3A43.836Z\u0026dateRangeEnd\u003d2020-09-03T02%3A57%3A43.836Z)\n* [YES] no unexpected errors in default\n* [YES] no unexpected errors in api\n* [YES] no unexpected errors in latency-insensitive\n* [YES] no unexpected errors in besearch\n",
+      "revId": "4ee73fd0f420b9811bbdebe818825518d41abeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
