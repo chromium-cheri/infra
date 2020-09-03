@@ -1303,6 +1303,8 @@ class ServeCodeCoverageData(BaseHandler):
           'visible': entity.visible,
       })
 
+    user_email = users.GetUserEmail()
+    show_invisible_report = user_email and user_email.endswith('@google.com')
     return {
         'data': {
             'luci_project':
@@ -1331,6 +1333,8 @@ class ServeCodeCoverageData(BaseHandler):
                                     None, platform),
             'banner':
                 _GetBanner(project),
+            'show_invisible_report':
+                show_invisible_report,
             'next_cursor':
                 next_cursor,
             'prev_cursor':
