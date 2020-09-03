@@ -45,6 +45,54 @@
       "revId": "db3e98508c79c3407e7f3022750576d593af7227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0aa24d6_5d91b74e",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-09-03T18:37:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62cbe02f_dde6dae9",
+      "range": {
+        "startLine": 100,
+        "startChar": 24,
+        "endLine": 100,
+        "endChar": 32
+      },
+      "revId": "db3e98508c79c3407e7f3022750576d593af7227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63dc2d47_2dc734c0",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-09-03T18:37:28Z",
+      "side": 1,
+      "message": "Ya, I had no clue. I just knew that they were sometimes, due to a panic in BatchUpdateAssets and added the check. That is no longer the case and this is corrected.",
+      "parentUuid": "69a572f5_304e774a",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 13
+      },
+      "revId": "db3e98508c79c3407e7f3022750576d593af7227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
