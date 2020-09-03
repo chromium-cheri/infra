@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62cbe02f_dde6dae9",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-03T07:06:35Z",
+      "side": 1,
+      "message": "same question here",
+      "range": {
+        "startLine": 100,
+        "startChar": 24,
+        "endLine": 100,
+        "endChar": 32
+      },
+      "revId": "db3e98508c79c3407e7f3022750576d593af7227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69a572f5_304e774a",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-03T07:06:35Z",
+      "side": 1,
+      "message": "how could it be nil?",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 13
+      },
+      "revId": "db3e98508c79c3407e7f3022750576d593af7227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
