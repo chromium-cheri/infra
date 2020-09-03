@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9ffe595_0d188498",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-03T03:05:44Z",
+      "side": 1,
+      "message": "Awaiting https://chromium-review.googlesource.com/c/infra/infra/+/2391797 so trybots don\u0027t fail",
+      "revId": "4ee73fd0f420b9811bbdebe818825518d41abeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
