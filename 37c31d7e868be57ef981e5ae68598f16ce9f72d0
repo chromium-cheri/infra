@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1652c84_837dc523",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-09-03T17:21:57Z",
+      "side": 1,
+      "message": "Deployed to https://34827-f21c68d-andrew-use-new-email-visibility-dot-monorail-dev.appspot.com\n\nPerformance is similar to if not slightly better than default dev. Initial load, for both, takes \u003e10s. Subsequent loads take \u003c5s. This will vary from account to account depending on the groups said account is a member of.\n\nGiven our recent deployment statistics and short week next week, I think it might be prudent to deploy this the week of September 14th assuming y\u0027all agree.",
+      "revId": "37c31d7e868be57ef981e5ae68598f16ce9f72d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
