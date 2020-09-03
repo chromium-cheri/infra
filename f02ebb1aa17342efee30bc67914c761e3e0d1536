@@ -22,6 +22,30 @@
       "revId": "f02ebb1aa17342efee30bc67914c761e3e0d1536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d0127a4_175e1a75",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-03T21:20:31Z",
+      "side": 1,
+      "message": "Discussed on offline chat. \u0027.\u0027 inside [] brackets means actual \u0027.\u0027 character and not any character.",
+      "parentUuid": "a74c02ee_9b1d23c9",
+      "range": {
+        "startLine": 61,
+        "startChar": 52,
+        "endLine": 61,
+        "endChar": 53
+      },
+      "revId": "f02ebb1aa17342efee30bc67914c761e3e0d1536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
