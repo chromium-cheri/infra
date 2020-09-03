@@ -313,6 +313,30 @@
     },
     {
       "key": {
+        "uuid": "558b2274_b2092c8b",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-03T17:14:08Z",
+      "side": 1,
+      "message": "Having dlcservice verify the DLC isn\u0027t much different from hasing ourselves.\nIf we don\u0027t want to depend on dlcservice_util + dlcservice, we can hash it.\n\nThen we simply depend on the fact that dlcservice will do the right thing when the correct image is place into the dlc cache, all options work great in my opinion.\n\nI\u0027ll go with simply placing the image into the cache with hash verification against the rootfs manifest.\n\n1) If OS provision is going to happen, clear all verified marks for the inactive partition for DLCs.\n2) If DLC is verified, skip over it.\n3) Fetch + verify the hash of the DLC against rootfs manifest.\nDone!",
+      "parentUuid": "d2340134_5b411060",
+      "range": {
+        "startLine": 336,
+        "startChar": 5,
+        "endLine": 336,
+        "endChar": 18
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6632521f_76cb170d",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 6
