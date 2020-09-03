@@ -217,6 +217,30 @@
     },
     {
       "key": {
+        "uuid": "34c23c11_3f0656ba",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-03T04:29:54Z",
+      "side": 1,
+      "message": "Haha I believe so, this is very similar to how it\u0027s done right now actually.\n\nI think if we want to keep behavior more inline with how things with AU:\n - The verified DLC persists should be remove for the inactive partitions *before* applying the OS update as is the case with AU updates right now.\n\nNow the followup, for DLCs that get provisioned, how should we go about marking it verified?\n Option 1) use dlcservice_util to install as is done right now\n Option 2) do hash against rootfs manifest and place the verified file\n\nI think option 1 is cleaner, even with it\u0027s dependency on dlcservice_util.",
+      "parentUuid": "17bd9b20_1ba2cb5b",
+      "range": {
+        "startLine": 336,
+        "startChar": 5,
+        "endLine": 336,
+        "endChar": 18
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6632521f_76cb170d",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 6
@@ -734,6 +758,30 @@
       "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "509e4aa3_3e14b857",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-03T04:29:54Z",
+      "side": 1,
+      "message": "Based on other comment: The install should be called with dependency on the verified marks for option 1.\nClosing this one for now and will make changes according based on that comment discussion.",
+      "parentUuid": "2e773457_cfe70937",
+      "range": {
+        "startLine": 413,
+        "startChar": 35,
+        "endLine": 413,
+        "endChar": 56
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
