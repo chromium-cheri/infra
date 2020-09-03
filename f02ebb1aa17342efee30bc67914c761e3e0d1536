@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a74c02ee_9b1d23c9",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2020-09-03T19:48:42Z",
+      "side": 1,
+      "message": "Assuming in go based on the other regexes that this is a literal \u0027.\u0027 and not any character?",
+      "range": {
+        "startLine": 61,
+        "startChar": 52,
+        "endLine": 61,
+        "endChar": 53
+      },
+      "revId": "f02ebb1aa17342efee30bc67914c761e3e0d1536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
