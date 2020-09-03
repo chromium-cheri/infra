@@ -289,6 +289,30 @@
     },
     {
       "key": {
+        "uuid": "d2340134_5b411060",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-03T16:36:33Z",
+      "side": 1,
+      "message": "I think the dependency to dlcservice and the overhead it adds, doesn\u0027t justify this. If you really want to do this, why not hash it while you\u0027re downloading it and compare the hash with the manifest one?",
+      "parentUuid": "c54a3d73_dd54689c",
+      "range": {
+        "startLine": 336,
+        "startChar": 5,
+        "endLine": 336,
+        "endChar": 18
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6632521f_76cb170d",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 6
