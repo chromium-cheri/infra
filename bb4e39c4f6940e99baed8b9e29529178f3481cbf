@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34a8d9f7_69db99d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-09-03T00:02:45Z",
+      "side": 1,
+      "message": "Hi Michael\n\nThis CL fixes an issue caused by a previous CL. The previous CL adds extra \u0027}\u0027 to unchanged skew tests configurations. This CL removes that addition.\n\nPTAL\nRegards\nRakib Hasan",
+      "revId": "bb4e39c4f6940e99baed8b9e29529178f3481cbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
