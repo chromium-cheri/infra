@@ -240,6 +240,24 @@
       "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a589a35_811c1361",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-03T18:18:42Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure the logic works very well and you have tested it well. I\u0027m more worried about the corner cases that will bite us in the future if we don\u0027t catch them now ;)\nI\u0027ll try to comment here by early this afternoon.",
+      "parentUuid": "dfd9f9bb_893e97f6",
+      "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
