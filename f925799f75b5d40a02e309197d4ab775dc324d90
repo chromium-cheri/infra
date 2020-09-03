@@ -53,6 +53,40 @@
     },
     {
       "key": {
+        "uuid": "637e56fb_139b0081",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-03T20:06:09Z",
+      "side": 1,
+      "message": "We should have a separate error for this, since it does not mean the DUT is unreachable (DUT is unreachable means DUT is broken and needs repair).  There\u0027s actually two possibilities here, so you should check what type of error happened.  Either there\u0027s a lower infra error, or the DUT name passed in doesn\u0027t exist which would be an INVALID_REQUEST.",
+      "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9855d40_f4dab549",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-03T20:06:09Z",
+      "side": 1,
+      "message": "Why is this provisioning failed?  Provision hasn\u0027t started yet at this point.",
+      "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac57dd47_861becbd",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 24
@@ -309,6 +343,24 @@
       "side": 1,
       "message": "1) Comment from Allen in regards to repair. I think it\u0027s outside the scope of this CL.\n( @ayatane )\n\n2) SG, I\u0027ll implement the reverts when postinst fails!\n - Run current rootdev\u0027s postinst\n - Remove the pending dev/var new\u0027s + update available trigger file on reboot.\n( Will Do )\n\n3) SG, can address during the rollout, not in this CL.\n( Ack )\n\n4) It\u0027s actually already done~\n( Ack )\n\n5) @ayatane for if we need this.\n( @ayatane )\n\n---\n\nI\u0027ll go ahead and add in the missing step 2\nAwesome, thanks~",
       "parentUuid": "6a8b3dff_97d73863",
+      "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59a69a7b_a606f545",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-03T20:06:09Z",
+      "side": 1,
+      "message": "1) We still need a way to signal that the DUT needs repair.  I believe the PROVISION_FAILED file was one of the easiest/reliable ways to ensure that AU based provisioning actually succeeded.  We don\u0027t need it as long as we have another way to reliably tell whether provisioning failed.\n\nWe do still need some plumbing so that we can pass the \"needs repair\" through to the TLS client.  I suggest amending the API proposal to include a keyval in the error Status needs_repair/dut_usable: true/false to make it easy for clients.\n\n5) I have no idea, that predates me.  It\u0027s probably safer to keep it, since I found a reference to it here https://source.corp.google.com/chromeos_public/src/platform2/init/clobber_state.cc;l\u003d845?q\u003d%22.labmachine%22",
+      "parentUuid": "e63090d4_6ce8ff7e",
       "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
