@@ -1,0 +1,5 @@
+dispatch:
+  - url: "*/manual-repair/*"
+    service: manual-repair
+  - url: "*/*"
+    service: default

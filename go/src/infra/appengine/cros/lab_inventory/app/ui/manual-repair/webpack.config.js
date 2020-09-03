@@ -3,11 +3,12 @@
 // found in the LICENSE file.
 
 const path = require('path');
-const webpack = require('webpack');
+const { merge } = require('webpack-merge');
+const { CleanWebpackPlugin } = require('clean-webpack-plugin');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
 
-module.exports = {
+const commonConfig = {
   entry: './src/main.ts',
-  devtool: 'inline-source-map',
   module: {
     rules: [
       {
@@ -32,18 +33,46 @@ module.exports = {
       },
     ],
   },
+  plugins: [
+    new CleanWebpackPlugin(),
+    new HtmlWebpackPlugin({
+      title: 'Manual Repair Records',
+      template: 'index.html',
+    })
+  ],
   resolve: {
     extensions: ['.tsx', '.ts', '.js'],
   },
-  plugins: [
-    new webpack.EnvironmentPlugin({
-      // use 'development' unless process.env.NODE_ENV is defined
-      NODE_ENV: 'development',
-      DEBUG: true
-    }),
-  ],
   output: {
     filename: 'bundle.js',
     path: path.resolve(__dirname, 'dist'),
   },
 };
+
+const devConfig = {
+  mode: 'development',
+  devtool: 'inline-source-map',
+};
+
+const stageConfig = {
+  mode: 'development',
+  devtool: 'source-map',
+};
+
+const prodConfig = {
+  mode: 'production',
+  devtool: 'source-map',
+};
+
+module.exports = env => {
+  switch (env) {
+    case 'development':
+      return merge(commonConfig, devConfig);
+    case 'staging':
+      return merge(commonConfig, stageConfig);
+    case 'production':
+      return merge(commonConfig, prodConfig);
+    default:
+      throw new Error('No matching configuration was found!');
+  }
+}
