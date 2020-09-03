@@ -204,6 +204,24 @@
       "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9be0046_4f4188df",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-03T18:05:56Z",
+      "side": 1,
+      "message": "Sorry, haven\u0027t got time to look at this. You have to give me some time. Really busy these days. Without these changes the logic is wrong. So yeah, there is a blocker on CQing this. There is no point CQ\u0027ing something that doesn\u0027t work.",
+      "parentUuid": "c71211f0_4b7dffc3",
+      "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
