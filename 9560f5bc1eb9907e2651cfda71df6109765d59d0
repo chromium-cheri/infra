@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19dfd54d_f12179a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-03T06:58:31Z",
+      "side": 1,
+      "message": "LGTM except that separating the move of get.go to another CL",
+      "revId": "9560f5bc1eb9907e2651cfda71df6109765d59d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdec8fe1_4b7fc46b",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/operations/get.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-03T06:58:31Z",
+      "side": 1,
+      "message": "can we do this in a separate CL? it\u0027s not related to the commit message.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 18
+      },
+      "revId": "9560f5bc1eb9907e2651cfda71df6109765d59d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
