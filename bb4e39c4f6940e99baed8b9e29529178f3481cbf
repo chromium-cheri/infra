@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7ec98db6_21e26c5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2020-09-03T03:05:56Z",
+      "side": 1,
+      "message": "Nit: This is a brace (or \"curly bracket\"), not a parenthesis.",
+      "range": {
+        "startLine": 10,
+        "startChar": 41,
+        "endLine": 10,
+        "endChar": 44
+      },
+      "revId": "bb4e39c4f6940e99baed8b9e29529178f3481cbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34a8d9f7_69db99d8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
