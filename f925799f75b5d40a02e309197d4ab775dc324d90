@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "aa9d6d46_546be4aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-03T00:01:28Z",
+      "side": 1,
+      "message": "Sorry, CR-1 for now. There are a few issues that need to be addressed first.",
+      "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac57dd47_861becbd",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 24
@@ -70,6 +87,24 @@
       "writtenOn": "2020-09-02T23:56:58Z",
       "side": 1,
       "message": "How do you know at this point the device is actually updated to the version you wanted? Here you either have to check the partitions to see if you are on the correct partition. Or check the builder path to see if you\u0027re on the correct one. The device could have rolled back if there was something with the image and we should definitely consider that.",
+      "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "970da15c_e1a30ce5",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-03T00:01:28Z",
+      "side": 1,
+      "message": "quick-provision couldn\u0027t do that because it was running on the device and the devices gets rebooted, but the actual code that was running quick-provision was doing it: \nhttps://source.corp.google.com/chromeos_public/src/third_party/autotest/files/server/cros/autoupdater.py;l\u003d460?q\u003dautoupdater\u0026ss\u003dpiper%2FGoogle%2Fchromeos_public\n\n\nI suggest you study the autoupdater.py too.\nAt some point after the postinstall and before the reboot if anything goes wrong, you have to revert the kernel boot priorities. Otherwise on reboot, the device is going to another partition even though it was not supposed to.",
+      "parentUuid": "9d4cd9a7_6091e22f",
       "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
