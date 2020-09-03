@@ -1,0 +1,31 @@
+// Copyright 2020 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package cr_audit_commits.proto;
+
+option go_package = "infra/appengine/cr-audit-commits/app/proto";
+
+message Config {
+    map<string, RefConfig> ref_configs = 1;
+}
+
+message RefConfig {
+    string gerrit_host = 1;
+    string gerrit_repo = 2;
+    string ref = 3;
+    string gerrit_url = 4;
+    string starting_commit = 5;
+    string monorail_project = 6;
+    string notifier_email = 7;
+
+    // Used for unpausing a ref. Oncall should modify this configuration
+    // to help resume the scanning.
+    string overwrite_last_known_commit = 8;
+
+    // TODO: AccountRules
+    // TODO: DynamicRefFunction
+}
+
