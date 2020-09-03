@@ -150,6 +150,24 @@
       "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a40a718_da9fc861",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-03T01:02:10Z",
+      "side": 1,
+      "message": "Clearing TPM + verifying builder paths after reboot.",
+      "parentUuid": "7ba97c26_b1481806",
+      "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
