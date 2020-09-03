@@ -241,6 +241,30 @@
     },
     {
       "key": {
+        "uuid": "d9b2a067_c72236cc",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-03T16:11:01Z",
+      "side": 1,
+      "message": "\u003e - The verified DLC persists shou\n\nThat would work too!\n\n\u003e Now the followup, for DLCs that get \n\nWhy do you care about going to verify it? Isn\u0027t just dumping the content form gsbucket to DUT enough? I don\u0027t think we really need to worry about the integrity of a file we just wrote. That\u0027s too much overhead. Unless there was an IO problem, if the file was written completely we can assume it is correct? That say I would like to stay away from dlcservice. We\u0027ve had this problem before when we were provisioning devices with AU, believe me, its a hell.",
+      "parentUuid": "34c23c11_3f0656ba",
+      "range": {
+        "startLine": 336,
+        "startChar": 5,
+        "endLine": 336,
+        "endChar": 18
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6632521f_76cb170d",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 6
