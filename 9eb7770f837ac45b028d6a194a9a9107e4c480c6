@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a4b1471_8861b7ee",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-03T10:24:27Z",
+      "side": 1,
+      "message": "\u003e \"recieve\" is a possible misspelling of \"receive\".\n\nPlease fix.",
+      "parentUuid": "3691bd6b_6094a8e5",
+      "range": {
+        "startLine": 179,
+        "startChar": 5,
+        "endLine": 179,
+        "endChar": 12
+      },
+      "revId": "9eb7770f837ac45b028d6a194a9a9107e4c480c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
