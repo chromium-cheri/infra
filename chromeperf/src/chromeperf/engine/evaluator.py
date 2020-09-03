@@ -8,6 +8,7 @@ import dataclasses
 import logging
 
 from chromeperf.engine import actions
+from chromeperf.engine.pb import task_pb2
 
 # Traversal states used in the graph traversal. We use these as marks for when
 # vertices are traversed, as how we would implement graph colouring in a graph
@@ -15,12 +16,42 @@ from chromeperf.engine import actions
 _NOT_EVALUATED, _CHILDREN_PENDING, _EVALUATION_DONE = (0, 1, 2)
 
 
+_TASKSTATE_STR_TO_PB_ENUM = {
+    'pending': task_pb2.Task.TaskState.PENDING,
+    'ongoing': task_pb2.Task.TaskState.ONGOING,
+    'cancelled': task_pb2.Task.TaskState.CANCELLED,
+    'completed': task_pb2.Task.TaskState.COMPLETED,
+    'failed': task_pb2.Task.TaskState.FAILED,
+    'unknown': task_pb2.Task.TaskState.UNSPECIFIED_TASKSTATE,
+}
+_TASKSTATE_PB_ENUM_TO_STR = {
+    e: s for (s, e) in _TASKSTATE_STR_TO_PB_ENUM.items()}
+
+
 @dataclasses.dataclass
 class TaskVertex:
   id: str
   vertex_type: str
-  payload: str
+  payload: str  # A serialized google.protobuf.Any.
   state: str = 'unknown'
+
+  def ToTaskProto(self):
+    task_proto = task_pb2.Task()
+    task.id = self.id
+    task.type = self.vertex_type
+    task.state = _TASKSTATE_STR_TO_PB_ENUM.get(self.state,
+        task_pb2.Task.TaskState.UNSPECIFIED_TASKSTATE)
+    task.payload.ParseFromString(self.payload)
+    return task
+
+  @classmethod
+  def FromTaskProto(cls, task_proto):
+    return cls(
+        id=task_proto.id,
+        vertex_type=task_proto.type,
+        state=_TASKSTATE_PB_ENUM_TO_STR.get(task_proto.state, 'unknown'),
+        payload=task.payload.SerializeToString())
+
 
 
 # TODO(fancl): Migrate all these namedtuple to dataclass
@@ -97,7 +128,7 @@ def evaluate_graph(event, evaluator, load_graph):
   dependencies) and call the `evaluator` function with a representation of the
   task in the graph, an `event` as input, and an accumulator argument.
 
-  `load_graph` is a callable which turns a `TaskGraph` instance, or one that
+  `load_graph` is a callable which returns a `TaskGraph` instance, or one that
   has similar properties.
 
   The `evaluator` must be a callable which accepts three arguments:
