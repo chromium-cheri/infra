@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "9384f74b_b3f99c2e",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-03T21:00:48Z",
+      "side": 1,
+      "message": "Looking at OpenDutPort, INVALID_REQUEST seems to be the safer option to take at this time.",
+      "parentUuid": "637e56fb_139b0081",
+      "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9855d40_f4dab549",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 24
@@ -81,6 +99,24 @@
       "writtenOn": "2020-09-03T20:06:09Z",
       "side": 1,
       "message": "Why is this provisioning failed?  Provision hasn\u0027t started yet at this point.",
+      "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d21ec418_aeec41ef",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-03T21:00:48Z",
+      "side": 1,
+      "message": "This is technically in the provisioning logic.\nSince builder path from /etc/lsb-release was unattainable, it\u0027s sent back as PROVISIONING_FAILED.",
+      "parentUuid": "b9855d40_f4dab549",
       "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -361,6 +397,24 @@
       "side": 1,
       "message": "1) We still need a way to signal that the DUT needs repair.  I believe the PROVISION_FAILED file was one of the easiest/reliable ways to ensure that AU based provisioning actually succeeded.  We don\u0027t need it as long as we have another way to reliably tell whether provisioning failed.\n\nWe do still need some plumbing so that we can pass the \"needs repair\" through to the TLS client.  I suggest amending the API proposal to include a keyval in the error Status needs_repair/dut_usable: true/false to make it easy for clients.\n\n5) I have no idea, that predates me.  It\u0027s probably safer to keep it, since I found a reference to it here https://source.corp.google.com/chromeos_public/src/platform2/init/clobber_state.cc;l\u003d845?q\u003d%22.labmachine%22",
       "parentUuid": "e63090d4_6ce8ff7e",
+      "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5725122f_c48e929d",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-03T21:00:48Z",
+      "side": 1,
+      "message": "1) The error codes should be enough to determine a repair or not as was initially chosen.\nAs long as it\u0027s not a timeout/invalid request, a repair should happen.\n\n5) ( Will do )",
+      "parentUuid": "59a69a7b_a606f545",
       "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
