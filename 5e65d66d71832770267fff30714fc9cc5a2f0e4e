@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "e7181f39_4540d748",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-03T00:04:11Z",
+      "side": 1,
+      "message": "SG, it seems like we can settle on a fuse of the second option and using dlcservice_list.\nGetting the best rate of zeroing unnecessary fetches from Google Storage.\n\nIt\u0027ll be:\n1) Use dlcservice_util to list the currently installed DLCs.\n - This doesn\u0027t account for the DLCs that are not yet mounted.\n If a DLC is in the list of installed, skip over it\n2) Check if the DLCs image exists and check the hash against the manifest to save heavy fetching.\n - This accounts for the DLCs that existed, but weren\u0027t yet mounted.\n If it matches, skip over it.\n3) Lastly, fetch from Google Storage.\n\nSG?",
+      "parentUuid": "9c47ca91_5b14c1cb",
+      "range": {
+        "startLine": 336,
+        "startChar": 5,
+        "endLine": 336,
+        "endChar": 18
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6632521f_76cb170d",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 6
@@ -215,6 +239,30 @@
     },
     {
       "key": {
+        "uuid": "b4f2c218_986ba7ee",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-03T00:04:11Z",
+      "side": 1,
+      "message": "SG, I\u0027ll add it",
+      "parentUuid": "c119af64_48f84bb1",
+      "range": {
+        "startLine": 353,
+        "startChar": 41,
+        "endLine": 353,
+        "endChar": 46
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d932abe3_4e4f2997",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 6
@@ -283,6 +331,30 @@
       "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfe817cc_00273876",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-03T00:04:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a0ed5ce4_1672cc8f",
+      "range": {
+        "startLine": 362,
+        "startChar": 1,
+        "endLine": 362,
+        "endChar": 46
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
