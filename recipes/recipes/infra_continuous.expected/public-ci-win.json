@@ -20,7 +20,7 @@
       "-u",
       "RECIPE_MODULE[depot_tools::bot_update]\\resources\\bot_update.py",
       "--spec-path",
-      "cache_dir = '[CACHE]\\\\git'\nsolutions = [{'deps_file': '.DEPS.git', 'managed': True, 'name': 'infra', 'url': 'https://chromium.googlesource.com/infra/infra.git'}]",
+      "cache_dir = '[CACHE]\\\\git'\nsolutions = [{'custom_vars': {'infra_env_python': 'C:\\\\infra-system\\\\bin\\\\python.exe'}, 'deps_file': '.DEPS.git', 'managed': True, 'name': 'infra', 'url': 'https://chromium.googlesource.com/infra/infra.git'}]",
       "--revision_mapping_file",
       "{\"got_revision\": \"infra\"}",
       "--git-cache-dir",
@@ -89,26 +89,6 @@
   },
   {
     "cmd": [
-      "python",
-      "-u",
-      "RECIPE_REPO[depot_tools]\\gclient.py",
-      "runhooks"
-    ],
-    "cwd": "[CACHE]\\infra_gclient_with_go",
-    "env_prefixes": {
-      "PATH": [
-        "C:\\infra-system\\bin"
-      ]
-    },
-    "env_suffixes": {
-      "PATH": [
-        "RECIPE_REPO[depot_tools]"
-      ]
-    },
-    "name": "gclient runhooks"
-  },
-  {
-    "cmd": [
       "vpython",
       "-u",
       "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
@@ -118,11 +98,6 @@
       "[CACHE]\\infra_gclient_with_go\\infra\\appengine\\monorail\\lib"
     ],
     "cwd": "[CACHE]\\infra_gclient_with_go\\infra\\appengine\\monorail",
-    "env_prefixes": {
-      "PATH": [
-        "C:\\infra-system\\bin"
-      ]
-    },
     "infra_step": true,
     "name": "monorail clean python deps"
   },
@@ -140,11 +115,6 @@
       "requirements.py2.txt"
     ],
     "cwd": "[CACHE]\\infra_gclient_with_go\\infra\\appengine\\monorail",
-    "env_prefixes": {
-      "PATH": [
-        "C:\\infra-system\\bin"
-      ]
-    },
     "name": "monorail pip install"
   },
   {
@@ -155,11 +125,6 @@
       "test"
     ],
     "cwd": "[CACHE]\\infra_gclient_with_go\\infra",
-    "env_prefixes": {
-      "PATH": [
-        "C:\\infra-system\\bin"
-      ]
-    },
     "name": "infra python tests"
   },
   {
@@ -170,11 +135,6 @@
       "/path/to/tmp/json"
     ],
     "cwd": "[CACHE]\\infra_gclient_with_go",
-    "env_prefixes": {
-      "PATH": [
-        "C:\\infra-system\\bin"
-      ]
-    },
     "infra_step": true,
     "name": "init infra go env",
     "~followup_annotations": [
@@ -203,11 +163,6 @@
       "python",
       "[CACHE]\\infra_gclient_with_go\\infra\\go\\test.py"
     ],
-    "env_prefixes": {
-      "PATH": [
-        "C:\\infra-system\\bin"
-      ]
-    },
     "name": "infra go tests"
   },
   {
@@ -218,11 +173,6 @@
       "--builder",
       "infra-continuous-win10-64"
     ],
-    "env_prefixes": {
-      "PATH": [
-        "C:\\infra-system\\bin"
-      ]
-    },
     "name": "cipd - build packages"
   },
   {
@@ -231,11 +181,6 @@
       "-u",
       "[CACHE]\\infra_gclient_with_go\\infra\\build\\test_packages.py"
     ],
-    "env_prefixes": {
-      "PATH": [
-        "C:\\infra-system\\bin"
-      ]
-    },
     "name": "cipd - test packages integrity"
   },
   {
@@ -250,11 +195,6 @@
       "GOARCH": "386",
       "GOOS": "windows"
     },
-    "env_prefixes": {
-      "PATH": [
-        "C:\\infra-system\\bin"
-      ]
-    },
     "name": "[GOOS:windows GOARCH:386]cipd - build packages"
   },
   {
@@ -266,11 +206,6 @@
     "env": {
       "GOARCH": "386",
       "GOOS": "windows"
-    },
-    "env_prefixes": {
-      "PATH": [
-        "C:\\infra-system\\bin"
-      ]
     },
     "name": "[GOOS:windows GOARCH:386]cipd - test packages integrity"
   },
