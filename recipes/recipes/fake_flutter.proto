@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package recipes.infra.fake_flutter;
+
+// Input properties recognized by 'infra/fake_flutter' recipe.
+message Inputs {
+
+  // config_location is the location of the config in the repo.
+  //
+  // Probably you'll need more than just one file, but eh.
+  string config_location = 1;
+}

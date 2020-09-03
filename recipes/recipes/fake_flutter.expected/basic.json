@@ -1,0 +1,19 @@
+[
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::url]/resources/pycurl.py",
+      "--url",
+      "https://chromium.googlesource.com/project/+/2d72510e447ab60a9728aeea2362d8be2cbd7789/some/path.json",
+      "--status-json",
+      "/path/to/tmp/json",
+      "--outfile",
+      "/path/to/tmp/"
+    ],
+    "name": "load config"
+  },
+  {
+    "name": "$result"
+  }
+]
