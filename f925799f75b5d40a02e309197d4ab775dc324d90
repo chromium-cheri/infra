@@ -294,6 +294,24 @@
       "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e63090d4_6ce8ff7e",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-03T19:40:33Z",
+      "side": 1,
+      "message": "1) Comment from Allen in regards to repair. I think it\u0027s outside the scope of this CL.\n( @ayatane )\n\n2) SG, I\u0027ll implement the reverts when postinst fails!\n - Run current rootdev\u0027s postinst\n - Remove the pending dev/var new\u0027s + update available trigger file on reboot.\n( Will Do )\n\n3) SG, can address during the rollout, not in this CL.\n( Ack )\n\n4) It\u0027s actually already done~\n( Ack )\n\n5) @ayatane for if we need this.\n( @ayatane )\n\n---\n\nI\u0027ll go ahead and add in the missing step 2\nAwesome, thanks~",
+      "parentUuid": "6a8b3dff_97d73863",
+      "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
