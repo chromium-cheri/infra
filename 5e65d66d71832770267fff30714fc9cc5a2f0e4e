@@ -265,6 +265,30 @@
     },
     {
       "key": {
+        "uuid": "c54a3d73_dd54689c",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-03T16:30:19Z",
+      "side": 1,
+      "message": "The reason I want to perform the verified mark before passing back to the user is so they don\u0027t deal with scenarios where the DLC happens to not install.\n\nJust like for the OS, we verified the builder path being updated correctly and for DLCs we make sure it\u0027s verified.\n\nUnless you want to assume that it\u0027s correct, I wanted to be sure you\u0027re fine with that then. 😉",
+      "parentUuid": "d9b2a067_c72236cc",
+      "range": {
+        "startLine": 336,
+        "startChar": 5,
+        "endLine": 336,
+        "endChar": 18
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6632521f_76cb170d",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 6
