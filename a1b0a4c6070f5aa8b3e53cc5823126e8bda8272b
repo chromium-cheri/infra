@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20797765_7387fbcf",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-04T03:16:00Z",
+      "side": 1,
+      "message": "same here for updatetime. UpdateMachine will take care of it.",
+      "revId": "a1b0a4c6070f5aa8b3e53cc5823126e8bda8272b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47d9cd64_d9ae5937",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-04T03:16:00Z",
+      "side": 1,
+      "message": "err should be Entity not found, only then you register a new machine.",
+      "revId": "a1b0a4c6070f5aa8b3e53cc5823126e8bda8272b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4283b3b_b85f2d99",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-04T03:16:00Z",
+      "side": 1,
+      "message": "put this is else instead? You dont want to create and then update same aMachine.",
+      "revId": "a1b0a4c6070f5aa8b3e53cc5823126e8bda8272b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
