@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "4823b8ea_2ca32c97",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-04T03:07:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dfe23d4d_dff45c57",
+      "revId": "3a53e858daab247f81713398f8881e0357ecb869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "700684e2_81b29a91",
         "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
         "patchSetId": 1
@@ -107,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "dcf33df6_5f254b8a",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-04T03:07:24Z",
+      "side": 1,
+      "message": "Let it be there in Batchupdate. You can remove here. Batch update also makes sure there is only one timestamp for the all the assets passed to it.",
+      "parentUuid": "d87dc2b7_e5bb2c8f",
+      "revId": "3a53e858daab247f81713398f8881e0357ecb869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c521ed8_c6badbb0",
         "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
         "patchSetId": 1
@@ -139,6 +175,24 @@
       "revId": "3a53e858daab247f81713398f8881e0357ecb869",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65670429_1a918202",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-04T03:07:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "de88e097_16bc470b",
+      "revId": "3a53e858daab247f81713398f8881e0357ecb869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
