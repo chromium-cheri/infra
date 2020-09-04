@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63a7aedd_0ff0401e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-04T22:13:11Z",
+      "side": 1,
+      "message": "Ah, phooey, I forgot I marked this as autosubmit. Needs a matching commit in infra_internal. Reverting for now.",
+      "revId": "8d69a59b25223e53c8daadf2271c2576537c6ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
