@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b54c46e4_7fe3695c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-09-04T00:17:03Z",
+      "side": 1,
+      "message": "lgtm again",
+      "revId": "f2fea794054836f31bb3f556310405a68dfc5a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7666e527_c785497d",
+        "filename": "appengine/monorail/requirements.dev.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-09-04T00:17:03Z",
+      "side": 1,
+      "message": "nit: are six and enum34 needed here if they\u0027re already in requirements.py2.txt? My preference is to minimize the number of things in this file if we can, since we\u0027re asking devs to install them globally.",
+      "revId": "f2fea794054836f31bb3f556310405a68dfc5a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
