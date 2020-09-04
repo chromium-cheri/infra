@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dfe23d4d_dff45c57",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-09-04T01:02:15Z",
+      "side": 1,
+      "message": "I was wrong using the POST method as pubsub uses GET method. This corrects a mistake",
+      "parentUuid": "4e46d2e0_80465cd2",
+      "revId": "3a53e858daab247f81713398f8881e0357ecb869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "700684e2_81b29a91",
         "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "3a53e858daab247f81713398f8881e0357ecb869",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38d9f8dc_e15e4fa0",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-09-04T01:02:15Z",
+      "side": 1,
+      "message": "I instead changed the sync job that updated machine table from IV2 to use assets table already in UFS here: crrev.com/c/2393247",
+      "parentUuid": "700684e2_81b29a91",
+      "revId": "3a53e858daab247f81713398f8881e0357ecb869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d87dc2b7_e5bb2c8f",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-09-04T01:02:15Z",
+      "side": 1,
+      "message": "Oh, you\u0027re right. I should maybe remove that from batch update. Using a uniform timestamp for all assets allows us to look into the data per update job basis. What do you think?",
+      "parentUuid": "e9e25b84_31c538c3",
+      "revId": "3a53e858daab247f81713398f8881e0357ecb869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c521ed8_c6badbb0",
         "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2020-09-04T00:43:38Z",
       "side": 1,
       "message": "We dont do GetAsset and BatchAsset in a transaction. Shouldnt matter i guess for now - just exporting and no one is using asset table?",
+      "revId": "3a53e858daab247f81713398f8881e0357ecb869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de88e097_16bc470b",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-09-04T01:02:15Z",
+      "side": 1,
+      "message": "Ya, it shouldn\u0027t matter yet. There is no reverse dependency from machine -\u003e assets",
+      "parentUuid": "4c521ed8_c6badbb0",
       "revId": "3a53e858daab247f81713398f8881e0357ecb869",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
