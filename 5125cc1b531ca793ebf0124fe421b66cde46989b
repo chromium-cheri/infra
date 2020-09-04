@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb6f3052_54a8a30e",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-04T00:46:42Z",
+      "side": 1,
+      "message": "Right. Initially length and capacity were len(assets), that caused nil values in assetsUpdate.",
+      "revId": "5125cc1b531ca793ebf0124fe421b66cde46989b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fbea855_5f39a45a",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-04T00:46:42Z",
+      "side": 1,
+      "message": "dont this this check is needed now?",
+      "revId": "5125cc1b531ca793ebf0124fe421b66cde46989b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
