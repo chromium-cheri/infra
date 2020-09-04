@@ -33,6 +33,24 @@
       "revId": "f2fea794054836f31bb3f556310405a68dfc5a63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c953222_8dfea8e2",
+        "filename": "appengine/monorail/requirements.dev.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-04T00:19:08Z",
+      "side": 1,
+      "message": "I believe we do need six and enum34 here. While devs may have them locally, the bots don\u0027t",
+      "parentUuid": "7666e527_c785497d",
+      "revId": "f2fea794054836f31bb3f556310405a68dfc5a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
