@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1b3fd0ac_525d0ed5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-07T02:20:34Z",
+      "side": 1,
+      "message": "I like that idea. I\u0027ll let fancl@ give that a go when the blocker for running the linter in vpython3 is resolved.",
+      "parentUuid": "a0c40f26_5262533d",
+      "revId": "2e3ff15691076b6ec8175d629bfb5a55211277b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faaea762_6afc01f6",
         "filename": "chromeperf/PRESUBMIT.py",
         "patchSetId": 2
