@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc30bf3e_1ba5ca21",
+        "filename": "chromeperf/src/chromeperf/services/__init__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-07T04:55:33Z",
+      "side": 1,
+      "message": "I think even empty files __init__.py files are supposed to have the copyright boilerplate?",
+      "revId": "0920b956e57818369090712b678b6135db0c5fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
