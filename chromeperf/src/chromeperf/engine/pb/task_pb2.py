@@ -20,7 +20,7 @@ DESCRIPTOR = _descriptor.FileDescriptor(
   syntax='proto3',
   serialized_options=None,
   create_key=_descriptor._internal_create_key,
-  serialized_pb=b'\n\ntask.proto\x12\x11\x63hromeperf.engine\x1a\x19google/protobuf/any.proto\"\xd2\x01\n\x04Task\x12\n\n\x02id\x18\x01 \x01(\t\x12\x30\n\x05state\x18\x02 \x01(\x0e\x32!.chromeperf.engine.Task.TaskState\x12\x0c\n\x04type\x18\x03 \x01(\t\x12%\n\x07payload\x18\x04 \x01(\x0b\x32\x14.google.protobuf.Any\"W\n\tTaskState\x12\x15\n\x11UNKNOWN_TASKSTATE\x10\x00\x12\x0b\n\x07PENDING\x10\x01\x12\x0b\n\x07ONGOING\x10\x02\x12\n\n\x06\x46\x41ILED\x10\x03\x12\r\n\tCOMPLETED\x10\x04\x62\x06proto3'
+  serialized_pb=b'\n\ntask.proto\x12\x11\x63hromeperf.engine\x1a\x19google/protobuf/any.proto\"\xe5\x01\n\x04Task\x12\n\n\x02id\x18\x01 \x01(\t\x12\x30\n\x05state\x18\x02 \x01(\x0e\x32!.chromeperf.engine.Task.TaskState\x12\x0c\n\x04type\x18\x03 \x01(\t\x12%\n\x07payload\x18\x04 \x01(\x0b\x32\x14.google.protobuf.Any\"j\n\tTaskState\x12\x19\n\x15UNSPECIFIED_TASKSTATE\x10\x00\x12\x0b\n\x07PENDING\x10\x01\x12\x0b\n\x07ONGOING\x10\x02\x12\n\n\x06\x46\x41ILED\x10\x03\x12\r\n\tCOMPLETED\x10\x04\x12\r\n\tCANCELLED\x10\x05\":\n\nTaskErrors\x12,\n\x06\x65rrors\x18\x01 \x03(\x0b\x32\x1c.chromeperf.engine.TaskError\",\n\tTaskError\x12\x0e\n\x06reason\x18\x01 \x01(\t\x12\x0f\n\x07message\x18\x02 \x01(\tb\x06proto3'
   ,
   dependencies=[google_dot_protobuf_dot_any__pb2.DESCRIPTOR,])
 
@@ -34,7 +34,7 @@ _TASK_TASKSTATE = _descriptor.EnumDescriptor(
   create_key=_descriptor._internal_create_key,
   values=[
     _descriptor.EnumValueDescriptor(
-      name='UNKNOWN_TASKSTATE', index=0, number=0,
+      name='UNSPECIFIED_TASKSTATE', index=0, number=0,
       serialized_options=None,
       type=None,
       create_key=_descriptor._internal_create_key),
@@ -58,11 +58,16 @@ _TASK_TASKSTATE = _descriptor.EnumDescriptor(
       serialized_options=None,
       type=None,
       create_key=_descriptor._internal_create_key),
+    _descriptor.EnumValueDescriptor(
+      name='CANCELLED', index=5, number=5,
+      serialized_options=None,
+      type=None,
+      create_key=_descriptor._internal_create_key),
   ],
   containing_type=None,
   serialized_options=None,
   serialized_start=184,
-  serialized_end=271,
+  serialized_end=290,
 )
 _sym_db.RegisterEnumDescriptor(_TASK_TASKSTATE)
 
@@ -117,13 +122,87 @@ _TASK = _descriptor.Descriptor(
   oneofs=[
   ],
   serialized_start=61,
-  serialized_end=271,
+  serialized_end=290,
+)
+
+
+_TASKERRORS = _descriptor.Descriptor(
+  name='TaskErrors',
+  full_name='chromeperf.engine.TaskErrors',
+  filename=None,
+  file=DESCRIPTOR,
+  containing_type=None,
+  create_key=_descriptor._internal_create_key,
+  fields=[
+    _descriptor.FieldDescriptor(
+      name='errors', full_name='chromeperf.engine.TaskErrors.errors', index=0,
+      number=1, type=11, cpp_type=10, label=3,
+      has_default_value=False, default_value=[],
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+  ],
+  extensions=[
+  ],
+  nested_types=[],
+  enum_types=[
+  ],
+  serialized_options=None,
+  is_extendable=False,
+  syntax='proto3',
+  extension_ranges=[],
+  oneofs=[
+  ],
+  serialized_start=292,
+  serialized_end=350,
+)
+
+
+_TASKERROR = _descriptor.Descriptor(
+  name='TaskError',
+  full_name='chromeperf.engine.TaskError',
+  filename=None,
+  file=DESCRIPTOR,
+  containing_type=None,
+  create_key=_descriptor._internal_create_key,
+  fields=[
+    _descriptor.FieldDescriptor(
+      name='reason', full_name='chromeperf.engine.TaskError.reason', index=0,
+      number=1, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+    _descriptor.FieldDescriptor(
+      name='message', full_name='chromeperf.engine.TaskError.message', index=1,
+      number=2, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+  ],
+  extensions=[
+  ],
+  nested_types=[],
+  enum_types=[
+  ],
+  serialized_options=None,
+  is_extendable=False,
+  syntax='proto3',
+  extension_ranges=[],
+  oneofs=[
+  ],
+  serialized_start=352,
+  serialized_end=396,
 )
 
 _TASK.fields_by_name['state'].enum_type = _TASK_TASKSTATE
 _TASK.fields_by_name['payload'].message_type = google_dot_protobuf_dot_any__pb2._ANY
 _TASK_TASKSTATE.containing_type = _TASK
+_TASKERRORS.fields_by_name['errors'].message_type = _TASKERROR
 DESCRIPTOR.message_types_by_name['Task'] = _TASK
+DESCRIPTOR.message_types_by_name['TaskErrors'] = _TASKERRORS
+DESCRIPTOR.message_types_by_name['TaskError'] = _TASKERROR
 _sym_db.RegisterFileDescriptor(DESCRIPTOR)
 
 Task = _reflection.GeneratedProtocolMessageType('Task', (_message.Message,), {
@@ -132,6 +211,20 @@ Task = _reflection.GeneratedProtocolMessageType('Task', (_message.Message,), {
   # @@protoc_insertion_point(class_scope:chromeperf.engine.Task)
   })
 _sym_db.RegisterMessage(Task)
+
+TaskErrors = _reflection.GeneratedProtocolMessageType('TaskErrors', (_message.Message,), {
+  'DESCRIPTOR' : _TASKERRORS,
+  '__module__' : 'task_pb2'
+  # @@protoc_insertion_point(class_scope:chromeperf.engine.TaskErrors)
+  })
+_sym_db.RegisterMessage(TaskErrors)
+
+TaskError = _reflection.GeneratedProtocolMessageType('TaskError', (_message.Message,), {
+  'DESCRIPTOR' : _TASKERROR,
+  '__module__' : 'task_pb2'
+  # @@protoc_insertion_point(class_scope:chromeperf.engine.TaskError)
+  })
+_sym_db.RegisterMessage(TaskError)
 
 
 # @@protoc_insertion_point(module_scope)
