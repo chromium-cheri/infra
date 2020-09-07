@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package chromeperf.engine;
+
+// A generic payload for JSON strings, e.g. for holding JSON RPC responses.
+//
+// This is essentially google.protobuf.StringValue, and should perhaps be
+// replaced with that.
+//
+// It's deliberately not google.protobuf.Struct, because we'd rather preserve
+// the original JSON instead of imposing proto semantics on the JSON (and allow
+// for invalid JSON if necessary, for error reporting, maybe?).
+message JsonStringPayload {
+  string json = 1;
+}

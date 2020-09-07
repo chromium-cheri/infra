@@ -18,23 +18,19 @@ message Event {
   // A globally unique event ID.
   string id = 1;
 
+  google.protobuf.Timestamp timestamp = 2;
+
   // The type indicates a semantic label for the Event.
   // For example, "initiate" events can be indicators to
   // start any PENDING tasks, while an "update" event indicates
   // whether this is meant for an ONGOING task. Interpreting
   // these types is up to the Evaluator implementation handling
   // the event.
-  string type = 2;
-  google.protobuf.Timestamp timestamp = 3;
+  // Similar to, but distinct from, Task.type.
+  string type = 3;
   string workflow_id = 4;
   string target_task = 5;  // can be empty, meaning "any" task.
 
-  // TODO: why not a google.protobuf.Any?
   google.protobuf.Any payload = 6;
-  // oneof payload {
-  //   BuildEvent build_payload = 6;
-  //   SwarmingEvent swarming_payload = 7;
-  //   PinpointEvent pinpoint_payload = 8;
-  // }
 }
 
