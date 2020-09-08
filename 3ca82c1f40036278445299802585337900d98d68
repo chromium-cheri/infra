@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a38aeb37_407bde28",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/repair-form/repair-form.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T22:07:42Z",
+      "side": 1,
+      "message": "could you file a bug to track the unittest development?\n\nthe whole project is missing unittest coverage",
+      "revId": "3ca82c1f40036278445299802585337900d98d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44665d3b_9fc2caa5",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/repair-form/repair-form.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T22:07:42Z",
+      "side": 1,
+      "message": "remember there\u0027s constant for this? similar for the below \u0027labstation\u0027",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 13
+      },
+      "revId": "3ca82c1f40036278445299802585337900d98d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26944639_a8c9089c",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/repair-form/repair-form.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T22:07:42Z",
+      "side": 1,
+      "message": "what\u0027s the reason to make it a lambda function?",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 17
+      },
+      "revId": "3ca82c1f40036278445299802585337900d98d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8641051b_e9711bee",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/search-hostname.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T22:07:42Z",
+      "side": 1,
+      "message": "What\u0027s the difference between this and the keyboardListener? this is lambda function but keyboardListener is not:\n\nhttps://g3doc.corp.google.com/javascript/typescript/g3doc/styleguide.md?cl\u003dhead#function-declarations, it\u0027s not suggested to assign a function expression into a local variable",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 45
+      },
+      "revId": "3ca82c1f40036278445299802585337900d98d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8009cf92_fe98f43d",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/state/actions.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T22:07:42Z",
+      "side": 1,
+      "message": "similar here, why use lambda function?",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 33
+      },
+      "revId": "3ca82c1f40036278445299802585337900d98d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
