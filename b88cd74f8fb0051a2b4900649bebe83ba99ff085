@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "b4e11c63_0b019029",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-08T17:54:31Z",
+      "side": 1,
+      "message": "It will only be called once, as when installPartitions fails, it doesn\u0027t get called again.",
+      "parentUuid": "ee440761_cb25320f",
+      "range": {
+        "startLine": 299,
+        "startChar": 2,
+        "endLine": 299,
+        "endChar": 26
+      },
+      "revId": "b88cd74f8fb0051a2b4900649bebe83ba99ff085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "915a6d55_e5d148aa",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 28
@@ -53,6 +77,30 @@
       "writtenOn": "2020-09-08T17:48:16Z",
       "side": 1,
       "message": "so why is this changed? why if a DUT is unreachable is considered a bad argument?",
+      "range": {
+        "startLine": 463,
+        "startChar": 7,
+        "endLine": 463,
+        "endChar": 47
+      },
+      "revId": "b88cd74f8fb0051a2b4900649bebe83ba99ff085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "905fa3f3_29077ddd",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-08T17:54:31Z",
+      "side": 1,
+      "message": "This part gets the SSH address from the DUT name, if it\u0027s unable to do so, it\u0027s considered a bad DUT name passed in the request.",
+      "parentUuid": "915a6d55_e5d148aa",
       "range": {
         "startLine": 463,
         "startChar": 7,
