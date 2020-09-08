@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "143911c7_2d1d59fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-08T23:01:30Z",
+      "side": 1,
+      "message": "The recipe will do the ENV setup with the correct python interpreter; Without this option when the build later calls build.py, it unhelpfully regenerates the env with the wrong interpreter :(\n\nI could make build.py attempt to sniff the correct interpreter from the gclient vars, however it\u0027s also doing duplicate work so I figured having the recipe explicitly skip re-generating it would be better.",
+      "parentUuid": "5bbcbd63_f6c40113",
+      "revId": "7cd1315b1cbf1a9a2e3a722d695da4c6a4de9074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fbace969_7c4e974d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
