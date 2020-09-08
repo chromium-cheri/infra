@@ -188,6 +188,30 @@
     },
     {
       "key": {
+        "uuid": "295a6ee0_ce13ecec",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-08T17:48:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b58d49b7_330e9566",
+      "range": {
+        "startLine": 426,
+        "startChar": 4,
+        "endLine": 426,
+        "endChar": 36
+      },
+      "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d4cd9a7_6091e22f",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 24
@@ -451,6 +475,24 @@
       "side": 1,
       "message": "1) for @ayatane\n\n2) done\n3) ack\n4) ack\n5) done",
       "parentUuid": "5725122f_c48e929d",
+      "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "301a7e59_c575b429",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-08T17:48:16Z",
+      "side": 1,
+      "message": "Regarding my first comment here. Now you\u0027re checking the provisioning is OK based on the builder path. But keep in mind that only works if you\u0027re provisioning from a different version. If we ever add an option to the API to force the provisioning even if the version was the same (like for cros flash, or moblab, or even repair scenarios in the lab) then you can\u0027t rely on that anymore because source and target images may well be the same. So up to you if you want to address that later.",
+      "parentUuid": "a69c3304_6a145d87",
       "revId": "f925799f75b5d40a02e309197d4ab775dc324d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

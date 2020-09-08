@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ffbbfd7_3b2fce34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-08T17:48:16Z",
+      "side": 1,
+      "message": "@ayatane: How about the provisioning labels in here: https://source.corp.google.com/chromeos_public/src/third_party/autotest/files/server/afe_utils.py;l\u003d98?q\u003dafe_utils\u0026ss\u003dpiper%2FGoogle%2Fchromeos_public:src%2Fthird_party%2Fautotest%2F\n\nDo we need to set the provisioning labels for F20? If yes, is the provisioning code the correct place for that or a wrapper or somewhere else?",
+      "revId": "b88cd74f8fb0051a2b4900649bebe83ba99ff085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee440761_cb25320f",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-08T17:48:16Z",
+      "side": 1,
+      "message": "why do you need this here? if the provision fails, this calls will happen. Doing this here will cause this to be called twice. right?",
+      "range": {
+        "startLine": 299,
+        "startChar": 2,
+        "endLine": 299,
+        "endChar": 26
+      },
+      "revId": "b88cd74f8fb0051a2b4900649bebe83ba99ff085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "915a6d55_e5d148aa",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-08T17:48:16Z",
+      "side": 1,
+      "message": "so why is this changed? why if a DUT is unreachable is considered a bad argument?",
+      "range": {
+        "startLine": 463,
+        "startChar": 7,
+        "endLine": 463,
+        "endChar": 47
+      },
+      "revId": "b88cd74f8fb0051a2b4900649bebe83ba99ff085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
