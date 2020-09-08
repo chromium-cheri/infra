@@ -72,6 +72,23 @@
     },
     {
       "key": {
+        "uuid": "60015382_7e6594e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-08T20:23:39Z",
+      "side": 1,
+      "message": "Thanks everyone!",
+      "revId": "b88cd74f8fb0051a2b4900649bebe83ba99ff085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee440761_cb25320f",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 28
