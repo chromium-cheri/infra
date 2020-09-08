@@ -44,6 +44,7 @@ func CreateVlan(ctx context.Context, vlan *ufspb.Vlan) (*ufspb.Vlan, error) {
 		}
 		vlan.CapacityIp = int32(length)
 		vlan.ResourceState = ufspb.State_STATE_SERVING
+		vlan.VlanNumber = util.GetSuffixAfterSeparator(vlan.GetName(), ":")
 
 		if _, err = configuration.BatchUpdateVlans(ctx, []*ufspb.Vlan{vlan}); err != nil {
 			return err
@@ -85,6 +86,7 @@ func UpdateVlan(ctx context.Context, vlan *ufspb.Vlan, mask *field_mask.FieldMas
 		// Copy the not-allowed change fields
 		vlan.VlanAddress = oldVlan.GetVlanAddress()
 		vlan.CapacityIp = oldVlan.GetCapacityIp()
+		vlan.VlanNumber = oldVlan.GetVlanNumber()
 
 		if err := validateReservedIPs(ctx, vlan); err != nil {
 			return err
