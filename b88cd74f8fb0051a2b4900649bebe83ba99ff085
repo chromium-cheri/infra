@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "166f5981_adaad57a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-08T17:59:02Z",
+      "side": 1,
+      "message": "LGTM as long as Alen doesn\u0027t want provisioning labels here.",
+      "revId": "b88cd74f8fb0051a2b4900649bebe83ba99ff085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee440761_cb25320f",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 28
@@ -66,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "93488b2c_733970d6",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-08T17:59:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b4e11c63_0b019029",
+      "range": {
+        "startLine": 299,
+        "startChar": 2,
+        "endLine": 299,
+        "endChar": 26
+      },
+      "revId": "b88cd74f8fb0051a2b4900649bebe83ba99ff085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "915a6d55_e5d148aa",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 28
@@ -110,6 +151,30 @@
       "revId": "b88cd74f8fb0051a2b4900649bebe83ba99ff085",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "658bfd76_473f69c3",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-08T17:59:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "905fa3f3_29077ddd",
+      "range": {
+        "startLine": 463,
+        "startChar": 7,
+        "endLine": 463,
+        "endChar": 47
+      },
+      "revId": "b88cd74f8fb0051a2b4900649bebe83ba99ff085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
