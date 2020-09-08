@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "27157ad5_58630315",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-08T18:15:24Z",
+      "side": 1,
+      "message": "We log a state record for machine here, even though nothing changed. Is it ok?",
+      "parentUuid": "7dbc5efe_42a1f394",
+      "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e91e89c_6be773cd",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 1
@@ -104,6 +122,24 @@
       "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00855299_cf676deb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-08T18:15:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aa11bb1c_724d1f59",
+      "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -142,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "e77d70f9_f4c9ff17",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-08T18:15:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5bc2536f_f9917a5d",
+      "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39845bca_5880725e",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 1
@@ -177,6 +231,24 @@
     },
     {
       "key": {
+        "uuid": "ff747b7d_95d762c7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-08T18:15:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c3138d05_31f717a5",
+      "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52c59d1c_33572e50",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 1
@@ -209,6 +281,24 @@
       "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d36ad3b_381c6931",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-08T18:15:24Z",
+      "side": 1,
+      "message": "Ack. vms will be nil during updateMachineLSE call. So it wont impact vm state here.",
+      "parentUuid": "8e04eabb_e97e07f6",
+      "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
