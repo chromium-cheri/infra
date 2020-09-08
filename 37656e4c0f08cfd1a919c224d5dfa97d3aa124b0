@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2b2673c2_c12f1dd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T18:09:03Z",
+      "side": 1,
+      "message": "I don\u0027t know how to set drac state. There\u0027s no state in crimson for drac \u0026 nic.",
+      "parentUuid": "0f3d9c5a_ffce8f14",
+      "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00d47864_632994fe",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-09-08T17:56:57Z",
       "side": 1,
       "message": "Does machine state get changed here?",
+      "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dbc5efe_42a1f394",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T18:09:03Z",
+      "side": 1,
+      "message": "machine\u0027s state should keep unchanged?",
+      "parentUuid": "00d47864_632994fe",
       "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "aa11bb1c_724d1f59",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T18:09:03Z",
+      "side": 1,
+      "message": "yes.",
+      "parentUuid": "2e91e89c_6be773cd",
+      "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c293b9e_0133e0d0",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2020-09-08T17:56:57Z",
       "side": 1,
       "message": "Anything to be done for machine state here?\nDoes machinelse state impact vms state?",
+      "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bc2536f_f9917a5d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T18:09:03Z",
+      "side": 1,
+      "message": "i don\u0027t think vm \u0026 machine\u0027s state needs to be updated. if someone update host\u0027s state, the machine is still serving the host and nothing changes for the machine.\n\nFor vm, I don\u0027t want to quietly update its state when someone changes host\u0027s state.",
+      "parentUuid": "2c293b9e_0133e0d0",
       "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "c3138d05_31f717a5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T18:09:03Z",
+      "side": 1,
+      "message": "don\u0027t think there\u0027s any. Same as above, I don\u0027t want to quietly update vm\u0027s state until there\u0027s a common solution.",
+      "parentUuid": "39845bca_5880725e",
+      "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "52c59d1c_33572e50",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2020-09-08T17:56:57Z",
       "side": 1,
       "message": "This is good for CreateMachineLSE. What about UpdateMachineLSE? Should we even change the state of vms during updateMachineLSE?",
+      "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e04eabb_e97e07f6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T18:09:03Z",
+      "side": 1,
+      "message": "I\u0027m not sure how to update it. Would like user to update it directly.",
+      "parentUuid": "52c59d1c_33572e50",
       "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
