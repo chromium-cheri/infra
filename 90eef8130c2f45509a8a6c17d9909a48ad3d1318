@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "97dc1c49_9d5e30e7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T18:49:04Z",
+      "side": 1,
+      "message": "later we can move NetworkOption out of ufsAPI, to have a separate nwOpt for handling the host-addition operations.",
+      "parentUuid": "8e3b08e1_71719afb",
+      "revId": "90eef8130c2f45509a8a6c17d9909a48ad3d1318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c5c5fad3_5dd0bf65",
         "filename": "go/src/infra/unifiedfleet/app/controller/vm.go",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-09-08T18:27:25Z",
       "side": 1,
       "message": "Same here, If vm object has these fields, should we have network option request object?",
+      "revId": "90eef8130c2f45509a8a6c17d9909a48ad3d1318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "604c2033_c6a6afb0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T18:49:04Z",
+      "side": 1,
+      "message": "I don\u0027t think we need it in the api layer. But having them in a network option is better for organizing the host-addition logic, e.g. we can add it into network_updater to uniform the whole operations. (we do it half-way now, nwOpt\u0027s addition-related changes are done in network_updater, deletion-related are not)",
+      "parentUuid": "c5c5fad3_5dd0bf65",
       "revId": "90eef8130c2f45509a8a6c17d9909a48ad3d1318",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
