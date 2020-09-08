@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "13b82192_2721a77b",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-09-08T17:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20797765_7387fbcf",
+      "revId": "a1b0a4c6070f5aa8b3e53cc5823126e8bda8272b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47d9cd64_d9ae5937",
         "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "a1b0a4c6070f5aa8b3e53cc5823126e8bda8272b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26db2c54_57f2a6d6",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-09-08T17:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47d9cd64_d9ae5937",
+      "revId": "a1b0a4c6070f5aa8b3e53cc5823126e8bda8272b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "5b15a1cc_f11168ac",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-09-08T17:17:05Z",
+      "side": 1,
+      "message": "For now, yes. If there are any updates in the assets table(moving a machine to a different location). I want it to be reflected in machines table.",
+      "parentUuid": "a154ae94_c40eda11",
+      "range": {
+        "startLine": 155,
+        "startChar": 3,
+        "endLine": 161,
+        "endChar": 4
+      },
+      "revId": "a1b0a4c6070f5aa8b3e53cc5823126e8bda8272b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a4283b3b_b85f2d99",
         "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
         "patchSetId": 1
@@ -73,6 +133,24 @@
       "revId": "a1b0a4c6070f5aa8b3e53cc5823126e8bda8272b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19445e58_2aacf9af",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-09-08T17:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4283b3b_b85f2d99",
+      "revId": "a1b0a4c6070f5aa8b3e53cc5823126e8bda8272b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
