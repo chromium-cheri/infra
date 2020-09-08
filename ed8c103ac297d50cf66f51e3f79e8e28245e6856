@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a911ab57_0baa9727",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T21:56:31Z",
+      "side": 1,
+      "message": "could you comment dumper.go and only let the importer run locally to see if everything works fine?",
+      "revId": "ed8c103ac297d50cf66f51e3f79e8e28245e6856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2c679a17_a1f409a4",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/network.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T21:56:31Z",
+      "side": 1,
+      "message": "should this be indexed?",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 28
+      },
+      "revId": "ed8c103ac297d50cf66f51e3f79e8e28245e6856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de1d870b_9fa3cba4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vlan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T21:56:31Z",
+      "side": 1,
+      "message": "add number here in importing?\n\nsimilar for os vlan importing, e.g. cros_to_ufs.go",
+      "range": {
+        "startLine": 209,
+        "startChar": 10,
+        "endLine": 209,
+        "endChar": 22
+      },
+      "revId": "ed8c103ac297d50cf66f51e3f79e8e28245e6856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "823a82de_37008524",
+        "filename": "go/src/infra/unifiedfleet/app/util/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T21:56:31Z",
+      "side": 1,
+      "message": "will these be affected?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 61
+      },
+      "revId": "ed8c103ac297d50cf66f51e3f79e8e28245e6856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8535fb7e_c2c2d842",
+        "filename": "go/src/infra/unifiedfleet/app/util/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T21:56:31Z",
+      "side": 1,
+      "message": "this function can be removed",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "ed8c103ac297d50cf66f51e3f79e8e28245e6856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0de6a1c_86583e21",
+        "filename": "go/src/infra/unifiedfleet/app/util/input.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T21:56:31Z",
+      "side": 1,
+      "message": "add a help msg to see it get suffix after the found first separator.",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 76
+      },
+      "revId": "ed8c103ac297d50cf66f51e3f79e8e28245e6856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
