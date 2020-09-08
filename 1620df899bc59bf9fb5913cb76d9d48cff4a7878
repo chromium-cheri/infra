@@ -59,6 +59,23 @@
     },
     {
       "key": {
+        "uuid": "9649fb22_12b2953c",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T21:40:33Z",
+      "side": 1,
+      "message": "need to have a make cmd to do everything about deployment, instead of letting users to first run `make 1` then run `make 2`",
+      "revId": "1620df899bc59bf9fb5913cb76d9d48cff4a7878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de620098_ac5ed2be",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/README.md",
         "patchSetId": 6
