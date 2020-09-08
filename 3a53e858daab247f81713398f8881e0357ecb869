@@ -55,6 +55,75 @@
     },
     {
       "key": {
+        "uuid": "1829583e_8449136c",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T06:53:59Z",
+      "side": 1,
+      "message": "if perr !\u003d nil {\n    \t// Avoid returning error, as the data contains some assets not\n\t// known to HaRT and those will always fail.\n\tlogging.Errorf(ctx, \"Failed to decode proto %v\", perr)\n        return\n}\n....\n\n(to save the indent of a large section)",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "3a53e858daab247f81713398f8881e0357ecb869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "982fb76b_f831d18d",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T06:53:59Z",
+      "side": 1,
+      "message": "allAssets or assets, ai is too short to reference what it means",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 5
+      },
+      "revId": "3a53e858daab247f81713398f8881e0357ecb869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd8134ab_80c87782",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T06:53:59Z",
+      "side": 1,
+      "message": "similar for this name",
+      "range": {
+        "startLine": 48,
+        "startChar": 10,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "3a53e858daab247f81713398f8881e0357ecb869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "700684e2_81b29a91",
         "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
         "patchSetId": 1
@@ -193,6 +262,29 @@
       "revId": "3a53e858daab247f81713398f8881e0357ecb869",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf52fbb7_50b5fd73",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T06:53:59Z",
+      "side": 1,
+      "message": "if _, err :\u003d registration.BatchUpdateAssets(ctx, assetsToUpdate); err !\u003d nil {\n    ...\n}",
+      "range": {
+        "startLine": 62,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 4
+      },
+      "revId": "3a53e858daab247f81713398f8881e0357ecb869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
