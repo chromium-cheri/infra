@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package chromeperf.engine;
+
+// Most (all?) task payloads will include a TaskErrors field.
+message TaskErrors {
+  repeated TaskError errors = 1;
+}
+
+message TaskError {
+  string reason = 1;
+  string message = 2;
+}
