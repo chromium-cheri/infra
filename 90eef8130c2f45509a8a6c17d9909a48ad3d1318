@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e3b08e1_71719afb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-08T18:27:25Z",
+      "side": 1,
+      "message": "Should we have a *ufsAPI.NetworkOption at all, if user can pass in these values within MachineLSE object?",
+      "revId": "90eef8130c2f45509a8a6c17d9909a48ad3d1318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c5fad3_5dd0bf65",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-08T18:27:25Z",
+      "side": 1,
+      "message": "Same here, If vm object has these fields, should we have network option request object?",
+      "revId": "90eef8130c2f45509a8a6c17d9909a48ad3d1318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
