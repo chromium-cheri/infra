@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "7c6526a4_073952f2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T18:26:17Z",
+      "side": 1,
+      "message": "The diff won\u0027t be logged as nothing changes. A new machine snapshot will be uploaded but it\u0027s ok.",
+      "parentUuid": "27157ad5_58630315",
+      "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e91e89c_6be773cd",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 1
