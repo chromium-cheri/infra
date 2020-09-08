@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37e2d1c7_fe8a87d5",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/pb.discovery.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-08T22:30:52Z",
+      "side": 1,
+      "message": "is there any CL that forget to update these bindings? if so could you have a separate CL to update these binding go files? This change is not related to this CL.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 6
+      },
+      "revId": "56ec8c5cc2c3734d78daef07b9304d4f39ead430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
