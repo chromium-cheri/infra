@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "abdb2268_098ee7e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-08T21:59:35Z",
+      "side": 1,
+      "message": "\u003e Mostly yes.  We don\u0027t really need job_repo_url any more, but may need changes to remove it entirely.\n\nIs there a bug open for this? I don\u0027t really want to block releasing provisioning (if that\u0027s the current case) on these minor things. Should we open one?",
+      "parentUuid": "1e2065dc_7f5e6f84",
+      "revId": "b88cd74f8fb0051a2b4900649bebe83ba99ff085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee440761_cb25320f",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 28
