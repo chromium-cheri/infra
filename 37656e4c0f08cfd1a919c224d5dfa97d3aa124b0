@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f3d9c5a_ffce8f14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-08T17:56:57Z",
+      "side": 1,
+      "message": "drac state?",
+      "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00d47864_632994fe",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-08T17:56:57Z",
+      "side": 1,
+      "message": "Does machine state get changed here?",
+      "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e91e89c_6be773cd",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-08T17:56:57Z",
+      "side": 1,
+      "message": "Will it stay in deploying until someone updates it to be ready or serving?",
+      "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c293b9e_0133e0d0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-08T17:56:57Z",
+      "side": 1,
+      "message": "Anything to be done for machine state here?\nDoes machinelse state impact vms state?",
+      "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39845bca_5880725e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-08T17:56:57Z",
+      "side": 1,
+      "message": "any impact on vms?",
+      "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52c59d1c_33572e50",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-08T17:56:57Z",
+      "side": 1,
+      "message": "This is good for CreateMachineLSE. What about UpdateMachineLSE? Should we even change the state of vms during updateMachineLSE?",
+      "revId": "37656e4c0f08cfd1a919c224d5dfa97d3aa124b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
