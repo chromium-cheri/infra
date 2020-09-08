@@ -33,17 +33,17 @@ var validLabs = []string{ATLLab, ACSLab, BrowserLab, CrOSLab}
 
 // GetBrowserLabName return a resource name with browser lab prefix and a given user-specified raw name.
 func GetBrowserLabName(raw string) string {
-	return fmt.Sprintf("%s%s%s", BrowserLab, FilterConditionSeparator, raw)
+	return fmt.Sprintf("%s%s%s", Browser, FilterConditionSeparator, raw)
 }
 
 // GetATLLabName returns a resource name with atl-lab prefix and a given user-specified raw name.
 func GetATLLabName(raw string) string {
-	return fmt.Sprintf("%s%s%s", ATLLab, FilterConditionSeparator, raw)
+	return fmt.Sprintf("%s%s%s", ATL, FilterConditionSeparator, raw)
 }
 
 // GetCrOSLabName returns a resource name with ChromeOS lab prefix and a given user-specified raw name.
 func GetCrOSLabName(raw string) string {
-	return fmt.Sprintf("%s%s%s", CrOSLab, FilterConditionSeparator, raw)
+	return fmt.Sprintf("%s%s%s", CrOS, FilterConditionSeparator, raw)
 }
 
 // GetLabPrefix returns the lab prefix for the given lab filter
