@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "d5878e4c_2d019028",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-09T17:58:08Z",
+      "side": 1,
+      "message": "My thinking is that, you wanna see if there is any DLC on the device. You shouldn\u0027t really care whether dlcservice is active or not (dlcservice is eventually gonna be active for all boards, so this check is basically noop). If dlcservice was active and there was no dlc (which I think will be the majority of times), then that saves you an ssh call.",
+      "parentUuid": "cf0fe6ca_cfd2839a",
+      "range": {
+        "startLine": 384,
+        "startChar": 1,
+        "endLine": 384,
+        "endChar": 49
+      },
+      "revId": "95c8199ef4667b47a76c4f3d5bc108c8c000d6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50b02c07_a53e42a0",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 7
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "If we tee and hash at the same time while curling, there is very low overhead.\n\nVerifying against the rootfs manifest provides a check to see that it\u0027ll work with the OS it\u0027s fetched for.\nThe downloaded file is the one we want from GS/verified location, but if the OS has a corrupted rootfs it won\u0027t be able to use the good DLC even if the provision successfully finishes.\n\nI think the idea of hashing while curling is great!\nCan we move forward with keeping it?",
       "parentUuid": "56d9e75a_0a1abf1e",
+      "range": {
+        "startLine": 517,
+        "startChar": 5,
+        "endLine": 517,
+        "endChar": 20
+      },
+      "revId": "95c8199ef4667b47a76c4f3d5bc108c8c000d6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6906da83_c77bdc89",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-09T17:58:08Z",
+      "side": 1,
+      "message": "If rootfs is corrupted, the whole thing is messed up so there no point of using dlc. So what is your counter argument for stateful update for example? what if the stateful_update is corrupted when written into disk.\n\n\u003e Verifying against the rootfs manifest provides a check to see that it\u0027ll work with the OS it\u0027s fetched for\n\nThat\u0027s assuming you don\u0027t trust where you\u0027re downloading from. Is that the case? \nAlso you\u0027re assuming you don\u0027t trust the TCP/http layer either for fetching the images over http, which means what curl/wget does. Is that the case?\n\nhashing while downloading certainly have lower overhead than reading from disk, but I\u0027m not sure how \"low\" it is as I\u0027ve not seen any number ;) But you\u0027re still having the extra call to read and parse the manifest. And that\u0027s for each DLC!",
+      "parentUuid": "5901f33e_175a2cf9",
       "range": {
         "startLine": 517,
         "startChar": 5,
