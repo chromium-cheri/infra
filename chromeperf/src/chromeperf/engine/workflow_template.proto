@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+import "google/protobuf/type.proto";
+
+import "chromeperf/engine/graph.proto";
+import "chromeperf/engine/task.proto";
+
+package chromeperf.engine;
+
+
+// A template for the initial state of a workflow.
+message WorkflowTemplate {
+  int64 id = 1;
+
+  // A short, human-readable name.
+  //
+  // E.g. "Telemetry Performance Test Suite".
+  string name = 2;
+
+  // A human-readable description.
+  //
+  // E.g. "Workflow for bisecting Telemetry-based benchmark metric regressions."
+  string description = 3;
+
+  // A description of user inputs to this workflow, suitable for autogenerating
+  // a form in a UI.
+  //
+  // In other words, this specifies the values a job creator can/should provide,
+  // and the resulting Workflow's Workflow.inputs will be populated with those
+  // values.
+  map<string, google.protobuf.Field> inputs = 4;
+
+  // The initial state of the Graph: tasks + dependencies.
+  map<string, Task> tasks = 5;
+  repeated Graph.Dependency dependencies = 6;
+
+  repeated EvaluatorDescription evaluators = 7;
+  repeated string luci_auth_groups = 8;
+}
+
+message WorkflowTemplates {
+  map<string, WorkflowTemplate> templates = 1;
+}
+
+
+message EvaluatorDescription {
+  // TODO
+}

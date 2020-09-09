@@ -11,11 +11,23 @@ import typing
 from google.protobuf import any_pb2
 
 from chromeperf.engine import actions
+from chromeperf.engine import graph_pb2
+from chromeperf.engine import task_pb2
 
 # Traversal states used in the graph traversal. We use these as marks for when
 # vertices are traversed, as how we would implement graph colouring in a graph
 # traversal (like Depth First Search).
 _NOT_EVALUATED, _CHILDREN_PENDING, _EVALUATION_DONE = (0, 1, 2)
+
+
+_TASKSTATE_STR_TO_PB_ENUM = {
+    'pending': task_pb2.Task.TaskState.PENDING,
+    'ongoing': task_pb2.Task.TaskState.ONGOING,
+    'cancelled': task_pb2.Task.TaskState.CANCELLED,
+    'completed': task_pb2.Task.TaskState.COMPLETED,
+    'failed': task_pb2.Task.TaskState.FAILED,
+    'unknown': task_pb2.Task.TaskState.UNSPECIFIED_TASKSTATE,
+}
 
 
 @dataclasses.dataclass
@@ -24,6 +36,15 @@ class TaskVertex:
   vertex_type: str
   payload: any_pb2.Any
   state: str = 'unknown'
+
+  def ToTaskProto(self) -> task_pb2.Task:
+    result = task_pb2.Task(
+        id=self.id,
+        type=self.vertex_type,
+        state=_TASKSTATE_STR_TO_PB_ENUM.get(self.state,
+            task_pb2.Task.TaskState.UNSPECIFIED_TASKSTATE))
+    result.payload.CopyFrom(self.payload)
+    return result
 
 
 @dataclasses.dataclass(frozen=True)
@@ -34,8 +55,17 @@ class Dependency:
 
 @dataclasses.dataclass
 class TaskGraph:
-  vertices: typing.List[TaskVertex]
-  edges: typing.List[Dependency]
+  vertices: typing.Set[TaskVertex]
+  edges: typing.Set[Dependency]
+
+  def ToProto(self) -> graph_pb2.Graph:
+    result = graph_pb2.Graph()
+    for vertex in self.vertices:
+      result[vertex.id] = vertex.ToTaskProto()
+    for edge in self.edges:
+      result.dependencies.add(from_=edge.from_, to=edge.to)
+    return result
+
 
 
 # TODO(fancl): Migrate all these namedtuple to dataclass
