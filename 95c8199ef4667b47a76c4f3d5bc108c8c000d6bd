@@ -284,6 +284,30 @@
       "revId": "95c8199ef4667b47a76c4f3d5bc108c8c000d6bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b1b999a_882914b6",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-09T19:17:51Z",
+      "side": 1,
+      "message": "I prefer to remove the hashing and start with something simple now. if in the future we found out it is actually unstable and causing issues, we can re-implement it. But if we implement it now, we would never know if it is actually helping or not.",
+      "parentUuid": "25d19e72_3f5545fd",
+      "range": {
+        "startLine": 517,
+        "startChar": 5,
+        "endLine": 517,
+        "endChar": 20
+      },
+      "revId": "95c8199ef4667b47a76c4f3d5bc108c8c000d6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
