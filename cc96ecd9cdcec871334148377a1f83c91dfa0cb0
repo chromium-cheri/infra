@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e300b0cf_d75b3264",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-09-09T22:35:17Z",
+      "side": 1,
+      "message": "Err.. Alex knows better.",
+      "revId": "cc96ecd9cdcec871334148377a1f83c91dfa0cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4db63a74_b5754ff0",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
         "patchSetId": 1
