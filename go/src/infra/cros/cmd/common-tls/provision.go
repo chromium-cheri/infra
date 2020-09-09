@@ -188,12 +188,8 @@ type partitionInfo struct {
 }
 
 // getPartitions returns the next kernel and root partitions to update.
-func getPartitions(c *client) (partitionInfo, error) {
+func getPartitions(c *client, r rootDev) (partitionInfo, error) {
 	var partInfo partitionInfo
-	r, err := getRootDev(c)
-	if err != nil {
-		return partInfo, fmt.Errorf("get partitions to update: failed to get root device, %s", err)
-	}
 
 	// Determine the next kernel and root.
 	rootDiskPartDelim := r.disk + r.partDelim
@@ -215,6 +211,36 @@ func getPartitions(c *client) (partitionInfo, error) {
 	default:
 		return partInfo, fmt.Errorf("get partitions to update: unexpected root partition number of %s", r.partNum)
 	}
+}
+
+// clearInactiveVerifiedDLCMarks will clear the verified marks for all DLCs in the inactive slots.
+func clearInactiveVerifiedDLCMarks(c *client, r rootDev) error {
+	// Stop dlcservice daemon in order to not interfere with clearing inactive verified DLCs.
+	if err := runCmd(c, "stop dlcservice"); err != nil {
+		log.Printf("clear inactive verified DLC marks: failed to stop dlcservice daemon, %s", err)
+	}
+	defer func() {
+		if err := runCmd(c, "start dlcservice"); err != nil {
+			log.Printf("clear inactive verified DLC marks: failed to start dlcservice daemon, %s", err)
+		}
+	}()
+
+	dlcSlot, err := getDLCSlot(r)
+	if err != nil {
+		return fmt.Errorf("clear inactive verified DLC marks: failed to get current DLC slot, %s", err)
+	}
+
+	inactiveDLCSlot := dlcSlotA
+	if dlcSlot == dlcSlotA {
+		inactiveDLCSlot = dlcSlotB
+	}
+
+	err = runCmd(c, fmt.Sprintf("rm -f %s", path.Join(dlcCacheDir, "*", "*", inactiveDLCSlot, dlcVerified)))
+	if err != nil {
+		return fmt.Errorf("clear inactive verified DLC marks: failed remove inactive verified DLCs, %s", err)
+	}
+
+	return nil
 }
 
 const (
@@ -344,14 +370,30 @@ func revertProvisionOS(c *client, partitions partitionInfo) {
 
 // provisionOS will provision the OS, but on failure it will set op.Result to longrunning.Operation_Error
 // and return the same error message
-func provisionOS(c *client, op *longrunning.Operation, imagePath string) error {
-	partitions, err := getPartitions(c)
+func provisionOS(c *client, op *longrunning.Operation, imagePath string, r rootDev) error {
+	partitions, err := getPartitions(c, r)
 	if err != nil {
 		errMsg := fmt.Sprintf("provisionOS: failed to get kernel and root partitions, %s", err)
 		op.Result = newOperationError(codes.Aborted, errMsg, tls.ProvisionResponse_REASON_PROVISIONING_FAILED)
 		return errors.New(errMsg)
 	}
 	stopSystemDaemons(c)
+
+	// Only clear the inactive verified DLC marks if the DLCs exist.
+	dlcsExist, err := pathExists(c, dlcLibDir)
+	if err != nil {
+		errMsg := fmt.Sprintf("provisionOS: failed to check if DLC is enabled, %s", err)
+		op.Result = newOperationError(codes.Aborted, errMsg, tls.ProvisionResponse_REASON_PROVISIONING_FAILED)
+		return errors.New(errMsg)
+	}
+	if dlcsExist == true {
+		if err = clearInactiveVerifiedDLCMarks(c, r); err != nil {
+			errMsg := fmt.Sprintf("provisionOS: failed to clear inactive verified DLC marks, %s", err)
+			op.Result = newOperationError(codes.Aborted, errMsg, tls.ProvisionResponse_REASON_PROVISIONING_FAILED)
+			return errors.New(errMsg)
+		}
+	}
+
 	if errs := installPartitions(c, imagePath, partitions); len(errs) > 0 {
 		errMsg := fmt.Sprintf("provisionOS: failed to provision the OS, %s", errs)
 		op.Result = newOperationError(codes.Aborted, errMsg, tls.ProvisionResponse_REASON_PROVISIONING_FAILED)
@@ -391,6 +433,120 @@ func verifyOSProvision(c *client, op *longrunning.Operation, expectedBuilderPath
 			actualBuilderPath, expectedBuilderPath, err)
 		op.Result = newOperationError(codes.Aborted, errMsg, tls.ProvisionResponse_REASON_PROVISIONING_FAILED)
 		return errors.New(errMsg)
+	}
+	return nil
+}
+
+const (
+	dlcCacheDir    = "/var/cache/dlc"
+	dlcImage       = "dlc.img"
+	dlcLibDir      = "/var/lib/dlcservice/dlc"
+	dlcPackage     = "package"
+	dlcSlotA       = "dlc_a"
+	dlcSlotB       = "dlc_b"
+	dlcVerified    = "verified"
+	dlcserviceUtil = "dlcservice_util"
+)
+
+func pathExists(c *client, path string) (bool, error) {
+	exists, err := runCmdOutput(c, fmt.Sprintf("[ -e %s ] && echo -n 1 || echo -n 0", path))
+	if err != nil {
+		return false, fmt.Errorf("path exists: failed to check if %s exists, %s", path, err)
+	}
+	return exists == "1", nil
+}
+
+func getDLCSlot(r rootDev) (string, error) {
+	switch r.partNum {
+	case partitionNumRootA:
+		return dlcSlotA, nil
+	case partitionNumRootB:
+		return dlcSlotB, nil
+	default:
+		return "", fmt.Errorf("get current DLC slot: invalid partition number %s", r.partNum)
+	}
+}
+
+func isDLCVerified(c *client, spec *tls.ProvisionRequest_DLCSpec, dlcSlot string) (bool, error) {
+	dlcID := spec.GetId()
+	verified, err := pathExists(c, path.Join(dlcLibDir, dlcID, dlcSlot, dlcVerified))
+	if err != nil {
+		return false, fmt.Errorf("is DLC verfied: failed to verify DLC %s, %s", dlcID, err)
+	}
+	return verified, nil
+}
+
+func installDLC(c *client, spec *tls.ProvisionRequest_DLCSpec, imagePath, dlcOutputDir string) error {
+	// TODO(crbug.com/1077056): Use CacheForDut from TLW server for images that
+	// need to be fetched. (e.g. kernel, root, stateful, DLCs, etc)
+	pathPrefix, err := getGsCacheURL(imagePath)
+	if err != nil {
+		return fmt.Errorf("install DLC: failed to get GS Cache server, %s", err)
+	}
+
+	dlcArtifactURL := path.Join(pathPrefix, "dlc", spec.GetId(), dlcPackage, dlcImage)
+	err = runCmd(c, fmt.Sprintf("mkdir -p %s && curl --output %s %s", dlcOutputDir, path.Join(dlcOutputDir, dlcImage), dlcArtifactURL))
+	if err != nil {
+		return fmt.Errorf("provision DLC: failed to provision DLC %s, %s", spec.GetId(), err)
+	}
+	return nil
+}
+
+func provisionDLCs(c *client, op *longrunning.Operation, imagePath string, r rootDev, specs []*tls.ProvisionRequest_DLCSpec) error {
+	if len(specs) == 0 {
+		return nil
+	}
+
+	dlcEnabled, err := pathExists(c, dlcLibDir)
+	if err != nil {
+		errMsg := fmt.Sprintf("provision DLCs: failed to check if dlcservice is enabled, %s", err)
+		op.Result = newOperationError(codes.Aborted, errMsg, tls.ProvisionResponse_REASON_PROVISIONING_FAILED)
+		return errors.New(errMsg)
+	}
+	if dlcEnabled == false {
+		errMsg := fmt.Sprintf("provision DLCs: cannot provision DLCs on OS without dlcservice support, %s", err)
+		op.Result = newOperationError(codes.Aborted, errMsg, tls.ProvisionResponse_REASON_INVALID_REQUEST)
+		return errors.New(errMsg)
+	}
+
+	// Stop dlcservice daemon in order to not interfere with provisioning DLCs.
+	if err := runCmd(c, "stop dlcservice"); err != nil {
+		log.Printf("provision DLCs: failed to stop dlcservice daemon, %s", err)
+	}
+	defer func() {
+		if err := runCmd(c, "start dlcservice"); err != nil {
+			log.Printf("provision DLCs: failed to start dlcservice daemon, %s", err)
+		}
+	}()
+
+	dlcSlot, err := getDLCSlot(r)
+	if err != nil {
+		errMsg := fmt.Sprintf("provision DLCs: failed to get current DLC slot, %s", err)
+		op.Result = newOperationError(codes.Aborted, errMsg, tls.ProvisionResponse_REASON_PROVISIONING_FAILED)
+		return errors.New(errMsg)
+	}
+
+	for _, spec := range specs {
+		dlcID := spec.GetId()
+		verified, err := isDLCVerified(c, spec, dlcSlot)
+		if err != nil {
+			errMsg := fmt.Sprintf("provision DLCs: verification failed for DLC %s, %s", dlcID, err)
+			op.Result = newOperationError(codes.Aborted, errMsg, tls.ProvisionResponse_REASON_PROVISIONING_FAILED)
+			return errors.New(errMsg)
+		}
+
+		// Skip provisioning the DLC if already verified.
+		if verified {
+			log.Printf("Provision DLC %s skipped as already verified", dlcID)
+			continue
+		}
+
+		dlcOutputDir := path.Join(dlcCacheDir, dlcID, dlcPackage, dlcSlot)
+		if err := installDLC(c, spec, imagePath, dlcOutputDir); err != nil {
+			errMsg := fmt.Sprintf("provision DLCs: failed to install DLC %s, %s", dlcID, err)
+			op.Result = newOperationError(codes.Aborted, errMsg, tls.ProvisionResponse_REASON_PROVISIONING_FAILED)
+			return errors.New(errMsg)
+		}
 	}
 	return nil
 }
@@ -476,6 +632,25 @@ func (s *server) provision(req *tls.ProvisionRequest, op *longrunning.Operation)
 	c.knownGood = true
 	defer s.clientPool.Put(addr, c)
 
+	// Get the current builder path.
+	builderPath, err := getBuilderPath(c)
+	if err != nil {
+		op.Result = newOperationError(
+			codes.Aborted,
+			fmt.Sprintf("provision: failed to get the builder path from DUT, %s", err),
+			tls.ProvisionResponse_REASON_PROVISIONING_FAILED)
+		return
+	}
+	// Get the root device.
+	r, err := getRootDev(c)
+	if err != nil {
+		op.Result = newOperationError(
+			codes.Aborted,
+			fmt.Sprintf("provision: failed to get root device from DUT, %s", err),
+			tls.ProvisionResponse_REASON_PROVISIONING_FAILED)
+		return
+	}
+
 	// Provision the OS.
 	select {
 	case <-ctx.Done():
@@ -486,18 +661,9 @@ func (s *server) provision(req *tls.ProvisionRequest, op *longrunning.Operation)
 		return
 	default:
 	}
-	// Get the current builder path.
-	builderPath, err := getBuilderPath(c)
-	if err != nil {
-		op.Result = newOperationError(
-			codes.Aborted,
-			fmt.Sprintf("provision: failed to get the builder path from DUT, %s", err),
-			tls.ProvisionResponse_REASON_PROVISIONING_FAILED)
-		return
-	}
 	// Only provision the OS if the DUT is not on the requested OS.
 	if builderPath != targetBuilderPath {
-		if err := provisionOS(c, op, imagePath); err != nil {
+		if err := provisionOS(c, op, imagePath, r); err != nil {
 			return
 		}
 		// After a reboot, need a new client connection so close the old one.
@@ -518,9 +684,30 @@ func (s *server) provision(req *tls.ProvisionRequest, op *longrunning.Operation)
 		if err := verifyOSProvision(c, op, targetBuilderPath); err != nil {
 			return
 		}
+		// Get the new root device after reboot.
+		r, err = getRootDev(c)
+		if err != nil {
+			op.Result = newOperationError(
+				codes.Aborted,
+				fmt.Sprintf("provision: failed to get root device from DUT after reboot, %s", err),
+				tls.ProvisionResponse_REASON_PROVISIONING_FAILED)
+			return
+		}
 	} else {
 		log.Printf("Provision skipped as DUT is already on builder path %s", builderPath)
 	}
 
-	// TODO(crbug.com/1077056): Provision DLCs.
+	// Provision DLCs.
+	select {
+	case <-ctx.Done():
+		op.Result = newOperationError(
+			codes.DeadlineExceeded,
+			"provision: timed out before provisioning DLCs",
+			tls.ProvisionResponse_REASON_PROVISIONING_TIMEDOUT)
+		return
+	default:
+	}
+	if err := provisionDLCs(c, op, imagePath, r, req.GetDlcSpecs()); err != nil {
+		return
+	}
 }
