@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "930ab113_57d5acfb",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-09T17:01:54Z",
+      "side": 1,
+      "message": "nit: I didn\u0027t see use cases like this be consistent throughout the code. But prefererably define a const string and format it with a variable instead of hardcoding this string everywhere.",
+      "range": {
+        "startLine": 221,
+        "startChar": 14,
+        "endLine": 221,
+        "endChar": 43
+      },
+      "revId": "95c8199ef4667b47a76c4f3d5bc108c8c000d6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa1da4b2_2cc9c952",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-09T17:01:54Z",
+      "side": 1,
+      "message": "This is not a good idea for testing whether the DLC exists or not. We might just change the location of dlcservice and that can cause problems. Its better to just check for /var/lib/dlcservice instead.",
+      "range": {
+        "startLine": 384,
+        "startChar": 1,
+        "endLine": 384,
+        "endChar": 49
+      },
+      "revId": "95c8199ef4667b47a76c4f3d5bc108c8c000d6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50b02c07_a53e42a0",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-09T17:01:54Z",
+      "side": 1,
+      "message": "you should not ready the file to hash it. This is slow. You need to hash it while downloading the image. Simple pipes would work I think.",
+      "range": {
+        "startLine": 517,
+        "startChar": 5,
+        "endLine": 517,
+        "endChar": 20
+      },
+      "revId": "95c8199ef4667b47a76c4f3d5bc108c8c000d6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
