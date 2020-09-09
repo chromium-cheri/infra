@@ -16,6 +16,40 @@
       "revId": "e501f8636adb658a1bb6f2a069cf0130f13ff345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1198f43b_55f9e5c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-09-09T18:01:52Z",
+      "side": 1,
+      "message": "LGTM, Thanks for investigating/fixing",
+      "revId": "e501f8636adb658a1bb6f2a069cf0130f13ff345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5d37fb9_e3e552aa",
+        "filename": "build/gae/luci-go/change-verifier.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-09-09T18:01:52Z",
+      "side": 1,
+      "message": "Just curious: Might this mean that any other files in this root dir will be included in the tarball?",
+      "revId": "e501f8636adb658a1bb6f2a069cf0130f13ff345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
