@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79ca32f3_dec9500a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-09-09T01:09:42Z",
+      "side": 1,
+      "message": "PTAL. This should fix redness in https://ci.chromium.org/p/infra-internal/builders/prod/infra-gae-tarballs-continuous",
+      "revId": "e501f8636adb658a1bb6f2a069cf0130f13ff345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
