@@ -260,6 +260,30 @@
       "revId": "95c8199ef4667b47a76c4f3d5bc108c8c000d6bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25d19e72_3f5545fd",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-09T18:29:23Z",
+      "side": 1,
+      "message": "If you want me to just remove the verification/hashing on the fly I can do so\n:)",
+      "parentUuid": "a50c39d5_fcbc4b9c",
+      "range": {
+        "startLine": 517,
+        "startChar": 5,
+        "endLine": 517,
+        "endChar": 20
+      },
+      "revId": "95c8199ef4667b47a76c4f3d5bc108c8c000d6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
