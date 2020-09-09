@@ -50,6 +50,24 @@
       "revId": "e501f8636adb658a1bb6f2a069cf0130f13ff345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd52c164_e80ab82c",
+        "filename": "build/gae/luci-go/change-verifier.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-09-09T19:12:46Z",
+      "side": 1,
+      "message": "No, \"inputsdir\" is just a point of reference for ${inputsdir} below. Only explicitly specified there (in \u0027go_gae_bundle\u0027 and \u0027copy\u0027 steps) is copied. go_gae_bundle in particular copies the directory with app.yaml entirely (to grab all other YAMLs and static resources), and then it discovers all *.go dependencies needed to compile main.go and copies only them.",
+      "parentUuid": "f5d37fb9_e3e552aa",
+      "revId": "e501f8636adb658a1bb6f2a069cf0130f13ff345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
