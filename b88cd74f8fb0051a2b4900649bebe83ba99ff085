@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "0c95a414_c0f38fb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-09T18:33:19Z",
+      "side": 1,
+      "message": "no bug, this doesn\u0027t add any additional blocking, but we do still need label setting on test platform side for cros-version",
+      "parentUuid": "abdb2268_098ee7e9",
+      "revId": "b88cd74f8fb0051a2b4900649bebe83ba99ff085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee440761_cb25320f",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 28
