@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bb74192_b2552044",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-09T01:20:53Z",
+      "side": 1,
+      "message": "This may impact BQ. Please let me know if it does.\nCan i run make dev-dumper and check BQ import?",
+      "revId": "be505b3e5ed73a3492f94a95ad6669ee910b592f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
