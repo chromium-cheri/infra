@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "e1455564_0485d8b3",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-09T07:36:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "af8ac880_5d02e42b",
+      "revId": "1620df899bc59bf9fb5913cb76d9d48cff4a7878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8d63595_b8681215",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/Makefile",
         "patchSetId": 6
@@ -59,6 +77,30 @@
     },
     {
       "key": {
+        "uuid": "6c83f2cf_87055e58",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-09T07:36:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d8d63595_b8681215",
+      "range": {
+        "startLine": 33,
+        "startChar": 21,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "1620df899bc59bf9fb5913cb76d9d48cff4a7878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9649fb22_12b2953c",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/Makefile",
         "patchSetId": 6
@@ -76,6 +118,24 @@
     },
     {
       "key": {
+        "uuid": "035a76be_050fa1fc",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-09T07:36:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9649fb22_12b2953c",
+      "revId": "1620df899bc59bf9fb5913cb76d9d48cff4a7878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de620098_ac5ed2be",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/README.md",
         "patchSetId": 6
@@ -90,6 +150,24 @@
       "revId": "1620df899bc59bf9fb5913cb76d9d48cff4a7878",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6293bff2_40f1b893",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-09T07:36:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "de620098_ac5ed2be",
+      "revId": "1620df899bc59bf9fb5913cb76d9d48cff4a7878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
