@@ -23,6 +23,30 @@
       "revId": "1725797438d1ce946bb1e9386de3bdd7ba07bfab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da852721_d41a24f3",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/webpack.config.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-09T07:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3bd8d2e_50527a29",
+      "range": {
+        "startLine": 48,
+        "startChar": 23,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "1725797438d1ce946bb1e9386de3bdd7ba07bfab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
