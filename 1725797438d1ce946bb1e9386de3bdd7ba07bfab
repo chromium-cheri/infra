@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3bd8d2e_50527a29",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/webpack.config.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-09T06:46:24Z",
+      "side": 1,
+      "message": "\u003e Missing trailing comma.\n\u003e To disable, add: // eslint-disable-line comma-dangle\n\nPlease fix.",
+      "parentUuid": "85ae14ca_59e505d0",
+      "range": {
+        "startLine": 48,
+        "startChar": 23,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "1725797438d1ce946bb1e9386de3bdd7ba07bfab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
