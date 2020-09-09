@@ -68,6 +68,30 @@
       "revId": "95c8199ef4667b47a76c4f3d5bc108c8c000d6bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56d9e75a_0a1abf1e",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-09T17:26:38Z",
+      "side": 1,
+      "message": "But to reiterate myself. I don\u0027t think you need to hash and do these kind of verification at all. The reason we do these checks for the platform provision is that that involves a reboot and there are many factors that can go wrong after rebooting (anything from partition table, firmware and firmware updates, etc). And we need to reboot anyway. But DLCs (similar to the stateful partition\u0027s content) do not need this check. You already trust the location you\u0027re downloading from and the image should be good. These types of unnecessary checking is just adding a  bit overhead to provisioning at a time and considering we do hundreds of thousdands of provisioning every week, they can add up.",
+      "parentUuid": "50b02c07_a53e42a0",
+      "range": {
+        "startLine": 517,
+        "startChar": 5,
+        "endLine": 517,
+        "endChar": 20
+      },
+      "revId": "95c8199ef4667b47a76c4f3d5bc108c8c000d6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
