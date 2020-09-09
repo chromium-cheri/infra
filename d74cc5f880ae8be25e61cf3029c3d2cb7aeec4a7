@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "113dac50_a1b36eeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-09T06:09:39Z",
+      "side": 1,
+      "message": "- Tracking unittests coverage here: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1126283\n- Changed function declarations to follow Google TS code style: https://g3doc.corp.google.com/javascript/typescript/g3doc/styleguide.md?cl\u003dhead#function-declarations",
+      "revId": "d74cc5f880ae8be25e61cf3029c3d2cb7aeec4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
