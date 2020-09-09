@@ -385,6 +385,30 @@
     },
     {
       "key": {
+        "uuid": "12b1f174_0b6a1093",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-09T01:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3358ba9_eeb6e0e2",
+      "range": {
+        "startLine": 336,
+        "startChar": 5,
+        "endLine": 336,
+        "endChar": 18
+      },
+      "revId": "5e65d66d71832770267fff30714fc9cc5a2f0e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6632521f_76cb170d",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 6
