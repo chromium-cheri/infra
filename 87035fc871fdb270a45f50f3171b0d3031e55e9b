@@ -16,6 +16,23 @@
       "revId": "87035fc871fdb270a45f50f3171b0d3031e55e9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60241540_50e811d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-09T05:48:30Z",
+      "side": 1,
+      "message": "I\u0027ll leave this up to Brian, but this seems reasonable to me; IIUC this just means that source will not be cached until this is properly fixed, but otherwise 3pp builders will keep chugging along.",
+      "revId": "87035fc871fdb270a45f50f3171b0d3031e55e9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
