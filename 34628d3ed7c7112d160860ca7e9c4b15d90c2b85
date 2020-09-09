@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5ee84aa_aae0848b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-09-09T23:16:00Z",
+      "side": 1,
+      "message": "verified in dev: https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket.appspot.com/8869593980194605936/+/u/execution_steps/Archive_all_test_logs_to_Google_Storage/call__phosphorus_/upload-to-gs/stderr\nskipped a symlink.",
+      "revId": "34628d3ed7c7112d160860ca7e9c4b15d90c2b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
