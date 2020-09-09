@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4db63a74_b5754ff0",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-09-09T22:33:04Z",
+      "side": 1,
+      "message": "I think you want `info.Mode() \u0026 os.ModeSymlink \u003d\u003d os.ModeSymlink` because this is a bitmask.",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 34
+      },
+      "revId": "cc96ecd9cdcec871334148377a1f83c91dfa0cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
