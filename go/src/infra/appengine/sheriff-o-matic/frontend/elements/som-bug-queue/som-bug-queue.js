@@ -120,23 +120,24 @@ class SomBugQueue extends Polymer.Element {
   }
 
   _computeBugs(bugQueueJson, uncachedBugsJson) {
-    const hasBugJson = bugQueueJson && bugQueueJson.items;
+    const hasBugJson = bugQueueJson && bugQueueJson.issues;
 
-    const hasUncachedJson = uncachedBugsJson && uncachedBugsJson.items;
+    const hasUncachedJson = uncachedBugsJson && uncachedBugsJson.issues;
     if (!hasBugJson && !hasUncachedJson) {
       return [];
     } else if (!hasUncachedJson) {
-      return bugQueueJson.items;
+      return bugQueueJson.issues;
     }
-    return uncachedBugsJson.items;
+    return uncachedBugsJson.issues;
   }
 
   _computeBugsByPriority(bugs) {
     // update last updated time as relative time
     for (let i = 0; i < bugs.length; i++) {
-      if (bugs[i].updated) {
-        bugs[i].updated = moment.tz(bugs[i].updated,
-            'Atlantic/Reykjavik').fromNow();
+      if (bugs[i].modify_time) {
+        bugs[i].modify_time = moment(
+          bugs[i].modify_time.seconds * 1000
+        ).fromNow();
       }
     }
     const buckets = bugs.reduce((function(obj, b) {
@@ -164,17 +165,32 @@ class SomBugQueue extends Polymer.Element {
   }
 
   _computePriority(bug) {
-    if (!bug || !bug.labels) {
+    if (!bug || !bug.field_values) {
       return this.UNSET_PRIORITY;
     }
-    for (let i = 0; i < bug.labels.length; i++) {
-      const match = bug.labels[i].match(/^Pri-(\d)$/);
+    for (let i = 0; i < bug.field_values.length; i++) {
+      const field = bug.field_values[i].field;
+      const match = field.match(/^projects\/.+\/fieldDefs\/11$/);
       if (match) {
-        const result = parseInt(match[1]);
+        const result = bug.field_values[i].value;
         return result !== NaN ? result : this.UNSET_PRIORITY;
       }
     }
     return this.UNSET_PRIORITY;
+  }
+
+  _computeProject(bug) {
+    const match = bug.name.match(/^projects\/(.+)\/issues\/(.+)$/);
+    if (match) {
+      return match[1];
+    }
+  }
+
+  _computeBugId(bug) {
+    const match = bug.name.match(/^projects\/(.+)\/issues\/(.+)$/);
+    if (match) {
+      return match[2];
+    }
   }
 
   _computeShowNoBugs(bugs, bugsLoaded, error) {
@@ -187,9 +203,8 @@ class SomBugQueue extends Polymer.Element {
       return [];
     }
     bugQueueLabel = bugQueueLabel || '';
-    return labels.filter((label) => {
-      return label.toLowerCase() != bugQueueLabel.toLowerCase() &&
-        !label.match(/^Pri-(\d)$/);
+    return labels.map((label) => label.label).filter((label) => {
+      return label.toLowerCase() != bugQueueLabel.toLowerCase();
     });
   }
 
