@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f92b2c9_ba6b7ccc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-09-09T18:07:39Z",
+      "side": 1,
+      "message": "Reminder that we will use a traffic split to divert a fraction of bq export tasks to the push queue, the handler for which is already installed.",
+      "revId": "0ef2c3b1daf26888f529a1740ad03826b737e97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
