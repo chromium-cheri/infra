@@ -8,7 +8,7 @@ import urllib
 import pytest
 
 
-@pytest.fixture(autouse=True)
+@pytest.fixture(autouse=True, scope='session')
 def datastoreEmulatorReset():
   url = f'http://{os.getenv("DATASTORE_EMULATOR_HOST")}/reset'
   urllib.request.urlopen(urllib.request.Request(url, method="POST"))
