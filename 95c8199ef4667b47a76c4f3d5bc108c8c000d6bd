@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fbfc2e6c_398b26d5",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-09T17:42:06Z",
+      "side": 1,
+      "message": "I\u0027ll make it the same as the function name, but I think when looking at the logs, it\u0027s easier to find if it\u0027s hardcoded in the logs.",
+      "parentUuid": "930ab113_57d5acfb",
+      "range": {
+        "startLine": 221,
+        "startChar": 14,
+        "endLine": 221,
+        "endChar": 43
+      },
+      "revId": "95c8199ef4667b47a76c4f3d5bc108c8c000d6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa1da4b2_2cc9c952",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2020-09-09T17:01:54Z",
       "side": 1,
       "message": "This is not a good idea for testing whether the DLC exists or not. We might just change the location of dlcservice and that can cause problems. Its better to just check for /var/lib/dlcservice instead.",
+      "range": {
+        "startLine": 384,
+        "startChar": 1,
+        "endLine": 384,
+        "endChar": 49
+      },
+      "revId": "95c8199ef4667b47a76c4f3d5bc108c8c000d6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf0fe6ca_cfd2839a",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-09T17:42:06Z",
+      "side": 1,
+      "message": "What about `/etc/init/dlcservice.conf`?\nSince lib name might change later.",
+      "parentUuid": "fa1da4b2_2cc9c952",
       "range": {
         "startLine": 384,
         "startChar": 1,
@@ -83,6 +131,30 @@
       "side": 1,
       "message": "But to reiterate myself. I don\u0027t think you need to hash and do these kind of verification at all. The reason we do these checks for the platform provision is that that involves a reboot and there are many factors that can go wrong after rebooting (anything from partition table, firmware and firmware updates, etc). And we need to reboot anyway. But DLCs (similar to the stateful partition\u0027s content) do not need this check. You already trust the location you\u0027re downloading from and the image should be good. These types of unnecessary checking is just adding a  bit overhead to provisioning at a time and considering we do hundreds of thousdands of provisioning every week, they can add up.",
       "parentUuid": "50b02c07_a53e42a0",
+      "range": {
+        "startLine": 517,
+        "startChar": 5,
+        "endLine": 517,
+        "endChar": 20
+      },
+      "revId": "95c8199ef4667b47a76c4f3d5bc108c8c000d6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5901f33e_175a2cf9",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-09T17:42:06Z",
+      "side": 1,
+      "message": "If we tee and hash at the same time while curling, there is very low overhead.\n\nVerifying against the rootfs manifest provides a check to see that it\u0027ll work with the OS it\u0027s fetched for.\nThe downloaded file is the one we want from GS/verified location, but if the OS has a corrupted rootfs it won\u0027t be able to use the good DLC even if the provision successfully finishes.\n\nI think the idea of hashing while curling is great!\nCan we move forward with keeping it?",
+      "parentUuid": "56d9e75a_0a1abf1e",
       "range": {
         "startLine": 517,
         "startChar": 5,
