@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fda502ad_2d6e1673",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-09T23:55:05Z",
+      "side": 1,
+      "message": "you\u0027re not verifying the DLC here. You\u0027re just checking whether it is verified or not. So I think this maybe needs rewording?",
+      "range": {
+        "startLine": 474,
+        "startChar": 54,
+        "endLine": 474,
+        "endChar": 64
+      },
+      "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f88b5db_74e72739",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-09T23:55:05Z",
+      "side": 1,
+      "message": "nit: wouldn\u0027t it be simpler just to assume if it fails to get the path, it doesn\u0027t exist? Look my comment below.",
+      "range": {
+        "startLine": 500,
+        "startChar": 20,
+        "endLine": 500,
+        "endChar": 30
+      },
+      "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61042720_d06da6ea",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-09T23:55:05Z",
+      "side": 1,
+      "message": "reword",
+      "range": {
+        "startLine": 502,
+        "startChar": 60,
+        "endLine": 502,
+        "endChar": 82
+      },
+      "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "336d6544_e81a1b46",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-09T23:55:05Z",
+      "side": 1,
+      "message": "I don\u0027t think this is valid anymore right. Because if a DLC doesn\u0027t exist, it is not an invalid request.",
+      "range": {
+        "startLine": 508,
+        "startChar": 59,
+        "endLine": 508,
+        "endChar": 99
+      },
+      "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a28764c5_957036af",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-09T23:55:05Z",
+      "side": 1,
+      "message": "make the content of this for loop into a function so you can later parallelize it? It makes sense installing one DLC have its own function. no?\n\nEdit: reading the rest of the loop, it maybe make sense to move these few initial pieces for verification check into InstallDlc. So install DLC will just return if it was already verified.",
+      "range": {
+        "startLine": 529,
+        "startChar": 2,
+        "endLine": 529,
+        "endChar": 26
+      },
+      "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e2e5839_62c70c6f",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-09T23:55:05Z",
+      "side": 1,
+      "message": "nit: would\u0027ve been faster if we get the list of all verified DLCs in one command and then just compare them locally. That saves one SSH trip for each DLC. Just a suggestion, it is probably gonna be complicated.",
+      "range": {
+        "startLine": 531,
+        "startChar": 19,
+        "endLine": 531,
+        "endChar": 32
+      },
+      "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d47af94_f169e86d",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-09T23:55:05Z",
+      "side": 1,
+      "message": "reword. we\u0027re not verifying the DLC here.",
+      "range": {
+        "startLine": 533,
+        "startChar": 42,
+        "endLine": 533,
+        "endChar": 61
+      },
+      "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2caeccc_b50b10d3",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-09T23:55:05Z",
+      "side": 1,
+      "message": "moving this seems to be unrelated to this CL?",
+      "range": {
+        "startLine": 635,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 2
+      },
+      "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e628b5fe_f54b80c1",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-09T23:55:05Z",
+      "side": 1,
+      "message": "would be nice to print how much the timeout was too.",
+      "range": {
+        "startLine": 705,
+        "startChar": 15,
+        "endLine": 705,
+        "endChar": 49
+      },
+      "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
