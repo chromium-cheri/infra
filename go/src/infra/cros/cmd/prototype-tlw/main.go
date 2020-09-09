@@ -18,12 +18,15 @@ var (
 
 func main() {
 	flag.Parse()
+	fmt.Sprintf("127.0.0.1:%d", *port)
 	l, err := net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", *port))
 	if err != nil {
 		log.Fatalf("dev-tlw: %s", err)
 	}
 	s := server{}
+	fmt.Println("HERE!!")
 	if err := s.Serve(l); err != nil {
 		log.Fatalf("dev-tlw: %s", err)
 	}
+	fmt.Println("THERE!")
 }
