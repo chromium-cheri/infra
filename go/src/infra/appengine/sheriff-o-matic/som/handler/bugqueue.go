@@ -12,6 +12,7 @@ import (
 
 	"infra/appengine/sheriff-o-matic/som/model"
 	"infra/monorail"
+	monorailv3 "infra/monorailv2/api/v3/api_proto"
 
 	"golang.org/x/net/context"
 
@@ -23,6 +24,7 @@ import (
 	"go.chromium.org/luci/gae/service/memcache"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
+	"google.golang.org/grpc"
 )
 
 const (
@@ -34,9 +36,15 @@ var (
 		nil, field.String("label"))
 )
 
+// IssueClient is for testing purpose
+type IssueClient interface {
+	SearchIssues(context.Context, *monorailv3.SearchIssuesRequest, ...grpc.CallOption) (*monorailv3.SearchIssuesResponse, error)
+}
+
 // BugQueueHandler handles bug queue-related requests.
 type BugQueueHandler struct {
 	Monorail               monorail.MonorailClient
+	MonorailIssueClient    IssueClient
 	DefaultMonorailProject string
 }
 
@@ -62,6 +70,22 @@ func (bqh *BugQueueHandler) getBugsFromMonorail(c context.Context, q string, pro
 
 	logging.Debugf(c, "Fetch to monorail took %v. Got %d bugs.", clock.Now(c).Sub(before), res.TotalResults)
 	return res, nil
+}
+
+func (bqh *BugQueueHandler) getBugsFromMonorailV3(c context.Context, q string, projectID string) (*monorailv3.SearchIssuesResponse, error) {
+	projects := []string{"projects/" + projectID}
+	req := monorailv3.SearchIssuesRequest{
+		Projects: projects,
+		Query:    q,
+	}
+	before := clock.Now(c)
+	resp, err := bqh.MonorailIssueClient.SearchIssues(c, &req)
+	if err != nil {
+		logging.Errorf(c, "error searching issues: %v", err)
+		return nil, err
+	}
+	logging.Debugf(c, "Fetch to monorail took %v. Got %d bugs.", clock.Now(c).Sub(before), len(resp.Issues))
+	return resp, err
 }
 
 // Switches chromium.org emails for google.com emails and vice versa.
@@ -105,6 +129,7 @@ func (bqh *BugQueueHandler) GetBugQueueHandler(ctx *router.Context) {
 }
 
 // GetUncachedBugsHandler bypasses the cache to return the bug queue for current user and tree.
+// TODO (nqmtuan): This is not used. We should remove it.
 func (bqh *BugQueueHandler) GetUncachedBugsHandler(ctx *router.Context) {
 	c, w, p := ctx.Context, ctx.Writer, ctx.Params
 
@@ -112,12 +137,12 @@ func (bqh *BugQueueHandler) GetUncachedBugsHandler(ctx *router.Context) {
 
 	user := auth.CurrentIdentity(c)
 	email := getAlternateEmail(user.Email())
-	q := fmt.Sprintf("label:%[1]s -has:owner OR label:%[1]s owner:%s OR owner:%s label:%[1]s",
+	q := fmt.Sprintf("is:open (label:%[1]s -has:owner OR label:%[1]s owner:%s OR owner:%s label:%[1]s)",
 		label, user.Email(), email)
 
-	bugs, err := bqh.getBugsFromMonorail(c, q, bqh.GetMonorailProjectNameFromLabel(c, label), monorail.IssuesListRequest_OPEN)
+	bugs, err := bqh.getBugsFromMonorailV3(c, q, bqh.GetMonorailProjectNameFromLabel(c, label))
 	if err != nil && bugs != nil {
-		bugQueueLength.Set(c, int64(bugs.TotalResults), label)
+		bugQueueLength.Set(c, int64(len(bugs.Issues)), label)
 	}
 
 	out, err := json.Marshal(bugs)
@@ -132,8 +157,8 @@ func (bqh *BugQueueHandler) GetUncachedBugsHandler(ctx *router.Context) {
 
 // Makes a request to Monorail for bugs in a label and caches the results.
 func (bqh *BugQueueHandler) refreshBugQueue(c context.Context, label string, projectID string) (memcache.Item, error) {
-	q := fmt.Sprintf("label=%s", label)
-	res, err := bqh.getBugsFromMonorail(c, q, projectID, monorail.IssuesListRequest_OPEN)
+	q := fmt.Sprintf("is:open (label=%s)", label)
+	res, err := bqh.getBugsFromMonorailV3(c, q, projectID)
 
 	if err != nil {
 		return nil, err
