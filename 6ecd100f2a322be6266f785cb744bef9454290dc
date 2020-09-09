@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32fc79cb_e7c5bfe6",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/results_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-09-09T22:24:37Z",
+      "side": 1,
+      "message": "Take note: defaults have changed.\n\nimo, empty links are better than corrupt links though.",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 29
+      },
+      "revId": "6ecd100f2a322be6266f785cb744bef9454290dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
