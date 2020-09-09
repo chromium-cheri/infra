@@ -260,12 +260,14 @@ func ToMachineLSEs(hosts []*crimson.PhysicalHost, vms []*crimson.VM, machines []
 		if machine, ok := hostToMachine[vm.GetHost()]; ok {
 			zone = ToZone(strings.ToLower(machine.GetDatacenter())).String()
 		}
+		mac := parseMacFromDesp(vm.GetDescription())
 		v := &ufspb.VM{
 			Name: name,
 			OsVersion: &ufspb.OSVersion{
 				Value: vm.GetOs(),
 			},
 			Hostname:         name,
+			MacAddress:       mac,
 			Vlan:             GetBrowserLabName(Int64ToStr(vm.GetVlan())),
 			Ip:               vm.GetIpv4(),
 			Zone:             zone,
@@ -407,4 +409,15 @@ func ToZone(datacenter string) ufspb.Zone {
 // GetNicName formats a nic name with its attached machine
 func GetNicName(nicName, machineName string) string {
 	return fmt.Sprintf("%s:%s", machineName, nicName)
+}
+
+func parseMacFromDesp(desp string) string {
+	if !strings.HasPrefix(desp, "MAC") {
+		return ""
+	}
+	mac := desp[4:]
+	if parsedMac, err := ParseMac(mac); err == nil {
+		return parsedMac
+	}
+	return ""
 }
