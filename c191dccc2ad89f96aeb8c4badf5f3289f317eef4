@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c605b141_928558c2",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/repair-form/repair-form.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-10T19:34:42Z",
+      "side": 1,
+      "message": "Done. I fixed the issue by changing state. The checkbox updates when the state updates.",
+      "parentUuid": "6b2a2fbb_e0c0df74",
+      "range": {
+        "startLine": 377,
+        "startChar": 2,
+        "endLine": 381,
+        "endChar": 3
+      },
+      "revId": "c191dccc2ad89f96aeb8c4badf5f3289f317eef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b897d8d_831c3d13",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/repair-form/repair-form.ts",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "c191dccc2ad89f96aeb8c4badf5f3289f317eef4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8580ed76_a0b4f407",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/repair-form/repair-form.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-10T19:34:42Z",
+      "side": 1,
+      "message": "Done. There are error handlers in the dispatch action, but I changed the last block to a finally block since it makes more sense.",
+      "parentUuid": "2b897d8d_831c3d13",
+      "range": {
+        "startLine": 659,
+        "startChar": 4,
+        "endLine": 668,
+        "endChar": 11
+      },
+      "revId": "c191dccc2ad89f96aeb8c4badf5f3289f317eef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
