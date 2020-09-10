@@ -32,6 +32,15 @@ from tracker import tracker_bizobj
 from tracker import tracker_constants
 from tracker import tracker_helpers
 
+import urllib
+import grpc
+import google
+from google.cloud.tasks_v2 import CloudTasksClient
+
+# TODO(developer) abstract into helper.
+# client = CloudTasksClient()
+client = CloudTasksClient(channel=grpc.insecure_channel("127.0.0.1:9090"))
+
 
 # Maximum number of filer rules that can be specified in a given
 # project.  This helps us bound the amount of time needed to
@@ -79,6 +88,36 @@ def RecomputeAllDerivedFields(cnxn, services, project, config):
     taskqueue.add(
       url=urls.RECOMPUTE_DERIVED_FIELDS_TASK + '.do', params=params)
     shard_id = (shard_id + 1) % settings.num_logical_shards
+
+
+    #################################
+
+    # Create a client.
+
+    # TODO(developer): Read from settings.py
+    project = 'monorail-dev'
+    queue = 'default'
+    location = 'us-central1'
+    # payload = 'hello'
+
+    # Construct the fully qualified queue name.
+    parent = client.queue_path(project, location, queue)
+
+    # Construct the request body.
+    task = {
+            'app_engine_http_request': {  # Specify the type of request.
+                'http_method': 'POST',
+                'relative_uri': urls.RECOMPUTE_DERIVED_FIELDS_TASK + '.do?' + urllib.urlencode(params)
+            }
+    }
+
+    try:
+      response = client.create_task(parent=parent, task=task)
+      print('Created task {}'.format(response.name))
+    except google.api_core.exceptions.GoogleAPICallError:
+      print('Oh no could not authenticate for cloud task creation')
+
+    #################################
 
 
 def RecomputeAllDerivedFieldsNow(
