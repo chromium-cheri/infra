@@ -422,6 +422,30 @@
       "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e4878df_7217572b",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-10T18:15:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eb05fcff_6d2ddb12",
+      "range": {
+        "startLine": 705,
+        "startChar": 15,
+        "endLine": 705,
+        "endChar": 49
+      },
+      "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

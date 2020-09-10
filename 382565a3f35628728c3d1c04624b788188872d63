@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9747e0cb_a9a99680",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-10T18:15:48Z",
+      "side": 1,
+      "message": "sorry, these ones seems to be totally unrelated to this CL.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "382565a3f35628728c3d1c04624b788188872d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9a9e450_bfb5629a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-09-10T18:15:48Z",
+      "side": 1,
+      "message": "LGTM from my POV.",
+      "revId": "382565a3f35628728c3d1c04624b788188872d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
