@@ -16,6 +16,24 @@
       "revId": "2378fa0dea6922a33478ce55aa732f274916d523",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ca2a4e8_55097dbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-10T23:45:31Z",
+      "side": 1,
+      "message": "Since it\u0027s a 1 : 1 with already something existing, wouldn\u0027t it be fine to take a clean fork first?",
+      "parentUuid": "749ac8ec_f3891cd0",
+      "revId": "2378fa0dea6922a33478ce55aa732f274916d523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
