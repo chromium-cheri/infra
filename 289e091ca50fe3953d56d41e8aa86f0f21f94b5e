@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "937bbb74_0e1a7c02",
+        "filename": "appengine/monorail/api/v3/api_proto/project_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-09-10T00:23:36Z",
+      "side": 1,
+      "message": "examples in: https://github.com/googleapis/googleapis/blob/master/google/api/resource.proto\n\nand all examples i found of google3 used snake_case, so this was bothering me.",
+      "revId": "289e091ca50fe3953d56d41e8aa86f0f21f94b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
