@@ -22,6 +22,30 @@
       "revId": "79b6e361963145bc1ce1fa22e213809ddd80e153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c168c60_1eb8967a",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/repair-form/repair-form.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-10T20:02:10Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "93bc2558_02e723bc",
+      "range": {
+        "startLine": 290,
+        "startChar": 51,
+        "endLine": 290,
+        "endChar": 54
+      },
+      "revId": "79b6e361963145bc1ce1fa22e213809ddd80e153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
