@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7d5f04c_d6a158d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-10T12:44:43Z",
+      "side": 1,
+      "message": "Finally, we\u0027re at a state where we can start reviewing this at some level.\n\nPlease focus on the following:\n\n- Readability\n- Testing strategy\n- Opportunities for refactoring/cleanup",
+      "revId": "46fea5095844b47c6d29af3a89376724e206bb4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b3cbf08_728ac6c9",
+        "filename": "chromeperf/tox.ini",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-10T12:44:43Z",
+      "side": 1,
+      "message": "It seems the parallel execution is causing contention issues, and we\u0027re encountering some grpc errors. I\u0027d like us to understand how to fix that, but I don\u0027t think it should block review of this CL.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 107
+      },
+      "revId": "46fea5095844b47c6d29af3a89376724e206bb4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
