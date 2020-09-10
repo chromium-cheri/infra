@@ -16,6 +16,29 @@
       "revId": "daef4170df83e99b3f011c971fc2310f5a9c83ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c11f9bce_cfbbe98e",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-09-10T23:48:52Z",
+      "side": 1,
+      "message": "any worry about getting throttled due to a high QPS, i.e. if each file uploads very quickly?",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 91,
+        "endChar": 81
+      },
+      "revId": "daef4170df83e99b3f011c971fc2310f5a9c83ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
