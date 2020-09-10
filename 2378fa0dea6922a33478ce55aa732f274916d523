@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "749ac8ec_f3891cd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-10T23:39:06Z",
+      "side": 1,
+      "message": "Instead of having an independent fork CL, better to merge with the code that uses operations so it can be reviewed together.  Since it\u0027s a fork, it doesn\u0027t have to be an exact copy anyway.  During code review, we may want to tweak the manager for our purposes (hence the fork).",
+      "revId": "2378fa0dea6922a33478ce55aa732f274916d523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
