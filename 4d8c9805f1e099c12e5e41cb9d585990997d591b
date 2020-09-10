@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e8156de6_4666884c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-09-10T04:24:27Z",
+      "side": 1,
+      "message": "Yes, I tested on staging and they seems to be OK, e.g. https://sheriff-o-matic-staging.appspot.com/fuchsia",
+      "parentUuid": "948451f4_0d2ca639",
+      "revId": "4d8c9805f1e099c12e5e41cb9d585990997d591b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a0d52bc_7bc273d1",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/monorail.go",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2020-09-10T03:17:59Z",
       "side": 1,
       "message": "optional recommendation: referring to these, or noting somewhere, that these are specifically \"resource names\" for priority field defs might make things more clear since resource names are new and they\u0027re different from field def names (e.g. \"Priority\") or IDs.",
+      "revId": "4d8c9805f1e099c12e5e41cb9d585990997d591b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b3d64f6_e62475e6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/monorail.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-09-10T04:24:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a0d52bc_7bc273d1",
       "revId": "4d8c9805f1e099c12e5e41cb9d585990997d591b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

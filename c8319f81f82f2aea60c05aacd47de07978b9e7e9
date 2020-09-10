@@ -22,6 +22,30 @@
       "revId": "c8319f81f82f2aea60c05aacd47de07978b9e7e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58348f55_0f08541f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/bugqueue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-09-10T04:24:27Z",
+      "side": 1,
+      "message": "I think currently SoM also does not get more than 100 bugs for bug queue. I\u0027ve added a TODO for pagination if it turns out to be necessary, but for the moment, I think it is OK.",
+      "parentUuid": "2e25005a_81bd4e22",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 4
+      },
+      "revId": "c8319f81f82f2aea60c05aacd47de07978b9e7e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
