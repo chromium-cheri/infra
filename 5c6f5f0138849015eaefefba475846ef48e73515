@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "a2549f7f_61638553",
+        "filename": "appengine/monorail/api/v3/api_proto/project_objects.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-09-10T00:40:21Z",
+      "side": 1,
+      "message": "forgot we\u0027re changing these too. Updated.",
+      "parentUuid": "f0a48dc4_e6bf3690",
+      "range": {
+        "startLine": 387,
+        "startChar": 47,
+        "endLine": 387,
+        "endChar": 58
+      },
+      "revId": "5c6f5f0138849015eaefefba475846ef48e73515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a9399d3_1678e6e4",
         "filename": "appengine/monorail/api/v3/api_proto/user_objects.proto",
         "patchSetId": 4
@@ -62,6 +86,30 @@
       "revId": "5c6f5f0138849015eaefefba475846ef48e73515",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "825bfa51_1f286e77",
+        "filename": "appengine/monorail/api/v3/api_proto/user_objects.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-09-10T00:40:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a9399d3_1678e6e4",
+      "range": {
+        "startLine": 138,
+        "startChar": 50,
+        "endLine": 138,
+        "endChar": 55
+      },
+      "revId": "5c6f5f0138849015eaefefba475846ef48e73515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
