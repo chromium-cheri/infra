@@ -14,8 +14,8 @@ import {css, customElement, html, LitElement, property, TemplateResult} from 'li
 import {isEmpty} from 'lodash';
 import {connect} from 'pwa-helpers';
 
-import {createRepairRecord, updateRepairRecord} from '../../state/actions';
-import {store} from '../../state/store';
+import {createRepairRecord, getRepairRecord, updateRepairRecord} from '../../state/actions';
+import {store, thunkDispatch} from '../../state/store';
 import {TYPE_DUT, TYPE_LABSTATION, TYPE_UNKNOWN} from '../constants';
 
 import * as repairConst from './repair-form-constants';
@@ -104,7 +104,7 @@ enum FormAction {
     `];
   }
 
-  @property({type: Boolean}) submitDisabled = false;
+  @property({type: Boolean}) submitting = false;
   @property({type: Object}) user;
   // Device information received from RPC.
   @property({type: Object}) deviceInfo;
@@ -124,6 +124,7 @@ enum FormAction {
     this.user = state.user;
     this.formAction = this.recordInfo ? FormAction.UPDATE : FormAction.CREATE;
     this.initRecordObject();
+    console.log(this.recordObj);
   }
 
   /**
@@ -194,7 +195,6 @@ enum FormAction {
     } else if (this.deviceInfo && this.recordInfo) {
       this.recordObj = this.getExistingRecordObj();
     }
-    console.log('Record Object', this.recordObj);
   }
 
   /**
@@ -288,18 +288,18 @@ enum FormAction {
   buildRepairDropdown(configObj: repairConst.DropdownActionsConfig) {
     const componentName: string = configObj.componentName;
     const stateName: string = configObj.stateName;
-    const actionsList: Map<string, number> = configObj.actionList;
+    const actionsList: Map<string, {[key: string]: any}> = configObj.actionList;
     const actionsListHtml: Array<TemplateResult> = [];
     const helperText: string = configObj.helperText || '';
-    const idName: string = componentName.toLowerCase().split(/\s/).join('-');
 
-    for (const [key, value] of actionsList.entries()) {
+    for (const [key, obj] of actionsList.entries()) {
       actionsListHtml.push(html`
         <mwc-list-item
           .name="${stateName}"
-          value="${value}"
-          ?selected="${this.recordObj[stateName].has(value)}"
-          ?activated="${this.recordObj[stateName].has(value)}"
+          timeValue="${obj.timeVal}"
+          value="${obj.enumVal}"
+          ?selected="${this.recordObj[stateName].has(obj.enumVal)}"
+          ?activated="${this.recordObj[stateName].has(obj.enumVal)}"
           @click="${this.handleRepairDropdown}">
           ${key}
         </mwc-list-item>
@@ -307,9 +307,10 @@ enum FormAction {
     }
 
     return html`
-      <div id="${idName}-repair-actions" class="repair-dropdown">
+      <div id="${stateName}" class="repair-dropdown">
         <mwc-select
           label="${componentName}"
+          ?disabled="${this.submitting}"
           helper="${helperText}">
           ${actionsListHtml}
         </mwc-select>
@@ -325,18 +326,19 @@ enum FormAction {
    * @returns         Lit HTML for the dropdown.
    */
   buildRepairCheckboxes(configObj: repairConst.CheckboxActionsConfig) {
-    const idName: string = configObj.idName;
     const stateName: string = configObj.stateName;
-    const actionsList: Map<string, number> = configObj.actionList;
+    const actionsList: Map<string, {[key: string]: any}> = configObj.actionList;
     const actionsListHtml: Array<TemplateResult> = [];
 
-    for (const [key, value] of actionsList.entries()) {
+    for (const [key, obj] of actionsList.entries()) {
       actionsListHtml.push(html`
         <mwc-formfield label="${key}">
           <mwc-checkbox
             .name="${stateName}"
-            value="${value}"
-            ?checked="${this.recordObj[stateName].has(value)}"
+            timeValue="${obj.timeVal}"
+            value="${obj.enumVal}"
+            ?disabled="${this.submitting}"
+            ?checked="${this.recordObj[stateName].has(obj.enumVal)}"
             @change="${this.handleRepairCheckboxes}">
           </mwc-checkbox>
         </mwc-formfield>
@@ -344,7 +346,7 @@ enum FormAction {
     }
 
     return html`
-      <div id="${idName}-repair-actions" class="repair-checkboxes">
+      <div id="${stateName}" class="repair-checkboxes">
         ${actionsListHtml}
       </div>
     `
@@ -353,16 +355,34 @@ enum FormAction {
   /** Form input handlers */
 
   handleRepairDropdown(e: InputEvent) {
-    this.recordObj[(<HTMLSelectElement>e.target!).name] =
-        [parseInt((<HTMLSelectElement>e.target!).value)];
+    const el = (<HTMLSelectElement>e.target!);
+    this.recordObj[el.name] = [parseInt(el.value)];
+
+    // Subtract old value from timeTaken.
+    const prevTimeVal: string =
+        this.shadowRoot!
+            .querySelector(`#${el.name} > mwc-select > mwc-list-item[selected]`)
+            ?.getAttribute('timeValue') ||
+        '0';
+    this.recordObj.timeTaken -= parseInt(prevTimeVal);
+
+    // Add newly selected value to timeTaken.
+    this.recordObj.timeTaken += parseInt(el.getAttribute('timeValue') || '0');
   };
 
   handleRepairCheckboxes(e: InputEvent) {
     const t: any = e.target;
     const v: number = parseInt(t.value);
+    const timeVal: number = parseInt(t.getAttribute('timeValue'));
     const n: string = t.name;
 
-    t.checked ? this.recordObj[n].add(v) : this.recordObj[n].delete(v);
+    if (t.checked) {
+      this.recordObj[n].add(v);
+      this.recordObj.timeTaken += timeVal;
+    } else {
+      this.recordObj[n].delete(v);
+      this.recordObj.timeTaken -= timeVal;
+    };
   };
 
   handleCheckboxChange(field: string, e: InputEvent) {
@@ -372,6 +392,12 @@ enum FormAction {
   handleIssueFixedChange(e: InputEvent) {
     this.handleCheckboxChange('issueFixed', e);
   };
+
+  resetIssueFixed() {
+    const el = <HTMLInputElement>this.shadowRoot!.querySelector('#issueFixed');
+    const inputEl = <HTMLInputElement>el.shadowRoot!.querySelector('input');
+    inputEl.checked = this.recordObj.issueFixed;
+  }
 
   handleReplacementRequestedChange(e: InputEvent) {
     this.handleCheckboxChange('replacementRequested', e);
@@ -508,27 +534,33 @@ enum FormAction {
           <div id="repair-info">
             <mwc-textfield
               label="Buganizer Bug"
+              ?disabled="${this.submitting}"
               value="${this.recordObj.buganizerBugUrl}"
               @input="${this.handleBuganizerChange}"
             ></mwc-textfield>
             <mwc-textfield
               label="Diagnosis"
+              ?disabled="${this.submitting}"
               value="${this.recordObj.diagnosis}"
               @input="${this.handleDiagnosisChange}"
             ></mwc-textfield>
             <mwc-textfield
               label="Fix Procedure"
+              ?disabled="${this.submitting}"
               value="${this.recordObj.repairProcedure}"
               @input="${this.handleProcedureChange}"
             ></mwc-textfield>
             <mwc-formfield label="Fixed Primary Issue">
               <mwc-checkbox
+                id="issueFixed"
+                ?disabled="${this.submitting}"
                 ?checked="${this.recordObj.issueFixed}"
                 @change="${this.handleIssueFixedChange}">
               </mwc-checkbox>
             </mwc-formfield>
             <mwc-formfield label="Replacement Requested">
               <mwc-checkbox
+                ?disabled="${this.submitting}"
                 ?checked="${this.recordObj.replacementRequested}"
                 @change="${this.handleReplacementRequestedChange}">
               </mwc-checkbox>
@@ -556,6 +588,7 @@ enum FormAction {
             <mwc-textarea
               label="Additional Comments"
               rows=6
+              ?disabled="${this.submitting}"
               value="${this.recordObj.additionalComments}"
               @input="${this.handleCommentsChange}"
             ></mwc-textarea>
@@ -563,6 +596,7 @@ enum FormAction {
         </div>
         <mwc-fab
           extended
+          ?disabled="${this.submitting}"
           label="${
         this.formAction === FormAction.CREATE ? 'Create Record' :
                                                 'Update Record'}"
@@ -625,19 +659,32 @@ enum FormAction {
 
   /**
    * Form submission handler. Uses the created payload object and submits it to
-   * RPC through store dispatch.
+   * RPC through store dispatch. The form submission will disable the form until
+   * the thunk is complete.
    */
   handleFormSubmission() {
+    this.submitting = true;
     const toSubmit = this.createPayloadObj();
 
-    console.log('Record State', this.recordObj);
-    console.log('Submitting Record', toSubmit);
+    let submitRes: Promise<any>;
     if (this.formAction === FormAction.CREATE) {
-      store.dispatch(createRepairRecord(toSubmit, this.user.authHeaders));
+      submitRes =
+          thunkDispatch(createRepairRecord(toSubmit, this.user.authHeaders));
     } else {
-      store.dispatch(
+      submitRes = thunkDispatch(
           updateRepairRecord(this.recordId, toSubmit, this.user.authHeaders));
     }
+
+    submitRes
+        .then(
+            () => thunkDispatch(
+                getRepairRecord(toSubmit.hostname, this.user.authHeaders)))
+        .then(() => {
+          this.resetIssueFixed();
+        })
+        .then(() => {
+          this.submitting = false;
+        });
   }
 
   /**
