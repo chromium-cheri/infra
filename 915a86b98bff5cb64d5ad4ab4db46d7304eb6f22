@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eb7386a6_95c05cb1",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-10T01:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fda502ad_2d6e1673",
+      "range": {
+        "startLine": 474,
+        "startChar": 54,
+        "endLine": 474,
+        "endChar": 64
+      },
+      "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f88b5db_74e72739",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08aee734_31a3cfe0",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-10T01:11:22Z",
+      "side": 1,
+      "message": "Removed this check and letting install handle this.",
+      "parentUuid": "6f88b5db_74e72739",
+      "range": {
+        "startLine": 500,
+        "startChar": 20,
+        "endLine": 500,
+        "endChar": 30
+      },
+      "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c838fec5_63a5aac9",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-10T01:11:22Z",
+      "side": 1,
+      "message": "Ack, removed",
+      "parentUuid": "61042720_d06da6ea",
+      "range": {
+        "startLine": 502,
+        "startChar": 60,
+        "endLine": 502,
+        "endChar": 82
+      },
+      "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "336d6544_e81a1b46",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 8
@@ -91,6 +163,30 @@
       "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "526e13a0_59409baa",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-10T01:11:22Z",
+      "side": 1,
+      "message": "Removing this as the flow changed now to checking the dlcLibDir instead of dlcservice existance.",
+      "parentUuid": "336d6544_e81a1b46",
+      "range": {
+        "startLine": 508,
+        "startChar": 59,
+        "endLine": 508,
+        "endChar": 99
+      },
+      "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "fd7681f3_eeb6a5c7",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-10T01:11:22Z",
+      "side": 1,
+      "message": "Great idea\nDone, passed the work into installDLC.\n\nAlso using goroutines to make DLC installations concurrent.",
+      "parentUuid": "a28764c5_957036af",
+      "range": {
+        "startLine": 529,
+        "startChar": 2,
+        "endLine": 529,
+        "endChar": 26
+      },
+      "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e2e5839_62c70c6f",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 8
@@ -137,6 +257,30 @@
       "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c21be3a_c92cd7ec",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-10T01:11:22Z",
+      "side": 1,
+      "message": "This is a neat idea, but for now I\u0027ll leave it as is as the overhead is very low for this atm.",
+      "parentUuid": "9e2e5839_62c70c6f",
+      "range": {
+        "startLine": 531,
+        "startChar": 19,
+        "endLine": 531,
+        "endChar": 32
+      },
+      "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "0a7839ef_32e64a58",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-10T01:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d47af94_f169e86d",
+      "range": {
+        "startLine": 533,
+        "startChar": 42,
+        "endLine": 533,
+        "endChar": 61
+      },
+      "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2caeccc_b50b10d3",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 8
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "c2a98e8f_d9a2d124",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-10T01:11:22Z",
+      "side": 1,
+      "message": "Moved back",
+      "parentUuid": "a2caeccc_b50b10d3",
+      "range": {
+        "startLine": 635,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 2
+      },
+      "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e628b5fe_f54b80c1",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 8
@@ -197,6 +389,30 @@
       "writtenOn": "2020-09-09T23:55:05Z",
       "side": 1,
       "message": "would be nice to print how much the timeout was too.",
+      "range": {
+        "startLine": 705,
+        "startChar": 15,
+        "endLine": 705,
+        "endChar": 49
+      },
+      "revId": "915a86b98bff5cb64d5ad4ab4db46d7304eb6f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb05fcff_6d2ddb12",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-10T01:11:22Z",
+      "side": 1,
+      "message": "There is actually a TODO above to tie the timeout with operation.\n\nI will try to print better then, currently it\u0027s a 1 hour timeout.",
+      "parentUuid": "e628b5fe_f54b80c1",
       "range": {
         "startLine": 705,
         "startChar": 15,
