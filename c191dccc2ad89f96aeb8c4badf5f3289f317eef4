@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3049de01_687640d4",
+        "filename": "go/src/infra/libs/cros/lab_inventory/protos/repair_record.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-10T14:29:50Z",
+      "side": 0,
+      "message": "it\u0027s not good behavior to change the number even if no one is using it now. not backward-compatible. you can just delete it.",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 26
+      },
+      "revId": "c191dccc2ad89f96aeb8c4badf5f3289f317eef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
