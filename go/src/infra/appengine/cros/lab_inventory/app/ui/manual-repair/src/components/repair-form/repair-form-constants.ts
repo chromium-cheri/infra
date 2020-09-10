@@ -28,12 +28,10 @@ export enum RepairState {
  * Interface for a Checkbox actions configuration object.
  */
 export interface CheckboxActionsConfig {
-  // ID of the checkbox collection div.
-  idName: string;
   // Name of field as created in the state.
   stateName: string;
   // Map of actions to be included in the dropdown.
-  actionList: Map<string, number>;
+  actionList: Map<string, {[key: string]: any}>;
 }
 
 /**
@@ -52,7 +50,6 @@ export enum DutRepairAction {
   DUT_NA,
   DUT_REIMAGE_DEV,
   DUT_REIMAGE_PROD,
-  DUT_POWER_CYCLE_RPM,
   DUT_POWER_CYCLE_DUT,
   DUT_REBOOT_EC,
   DUT_NOT_PRESENT,
@@ -63,28 +60,61 @@ export enum DutRepairAction {
 
 export const CHECKBOX_ACTIONS = Object.freeze({
   cableRepairActions: {
-    idName: 'cable',
     stateName: 'cableRepairActions',
     actionList: new Map([
-      ['Servo Host to Servo', CableRepairAction.CABLE_SERVO_HOST_SERVO],
-      ['Servo to DUT', CableRepairAction.CABLE_SERVO_DUT],
-      ['Servo to servo_micro', CableRepairAction.CABLE_SERVO_SERVO_MICRO],
-      ['Other', CableRepairAction.CABLE_OTHER],
+      [
+        'Servo Host to Servo',
+        {enumVal: CableRepairAction.CABLE_SERVO_HOST_SERVO, timeVal: 5},
+      ],
+      [
+        'Servo to DUT',
+        {enumVal: CableRepairAction.CABLE_SERVO_DUT, timeVal: 5},
+      ],
+      [
+        'Servo to servo_micro',
+        {enumVal: CableRepairAction.CABLE_SERVO_SERVO_MICRO, timeVal: 5},
+      ],
+      [
+        'Other',
+        {enumVal: CableRepairAction.CABLE_OTHER, timeVal: 0},
+      ],
     ]),
   },
   dutRepairActions: {
-    idName: 'dut',
     stateName: 'dutRepairActions',
     actionList: new Map([
-      ['Reimaged (DEV mode)', DutRepairAction.DUT_REIMAGE_DEV],
-      ['Reimaged (PROD mode)', DutRepairAction.DUT_REIMAGE_PROD],
-      ['Power Cycled by RPM', DutRepairAction.DUT_POWER_CYCLE_RPM],
-      ['Power Cycled on DUT side', DutRepairAction.DUT_POWER_CYCLE_DUT],
-      ['Rebooted by reset EC (F3+PWR button)', DutRepairAction.DUT_REBOOT_EC],
-      ['Reflashed', DutRepairAction.DUT_REFLASH],
-      ['Replaced', DutRepairAction.DUT_REPLACE],
-      ['Not present', DutRepairAction.DUT_NOT_PRESENT],
-      ['Other', DutRepairAction.DUT_OTHER],
+      [
+        'Reimaged to DEV mode',
+        {enumVal: DutRepairAction.DUT_REIMAGE_DEV, timeVal: 8},
+      ],
+      [
+        'Reimaged to PROD mode',
+        {enumVal: DutRepairAction.DUT_REIMAGE_PROD, timeVal: 8},
+      ],
+      [
+        'Power Cycled on DUT side',
+        {enumVal: DutRepairAction.DUT_POWER_CYCLE_DUT, timeVal: 1},
+      ],
+      [
+        'Rebooted by reset EC (F3+PWR button)',
+        {enumVal: DutRepairAction.DUT_REBOOT_EC, timeVal: 1},
+      ],
+      [
+        'Reflashed Firmware',
+        {enumVal: DutRepairAction.DUT_REFLASH, timeVal: 5},
+      ],
+      [
+        'Replaced Hardware',
+        {enumVal: DutRepairAction.DUT_REPLACE, timeVal: 15},
+      ],
+      [
+        'Not present',
+        {enumVal: DutRepairAction.DUT_NOT_PRESENT, timeVal: 0},
+      ],
+      [
+        'Other',
+        {enumVal: DutRepairAction.DUT_OTHER, timeVal: 0},
+      ],
     ]),
   },
 })
@@ -98,7 +128,7 @@ export interface DropdownActionsConfig {
   // Name of field as created in the state.
   stateName: string;
   // Array of actions to be included in the dropdown.
-  actionList: Map<string, number>;
+  actionList: Map<string, {[key: string]: any}>;
   // (Optional) Persistent helper text for dropdown.
   helperText?: string;
 }
@@ -114,6 +144,7 @@ export enum LabstationRepairAction {
   LABSTATION_UPDATE_CONFIG,
   LABSTATION_REPLACE,
   LABSTATION_OTHER,
+  LABSTATION_FLASH,
 }
 
 export enum ServoRepairAction {
@@ -162,24 +193,68 @@ export const DROPDOWN_ACTIONS = Object.freeze({
     componentName: 'Labstation',
     stateName: 'labstationRepairActions',
     actionList: new Map([
-      ['N/A', LabstationRepairAction.LABSTATION_NA],
-      ['Power Cycled', LabstationRepairAction.LABSTATION_POWER_CYCLE],
-      ['Reimaged', LabstationRepairAction.LABSTATION_REIMAGE],
-      ['Replaced', LabstationRepairAction.LABSTATION_REPLACE],
-      ['Updated Config', LabstationRepairAction.LABSTATION_UPDATE_CONFIG],
-      ['Other', LabstationRepairAction.LABSTATION_OTHER],
+      [
+        'N/A',
+        {enumVal: LabstationRepairAction.LABSTATION_NA, timeVal: 0},
+      ],
+      [
+        'Flash Firmware',
+        {enumVal: LabstationRepairAction.LABSTATION_FLASH, timeVal: 3},
+      ],
+      [
+        'Power Cycled',
+        {enumVal: LabstationRepairAction.LABSTATION_POWER_CYCLE, timeVal: 1},
+      ],
+      [
+        'Reimaged',
+        {enumVal: LabstationRepairAction.LABSTATION_REIMAGE, timeVal: 7},
+      ],
+      [
+        'Replaced Hardware',
+        {enumVal: LabstationRepairAction.LABSTATION_REPLACE, timeVal: 15},
+      ],
+      [
+        'Updated Config',
+        {enumVal: LabstationRepairAction.LABSTATION_UPDATE_CONFIG, timeVal: 5},
+      ],
+      [
+        'Other',
+        {enumVal: LabstationRepairAction.LABSTATION_OTHER, timeVal: 0},
+      ],
     ]),
   },
   servoRepairActions: {
     componentName: 'Servo',
     stateName: 'servoRepairActions',
     actionList: new Map([
-      ['N/A', ServoRepairAction.SERVO_NA],
-      ['Power Cycled', ServoRepairAction.SERVO_POWER_CYCLE],
-      ['Replaced', ServoRepairAction.SERVO_REPLACE],
-      ['Replugged to Servo', ServoRepairAction.SERVO_REPLUG_TO_SERVO_HOST],
-      ['Replugged USB to DUT', ServoRepairAction.SERVO_REPLUG_USB_TO_DUT],
-      ['Other', ServoRepairAction.SERVO_OTHER],
+      [
+        'N/A',
+        {enumVal: ServoRepairAction.SERVO_NA, timeVal: 0},
+      ],
+      [
+        'Power Cycled',
+        {enumVal: ServoRepairAction.SERVO_POWER_CYCLE, timeVal: 1},
+      ],
+      [
+        'Replaced Hardware',
+        {enumVal: ServoRepairAction.SERVO_REPLACE, timeVal: 10},
+      ],
+      [
+        'Replugged to Servo',
+        {enumVal: ServoRepairAction.SERVO_REPLUG_TO_SERVO_HOST, timeVal: 1},
+      ],
+      [
+        'Replugged USB to DUT',
+        {enumVal: ServoRepairAction.SERVO_REPLUG_USB_TO_DUT, timeVal: 1},
+      ],
+      [
+        'Updated Config',
+        {enumVal: ServoRepairAction.SERVO_UPDATE_CONFIG, timeVal: 5},
+      ],
+      [
+        'Other',
+        {enumVal: ServoRepairAction.SERVO_OTHER, timeVal: 0},
+      ],
     ]),
     helperText: 'servo_v4 or servo_v3',
   },
@@ -187,11 +262,26 @@ export const DROPDOWN_ACTIONS = Object.freeze({
     componentName: 'Yoshi Cable',
     stateName: 'yoshiRepairActions',
     actionList: new Map([
-      ['N/A', YoshiRepairAction.YOSHI_NA],
-      ['Replaced', YoshiRepairAction.YOSHI_REPLACE],
-      ['Replugged on DUT Side', YoshiRepairAction.YOSHI_REPLUG_ON_DUT],
-      ['Replugged to Servo', YoshiRepairAction.YOSHI_REPLUG_TO_SERVO],
-      ['Other', YoshiRepairAction.YOSHI_OTHER],
+      [
+        'N/A',
+        {enumVal: YoshiRepairAction.YOSHI_NA, timeVal: 0},
+      ],
+      [
+        'Replaced Yoshi Cable',
+        {enumVal: YoshiRepairAction.YOSHI_REPLACE, timeVal: 5},
+      ],
+      [
+        'Replugged on DUT Side',
+        {enumVal: YoshiRepairAction.YOSHI_REPLUG_ON_DUT, timeVal: 5},
+      ],
+      [
+        'Replugged to Servo',
+        {enumVal: YoshiRepairAction.YOSHI_REPLUG_TO_SERVO, timeVal: 1},
+      ],
+      [
+        'Other',
+        {enumVal: YoshiRepairAction.YOSHI_OTHER, timeVal: 0},
+      ],
     ]),
     helperText: 'ribbon or servo_micro',
   },
@@ -199,32 +289,74 @@ export const DROPDOWN_ACTIONS = Object.freeze({
     componentName: 'Charger',
     stateName: 'chargerRepairActions',
     actionList: new Map([
-      ['N/A', ChargerRepairAction.CHARGER_NA],
-      ['Replaced', ChargerRepairAction.CHARGER_REPLACE],
-      ['Replugged', ChargerRepairAction.CHARGER_REPLUG],
-      ['Other', ChargerRepairAction.CHARGER_OTHER],
+      [
+        'N/A',
+        {enumVal: ChargerRepairAction.CHARGER_NA, timeVal: 0},
+      ],
+      [
+        'Replaced',
+        {enumVal: ChargerRepairAction.CHARGER_REPLACE, timeVal: 1},
+      ],
+      [
+        'Replugged',
+        {enumVal: ChargerRepairAction.CHARGER_REPLUG, timeVal: 1},
+      ],
+      [
+        'Other',
+        {enumVal: ChargerRepairAction.CHARGER_OTHER, timeVal: 0},
+      ],
     ]),
   },
   usbStickRepairActions: {
     componentName: 'USB Stick',
     stateName: 'usbStickRepairActions',
     actionList: new Map([
-      ['N/A', UsbStickRepairAction.USB_STICK_NA],
-      ['Missed', UsbStickRepairAction.USB_STICK_MISSED],
-      ['Replaced', UsbStickRepairAction.USB_STICK_REPLACE],
-      ['Replugged', UsbStickRepairAction.USB_STICK_REPLUG],
-      ['Other', UsbStickRepairAction.USB_STICK_OTHER],
+      [
+        'N/A',
+        {enumVal: UsbStickRepairAction.USB_STICK_NA, timeVal: 0},
+      ],
+      [
+        'Missing',
+        {enumVal: UsbStickRepairAction.USB_STICK_MISSED, timeVal: 0},
+      ],
+      [
+        'Replaced',
+        {enumVal: UsbStickRepairAction.USB_STICK_REPLACE, timeVal: 1},
+      ],
+      [
+        'Replugged',
+        {enumVal: UsbStickRepairAction.USB_STICK_REPLUG, timeVal: 1},
+      ],
+      [
+        'Other',
+        {enumVal: UsbStickRepairAction.USB_STICK_OTHER, timeVal: 0},
+      ],
     ]),
   },
   rpmRepairActions: {
     componentName: 'RPM',
     stateName: 'rpmRepairActions',
     actionList: new Map([
-      ['N/A', RpmRepairAction.RPM_NA],
-      ['Updated DHCP', RpmRepairAction.RPM_UPDATE_DHCP],
-      ['Updated in DUT Config', RpmRepairAction.RPM_UPDATE_DUT_CONFIG],
-      ['Replaced', RpmRepairAction.RPM_REPLACE],
-      ['Other', RpmRepairAction.RPM_OTHER],
+      [
+        'N/A',
+        {enumVal: RpmRepairAction.RPM_NA, timeVal: 0},
+      ],
+      [
+        'Updated DHCP',
+        {enumVal: RpmRepairAction.RPM_UPDATE_DHCP, timeVal: 5},
+      ],
+      [
+        'Updated in DUT Config',
+        {enumVal: RpmRepairAction.RPM_UPDATE_DUT_CONFIG, timeVal: 5},
+      ],
+      [
+        'Replaced Hardware',
+        {enumVal: RpmRepairAction.RPM_REPLACE, timeVal: 60},
+      ],
+      [
+        'Other',
+        {enumVal: RpmRepairAction.RPM_OTHER, timeVal: 0},
+      ],
     ]),
   },
 })
