@@ -1,0 +1,52 @@
+// Copyright 2020 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package crrev;
+
+option go_package = "infra/appengine/cr-rev/frontend/api/v1;api";
+
+message RedirectRequest {
+  string query = 1;
+}
+
+message RedirectResponse {
+  string gitHash = 1 [json_name="git_sha"];
+  string host = 2 [json_name="project"];
+  string repository = 3 [json_name="repo"];
+  string redirectUrl = 4 [json_name="redirect_url"];
+}
+
+message NumberingRequest {
+  string host = 1;
+  string repository = 2;
+  string positionRef = 3;
+  int64 positionNumber = 4;
+}
+
+message NumberingResponse {
+  string gitHash = 1 [json_name="git_sha"];
+  int64 positionNumber = 2 [json_name="number"];
+  string host = 3 [json_name="project"];
+  string repository = 4 [json_name="repo"];
+}
+
+message CommitRequest {
+  string gitHash = 1;
+}
+
+message CommitResponse {
+  string gitHash = 1 [json_name="git_sha"];
+  string host = 2 [json_name="project"];
+  string repository = 3 [json_name="repo"];
+  int64 positionNumber = 4 [json_name="number"];
+  string redirectUrl = 5 [json_name="redirect_url"];
+}
+
+service Crrev {
+  rpc Redirect(RedirectRequest) returns (RedirectResponse);
+  rpc Numbering(NumberingRequest) returns (NumberingResponse);
+  rpc Commit(CommitRequest) returns (CommitResponse);
+}
