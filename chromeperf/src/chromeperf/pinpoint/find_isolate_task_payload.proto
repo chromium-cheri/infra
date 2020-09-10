@@ -4,6 +4,16 @@ import "chromeperf/pinpoint/change.proto";
 
 package chromeperf.pinpoint;
 
+// FIXME: Depend on the buildbucket proto schema?
+message BuildBucketResult {
+  message Build {
+    string id = 1;
+    string url = 2;
+  }
+  Build build = 1;
+  string result_details_json = 2;
+  string status = 3;
+}
 
 message FindIsolateTaskPayload {
   chromeperf.pinpoint.Change change = 1;
@@ -12,4 +22,7 @@ message FindIsolateTaskPayload {
   string target = 4;
   string isolate_server = 5;
   string isolate_hash = 6;
+  string bucket = 7;
+  int32 tries = 8;
+  BuildBucketResult buildbucket_result = 9;
 }

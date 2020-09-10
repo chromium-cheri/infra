@@ -38,3 +38,19 @@ message Event {
   // }
 }
 
+message BuildUpdate {
+  // The build ID.
+  string id = 1;
+
+  // A state associated with this build-related update.
+  // TODO: Sync this with what we'll get from the BuildBucket Pub/Sub messages.
+  enum BuildState {
+    UNSPECIFIED_BUILDSTATE = 0;
+    PENDING = 1;
+    RUNNING = 2;
+    FAILED = 3;
+    COMPLETED = 4;
+    CANCELLED = 5;
+  }
+  BuildState state = 2;
+}

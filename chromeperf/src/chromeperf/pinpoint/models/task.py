@@ -2,10 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-from __future__ import print_function
-from __future__ import division
-from __future__ import absolute_import
-
 import collections
 import dataclasses
 import datetime
@@ -97,14 +93,6 @@ def populate_task_graph(client, job, graph):
 
   with client.transaction():
     client.put_multi(t.ToEntity() for t in tasks.values())
-
-
-def append_task_log(client, job, task_id, message, payload):
-  task_log = TaskLog(
-      parent=client.key('Task', task_id, parent=job.key),
-      message=message,
-      payload=payload)
-  task_log.put()
 
 
 def task_graph_loader(client, job):
