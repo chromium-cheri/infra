@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b2a2fbb_e0c0df74",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/repair-form/repair-form.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-10T14:24:53Z",
+      "side": 1,
+      "message": "quering selector in ts codes looks dangerous. If you need the value of a selector, you need to save it somewhere instead of directly calling its value. Imagine another developer add another \"input\" to the shadowRoot.",
+      "range": {
+        "startLine": 377,
+        "startChar": 2,
+        "endLine": 381,
+        "endChar": 3
+      },
+      "revId": "c191dccc2ad89f96aeb8c4badf5f3289f317eef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b897d8d_831c3d13",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/repair-form/repair-form.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-10T14:24:53Z",
+      "side": 1,
+      "message": "no error handler? submitting will be true if error happened.",
+      "range": {
+        "startLine": 659,
+        "startChar": 4,
+        "endLine": 668,
+        "endChar": 11
+      },
+      "revId": "c191dccc2ad89f96aeb8c4badf5f3289f317eef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
