@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21befd0a_3684feac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-09-10T23:25:39Z",
+      "side": 1,
+      "message": "Saw ~9x speed up on local workstation when uploading a representative test logs directory.\n\nWe\u0027ll track metrics on https://dashboards.corp.google.com/edit/_75ab8a13_af97_4650_b248_828d2fa1ce6",
+      "revId": "daef4170df83e99b3f011c971fc2310f5a9c83ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
