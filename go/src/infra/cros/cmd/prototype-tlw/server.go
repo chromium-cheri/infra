@@ -9,6 +9,7 @@ import (
 	"net"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
+	"go.chromium.org/chromiumos/config/go/api/test/tls/dependencies/longrunning"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -16,6 +17,7 @@ import (
 
 type server struct {
 	tls.UnimplementedWiringServer
+	lroMgr *lroManager
 }
 
 func (s server) Serve(l net.Listener) error {
@@ -36,4 +38,12 @@ func (s server) OpenDutPort(ctx context.Context, req *tls.OpenDutPortRequest) (*
 		Address: addrs[0],
 		Port:    req.GetPort(),
 	}, nil
+}
+
+func (s server) CacheForDut(ctx context.Context, req *tls.CacheForDutRequest) (*longrunning.Operation, error) {
+	// Long running operation
+	op := s.lroMgr.new()
+	go s.cache(req, op)
+
+	return op, status.Error(codes.OK, "Resolving devserver.")
 }
