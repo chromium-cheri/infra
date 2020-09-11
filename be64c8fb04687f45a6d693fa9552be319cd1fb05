@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7625273f_90a1a3fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-11T03:47:06Z",
+      "side": 1,
+      "message": "Tests will fail until grpcio deps is fixed. See https://chromium-review.googlesource.com/c/infra/infra/+/2405436",
+      "revId": "be64c8fb04687f45a6d693fa9552be319cd1fb05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
