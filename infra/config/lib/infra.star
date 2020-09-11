@@ -77,6 +77,7 @@ def builder(
         gatekeeper_group = None,
         schedule = None,
         extra_dimensions = None,
+        use_realms = False,
 
         # Triggering relations.
         triggered_by = None,
@@ -131,6 +132,10 @@ def builder(
             fail("specify 'cpu', 'os', or 'pool' directly")
         dimensions.update(extra_dimensions)
 
+    experiments = {}
+    if use_realms:
+        experiments["luci.use_realms"] = 100
+
     luci.builder(
         name = name,
         bucket = bucket,
@@ -139,6 +144,7 @@ def builder(
         service_account = service_account,
         properties = properties,
         caches = caches,
+        experiments = experiments,
         build_numbers = build_numbers,
         schedule = schedule,
         task_template_canary_percentage = 30,
