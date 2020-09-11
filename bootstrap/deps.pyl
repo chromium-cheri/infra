@@ -103,6 +103,11 @@
     'gs': 'b3f99b951e2340c10b370104439086babe0cef4f.tar.gz',
     'version': '0.0.2'
   },
+  'grpcio': {
+    'build': '0',
+    'gs': 'a206c8a980a21f24df91b6cf229a9a33920e5ebf.tar.gz',
+    'version': '1.31.0'
+  },
   "httplib2": {
     "build": "0",
     "gs": "dbdffdcbe920eca7b57ec62671c8be0e68b08ac3.tar.gz",
