@@ -22,6 +22,30 @@
       "revId": "780e12848c8dd9a779e4fa48a080a5a442c9890c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "190ad781_f1bcab6e",
+        "filename": "infra/config/lib/infra.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-09-11T05:05:59Z",
+      "side": 1,
+      "message": "Propagate the flag where?\n\n`experiments` in luci.builder() is a dict \"experiment name \u003d\u003e probability to enable it for a new build, [0-100]\". It is a part of Buildbucket API.\n\nIn infra configs here I chose to deterministically enable it, since I don\u0027t really need probabilities. If we need them in the future we can easily replace the bool with int.",
+      "parentUuid": "e15d2dd7_6b1f6b71",
+      "range": {
+        "startLine": 138,
+        "startChar": 41,
+        "endLine": 138,
+        "endChar": 44
+      },
+      "revId": "780e12848c8dd9a779e4fa48a080a5a442c9890c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
