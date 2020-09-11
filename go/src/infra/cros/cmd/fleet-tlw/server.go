@@ -9,6 +9,7 @@ import (
 	"net"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
+	"go.chromium.org/chromiumos/config/go/api/test/tls/dependencies/longrunning"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -16,11 +17,16 @@ import (
 
 type server struct {
 	tls.UnimplementedWiringServer
+	lroMgr *lroManager
 }
 
 func (s server) Serve(l net.Listener) error {
+	s.lroMgr = newLROManager()
+	defer s.lroMgr.Close()
+
 	server := grpc.NewServer()
 	tls.RegisterWiringServer(server, &s)
+	longrunning.RegisterOperationsServer(server, s.lroMgr)
 	return server.Serve(l)
 }
 
