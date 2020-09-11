@@ -5,10 +5,12 @@
 import '@material/mwc-textfield';
 
 import {css, customElement, html, LitElement, property} from 'lit-element';
+import {isEmpty} from 'lodash';
 import {connect} from 'pwa-helpers';
 
-import {getRepairRecord} from '../state/actions';
-import {store} from '../state/store';
+import {clearAppMessage, receiveAppMessage} from '../state/reducers/message';
+import {getRepairRecord} from '../state/reducers/repair-record';
+import {store, thunkDispatch} from '../state/store';
 
 
 @customElement('search-hostname')
@@ -30,14 +32,14 @@ export default class SearchHostname extends connect
   }
 
   @property({type: String}) input = '';
-  @property({type: Boolean}) submitDisabled = false;
   @property({type: Object}) deviceInfo;
   @property({type: Object}) recordInfo;
   @property({type: Object}) user;
+  @property({type: Boolean}) submitting = false;
 
   stateChanged(state) {
-    this.deviceInfo = state.repairRecord.deviceInfo;
-    this.recordInfo = state.repairRecord.recordInfo;
+    this.deviceInfo = state.record.info.deviceInfo;
+    this.recordInfo = state.record.info.recordInfo;
     this.user = state.user;
   }
 
@@ -48,7 +50,7 @@ export default class SearchHostname extends connect
           outlined
           label="Enter a hostname"
           helper="Enter a device hostname to add or update repair records."
-          ?disabled="${this.submitDisabled}"
+          ?disabled="${this.submitting}"
           @input="${this.handleInput}"
           @keydown="${this.keyboardListener}">
       </mwc-textfield>
@@ -59,17 +61,37 @@ export default class SearchHostname extends connect
     this.input = (<HTMLTextAreaElement>e.target!).value;
   }
 
+  getResultMessaging() {
+    if (isEmpty(this.deviceInfo)) {
+      return thunkDispatch(receiveAppMessage(`Device not found for hostname '${
+          this.input}'. Please enter a hostname again.`));
+    } else if (!isEmpty(this.deviceInfo) && isEmpty(this.recordInfo)) {
+      return thunkDispatch(
+          receiveAppMessage(`Existing record not found for hostname '${
+              this.input}'. Please create a new record.`));
+    } else if (!isEmpty(this.deviceInfo) && !isEmpty(this.recordInfo)) {
+      return thunkDispatch(receiveAppMessage(
+          `Existing repair record found for hostname '${this.input}'.`));
+    }
+    return null;
+  }
+
   keyboardListener(e: KeyboardEvent) {
     if (e.key === 'Enter') {
-      // TODO: Disabled search when submitting hostname.
-      // TODO: Display errors in UI.
+      thunkDispatch(clearAppMessage());
+
       e.preventDefault();
       if (this.input && this.user.signedIn) {
-        store.dispatch(getRepairRecord(this.input, this.user.authHeaders));
-      } else if (!this.input) {
-        console.error('Please enter a hostname!');
+        this.submitting = true;
+        thunkDispatch(getRepairRecord(this.input, this.user.authHeaders))
+            .then(() => this.getResultMessaging())
+            .finally(() => {
+              this.submitting = false;
+            });
       } else if (!this.user.signedIn) {
-        console.error('Please sign in to continue!');
+        thunkDispatch(receiveAppMessage('Please sign in to continue!'));
+      } else if (!this.input) {
+        thunkDispatch(receiveAppMessage('Please enter a hostname!'));
       }
     }
   }
