@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03812b6d_14928ffc",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-11T20:20:03Z",
+      "side": 1,
+      "message": "add a make help message here. example: https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/Makefile;l\u003d10?q\u003dmakefile\u0026sq\u003dpackage:%5Echromium_infra$",
+      "revId": "2deeaedd51c1af5015a81515a92715036e17c060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a554ac9_cdb2cb6f",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-11T20:20:03Z",
+      "side": 1,
+      "message": "not needed?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 12
+      },
+      "revId": "2deeaedd51c1af5015a81515a92715036e17c060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
