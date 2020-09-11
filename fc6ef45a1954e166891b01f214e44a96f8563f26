@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "330b49ea_912ab065",
+        "filename": "chromeperf/src/chromeperf/pinpoint/actions/builds.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-11T08:31:43Z",
+      "side": 1,
+      "message": "Yeah, yapf is very careful not to format comments.\n\nI think for now we should keep it tied to the evaluator -- we can always refactor later.",
+      "parentUuid": "e9194011_8da1d08a",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 134
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1c339cc_523203a0",
         "filename": "chromeperf/src/chromeperf/pinpoint/actions/builds.py",
         "patchSetId": 14
@@ -36,6 +60,30 @@
       "writtenOn": "2020-09-11T07:15:48Z",
       "side": 1,
       "message": "I wonder if we want to have something like an Action base class (or PayloadUnpackingMixin?) that encapsulates the unpacking and error checking of task and event payloads?\n\nSomething like:\n\nclass ActionBase:\n  # Class variables that subclasses should override\n  task_payload_proto_type \u003d None\n  event_payload_proto_type \u003d None\n\n  @property\n  def task_payload_unpacked(self);\n    proto \u003d self.task_payload_proto_type()\n    if not self.task.payload.Unpack(proto):\n        raise FatalError(\n            f\u0027Mismatched task payload type in {self.__class__.__name__}. \u0027\n            f\u0027Expected: {self.task_payload_proto_type}, \u0027\n            f\u0027got: {self.task.payload.type_url}\u0027.)\n\n  @property\n  def event_payload_unpacked(self);\n    proto \u003d self.event_payload_proto_type()\n    if not self.event.payload.Unpack(proto):\n        raise FatalError(\n            f\u0027Mismatched event payload type in {self.__class__.__name__}. \u0027\n            f\u0027Expected: {self.event_payload_proto_type}, \u0027\n            f\u0027got: {self.event.payload.type_url}\u0027.)\n\n\nAlthough having just written that I guess we don\u0027t want to unpack on every single access to the property, so perhaps a slightly different implementation like unpacking in __init__ would be better.",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 70
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bcfc6c9_3ffaa364",
+        "filename": "chromeperf/src/chromeperf/pinpoint/actions/builds.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-11T08:31:43Z",
+      "side": 1,
+      "message": "I think consolidating the factory function to unpack specific types is a good idea (it also centralises the error reporting). However, making an explicit call to \u0027unpack\u0027 instead is cleaner.\n\nI\u0027ve made the mixin with a single function `unpack` that takes a type and an any and will raise an exception if it turns out it can\u0027t do the unpacking cleanly.",
+      "parentUuid": "c1c339cc_523203a0",
       "range": {
         "startLine": 209,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "dc9a5ba9_396b0633",
+        "filename": "chromeperf/src/chromeperf/pinpoint/actions/updates.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-11T08:31:43Z",
+      "side": 1,
+      "message": "Cool! #TIL",
+      "parentUuid": "641b9b5d_58451eee",
+      "range": {
+        "startLine": 43,
+        "startChar": 24,
+        "endLine": 43,
+        "endChar": 54
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60ad85ab_5f5e32c3",
         "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/isolate_finder.py",
         "patchSetId": 14
@@ -91,6 +163,30 @@
       "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3b1664b_823e1d69",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/isolate_finder.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-11T08:31:43Z",
+      "side": 1,
+      "message": "Yeah, this one\u0027s yapf being careful about not formatting raw strings.",
+      "parentUuid": "60ad85ab_5f5e32c3",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 7
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "2d047482_d5d34bf8",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/isolate_finder.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-11T08:31:43Z",
+      "side": 1,
+      "message": "Turns out this is a stale FIXME. Removed the FIXME. 😊",
+      "parentUuid": "89f120b7_a853eb62",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 23
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08eadee8_450bd1ff",
         "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/isolate_finder.py",
         "patchSetId": 14
@@ -137,6 +257,30 @@
       "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dfb5730_7bb4f6fb",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/isolate_finder.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-11T08:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08eadee8_450bd1ff",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 0
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "39a4c3a4_45ca1a13",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/isolate_finder.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-11T08:31:43Z",
+      "side": 1,
+      "message": "Yeah, turns out adding a trailing comma after the last arg makes yapf treat this better.",
+      "parentUuid": "f78a65e4_e5b0da0c",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 0
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ae8c003_e4690961",
         "filename": "chromeperf/src/chromeperf/pinpoint/models/change.py",
         "patchSetId": 14
@@ -183,6 +351,30 @@
       "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "935fdee7_46446473",
+        "filename": "chromeperf/src/chromeperf/pinpoint/models/change.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-11T08:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ae8c003_e4690961",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 5
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "192a2870_9803abd6",
+        "filename": "chromeperf/src/chromeperf/pinpoint/models/commit.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-11T08:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20a3974c_be0ec576",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 63
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51d10f26_380e5b54",
         "filename": "chromeperf/src/chromeperf/pinpoint/models/isolate.py",
         "patchSetId": 14
@@ -229,6 +445,30 @@
       "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc393f96_3d828fb2",
+        "filename": "chromeperf/src/chromeperf/pinpoint/models/isolate.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-11T08:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51d10f26_380e5b54",
+      "range": {
+        "startLine": 23,
+        "startChar": 16,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "8c848dfd_2ad10ef4",
+        "filename": "chromeperf/src/chromeperf/pinpoint/models/repository.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-11T08:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77028260_37d0c430",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 5
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a87e6ffc_24f85c7b",
         "filename": "chromeperf/tests/isolate_finder_test.py",
         "patchSetId": 14
@@ -266,6 +530,30 @@
       "writtenOn": "2020-09-11T07:15:48Z",
       "side": 1,
       "message": "This looks like a weird use of parameterize to me.  Rather than using it for running the same test against a set of inputs this is arranging to inject a single value early enough for fixtures to make use of it?\n\nI suspect there must be a better way to do this in pytest (maybe https://docs.pytest.org/en/stable/fixture.html#using-markers-to-pass-data-to-fixtures ?), but this\u0027ll do for now.",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 50
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49b00730_b419bb72",
+        "filename": "chromeperf/tests/isolate_finder_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-11T08:31:43Z",
+      "side": 1,
+      "message": "Oh goodie! I\u0027ve switched to the marks instead, this is much better. 😊",
+      "parentUuid": "a87e6ffc_24f85c7b",
       "range": {
         "startLine": 187,
         "startChar": 0,
@@ -298,6 +586,30 @@
       "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f080c34d_775cdb53",
+        "filename": "chromeperf/tests/swarming_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-11T08:31:43Z",
+      "side": 1,
+      "message": "Whoops! 😂",
+      "parentUuid": "86c87709_3cbf16fb",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 4
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
