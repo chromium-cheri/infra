@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b64c54b_8b4ebd9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-09-11T04:45:56Z",
+      "side": 1,
+      "message": "PTAL. I tested with `led edit -experiment luci.use_realms\u003dtrue` that Swarming is configured correctly now. So this should be totally safe...",
+      "revId": "ae849f337ba78ba164b9d12ea99ab9d64f67876a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
