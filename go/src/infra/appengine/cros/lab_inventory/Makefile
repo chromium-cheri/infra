@@ -5,6 +5,7 @@
 MKFILE_PATH := $(abspath $(lastword $(MAKEFILE_LIST)))
 PROJECT_PATH := $(patsubst %/,%,$(dir $(MKFILE_PATH)))
 APP_PATH := $(PROJECT_PATH)/app/appengine
+MR_APP_PATH := $(PROJECT_PATH)/app/ui/manual-repair
 DEV_CFG_PATH := $(PROJECT_PATH)/devcfg/services/dev/
 LIBS_PATH := $(PROJECT_PATH)/../../../libs/cros/lab_inventory
 GCP_PROJECT = cros-lab-inventory
@@ -42,10 +43,12 @@ dev:
 	gae.py devserver -A dev --app-dir $(APP_PATH) -- --host 0.0.0.0 --port 8082 --admin_port 7999 --log_level debug
 
 # Uploading
+
 .PHONY: up-dev
 up-dev:
 	gae.py upload -A $(GCP_PROJECT_DEV) --app-dir $(APP_PATH) -f
 	gae.py switch -A $(GCP_PROJECT_DEV) --app-dir $(APP_PATH) -f
+	mr-up-dev
 
 .PHONY: cleanup-dev
 cleanup-dev:
@@ -54,7 +57,34 @@ cleanup-dev:
 .PHONY: up-prod
 up-prod:
 	gae.py upload -A $(GCP_PROJECT) --app-dir $(APP_PATH)
+	mr-up-prod
 
 .PHONY: switch-prod
 switch-prod:
 	gae.py switch -A $(GCP_PROJECT) --app-dir $(APP_PATH)
+
+# Manual Repair App
+
+.PHONY: mr-dev
+mr-dev:
+	cd $(MR_APP_PATH); \
+	npm run dev
+
+.PHONY: mr-deps
+mr-deps:
+	echo "Building npm dependencies for Manual Repair App."
+	cd $(MR_APP_PATH); \
+	npm install --no-save; \
+	npm run build
+
+.PHONY: mr-up-dev
+mr-up-dev: mr-deps
+	cd $(MR_APP_PATH); \
+	gcloud app deploy --promote $(MR_APP_PATH)/app.stage.yaml \
+	$(PROJECT_PATH)/app/dispatch.yaml --project $(GCP_PROJECT_DEV)
+
+.PHONY: mr-up-prod
+mr-up-prod: mr-deps
+	cd $(MR_APP_PATH); \
+	gcloud app deploy --no-promote $(MR_APP_PATH)/app.prod.yaml \
+	$(PROJECT_PATH)/app/dispatch.yaml --project $(GCP_PROJECT)
