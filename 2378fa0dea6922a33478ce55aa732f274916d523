@@ -52,6 +52,24 @@
       "revId": "2378fa0dea6922a33478ce55aa732f274916d523",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13957b94_5f0d8d28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-11T19:06:29Z",
+      "side": 1,
+      "message": "Seems to me it would actually ease future reviews, but I\u0027ll take your word for it and abandon.",
+      "parentUuid": "02095acd_a9692be4",
+      "revId": "2378fa0dea6922a33478ce55aa732f274916d523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
