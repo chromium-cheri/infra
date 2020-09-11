@@ -34,6 +34,24 @@
       "revId": "2378fa0dea6922a33478ce55aa732f274916d523",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02095acd_a9692be4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-11T19:03:23Z",
+      "side": 1,
+      "message": "It\u0027s dead/unused code the moment it lands, and there\u0027s no point in adding this now as opposed to later.  It doesn\u0027t make anything easier; rather, it makes it a little harder to review later.",
+      "parentUuid": "9ca2a4e8_55097dbe",
+      "revId": "2378fa0dea6922a33478ce55aa732f274916d523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
