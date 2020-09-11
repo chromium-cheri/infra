@@ -16,6 +16,23 @@
       "revId": "757e9dbceb02e30d3c3c798ba34388f696842e0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "494c8d4c_93362490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-11T03:54:00Z",
+      "side": 1,
+      "message": "This is failing on the same error as before we moved pip install to gclient runhooks:\n\n```\nTHESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE. If you have updated the package versions, please update the hashes. Otherwise, examine the package contents carefully; someone may have tampered with them.\n    grpcio\u003d\u003d1.31.0 from https://files.pythonhosted.org/packages/e3/0e/f56aa1f8200ae3c5d38305e69f5920caa480c7ff54ae4d8a5f57d1d69fa4/grpcio-1.31.0.tar.gz#sha256\u003d5043440c45c0a031f387e7f48527541c65d672005fb24cf18ef6857483557d39 (from -r ./infra/appengine/monorail/requirements.py2.txt (line 28)):\n        Expected sha256 e8c3264b0fd728aadf3f0324471843f65bd3b38872bdab2a477e31ffb685dd5b\n        Expected     or 92e54ab65e782f227e751c7555918afaba8d1229601687e89b80c2b65d2f6642\n        Expected     or 58d7121f48cb94535a4cedcce32921d0d0a78563c7372a143dedeec196d1c637\n             Got        5043440c45c0a031f387e7f48527541c65d672005fb24cf18ef6857483557d39\n\nYou are using pip version 9.0.1, however version 20.2.3 is available.\n```",
+      "revId": "757e9dbceb02e30d3c3c798ba34388f696842e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
