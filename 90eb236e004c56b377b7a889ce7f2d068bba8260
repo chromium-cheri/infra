@@ -22,6 +22,30 @@
       "revId": "90eb236e004c56b377b7a889ce7f2d068bba8260",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "305f18d9_080f26e3",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/message-display.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-11T20:52:18Z",
+      "side": 1,
+      "message": "discussed offline, querySelector is only scoped to this component, so it\u0027s acceptable as it won\u0027t mess up the dom tree.",
+      "parentUuid": "a5c9c2e4_ba8d9fa0",
+      "range": {
+        "startLine": 27,
+        "startChar": 50,
+        "endLine": 27,
+        "endChar": 63
+      },
+      "revId": "90eb236e004c56b377b7a889ce7f2d068bba8260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
