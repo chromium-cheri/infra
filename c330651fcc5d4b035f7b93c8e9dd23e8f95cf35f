@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "5a1e3246_4123f9b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-09-11T19:28:53Z",
+      "side": 1,
+      "message": "nit: Looks like -gcc",
+      "revId": "c330651fcc5d4b035f7b93c8e9dd23e8f95cf35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91fac030_acab2351",
         "filename": "build/build.py",
         "patchSetId": 1
@@ -76,6 +93,29 @@
         "startChar": 14,
         "endLine": 549,
         "endChar": 22
+      },
+      "revId": "c330651fcc5d4b035f7b93c8e9dd23e8f95cf35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eb8892f_dbcb7ae3",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-09-11T19:28:53Z",
+      "side": 1,
+      "message": "nit: looks like this causes warnings when building with CGO_ENABLED\u003d0:\n\n  go build: when using gc toolchain, please pass compile flags using -gcflags, and linker flags using -ldflags\n\nConsider passing these flags only when CGO_ENABLED is 1.",
+      "range": {
+        "startLine": 550,
+        "startChar": 12,
+        "endLine": 551,
+        "endChar": 23
       },
       "revId": "c330651fcc5d4b035f7b93c8e9dd23e8f95cf35f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
