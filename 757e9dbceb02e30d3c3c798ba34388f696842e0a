@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7be8d48_224e6410",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-11T03:48:34Z",
+      "side": 1,
+      "message": "Verify that this solution works for infra bots, local deployment, and spinnaker deployment",
+      "revId": "757e9dbceb02e30d3c3c798ba34388f696842e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
