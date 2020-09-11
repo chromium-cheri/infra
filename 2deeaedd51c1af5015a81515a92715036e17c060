@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "31666c42_8091a145",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-11T21:09:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03812b6d_14928ffc",
+      "revId": "2deeaedd51c1af5015a81515a92715036e17c060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a554ac9_cdb2cb6f",
         "filename": "go/src/infra/appengine/cros/lab_inventory/Makefile",
         "patchSetId": 7
@@ -39,6 +57,30 @@
       "revId": "2deeaedd51c1af5015a81515a92715036e17c060",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72eecba5_32efaf28",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-11T21:09:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a554ac9_cdb2cb6f",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 12
+      },
+      "revId": "2deeaedd51c1af5015a81515a92715036e17c060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
