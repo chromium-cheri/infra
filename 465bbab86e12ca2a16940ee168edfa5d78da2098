@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f208ea98_9377eab3",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-11T18:59:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "034d4413_a3a1475b",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 7
+      },
+      "revId": "465bbab86e12ca2a16940ee168edfa5d78da2098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93cf6266_e1caf863",
         "filename": "go/src/infra/appengine/cros/lab_inventory/README.md",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "465bbab86e12ca2a16940ee168edfa5d78da2098",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e6249ac_381b100a",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-11T18:59:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93cf6266_e1caf863",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 5
+      },
+      "revId": "465bbab86e12ca2a16940ee168edfa5d78da2098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7b364a77_5efe1807",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-11T18:59:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e82af58_dbfef8a8",
+      "range": {
+        "startLine": 51,
+        "startChar": 52,
+        "endLine": 55,
+        "endChar": 3
+      },
+      "revId": "465bbab86e12ca2a16940ee168edfa5d78da2098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6e554e3_4a410323",
         "filename": "go/src/infra/appengine/cros/lab_inventory/README.md",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "465bbab86e12ca2a16940ee168edfa5d78da2098",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22e2054c_52cdd49a",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-11T18:59:23Z",
+      "side": 1,
+      "message": "Ack. Will investigate and make new CL if possible.",
+      "parentUuid": "c6e554e3_4a410323",
+      "range": {
+        "startLine": 83,
+        "startChar": 111,
+        "endLine": 83,
+        "endChar": 310
+      },
+      "revId": "465bbab86e12ca2a16940ee168edfa5d78da2098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
