@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df9993dc_7ea91ed6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-11T16:47:50Z",
+      "side": 1,
+      "message": "ugh I hate the forced formatting stuff.\n\nVadim do you have any opinions on this (the cl, not the formatting)? Since we only use CGO to pick up the DNS resolver on mac, I can\u0027t imagine what actual benefit AVX could actually have for our binaries other than \"the compiler thought it could generate this code, so it did\"",
+      "revId": "c330651fcc5d4b035f7b93c8e9dd23e8f95cf35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91fac030_acab2351",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-11T16:47:50Z",
+      "side": 1,
+      "message": "I would add a bug link here for additional details for future code spelunkers.",
+      "range": {
+        "startLine": 549,
+        "startChar": 14,
+        "endLine": 549,
+        "endChar": 22
+      },
+      "revId": "c330651fcc5d4b035f7b93c8e9dd23e8f95cf35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
