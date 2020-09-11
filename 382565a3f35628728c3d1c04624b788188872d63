@@ -63,6 +63,257 @@
       "revId": "382565a3f35628728c3d1c04624b788188872d63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c901beb3_71941995",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-11T00:39:04Z",
+      "side": 1,
+      "message": "Suggest (for another CL) moving all of the provisioning code into an internal package and adding yourselves as OWNERS in that subdir.",
+      "revId": "382565a3f35628728c3d1c04624b788188872d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bef9469d_0d5fb941",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-11T00:39:04Z",
+      "side": 1,
+      "message": "This function doesn\u0027t need client any more?\n\nlooks like this could be a method on rootDev\n\n func (d rootDev) partitionInfo() partitionInfo {\n }\nSuggest panicking instead of returning an error, and move the validation to getRootDev().  This simplifies the API and centralizes the validation in the getRootDev() function.",
+      "revId": "382565a3f35628728c3d1c04624b788188872d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ba889e_e8928065",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-11T00:39:04Z",
+      "side": 1,
+      "message": "nit: I would call it clearInactiveDLCVerifiedMarks.  My interpretation of the names:\n\nclearInactiveDLCVerifiedMarks: clear verified marks on inactive DLC\nclearInactiveVerifiedDLCMarks: clear (all?) marks on inactivated verified DLC",
+      "range": {
+        "startLine": 217,
+        "startChar": 5,
+        "endLine": 217,
+        "endChar": 34
+      },
+      "revId": "382565a3f35628728c3d1c04624b788188872d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44584c9b_da32d143",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-11T00:39:04Z",
+      "side": 1,
+      "message": "Would be easier to read with a helper function (also better variable names)\n\n activeSlot, err :\u003d getDLCSlot(r)\n inactiveSlot :\u003d otherSlot(activeSlot)\n\nSetting inactiveDLCSlot to dlcSlotA and then to dlcSlotB takes an extra moment to process when reading the code.",
+      "revId": "382565a3f35628728c3d1c04624b788188872d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21d623e9_b2c316f7",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-11T00:39:04Z",
+      "side": 1,
+      "message": "\u003d\u003d true is redundant",
+      "range": {
+        "startLine": 389,
+        "startChar": 14,
+        "endLine": 389,
+        "endChar": 21
+      },
+      "revId": "382565a3f35628728c3d1c04624b788188872d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48521c2f_a92abfd5",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-11T00:39:04Z",
+      "side": 1,
+      "message": "Prefer err :\u003d in if line so the err is scope limited to the if block.",
+      "range": {
+        "startLine": 390,
+        "startChar": 9,
+        "endLine": 390,
+        "endChar": 11
+      },
+      "revId": "382565a3f35628728c3d1c04624b788188872d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32078292_640df410",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-11T00:39:04Z",
+      "side": 1,
+      "message": "Suggest defining a type for dlc slots to prevent type accidents\n\n type dlcSlot string\n const (\n  dlcSlotA dlcSlot \u003d \"dlc_a\"\n  dlcSlotB dlcSlot \u003d \"dlc_b\"\n )\n\n func foo(slot dlcSlot)",
+      "range": {
+        "startLine": 445,
+        "startChar": 1,
+        "endLine": 445,
+        "endChar": 9
+      },
+      "revId": "382565a3f35628728c3d1c04624b788188872d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a35ba1e9_e1a6f80a",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-11T00:39:04Z",
+      "side": 1,
+      "message": "looks like this could be a method on rootDev\n\n func (d rootDev) dlcSlot() dlcSlot {\n }\n\nSuggest panicking instead of returning an error, and move the validation on partNum to getRootDev().  This centralizes the validation in the getRootDev() function.",
+      "revId": "382565a3f35628728c3d1c04624b788188872d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffaa7d07_b0fb5d6b",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-11T00:39:04Z",
+      "side": 1,
+      "message": "I think I overlooked this in previous CLs, but you can\u0027t build up a URL from a prefix like this with the CacheForDut API, you have to request the full URL.\n\nSo all of the code should instead be refactored to\n\n someURL :\u003d path.Join(imagePath, \"blah\")\n cachedURL, err :\u003d callCacheForDutAPI(someURL)\n\nAnd callCacheForDutAPI is the current dummy implementation which can have a drop in substitute to switch to the real API.",
+      "range": {
+        "startLine": 499,
+        "startChar": 29,
+        "endLine": 499,
+        "endChar": 39
+      },
+      "revId": "382565a3f35628728c3d1c04624b788188872d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3922eded_dc585e99",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-11T00:39:04Z",
+      "side": 1,
+      "message": "Suggest splitting/indenting this line as it\u0027s long",
+      "revId": "382565a3f35628728c3d1c04624b788188872d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0c9790d_d59d3b8b",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-11T00:39:04Z",
+      "side": 1,
+      "message": "Consider https://pkg.go.dev/golang.org/x/sync/errgroup?tab\u003ddoc although it only prints the first error.  It may be a good idea to abort the other installs as well if one of them fails early and the other installs take a lot of time.",
+      "revId": "382565a3f35628728c3d1c04624b788188872d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d397d360_04f8abdb",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-11T00:39:04Z",
+      "side": 1,
+      "message": "cross-CL comment: Shouldn\u0027t we be checking that the new root device is actually different?  Chrome OS has that check that reverts back to the old root if the new root is broken, which means OS provision failed.",
+      "revId": "382565a3f35628728c3d1c04624b788188872d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c1b0583_39e936f1",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-11T00:39:04Z",
+      "side": 1,
+      "message": "comment: these context checks kind of suck since they don\u0027t interrupt the actual provision operations.  Poking you again to pass the context around and implement cancellation properly",
+      "revId": "382565a3f35628728c3d1c04624b788188872d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
