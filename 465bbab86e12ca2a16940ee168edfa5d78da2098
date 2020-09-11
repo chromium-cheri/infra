@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "034d4413_a3a1475b",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-11T06:55:02Z",
+      "side": 1,
+      "message": "could we have a separate up-dev-service to only upload service, or have a up-dev-all to upload everything?\n\nNow if I want to only update IV2 service without uploading manual-repair website, I cannot do that.\n\nSame for up-prod.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 7
+      },
+      "revId": "465bbab86e12ca2a16940ee168edfa5d78da2098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93cf6266_e1caf863",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-11T06:55:02Z",
+      "side": 1,
+      "message": "could it be a make command?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 5
+      },
+      "revId": "465bbab86e12ca2a16940ee168edfa5d78da2098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e82af58_dbfef8a8",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-11T06:55:02Z",
+      "side": 1,
+      "message": "we don\u0027t need this? users can run `make mr-dev` directly",
+      "range": {
+        "startLine": 51,
+        "startChar": 52,
+        "endLine": 55,
+        "endChar": 3
+      },
+      "revId": "465bbab86e12ca2a16940ee168edfa5d78da2098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6e554e3_4a410323",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-11T06:55:02Z",
+      "side": 1,
+      "message": "is it possible to have a make command for switch-mr-prod?",
+      "range": {
+        "startLine": 83,
+        "startChar": 111,
+        "endLine": 83,
+        "endChar": 310
+      },
+      "revId": "465bbab86e12ca2a16940ee168edfa5d78da2098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
