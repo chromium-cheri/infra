@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "05ca4fe2_ed03c2ac",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/start.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-09-11T22:21:14Z",
+      "side": 1,
+      "message": "Great, thanks for the tips! I\u0027ll get going on the rest of that after this CL.",
+      "parentUuid": "c3c1c5ed_8bbc023b",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "d33447a1ebe3b2bf8ec8c31e6cd13a5fa6bf94b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "722a38fb_3833db7b",
         "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/start.go",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "395dd32d_5c65c6cc",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/start.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-09-11T22:21:14Z",
+      "side": 1,
+      "message": "Sounds good to me. I\u0027ll adapt this CL to just do the progress sink service, then I\u0027ll commonize some of that next time so that the runtest subcommand uses the same progress sink service impl",
+      "parentUuid": "722a38fb_3833db7b",
+      "range": {
+        "startLine": 21,
+        "startChar": 14,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "d33447a1ebe3b2bf8ec8c31e6cd13a5fa6bf94b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3f2eb06_2d4d3bcb",
         "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/start.go",
         "patchSetId": 3
@@ -62,6 +110,24 @@
       "revId": "d33447a1ebe3b2bf8ec8c31e6cd13a5fa6bf94b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a4fd7e6_4e1e55ad",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/start.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-09-11T22:21:14Z",
+      "side": 1,
+      "message": "Ya, good call. Done, though with \"sink\" rather than just \"start\" now",
+      "parentUuid": "d3f2eb06_2d4d3bcb",
+      "revId": "d33447a1ebe3b2bf8ec8c31e6cd13a5fa6bf94b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -85,6 +151,30 @@
       "revId": "d33447a1ebe3b2bf8ec8c31e6cd13a5fa6bf94b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97f75f0f_8ce40629",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-09-11T22:21:14Z",
+      "side": 1,
+      "message": "Works for me. I know it\u0027s about avoiding codenames, but we may benefit from having an all-encompassing and more recognizable name to use for the system we\u0027re building",
+      "parentUuid": "4ff2b545_0edc3c55",
+      "range": {
+        "startLine": 5,
+        "startChar": 45,
+        "endLine": 5,
+        "endChar": 48
+      },
+      "revId": "d33447a1ebe3b2bf8ec8c31e6cd13a5fa6bf94b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
