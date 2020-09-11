@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9194011_8da1d08a",
+        "filename": "chromeperf/src/chromeperf/pinpoint/actions/builds.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-11T07:15:48Z",
+      "side": 1,
+      "message": "Nit: Wrap this comment?\n\n(Good question, though.)",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 134
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1c339cc_523203a0",
+        "filename": "chromeperf/src/chromeperf/pinpoint/actions/builds.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-11T07:15:48Z",
+      "side": 1,
+      "message": "I wonder if we want to have something like an Action base class (or PayloadUnpackingMixin?) that encapsulates the unpacking and error checking of task and event payloads?\n\nSomething like:\n\nclass ActionBase:\n  # Class variables that subclasses should override\n  task_payload_proto_type \u003d None\n  event_payload_proto_type \u003d None\n\n  @property\n  def task_payload_unpacked(self);\n    proto \u003d self.task_payload_proto_type()\n    if not self.task.payload.Unpack(proto):\n        raise FatalError(\n            f\u0027Mismatched task payload type in {self.__class__.__name__}. \u0027\n            f\u0027Expected: {self.task_payload_proto_type}, \u0027\n            f\u0027got: {self.task.payload.type_url}\u0027.)\n\n  @property\n  def event_payload_unpacked(self);\n    proto \u003d self.event_payload_proto_type()\n    if not self.event.payload.Unpack(proto):\n        raise FatalError(\n            f\u0027Mismatched event payload type in {self.__class__.__name__}. \u0027\n            f\u0027Expected: {self.event_payload_proto_type}, \u0027\n            f\u0027got: {self.event.payload.type_url}\u0027.)\n\n\nAlthough having just written that I guess we don\u0027t want to unpack on every single access to the property, so perhaps a slightly different implementation like unpacking in __init__ would be better.",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 70
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "641b9b5d_58451eee",
+        "filename": "chromeperf/src/chromeperf/pinpoint/actions/updates.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-11T07:15:48Z",
+      "side": 1,
+      "message": "FYI typing.Optional[x] is a useful shorthand for typing.Union[x, None].",
+      "range": {
+        "startLine": 43,
+        "startChar": 24,
+        "endLine": 43,
+        "endChar": 54
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60ad85ab_5f5e32c3",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/isolate_finder.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-11T07:15:48Z",
+      "side": 1,
+      "message": "This indentation is wonky.  Indent these lines by 4 columns.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 7
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89f120b7_a853eb62",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/isolate_finder.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-11T07:15:48Z",
+      "side": 1,
+      "message": "This should be a raise FatalError now?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 23
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08eadee8_450bd1ff",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/isolate_finder.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-11T07:15:48Z",
+      "side": 1,
+      "message": "Nit: Two blank lines between module-level class/function definitions.",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 0
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f78a65e4_e5b0da0c",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/isolate_finder.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-11T07:15:48Z",
+      "side": 1,
+      "message": "Did an auto formatter do this?  It\u0027s a bit odd.",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 0
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ae8c003_e4690961",
+        "filename": "chromeperf/src/chromeperf/pinpoint/models/change.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-11T07:15:48Z",
+      "side": 1,
+      "message": "Several docstrings in this file have wonky indentation after the first line.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 5
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20a3974c_be0ec576",
+        "filename": "chromeperf/src/chromeperf/pinpoint/models/commit.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-11T07:15:48Z",
+      "side": 1,
+      "message": "Indent these lines by another 2 columns.",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 63
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51d10f26_380e5b54",
+        "filename": "chromeperf/src/chromeperf/pinpoint/models/isolate.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-11T07:15:48Z",
+      "side": 1,
+      "message": "Nit: no space before the colon.",
+      "range": {
+        "startLine": 23,
+        "startChar": 16,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77028260_37d0c430",
+        "filename": "chromeperf/src/chromeperf/pinpoint/models/repository.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-11T07:15:48Z",
+      "side": 1,
+      "message": "More docstring indentation nits in this file.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 5
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a87e6ffc_24f85c7b",
+        "filename": "chromeperf/tests/isolate_finder_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-11T07:15:48Z",
+      "side": 1,
+      "message": "This looks like a weird use of parameterize to me.  Rather than using it for running the same test against a set of inputs this is arranging to inject a single value early enough for fixtures to make use of it?\n\nI suspect there must be a better way to do this in pytest (maybe https://docs.pytest.org/en/stable/fixture.html#using-markers-to-pass-data-to-fixtures ?), but this\u0027ll do for now.",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 50
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86c87709_3cbf16fb",
+        "filename": "chromeperf/tests/swarming_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-11T07:15:48Z",
+      "side": 1,
+      "message": "Just one level of commenting is sufficient here ;)",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 4
+      },
+      "revId": "fc6ef45a1954e166891b01f214e44a96f8563f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
