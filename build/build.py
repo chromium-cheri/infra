@@ -243,6 +243,15 @@ class GoEnviron(collections.namedtuple(
     else:
       os.environ.pop('CGO_ENABLED', None)
 
+  def codegen_opt(self):
+    """Returns compiler flags to be passed to go build/install."""
+    # Disable instruction sets that might not be present on all builders.
+    # See https://github.com/golang/go/issues/37477 for some context; we seem
+    # to trigger a variant of this on Mac without these flags.
+    if self.CGO_ENABLED:
+      return ['-gccgoflags', '-mno-avx']
+    return []
+
 
 def render_path(p, pkg_vars):
   """Renders ${...} substitutions in paths, converts them to native slash."""
@@ -260,11 +269,9 @@ def generate_bat_shim(pkg_root, target_rel):
   bat_path = os.path.join(base_dir, bat_name)
   with open(bat_path, 'w') as fd:
     fd.write('\n'.join([  # python turns \n into CRLF
-    '@set CIPD_EXE_SHIM="%%~dp0%s"' % (target_name,),
-    '@shift',
-    '@%CIPD_EXE_SHIM% %*',
-    ''
-  ]))
+        '@set CIPD_EXE_SHIM="%%~dp0%s"' % (target_name,), '@shift',
+        '@%CIPD_EXE_SHIM% %*', ''
+    ]))
   return bat_path
 
 
@@ -519,9 +526,13 @@ def run_go_install(go_workspace, go_environ, packages, rebuild=False):
     print_go_step_title('%s:\n  %s' % (title, '\n  '.join(packages)))
     subprocess.check_call(
         args=[
-          'python', '-u', os.path.join(new_workspace, get_env_dot_py()),
-          'go', 'install', '-v',
-        ] + rebuild_opt + list(packages),
+            'python',
+            '-u',
+            os.path.join(new_workspace, get_env_dot_py()),
+            'go',
+            'install',
+            '-v',
+        ] + go_environ.codegen_opt() + rebuild_opt + list(packages),
         executable=sys.executable,
         stderr=subprocess.STDOUT)
 
@@ -542,9 +553,13 @@ def run_go_build(go_workspace, go_environ, package, output, rebuild=False):
     print_go_step_title('%s %s' % (title, package))
     subprocess.check_call(
         args=[
-          'python', '-u', os.path.join(new_workspace, get_env_dot_py()),
-          'go', 'build',
-        ] + rebuild_opt + ['-v', '-o', output, package],
+            'python',
+            '-u',
+            os.path.join(new_workspace, get_env_dot_py()),
+            'go',
+            'build',
+        ] + go_environ.codegen_opt() + rebuild_opt +
+        ['-v', '-o', output, package],
         executable=sys.executable,
         stderr=subprocess.STDOUT)
 
