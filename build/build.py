@@ -260,11 +260,9 @@ def generate_bat_shim(pkg_root, target_rel):
   bat_path = os.path.join(base_dir, bat_name)
   with open(bat_path, 'w') as fd:
     fd.write('\n'.join([  # python turns \n into CRLF
-    '@set CIPD_EXE_SHIM="%%~dp0%s"' % (target_name,),
-    '@shift',
-    '@%CIPD_EXE_SHIM% %*',
-    ''
-  ]))
+        '@set CIPD_EXE_SHIM="%%~dp0%s"' % (target_name,), '@shift',
+        '@%CIPD_EXE_SHIM% %*', ''
+    ]))
   return bat_path
 
 
@@ -537,14 +535,19 @@ def run_go_build(go_workspace, go_environ, package, output, rebuild=False):
     rebuild: if True, will forcefully rebuild all dependences.
   """
   rebuild_opt = ['-a'] if rebuild else []
+  # Disable instruction sets that might not be present on all builders.
+  codegen_opt = ['-gccgoflags', '-mno-avx'] if go_environ.CGO_ENABLED else []
   title = 'Rebuilding' if rebuild else 'Building'
   with hacked_workspace(go_workspace, go_environ) as new_workspace:
     print_go_step_title('%s %s' % (title, package))
     subprocess.check_call(
         args=[
-          'python', '-u', os.path.join(new_workspace, get_env_dot_py()),
-          'go', 'build',
-        ] + rebuild_opt + ['-v', '-o', output, package],
+            'python',
+            '-u',
+            os.path.join(new_workspace, get_env_dot_py()),
+            'go',
+            'build',
+        ] + codegen_opt + rebuild_opt + ['-v', '-o', output, package],
         executable=sys.executable,
         stderr=subprocess.STDOUT)
 
