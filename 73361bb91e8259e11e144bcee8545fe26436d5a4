@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb65b0cd_a17a16dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-09-12T23:59:57Z",
+      "side": 1,
+      "message": "I was trying to do some final verification that this was passing the intended flags, and discovered that the \u0027go build\u0027 path wasn\u0027t actually the one running on my machine, it was the \u0027go install\u0027 path. I brought the codegen options up to GoEnviron so they can be shared between the two.\n\nThis raises the question though of whether my experiment was actually doing what I thought it was, so I\u0027ll need to re-test that or do some side-by-side disassembly to show this is actually having the desired effect.\n",
+      "revId": "73361bb91e8259e11e144bcee8545fe26436d5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
