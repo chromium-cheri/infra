@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "800df2ed_3655e5ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-09-12T06:09:39Z",
+      "side": 1,
+      "message": "I tested this on staging. The dry run failed because this depends on https://chromium-review.googlesource.com/c/infra/infra/+/2400198/4",
+      "revId": "e5bc8414d7ab8f6ae876a9d6cbb3bee7f633abb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
