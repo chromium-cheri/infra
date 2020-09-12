@@ -100,6 +100,30 @@
     },
     {
       "key": {
+        "uuid": "25b0b906_eecbc1c8",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-09-12T08:02:49Z",
+      "side": 1,
+      "message": "Yeah, good question, but I suppose there are any number of things that could change the generated code between the two releases. Even with 1.15 it seems to take very specific conditions to trigger. Added a link to that golang bug.",
+      "parentUuid": "164857c6_53dcbc1e",
+      "range": {
+        "startLine": 549,
+        "startChar": 14,
+        "endLine": 549,
+        "endChar": 22
+      },
+      "revId": "c330651fcc5d4b035f7b93c8e9dd23e8f95cf35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eb8892f_dbcb7ae3",
         "filename": "build/build.py",
         "patchSetId": 1
@@ -120,6 +144,30 @@
       "revId": "c330651fcc5d4b035f7b93c8e9dd23e8f95cf35f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88f198dd_59eba7a9",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-09-12T08:02:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb8892f_dbcb7ae3",
+      "range": {
+        "startLine": 550,
+        "startChar": 12,
+        "endLine": 551,
+        "endChar": 23
+      },
+      "revId": "c330651fcc5d4b035f7b93c8e9dd23e8f95cf35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
