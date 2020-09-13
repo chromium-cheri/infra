@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c76d3ce_144c9d9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-09-13T05:40:54Z",
+      "side": 1,
+      "message": "My latest experiments suggest this is nondeterministic. I got a bot to fail on one build with an (unmodified) build of vpython I made. On a second attempt, with the same package, it executed fine on the bot, multiple times.\n\nCoincidentally I noticed the bot rebooted before this attempt, not sure if it always reboots before a new build?\n\nPossibilities include uninitialized memory in the binary, or alternately, corrupted state in the OS that is \"fixed\" at reboot. We\u0027ve seen it on multiple bots, so I don\u0027t think the answer is bad hardware.\n",
+      "revId": "df7891cd7cb889db2088bbacfe85917adb885b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

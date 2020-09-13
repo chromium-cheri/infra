@@ -34,6 +34,24 @@
       "revId": "73361bb91e8259e11e144bcee8545fe26436d5a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbe39c7e_c80b1ad7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-09-13T05:40:54Z",
+      "side": 1,
+      "message": "A data point that does make sense though, in the context of this bug: chromium was previously using git revision 9f9afb5ef6ef9d4887e8aa2bb617dfdd798f8005 , which is from 2019-12-08. The go version was not updated to 1.14 until 2020-02-26. So, we never had this working successfully on go 1.14 either.",
+      "parentUuid": "35dd171f_c1ea0b7b",
+      "revId": "73361bb91e8259e11e144bcee8545fe26436d5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
