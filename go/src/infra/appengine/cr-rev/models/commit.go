@@ -4,6 +4,14 @@
 
 package models
 
+import (
+	"context"
+	"infra/appengine/cr-rev/common"
+
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/gae/service/datastore"
+)
+
 // Commit represents a document in datastore. Commit is generated and persisted
 // exclusively by the backend service, during initial repository import or
 // while receiving pubsub messages. Once persisted, commit document shouldn't
@@ -32,4 +40,30 @@ type Commit struct {
 // repository are identical.
 func (c1 Commit) SameRepoAs(c2 Commit) bool {
 	return c1.Host == c2.Host && c1.Repository == c2.Repository
+}
+
+// PersistCommits converts list of commits to Datastore structs and stores them
+// in Datastore.
+func PersistCommits(ctx context.Context, commits []*common.GitCommit) error {
+	docs := make([]*Commit, len(commits), len(commits))
+	for i, commit := range commits {
+		docs[i] = &Commit{
+			ID:            commit.ID(),
+			CommitHash:    commit.Hash,
+			CommitMessage: commit.CommitMessage,
+			Host:          commit.Repository.Host,
+			Repository:    commit.Repository.Name,
+		}
+		position, err := commit.GetPositionNumber()
+		switch err {
+		case nil:
+			docs[i].PositionRef = position.Name
+			docs[i].PositionNumber = position.Number
+		case common.ErrNoPositionFooter:
+			logging.Debugf(ctx, "No position footer for commit: %s", docs[i].ID)
+		case common.ErrInvalidPositionFooter:
+			logging.Warningf(ctx, "Malformed position footer for commit: %s", docs[i].ID)
+		}
+	}
+	return datastore.Put(ctx, docs)
 }
