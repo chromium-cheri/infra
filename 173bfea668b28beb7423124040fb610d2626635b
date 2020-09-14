@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c132e7f_c59792a5",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/api/v1/rest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1367760
+      },
+      "writtenOn": "2020-09-14T20:53:49Z",
+      "side": 1,
+      "message": "this api doesn\u0027t feel very restful\n\nis there a reason it\u0027s not something like\n/numbering/:project/:repo/:id/:number ?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 60
+      },
+      "revId": "173bfea668b28beb7423124040fb610d2626635b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
