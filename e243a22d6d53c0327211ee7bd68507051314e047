@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa968b7b_5ffb616c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-09-14T17:16:55Z",
+      "side": 1,
+      "message": "Hi Michael\n\nThis CL will make the recipe check the cipd server for an existing package before uploading another copy of it.\n\nPTAL\nRegards\nRakib",
+      "revId": "e243a22d6d53c0327211ee7bd68507051314e047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
