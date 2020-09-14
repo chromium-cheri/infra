@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "b21a75f6_c8dfa04f",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-14T19:53:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "446c09ff_53d861f5",
+      "range": {
+        "startLine": 232,
+        "startChar": 1,
+        "endLine": 232,
+        "endChar": 14
+      },
+      "revId": "7df68b471b10be27bbac8600d620b7789969f020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7418b9fe_6920a804",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 11
@@ -59,6 +83,24 @@
     },
     {
       "key": {
+        "uuid": "bd0522a0_cdd368b6",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-14T19:53:24Z",
+      "side": 1,
+      "message": "There were other comments about using const\u0027s being better than inline.\nWill stick with const for these variables related to DLC/dlcservice.",
+      "parentUuid": "7418b9fe_6920a804",
+      "revId": "7df68b471b10be27bbac8600d620b7789969f020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "111c5634_7c4bb14f",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 11
@@ -73,6 +115,24 @@
       "revId": "7df68b471b10be27bbac8600d620b7789969f020",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c0ba165_6dde0099",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-14T19:53:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "111c5634_7c4bb14f",
+      "revId": "7df68b471b10be27bbac8600d620b7789969f020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

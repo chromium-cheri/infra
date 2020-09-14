@@ -471,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "a257eaa3_f7ba5c6f",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-14T19:53:24Z",
+      "side": 1,
+      "message": "SG, will be in CacheForDut transition.",
+      "parentUuid": "a8941b5b_0dbc8307",
+      "range": {
+        "startLine": 499,
+        "startChar": 29,
+        "endLine": 499,
+        "endChar": 39
+      },
+      "revId": "382565a3f35628728c3d1c04624b788188872d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3922eded_dc585e99",
         "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
         "patchSetId": 9
