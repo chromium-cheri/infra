@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e01cdbfa_9c718e15",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/api/v1/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1367760
+      },
+      "writtenOn": "2020-09-14T20:48:35Z",
+      "side": 1,
+      "message": "it\u0027s really confusing that the json and proto fields are named so differently",
+      "revId": "dd0cfc4ce3d3b9160b2b8cde57869c7841ed2ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
