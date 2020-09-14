@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d41e0fc4_2bdfe4ce",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-14T20:33:44Z",
+      "side": 1,
+      "message": "if tsv\u003dfalse \u0026 keysOnly\u003dtrue, the title won\u0027t be printed also?",
+      "range": {
+        "startLine": 298,
+        "startChar": 4,
+        "endLine": 298,
+        "endChar": 23
+      },
+      "revId": "488ad46f51688bad88c9e33ffe8895e617a1e1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
