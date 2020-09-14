@@ -22,6 +22,30 @@
       "revId": "488ad46f51688bad88c9e33ffe8895e617a1e1d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e23a03e3_86d40cf1",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-14T20:37:51Z",
+      "side": 1,
+      "message": "2 parts to the bug raised\n\n1. When \"shivas get $thing\" is used with the -keys flag, the header should be omitted. - Checking with Luke again to confirm this. Make sense to not print the header when only keys are queried.\n2. -tsv with -keys had extra output",
+      "parentUuid": "d41e0fc4_2bdfe4ce",
+      "range": {
+        "startLine": 298,
+        "startChar": 4,
+        "endLine": 298,
+        "endChar": 23
+      },
+      "revId": "488ad46f51688bad88c9e33ffe8895e617a1e1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
