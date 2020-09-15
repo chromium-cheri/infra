@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e181be89_657889b8",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/api/v1/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-15T21:28:49Z",
+      "side": 1,
+      "message": "strongly recommend docstrings on all of these, as well as on fields. Documenting which fields are optional, as well as providing clarifying examples is good practice.\n\nIf this is trying to account for legacy concerns, that would also be good to document here.",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 23
+      },
+      "revId": "31e1b58a1241c9cbb95ce8aeee4a630eaadeeaa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e79f0fc5_825f47af",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/api/v1/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-15T21:28:49Z",
+      "side": 1,
+      "message": "we\u0027ve typically named proto fields with snake_case (e.g. go/build.proto).",
+      "range": {
+        "startLine": 16,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "31e1b58a1241c9cbb95ce8aeee4a630eaadeeaa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d85e95f2_77947072",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/api/v1/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-15T21:28:49Z",
+      "side": 1,
+      "message": "\"numbering\" is vague. Is this going to be used for something other than commit position? (which is a very specific thing).",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 24
+      },
+      "revId": "31e1b58a1241c9cbb95ce8aeee4a630eaadeeaa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e412fcdf_7d01586d",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/api/v1/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-15T21:28:49Z",
+      "side": 1,
+      "message": "For this API I would strongly consider a single RPC:\n\n   Crrev.FindCommits(FindCommitRequest) FindCommitResponse\n\n   message FindCommitRequest {\n      message ByHash {\n        string hash \u003d 1;\n      }\n\n      message ByCommitPosition {\n        ...\n      }\n\n      message ByInference {\n        string query \u003d 1; \n      }\n\n      message Options {\n        bool include_mirrors \u003d 1; // exclude known mirror repos from the response\n      }\n\n      oneof commit_request_type {\n        ByHash           by_hash \u003d 1;\n        ByCommitPosition by_commit_position \u003d 2;\n      }\n\n   }\n\n1) All of these RPCs should return the same thing\n2) \"FindCommit\" is perhaps more indicative of what this function will do than \"Commit\". Redirect also seems to not actually be doing a redirect, so it should return the found commits.\n3) Consider that there are many mirrors on chromium.googlesource.com; Also consider that sometimes developers work directly in these mirror repos, so we can\u0027t just opt to not index them.\n\nI would propose that FindCommitResponse includes affordances for multiple matching commits. FindCommitRequest.Options could provide ways to filter where/how FindCommit will look or return its results.",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 12
+      },
+      "revId": "31e1b58a1241c9cbb95ce8aeee4a630eaadeeaa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
