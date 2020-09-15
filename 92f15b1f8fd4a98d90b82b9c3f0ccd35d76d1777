@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91ffa5f2_1c053406",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-09-15T21:07:39Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "92f15b1f8fd4a98d90b82b9c3f0ccd35d76d1777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f397642b_9b20b8ec",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-09-15T21:07:39Z",
+      "side": 1,
+      "message": "One more test when DeviceSku is empty and inventory has the data?",
+      "range": {
+        "startLine": 576,
+        "startChar": 2,
+        "endLine": 576,
+        "endChar": 32
+      },
+      "revId": "92f15b1f8fd4a98d90b82b9c3f0ccd35d76d1777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb01a97b_ea5c5858",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-09-15T21:07:39Z",
+      "side": 1,
+      "message": "Do we need exclude cases when value is empty till we will push this data from SSW side?",
+      "range": {
+        "startLine": 654,
+        "startChar": 60,
+        "endLine": 654,
+        "endChar": 79
+      },
+      "revId": "92f15b1f8fd4a98d90b82b9c3f0ccd35d76d1777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
