@@ -16,6 +16,24 @@
       "revId": "dd0cfc4ce3d3b9160b2b8cde57869c7841ed2ef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67cd0ef7_a13fde07",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/api/v1/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-15T00:24:15Z",
+      "side": 1,
+      "message": "I used json fields what we have in the current version of the API, but I don\u0027t want to keep them forever. As I commented on the other CL, the idea is to migrate clients to grpc and drop REST support.\n\nI could remove those json names and create adapters that will convert new name to old name, as part of REST controller. wdyt, is that better?",
+      "parentUuid": "e01cdbfa_9c718e15",
+      "revId": "dd0cfc4ce3d3b9160b2b8cde57869c7841ed2ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
