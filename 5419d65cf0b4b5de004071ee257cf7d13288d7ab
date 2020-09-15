@@ -104,6 +104,24 @@
       "revId": "5419d65cf0b4b5de004071ee257cf7d13288d7ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5277f92_382bf9ed",
+        "filename": "test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-09-15T23:13:27Z",
+      "side": 1,
+      "message": "We decided that these import changes are a small cost for preventing py3-compatability rot even if these are not large, complex, or active files.",
+      "parentUuid": "7edb2abe_ae93af02",
+      "revId": "5419d65cf0b4b5de004071ee257cf7d13288d7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
