@@ -428,7 +428,7 @@ import:
   version: master
   repo: https://chromium.googlesource.com/external/github.com/go-warnings/warnings.git
 - package: go.skia.org/infra
-  version: e22c48db547a6e53d33f1390ac5c999a3282e7bb
+  version: 7e79feeac60569ecbb67a88672270088759b039d
   repo: https://skia.googlesource.com/buildbot.git
   subpackages:
   - gold-client/cmd/goldctl
