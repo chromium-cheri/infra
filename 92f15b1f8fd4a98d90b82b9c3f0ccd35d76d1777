@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "91ae9260_4323618a",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-15T21:20:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f397642b_9b20b8ec",
+      "range": {
+        "startLine": 576,
+        "startChar": 2,
+        "endLine": 576,
+        "endChar": 32
+      },
+      "revId": "92f15b1f8fd4a98d90b82b9c3f0ccd35d76d1777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb01a97b_ea5c5858",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
         "patchSetId": 1
@@ -53,6 +77,30 @@
       "writtenOn": "2020-09-15T21:07:39Z",
       "side": 1,
       "message": "Do we need exclude cases when value is empty till we will push this data from SSW side?",
+      "range": {
+        "startLine": 654,
+        "startChar": 60,
+        "endLine": 654,
+        "endChar": 79
+      },
+      "revId": "92f15b1f8fd4a98d90b82b9c3f0ccd35d76d1777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25677483_23cc9b1c",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-15T21:20:45Z",
+      "side": 1,
+      "message": "if old !\u003d \"\", new\u003d\"\", we won\u0027t update it (line #668)\nif old !\u003d new we will update it.\n\nAfter some time, I will remove the check in line #668 as it\u0027s possible that DUT is replaced, and sku is changed to empty.\n\nmake sense to you?",
+      "parentUuid": "bb01a97b_ea5c5858",
       "range": {
         "startLine": 654,
         "startChar": 60,
