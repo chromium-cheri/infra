@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a97e95cf_d2ec96ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-09-15T17:54:15Z",
+      "side": 1,
+      "message": "Verified that go/test.py passes after patching in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/2411156",
+      "revId": "4562aa9269a557ff871f24cc951fc6d803a45a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
