@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "418e4ec3_7c69c39d",
+        "filename": "go/src/infra/cmd/shivas/site/site.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-15T20:44:32Z",
+      "side": 1,
+      "message": "add the bug here also",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 1
+      },
+      "revId": "7ca48c7f0fda962a45345004af49202249d6d7f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ba673ac_625148c1",
+        "filename": "go/src/infra/cmd/shivas/site/site.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-15T20:44:32Z",
+      "side": 1,
+      "message": "add the bug here",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 99
+      },
+      "revId": "7ca48c7f0fda962a45345004af49202249d6d7f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
