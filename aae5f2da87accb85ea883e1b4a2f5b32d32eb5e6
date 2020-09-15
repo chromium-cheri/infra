@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "436933c5_18f8d9f7",
+        "filename": "chromeperf/tests/conftest.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-15T07:38:20Z",
+      "side": 1,
+      "message": "The python style we\u0027re following suggests that we import modules, not specific names in a module. So this should look like:\n\nfrom google.auth import credentials\n\nSame for the `environment_vars` module below.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 56
+      },
+      "revId": "aae5f2da87accb85ea883e1b4a2f5b32d32eb5e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
