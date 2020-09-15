@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e561eea4_2f5adaff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-15T20:52:41Z",
+      "side": 1,
+      "message": "we should also list the enum value? e.g. ZONE_CHROMEOS1",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "35aa3fb99c1791d788954d41982f3f30208f7a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6219d6d_29be46c1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
