@@ -29,6 +29,11 @@ func mockDut(hostname, id, servoHost string) *lab.ChromeOSDevice {
 		Id: &lab.ChromeOSDeviceID{
 			Value: id,
 		},
+		DeviceConfigId: &device.ConfigId{
+			PlatformId: &device.PlatformId{
+				Value: "fake_board",
+			},
+		},
 		Device: &lab.ChromeOSDevice_Dut{
 			Dut: &lab.DeviceUnderTest{
 				Hostname: hostname,
@@ -573,6 +578,7 @@ func TestUpdateDutMeta(t *testing.T) {
 				"UUID:01": {
 					SerialNumber: "serial2",
 					HwID:         "hwid2",
+					DeviceSku:    "12345",
 				},
 				"UUID:ghost": {},
 			}
@@ -587,6 +593,7 @@ func TestUpdateDutMeta(t *testing.T) {
 			passed[0].Entity.GetCrosDeviceProto(&p)
 			So(p.GetSerialNumber(), ShouldEqual, "serial2")
 			So(p.GetManufacturingId().GetValue(), ShouldEqual, "hwid2")
+			So(p.GetDeviceConfigId().GetVariantId().GetValue(), ShouldEqual, "12345")
 
 			failed := result.Failed()
 			So(failed, ShouldHaveLength, 1)
@@ -597,6 +604,7 @@ func TestUpdateDutMeta(t *testing.T) {
 				"UUID:01": {
 					SerialNumber: "serial2",
 					HwID:         "hwid2",
+					DeviceSku:    "12345",
 				},
 			}
 			result, err := UpdateDutMeta(ctx, meta)
