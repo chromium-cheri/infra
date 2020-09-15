@@ -12,13 +12,22 @@ import typing
 
 from google.cloud import datastore
 from google.protobuf import any_pb2
+from google.protobuf import message
 
 from chromeperf.engine import evaluator as evaluator_module
 
-__all__ = (
-    'populate_task_graph',
-    'append_task_log',
-)
+__all__ = ('populate_task_graph', 'append_task_log', 'PayloadUnpackingMixin')
+
+
+class Error(Exception):
+    pass
+
+
+class FatalError(Error):
+    pass
+
+
+T = typing.TypeVar('T')
 
 
 # These are internal-only models, used as an implementation detail of the
@@ -114,3 +123,37 @@ def task_graph_loader(
         )
 
     return load_task_graph
+
+
+class ErrorAppendingMixin:
+    def update_task_with_error(
+        self,
+        datastore_client: datastore.Client,
+        job: typing.Any,
+        task: Task,
+        payload: message.Message,
+        reason: str,
+        message: str,
+    ):
+        # Here we're assuming that the payload message has an `errors` field.
+        payload.errors.append(
+            task_pb2.ErrorMessage(reason=reason, message=message))
+        task.payload.Pack(payload)
+        return updates.update_task(
+            datstore_client,
+            job,
+            task.id,
+            new_state='failed',
+            payload=task.payload,
+        )
+
+
+class PayloadUnpackingMixin:
+    def unpack(self, proto_type: typing.Type[T], payload: any_pb2.Any) -> T:
+        result = proto_type()
+        if not payload.Unpack(result):
+            raise FatalError(
+                f'Mismatched payload type in {self.__class__.__name__} '
+                f'(expecting: {proto_type.__name__}, '
+                f'got: {payload.type_url})', )
+        return result

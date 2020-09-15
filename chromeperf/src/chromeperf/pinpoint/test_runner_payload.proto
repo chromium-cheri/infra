@@ -1,0 +1,20 @@
+// Copyright 2020 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be found
+// in the LICENSE file.
+syntax = "proto3";
+
+import "chromeperf/pinpoint/change.proto";
+
+package chromeperf.pinpoint;
+
+message TestRunnerPayload {
+  message Input {
+    string swarming_server = 1;
+    map<string, string> dimensions = 2;
+    repeated string extra_args = 3;
+    chromeperf.pinpoint.Change change = 4;
+    int32 index = 5;
+  }
+
+  Input input = 1;
+}
