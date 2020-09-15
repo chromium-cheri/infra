@@ -11,6 +11,8 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/golang/protobuf/jsonpb"
+	"github.com/pkg/sftp"
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 	"go.chromium.org/chromiumos/config/go/api/test/tls/dependencies/longrunning"
 	"golang.org/x/crypto/ssh"
@@ -47,9 +49,6 @@ func (s *server) Serve(l net.Listener) error {
 }
 
 func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Common_ExecDutCommandServer) error {
-	// Batch size of stdout, stderr.
-	const messageSize = 5000
-
 	ctx := stream.Context()
 
 	resp := &tls.ExecDutCommandResponse{
@@ -105,6 +104,22 @@ func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), err))
 	}
 
+	sftpClient, err := sftp.NewClient(c)
+	defer sftpClient.Close()
+
+	if err != nil {
+		resp.ExitInfo.ErrorMessage = err.Error()
+		_ = stream.Send(resp)
+		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), err))
+	}
+	const wrapperDest = "/tmp/dut_command_runner.py"
+
+	if err = copyWrapperToDUT(sftpClient, wrapperDest); err != nil {
+		resp.ExitInfo.ErrorMessage = err.Error()
+		_ = stream.Send(resp)
+		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), err))
+	}
+
 	var wg sync.WaitGroup
 	defer wg.Wait()
 
@@ -114,6 +129,8 @@ func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), stdoutReaderErr))
 	}
 
+	// Batch size of stdout, stderr.
+	const messageSize = 5000
 	wg.Add(1)
 	go func() {
 		defer wg.Done()
@@ -136,6 +153,7 @@ func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 	if stderrReaderErr != nil {
 		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), stderrReaderErr))
 	}
+
 	wg.Add(1)
 	go func() {
 		defer wg.Done()
@@ -155,12 +173,12 @@ func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 
 	defer session.Close()
 
-	args := req.GetArgs()
-	if len(args) == 0 {
-		err = session.Run(req.GetCommand())
-	} else {
-		err = session.Run(req.GetCommand() + " " + strings.Join(args, " "))
-	}
+	var marshaller = &jsonpb.Marshaler{}
+	reqJSON, _ := marshaller.MarshalToString(req)
+	cmd := fmt.Sprintf("python3 %s", wrapperDest)
+	session.Stdin = strings.NewReader(reqJSON)
+
+	err = session.Run(cmd)
 
 	resp.ExitInfo.Started = true
 
