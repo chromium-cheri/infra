@@ -23,14 +23,14 @@ import (
 	"github.com/golang/protobuf/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/common/proto/gitiles"
 	"go.chromium.org/luci/gae/service/datastore"
 	"golang.org/x/net/context"
 
-	"go.chromium.org/chromiumos/infra/proto/go/device"
 	"infra/appengine/crosskylabadmin/app/config"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/gitstore"
 	"infra/libs/skylab/inventory"
+
+	"go.chromium.org/chromiumos/infra/proto/go/device"
 )
 
 // DeviceConfigID includes required info to form a device config ID.
@@ -97,7 +97,7 @@ func UpdateLabelsWithDeviceConfig(ctx context.Context, sl *inventory.Schedulable
 }
 
 // GetDeviceConfig fetch device configs from git.
-func GetDeviceConfig(ctx context.Context, gitilesC gitiles.GitilesClient) (map[string]*device.Config, error) {
+func GetDeviceConfig(ctx context.Context, gitilesC gitstore.GitilesClient) (map[string]*device.Config, error) {
 	cfg := config.Get(ctx).Inventory
 	gf := gitstore.FilesSpec{
 		Project: cfg.DeviceConfigProject,

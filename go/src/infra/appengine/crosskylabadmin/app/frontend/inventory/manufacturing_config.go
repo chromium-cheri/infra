@@ -20,16 +20,16 @@ import (
 	"github.com/golang/protobuf/jsonpb"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/common/proto/gitiles"
 	"golang.org/x/net/context"
 
-	"go.chromium.org/chromiumos/infra/proto/go/manufacturing"
 	"infra/appengine/crosskylabadmin/app/config"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/gitstore"
+
+	"go.chromium.org/chromiumos/infra/proto/go/manufacturing"
 )
 
 // GetManufacturingConfig fetch manufacturing configs from git.
-func GetManufacturingConfig(ctx context.Context, gitilesC gitiles.GitilesClient) (map[string]*manufacturing.Config, error) {
+func GetManufacturingConfig(ctx context.Context, gitilesC gitstore.GitilesClient) (map[string]*manufacturing.Config, error) {
 	cfg := config.Get(ctx).Inventory
 	gf := gitstore.FilesSpec{
 		Project: cfg.ManufacturingConfigProject,
