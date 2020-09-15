@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "4c6a2c56_4f5339d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2020-09-15T21:03:51Z",
+      "side": 1,
+      "message": "Sure that makes sense.  Maybe reverse key/value pairs so short name is the key since that will be used in other commands?  Either way is fine.  Thanks!",
+      "parentUuid": "b8456e8a_6cddda18",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "35aa3fb99c1791d788954d41982f3f30208f7a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6219d6d_29be46c1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
