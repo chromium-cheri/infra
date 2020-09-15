@@ -16,6 +16,24 @@
       "revId": "9594f90c8b656904d7bf0468f2647466c7a8e0da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e09c0440_2b56686a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-09-15T17:57:26Z",
+      "side": 1,
+      "message": "Done. \nThis was `goimports` auto-correcting.\n\nI think somebody added it manually to the wrong block, and the goimports created a new block.",
+      "parentUuid": "c475bbb7_2b9d0273",
+      "revId": "9594f90c8b656904d7bf0468f2647466c7a8e0da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
