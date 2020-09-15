@@ -34,6 +34,24 @@
       "revId": "56d595628fd33f8e361709b7485d30798cbd2cb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "099d776c_a365a61d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-15T05:06:40Z",
+      "side": 1,
+      "message": "Because this is essentially output from the build process; Checkout is input, dockerbuild... stuff... is output. There\u0027s no actual reason to have them in the same directory or managed as part of the same cache, just as a matter of cleanliness.\n\nI would probably put it in a separate named cache if it were me.\n\nUltimately it\u0027s all up to you though :)",
+      "parentUuid": "159e4856_2db4608a",
+      "revId": "56d595628fd33f8e361709b7485d30798cbd2cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
