@@ -70,6 +70,24 @@
       "revId": "56d595628fd33f8e361709b7485d30798cbd2cb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a140e66_938b917a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-15T17:43:29Z",
+      "side": 1,
+      "message": "I can\u0027t say for sure if this state will be corrupt-able or even if it makes sense to carry it between builds. When running stuff locally it can get deleted or whatever by hand, but on a bot this could be a source of mystery bugs.\n\nIf you want to have the minimal amount of headache, I would move it to a temporary directory so that it\u0027s never persisted between builds.",
+      "parentUuid": "ea1225ce_08fdf917",
+      "revId": "56d595628fd33f8e361709b7485d30798cbd2cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
