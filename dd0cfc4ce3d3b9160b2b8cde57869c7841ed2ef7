@@ -34,6 +34,24 @@
       "revId": "dd0cfc4ce3d3b9160b2b8cde57869c7841ed2ef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fc6f10f_37a8a544",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/api/v1/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1367760
+      },
+      "writtenOn": "2020-09-15T00:54:51Z",
+      "side": 1,
+      "message": "I think that\u0027s better\n\nIt\u0027s still a bit confusing but at least it\u0027s clear why it\u0027s happening.",
+      "parentUuid": "67cd0ef7_a13fde07",
+      "revId": "dd0cfc4ce3d3b9160b2b8cde57869c7841ed2ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
