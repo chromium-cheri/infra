@@ -269,7 +269,8 @@ func identifyBots(ctx context.Context, bots []*swarming.SwarmingRpcsBotInfo) (re
 		}
 
 		s := clients.GetStateDimension(b.Dimensions)
-		if s == fleet.DutState_NeedsRepair || s == fleet.DutState_RepairFailed {
+		// TODO: How do we identify DUTs that exist but don't need repair or replacement?
+		if s == fleet.DutState_NeedsRepair || s == fleet.DutState_RepairFailed || s == fleet.DutState_NeedsManualRepair || s == fleet.DutState_NeedsReplacement {
 			logging.Infof(ctx, "BOT: %s - Needs repair", id)
 			repairBOTs = append(repairBOTs, id)
 
