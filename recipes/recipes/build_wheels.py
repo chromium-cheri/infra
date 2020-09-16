@@ -2,6 +2,9 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import tempfile
+import os
+
 DEPS = [
     'depot_tools/gclient',
     'recipe_engine/context',
@@ -20,12 +23,17 @@ def RunSteps(api):
     api.gclient.checkout(timeout=10 * 60)
     api.gclient.runhooks()
 
+  temp_path = os.path.join(tempfile.gettempdir(), '.dockerbuild')
+
   with api.context(cwd=solution_path.join('infra')):
     api.python('dockerbuild', solution_path.join('infra', 'run.py'), [
-        'infra.tools.dockerbuild', '--upload-sources', 'wheel-build', '--upload'
+        'infra.tools.dockerbuild',
+        '--upload-sources',
+        'wheel-build',
+        '--upload',
+        '--root',
+        temp_path,
     ])
-
-  # TODO: Update README.wheels.md as well?
 
 
 def GenTests(api):
