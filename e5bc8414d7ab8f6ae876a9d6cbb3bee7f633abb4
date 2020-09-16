@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "3b347b64_412e1667",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-09-16T20:57:14Z",
+      "side": 1,
+      "message": "Oops, somehow I missed this comment and went ahead and submit it.I will address this in another CL.",
+      "parentUuid": "32b0280a_cf2d49cc",
+      "range": {
+        "startLine": 305,
+        "startChar": 1,
+        "endLine": 305,
+        "endChar": 32
+      },
+      "revId": "e5bc8414d7ab8f6ae876a9d6cbb3bee7f633abb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de5922de_2dab3ff7",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
         "patchSetId": 2
@@ -70,6 +94,30 @@
       "writtenOn": "2020-09-16T01:57:42Z",
       "side": 1,
       "message": "Note that including the `parent` is not required.\nIf `parent` is given, we enforce that all issues given in `Names` belong to the given parent.\n\nIf no `parent` is given, `Names` can include issues from any number of projects.\nLooking at \n`createProjectChunksMapping` it looks like SoM may need to get issues from more than one project? So taking advantage of BatchGetIssues fetching from several projects at once may decrease the number of API calls.\n\nJust an FYI. I may be wrong on SoM needs or it may require more code re-organizing than we want to do now.",
+      "range": {
+        "startLine": 310,
+        "startChar": 2,
+        "endLine": 310,
+        "endChar": 30
+      },
+      "revId": "e5bc8414d7ab8f6ae876a9d6cbb3bee7f633abb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62a188a1_b72c890e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-09-16T20:57:14Z",
+      "side": 1,
+      "message": "I see. Yes, SoM does need to get issues from different projects.\n\nI think this will simplify the code a bit. I will address it in another CL, together with the previous comment.",
+      "parentUuid": "de5922de_2dab3ff7",
       "range": {
         "startLine": 310,
         "startChar": 2,
