@@ -7,6 +7,38 @@ import datetime
 from google.cloud import datastore
 
 
+@dataclasses.dataclass(init=False, frozen=True)
+class Repository:
+    name: str
+    repository_url: str
+
+    def __init__(self, name: str, repository_url: str,
+                 __do_not_construct_directly: bool=False):
+        assert __do_not_construct_directly
+        self.name = name
+        self.repository_url = repository_url
+
+    @classmethod
+    def FromName(cls, datastore_client, name) -> Repository:
+        """Construct a Repository from a short name.
+
+        Raises KeyError if name is not a known repository short name.
+        """
+        url = repository_url(datastore_client, name)
+        return cls(name, url, __do_not_construct_directly=True)
+
+    @classmethod
+    def FromUrl(cls, datastore_client, url) -> Repository:
+        """Construct a Repository from a URL.
+
+        Raises KeyError if URL is not a known repository.
+        """
+        name = repository_name(datastore_client, url)
+        return cls(name, url, __do_not_construct_directly=True)
+
+
+
+
 def repository_url(datastore_client, name):
     """Returns the URL of a repository, given its short name.
 
