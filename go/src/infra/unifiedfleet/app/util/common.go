@@ -18,6 +18,8 @@ const (
 	ACS            string = "acs"
 	Browser        string = "browser"
 	CrOS           string = "cros"
+	CrOSATL        string = "cros-atl"
+	CrOSACS        string = "cros-acs"
 	// https://cloud.google.com/datastore/docs/concepts/limits
 	OperationPageSize int = 500
 )
