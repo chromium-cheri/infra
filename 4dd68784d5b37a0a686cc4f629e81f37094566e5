@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77742076_b13d8664",
+        "filename": "go/src/infra/appengine/cr-rev/backend/pubsub/processor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-16T18:51:38Z",
+      "side": 1,
+      "message": "I see this returns a callback; are these executed in parallel?",
+      "range": {
+        "startLine": 22,
+        "startChar": 40,
+        "endLine": 22,
+        "endChar": 60
+      },
+      "revId": "4dd68784d5b37a0a686cc4f629e81f37094566e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7acb1af_62c6f42f",
+        "filename": "go/src/infra/appengine/cr-rev/backend/pubsub/processor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-16T18:51:38Z",
+      "side": 1,
+      "message": "it seems unfortunate to me that \"GetLog\" and \"PersistCommits\" happen in the same (serial) process. PersistCommits is going to be dominated by datastore RPC latency, GetLog is going to be dominated by gitiles RPC latency. Ideally these would happen in concurrent processes so that while we\u0027re shoveling stuff into datastore we can already be loading the next chunk of logs.",
+      "range": {
+        "startLine": 86,
+        "startChar": 15,
+        "endLine": 86,
+        "endChar": 29
+      },
+      "revId": "4dd68784d5b37a0a686cc4f629e81f37094566e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88ce158e_69205765",
+        "filename": "go/src/infra/appengine/cr-rev/backend/pubsub/processor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-16T18:51:38Z",
+      "side": 1,
+      "message": "why not just return here? Then you don\u0027t need `done`",
+      "range": {
+        "startLine": 91,
+        "startChar": 3,
+        "endLine": 91,
+        "endChar": 7
+      },
+      "revId": "4dd68784d5b37a0a686cc4f629e81f37094566e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
