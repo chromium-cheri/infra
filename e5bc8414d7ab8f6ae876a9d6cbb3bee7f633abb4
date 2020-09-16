@@ -16,6 +16,69 @@
       "revId": "e5bc8414d7ab8f6ae876a9d6cbb3bee7f633abb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0cc0eac_356e3622",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-09-16T01:57:42Z",
+      "side": 1,
+      "message": "I see no problems in API usage, \nI just have a comment on how SoM may take advantage of some v3 BatchGetIssues flexibility",
+      "revId": "e5bc8414d7ab8f6ae876a9d6cbb3bee7f633abb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32b0280a_cf2d49cc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-09-16T01:57:42Z",
+      "side": 1,
+      "message": "IIUC in go we want to do this whenever we can,\n\n```\nresourceNames :\u003d make([]string, len(bugIDs))\n...\n  resourceNames[i] \u003d client.GetMonorailIssueResourceName()\n```\nam i missing why we don\u0027t want to do that here?",
+      "range": {
+        "startLine": 305,
+        "startChar": 1,
+        "endLine": 305,
+        "endChar": 32
+      },
+      "revId": "e5bc8414d7ab8f6ae876a9d6cbb3bee7f633abb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de5922de_2dab3ff7",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-09-16T01:57:42Z",
+      "side": 1,
+      "message": "Note that including the `parent` is not required.\nIf `parent` is given, we enforce that all issues given in `Names` belong to the given parent.\n\nIf no `parent` is given, `Names` can include issues from any number of projects.\nLooking at \n`createProjectChunksMapping` it looks like SoM may need to get issues from more than one project? So taking advantage of BatchGetIssues fetching from several projects at once may decrease the number of API calls.\n\nJust an FYI. I may be wrong on SoM needs or it may require more code re-organizing than we want to do now.",
+      "range": {
+        "startLine": 310,
+        "startChar": 2,
+        "endLine": 310,
+        "endChar": 30
+      },
+      "revId": "e5bc8414d7ab8f6ae876a9d6cbb3bee7f633abb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
