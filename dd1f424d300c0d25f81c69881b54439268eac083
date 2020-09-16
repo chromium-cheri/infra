@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "f6268a9e_318151e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-16T19:23:39Z",
+      "side": 1,
+      "message": "Discussed offline:\nJessan prefers to either create a client library on top of cloud tasks that simplifies usage compared to cloud tasks native client library, or not need a custom library at all.\n\nSome constraints:\nNot using a shim/wrapper/custom library requires importing grpc to infra/ENV to support testing, that is no small task and opens the gates to \"do we own and support infra/ENV?\"\n\n",
+      "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f18ac41_ba67379e",
         "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
         "patchSetId": 2
