@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29f261d5_00d1f197",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-09-16T18:05:24Z",
+      "side": 1,
+      "message": "Takuto, do you we actually need this hello world recipe here? Can it be moved into goma recipe module itself to avoid this churn?",
+      "revId": "2ea83deb9d45b83957ba59f8aec04108b4b7c958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
