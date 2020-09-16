@@ -106,6 +106,30 @@
     },
     {
       "key": {
+        "uuid": "a0ac5ad8_83758067",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-16T18:12:13Z",
+      "side": 1,
+      "message": "Also how do you mean by overriding _CreateTask?",
+      "parentUuid": "da225a4b_24c95962",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 75
+      },
+      "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19e5fc72_03834084",
         "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
         "patchSetId": 2
@@ -186,6 +210,30 @@
       "writtenOn": "2020-09-16T17:21:03Z",
       "side": 1,
       "message": "consistent capitalization with whatever we decide below",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d0a21b7_559be3d1",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-16T18:12:13Z",
+      "side": 1,
+      "message": "Good call. Will probably go with lower_snake_case to be PEP8-compliant",
+      "parentUuid": "d39131b6_a9fa5e76",
       "range": {
         "startLine": 28,
         "startChar": 4,
