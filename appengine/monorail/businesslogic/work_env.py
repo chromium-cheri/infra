@@ -2233,8 +2233,9 @@ class WorkEnv(object):
     return comments
 
 
-  def SafeListIssueComments(self, issue_id, max_items, start):
-    # type: (tracker_pb2.Issue, int, int) -> ListResult
+  def SafeListIssueComments(
+      self, issue_id, max_items, start, only_approval=False):
+    # type: (tracker_pb2.Issue, int, int, Optional[bool]) -> ListResult
     """Return comments on the issue, filtering non-viewable content.
 
     TODO(crbug.com/monorail/7520): Rename to ListIssueComments.
@@ -2247,6 +2248,7 @@ class WorkEnv(object):
       issue_id: The issue for which we're listing comments.
       max_items: The maximum number of comments to return.
       start: The index of the start position in the list of comments.
+      only_approval: Whether to only return approval-related comments.
 
     Returns:
       A work_env.ListResult namedtuple with the comments for the issue.
@@ -2284,6 +2286,8 @@ class WorkEnv(object):
     filtered_comments = []
     with self.mc.profiler.Phase('converting comments'):
       for comment in comments[start:end]:
+        if only_approval and not comment.approval_id:
+          continue
         commenter = users_by_id[comment.user_id]
 
         _can_flag, is_flagged = permissions.CanFlagComment(

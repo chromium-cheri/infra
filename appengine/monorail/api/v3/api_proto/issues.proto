@@ -170,7 +170,7 @@ message SearchIssuesResponse {
 }
 
 // The request message for Issues.ListComments.
-// Next available tag: 4
+// Next available tag: 5
 message ListCommentsRequest {
   // The name of the issue for which to list comments.
   string parent = 1 [
@@ -187,8 +187,9 @@ message ListCommentsRequest {
   // When paginating, all other parameters provided to `ListComments` must
   // match the call that provided the page token.
   string page_token = 3;
-
-  // TODO(monorail:7187): Add filter.
+  // Currently this filter only supports `approval != ""`, allowing callers to
+  // list only comments that are tied to an approval.
+  string filter = 4;
 }
 
 // The response message for Issues.ListComments
