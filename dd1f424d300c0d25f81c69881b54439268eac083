@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "251644b1_321a4360",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-16T18:00:17Z",
+      "side": 1,
+      "message": "Thanks for the thorough review!",
+      "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f18ac41_ba67379e",
         "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
         "patchSetId": 2
@@ -53,6 +70,30 @@
       "writtenOn": "2020-09-16T17:21:03Z",
       "side": 1,
       "message": "Synthesizing a lot of my feedback below, the following structure would maximize how much of this file could be tested.\n\n```\ndef CreateTask(...)\n\ndef _CreateTask(...):\n  ...instantiate client, call create_task_ on it\n```\n\nClients would just override _CreateTask\n\nOr we could also make CreateTask take an optional TaskCreator which could take in a mock. The former seems simpler, but either way is fine.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 75
+      },
+      "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da225a4b_24c95962",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-16T18:00:17Z",
+      "side": 1,
+      "message": "Could you please confirm your suggestion that you would prefer to instantiate the client in _CreateTask() so that we can mock and test?",
+      "parentUuid": "79ac6a89_aa4fbd61",
       "range": {
         "startLine": 12,
         "startChar": 0,
@@ -203,6 +244,30 @@
     },
     {
       "key": {
+        "uuid": "600f6a83_5b62b987",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-16T18:00:17Z",
+      "side": 1,
+      "message": "Why do you say we will want to use the CloudTasksAsyncClient?",
+      "parentUuid": "1f8ef216_fc9a1438",
+      "range": {
+        "startLine": 45,
+        "startChar": 20,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be1f5575_246a26d3",
         "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
         "patchSetId": 2
@@ -295,6 +360,30 @@
     },
     {
       "key": {
+        "uuid": "f87aeaa6_4779c3b5",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-16T18:00:17Z",
+      "side": 1,
+      "message": "Would prefer to keep the client interface as similar to actual cloud tasks client as possible, means this method wouldn\u0027t construct the task in this method",
+      "parentUuid": "79a80c81_fdf49da7",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 68
+      },
+      "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cfe8da62_1ad54fb8",
         "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
         "patchSetId": 2
@@ -306,6 +395,30 @@
       "writtenOn": "2020-09-16T17:21:03Z",
       "side": 1,
       "message": "I can imagine cases where the client code would want to handle the exception?\nBut perhaps not because there\u0027s no guarantees the task will ever run anyway.\n\nI also see we don\u0027t return the response",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 62
+      },
+      "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27e7e8c8_6448fb6e",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-16T18:00:17Z",
+      "side": 1,
+      "message": "The intent here is as simple a wrapper as possible, and only wrapping what we need. That\u0027s why I skip returning, Monorail\u0027s code does not need it.\n\n\nHaven\u0027t considered letting the client handle the exception since Monorail\u0027s usage of taskqueues do not handle enqueue exceptions. Skipping what we don\u0027t need",
+      "parentUuid": "cfe8da62_1ad54fb8",
       "range": {
         "startLine": 58,
         "startChar": 0,
@@ -375,6 +488,54 @@
       "writtenOn": "2020-09-16T17:21:03Z",
       "side": 1,
       "message": "do clients need to know about this, or can we just move this logic into create_task and take a queue rather than a parent",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 16
+      },
+      "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e2edc36_4faf0b6f",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-16T18:00:17Z",
+      "side": 1,
+      "message": "Which do you mean?",
+      "parentUuid": "4dc37ccf_e5cdc6d8",
+      "range": {
+        "startLine": 61,
+        "startChar": 30,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40746285_b6dd1e46",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-16T18:00:17Z",
+      "side": 1,
+      "message": "My intent was to keep the wrapped client interface as similar to the actual client as possible is what motivated this method. queue_path seemed like something the users shouldn\u0027t bother with.\n\nThis one I am less sure about.\nHere\u0027s a sample of how cloud tasks *wants* you to use its client:\n\nhttps://github.com/GoogleCloudPlatform/python-docs-samples/blob/master/appengine/flexible/tasks/snippets.py#L79-L106\n\nThe use of client.queue_path is rather annoying.",
+      "parentUuid": "e524e45a_3d864645",
       "range": {
         "startLine": 61,
         "startChar": 6,
