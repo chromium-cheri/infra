@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0030081_ae1c327e",
+        "filename": "go/src/infra/unifiedfleet/app/util/input.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-16T08:30:30Z",
+      "side": 1,
+      "message": "\u003e \"Desciption\" is a possible misspelling of \"Description\".\n\nPlease fix.",
+      "parentUuid": "d885c77c_2e255bc2",
+      "range": {
+        "startLine": 316,
+        "startChar": 11,
+        "endLine": 316,
+        "endChar": 21
+      },
+      "revId": "b830b0d61ef32879e6f7dd227e5f1d7bc11950a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
