@@ -106,6 +106,24 @@
       "revId": "56d595628fd33f8e361709b7485d30798cbd2cb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "caeb6691_39a84449",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-16T03:59:05Z",
+      "side": 1,
+      "message": "Yeah, it may require adjusting the dockerbuild tool, now that it\u0027s being used in this new context (i.e. the bots).",
+      "parentUuid": "6a5c1903_5f5dd8d2",
+      "revId": "56d595628fd33f8e361709b7485d30798cbd2cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
