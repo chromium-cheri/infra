@@ -16,6 +16,29 @@
       "revId": "2c0eb43b2ecd32aa9246e47c4787129fee24c0a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48912bb9_0c564e57",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-09-16T02:05:33Z",
+      "side": 1,
+      "message": "Note that if NotifyType is not specified, we set it to some default (currently EMAIL).\nHowever, we reserve the right to change the default whenever.\nIf you specify NotifyType to EMAIL or NO_NOTIFICATION, us changing the default won\u0027t change any behavior for you.",
+      "range": {
+        "startLine": 587,
+        "startChar": 2,
+        "endLine": 587,
+        "endChar": 4
+      },
+      "revId": "2c0eb43b2ecd32aa9246e47c4787129fee24c0a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
