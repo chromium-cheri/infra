@@ -19,6 +19,93 @@
     },
     {
       "key": {
+        "uuid": "ef734d15_a74911fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-09-16T20:45:50Z",
+      "side": 1,
+      "message": "LGTM with just a few nits and one discussion question for Joanna re: whether we want to do anything to prevent API clients from having to each write their own Regexes to parse resource names. ",
+      "revId": "2c0eb43b2ecd32aa9246e47c4787129fee24c0a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d03afdea_0ebf0787",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-bug-manager-behavior.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-09-16T20:45:50Z",
+      "side": 1,
+      "message": "No action needed on this CL, but a broader consideration for us:\n\nJojwang: WDYT about API clients creating their own Regexes to parse resource names? Is this something we should consider creating shared code for or similar to help ensure resource names are used consistently? ie: Monorail\u0027s frontend is also going to have to do a lot of resource name parsing.",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 69
+      },
+      "revId": "2c0eb43b2ecd32aa9246e47c4787129fee24c0a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f51a7b7_49f612cc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-bug-manager-behavior.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-09-16T20:45:50Z",
+      "side": 1,
+      "message": "Nit: Should we add this Regex to a shared constant so that it doesn\u0027t have to be repeated?",
+      "range": {
+        "startLine": 10,
+        "startChar": 35,
+        "endLine": 10,
+        "endChar": 67
+      },
+      "revId": "2c0eb43b2ecd32aa9246e47c4787129fee24c0a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ef78fee_b1cc6c46",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-bug-queue/som-bug-queue.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-09-16T20:45:50Z",
+      "side": 1,
+      "message": "\u003e Missing trailing comma.\n\u003e To disable, add: // eslint-disable-line comma-dangle\n\nPlease fix.",
+      "parentUuid": "eb0c56f0_c2e6f2f1",
+      "range": {
+        "startLine": 10,
+        "startChar": 20,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "2c0eb43b2ecd32aa9246e47c4787129fee24c0a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48912bb9_0c564e57",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
         "patchSetId": 3
