@@ -88,6 +88,24 @@
       "revId": "56d595628fd33f8e361709b7485d30798cbd2cb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a5c1903_5f5dd8d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-09-16T03:56:17Z",
+      "side": 1,
+      "message": "Thanks Robbie, sounds reasonable.\n\nI gave it a go and unfortunately dockerbuild uses the root directory both for storing these files, and as the working directory for running git commands, so it has to be somewhere under the repo.",
+      "parentUuid": "0a140e66_938b917a",
+      "revId": "56d595628fd33f8e361709b7485d30798cbd2cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
