@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "837e2970_5644784f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-17T22:10:13Z",
+      "side": 1,
+      "message": "Fixed the one proto file bug.\n\nOkay I\u0027ll have a CL which remove all the \".git\" in the BaseRepoURLs.",
+      "parentUuid": "a0954c1b_00a29722",
+      "revId": "ba3d673d69a7081432d16bf4c4fc7c39c508f9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60810454_5607031c",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/app.go",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2020-09-17T18:39:36Z",
       "side": 1,
       "message": "I don\u0027t understand why we don\u0027t just setup all the middleware on all the handlers, is there any drawback?",
+      "revId": "ba3d673d69a7081432d16bf4c4fc7c39c508f9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0e4958b_6783a6bf",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/app.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-17T22:10:13Z",
+      "side": 1,
+      "message": "Setup some of the middlewares for some handlers would cause errors. E.g. I shouldn\u0027t set up the config.Middleware for \"/_cron/update-config\" because the Middleware will not work before I update config from LUCI-config service. I also shouldn\u0027t set the gaemiddleware.RequireCron for every handler because not all the handlers are called by cron jobs.",
+      "parentUuid": "60810454_5607031c",
       "revId": "ba3d673d69a7081432d16bf4c4fc7c39c508f9f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
