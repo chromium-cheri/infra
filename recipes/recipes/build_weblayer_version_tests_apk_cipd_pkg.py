@@ -10,6 +10,7 @@ from recipe_engine import post_process
 
 DEPS = [
   'build/chromium',
+  'build/goma',
   'build/zip',
   'depot_tools/bot_update',
   'depot_tools/gclient',
@@ -309,12 +310,16 @@ def build_cipd_pkgs(api, cipd_pkgs_to_create):
       mb_py_path = mb_path.join('mb.py')
       mb_args = [
          'zip', '--master=dummy.master', '--builder=dummy.builder',
-         #'--goma-dir', str(api.path['cache'].join('goma', 'client')),
-         #'--luci-auth',
+         '--goma-dir', str(api.path['cache'].join('goma', 'client')),
+         '--luci-auth',
          '--config-file=%s' % str(mb_config_path), 'out/Release',
          'weblayer_instrumentation_test_apk', str(zip_path)]
-      api.python('Generating build files for weblayer_instrumentation_test_apk',
-                 mb_py_path, mb_args)
+      try:
+        api.python('Building weblayer_instrumentation_test_apk',
+                   mb_py_path, mb_args)
+      except api.step.StepFailure as e:
+        api.goma.stop(e.retcode)
+        raise e
 
       # Build weblayer instrumentation tests APK - x86 CIPD package
       api.zip.unzip('Uncompressing build files for version %s' % version,
@@ -379,11 +384,10 @@ def RunSteps(api):
   # Checkout chromium/src at ToT
   api.bot_update.ensure_checkout(with_tags=True)
 
-  # TODO(rmhasan): Add back goma compilation
   # Ensure that goma is installed
-  #api.chromium.set_config('android', TARGET_PLATFORM='android')
-  #api.chromium.ensure_goma()
-  #api.goma.start()
+  api.chromium.set_config('android', TARGET_PLATFORM='android')
+  api.chromium.ensure_goma()
+  api.goma.start()
 
   # Set up git config
   api.git('config', 'user.name', 'Weblayer Skew Tests Version Updates',
@@ -402,6 +406,7 @@ def RunSteps(api):
       'Read variants.pyl', variants_pyl_path)
 
   maybe_update_variants_pyl(api, variants_pyl_content, variants_pyl_path)
+  api.goma.stop(0)
 
 
 def GenTests(api):
