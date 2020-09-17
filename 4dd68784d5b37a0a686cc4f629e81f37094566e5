@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d1db0e45_9acb8dac",
+        "filename": "go/src/infra/appengine/cr-rev/backend/pubsub/processor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-17T02:12:17Z",
+      "side": 1,
+      "message": "Yes, updated the documentation to make it clear.",
+      "parentUuid": "77742076_b13d8664",
+      "range": {
+        "startLine": 22,
+        "startChar": 40,
+        "endLine": 22,
+        "endChar": 60
+      },
+      "revId": "4dd68784d5b37a0a686cc4f629e81f37094566e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7acb1af_62c6f42f",
         "filename": "go/src/infra/appengine/cr-rev/backend/pubsub/processor.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "71c6c803_7ef01f9b",
+        "filename": "go/src/infra/appengine/cr-rev/backend/pubsub/processor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-17T02:12:17Z",
+      "side": 1,
+      "message": "GetLog will yield only one commit (and therefore page) in a vast majority of cases. Furthermore, this is called concurrently with each new pubsub message. It doesn\u0027t seem worth optimizing.",
+      "parentUuid": "e7acb1af_62c6f42f",
+      "range": {
+        "startLine": 86,
+        "startChar": 15,
+        "endLine": 86,
+        "endChar": 29
+      },
+      "revId": "4dd68784d5b37a0a686cc4f629e81f37094566e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88ce158e_69205765",
         "filename": "go/src/infra/appengine/cr-rev/backend/pubsub/processor.go",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "4dd68784d5b37a0a686cc4f629e81f37094566e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7505f22f_a61fd4df",
+        "filename": "go/src/infra/appengine/cr-rev/backend/pubsub/processor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-17T02:12:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88ce158e_69205765",
+      "range": {
+        "startLine": 91,
+        "startChar": 3,
+        "endLine": 91,
+        "endChar": 7
+      },
+      "revId": "4dd68784d5b37a0a686cc4f629e81f37094566e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
