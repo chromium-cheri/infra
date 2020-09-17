@@ -21,7 +21,7 @@ func AutoRollRules(account string, files, dirs []string) AccountRules {
 				Dirs:  dirs,
 			},
 		},
-		Notification: CommentOrFileMonorailIssue{
+		Notification: &CommentOrFileMonorailIssue{
 			Components: []string{"Infra>Security>Audit>AutoRoller"},
 			Labels:     []string{"CommitLog-Audit-Violation"},
 		},

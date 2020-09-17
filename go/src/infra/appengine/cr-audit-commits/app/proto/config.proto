@@ -6,7 +6,10 @@ syntax = "proto3";
 
 package cr_audit_commits.configpb;
 
-option go_package = "infra/appengine/cr-audit-commits/app/configpb";
+import "infra/appengine/cr-audit-commits/app/proto/notification.proto";
+import "infra/appengine/cr-audit-commits/app/proto/rules.proto";
+
+option go_package = "infra/appengine/cr-audit-commits/app/proto;configpb";
 
 message Config {
     map<string, RefConfig> ref_configs = 1;
@@ -24,7 +27,25 @@ message RefConfig {
     // to help resume the scanning.
     string overwrite_last_known_commit = 7;
 
-    // TODO: AccountRules
+    map<string, AccountRules> rules = 8;
     // TODO: DynamicRefFunction
+}
+
+message AccountRules {
+    string account = 1;
+
+    repeated Rule rules = 2;
+
+    oneof notification {
+        CommentOrFileMonorailIssue commentOrFileMonorailIssue = 3;
+        FileBugForMergeApprovalViolation fileBugForMergeApprovalViolation = 4;
+        CommentOnBugToAcknowledgeMerge commentOnBugToAcknowledgeMerge = 5;
+    }
+}
+
+message Rule {
+    oneof rule {
+        ChangeReviewed changeReviewed = 1;
+    }
 }
 
