@@ -56,6 +56,30 @@
       "revId": "a48f30988392dc61af8e3e20672f8e23211a7fac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f3f5a0c_84c3b2af",
+        "filename": "chromeperf/tests/test_utils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-17T08:59:47Z",
+      "side": 1,
+      "message": "IIUC https://cloud.google.com/datastore/docs/firestore-or-datastore#in_datastore_mode correctly, all our queries will be strongly consistent in prod, so this seems ok?\n\nIf I\u0027m misunderstanding, then what\u0027s the way to write unit tests that depend on a setup step that inserts some data that will be queried in the course of the test (even if that query is not a key or ancestry lookup)?\n\nThe specific issue in this CL is that the add_repository followed by repository_url currently requires strong consistency guarantees due to the query type used in repository_url.",
+      "parentUuid": "9a0d9f40_3d02d79f",
+      "range": {
+        "startLine": 19,
+        "startChar": 38,
+        "endLine": 19,
+        "endChar": 57
+      },
+      "revId": "a48f30988392dc61af8e3e20672f8e23211a7fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
