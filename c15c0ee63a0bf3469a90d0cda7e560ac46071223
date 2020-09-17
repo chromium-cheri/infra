@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eafbe6f4_83bac6ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-09-17T18:38:39Z",
+      "side": 1,
+      "message": "The broad approach lgtm. Mostly minor things.",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b8a9433_ff1c94c2",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-09-17T18:38:39Z",
+      "side": 1,
+      "message": "super minor nit: cloud_tasks is two words",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "031422bc_f4c60190",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-09-17T18:38:39Z",
+      "side": 1,
+      "message": "nit: usually I group imports in order of increasing specificity:\n1. standard library imports\n2. third-party imports\n3. project/app imports\nseparating the groups with blank lines and alphabetizing within each group.",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f59eca1f_c31c02b9",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-09-17T18:38:39Z",
+      "side": 1,
+      "message": "style nit: \"Use import statements for packages and modules only, not for individual classes or functions.\"",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c9819fd_f7f596f9",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-09-17T18:38:39Z",
+      "side": 1,
+      "message": "nit: tasks_v2.CloudTasksClient",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05efd641_76aaef90",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-09-17T18:38:39Z",
+      "side": 1,
+      "message": "lint nit: extra whitespace.",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "409b27f4_0ea04e24",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-09-17T18:38:39Z",
+      "side": 1,
+      "message": "task should be a required argument. Should it be the first argument?",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4da46547_7ed4e0e1",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-09-17T18:38:39Z",
+      "side": 1,
+      "message": "I thought we were running a local cloud tasks emulator?\n\nIs there a way we can not catch this exception in prod, or is there a more specific exception we can catch? This is a pretty broad exception type which also includes malformed requests, for which we\u0027d want to fail fast.",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c3cb36a_58d521ef",
+        "filename": "appengine/monorail/framework/test/cloudtasks_helpers_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-09-17T18:38:39Z",
+      "side": 1,
+      "message": "nit: alphabetize",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f30f4faf_a4b3c7b5",
+        "filename": "appengine/monorail/framework/test/cloudtasks_helpers_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-09-17T18:38:39Z",
+      "side": 1,
+      "message": "style nit: \"eschew abbreviation\"",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e54233a_ba7dc234",
+        "filename": "appengine/monorail/framework/test/cloudtasks_helpers_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-09-17T18:38:39Z",
+      "side": 1,
+      "message": "This looks fine to me. Be sure to cover all branches.",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b2e28a4_1dac2dd2",
+        "filename": "appengine/monorail/framework/test/cloudtasks_helpers_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-09-17T18:38:39Z",
+      "side": 1,
+      "message": "Is it possible to assert the arguments as well?",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
