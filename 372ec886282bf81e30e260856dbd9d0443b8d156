@@ -16,6 +16,24 @@
       "revId": "372ec886282bf81e30e260856dbd9d0443b8d156",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fd076f4_68392d0e",
+        "filename": "go/src/infra/cros/cmd/prototype-tlw/lromanager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-09-17T23:56:10Z",
+      "side": 1,
+      "message": "Acgh; my bad. I was playing around and never changed this back. Done.",
+      "parentUuid": "e8eb1047_319fa14b",
+      "revId": "372ec886282bf81e30e260856dbd9d0443b8d156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
