@@ -15,6 +15,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth"
 
+	cpb "infra/appengine/cr-audit-commits/app/proto"
 	"infra/monorail"
 )
 
@@ -44,13 +45,10 @@ type Notification interface {
 // It checks if the failure has already been reported to Monorail and files a
 // new bug if it hasn't. If a bug already exists this function will try to add
 // a comment and associate it to the bug.
-type CommentOrFileMonorailIssue struct {
-	Components []string
-	Labels     []string
-}
+type CommentOrFileMonorailIssue cpb.CommentOrFileMonorailIssue
 
 // Notify implements Notification.
-func (c CommentOrFileMonorailIssue) Notify(ctx context.Context, cfg *RefConfig, rc *RelevantCommit, cs *Clients, state string) (string, error) {
+func (c *CommentOrFileMonorailIssue) Notify(ctx context.Context, cfg *RefConfig, rc *RelevantCommit, cs *Clients, state string) (string, error) {
 	summary := fmt.Sprintf("Audit violation detected on %q", rc.CommitHash)
 	// Make sure that at least one of the rules that were violated had
 	// .FileBug set to true.
@@ -92,13 +90,10 @@ func (c CommentOrFileMonorailIssue) Notify(ctx context.Context, cfg *RefConfig, 
 
 // FileBugForMergeApprovalViolation is the notification function for
 // merge-approval-rules.
-type FileBugForMergeApprovalViolation struct {
-	Components []string
-	Labels     []string
-}
+type FileBugForMergeApprovalViolation cpb.FileBugForMergeApprovalViolation
 
 // Notify implements Notification.
-func (f FileBugForMergeApprovalViolation) Notify(ctx context.Context, cfg *RefConfig, rc *RelevantCommit, cs *Clients, state string) (string, error) {
+func (f *FileBugForMergeApprovalViolation) Notify(ctx context.Context, cfg *RefConfig, rc *RelevantCommit, cs *Clients, state string) (string, error) {
 	milestone, ok := GetToken(ctx, "MilestoneNumber", cfg.Metadata)
 	if !ok {
 		return "", fmt.Errorf("MilestoneNumber not specified in repository configuration")
@@ -132,10 +127,10 @@ func (f FileBugForMergeApprovalViolation) Notify(ctx context.Context, cfg *RefCo
 
 // CommentOnBugToAcknowledgeMerge is used as the notification function of
 // merge-ack-rule.
-type CommentOnBugToAcknowledgeMerge struct{}
+type CommentOnBugToAcknowledgeMerge cpb.CommentOnBugToAcknowledgeMerge
 
 // Notify implements Notification.
-func (c CommentOnBugToAcknowledgeMerge) Notify(ctx context.Context, cfg *RefConfig, rc *RelevantCommit, cs *Clients, state string) (string, error) {
+func (c *CommentOnBugToAcknowledgeMerge) Notify(ctx context.Context, cfg *RefConfig, rc *RelevantCommit, cs *Clients, state string) (string, error) {
 	milestone, ok := GetToken(ctx, "MilestoneNumber", cfg.Metadata)
 	if !ok {
 		return "", fmt.Errorf("MilestoneNumber not specified in repository configuration")
