@@ -13,6 +13,7 @@ import (
 	"google.golang.org/genproto/protobuf/field_mask"
 
 	ufspb "infra/unifiedfleet/api/v1/proto"
+	"infra/unifiedfleet/app/model/configuration"
 	. "infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/history"
 	"infra/unifiedfleet/app/model/inventory"
@@ -285,6 +286,23 @@ func TestDeleteRack(t *testing.T) {
 				},
 			})
 			So(err, ShouldBeNil)
+			_, err = configuration.BatchUpdateDHCPs(ctx, []*ufspb.DHCPConfig{
+				{
+					Hostname: "kvm-5",
+					Ip:       "1.2.3.4",
+				},
+			})
+			So(err, ShouldBeNil)
+			_, err = configuration.BatchUpdateIPs(ctx, []*ufspb.IP{
+				{
+					Id:       "ip1",
+					Occupied: true,
+					Ipv4Str:  "1.2.3.4",
+					Vlan:     "fake_vlan",
+					Ipv4:     uint32(100),
+				},
+			})
+			So(err, ShouldBeNil)
 
 			err = DeleteRack(ctx, "rack-5")
 			So(err, ShouldBeNil)
@@ -296,6 +314,13 @@ func TestDeleteRack(t *testing.T) {
 			_, err = registration.GetKVM(ctx, "kvm-5")
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, NotFound)
+			_, err = configuration.GetDHCPConfig(ctx, "kvm-5")
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, NotFound)
+			resIPs, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "1.2.3.4"})
+			So(err, ShouldBeNil)
+			So(resIPs, ShouldHaveLength, 1)
+			So(resIPs[0].Occupied, ShouldBeFalse)
 
 			_, err = registration.GetRPM(ctx, "rpm-5")
 			So(err, ShouldNotBeNil)

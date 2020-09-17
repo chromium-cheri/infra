@@ -52,6 +52,16 @@ func (nu *networkUpdater) deleteDHCPHelper(ctx context.Context) error {
 	return nil
 }
 
+func (nu *networkUpdater) batchDeleteDHCPHelper(ctx context.Context, ids ...string) error {
+	for _, host := range ids {
+		nu.Hostname = host
+		if err := nu.deleteDHCPHelper(ctx); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 // Delete all ip-related configs
 //
 // Can be used in a transaction

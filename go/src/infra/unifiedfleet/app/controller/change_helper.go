@@ -12,15 +12,15 @@ import (
 // LogDeleteRackChanges logs the changes for deleting rack
 func (hc *HistoryClient) LogDeleteRackChanges(rackID string, switchIDs, kvmIDs, rpmIDs []string) {
 	hc.LogRackChanges(&ufspb.Rack{Name: rackID}, nil)
-	for _, m := range switchIDs {
-		hc.LogSwitchChanges(&ufspb.Switch{Name: m}, nil)
-	}
-	for _, m := range kvmIDs {
-		hc.LogKVMChanges(&ufspb.KVM{Name: m}, nil)
-	}
-	for _, m := range rpmIDs {
-		hc.LogRPMChanges(&ufspb.RPM{Name: m}, nil)
-	}
+	// for _, m := range switchIDs {
+	// 	hc.LogSwitchChanges(&ufspb.Switch{Name: m}, nil)
+	// }
+	// for _, m := range kvmIDs {
+	// 	hc.LogKVMChanges(&ufspb.KVM{Name: m}, nil)
+	// }
+	// for _, m := range rpmIDs {
+	// 	hc.LogRPMChanges(&ufspb.RPM{Name: m}, nil)
+	// }
 }
 
 // LogAddRackChanges logs the changes for adding rack
