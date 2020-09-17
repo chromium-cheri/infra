@@ -39,6 +39,30 @@
       "revId": "6e2c99768ad065b347322885753571fb5dd08bab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e695814_a0ac29c2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-17T23:37:23Z",
+      "side": 1,
+      "message": "I see. I replaced this with `repeated Notification` where inside Notification there\u0027s a `oneof`. Use should be able to config one or multiple notification functions now. But since I haven\u0027t alter the `AccountRules` definition under `rules` package, currently only the first notification function will count.",
+      "parentUuid": "a3930259_0ca22acc",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 9
+      },
+      "revId": "6e2c99768ad065b347322885753571fb5dd08bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
