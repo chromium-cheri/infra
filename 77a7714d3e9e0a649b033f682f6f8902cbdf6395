@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "deca2f8a_2538a0f7",
+        "filename": "go/src/infra/unifiedfleet/app/util/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2020-09-17T18:18:37Z",
+      "side": 1,
+      "message": "What is \"Lab\"?",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "77a7714d3e9e0a649b033f682f6f8902cbdf6395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b6b98162_dda47c89",
         "filename": "go/src/infra/unifiedfleet/app/util/common.go",
         "patchSetId": 9
@@ -36,6 +59,30 @@
       "writtenOn": "2020-09-17T17:29:19Z",
       "side": 1,
       "message": "we only has one CROS after yesterday\u0027s discussion?",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "77a7714d3e9e0a649b033f682f6f8902cbdf6395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2025a386_a8b5c170",
+        "filename": "go/src/infra/unifiedfleet/app/util/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2020-09-17T18:18:37Z",
+      "side": 1,
+      "message": "That was about vlans, this is more about locations... idk.  I would say that ATL/ACS should go away in favor of CrOSATL/CrOSACS.",
+      "parentUuid": "b6b98162_dda47c89",
       "range": {
         "startLine": 21,
         "startChar": 1,
