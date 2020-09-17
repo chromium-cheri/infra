@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afa623fa_ebb542e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-09-17T23:09:38Z",
+      "side": 1,
+      "message": "Sorry for the delay!",
+      "revId": "6e2c99768ad065b347322885753571fb5dd08bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3930259_0ca22acc",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-09-17T23:09:38Z",
+      "side": 1,
+      "message": "Seems like some of these notification methods could be done at the same time, at some point in the future? So maybe this shouldn\u0027t be `oneof`?",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 9
+      },
+      "revId": "6e2c99768ad065b347322885753571fb5dd08bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
