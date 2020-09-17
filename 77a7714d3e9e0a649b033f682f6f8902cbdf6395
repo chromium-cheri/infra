@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1d2d205_dcc67dff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-17T17:29:19Z",
+      "side": 1,
+      "message": "this may need to be changed to cros without atl \u0026 acs",
+      "range": {
+        "startLine": 26,
+        "startChar": 45,
+        "endLine": 26,
+        "endChar": 53
+      },
+      "revId": "77a7714d3e9e0a649b033f682f6f8902cbdf6395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6b98162_dda47c89",
+        "filename": "go/src/infra/unifiedfleet/app/util/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-17T17:29:19Z",
+      "side": 1,
+      "message": "we only has one CROS after yesterday\u0027s discussion?",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "77a7714d3e9e0a649b033f682f6f8902cbdf6395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
