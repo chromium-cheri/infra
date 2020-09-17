@@ -6,9 +6,11 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"net"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
+	"go.chromium.org/chromiumos/config/go/api/test/tls/dependencies/longrunning"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/reflection"
@@ -17,6 +19,7 @@ import (
 
 type server struct {
 	tls.UnimplementedWiringServer
+	lroMgr *lroManager
 }
 
 func (s server) Serve(l net.Listener) error {
@@ -24,6 +27,8 @@ func (s server) Serve(l net.Listener) error {
 	// Register reflection service to support grpc_cli usage.
 	reflection.Register(server)
 	tls.RegisterWiringServer(server, &s)
+	s.lroMgr = newLROManager()
+	longrunning.RegisterOperationsServer(server, s.lroMgr)
 	return server.Serve(l)
 }
 
@@ -39,4 +44,18 @@ func (s server) OpenDutPort(ctx context.Context, req *tls.OpenDutPortRequest) (*
 		Address: addrs[0],
 		Port:    req.GetPort(),
 	}, nil
+}
+
+func (s server) CacheForDut(ctx context.Context, req *tls.CacheForDutRequest) (*longrunning.Operation, error) {
+	gsURL := req.GetUrl()
+	if gsURL == "" {
+		return nil, status.Errorf(codes.InvalidArgument, fmt.Sprintf("CacheForDut: unsupported gsURL %s in request", gsURL))
+	}
+	dutName := req.GetDutName()
+	if dutName == "" {
+		return nil, status.Errorf(codes.InvalidArgument, fmt.Sprintf("CacheForDut: unsupported DutName %s in request", dutName))
+	}
+	lro := s.lroMgr.new()
+	go s.cache(ctx, req, gsURL, dutName, lro)
+	return lro, status.Error(codes.OK, "Started: CacheForDut Operation.")
 }
