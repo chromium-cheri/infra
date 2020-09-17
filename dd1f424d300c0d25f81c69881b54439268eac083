@@ -71,6 +71,23 @@
     },
     {
       "key": {
+        "uuid": "6a454680_07cd6d03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-17T01:00:02Z",
+      "side": 1,
+      "message": "Uploaded a new patchset that I believe is a good compromise of all our wants:\n1. Simplified interface for users (easier to use)\n1. Clear reliance on Cloud Tasks protos (no maintainence required)\n1. Testable without skipping over the wrapper (good for testing)\n1. Removes unnecessary class wrapper. (simpler and less code)\n\nExample usage at patchset 3:\n```\nfrom framework import cloudtasks_helpers as ct_helpers\n\ntask \u003d {\n  \u0027app_engine_http_request\u0027: {\n    \u0027http_method\u0027: \u0027POST\u0027, # defaults to POST\n    \u0027relative_uri\u0027: \u0027/task_handler_path\u0027,\n    \u0027body\u0027: json.dumps(some_dict).encode()\n  }\n}\n \nct_helpers.create_task(queue\u003d\u0027queue_name\u0027, task\u003dtask)\n```\n\nTask is defined by https://googleapis.dev/python/cloudtasks/1.5.0/gapic/v2/types.html#google.cloud.tasks_v2.types.Task",
+      "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f18ac41_ba67379e",
         "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
         "patchSetId": 2
@@ -189,6 +206,30 @@
     },
     {
       "key": {
+        "uuid": "6fbb6f82_9032f615",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-17T01:00:02Z",
+      "side": 1,
+      "message": "Uploaded new patchset that is testable, very similar to both your suggestions: allowing a mocked client.",
+      "parentUuid": "3f020a46_690d2fb1",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 75
+      },
+      "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19e5fc72_03834084",
         "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
         "patchSetId": 2
@@ -259,6 +300,54 @@
     },
     {
       "key": {
+        "uuid": "69934bcb_46346c02",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-17T01:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecca9aa3_dd68055d",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 8
+      },
+      "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ee0b76a_4feb3255",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-17T01:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19e5fc72_03834084",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "791c4f09_a75faffe",
         "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
         "patchSetId": 2
@@ -279,6 +368,30 @@
       "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70f5f4b9_dcec7b79",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-17T01:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "791c4f09_a75faffe",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 6
+      },
+      "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -353,6 +466,30 @@
     },
     {
       "key": {
+        "uuid": "17bc8735_b975b652",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-17T01:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d0a21b7_559be3d1",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7229a58_aab1455a",
         "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
         "patchSetId": 2
@@ -388,6 +525,30 @@
       "side": 1,
       "message": "I think there are two major philosophies to the wrapper:\na) Try to be as close to the bare API as possible, to minimize the maintenance burden and amount of code that needs testing. In this case, I\u0027d recommend removing the class -- it doesn\u0027t seem like `create_task()` and `get_parent()` have much logic to them.\nb) Come up with our own customized API, which insulates Monorail from changes to the Cloud Tasks API. In this case, I\u0027d recommend having a more ergonomic `create_task()` method that folds in the functionality of `get_parent()`.\n\nUsually I\u0027d favor a), but uhhh our history with Google Cloud makes b) sound a little more appealing. So I\u0027m more comfortable with diverging significantly from the Cloud Tasks API.",
       "parentUuid": "c7229a58_aab1455a",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 32
+      },
+      "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c134cfb5_a8e9db9b",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-17T01:00:02Z",
+      "side": 1,
+      "message": "See top level comment",
+      "parentUuid": "3bb53533_d6dcdb1b",
       "range": {
         "startLine": 37,
         "startChar": 0,
@@ -514,6 +675,30 @@
       "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc47552e_d4030f72",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-17T01:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15f131c7_b2ec354f",
+      "range": {
+        "startLine": 50,
+        "startChar": 24,
+        "endLine": 50,
+        "endChar": 29
+      },
+      "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -794,6 +979,30 @@
       "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d9723f8_c21dbb46",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-17T01:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5914e08b_5cae9f9a",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 23
+      },
+      "revId": "dd1f424d300c0d25f81c69881b54439268eac083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
