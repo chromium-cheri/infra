@@ -39,6 +39,30 @@
       "revId": "5f42f0b733283b1b0353ca1474a445b003d85033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "013cdac0_b8f40608",
+        "filename": "appengine/monorail/tracker/issueentry.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-09-17T16:21:40Z",
+      "side": 1,
+      "message": "Yup, if you don\u0027t fill out a required field (or any other input errors), you\u0027ll still see an error. This is because EZT is using a different errror handling path than the exceptions in we.CreateIssue (like the API uses). \n\nFor example, errors for required fields are populated in ield_helpers.ValidateCustomFields() through passing in the mr.errors object - We don\u0027t want to add additional errors here because we\u0027d end up doubling some errors.",
+      "parentUuid": "129c657e_9cf7889e",
+      "range": {
+        "startLine": 468,
+        "startChar": 10,
+        "endLine": 468,
+        "endChar": 14
+      },
+      "revId": "5f42f0b733283b1b0353ca1474a445b003d85033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
