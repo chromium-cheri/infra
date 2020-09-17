@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fc9a950_1fe62bd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-17T08:05:37Z",
+      "side": 1,
+      "message": "Note that this changes the signature of Commit.FromProto, so is probably going to cause some minor breakage to your pending CLs.",
+      "revId": "a48f30988392dc61af8e3e20672f8e23211a7fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
