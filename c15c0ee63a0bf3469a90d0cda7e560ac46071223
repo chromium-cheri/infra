@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "15badfe8_91f7380e",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-17T23:57:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b8a9433_ff1c94c2",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "031422bc_f4c60190",
         "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
         "patchSetId": 3
@@ -50,6 +68,24 @@
       "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7575f1b_18ec3ad1",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-17T23:57:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "031422bc_f4c60190",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "00ef1a78_f757b2c0",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-17T23:57:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f59eca1f_c31c02b9",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c9819fd_f7f596f9",
         "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
         "patchSetId": 3
@@ -84,6 +138,24 @@
       "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5f01308_e15099d8",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-17T23:57:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c9819fd_f7f596f9",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "497418ad_95a85fc6",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-17T23:57:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05efd641_76aaef90",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "409b27f4_0ea04e24",
         "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
         "patchSetId": 3
@@ -118,6 +208,24 @@
       "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcf7486c_fc1f398a",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-17T23:57:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "409b27f4_0ea04e24",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "4863f0b3_f2ae877b",
+        "filename": "appengine/monorail/framework/cloudtasks_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-17T23:57:27Z",
+      "side": 1,
+      "message": "Thank you for the suggestion! Using a much more specific exception",
+      "parentUuid": "4da46547_7ed4e0e1",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c3cb36a_58d521ef",
         "filename": "appengine/monorail/framework/test/cloudtasks_helpers_test.py",
         "patchSetId": 3
@@ -152,6 +278,24 @@
       "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09b0598e_309f0b59",
+        "filename": "appengine/monorail/framework/test/cloudtasks_helpers_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-17T23:57:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c3cb36a_58d521ef",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -172,6 +316,24 @@
     },
     {
       "key": {
+        "uuid": "b9e2d338_1c90162e",
+        "filename": "appengine/monorail/framework/test/cloudtasks_helpers_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-17T23:57:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f30f4faf_a4b3c7b5",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e54233a_ba7dc234",
         "filename": "appengine/monorail/framework/test/cloudtasks_helpers_test.py",
         "patchSetId": 3
@@ -189,6 +351,24 @@
     },
     {
       "key": {
+        "uuid": "125d4253_2b8022de",
+        "filename": "appengine/monorail/framework/test/cloudtasks_helpers_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-17T23:57:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e54233a_ba7dc234",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b2e28a4_1dac2dd2",
         "filename": "appengine/monorail/framework/test/cloudtasks_helpers_test.py",
         "patchSetId": 3
@@ -203,6 +383,24 @@
       "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7f4f6d7_fce5198a",
+        "filename": "appengine/monorail/framework/test/cloudtasks_helpers_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-17T23:57:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b2e28a4_1dac2dd2",
+      "revId": "c15c0ee63a0bf3469a90d0cda7e560ac46071223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
