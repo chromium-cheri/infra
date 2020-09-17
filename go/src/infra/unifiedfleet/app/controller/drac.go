@@ -282,9 +282,18 @@ func DeleteDrac(ctx context.Context, id string) error {
 
 		return hc.SaveChangeEvents(ctx)
 	}
-
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
 		return errors.Annotate(err, "DeleteDrac - failed to delete drac in datastore: %s", id).Err()
+	}
+	return nil
+}
+
+func deleteDracHelper(ctx context.Context, id string) error {
+	if err := registration.DeleteDrac(ctx, id); err != nil {
+		return errors.Annotate(err, "DeleteDrac - unable to delete drac %s", id).Err()
+	}
+	if err := registration.DeleteDrac(ctx, id); err != nil {
+		return errors.Annotate(err, "DeleteDrac - unable to delete drac %s", id).Err()
 	}
 	return nil
 }

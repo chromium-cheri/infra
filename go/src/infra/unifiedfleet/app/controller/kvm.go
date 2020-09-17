@@ -265,10 +265,21 @@ func DeleteKVM(ctx context.Context, id string) error {
 		}
 		return hc.SaveChangeEvents(ctx)
 	}
-
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
 		logging.Errorf(ctx, "Failed to delete kvm in datastore: %s", err)
 		return err
+	}
+	return nil
+}
+
+func deleteKVMHelper(ctx context.Context, id string) error {
+	// Validate input
+	if err := validateDeleteKVM(ctx, id); err != nil {
+		return errors.Annotate(err, "Validation failed - unable to delete kvm %s", id).Err()
+	}
+	// Delete the kvm
+	if err := registration.DeleteKVM(ctx, id); err != nil {
+		return errors.Annotate(err, "Delete failed - unable to delete kvm %s", id).Err()
 	}
 	return nil
 }

@@ -45,9 +45,26 @@ func (nu *networkUpdater) deleteDHCPHelper(ctx context.Context) error {
 		return errors.Annotate(err, "Fail to query dhcp for host %s", nu.Hostname).Tag(grpcutil.FailedPreconditionTag).Err()
 	}
 	if err == nil && dhcp != nil {
-		if err := nu.deleteHostHelper(ctx, dhcp); err != nil {
+		if err := nu.deleteHostsHelper(ctx, []*ufspb.DHCPConfig{dhcp}); err != nil {
 			return err
 		}
+	}
+	return nil
+}
+
+func (nu *networkUpdater) batchDeleteDHCPHelper(ctx context.Context, ids ...string) error {
+	dhcps := make([]*ufspb.DHCPConfig, 0)
+	for _, host := range ids {
+		dhcp, err := configuration.GetDHCPConfig(ctx, host)
+		if util.IsInternalError(err) {
+			return errors.Annotate(err, "Fail to query dhcp for host %s", host).Tag(grpcutil.FailedPreconditionTag).Err()
+		}
+		if err == nil && dhcp != nil {
+			dhcps = append(dhcps, dhcp)
+		}
+	}
+	if err := nu.deleteHostsHelper(ctx, dhcps); err != nil {
+		return err
 	}
 	return nil
 }
@@ -55,27 +72,30 @@ func (nu *networkUpdater) deleteDHCPHelper(ctx context.Context) error {
 // Delete all ip-related configs
 //
 // Can be used in a transaction
-func (nu *networkUpdater) deleteHostHelper(ctx context.Context, dhcp *ufspb.DHCPConfig) error {
-	logging.Debugf(ctx, "Found existing dhcp configs for host %s", dhcp.GetHostname())
-	logging.Debugf(ctx, "Deleting dhcp %s (%s)", dhcp.GetHostname(), dhcp.GetIp())
-	if err := configuration.DeleteDHCP(ctx, dhcp.GetHostname()); err != nil {
-		return errors.Annotate(err, "deleteHostHelper - Fail to delete dhcp for hostname %q", dhcp.GetHostname()).Tag(grpcutil.FailedPreconditionTag).Err()
+func (nu *networkUpdater) deleteHostsHelper(ctx context.Context, dhcps []*ufspb.DHCPConfig) error {
+	hostnames := make([]string, 0, len(dhcps))
+	updatedIPs := make([]*ufspb.IP, 0, len(dhcps))
+	logging.Debugf(ctx, "Deleting dhcps for hosts %v", hostnames)
+	for _, dhcp := range dhcps {
+		hostnames = append(hostnames, dhcp.GetHostname())
+		nu.logChanges(LogDHCPChanges(dhcp, nil))
+		ips, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": dhcp.GetIp()})
+		if err != nil {
+			return errors.Annotate(err, "deleteHostsHelper - Fail to query ip by ipv4 str: %q", dhcp.GetIp()).Tag(grpcutil.FailedPreconditionTag).Err()
+		}
+		if ips == nil {
+			continue
+		}
+		oldIP := proto.Clone(ips[0]).(*ufspb.IP)
+		logging.Debugf(ctx, "Update ip %s to non-occupied", ips[0].GetIpv4Str())
+		ips[0].Occupied = false
+		updatedIPs = append(updatedIPs, ips[0])
+		nu.Changes = append(nu.Changes, LogIPChanges(oldIP, ips[0])...)
 	}
-	nu.logChanges(LogDHCPChanges(dhcp, nil))
-	ips, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": dhcp.GetIp()})
-	if err != nil {
-		return errors.Annotate(err, "deleteHostHelper - Fail to query ip by ipv4 str: %q", dhcp.GetIp()).Tag(grpcutil.FailedPreconditionTag).Err()
+	configuration.DeleteDHCPs(ctx, hostnames)
+	if _, err := configuration.BatchUpdateIPs(ctx, updatedIPs); err != nil {
+		return errors.Annotate(err, "deleteHostsHelper - Fail to update ips").Tag(grpcutil.FailedPreconditionTag).Err()
 	}
-	if ips == nil {
-		return nil
-	}
-	oldIP := proto.Clone(ips[0]).(*ufspb.IP)
-	ips[0].Occupied = false
-	logging.Debugf(ctx, "Update ip %s to non-occupied", ips[0].GetIpv4Str())
-	if _, err := configuration.BatchUpdateIPs(ctx, ips); err != nil {
-		return errors.Annotate(err, "deleteHostHelper - Fail to update ip: %q (ipv4: %q, vlan %q)", ips[0].GetId(), ips[0].GetIpv4Str(), ips[0].GetVlan()).Tag(grpcutil.FailedPreconditionTag).Err()
-	}
-	nu.Changes = append(nu.Changes, LogIPChanges(oldIP, ips[0])...)
 	return nil
 }
 

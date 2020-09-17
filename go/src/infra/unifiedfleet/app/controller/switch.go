@@ -211,10 +211,21 @@ func DeleteSwitch(ctx context.Context, id string) error {
 		hc.stUdt.deleteStateHelper(ctx)
 		return hc.SaveChangeEvents(ctx)
 	}
-
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
 		logging.Errorf(ctx, "Failed to delete switch in datastore: %s", err)
 		return err
+	}
+	return nil
+}
+
+func deleteSwitchHelper(ctx context.Context, id string) error {
+	if err := validateDeleteSwitch(ctx, id); err != nil {
+		return errors.Annotate(err, "validation failed - Unable to delete switch %s", id).Err()
+	}
+
+	// Delete the switch
+	if err := registration.DeleteSwitch(ctx, id); err != nil {
+		return errors.Annotate(err, "delete failed - Unable to delete switch %s", id).Err()
 	}
 	return nil
 }

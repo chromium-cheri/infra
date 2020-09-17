@@ -206,9 +206,18 @@ func DeleteNic(ctx context.Context, id string) error {
 		}
 		return hc.SaveChangeEvents(ctx)
 	}
-
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
 		return errors.Annotate(err, "DeleteNic - failed to delete nic in datastore: %s", id).Err()
+	}
+	return nil
+}
+
+func deleteNicHelper(ctx context.Context, id string) error {
+	if err := validateDeleteNic(ctx, id); err != nil {
+		return errors.Annotate(err, "DeleteNic - validation failed").Err()
+	}
+	if err := registration.DeleteNic(ctx, id); err != nil {
+		return errors.Annotate(err, "DeleteNic - unable to delete nic %s", id).Err()
 	}
 	return nil
 }
