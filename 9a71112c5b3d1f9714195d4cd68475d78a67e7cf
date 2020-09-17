@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f463e354_9c5635b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-09-17T01:34:30Z",
+      "side": 1,
+      "message": "This is now ready to review. The demo should work now: https://34845-32f675e-tainted-zhangtiff-required-dot-monorail-dev.appspot.com/p/chromium/issues/detail?id\u003d908975 \n\nThere are two bugs that I missed before that I fixed and added tests for in the latest patchset. They were: \n\n- Deleted required fields were being checked for validity even though they were deleted.\n- Enum fields with a dash in them (ie: Rollout-Type) would fail to match labels like \"Rollout-Type-Value\" because the code was previously tagging these fields as belonging to the \"Rollout\" label prefix, rather than the \"Rollout-Type\" prefix.",
+      "revId": "9a71112c5b3d1f9714195d4cd68475d78a67e7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
