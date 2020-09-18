@@ -216,6 +216,16 @@ func processMachineUpdateMask(ctx context.Context, oldMachine *ufspb.Machine, ma
 				oldMachine.GetChromeBrowserMachine().KvmInterface = &ufspb.KVMInterface{}
 			}
 			oldMachine.GetChromeBrowserMachine().GetKvmInterface().Kvm = machine.GetChromeBrowserMachine().GetKvmInterface().GetKvm()
+		case "kvmport":
+			if oldMachine.GetChromeBrowserMachine() == nil {
+				oldMachine.Device = &ufspb.Machine_ChromeBrowserMachine{
+					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{},
+				}
+			}
+			if oldMachine.GetChromeBrowserMachine().GetKvmInterface() == nil {
+				oldMachine.GetChromeBrowserMachine().KvmInterface = &ufspb.KVMInterface{}
+			}
+			oldMachine.GetChromeBrowserMachine().GetKvmInterface().PortName = machine.GetChromeBrowserMachine().GetKvmInterface().GetPortName()
 		case "deploymentTicket":
 			if oldMachine.GetChromeBrowserMachine() == nil {
 				oldMachine.Device = &ufspb.Machine_ChromeBrowserMachine{
@@ -232,6 +242,10 @@ func processMachineUpdateMask(ctx context.Context, oldMachine *ufspb.Machine, ma
 		case "description":
 			oldMachine.GetChromeBrowserMachine().Description = machine.GetChromeBrowserMachine().GetDescription()
 		}
+	}
+	// For partial update, validate port before updating.
+	if err := validateKVMPort(ctx, oldMachine.GetName(), oldMachine.GetChromeBrowserMachine().GetKvmInterface()); err != nil {
+		return oldMachine, err
 	}
 	// return existing/old machine with new updated values
 	return oldMachine, nil
@@ -638,6 +652,9 @@ func validateMachineRegistration(ctx context.Context, machine *ufspb.Machine) er
 	// Aggregate resources referenced by the machine to check if they do not exist
 	if kvmID := machine.GetChromeBrowserMachine().GetKvmInterface().GetKvm(); kvmID != "" {
 		resourcesNotFound = append(resourcesNotFound, GetKVMResource(kvmID))
+		if err := validateKVMPort(ctx, machine.GetName(), machine.GetChromeBrowserMachine().GetKvmInterface()); err != nil {
+			return err
+		}
 	}
 	if rpmID := machine.GetChromeBrowserMachine().GetRpmInterface().GetRpm(); rpmID != "" {
 		resourcesNotFound = append(resourcesNotFound, GetRPMResource(rpmID))
@@ -681,11 +698,11 @@ func validateUpdateMachine(ctx context.Context, machine *ufspb.Machine, mask *fi
 		return err
 	}
 
-	return validateMachineUpdateMask(machine, mask)
+	return validateMachineUpdateMask(ctx, machine, mask)
 }
 
 // validateMachineUpdateMask validates the update mask for machine update
-func validateMachineUpdateMask(machine *ufspb.Machine, mask *field_mask.FieldMask) error {
+func validateMachineUpdateMask(ctx context.Context, machine *ufspb.Machine, mask *field_mask.FieldMask) error {
 	if mask != nil {
 		// validate the give field mask
 		for _, path := range mask.Paths {
@@ -707,11 +724,16 @@ func validateMachineUpdateMask(machine *ufspb.Machine, mask *field_mask.FieldMas
 					return status.Error(codes.InvalidArgument, "validateMachineUpdateMask - browser machine cannot be empty/nil.")
 				}
 			case "kvm":
+				fallthrough
+			case "kvmport":
 				if machine.GetChromeBrowserMachine() == nil {
 					return status.Error(codes.InvalidArgument, "validateMachineUpdateMask - browser machine cannot be empty/nil.")
 				}
 				if machine.GetChromeBrowserMachine().GetKvmInterface() == nil {
 					return status.Error(codes.InvalidArgument, "validateMachineUpdateMask - kvm interface cannot be empty/nil.")
+				}
+				if err := validateKVMPort(ctx, machine.GetName(), machine.GetChromeBrowserMachine().GetKvmInterface()); err != nil {
+					return err
 				}
 			case "deploymentTicket":
 				if machine.GetChromeBrowserMachine() == nil {
@@ -729,6 +751,9 @@ func validateMachineUpdateMask(machine *ufspb.Machine, mask *field_mask.FieldMas
 				return status.Errorf(codes.InvalidArgument, "validateMachineUpdateMask - unsupported update mask path %q", path)
 			}
 		}
+	}
+	if err := validateKVMPort(ctx, machine.GetName(), machine.GetChromeBrowserMachine().GetKvmInterface()); err != nil {
+		return err
 	}
 	return nil
 }

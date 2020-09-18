@@ -187,6 +187,9 @@ func processDracUpdateMask(ctx context.Context, oldDrac *ufspb.Drac, drac *ufspb
 			oldDrac.Tags = mergeTags(oldDrac.GetTags(), drac.GetTags())
 		}
 	}
+	if err := validateSwitchPort(ctx, oldDrac.GetName(), oldDrac.GetSwitchInterface()); err != nil {
+		return oldDrac, err
+	}
 	// return existing/old drac with new updated values
 	return oldDrac, nil
 }

@@ -161,6 +161,10 @@ func processNicUpdateMask(ctx context.Context, oldNic *ufspb.Nic, nic *ufspb.Nic
 			oldNic.Tags = mergeTags(oldNic.GetTags(), nic.GetTags())
 		}
 	}
+	// For partial update, validate port before updating.
+	if err := validateSwitchPort(ctx, oldNic.GetName(), oldNic.GetSwitchInterface()); err != nil {
+		return oldNic, err
+	}
 	// return existing/old nic with new updated values
 	return oldNic, nil
 }
