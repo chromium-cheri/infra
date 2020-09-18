@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1617dd0b_a32cdcf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-09-18T00:18:02Z",
+      "side": 1,
+      "message": "lgtm with some final comments",
+      "revId": "2481a12764ee5c9cc19ae59d9061e74ca9c56b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9ee0eac_d98bbabf",
+        "filename": "appengine/monorail/framework/cloud_tasks_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-09-18T00:18:02Z",
+      "side": 1,
+      "message": "micro nit: extra space.",
+      "revId": "2481a12764ee5c9cc19ae59d9061e74ca9c56b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "260e369c_c8184c44",
+        "filename": "appengine/monorail/framework/cloud_tasks_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-09-18T00:18:02Z",
+      "side": 1,
+      "message": "I thought our conclusion was that task will be a positional argument and we can remove this branch.",
+      "revId": "2481a12764ee5c9cc19ae59d9061e74ca9c56b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "579a5938_3eadd1c2",
+        "filename": "appengine/monorail/framework/cloud_tasks_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-09-18T00:18:02Z",
+      "side": 1,
+      "message": "nit: this comment applies to the try/except block, not to `create_task()`, so maybe it should go in the `except` clause",
+      "revId": "2481a12764ee5c9cc19ae59d9061e74ca9c56b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62ff278e_10445a8f",
+        "filename": "appengine/monorail/framework/test/cloud_tasks_helpers_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-09-18T00:18:02Z",
+      "side": 1,
+      "message": "micro nit: alphabetize",
+      "revId": "2481a12764ee5c9cc19ae59d9061e74ca9c56b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
