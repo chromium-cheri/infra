@@ -161,6 +161,11 @@ func processNicUpdateMask(ctx context.Context, oldNic *ufspb.Nic, nic *ufspb.Nic
 			oldNic.Tags = mergeTags(oldNic.GetTags(), nic.GetTags())
 		}
 	}
+	// For partial update, validate switch interface just before updating in case
+	// before we checks the incompleted interface
+	if err := validateSwitchPort(ctx, oldNic.GetName(), oldNic.GetSwitchInterface()); err != nil {
+		return oldNic, err
+	}
 	// return existing/old nic with new updated values
 	return oldNic, nil
 }
@@ -411,8 +416,8 @@ func validateNicUpdateMask(ctx context.Context, nic *ufspb.Nic, mask *field_mask
 			case "switch":
 				fallthrough
 			case "portName":
-				if err := validateSwitchPort(ctx, nic.GetName(), nic.GetSwitchInterface()); err != nil {
-					return err
+				if nic.GetSwitchInterface() == nil {
+					return status.Error(codes.InvalidArgument, "validateNicUpdateMask - switch interface cannot be empty/nil.")
 				}
 			case "machine":
 				if nic.GetMachine() == "" {
