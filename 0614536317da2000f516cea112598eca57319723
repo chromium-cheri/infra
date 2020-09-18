@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bedb2dcd_54bb1ff4",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/pb.discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-18T06:47:59Z",
+      "side": 1,
+      "message": "why this file is changing all the time? I ran `make gen` in master branch and cannot find any difference.",
+      "revId": "0614536317da2000f516cea112598eca57319723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66877872_4650538e",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/entities.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-18T06:47:59Z",
+      "side": 1,
+      "message": "I mean you save LastScanned separately in a different table, and use that to compare with UpdatedTime.\n\nIf you save it here, I don\u0027t know how you want to compare it with UpdatedTime?",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 22
+      },
+      "revId": "0614536317da2000f516cea112598eca57319723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
