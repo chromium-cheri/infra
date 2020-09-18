@@ -1,0 +1,34 @@
+version: '3'
+services:
+  mysql:
+    image: 'mysql:5.6'
+    container_name: 'mysql'
+    ports:
+      - '3306:3306'
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+      MYSQL_DATABASE: 'monorail'
+  redis:
+    image: 'redis:alpine'
+    container_name: 'redis'
+    ports:
+      - '6379:6379'
+  cloud-tasks-emulator:
+    image: 'us.gcr.io/monorail-dev/cloud-tasks-emulator:latest'
+    container_name: 'cloud-tasks-emulator'
+    ports:
+      - '9090:9090'
+    environment:
+      APP_ENGINE_EMULATOR_HOST: 'http://host.docker.internal:8080'
+    command: >
+      --queue projects/monorail-staging/locations/us-central1/queues/componentexport
+      --queue projects/monorail-staging/locations/us-central1/queues/default
+      --queue projects/monorail-staging/locations/us-central1/queues/notifications
+      --queue projects/monorail-staging/locations/us-central1/queues/outboundemail
+      --queue projects/monorail-staging/locations/us-central1/queues/spamexport
+      --queue projects/monorail-staging/locations/us-central1/queues/wipeoutsendusers
+      --queue projects/monorail-staging/locations/us-central1/queues/wipeoutdeleteusers
+      --queue projects/monorail-staging/locations/us-central1/queues/deleteusers
+      --queue projects/monorail-staging/locations/us-central1/queues/pubsub-issueupdates
+      -host 0.0.0.0
+      -port 9090
