@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11a14325_312be0cd",
+        "filename": "go/src/infra/cros/cmd/prototype-tlw/cache.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-18T00:34:35Z",
+      "side": 1,
+      "message": "Recommend not using the defer and instead calling setResult/setError as appropriate in the main function body.",
+      "revId": "b61ca13f90a878f111cff1e3c24ef661c1c05602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dddfdb8_82da2676",
+        "filename": "go/src/infra/cros/cmd/prototype-tlw/cache.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-18T00:34:35Z",
+      "side": 1,
+      "message": "Move the url.Parse to the RPC method so you can return invalid argument",
+      "revId": "b61ca13f90a878f111cff1e3c24ef661c1c05602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5db6d3a2_db01a0ef",
+        "filename": "go/src/infra/cros/cmd/prototype-tlw/cache.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-18T00:34:35Z",
+      "side": 1,
+      "message": "This can be const",
+      "revId": "b61ca13f90a878f111cff1e3c24ef661c1c05602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
