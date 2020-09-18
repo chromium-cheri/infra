@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a5c9c56_172454c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-18T22:34:41Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "1a041e767bc13a874f89da482f49ad23b7c9fcf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "167b25e3_de058729",
+        "filename": "go/src/infra/cros/cmd/prototype-tlw/cache.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-18T22:34:41Z",
+      "side": 1,
+      "message": "nit: You can declare the const inside the function body, although it only becomes an issue when the const is only used in one function, and the function and const are inexplicably far apart forcing the reader to jump around the file for no reason, for example if you put the const at the beginning of a long file and the function is near the end.",
+      "revId": "1a041e767bc13a874f89da482f49ad23b7c9fcf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dcb5cdf_9409293d",
+        "filename": "go/src/infra/cros/cmd/prototype-tlw/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-18T22:34:41Z",
+      "side": 1,
+      "message": "Even though we\u0027re only currently supporting GS URLs, the API is such that we could support other URLs in the future, so the variable naming should reflect that.  If we added support for non-GS URLs, it\u0027d be a pain to track down all the variable names that assume it\u0027s a GS URL, like this one), and if we don\u0027t fix them, then a reader might get confused as to why these variables are gsURL specifically.",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 6
+      },
+      "revId": "1a041e767bc13a874f89da482f49ad23b7c9fcf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53cd3d55_8faebc3f",
+        "filename": "go/src/infra/cros/cmd/prototype-tlw/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-18T22:34:41Z",
+      "side": 1,
+      "message": "It\u0027s a little weird that you parse the URL and then check the input URL, it\u0027s more natural to see one of these:\n\n p, err :\u003d url.Parse(u)\n if err !\u003d nil {}\n if p.Scheme !\u003d \"gs\" {} // Checking the parsed URL after the error check\n\n if u \u003d\u003d \"\" {} // If we\u0027re checking the input, it should happen before we parse it\n p, err :\u003d url.Parse(u)\n if err !\u003d nil {}",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 18
+      },
+      "revId": "1a041e767bc13a874f89da482f49ad23b7c9fcf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
