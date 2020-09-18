@@ -22,6 +22,30 @@
       "revId": "dd2cc7ec8bd694bc33484eaae1d8e4335ec4a4b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ded8ae9_0b46db7d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2020-09-18T13:36:36Z",
+      "side": 1,
+      "message": "One port on a KVM can only be occupied by one machine. Technically, the KVMs support dual monitor mode. So, you could attach one machine to multiple KVM ports. But we do not do that yet.\n\nIt is safe to say that you can have a 1 KVM port to 1 machine mapping. And if we ever support the dual monitor thing, we can just cross that road when we come to it. I do not think we need to concern ourselves with that functionality right now.\n\n*Famous last words.",
+      "parentUuid": "c376ac86_02a38bb7",
+      "range": {
+        "startLine": 412,
+        "startChar": 5,
+        "endLine": 412,
+        "endChar": 20
+      },
+      "revId": "dd2cc7ec8bd694bc33484eaae1d8e4335ec4a4b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
