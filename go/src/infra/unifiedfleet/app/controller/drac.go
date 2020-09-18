@@ -187,6 +187,11 @@ func processDracUpdateMask(ctx context.Context, oldDrac *ufspb.Drac, drac *ufspb
 			oldDrac.Tags = mergeTags(oldDrac.GetTags(), drac.GetTags())
 		}
 	}
+	// For partial update, validate switch interface just before updating in case
+	// before we checks the incompleted interface.
+	if err := validateSwitchPort(ctx, oldDrac.GetName(), oldDrac.GetSwitchInterface()); err != nil {
+		return oldDrac, err
+	}
 	// return existing/old drac with new updated values
 	return oldDrac, nil
 }
@@ -417,8 +422,8 @@ func validateDracUpdateMask(ctx context.Context, drac *ufspb.Drac, mask *field_m
 			case "switch":
 				fallthrough
 			case "portName":
-				if err := validateSwitchPort(ctx, drac.GetName(), drac.GetSwitchInterface()); err != nil {
-					return err
+				if drac.GetSwitchInterface() == nil {
+					return status.Error(codes.InvalidArgument, "validateDracUpdateMask - switch interface cannot be empty/nil.")
 				}
 			case "machine":
 				if drac.GetMachine() == "" {
