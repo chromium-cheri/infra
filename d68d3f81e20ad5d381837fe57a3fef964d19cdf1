@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3b09b21_32899dc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-18T08:16:36Z",
+      "side": 1,
+      "message": "LGTM!  I\u0027ve commented on some nits, but very happy to see this land.",
+      "revId": "d68d3f81e20ad5d381837fe57a3fef964d19cdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cad4a94f_ce56638a",
+        "filename": "chromeperf/src/chromeperf/pinpoint/actions/builds.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-18T08:16:36Z",
+      "side": 1,
+      "message": "Personally I think the trailing comma on parameter lists is probably not helpful for functions that don\u0027t accept variable numbers of parameters via *args.",
+      "range": {
+        "startLine": 223,
+        "startChar": 22,
+        "endLine": 223,
+        "endChar": 23
+      },
+      "revId": "d68d3f81e20ad5d381837fe57a3fef964d19cdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96d5fb43_9d003492",
+        "filename": "chromeperf/src/chromeperf/pinpoint/actions/tests.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-18T08:16:36Z",
+      "side": 1,
+      "message": "google.protobuf.json_format.MessageToJson?\n\nOr is this comment asking a different question?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 79
+      },
+      "revId": "d68d3f81e20ad5d381837fe57a3fef964d19cdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81c1d016_2b8904d1",
+        "filename": "chromeperf/src/chromeperf/pinpoint/actions/tests.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-18T08:16:36Z",
+      "side": 1,
+      "message": "I\u0027m finding `self.task.payload` and `task_payload` slightly difficult to distinguish visually, at least when trying to read the code quickly 😊  Maybe there\u0027s a slightly clearer convention we can use for these related-but-distinct objects?  I\u0027ll let you know if I think of one…",
+      "range": {
+        "startLine": 146,
+        "startChar": 24,
+        "endLine": 146,
+        "endChar": 41
+      },
+      "revId": "d68d3f81e20ad5d381837fe57a3fef964d19cdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ae81c7c_d03de6d7",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/test_runner.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-18T08:16:36Z",
+      "side": 1,
+      "message": "I think this could be just:\n\n        dep_context \u003d dep_map.popitem()[1]\n\nNote also that dict ordering may be less random than you expect since at least Python 3.7.  (https://docs.python.org/3/whatsnew/3.7.html#summary-release-highlights: “the insertion-order preservation nature of dict objects has been declared to be an official part of the Python language spec.”)",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 68
+      },
+      "revId": "d68d3f81e20ad5d381837fe57a3fef964d19cdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a5215d6_a3cd3049",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/test_runner.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-18T08:16:36Z",
+      "side": 1,
+      "message": "Nit: I think using \u0027elif\u0027 here would be marginally nicer, as it hints at the switch-like intent of the multiple ifs here.",
+      "range": {
+        "startLine": 88,
+        "startChar": 8,
+        "endLine": 88,
+        "endChar": 10
+      },
+      "revId": "d68d3f81e20ad5d381837fe57a3fef964d19cdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90f0e8c6_346245c0",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/test_runner.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-18T08:16:36Z",
+      "side": 1,
+      "message": "I\u0027d have expected an autoformatter to wrap a long “key: value” pair with an indent on the value, e.g.:\n\n        \u0027completed\u0027:\n            task.status in {\u0027completed\u0027, \u0027failed\u0027, \u0027cancelled\u0027},\n\nIs this formatted by yapf?  I wonder how configurable it is…",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 60
+      },
+      "revId": "d68d3f81e20ad5d381837fe57a3fef964d19cdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cac204fe_04753cfe",
+        "filename": "chromeperf/tests/test_runner_test.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-18T08:16:36Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `git_hash`?",
+      "range": {
+        "startLine": 72,
+        "startChar": 44,
+        "endLine": 72,
+        "endChar": 53
+      },
+      "revId": "d68d3f81e20ad5d381837fe57a3fef964d19cdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
