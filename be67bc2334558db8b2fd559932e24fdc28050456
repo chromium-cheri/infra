@@ -34,6 +34,24 @@
       "revId": "be67bc2334558db8b2fd559932e24fdc28050456",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee82e8e2_9b9a6177",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-09-18T21:15:45Z",
+      "side": 1,
+      "message": "Yes, it picks up all yamls in this dir to produce images out of them. If you click \"Show experimental tryjobs\" you\u0027ll see it fails to build the image: https://ci.chromium.org/p/infra/builders/try/infra-try-images/b8868786913297499136?\n\nWhat\u0027s the point of committing this YAML if developers still don\u0027t have taskwatcher source code (https://godoc.org/go.chromium.org/luci/resultdb/cmd/taskwatcher doesn\u0027t exist)?",
+      "parentUuid": "de664eba_0c3ff8d9",
+      "revId": "be67bc2334558db8b2fd559932e24fdc28050456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
