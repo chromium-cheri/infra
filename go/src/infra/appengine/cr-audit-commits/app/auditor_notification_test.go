@@ -47,7 +47,7 @@ func TestNotifier(t *testing.T) {
 							},
 						},
 					},
-					Notification: rules.CommentOrFileMonorailIssue{
+					Notification: &rules.CommentOrFileMonorailIssue{
 						Components: []string{"Tools>Test>Findit>Autorevert"},
 						Labels:     []string{"CommitLog-Audit-Violation"},
 					},
@@ -202,7 +202,7 @@ func TestNotifier(t *testing.T) {
 							},
 						},
 					},
-					Notification: rules.CommentOnBugToAcknowledgeMerge{},
+					Notification: &rules.CommentOnBugToAcknowledgeMerge{},
 				}},
 				Metadata: "MilestoneNumber:70",
 			}
