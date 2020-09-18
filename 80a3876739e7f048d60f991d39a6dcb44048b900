@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d435c72_af61e557",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/machine/add_machine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-18T19:17:25Z",
+      "side": 1,
+      "message": "condition for kvmport here.",
+      "revId": "80a3876739e7f048d60f991d39a6dcb44048b900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
