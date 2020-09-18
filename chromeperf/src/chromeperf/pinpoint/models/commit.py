@@ -76,6 +76,18 @@ class Commit:
         d['url'] = url
         return d
 
+    @classmethod
+    def MakeValidated(cls, datastore_client,
+                      repository: repository_module.Repository, git_hash: str
+                      ) -> 'Commit':
+        # TODO: use a commit cache?
+        try:
+            # Use gitiles to resolve aliases like HEAD to a real hash.
+            result = gitiles_service.CommitInfo(repository.url, git_hash)
+            return cls(repository=repository.name, git_hash=result['commit'])
+        except gitiles_service.NotFoundError as e:
+            raise KeyError(str(e))
+
 
 def _parse_commit_position(commit_message):
     """Parses a commit message for the commit position.
