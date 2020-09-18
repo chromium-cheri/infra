@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcefa451_53ad3cbc",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-09-18T20:04:47Z",
+      "side": 1,
+      "message": "missing a period.",
+      "range": {
+        "startLine": 478,
+        "startChar": 44,
+        "endLine": 478,
+        "endChar": 49
+      },
+      "revId": "45acbc36c19d0c00abc76d60963c631331912e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
