@@ -22,6 +22,30 @@
       "revId": "45acbc36c19d0c00abc76d60963c631331912e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a02a220_c91908e6",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-09-18T20:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcefa451_53ad3cbc",
+      "range": {
+        "startLine": 478,
+        "startChar": 44,
+        "endLine": 478,
+        "endChar": 49
+      },
+      "revId": "45acbc36c19d0c00abc76d60963c631331912e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
