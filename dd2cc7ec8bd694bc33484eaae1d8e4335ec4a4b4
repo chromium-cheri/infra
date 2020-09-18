@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c376ac86_02a38bb7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-18T08:51:23Z",
+      "side": 1,
+      "message": "is this check true for KVM that different machines cannot share the same port?",
+      "range": {
+        "startLine": 412,
+        "startChar": 5,
+        "endLine": 412,
+        "endChar": 20
+      },
+      "revId": "dd2cc7ec8bd694bc33484eaae1d8e4335ec4a4b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
