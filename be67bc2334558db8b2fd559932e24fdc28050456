@@ -52,6 +52,23 @@
       "revId": "be67bc2334558db8b2fd559932e24fdc28050456",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "070c2eb8_564981a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-09-18T21:19:48Z",
+      "side": 1,
+      "message": "I noticed https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/1940366.\n\nOnce it lands, it\u0027s fine to commit this CL. Yes, CI will be building the image, but it\u0027s not a big deal.",
+      "revId": "be67bc2334558db8b2fd559932e24fdc28050456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
