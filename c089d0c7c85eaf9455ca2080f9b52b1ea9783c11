@@ -16,6 +16,52 @@
       "revId": "c089d0c7c85eaf9455ca2080f9b52b1ea9783c11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26cd923e_5b2963a6",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-09-18T22:29:14Z",
+      "side": 1,
+      "message": "Can we file a bug for this instead?",
+      "range": {
+        "startLine": 28,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "c089d0c7c85eaf9455ca2080f9b52b1ea9783c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5a8ff28_10c38aac",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-09-18T22:29:14Z",
+      "side": 1,
+      "message": "Maybe we should mention this first instead of last?\n\nIs it worth copying over the instructions here and linking to that github page too?",
+      "range": {
+        "startLine": 54,
+        "startChar": 83,
+        "endLine": 54,
+        "endChar": 117
+      },
+      "revId": "c089d0c7c85eaf9455ca2080f9b52b1ea9783c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
