@@ -5,6 +5,8 @@
 package main
 
 import (
+	"context"
+
 	"go.chromium.org/luci/appengine/gaemiddleware"
 	"go.chromium.org/luci/config/server/cfgmodule"
 	"go.chromium.org/luci/server"
@@ -12,8 +14,12 @@ import (
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
+	"google.golang.org/api/option"
 
 	"infra/appengine/cr-audit-commits/app/config"
+	"infra/appengine/cr-audit-commits/app/ctiface"
+
+	cloudtasks "cloud.google.com/go/cloudtasks/apiv2"
 )
 
 func main() {
@@ -30,6 +36,16 @@ func main() {
 			FuncMap: templateFuncs,
 		}))
 
+		sched := &scheduler{
+			NewCloudTasksClient: func(ctx context.Context, opts ...option.ClientOption) (ctiface.Client, error) {
+				c, err := cloudtasks.NewClient(ctx, opts...)
+				if err != nil {
+					return nil, err
+				}
+				return ctiface.AdaptClient(c), nil
+			},
+		}
+
 		srv.Routes.GET("/", templatesmw, func(c *router.Context) {
 			index(c)
 		})
@@ -43,7 +59,7 @@ func main() {
 		})
 
 		srv.Routes.GET("/_cron/scheduler", configmw.Extend(gaemiddleware.RequireCron), func(c *router.Context) {
-			Scheduler(c)
+			sched.Schedule(c)
 		})
 
 		srv.Routes.GET("/_cron/update-config", basemw.Extend(gaemiddleware.RequireCron), func(c *router.Context) {
