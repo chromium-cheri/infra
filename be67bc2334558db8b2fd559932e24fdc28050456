@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e6adf9b_4104dd7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-09-18T20:59:38Z",
+      "side": 1,
+      "message": "it will not be used in production. I am landing this only for convenience of others to build taskwatcher from their local machine (with cloudbuildhelper) and then modify k8s objects on -dev instance directly",
+      "revId": "be67bc2334558db8b2fd559932e24fdc28050456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
