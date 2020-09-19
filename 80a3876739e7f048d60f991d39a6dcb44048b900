@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "1c7d4901_a972ca04",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-19T00:07:04Z",
+      "side": 1,
+      "message": "actually all of these are for the json update. I should separate from func validateMachineUpdateMask though.",
+      "parentUuid": "30a33f63_b791dad5",
+      "revId": "80a3876739e7f048d60f991d39a6dcb44048b900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9fa7b7f0_727e3c6c",
         "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
         "patchSetId": 3
