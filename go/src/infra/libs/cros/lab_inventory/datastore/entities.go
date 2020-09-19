@@ -5,6 +5,7 @@
 package datastore
 
 import (
+	"context"
 	"fmt"
 	"time"
 
@@ -225,6 +226,7 @@ type DeviceManualRepairRecordEntity struct {
 	Hostname    string `gae:"hostname"`
 	AssetTag    string `gae:"asset_tag"`
 	RepairState string `gae:"repair_state"`
+	UpdatedTime time.Time
 	Content     []byte `gae:",noindex"`
 }
 
@@ -238,6 +240,12 @@ func NewDeviceManualRepairRecordEntity(r *inv.DeviceManualRepairRecord) (*Device
 	hostname := r.GetHostname()
 	assetTag := r.GetAssetTag()
 	createdTime := ptypes.TimestampString(r.GetCreatedTime())
+
+	// Set default updatedTime to createdTime.
+	updatedTime, err := ptypes.Timestamp(r.GetCreatedTime())
+	if err != nil {
+		return nil, err
+	}
 
 	if hostname == "" {
 		return nil, errors.Reason("Hostname cannot be empty").Err()
@@ -261,6 +269,7 @@ func NewDeviceManualRepairRecordEntity(r *inv.DeviceManualRepairRecord) (*Device
 		Hostname:    hostname,
 		AssetTag:    assetTag,
 		RepairState: r.GetRepairState().String(),
+		UpdatedTime: updatedTime,
 		Content:     content,
 	}, nil
 }
@@ -288,6 +297,11 @@ func (e *DeviceManualRepairRecordEntity) UpdateDeviceManualRepairRecordEntity(r 
 		}
 		e.RepairState = r.GetRepairState().String()
 		e.Content = data
+
+		e.UpdatedTime, err = ptypes.Timestamp(r.GetUpdatedTime())
+		if err != nil {
+			return err
+		}
 	}
 
 	return nil
@@ -308,3 +322,56 @@ func generateRepairRecordID(hostname string, assetTag string, createdTime string
 }
 
 /* Device Manual Repair Record Entity and helper functions end */
+
+/* Data layer entities and helpers for Manual Repair start */
+
+// ManualRepairDataOpsEntity is a datastore entity that tracks miscellaneous
+// information used for data operations for a device repair record.
+type ManualRepairDataOpsEntity struct {
+	_kind       string `gae:"$kind,ManualRepairDataOps"`
+	ID          string `gae:"$id"`
+	LastScanned time.Time
+}
+
+// ManualRepairDataOpsEntityKind is the datastore entity kind for
+// ManualRepairDataOps entities.
+const ManualRepairDataOpsEntityKind = "ManualRepairDataOps"
+
+// GetLastScannedTime returns a list of 1 with the entity with the latest
+// LastScanned time.
+func GetLastScannedTime(ctx context.Context) ([]*ManualRepairDataOpsEntity, error) {
+	q := datastore.NewQuery(ManualRepairDataOpsEntityKind).Order("-LastScanned").Limit(1)
+	var records []*ManualRepairDataOpsEntity
+	if err := datastore.GetAll(ctx, q, &records); err != nil {
+		return nil, err
+	}
+	return records, nil
+}
+
+// SaveLastScannedTime saves the newest LastScanned time into an entity. If one
+// does not exist, it will create a new entity in the Datastore.
+func SaveLastScannedTime(ctx context.Context, lastScannedTime time.Time) error {
+	q := datastore.NewQuery(ManualRepairDataOpsEntityKind).Order("-LastScanned").Limit(1)
+	var records []ManualRepairDataOpsEntity
+	if err := datastore.GetAll(ctx, q, &records); err != nil {
+		return err
+	}
+
+	if len(records) == 0 {
+		e := &ManualRepairDataOpsEntity{
+			LastScanned: lastScannedTime,
+		}
+		if err := datastore.Put(ctx, e); err != nil {
+			return errors.Annotate(err, "Failed to save new entity to datastore").Err()
+		}
+	} else {
+		e := records[0]
+		e.LastScanned = lastScannedTime
+		if err := datastore.Put(ctx, e); err != nil {
+			return errors.Annotate(err, "Failed to save LastScanned to datastore").Err()
+		}
+	}
+	return nil
+}
+
+/* Data layer entities and helpers for Manual Repair end */
