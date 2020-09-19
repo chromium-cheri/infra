@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8b7f16e3_e5066b26",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/pb.discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-19T02:55:05Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure. I split it into another CL. When I pull master branch and run make gen, I get those changes...\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2419840",
+      "parentUuid": "bedb2dcd_54bb1ff4",
+      "revId": "0614536317da2000f516cea112598eca57319723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66877872_4650538e",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/entities.go",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "0614536317da2000f516cea112598eca57319723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2848351c_17ae6f15",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/entities.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-19T02:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66877872_4650538e",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 22
+      },
+      "revId": "0614536317da2000f516cea112598eca57319723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
