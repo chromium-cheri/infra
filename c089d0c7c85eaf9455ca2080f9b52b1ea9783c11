@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "74011614_a70c4633",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-19T04:02:14Z",
+      "side": 1,
+      "message": "TODO track source and commit sha of the image",
+      "revId": "c089d0c7c85eaf9455ca2080f9b52b1ea9783c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26cd923e_5b2963a6",
         "filename": "appengine/monorail/README.md",
         "patchSetId": 2
@@ -42,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "1006adcf_d8e89f71",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-19T04:02:14Z",
+      "side": 1,
+      "message": "Ah yes that\u0027s a really good point:\nhttps://github.com/aertje/cloud-tasks-emulator/issues/4",
+      "parentUuid": "26cd923e_5b2963a6",
+      "range": {
+        "startLine": 28,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "c089d0c7c85eaf9455ca2080f9b52b1ea9783c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c5a8ff28_10c38aac",
         "filename": "appengine/monorail/README.md",
         "patchSetId": 2
@@ -53,6 +94,30 @@
       "writtenOn": "2020-09-18T22:29:14Z",
       "side": 1,
       "message": "Maybe we should mention this first instead of last?\n\nIs it worth copying over the instructions here and linking to that github page too?",
+      "range": {
+        "startLine": 54,
+        "startChar": 83,
+        "endLine": 54,
+        "endChar": 117
+      },
+      "revId": "c089d0c7c85eaf9455ca2080f9b52b1ea9783c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06954114_f5efcc77",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-19T04:02:14Z",
+      "side": 1,
+      "message": "IIUC this line needs to appear before `pip install mysqlclient`, which is part of make dev_deps, which does correctly appear after this line.",
+      "parentUuid": "c5a8ff28_10c38aac",
       "range": {
         "startLine": 54,
         "startChar": 83,
