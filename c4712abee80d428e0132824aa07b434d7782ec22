@@ -16,6 +16,24 @@
       "revId": "c4712abee80d428e0132824aa07b434d7782ec22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46bfc2e5_e6325e58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-09-21T18:27:55Z",
+      "side": 1,
+      "message": "In this case, I actually am unsure of the value of such a unit-test.\n\nI\u0027m wary of unit-tests that basically repeat what the code does. That\u0027s what the compiler is for. What I _would_ like is a unit-test for all of the upload, that skips named pipes etc.\n\nLet me see if I can whip up a harness for this sub-command today.",
+      "parentUuid": "07e20737_c811b86e",
+      "revId": "c4712abee80d428e0132824aa07b434d7782ec22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
