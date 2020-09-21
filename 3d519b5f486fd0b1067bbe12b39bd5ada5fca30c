@@ -16,6 +16,23 @@
       "revId": "3d519b5f486fd0b1067bbe12b39bd5ada5fca30c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50514907_d7c1389c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-21T23:50:57Z",
+      "side": 1,
+      "message": "We definitely need those builders for the new codesearch. Grimoire also uses out/ as we have to show generated files sometimes.",
+      "revId": "3d519b5f486fd0b1067bbe12b39bd5ada5fca30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
