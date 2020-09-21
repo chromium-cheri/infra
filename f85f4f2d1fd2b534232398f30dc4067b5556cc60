@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "19a522d8_17ade832",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-21T18:37:41Z",
+      "side": 1,
+      "message": "Since this doesn\u0027t currently including actually running the monorail app I decided against simply naming it docker-compose.yml; if you feel strongly that this should be renamed, let me know, as I am not super attached.\n\nAs for including the application in docker I am in favor but hesitant to do so right now. The dependency problems I\u0027ve run into lately makes me believe dockerizing the application should be approached with caution, and definitely in a separate CL. Ideally the dockerized local dev matches that of deployed environments.\n\nThank you for making Dockerfile.monorail though.\n\nWe currently have 4 environment:\n1. Local Dev (highly variable)\n2. Local and trybot Test (uses infra/ENV for python dependencies)\n3. Spinnaker build step\n4. Deployed env",
+      "parentUuid": "1a47028f_953e299b",
+      "range": {
+        "startLine": 24,
+        "startChar": 34,
+        "endLine": 24,
+        "endChar": 42
+      },
+      "revId": "f85f4f2d1fd2b534232398f30dc4067b5556cc60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9b0d63ed_183f86d1",
         "filename": "appengine/monorail/dev-services.yml",
         "patchSetId": 3
@@ -53,6 +77,30 @@
       "writtenOn": "2020-09-21T18:07:25Z",
       "side": 1,
       "message": "Is it worth copying the app and webpack services from https://chromium-review.googlesource.com/c/infra/infra/+/1962655 or would you prefer a separate CL?",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 8
+      },
+      "revId": "f85f4f2d1fd2b534232398f30dc4067b5556cc60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a807ca64_33bafb13",
+        "filename": "appengine/monorail/dev-services.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-21T18:37:41Z",
+      "side": 1,
+      "message": "I think it\u0027s something we should consider, but definitely belongs in a separate CL if we do so. There a few options I would wnat to think through for spinning up Monorail dev via docker, ie our monorail-* projects all have runnable docker images of the monorail app",
+      "parentUuid": "9b0d63ed_183f86d1",
       "range": {
         "startLine": 2,
         "startChar": 0,
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "a110867b_464fb34c",
+        "filename": "appengine/monorail/dev-services.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-21T18:37:41Z",
+      "side": 1,
+      "message": "Could you clarify? What do you suggest this line be instead?",
+      "parentUuid": "48afc6b1_f584444d",
+      "range": {
+        "startLine": 4,
+        "startChar": 17,
+        "endLine": 4,
+        "endChar": 18
+      },
+      "revId": "f85f4f2d1fd2b534232398f30dc4067b5556cc60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "686468fb_19b1e24e",
         "filename": "appengine/monorail/dev-services.yml",
         "patchSetId": 3
@@ -108,6 +180,30 @@
       "revId": "f85f4f2d1fd2b534232398f30dc4067b5556cc60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "081488aa_3e29ed27",
+        "filename": "appengine/monorail/dev-services.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-21T18:37:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "686468fb_19b1e24e",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 15
+      },
+      "revId": "f85f4f2d1fd2b534232398f30dc4067b5556cc60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
