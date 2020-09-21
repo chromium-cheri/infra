@@ -160,6 +160,30 @@
     },
     {
       "key": {
+        "uuid": "cda17967_b80aefec",
+        "filename": "appengine/monorail/dev-services.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-21T19:42:26Z",
+      "side": 1,
+      "message": "Clarified offline that Philip would prefer to use sha ie `mysql@ bfcef110bc3892d329ea483fd3e69fc5162a36f1b9089275c7f8bf64717787c0`\n\nTrade off here is security/reproducibility/auditability vs convenience.\n\nResolved offline: \"deferring this decision and sticking w/ tag for now.\"",
+      "parentUuid": "a110867b_464fb34c",
+      "range": {
+        "startLine": 4,
+        "startChar": 17,
+        "endLine": 4,
+        "endChar": 18
+      },
+      "revId": "f85f4f2d1fd2b534232398f30dc4067b5556cc60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "686468fb_19b1e24e",
         "filename": "appengine/monorail/dev-services.yml",
         "patchSetId": 3
