@@ -16,6 +16,23 @@
       "revId": "20edf6a21a388da4956ff9aefd35893e48307fab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7185e836_d124447c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367760
+      },
+      "writtenOn": "2020-09-21T23:56:40Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure as well\n\nif this breaks everything we can always rollback",
+      "revId": "20edf6a21a388da4956ff9aefd35893e48307fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
