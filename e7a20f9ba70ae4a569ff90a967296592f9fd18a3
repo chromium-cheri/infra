@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a523c393_5b1ed010",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/rules_config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-21T18:25:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9fbea4b_a98633f8",
+      "revId": "e7a20f9ba70ae4a569ff90a967296592f9fd18a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc6aa2fb_0fff2a88",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/config/rules_config.go",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2020-09-18T20:01:59Z",
       "side": 1,
       "message": "This will crash if there\u0027s no notification. I\u0027d recommend to make it a loop right away, it\u0027s not that much more work. In practice, a zero notification rule probably doesn\u0027t make sense, so it should fail at Validate() call.",
+      "revId": "e7a20f9ba70ae4a569ff90a967296592f9fd18a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72339494_121b0fbe",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/rules_config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-21T18:25:28Z",
+      "side": 1,
+      "message": "The reason I didn\u0027t use a loop is because `rules.AccountRules` only supports saving 1 notification function now.\n\nI haven\u0027t implemented the Validate() part yet. Will do that in future CLs.",
+      "parentUuid": "fc6aa2fb_0fff2a88",
       "revId": "e7a20f9ba70ae4a569ff90a967296592f9fd18a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "0d85bd32_21215d17",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/rules_config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-21T18:25:28Z",
+      "side": 1,
+      "message": "I tried to use the `proto.Clone`, but at Line 427 it warns that `call of rules.CommentOrFileMonorailIssue copies lock value: infra/appengine/cr-audit-commits/app/proto.CommentOrFileMonorailIssue contains google.golang.org/protobuf/internal/impl.MessageState contains sync.Mutex`. What should I do to fix this?",
+      "parentUuid": "32b5cb4b_1130fa4b",
+      "revId": "e7a20f9ba70ae4a569ff90a967296592f9fd18a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "41987690_0c59d418",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/config/rules_config.go",
         "patchSetId": 6
@@ -64,6 +118,24 @@
       "writtenOn": "2020-09-18T20:01:59Z",
       "side": 1,
       "message": "Same",
+      "revId": "e7a20f9ba70ae4a569ff90a967296592f9fd18a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6deb632b_f6a0f175",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/rules_config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-21T18:25:28Z",
+      "side": 1,
+      "message": "It has the same warning as above.",
+      "parentUuid": "41987690_0c59d418",
       "revId": "e7a20f9ba70ae4a569ff90a967296592f9fd18a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -84,6 +156,24 @@
       "revId": "e7a20f9ba70ae4a569ff90a967296592f9fd18a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7b60377_89b13a2f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/rules_config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-21T18:25:28Z",
+      "side": 1,
+      "message": "I used the first one because the length of `updatedRuleMap ` could be less than or equal to `len(ruleMap) + len(cr)`, if someone use LUCI-config to update an existing ref in the local ruleMap.",
+      "parentUuid": "278a7181_270b9c8d",
+      "revId": "e7a20f9ba70ae4a569ff90a967296592f9fd18a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "72747dbb_95779c75",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-21T18:25:28Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "c70570ee_49ee1697",
+      "revId": "e7a20f9ba70ae4a569ff90a967296592f9fd18a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5263d7ac_757a7ccf",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/config.proto",
         "patchSetId": 6
@@ -135,6 +243,24 @@
       "revId": "e7a20f9ba70ae4a569ff90a967296592f9fd18a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7afc454f_fdfcf40e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-21T18:25:28Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "5263d7ac_757a7ccf",
+      "revId": "e7a20f9ba70ae4a569ff90a967296592f9fd18a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "0ecbc7e6_3ac17028",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-21T18:25:28Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "5069e16f_85c41aa7",
+      "revId": "e7a20f9ba70ae4a569ff90a967296592f9fd18a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b71a6c5f_845b91ee",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/config.proto",
         "patchSetId": 6
@@ -169,6 +313,24 @@
       "revId": "e7a20f9ba70ae4a569ff90a967296592f9fd18a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bda9f31_e377644b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-21T18:25:28Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "b71a6c5f_845b91ee",
+      "revId": "e7a20f9ba70ae4a569ff90a967296592f9fd18a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +351,24 @@
     },
     {
       "key": {
+        "uuid": "73534e18_f8e6208a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-21T18:25:28Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "46822c65_f339e85e",
+      "revId": "e7a20f9ba70ae4a569ff90a967296592f9fd18a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcc4f9bf_8fbf4cfc",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/config.proto",
         "patchSetId": 6
@@ -200,6 +380,30 @@
       "writtenOn": "2020-09-18T20:01:59Z",
       "side": 1,
       "message": "I wish the name were shorter, but I don\u0027t have a great idea here.",
+      "range": {
+        "startLine": 53,
+        "startChar": 39,
+        "endLine": 53,
+        "endChar": 69
+      },
+      "revId": "e7a20f9ba70ae4a569ff90a967296592f9fd18a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1bfa76c_4ac0b947",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-21T18:25:28Z",
+      "side": 1,
+      "message": "Will names like \"commentOnBug\" work? My doubt is that I\u0027m not sure whether we will add new notification function in the future when abbreviations could cause misunderstanding.",
+      "parentUuid": "dcc4f9bf_8fbf4cfc",
       "range": {
         "startLine": 53,
         "startChar": 39,
