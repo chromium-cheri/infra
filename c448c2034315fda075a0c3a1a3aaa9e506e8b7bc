@@ -34,6 +34,24 @@
       "revId": "c448c2034315fda075a0c3a1a3aaa9e506e8b7bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "554a2355_3d70f0a8",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/pb.discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-21T18:52:40Z",
+      "side": 1,
+      "message": "could you update your luci repo (\u003cyour chrome_infra repo\u003e/infra/go/src/go.chromium.org/luci/) and recreate your go environment? , I suspect your cproto tool is different/old.",
+      "parentUuid": "014954a1_6b0009fe",
+      "revId": "c448c2034315fda075a0c3a1a3aaa9e506e8b7bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
