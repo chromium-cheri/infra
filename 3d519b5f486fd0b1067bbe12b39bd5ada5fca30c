@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5454e10a_19e7fb1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-09-21T04:02:57Z",
+      "side": 1,
+      "message": "Josip, I\u0027m not completely up-to-date on the status of our Kythe integration these days. Can you confirm that what I\u0027ve said in the description is true, and that we\u0027re not using the repos these builders generate anymore?",
+      "revId": "3d519b5f486fd0b1067bbe12b39bd5ada5fca30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
