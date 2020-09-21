@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bb7a54f_012ede14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-21T05:45:52Z",
+      "side": 1,
+      "message": "commit message is wrong. Please separate this to 2 CLs.",
+      "revId": "e84087ecc4003212ffa2d66ea89d207fd3073d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d997a9f7_3f69030e",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/entities.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-21T05:45:52Z",
+      "side": 1,
+      "message": "separate this to another CL, add unittest.",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 61
+      },
+      "revId": "e84087ecc4003212ffa2d66ea89d207fd3073d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fc41dbb_28e3cfbf",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/entities.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-21T05:45:52Z",
+      "side": 1,
+      "message": "it can be just \u0027metadataEntity\u0027, and only save one (latest) lastscanned time, e.g. ManualRepairLastScanned.\n\nWhy you want to save a series of last scanned time? Do you want to use the old last scanned time for sth?",
+      "range": {
+        "startLine": 330,
+        "startChar": 5,
+        "endLine": 330,
+        "endChar": 30
+      },
+      "revId": "e84087ecc4003212ffa2d66ea89d207fd3073d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
