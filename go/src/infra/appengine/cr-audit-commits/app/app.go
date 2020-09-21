@@ -5,6 +5,8 @@
 package main
 
 import (
+	"context"
+
 	"go.chromium.org/luci/appengine/gaemiddleware"
 	"go.chromium.org/luci/config/server/cfgmodule"
 	"go.chromium.org/luci/server"
@@ -14,6 +16,8 @@ import (
 	"go.chromium.org/luci/server/templates"
 
 	"infra/appengine/cr-audit-commits/app/config"
+
+	cloudtasks "cloud.google.com/go/cloudtasks/apiv2"
 )
 
 func main() {
@@ -42,8 +46,15 @@ func main() {
 			Auditor(c)
 		})
 
+		// This is a primitive way of binding dependencies.
+		sched := &scheduler{
+			newCloudTasksClient: func(ctx context.Context) (*cloudtasks.Client, error) {
+				return cloudtasks.NewClient(ctx)
+			},
+		}
+
 		srv.Routes.GET("/_cron/scheduler", configmw.Extend(gaemiddleware.RequireCron), func(c *router.Context) {
-			Scheduler(c)
+			sched.Schedule(c)
 		})
 
 		srv.Routes.GET("/_cron/update-config", basemw.Extend(gaemiddleware.RequireCron), func(c *router.Context) {

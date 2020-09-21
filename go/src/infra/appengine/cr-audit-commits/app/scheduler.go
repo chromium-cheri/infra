@@ -16,27 +16,24 @@ import (
 	ds "go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/router"
 
-	cloudtasks "cloud.google.com/go/cloudtasks/apiv2"
 	taskspb "google.golang.org/genproto/googleapis/cloud/tasks/v2"
+	cloudtasks "cloud.google.com/go/cloudtasks/apiv2"
 
 	"infra/appengine/cr-audit-commits/app/config"
 	"infra/appengine/cr-audit-commits/app/rules"
 )
+
+type scheduler struct {
+	newCloudTasksClient func(ctx context.Context) (*cloudtasks.Client, error)
+}
 
 // Scheduler is the periodic task that:
 //
 //   - Determines the concrete ref for every audit configuration configured.
 //   - Creates a new RepoState entry for any new refs.
 //   - Schedules an audit task for each active ref in the appropriate queue.
-func Scheduler(rc *router.Context) {
+func (s *scheduler) Schedule(rc *router.Context) {
 	ctx, resp := rc.Context, rc.Writer
-
-	// Create a new cloud task client
-	client, err := cloudtasks.NewClient(ctx)
-	if err != nil {
-		logging.WithError(err).Errorf(ctx, "Could not create cloud task client due to %s", err.Error())
-	}
-	defer client.Close()
 
 	// CreateTask call will fail without this timeout
 	ctx, cancel := context.WithTimeout(ctx, time.Second*25)
@@ -76,6 +73,16 @@ func Scheduler(rc *router.Context) {
 				return
 			}
 
+			client, err := s.newCloudTasksClient(ctx)
+			defer client.Close()
+			if err != nil {
+				logging.WithError(err).Errorf(ctx, "Could not create new cloudtasks client", err.Error())
+				RefAuditsDue.Add(ctx, 1, false)
+				http.Error(resp, err.Error(), http.StatusInternalServerError)
+
+				continue // Should just return after setting response code, no?
+			}
+
 			// Build the Task payload.
 			req := &taskspb.CreateTaskRequest{
 				Parent: "projects/" + os.Getenv("GOOGLE_CLOUD_PROJECT") + "/locations/us-central1/queues/default",
@@ -89,13 +96,17 @@ func Scheduler(rc *router.Context) {
 				},
 			}
 
-			_, err := client.CreateTask(ctx, req)
+			_, err = client.CreateTask(ctx, req)
 			if err != nil {
 				logging.WithError(err).Errorf(ctx, "Could not schedule audit for %s due to %s", refConfig.RepoURL(), err.Error())
 				RefAuditsDue.Add(ctx, 1, false)
-				continue
+				http.Error(resp, err.Error(), http.StatusInternalServerError)
+
+				continue // Should just return after setting response code, no?
 			}
 			RefAuditsDue.Add(ctx, 1, true)
 		}
 	}
+
+	resp.WriteHeader(http.StatusOK)
 }
