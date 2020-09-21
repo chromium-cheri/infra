@@ -104,24 +104,6 @@ def builder(
         short_name = short_name,
     )
 
-def chromium_genfiles(short_name, name, os = None, cpu_cores = None):
-    builder(
-        name = name,
-        executable = build.recipe("chromium_codesearch"),
-        builder_group_property_name = "builder_group",
-        os = os,
-        cpu_cores = cpu_cores,
-        caches = [swarming.cache(
-            path = "generated",
-            name = "codesearch_git_genfiles_repo",
-        )],
-        execution_timeout = 9 * time.hour,
-        category = "gen",
-        short_name = short_name,
-        # Gen builders are triggered by the initiator's recipe.
-        triggered_by = "codesearch-gen-chromium-initiator",
-    )
-
 def sync_submodules(
         name,
         short_name,
@@ -167,28 +149,6 @@ def update_submodules_mirror(
         short_name = short_name,
         triggered_by = triggered_by,
     )
-
-# Runs every four hours (at predictable times).
-builder(
-    name = "codesearch-gen-chromium-initiator",
-    executable = build.recipe("chromium_codesearch_initiator"),
-    builder_group_property_name = "builder_group",
-    execution_timeout = 5 * time.hour,
-    category = "gen|init",
-    schedule = "0 */4 * * *",
-)
-
-chromium_genfiles("and", "codesearch-gen-chromium-android")
-chromium_genfiles("cro", "codesearch-gen-chromium-chromiumos")
-chromium_genfiles("fch", "codesearch-gen-chromium-fuchsia")
-chromium_genfiles("lcr", "codesearch-gen-chromium-lacros")
-chromium_genfiles("lnx", "codesearch-gen-chromium-linux")
-chromium_genfiles(
-    "win",
-    "codesearch-gen-chromium-win",
-    os = "Windows-10",
-    cpu_cores = "16",
-)
 
 sync_submodules(
     name = "codesearch-submodules-build",
