@@ -9,11 +9,13 @@ from datetime import timedelta
 from parameterized import parameterized
 
 from google.appengine.ext import ndb
+from libs import time_util
 from waterfall.test.wf_testcase import WaterfallTestCase
 from model.code_coverage import PresubmitCoverageData
 from model.code_coverage import CLPatchset
 from services.code_coverage import per_cl_metrics
 from services import bigquery_helper
+from services import test_tag_util
 
 _DEFAULT_LUCI_PROJECT = 'chromium'
 
@@ -38,30 +40,43 @@ class PerClMetricsTest(WaterfallTestCase):
                           "total_lines": 100
                       },
                       {
-                          "path": "//components/variations/xyz",
+                          "path": "//chrome/browser/xyz",
                           "covered_lines": 50,
                           "total_lines": 100
                       },
                   ],
                   data={}),
           'expected_bqrows': [{
-              'cl_number':
-                  123,
-              'cl_patchset':
-                  1,
-              'server_host':
-                  "http://coverageserver.com",
+              'cl_number': 123,
+              'cl_patchset': 1,
+              'server_host': "http://coverageserver.com",
               'incremental_coverage': [{
                   'total_lines': 100,
                   'covered_lines': 100,
-                  'path': '//chrome/browser/abc'
+                  'path': '//chrome/browser/abc',
+                  'directory': '//chrome/browser/',
+                  'component': 'my_component',
+                  'team': 'my_team'
               }, {
                   'total_lines': 100,
                   'covered_lines': 50,
-                  'path': '//components/variations/xyz'
-              }]
+                  'path': '//chrome/browser/xyz',
+                  'directory': '//chrome/browser/',
+                  'component': 'my_component',
+                  'team': 'my_team'
+              }],
+              'insert_timestamp': '2020-09-21T00:00:00',
           }]
       },)])
+  @mock.patch.object(
+      test_tag_util,
+      'GetChromiumDirectoryToComponentMapping',
+      return_value={"//chrome/browser/": "my_component"})
+  @mock.patch.object(
+      test_tag_util,
+      'GetChromiumDirectoryToTeamMapping',
+      return_value={"//chrome/browser/": "my_team"})
+  @mock.patch.object(time_util, 'GetUTCNow', return_value=datetime(2020, 9, 21))
   @mock.patch.object(bigquery_helper, '_GetBigqueryClient')
   @mock.patch.object(bigquery_helper, 'ReportRowsToBigquery', return_value={})
   def testExportPerClCoverageMetrics(self, cases, mocked_report_rows, *_):
