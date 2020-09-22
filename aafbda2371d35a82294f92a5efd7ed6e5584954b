@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f13dd36_cfbf511e",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-09-22T22:36:44Z",
+      "side": 1,
+      "message": "I don\u0027t think we should depend on Flake, they\u0027re meant to be two totally different projects.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 42
+      },
+      "revId": "aafbda2371d35a82294f92a5efd7ed6e5584954b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "014587ae_626ac6fd",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-09-22T22:36:44Z",
+      "side": 1,
+      "message": "This looks fine for a short term workaround, what is the longer solution once Coverage decouples from FindIt? Will Nodir\u0027s component mapping bq table solve this problem?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 71
+      },
+      "revId": "aafbda2371d35a82294f92a5efd7ed6e5584954b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f784f1a2_7b0786b7",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-09-22T22:36:44Z",
+      "side": 1,
+      "message": "This extra tabbed space seems unnecessary, or is that auto-formatted?",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "aafbda2371d35a82294f92a5efd7ed6e5584954b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
