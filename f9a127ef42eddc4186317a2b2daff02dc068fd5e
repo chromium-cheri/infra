@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3afd93af_032f75f7",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-09-22T17:38:16Z",
+      "side": 1,
+      "message": "Done.\n\nComing from google3, they tend to do explicit comparison because some object behave like None. But does not matter here.",
+      "parentUuid": "28c073cb_0ea82c58",
+      "range": {
+        "startLine": 205,
+        "startChar": 4,
+        "endLine": 205,
+        "endChar": 27
+      },
+      "revId": "f9a127ef42eddc4186317a2b2daff02dc068fd5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fef084ad_f1bd273a",
         "filename": "recipes/recipe_modules/support_3pp/create.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7f790442_1424a98a",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-09-22T17:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fef084ad_f1bd273a",
+      "range": {
+        "startLine": 126,
+        "startChar": 10,
+        "endLine": 126,
+        "endChar": 17
+      },
+      "revId": "f9a127ef42eddc4186317a2b2daff02dc068fd5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fb654fb_45e2e11e",
         "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "f9a127ef42eddc4186317a2b2daff02dc068fd5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4737ea0c_efb71e5c",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-09-22T17:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fb654fb_45e2e11e",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 22
+      },
+      "revId": "f9a127ef42eddc4186317a2b2daff02dc068fd5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
