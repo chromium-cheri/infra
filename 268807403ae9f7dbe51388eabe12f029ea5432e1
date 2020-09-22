@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72554b9b_68d076c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-22T01:06:46Z",
+      "side": 1,
+      "message": "Demo: https://35284-e44b27b-tainted-kweng-fix-protobuf-dot-monorail-dev.uc.r.appspot.com/\nExpect to load and no more import errors complaining about protobuf being at version 3.0.0",
+      "revId": "268807403ae9f7dbe51388eabe12f029ea5432e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
