@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "7fa0d103_c17c499e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/rules_config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-22T20:26:13Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "72339494_121b0fbe",
+      "revId": "e7a20f9ba70ae4a569ff90a967296592f9fd18a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32b5cb4b_1130fa4b",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/config/rules_config.go",
         "patchSetId": 6
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "I tried to use the `proto.Clone`, but at Line 427 it warns that `call of rules.CommentOrFileMonorailIssue copies lock value: infra/appengine/cr-audit-commits/app/proto.CommentOrFileMonorailIssue contains google.golang.org/protobuf/internal/impl.MessageState contains sync.Mutex`. What should I do to fix this?",
       "parentUuid": "32b5cb4b_1130fa4b",
+      "revId": "e7a20f9ba70ae4a569ff90a967296592f9fd18a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aa2f774_4c8c5a54",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/rules_config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-22T20:26:13Z",
+      "side": 1,
+      "message": "Effectively line 427 makes a struct copy. Sadly I think the only fix is to have the type rules.CommentOrFileMonorailIssue embeds a pointer and not the proto message inline. It\u0027s unfortunate though.\nBut then, you don\u0027t need proto.Clone() anymore since you can just pass the pointer along.",
+      "parentUuid": "0d85bd32_21215d17",
       "revId": "e7a20f9ba70ae4a569ff90a967296592f9fd18a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
