@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1334c654_d054ec37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-09-22T01:52:53Z",
+      "side": 1,
+      "message": "lgtm. Note to future us: that this hack will likely be removed as part of the gae_ts_mon migration in Q4, and definitely as part of the switchover to Python 3 in 2021.",
+      "revId": "11213880b49947e1c7214e11f77b811edc1878bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
