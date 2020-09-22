@@ -16,6 +16,24 @@
       "revId": "881a87d7f0b054f3b56d3d01fdb213517b2a26af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47057280_89af2689",
+        "filename": "appengine/monorail/framework/cloud_tasks_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-22T23:54:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ccc588d_2b51169f",
+      "revId": "881a87d7f0b054f3b56d3d01fdb213517b2a26af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
