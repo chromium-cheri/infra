@@ -14,7 +14,17 @@ import (
 	"go.chromium.org/luci/server/templates"
 
 	"infra/appengine/cr-audit-commits/app/config"
+
+	cloudtasks "cloud.google.com/go/cloudtasks/apiv2"
 )
+
+// app struct contains clients for services the app depends on.
+// This is a lo-fi form of dependency injection, similar to what
+// a tool like https://github.com/google/wire would use. Assign
+// fake implementations, doubles etc for testing.
+type app struct {
+	cloudTasksClient *cloudtasks.Client
+}
 
 func main() {
 	modules := []module.Module{
@@ -30,6 +40,16 @@ func main() {
 			FuncMap: templateFuncs,
 		}))
 
+		client, err := cloudtasks.NewClient(srv.Context)
+		defer client.Close()
+		if err != nil {
+			return err
+		}
+
+		appServer := &app{
+			cloudTasksClient: client,
+		}
+
 		srv.Routes.GET("/", templatesmw, func(c *router.Context) {
 			index(c)
 		})
@@ -43,7 +63,7 @@ func main() {
 		})
 
 		srv.Routes.GET("/_cron/scheduler", configmw.Extend(gaemiddleware.RequireCron), func(c *router.Context) {
-			Scheduler(c)
+			appServer.Schedule(c)
 		})
 
 		srv.Routes.GET("/_cron/update-config", basemw.Extend(gaemiddleware.RequireCron), func(c *router.Context) {
