@@ -51,6 +51,24 @@
       "revId": "3d519b5f486fd0b1067bbe12b39bd5ada5fca30c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09302e15_2417aae4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-22T03:15:41Z",
+      "side": 1,
+      "message": "Grimoire uses https://chromium.googlesource.com/chromium/src/out to serve out/ files. Is that the same repository that was used in the legacy?",
+      "parentUuid": "13be2fdb_16568ee3",
+      "revId": "3d519b5f486fd0b1067bbe12b39bd5ada5fca30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
