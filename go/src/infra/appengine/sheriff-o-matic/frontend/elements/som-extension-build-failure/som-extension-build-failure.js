@@ -62,6 +62,12 @@ class SomExtensionBuildFailure extends Polymer.mixinBehaviors(
   }
 
   _failureCount(builder) {
+    // For some cases the step is new to the build, and there is no history
+    // of that step, in this case first_failure_build_number is 0.
+    // We should treat this as new failure.
+    if (builder.first_failure_build_number == 0) {
+      return 1;
+    }
     // The build number range is inclusive.
     return builder.latest_failure_build_number
         - builder.first_failure_build_number + 1;
