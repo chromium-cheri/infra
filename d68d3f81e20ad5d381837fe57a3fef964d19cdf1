@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "25f4818e_35a720ee",
+        "filename": "chromeperf/src/chromeperf/pinpoint/actions/builds.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-22T02:00:58Z",
+      "side": 1,
+      "message": "Yeah, but it makes the formatting more consistent. This is a case of my working around the tools instead of configuring the tools to do something I like/prefer.",
+      "parentUuid": "cad4a94f_ce56638a",
+      "range": {
+        "startLine": 223,
+        "startChar": 22,
+        "endLine": 223,
+        "endChar": 23
+      },
+      "revId": "d68d3f81e20ad5d381837fe57a3fef964d19cdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96d5fb43_9d003492",
         "filename": "chromeperf/src/chromeperf/pinpoint/actions/tests.py",
         "patchSetId": 11
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "8500d1a8_6713ac3c",
+        "filename": "chromeperf/src/chromeperf/pinpoint/actions/tests.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-22T02:00:58Z",
+      "side": 1,
+      "message": "It is asking a slightly different question -- in this change we assume we\u0027ve done the right thing by translating the JSON spec into the proto definition for Swarming. We originally built this request body \"by hand\" but we don\u0027t have a clear idea on whether we\u0027ve done a faithful representation of the API body.",
+      "parentUuid": "96d5fb43_9d003492",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 79
+      },
+      "revId": "d68d3f81e20ad5d381837fe57a3fef964d19cdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81c1d016_2b8904d1",
         "filename": "chromeperf/src/chromeperf/pinpoint/actions/tests.py",
         "patchSetId": 11
@@ -76,6 +124,30 @@
       "writtenOn": "2020-09-18T08:16:36Z",
       "side": 1,
       "message": "I\u0027m finding `self.task.payload` and `task_payload` slightly difficult to distinguish visually, at least when trying to read the code quickly 😊  Maybe there\u0027s a slightly clearer convention we can use for these related-but-distinct objects?  I\u0027ll let you know if I think of one…",
+      "range": {
+        "startLine": 146,
+        "startChar": 24,
+        "endLine": 146,
+        "endChar": 41
+      },
+      "revId": "d68d3f81e20ad5d381837fe57a3fef964d19cdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6051b5f5_e98ad64f",
+        "filename": "chromeperf/src/chromeperf/pinpoint/actions/tests.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-22T02:00:58Z",
+      "side": 1,
+      "message": "I agree. Let\u0027s do a cleanup pass afterwards of this. 😊",
+      "parentUuid": "81c1d016_2b8904d1",
       "range": {
         "startLine": 146,
         "startChar": 24,
@@ -111,6 +183,30 @@
     },
     {
       "key": {
+        "uuid": "760bf6ff_8607d76e",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/test_runner.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-22T02:00:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ae81c7c_d03de6d7",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 68
+      },
+      "revId": "d68d3f81e20ad5d381837fe57a3fef964d19cdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a5215d6_a3cd3049",
         "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/test_runner.py",
         "patchSetId": 11
@@ -134,6 +230,30 @@
     },
     {
       "key": {
+        "uuid": "bce2930f_29a3bcac",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/test_runner.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-22T02:00:58Z",
+      "side": 1,
+      "message": "Right -- though each of the if statements end in a return anyway, but I get that `elif` is more pythonic.",
+      "parentUuid": "3a5215d6_a3cd3049",
+      "range": {
+        "startLine": 88,
+        "startChar": 8,
+        "endLine": 88,
+        "endChar": 10
+      },
+      "revId": "d68d3f81e20ad5d381837fe57a3fef964d19cdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90f0e8c6_346245c0",
         "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/test_runner.py",
         "patchSetId": 11
@@ -145,6 +265,30 @@
       "writtenOn": "2020-09-18T08:16:36Z",
       "side": 1,
       "message": "I\u0027d have expected an autoformatter to wrap a long “key: value” pair with an indent on the value, e.g.:\n\n        \u0027completed\u0027:\n            task.status in {\u0027completed\u0027, \u0027failed\u0027, \u0027cancelled\u0027},\n\nIs this formatted by yapf?  I wonder how configurable it is…",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 60
+      },
+      "revId": "d68d3f81e20ad5d381837fe57a3fef964d19cdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e45fbd9_afd94e6c",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/test_runner.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-22T02:00:58Z",
+      "side": 1,
+      "message": "This is formatted by yapf and follows pep8, it seems. I haven\u0027t dug too deeply into it myself.",
+      "parentUuid": "90f0e8c6_346245c0",
       "range": {
         "startLine": 220,
         "startChar": 0,
@@ -174,6 +318,24 @@
     },
     {
       "key": {
+        "uuid": "efae6964_8fdf7916",
+        "filename": "chromeperf/tests/conftest.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-22T02:00:58Z",
+      "side": 1,
+      "message": "It turns out these are required where we deal with `Commit` and `Change` instances. 😕",
+      "parentUuid": "7c1a4a94_12361ffe",
+      "revId": "d68d3f81e20ad5d381837fe57a3fef964d19cdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cac204fe_04753cfe",
         "filename": "chromeperf/tests/test_runner_test.py",
         "patchSetId": 11
@@ -194,6 +356,30 @@
       "revId": "d68d3f81e20ad5d381837fe57a3fef964d19cdf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "950e5254_f1651d49",
+        "filename": "chromeperf/tests/test_runner_test.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-09-22T02:00:58Z",
+      "side": 1,
+      "message": "I preserved this from the tests in catapult where we used valid hex strings. 😊",
+      "parentUuid": "cac204fe_04753cfe",
+      "range": {
+        "startLine": 72,
+        "startChar": 44,
+        "endLine": 72,
+        "endChar": 53
+      },
+      "revId": "d68d3f81e20ad5d381837fe57a3fef964d19cdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
