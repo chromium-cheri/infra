@@ -380,6 +380,30 @@
       "revId": "d68d3f81e20ad5d381837fe57a3fef964d19cdf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d7ea3d_3c7699a7",
+        "filename": "chromeperf/tests/test_runner_test.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-09-22T02:08:23Z",
+      "side": 1,
+      "message": "Right, but you have a local var called `git_hash` (set to a valid hex string) that appears to be unused?",
+      "parentUuid": "950e5254_f1651d49",
+      "range": {
+        "startLine": 72,
+        "startChar": 44,
+        "endLine": 72,
+        "endChar": 53
+      },
+      "revId": "d68d3f81e20ad5d381837fe57a3fef964d19cdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
