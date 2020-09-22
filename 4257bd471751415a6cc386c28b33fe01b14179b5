@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63a568d1_2576b9ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-09-22T05:45:06Z",
+      "side": 1,
+      "message": "Huh:\n\n--- FAIL: TestUploadSingleFile (0.00s)\npanic: Failed to delete temporary directory C:\\b\\s\\w\\ir\\x\\t\\phosphorus981709215: remove C:\\b\\s\\w\\ir\\x\\t\\phosphorus981709215\\src\\regular.txt: The process cannot access the file because it is being used by another process. [recovered]\n\tpanic: Failed to delete temporary directory C:\\b\\s\\w\\ir\\x\\t\\phosphorus981709215: remove C:\\b\\s\\w\\ir\\x\\t\\phosphorus981709215\\src\\regular.txt: The process cannot access the file because it is being used by another process.\n\ngoroutine 18 [running]:\ntesting.tRunner.func1.1(0x1704000, 0xc0000b8410)\n\tC:/b/s/w/ir/cache/infra_gclient_with_go/golang/go/src/testing/testing.go:1057 +0x310\ntesting.tRunner.func1(0xc000084480)\n\tC:/b/s/w/ir/cache/infra_gclient_with_go/golang/go/src/testing/testing.go:1060 +0x43a\npanic(0x1704000, 0xc0000b8410)\n\tC:/b/s/w/ir/cache/infra_gclient_with_go/golang/go/src/runtime/panic.go:969 +0x176\ninfra/cros/cmd/phosphorus/internal/gs.newTestFixture.func1()\n\tC:/b/s/w/ir/cache/infra_gclient_with_go/infra/go/src/infra/cros/cmd/phosphorus/internal/gs/gs_test.go:74 +0x12a\ninfra/cros/cmd/phosphorus/internal/gs.TestUploadSingleFile(0xc000084480)\n\tC:/b/s/w/ir/cache/infra_gclient_with_go/infra/go/src/infra/cros/cmd/phosphorus/internal/gs/gs_test.go:112 +0x36e\ntesting.tRunner(0xc000084480, 0x17e3d08)\n\tC:/b/s/w/ir/cache/infra_gclient_with_go/golang/go/src/testing/testing.go:1108 +0xef\ncreated by testing.(*T).Run\n\tC:/b/s/w/ir/cache/infra_gclient_with_go/golang/go/src/testing/testing.go:1159 +0x397\nFAIL\tinfra/cros/cmd/phosphorus/internal/gs\t0.047s",
+      "revId": "4257bd471751415a6cc386c28b33fe01b14179b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
