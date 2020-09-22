@@ -6,8 +6,12 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
+	"sync"
+	"time"
 
+	"github.com/dustin/go-humanize"
 	"go.chromium.org/luci/common/sync/parallel"
 
 	"go.chromium.org/luci/common/errors"
@@ -64,6 +68,8 @@ func (w *DirWriter) WriteDir(ctx context.Context, srcDir string, dstDir gcgs.Pat
 		return err
 	}
 
+	sa := statsAccumulator{}
+
 	logging.Debugf(ctx, "Writing %s and subtree to %s.", srcDir, dstDir)
 	err := parallel.WorkPool(w.maxConcurrentUploads, func(items chan<- func() error) {
 		filepath.Walk(srcDir, func(src string, info os.FileInfo, err error) error {
@@ -71,7 +77,7 @@ func (w *DirWriter) WriteDir(ctx context.Context, srcDir string, dstDir gcgs.Pat
 
 			if err == nil {
 				item = func() error {
-					return w.writeOne(ctx, srcDir, dstDir, src, info)
+					return w.writeOne(ctx, &sa, srcDir, dstDir, src, info)
 				}
 			} else {
 				// Continue walking the directory tree on errors so that we upload as
@@ -88,18 +94,23 @@ func (w *DirWriter) WriteDir(ctx context.Context, srcDir string, dstDir gcgs.Pat
 			}
 		})
 	})
+	sa.Summarize(ctx)
 	if err != nil {
 		return errors.Annotate(err, "writing dir %s to %s", srcDir, dstDir).Err()
 	}
 	return nil
 }
 
-func (w *DirWriter) writeOne(ctx context.Context, srcDir string, dstDir gcgs.Path, src string, info os.FileInfo) error {
+func (w *DirWriter) writeOne(ctx context.Context, sa *statsAccumulator, srcDir string, dstDir gcgs.Path, src string, info os.FileInfo) error {
 	if info.IsDir() {
 		return nil
 	}
+	txID := sa.RecordNew(info)
+	defer sa.RecordEnd(txID)
+
 	if skip, reason := shouldSkipUpload(info); skip {
-		logging.Debugf(ctx, "Skipped %s because: %s.", reason)
+		logging.Debugf(ctx, "Skipped %s because: %s.", src, reason)
+		sa.RecordSkip(txID)
 		return nil
 	}
 
@@ -160,4 +171,100 @@ func shouldSkipUpload(i os.FileInfo) (bool, string) {
 	default:
 		return true, "file is a non-file of unknown type"
 	}
+}
+
+type statsAccumulator struct {
+	m   sync.Mutex
+	txs []txStats
+}
+
+type txStats struct {
+	// Size of the file, in bytes.
+	Size uint64
+
+	Skipped   bool
+	Completed bool
+
+	StartTime time.Time
+	EndTime   time.Time
+}
+
+// RecordNew notifies the beginning of a new transfer.
+//
+// Argument provides information about the file being transferred.
+//
+// Returns an opaque ID to be used to record progress of the new transfer.
+// Clients should immediately defer RecordEnd() for the returned transfer id.
+func (s *statsAccumulator) RecordNew(i os.FileInfo) int {
+	s.m.Lock()
+	defer s.m.Unlock()
+
+	s.txs = append(s.txs, txStats{
+		Size:      uint64(i.Size()),
+		StartTime: time.Now(),
+	})
+	return len(s.txs) - 1
+}
+
+// RecordSkip notifies that the file corresponding to the transfer was skipped.
+func (s *statsAccumulator) RecordSkip(id int) {
+	s.m.Lock()
+	defer s.m.Unlock()
+	s.txs[id].Skipped = true
+}
+
+// RecordEnd marks the end of a particular transfer.
+//
+// RecordEnd must be called for each transfer begun with RecordNew().
+func (s *statsAccumulator) RecordEnd(id int) {
+	s.m.Lock()
+	defer s.m.Unlock()
+	s.txs[id].EndTime = time.Now()
+	s.txs[id].Completed = true
+}
+
+// Summarize summarizes statistics for file transfers so far.
+func (s *statsAccumulator) Summarize(ctx context.Context) {
+	s.m.Lock()
+	defer s.m.Unlock()
+
+	completed := 0
+	inFlight := 0
+	totalBytes := uint64(0)
+	speed := make([]float64, len(s.txs))
+
+	for i, tx := range s.txs {
+		if !tx.Completed {
+			inFlight++
+			continue
+		}
+		completed++
+		totalBytes += tx.Size
+		speed[i] = float64(tx.Size) / tx.EndTime.Sub(tx.StartTime).Seconds()
+	}
+
+	sort.Float64s(speed)
+	for i, s := range speed {
+		if s > 0 {
+			speed = speed[i:]
+			break
+		}
+	}
+	var medianRate float64
+	if len(speed) > 0 {
+		if len(speed)%2 == 0 {
+			medianRate = (speed[len(speed)/2-1] + speed[len(speed)/2]) / 2
+		} else {
+			medianRate = speed[len(speed)/2]
+		}
+	}
+
+	logging.Infof(ctx, "Total file transfers completed: %d", completed)
+	logging.Infof(ctx, "Transfers still in-flight: %d", inFlight)
+	logging.Infof(ctx, "Total size of *completed* file transfers: %s", humanize.Bytes(totalBytes))
+	logging.Infof(ctx, "Median speed of *completed* file transfers: ~ %s/second", humanize.Bytes(uint64(medianRate)))
+	if len(speed) > 0 {
+		logging.Infof(ctx, "Slowest speed of *completed* file transfers: ~ %s/second", humanize.Bytes(uint64(speed[0])))
+	}
+
 }
