@@ -22,6 +22,30 @@
       "revId": "6a63c04e9862306d16cbcd5e5d9b0bcc41925e62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcfd4373_3755f5ae",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/entities.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-22T21:07:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "190f434f_c6485470",
+      "range": {
+        "startLine": 359,
+        "startChar": 1,
+        "endLine": 377,
+        "endChar": 2
+      },
+      "revId": "6a63c04e9862306d16cbcd5e5d9b0bcc41925e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
