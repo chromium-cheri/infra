@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cb2d2e6e_937546b8",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-09-22T20:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c64abea2_d92a3db7",
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f02f5ec_c5dcc4cf",
         "filename": "go/src/infra/cros/cmd/common-tls/server.go",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "838814c1_cc6a0276",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-09-22T20:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f02f5ec_c5dcc4cf",
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10319fdf_2fe4a153",
         "filename": "go/src/infra/cros/cmd/common-tls/server.go",
         "patchSetId": 4
@@ -50,6 +86,24 @@
       "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59a88f06_c4db049e",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-09-22T20:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10319fdf_2fe4a153",
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +147,48 @@
     },
     {
       "key": {
+        "uuid": "84ab854f_5031653b",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-09-22T20:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef76b122_20659f21",
+      "range": {
+        "startLine": 178,
+        "startChar": 1,
+        "endLine": 178,
+        "endChar": 10
+      },
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed877908_0c563f7c",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-09-22T20:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86446a3f_6e5a7ab1",
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d602b65f_22bc974f",
         "filename": "go/src/infra/cros/cmd/common-tls/server.go",
         "patchSetId": 4
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "759212bf_f9894422",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-09-22T20:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d602b65f_22bc974f",
+      "range": {
+        "startLine": 179,
+        "startChar": 32,
+        "endLine": 179,
+        "endChar": 36
+      },
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e7fe477_d3f403ec",
         "filename": "go/src/infra/cros/cmd/common-tls/wrapper.go",
         "patchSetId": 4
@@ -130,6 +250,24 @@
       "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cfc1b62_3efa0a79",
+        "filename": "go/src/infra/cros/cmd/common-tls/wrapper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-09-22T20:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e7fe477_d3f403ec",
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "30749444_6ca5d678",
+        "filename": "go/src/infra/cros/cmd/common-tls/wrapper/dut_command_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-09-22T20:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a40d4ba8_302a653c",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a29e2fb_b0a6db6c",
         "filename": "go/src/infra/cros/cmd/common-tls/wrapper/dut_command_runner.py",
         "patchSetId": 4
@@ -171,6 +333,24 @@
       "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e05506a6_ff130945",
+        "filename": "go/src/infra/cros/cmd/common-tls/wrapper/dut_command_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-09-22T20:00:59Z",
+      "side": 1,
+      "message": "You cannot reset signal of [\u0027SIGKILL\u0027, \u0027SIGSTOP\u0027], and I don\u0027t want to try and except. The hardcoded list is the result.",
+      "parentUuid": "0a29e2fb_b0a6db6c",
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -191,6 +371,24 @@
     },
     {
       "key": {
+        "uuid": "93c8705b_3d243047",
+        "filename": "go/src/infra/cros/cmd/common-tls/wrapper/dut_command_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-09-22T20:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1c3278a_36615e90",
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c0b2558_0975a056",
         "filename": "go/src/infra/cros/cmd/common-tls/wrapper/dut_command_runner.py",
         "patchSetId": 4
@@ -205,6 +403,24 @@
       "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86439a17_e2058e85",
+        "filename": "go/src/infra/cros/cmd/common-tls/wrapper/dut_command_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-09-22T20:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c0b2558_0975a056",
+      "revId": "b70296f1c4dceca0b3bfe5a37f94a70062f77f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
