@@ -33,6 +33,24 @@
       "revId": "3d519b5f486fd0b1067bbe12b39bd5ada5fca30c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13be2fdb_16568ee3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-09-22T00:53:50Z",
+      "side": 1,
+      "message": "Right, I\u0027m aware that Grimoire serves generated files and that it uses an out/ prefix to do so. But I was under the impression it served those files from Kythe, not from the generated files repos. And hence we don\u0027t need to commit to those repos anymore.\n\nAlthough, this CL is incorrect regardless, as these builders also generate the Kythe index packs. Don\u0027t know how I managed to forget that. But if the above is true I can still clean up the recipe not to commit to the generated files repos.",
+      "parentUuid": "50514907_d7c1389c",
+      "revId": "3d519b5f486fd0b1067bbe12b39bd5ada5fca30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
