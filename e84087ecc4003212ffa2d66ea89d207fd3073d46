@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f578fd82_26613bd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-22T18:46:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7bb7a54f_012ede14",
+      "revId": "e84087ecc4003212ffa2d66ea89d207fd3073d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d997a9f7_3f69030e",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/entities.go",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "ff52b19a_2f91d1e9",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/entities.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-22T18:46:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d997a9f7_3f69030e",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 61
+      },
+      "revId": "e84087ecc4003212ffa2d66ea89d207fd3073d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fc41dbb_28e3cfbf",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/entities.go",
         "patchSetId": 2
@@ -62,6 +104,30 @@
       "revId": "e84087ecc4003212ffa2d66ea89d207fd3073d46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9fe82d2_182164b0",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/entities.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-22T18:46:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fc41dbb_28e3cfbf",
+      "range": {
+        "startLine": 330,
+        "startChar": 5,
+        "endLine": 330,
+        "endChar": 30
+      },
+      "revId": "e84087ecc4003212ffa2d66ea89d207fd3073d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
