@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fd69ce2_8145415d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/app.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-22T21:17:32Z",
+      "side": 1,
+      "message": "I like the idea of having an app struct here.",
+      "revId": "86442da29956d557f5f5eaababac82dbcc8d9db4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "843cf27d_6bcddebb",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/scheduler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-22T21:17:32Z",
+      "side": 1,
+      "message": "Oh, I\u0027m wondering whether we should have a http error response here or not? Is it possible that `CreateTask` fails for only one ref and succeed for other refs?",
+      "revId": "86442da29956d557f5f5eaababac82dbcc8d9db4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
