@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed03087b_cff8009b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2020-09-22T18:54:40Z",
+      "side": 1,
+      "message": "Further iteration on the unit testing approach for mocking/faking cloudtasks (and potentially other grpc services).\n\nImprovements over the previous CL \u003chttps://chromium-review.googlesource.com/c/infra/infra/+/2417294\u003e:\n- No longer needs a separately maintained interface type to represent the dependency; just declare it as a `*cloudtasks.Client`.\n- Adds a reusable fake server type that is assignable to cloudtasks.Client\n- Requires fewer package imports for the code under test\n",
+      "revId": "94e9ba1b294d1a4e689e0e1fc00a9eac4e0dfbb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
