@@ -34,6 +34,41 @@
       "revId": "ce4a78aa2679c049a8161e1059e1d62efa8f2f02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e9ea70cf_173f7880",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-22T20:29:40Z",
+      "side": 1,
+      "message": "Cloud Tasks enqueue isn\u0027t guaranteed to always work. As evident by https://pantheon.corp.google.com/logs/viewer?project\u003dmonorail-dev\u0026organizationId\u003d433637338589\u0026minLogLevel\u003d500\u0026expandAll\u003dfalse\u0026timestamp\u003d2020-09-22T20%3A13%3A56.441183000Z\u0026customFacets\u0026limitCustomFacetWidth\u003dtrue\u0026interval\u003dPT1H\u0026resource\u003dgae_app\u0026logName\u003dprojects%2Fmonorail-dev%2Flogs%2Fappengine.googleapis.com%252Frequest_log\u0026scrollTimestamp\u003d2020-09-22T17%3A57%3A18.836066000Z\u0026filters\u003dtext%3A%22banSpammer.do%22\u0026dateRangeUnbound\u003dboth\u0026advancedFilter\u003dresource.type%3D%22gae_app%22%0Aresource.labels.module_id%3D%22default%22%0Aresource.labels.version_id%3D%2235278-d0078a4-kweng-monorail-8322-ban-2%22%0Aresource.labels.zone%3D%22us16%22%0Aresource.labels.project_id%3D%22monorail-dev%22%0Atimestamp%3D%222020-09-22T17%3A57%3A18.836066000Z%22%0AinsertId%3D%225f6a3aff00023aa1d6750993%22\n\nSee \n1. https://stackoverflow.com/questions/60555770/google-cloud-tasks-create-task-request-is-throwing-serviceunavailable-503\n2. https://stackoverflow.com/questions/49495143/error-code-503-in-gcp-pubsub-v1-subscriber-streamingpull\n3. https://viceroy.corp.google.com/slo?service\u003dcloud_tasks#/dailyByObjective/cloud_tasks/1600732800000\n4. https://g3doc.corp.google.com/cloud/tasks/frontend/g3doc/slo_repo.md?cl\u003dhead\n\nLook into putting at least one retry into framework/cloud_tasks_helpers",
+      "revId": "ce4a78aa2679c049a8161e1059e1d62efa8f2f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c04e781d_336f4c16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-22T20:29:40Z",
+      "side": 1,
+      "message": "That screenshot is for cloud tasks logs, which is disabled by default per queue.\nBut it does show up in the application log:\nhttps://pantheon.corp.google.com/logs/viewer?project\u003dmonorail-dev\u0026organizationId\u003d433637338589\u0026minLogLevel\u003d0\u0026expandAll\u003dfalse\u0026timestamp\u003d2020-09-22T17%3A16%3A19.696000000Z\u0026customFacets\u0026limitCustomFacetWidth\u003dtrue\u0026interval\u003dPT1H\u0026resource\u003dgae_app\u0026logName\u003dprojects%2Fmonorail-dev%2Flogs%2Fappengine.googleapis.com%252Frequest_log\u0026scrollTimestamp\u003d2020-09-22T17%3A15%3A43.468184000Z\u0026filters\u003dtext%3A%22%2F_task%2FbanSpammer%22\u0026dateRangeUnbound\u003dboth\u0026advancedFilter\u003dresource.type%3D%22gae_app%22%0Aresource.labels.module_id%3D%22latency-insensitive%22%0Aresource.labels.zone%3D%22us16%22%0Aresource.labels.project_id%3D%22monorail-dev%22%0Aresource.labels.version_id%3D%22monorail-dev-latency-insensitive-v076%22%0Atimestamp%3D%222020-09-22T17%3A15%3A43.468184000Z%22%0AinsertId%3D%225f6a313f000ad6468426fdbf%22\n\nI\u0027ve also enabled the default queue\u0027s log:\nhttps://pantheon.corp.google.com/cloudtasks/queue/us-central1/default/logs?src\u003dac\u0026project\u003dmonorail-dev",
+      "parentUuid": "f125a1f8_a12955e3",
+      "revId": "ce4a78aa2679c049a8161e1059e1d62efa8f2f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
