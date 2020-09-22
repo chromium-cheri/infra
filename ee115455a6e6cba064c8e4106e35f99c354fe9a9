@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4eda9748_caf4c627",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-09-22T21:40:18Z",
+      "side": 1,
+      "message": "Hi Michael\n\nThis CL creates a nesting step for steps that fetch the chromium version for each commit released in beta.\n\nPTAL\nRegards\nRakib Hasan",
+      "revId": "ee115455a6e6cba064c8e4106e35f99c354fe9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
