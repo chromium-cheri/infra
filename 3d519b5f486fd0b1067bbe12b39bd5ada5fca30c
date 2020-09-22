@@ -69,6 +69,24 @@
       "revId": "3d519b5f486fd0b1067bbe12b39bd5ada5fca30c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5838ad17_07bc37be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-09-22T03:22:36Z",
+      "side": 1,
+      "message": "Yep, that\u0027s the same one. I guess the Kythe generated files thing never happened then. Thanks for the info.",
+      "parentUuid": "09302e15_2417aae4",
+      "revId": "3d519b5f486fd0b1067bbe12b39bd5ada5fca30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
