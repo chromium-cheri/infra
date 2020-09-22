@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd496718_d8462930",
+        "filename": "go/src/infra/appengine/cr-rev/backend/service-backend.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1367760
+      },
+      "writtenOn": "2020-09-22T23:29:37Z",
+      "side": 1,
+      "message": "I\u0027m curious why you need 1 instance at all times, are we timing out on startup?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 18
+      },
+      "revId": "b7c7a0ce2140001b49f16716368c24365f47e267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb64cbce_433321d7",
+        "filename": "go/src/infra/appengine/cr-rev/backend/service-backend.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1367760
+      },
+      "writtenOn": "2020-09-22T23:29:37Z",
+      "side": 1,
+      "message": "why have max instances?",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "b7c7a0ce2140001b49f16716368c24365f47e267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
