@@ -81,6 +81,30 @@
       "revId": "9b69d2fa1d0251fed9f076e732cdd81e28f79ab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "997e0d88_a9727702",
+        "filename": "appengine/monorail/features/dateaction.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-09-23T22:25:05Z",
+      "side": 1,
+      "message": "I think it might be okay to remove the log, but do not feel strongly about it.\n\nFeel free to push back as it\u0027s out of scope of this CL to remove existing logs.",
+      "parentUuid": "ce978ab4_e2a10fa2",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 61
+      },
+      "revId": "9b69d2fa1d0251fed9f076e732cdd81e28f79ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
