@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78795c31_b4ac8ee9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-09-23T23:34:27Z",
+      "side": 1,
+      "message": "Adding Servicer level DeleteComponentDef:\n  - projects_servicer.py\n  - projects_servicer_test.py\n\nAdjusting rnc.IngestComponentDefNames to return project ids (needed by DeleteComponentDef):\n  - resource_name_converters.py\n  - resource_name_converters_test.py\n  - converters.py\n\nprojects.proto:\n  - documenting the possible errors of DeleteComponentDef\nWill generate protos after LGTM\n",
+      "revId": "dc880295aaf84f904ece75c75a571170f18c3d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
