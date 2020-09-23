@@ -40,6 +40,7 @@ class CIPDSpec(object):
     self._symver = str(symver)
     # (pkg, symver) -> instance_id
     self._version_cache = version_cache
+    self._tags = {}
     assert self._pkg != 'None'
     assert self._symver, 'what: %r %r' % (pkg, symver)
     assert 'None' not in self._symver
@@ -84,7 +85,26 @@ class CIPDSpec(object):
       self._api.step.active_result.presentation.step_text = (
         'found %r' % desc.pin.instance_id)
       self._version_cache[self._cache_key] = desc.pin.instance_id
+      tags = {}
+      for tag in desc.tags:
+        tag_instance = tag.tag
+        # 'version:1.5.0-rc1' will be mapped as {'version': '1.5.0-rc1'}
+        tags[tag_instance.split(':', 1)[0]] = tag_instance.split(':', 1)[1]
+      self._tags = tags
     return self._version_cache[self._cache_key]
+
+  def resolve_tags(self):
+    """Returns a map of all associated tags for this CIPDSpec.
+
+    This will check the local cache to resolve all tags for this
+    CIPDSpec.
+
+    Returns a map of associated tags, as reported by CIPD.
+
+    Raises StepFailure if the CIPD server doesn't have this version.
+    """
+    self.resolve()
+    return self._tags
 
   def deploy(self, root):
     """Deploys the CIPD package to disk (at the given root).
@@ -150,7 +170,7 @@ class CIPDSpec(object):
 
     return ret
 
-  def build(self, root, install_mode, version_file):
+  def build(self, root, install_mode, version_file, exclusions=None):
     """Builds the CIPD package from local files.
 
     This will populate the local CIPD package cache, and will allow uploading
@@ -169,9 +189,12 @@ class CIPDSpec(object):
         a version JSON file when it deploys this package. This version file can
         be used by the application to inspect/display its own CIPD instance ID
         and package name.
+      * exclusions (list[str]) - A list of regexps to exclude when scanning the
+        given directory. These will be tested against the forward-slash path
+        to the file relative to `dir_path`.
     """
     pkg_def = self._api.cipd.PackageDefinition(self._pkg, root, install_mode)
-    pkg_def.add_dir(root)
+    pkg_def.add_dir(root, exclusions)
     if version_file:
       pkg_def.add_version_file(str(version_file))
 
