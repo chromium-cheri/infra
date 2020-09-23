@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23dfdad4_96b532d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-09-23T20:33:07Z",
+      "side": 1,
+      "message": "Add ProjectServicer.CreateComponentDef\n- projects_servicer.py\n- projects_servicer_test.py\n\nAdd ConvertComponentDef\n- converters.py\n- converters_test.py\n\nProperly implement fake\u0027s LookupLabelIDs in order to make testCreateComponentDef work:\n- fake.py\n- ast2ast_test.py where LookUpLabelIDs, so some code added to keep tests passing\n",
+      "revId": "faf3161f887005178aefb8a492d1bebb4179a55a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
