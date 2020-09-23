@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3ada834_23a7231b",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/bigquery/setup_bigquery.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-23T20:14:29Z",
+      "side": 1,
+      "message": "DeviceManualRepairRecordRow",
+      "range": {
+        "startLine": 174,
+        "startChar": 19,
+        "endLine": 174,
+        "endChar": 43
+      },
+      "revId": "894641f7f820f68d7680862f921bf4e610607848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ba2b309_a59f5acf",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/bigquery/setup_bigquery.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-23T20:14:29Z",
+      "side": 1,
+      "message": "manual_repair_records",
+      "range": {
+        "startLine": 175,
+        "startChar": 32,
+        "endLine": 175,
+        "endChar": 60
+      },
+      "revId": "894641f7f820f68d7680862f921bf4e610607848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e7b771f_6435ab21",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/bigquery/setup_bigquery.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-23T20:14:29Z",
+      "side": 1,
+      "message": "manual_repair_records",
+      "range": {
+        "startLine": 180,
+        "startChar": 35,
+        "endLine": 180,
+        "endChar": 63
+      },
+      "revId": "894641f7f820f68d7680862f921bf4e610607848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
