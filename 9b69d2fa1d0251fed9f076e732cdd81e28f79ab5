@@ -16,6 +16,47 @@
       "revId": "9b69d2fa1d0251fed9f076e732cdd81e28f79ab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89c389a2_318441d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-09-23T22:15:48Z",
+      "side": 1,
+      "message": "Successfully completed this. Chatted with kweng that when viewing a created field, that it says `date_type` even though the selector only shows `date. Also in step 6b, we got a 200, not a 302, but this is okay.",
+      "parentUuid": "9d08f479_c79aea60",
+      "revId": "9b69d2fa1d0251fed9f076e732cdd81e28f79ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad23706f_0e9deed7",
+        "filename": "appengine/monorail/features/dateaction.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-09-23T22:15:48Z",
+      "side": 1,
+      "message": "Does this log get used anywhere?",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 61
+      },
+      "revId": "9b69d2fa1d0251fed9f076e732cdd81e28f79ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
