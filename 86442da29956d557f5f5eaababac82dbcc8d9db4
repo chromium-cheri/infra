@@ -33,6 +33,24 @@
       "revId": "86442da29956d557f5f5eaababac82dbcc8d9db4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c78f17bd_7dfc3965",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/scheduler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2020-09-23T00:56:45Z",
+      "side": 1,
+      "message": "I wonder that too :) I think it depends on the expected behavior of the audit app, which I\u0027m not very familiar with.  \n\nIf this returns a 500, I would expect cron to retry the request according to some specified retry policy. If the CreateTask call fails for some but not all refs, would you want cron to retry this operation?  Would a retry cause duplicate tasks for refs that succeeded in the original request?",
+      "parentUuid": "843cf27d_6bcddebb",
+      "revId": "86442da29956d557f5f5eaababac82dbcc8d9db4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
