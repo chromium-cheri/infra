@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "594b648b_c1f4d1db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-23T20:15:15Z",
+      "side": 1,
+      "message": "you can run setup_bigquery.sh cros-lab-inventory-dev to test it. Be sure to test it in dev.",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "894641f7f820f68d7680862f921bf4e610607848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3ada834_23a7231b",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/bigquery/setup_bigquery.sh",
         "patchSetId": 2
