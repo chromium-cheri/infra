@@ -1,0 +1,328 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2da8b74_d259eff2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-23T23:42:38Z",
+      "side": 1,
+      "message": "What wrapper?\n\n\"Add SSH wrapper implementation\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 32
+      },
+      "revId": "ca26d5393f12bce1b181356804e20ff424530927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5202dab5_c637731c",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-23T23:42:38Z",
+      "side": 1,
+      "message": "Use google.golang.org/protobuf/encoding/protojson?\n\ngithub.com/golang/protobuf/jsonpb is deprecated",
+      "revId": "ca26d5393f12bce1b181356804e20ff424530927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55b52814_f73afeba",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-23T23:42:38Z",
+      "side": 1,
+      "message": "Suggest removing empty line",
+      "revId": "ca26d5393f12bce1b181356804e20ff424530927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26605b2e_e025c4a2",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-23T23:42:38Z",
+      "side": 1,
+      "message": "Suggest removing empty line",
+      "revId": "ca26d5393f12bce1b181356804e20ff424530927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b964248_7364f14b",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-23T23:42:38Z",
+      "side": 1,
+      "message": "Suggest removing empty line",
+      "revId": "ca26d5393f12bce1b181356804e20ff424530927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "535747a5_cab8c846",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-23T23:42:38Z",
+      "side": 1,
+      "message": "You\u0027re going to have to rebase this CL on top of https://chromium-review.googlesource.com/c/infra/infra/+/2412100",
+      "revId": "ca26d5393f12bce1b181356804e20ff424530927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc8662dd_08a07933",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-23T23:42:38Z",
+      "side": 1,
+      "message": "Don\u0027t add empty line here, the error handling is important.  In general be conservative adding empty lines for separation.\n\nThe deferred close should happen after checking for errors",
+      "revId": "ca26d5393f12bce1b181356804e20ff424530927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98169e4f_cd453a22",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-23T23:42:38Z",
+      "side": 1,
+      "message": "This empty line is weird, it would make sense moved to above the const wrapperDest since wrapperDest is used in by copyWrapper, not the NewClient, yet you grouped it together with the NewClient error handling.",
+      "revId": "ca26d5393f12bce1b181356804e20ff424530927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "698098b2_54f3078f",
+        "filename": "go/src/infra/cros/cmd/common-tls/ssh.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-23T23:42:38Z",
+      "side": 1,
+      "message": "needs \"if err !\u003d nil\" to annotate the error",
+      "revId": "ca26d5393f12bce1b181356804e20ff424530927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5355514e_38b88b19",
+        "filename": "go/src/infra/cros/cmd/common-tls/wrapper.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-23T23:42:38Z",
+      "side": 1,
+      "message": "You need to add this line to a regular file, like ssh.go.\n\nThis file is generated so it\u0027ll get wiped.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 47
+      },
+      "revId": "ca26d5393f12bce1b181356804e20ff424530927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b782ff9a_f53f9206",
+        "filename": "go/src/infra/cros/cmd/common-tls/wrapper/dut_command_runner.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-23T23:42:38Z",
+      "side": 1,
+      "message": "Empty line after",
+      "revId": "ca26d5393f12bce1b181356804e20ff424530927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b54cf3d_2fffb6a6",
+        "filename": "go/src/infra/cros/cmd/common-tls/wrapper/dut_command_runner.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-23T23:42:38Z",
+      "side": 1,
+      "message": "Don\u0027t need a constant for this, stdin \u003d\u003d 0 is standard",
+      "revId": "ca26d5393f12bce1b181356804e20ff424530927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04a3c577_cd486c5a",
+        "filename": "go/src/infra/cros/cmd/common-tls/wrapper/dut_command_runner.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-23T23:42:38Z",
+      "side": 1,
+      "message": "Should have a docstring which also explains the expected format for request (e.g. json encoding of which proto)",
+      "revId": "ca26d5393f12bce1b181356804e20ff424530927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6a2f10f_e9a2c477",
+        "filename": "go/src/infra/cros/cmd/common-tls/wrapper/dut_command_runner.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-23T23:42:38Z",
+      "side": 1,
+      "message": "You should consistently use either valid_signals() or SIGNAL_LIST.\n\nvalid_signals() is only supported in 3.8 which DUTs probably don\u0027t have.",
+      "range": {
+        "startLine": 40,
+        "startChar": 48,
+        "endLine": 40,
+        "endChar": 69
+      },
+      "revId": "ca26d5393f12bce1b181356804e20ff424530927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e7a22d3_18784fe9",
+        "filename": "go/src/infra/cros/cmd/common-tls/wrapper/dut_command_runner.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-23T23:42:38Z",
+      "side": 1,
+      "message": "You always need to handle this case even if stdin is empty (treat as empty bytes)",
+      "revId": "ca26d5393f12bce1b181356804e20ff424530927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6eaa2ef_97902fd8",
+        "filename": "go/src/infra/cros/cmd/common-tls/wrapper/dut_command_runner.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-23T23:42:38Z",
+      "side": 1,
+      "message": "Use tempfile instead of implementing a custom thing",
+      "revId": "ca26d5393f12bce1b181356804e20ff424530927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23680c28_77d2c222",
+        "filename": "go/src/infra/cros/cmd/common-tls/wrapper/dut_command_runner.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-23T23:42:38Z",
+      "side": 1,
+      "message": "You need to support redirecting stderr to stdout also",
+      "revId": "ca26d5393f12bce1b181356804e20ff424530927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c82b60b0_633f22f6",
+        "filename": "go/src/infra/cros/cmd/common-tls/wrapper/dut_command_runner.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-09-23T23:42:38Z",
+      "side": 1,
+      "message": "run_command(json.load(os.stdin)) should work",
+      "revId": "ca26d5393f12bce1b181356804e20ff424530927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
