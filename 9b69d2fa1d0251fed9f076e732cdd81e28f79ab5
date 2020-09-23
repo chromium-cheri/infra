@@ -57,6 +57,30 @@
       "revId": "9b69d2fa1d0251fed9f076e732cdd81e28f79ab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce978ab4_e2a10fa2",
+        "filename": "appengine/monorail/features/dateaction.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-23T22:22:28Z",
+      "side": 1,
+      "message": "This was previously on line 71. Are you suggesting we remove this log?",
+      "parentUuid": "ad23706f_0e9deed7",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 61
+      },
+      "revId": "9b69d2fa1d0251fed9f076e732cdd81e28f79ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
