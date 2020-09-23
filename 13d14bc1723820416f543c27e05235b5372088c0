@@ -63,6 +63,30 @@
       "revId": "13d14bc1723820416f543c27e05235b5372088c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cb956a8_d8793a1c",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-09-23T05:44:04Z",
+      "side": 1,
+      "message": "Uploaded a fresh set based on our discussion. PTAL.",
+      "parentUuid": "c683707f_07300213",
+      "range": {
+        "startLine": 82,
+        "startChar": 35,
+        "endLine": 82,
+        "endChar": 49
+      },
+      "revId": "13d14bc1723820416f543c27e05235b5372088c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -154,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "733133b3_a68a2b5f",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-09-23T05:44:04Z",
+      "side": 1,
+      "message": "Uploaded a fresh set based on our discussion. PTAL.",
+      "parentUuid": "e0475a2a_4af13307",
+      "range": {
+        "startLine": 43,
+        "startChar": 26,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50764641_617fee1a",
         "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
         "patchSetId": 5
@@ -222,6 +246,30 @@
       "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e575333_ba5801e4",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-09-23T05:44:04Z",
+      "side": 1,
+      "message": "Uploaded a fresh set based on our discussion. PTAL.",
+      "parentUuid": "57d8f65f_22a1381e",
+      "range": {
+        "startLine": 94,
+        "startChar": 11,
+        "endLine": 94,
+        "endChar": 16
+      },
+      "revId": "d5bd98316d8b3b00a910f6bcc4bdcbb7acc9567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
