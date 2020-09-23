@@ -22,6 +22,30 @@
       "revId": "1aaa5c40685bdf8866af5df3ef02c4c500c0adac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32f30ad1_a01deabb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-09-23T17:13:57Z",
+      "side": 1,
+      "message": "Did not think of this scenario. I need to check with browser team on this.",
+      "parentUuid": "540b7275_6e79fc89",
+      "range": {
+        "startLine": 632,
+        "startChar": 39,
+        "endLine": 632,
+        "endChar": 53
+      },
+      "revId": "1aaa5c40685bdf8866af5df3ef02c4c500c0adac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
