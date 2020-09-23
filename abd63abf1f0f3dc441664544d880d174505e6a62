@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d32c4e7_7cb90859",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-23T02:15:05Z",
+      "side": 1,
+      "message": "Demo: https://35321-0e127d7-kweng-monorail-8326-delete-user-dot-monorail-dev.appspot.com\n\n1. Visit https://35321-0e127d7-kweng-monorail-8326-delete-user-dot-monorail-dev.appspot.com and sign in as pantheon project admin\n2. Visit https://35321-0e127d7-kweng-monorail-8326-delete-user-dot-monorail-dev.appspot.com/_cron/wipeoutSync\n3. Check monorail-dev logs for all modules, filter by text search for \"/_task/sendWipeoutUserListsTask.do\"\n4. Expect to see \"/_cron/wipeoutSync\" and \"/_task/sendWipeoutUserListsTask.do\", should match daily runs at 9AM\n5. Expect to see task enqueue and dispatch in wipeoutdeleteusers and wipeoutsendusers queue: https://pantheon.corp.google.com/cloudtasks/queue/us-central1/wipeoutdeleteusers/logs?organizationId\u003d433637338589\u0026src\u003dac\u0026project\u003dmonorail-dev and https://pantheon.corp.google.com/cloudtasks/queue/us-central1/wipeoutsendusers/logs?organizationId\u003d433637338589\u0026src\u003dac\u0026project\u003dmonorail-dev\n\nThis demo is a bit tricky because the /_cron endpoint we hit is the demo version, but the tasks are dispatched to the default latency-insensitive version.\n\n",
+      "revId": "abd63abf1f0f3dc441664544d880d174505e6a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
