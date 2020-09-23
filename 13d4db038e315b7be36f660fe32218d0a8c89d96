@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb271506_4094e35c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-09-23T23:50:09Z",
+      "side": 1,
+      "message": "Hi Michael\n\nThis CL modifies the recipe so that it does not download telemetry dependencies.\n\nPTAL\nRegards\nRakib Hasan",
+      "revId": "13d4db038e315b7be36f660fe32218d0a8c89d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
