@@ -57,6 +57,30 @@
       "revId": "abd63abf1f0f3dc441664544d880d174505e6a62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54d58d66_1afb8f81",
+        "filename": "appengine/monorail/framework/test/deleteusers_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-23T17:30:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3309f2e_295eca77",
+      "range": {
+        "startLine": 173,
+        "startChar": 68,
+        "endLine": 174,
+        "endChar": 38
+      },
+      "revId": "abd63abf1f0f3dc441664544d880d174505e6a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
