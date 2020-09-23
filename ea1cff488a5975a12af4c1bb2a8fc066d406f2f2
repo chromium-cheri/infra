@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4f3ef44_21b5c2a3",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-23T07:22:17Z",
+      "side": 1,
+      "message": "nit\n\n  self._remote_tags.update(t.tag.split(\u0027:\u0027, 1) for t in desc.tags)",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 11
+      },
+      "revId": "ea1cff488a5975a12af4c1bb2a8fc066d406f2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "163f1a9e_dfc1e969",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-23T07:22:17Z",
+      "side": 1,
+      "message": "did yapf do this? this looks weird. probably\n\n  iid, tags \u003d self._remote_describe()\n  self._cache_key[key] \u003d iid\n  self._remote_tags \u003d tags\n\nwould be clearer though an extra line",
+      "range": {
+        "startLine": 98,
+        "startChar": 11,
+        "endLine": 98,
+        "endChar": 25
+      },
+      "revId": "ea1cff488a5975a12af4c1bb2a8fc066d406f2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d5ebc9b_6d9fa818",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-23T07:22:17Z",
+      "side": 1,
+      "message": "AssertionError may be better than Exception",
+      "range": {
+        "startLine": 116,
+        "startChar": 14,
+        "endLine": 116,
+        "endChar": 23
+      },
+      "revId": "ea1cff488a5975a12af4c1bb2a8fc066d406f2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "720a37a1_6cff7c44",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-23T07:22:17Z",
+      "side": 1,
+      "message": "probably should add tags to _remote_tags after this?",
+      "range": {
+        "startLine": 245,
+        "startChar": 55,
+        "endLine": 245,
+        "endChar": 56
+      },
+      "revId": "ea1cff488a5975a12af4c1bb2a8fc066d406f2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1298ba9f_1c359119",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-09-23T07:22:17Z",
+      "side": 1,
+      "message": "does this fit on a line now?",
+      "range": {
+        "startLine": 246,
+        "startChar": 16,
+        "endLine": 246,
+        "endChar": 31
+      },
+      "revId": "ea1cff488a5975a12af4c1bb2a8fc066d406f2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
