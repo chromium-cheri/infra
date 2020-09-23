@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "47a9ef6e_aa0aa0ea",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-09-23T00:11:20Z",
+      "side": 1,
+      "message": "Can you move it out? We should keep a clear line between them to make things easy to reason, when someone decouples Flake from Findit in the future, they can easily waste hours debugging why coverage is broken given that there shouldn\u0027t be any dependency.\n\nI just want to clarify this is running on prod, we should have a high bar on code quality, if it\u0027s true experimental, you should hack something on staging instead.",
+      "parentUuid": "1db4d894_2b998037",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 42
+      },
+      "revId": "aafbda2371d35a82294f92a5efd7ed6e5584954b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "014587ae_626ac6fd",
         "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
         "patchSetId": 3
@@ -93,6 +117,30 @@
       "revId": "aafbda2371d35a82294f92a5efd7ed6e5584954b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "382d8f7f_61e033c0",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-09-23T00:11:20Z",
+      "side": 1,
+      "message": "Got it, that makes sense, I was more concerned about the simplify of our system: to have as few ways to access components mapping as possible.",
+      "parentUuid": "1a6c5b24_99661820",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 71
+      },
+      "revId": "aafbda2371d35a82294f92a5efd7ed6e5584954b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
