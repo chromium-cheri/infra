@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d08f479_c79aea60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-23T21:44:35Z",
+      "side": 1,
+      "message": "Much trickier demo due to data constraints:\n\n1. Visit https://35341-c5ac7dd-kweng-monorail-8324-dateaction-dot-monorail-dev.appspot.com and sign in as pantheon project admin\n2. Set a bug\u0027s date-type field value to today, where the field\u0027s action is not none.\n2a. Example field: https://monorail-dev.appspot.com/p/monorail/fields/detail?field\u003dDeadline\n2b. Example bug: crbug/monorail/1597#c9\n3. Visit https://35341-c5ac7dd-kweng-monorail-8324-dateaction-dot-monorail-dev.appspot.com/_cron/dateAction\n4. Expect to get \n)]}\u0027\nnull\nin return\n5. Look at log: https://pantheon.corp.google.com/logs/viewer?expandAll\u003dfalse\u0026project\u003dmonorail-dev\u0026src\u003dac\u0026minLogLevel\u003d0\u0026customFacets\u003d\u0026limitCustomFacetWidth\u003dtrue\u0026advancedFilter\u003d%22%2FdateAction%22\u0026interval\u003dJUMP_TO_TIME\n5a. filter for text \"/dateAction\" (link should include that)\n6a. Expect to see 200 for /_cron/dateAction\n6b. Expect to see 302 for /_task/issueDateAction.do (expect 1, unless someone else is also testing)\n6b Ensures that the task was enqueued and dispatched",
+      "revId": "9b69d2fa1d0251fed9f076e732cdd81e28f79ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
