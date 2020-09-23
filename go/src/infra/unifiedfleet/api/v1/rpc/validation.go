@@ -895,6 +895,9 @@ func (r *CreateVlanRequest) Validate() error {
 	if r.Vlan.GetVlanAddress() == "" {
 		return status.Errorf(codes.InvalidArgument, "Empty cidr block for vlan")
 	}
+	if len(r.Vlan.GetZones()) == 0 {
+		return status.Errorf(codes.InvalidArgument, "Empty zones for vlan")
+	}
 	return nil
 }
 

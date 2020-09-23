@@ -343,6 +343,19 @@ func mergeIPs(olds, news []string) []string {
 	return olds
 }
 
+func mergeZones(oldz, newz []ufspb.Zone) []ufspb.Zone {
+	// Clean up all tags if new input zones are empty
+	if len(newz) == 0 {
+		return nil
+	}
+	for _, z := range newz {
+		if z != ufspb.Zone_ZONE_UNSPECIFIED {
+			oldz = append(oldz, z)
+		}
+	}
+	return oldz
+}
+
 func validateMacAddress(ctx context.Context, assetName, macAddr string) error {
 	if macAddr == "" {
 		return nil
@@ -478,8 +491,10 @@ func resetOSFilter(filterMap map[string][]interface{}) map[string][]interface{} 
 
 func resetZoneFilter(filterMap map[string][]interface{}) map[string][]interface{} {
 	if v, ok := filterMap["zone"]; ok {
-		s := util.ToUFSZone(fmt.Sprintf("%s", v[0]))
-		filterMap["zone"] = []interface{}{s.String()}
+		for i, vz := range v {
+			v[i] = util.ToUFSZone(fmt.Sprintf("%s", vz)).String()
+		}
+		filterMap["zone"] = v
 	}
 	return filterMap
 }
