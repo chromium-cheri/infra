@@ -16,6 +16,29 @@
       "revId": "dc880295aaf84f904ece75c75a571170f18c3d0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb66481f_e1bf39d1",
+        "filename": "appengine/monorail/api/v3/projects_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-09-24T16:53:20Z",
+      "side": 1,
+      "message": "Are we guaranteed to only ever care about the first tuple from the ingested names?",
+      "range": {
+        "startLine": 89,
+        "startChar": 47,
+        "endLine": 89,
+        "endChar": 50
+      },
+      "revId": "dc880295aaf84f904ece75c75a571170f18c3d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
