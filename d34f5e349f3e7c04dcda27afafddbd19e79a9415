@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a460aaa5_1f44638b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-24T17:31:37Z",
+      "side": 1,
+      "message": "Demo:\n\n1. Visit https://35371-11a7245-kweng-monorail-8325-spammodel-dot-monorail-dev.appspot.com\n2. Sign in as pantheon admin\n3. Visit https://35371-11a7245-kweng-monorail-8325-spammodel-dot-monorail-dev.appspot.com/_cron/spamDataExport\n4. Expect to see 200 empty response\n5. Check monorail-dev logs for all modules, filtering for \"spamDataExport\"\n6. Expect to see enqueues (/_cron/spamDataExport) and dispatchs (/_task/spamDataExport.do)\n6a. Cron triggers at 2AM PDT daily\n6b. Expect to see enqueue and dispatch from step 3, both to be 200",
+      "revId": "d34f5e349f3e7c04dcda27afafddbd19e79a9415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
