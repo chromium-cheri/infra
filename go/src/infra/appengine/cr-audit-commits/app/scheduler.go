@@ -77,7 +77,7 @@ func (s *scheduler) Schedule(rc *router.Context) {
 
 			// Build the Task payload.
 			req := &taskspb.CreateTaskRequest{
-				Parent: "projects/" + os.Getenv("GOOGLE_CLOUD_PROJECT") + "/locations/us-central1/queues/default",
+				Parent: "projects/" + os.Getenv("GOOGLE_CLOUD_PROJECT") + "/locations/" + os.Getenv("LOCATION_ID") + "/queues/default",
 				Task: &taskspb.Task{
 					MessageType: &taskspb.Task_AppEngineHttpRequest{
 						AppEngineHttpRequest: &taskspb.AppEngineHttpRequest{
