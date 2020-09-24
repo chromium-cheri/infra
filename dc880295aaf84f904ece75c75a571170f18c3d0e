@@ -39,6 +39,30 @@
       "revId": "dc880295aaf84f904ece75c75a571170f18c3d0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89aa559c_5c438a42",
+        "filename": "appengine/monorail/api/v3/projects_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-09-24T17:15:36Z",
+      "side": 1,
+      "message": "yes because IngestComponentDefNames will either return all of the matching (project_id, component_id) tuples for the given list of resource names (in the same order) or it will raise an exception.\n\nso we can assume, on a successful call the length of the returned list will be equal to the length of the given list. on an unsuccessful call, an exception is raised within IngestComponentDefNames.",
+      "parentUuid": "cb66481f_e1bf39d1",
+      "range": {
+        "startLine": 89,
+        "startChar": 47,
+        "endLine": 89,
+        "endChar": 50
+      },
+      "revId": "dc880295aaf84f904ece75c75a571170f18c3d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
