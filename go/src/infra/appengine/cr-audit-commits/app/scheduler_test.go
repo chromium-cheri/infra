@@ -1,4 +1,4 @@
-// Copyright 20208 The Chromium Authors. All rights reserved.
+// Copyright 2020 The Chromium Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -16,8 +16,8 @@ import (
 
 	"infra/appengine/cr-audit-commits/app/config"
 	"infra/appengine/cr-audit-commits/app/rules"
+	cloudtasksmodule "infra/libs/cloudclients/cloudtasks"
 
-	gax "github.com/googleapis/gax-go/v2"
 	taskspb "google.golang.org/genproto/googleapis/cloud/tasks/v2"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -61,22 +61,38 @@ func TestScheduler(t *testing.T) {
 		}
 
 		Convey("CreateTask fails", func() {
-			sched := &scheduler{
-				createTask: func(ctx context.Context, req *taskspb.CreateTaskRequest, opts ...gax.CallOption) (*taskspb.Task, error) {
-					return nil, fmt.Errorf("not implemented")
-				},
+			fakeCloudTasks := &cloudtasksmodule.FakeServer{
+				CreateTaskError: fmt.Errorf("default error for testing"),
 			}
-			sched.Schedule(c)
+			fakeServer, err := fakeCloudTasks.Start(ctx)
+			defer fakeServer.Stop()
+			So(err, ShouldBeNil)
+
+			tasksClient, err := fakeCloudTasks.NewClient(ctx)
+			So(err, ShouldBeNil)
+
+			appServer := &app{
+				cloudTasksClient: tasksClient,
+			}
+			appServer.Schedule(c)
 			So(w.Code, ShouldEqual, http.StatusInternalServerError)
 		})
 
 		Convey("CreateTask succeeds", func() {
-			sched := &scheduler{
-				createTask: func(ctx context.Context, req *taskspb.CreateTaskRequest, opts ...gax.CallOption) (*taskspb.Task, error) {
-					return &taskspb.Task{}, nil
-				},
+			fakeCloudTasks := &cloudtasksmodule.FakeServer{
+				CreateTaskResponse: &taskspb.Task{},
 			}
-			sched.Schedule(c)
+			fakeServer, err := fakeCloudTasks.Start(ctx)
+			defer fakeServer.Stop()
+			So(err, ShouldBeNil)
+
+			tasksClient, err := fakeCloudTasks.NewClient(ctx)
+			So(err, ShouldBeNil)
+			appServer := &app{
+				cloudTasksClient: tasksClient,
+			}
+			appServer.Schedule(c)
+
 			So(w.Code, ShouldEqual, http.StatusOK)
 		})
 	})
