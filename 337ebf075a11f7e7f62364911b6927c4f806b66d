@@ -16,6 +16,75 @@
       "revId": "337ebf075a11f7e7f62364911b6927c4f806b66d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "393061a2_081d0657",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-09-24T21:29:20Z",
+      "side": 1,
+      "message": "Any reason this is here instead of above SearchIssuesRequest.query?\nI think people will need to look there anyway when trying to format the call \nand it seems more consistent with how we go into more detail about things in the *Request protos rather than next to the rpcs.",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 7
+      },
+      "revId": "337ebf075a11f7e7f62364911b6927c4f806b66d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27eaebc5_1856d8f9",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-09-24T21:29:20Z",
+      "side": 1,
+      "message": "spelling",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 22
+      },
+      "revId": "337ebf075a11f7e7f62364911b6927c4f806b66d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cd9904e_838e108d",
+        "filename": "appengine/monorail/templates/tracker/issue-search-tips.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-09-24T21:29:20Z",
+      "side": 1,
+      "message": "create",
+      "range": {
+        "startLine": 231,
+        "startChar": 11,
+        "endLine": 231,
+        "endChar": 18
+      },
+      "revId": "337ebf075a11f7e7f62364911b6927c4f806b66d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
