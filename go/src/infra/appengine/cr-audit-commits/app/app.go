@@ -16,12 +16,9 @@ import (
 	"go.chromium.org/luci/server/templates"
 
 	"infra/appengine/cr-audit-commits/app/config"
+	cloudtasksmodule "infra/libs/cloudclients/cloudtasks"
 
 	cloudtasks "cloud.google.com/go/cloudtasks/apiv2"
-)
-
-var (
-	cloudTasksTimeoutMs = flag.Int("cloudtasks_timeout_ms", 30*1000, "Default cloudtasks rpc timeout in milliseconds.")
 )
 
 // app struct contains clients for services the app depends on.
@@ -29,8 +26,7 @@ var (
 // a tool like https://github.com/google/wire would use. Assign
 // fake implementations, doubles etc for testing.
 type app struct {
-	cloudTasksClient    *cloudtasks.Client
-	cloudTasksTimeoutMs int
+	cloudTasksClient *cloudtasks.Client
 }
 
 func main() {
@@ -40,6 +36,8 @@ func main() {
 		cfgmodule.NewModuleFromFlags(),
 	}
 
+	cloudtasksCfg := cloudtasksmodule.ConfigFromFlags()
+
 	server.Main(nil, modules, func(srv *server.Server) error {
 		basemw := router.NewMiddlewareChain()
 		configmw := basemw.Extend(config.Middleware)
@@ -48,15 +46,14 @@ func main() {
 			FuncMap: templateFuncs,
 		}))
 
-		client, err := cloudtasks.NewClient(srv.Context)
+		client, err := cloudtasksCfg.NewClient(srv.Context)
 		defer client.Close()
 		if err != nil {
 			return err
 		}
 
 		appServer := &app{
-			cloudTasksClient:    client,
-			cloudTasksTimeoutMs: *cloudTasksTimeoutMs,
+			cloudTasksClient: client,
 		}
 
 		srv.Routes.GET("/", templatesmw, func(c *router.Context) {
