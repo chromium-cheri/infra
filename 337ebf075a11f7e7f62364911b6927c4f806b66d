@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "73d6bbcd_c5026246",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-09-24T23:24:50Z",
+      "side": 1,
+      "message": "It just felt a bit more natural to me since can isn\u0027t a part of SearchIssuesRequest. I went ahead and moved it since it doesn\u0027t really make a difference to me either way.",
+      "parentUuid": "393061a2_081d0657",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 7
+      },
+      "revId": "337ebf075a11f7e7f62364911b6927c4f806b66d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27eaebc5_1856d8f9",
         "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
         "patchSetId": 1
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "98ac55e5_d8bed7b2",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-09-24T23:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27eaebc5_1856d8f9",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 22
+      },
+      "revId": "337ebf075a11f7e7f62364911b6927c4f806b66d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cd9904e_838e108d",
         "filename": "appengine/monorail/templates/tracker/issue-search-tips.ezt",
         "patchSetId": 1
@@ -85,6 +133,30 @@
       "revId": "337ebf075a11f7e7f62364911b6927c4f806b66d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "204f3289_3e1681fc",
+        "filename": "appengine/monorail/templates/tracker/issue-search-tips.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-09-24T23:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cd9904e_838e108d",
+      "range": {
+        "startLine": 231,
+        "startChar": 11,
+        "endLine": 231,
+        "endChar": 18
+      },
+      "revId": "337ebf075a11f7e7f62364911b6927c4f806b66d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
