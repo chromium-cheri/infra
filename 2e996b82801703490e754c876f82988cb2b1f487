@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8e255bd_ad6b90d0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-24T23:55:33Z",
+      "side": 1,
+      "message": "Please remove",
+      "range": {
+        "startLine": 49,
+        "startChar": 12,
+        "endLine": 49,
+        "endChar": 13
+      },
+      "revId": "2e996b82801703490e754c876f82988cb2b1f487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ccb79bc_885deaa5",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/proto/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-24T23:55:33Z",
+      "side": 1,
+      "message": "I\u0027d recommend to set your text editor to normalize whitespace (there\u0027s spaces and tabs in this file)",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 4
+      },
+      "revId": "2e996b82801703490e754c876f82988cb2b1f487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "522761d4_cebb3465",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-24T23:55:33Z",
+      "side": 1,
+      "message": "While at it, update it to move back in the stdlib group (a long time ago, context was outside stdlib) and move the next import into the non-stdlib import block.",
+      "revId": "2e996b82801703490e754c876f82988cb2b1f487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "872aa5c7_16e0f346",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-24T23:55:33Z",
+      "side": 1,
+      "message": "Remove empty line and keep in block with the rest.",
+      "revId": "2e996b82801703490e754c876f82988cb2b1f487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1f8af5a_2aad3170",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/merge_ack_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-24T23:55:33Z",
+      "side": 1,
+      "message": "Same, I recommend to set your text editor to use goimports -w on save. The challenge is that it needs to run inside the luci context, which may be tedious in some environment (it \"just works\" on vim, but probably not on IDEs)",
+      "revId": "2e996b82801703490e754c876f82988cb2b1f487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19d396b4_614b85a2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/merge_approval_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-24T23:55:33Z",
+      "side": 1,
+      "message": "same",
+      "revId": "2e996b82801703490e754c876f82988cb2b1f487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86583b4a_df88ca4f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/merge_approval_rules_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-24T23:55:33Z",
+      "side": 1,
+      "message": "same",
+      "revId": "2e996b82801703490e754c876f82988cb2b1f487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "897bfce8_cd2d1723",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/only_modifies_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-24T23:55:33Z",
+      "side": 1,
+      "message": "same",
+      "revId": "2e996b82801703490e754c876f82988cb2b1f487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a854fc19_0cfaeaa2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/only_modifies_rules_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-24T23:55:33Z",
+      "side": 1,
+      "message": "same",
+      "revId": "2e996b82801703490e754c876f82988cb2b1f487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7e42d1e_2c41a58b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-24T23:55:33Z",
+      "side": 1,
+      "message": "Add a note that there\u0027s an unrelated fix about the scheduler URL.",
+      "revId": "1e887345bf48457b0bfa15345bd14a8a8fe12e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe73cec8_1b49edf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-24T23:55:33Z",
+      "side": 1,
+      "message": "Only minor stylistic nits.",
+      "revId": "1e887345bf48457b0bfa15345bd14a8a8fe12e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
