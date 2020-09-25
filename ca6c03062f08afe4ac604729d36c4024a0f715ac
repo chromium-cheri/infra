@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d471350a_19eb8df8",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-09-25T04:34:06Z",
+      "side": 1,
+      "message": "Done.\n\nRight, this is when absent in cache.",
+      "parentUuid": "c856168a_0bf1c3a4",
+      "revId": "ca6c03062f08afe4ac604729d36c4024a0f715ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d4dc1fd_a694deb5",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 12
@@ -33,6 +51,24 @@
       "revId": "ca6c03062f08afe4ac604729d36c4024a0f715ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a797c981_022a78d4",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-09-25T04:34:06Z",
+      "side": 1,
+      "message": "It does, but this check saves us a build, if a concurrent recipe uploads it before this one reaches this step.",
+      "parentUuid": "8d4dc1fd_a694deb5",
+      "revId": "ca6c03062f08afe4ac604729d36c4024a0f715ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
