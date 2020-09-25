@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c856168a_0bf1c3a4",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-09-25T04:27:19Z",
+      "side": 1,
+      "message": "Is this the case where the source is not yet present in CIPD?\n\nA comment to that effect might help.",
+      "revId": "ca6c03062f08afe4ac604729d36c4024a0f715ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d4dc1fd_a694deb5",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-09-25T04:27:19Z",
+      "side": 1,
+      "message": "Doesn\u0027t this check already happen in ensure_uploaded?",
+      "revId": "ca6c03062f08afe4ac604729d36c4024a0f715ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
