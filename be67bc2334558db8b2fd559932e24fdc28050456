@@ -69,6 +69,24 @@
       "revId": "be67bc2334558db8b2fd559932e24fdc28050456",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a502cdcc_6c5eb091",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-09-25T17:10:22Z",
+      "side": 1,
+      "message": "landing it. PTAL.",
+      "parentUuid": "070c2eb8_564981a6",
+      "revId": "be67bc2334558db8b2fd559932e24fdc28050456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
