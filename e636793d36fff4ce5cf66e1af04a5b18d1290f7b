@@ -16,6 +16,69 @@
       "revId": "e636793d36fff4ce5cf66e1af04a5b18d1290f7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c87164d9_38abd127",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2020-09-25T22:01:10Z",
+      "side": 1,
+      "message": "Looks good, but I\u0027m not an owner",
+      "revId": "e636793d36fff4ce5cf66e1af04a5b18d1290f7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b677acd8_acd8a804",
+        "filename": "recipes/recipes/build_weblayer_version_tests_apk_cipd_pkg.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2020-09-25T22:01:10Z",
+      "side": 1,
+      "message": "You can save yourself a little horizontal space by passing the extra test data to api.test:\n\nyield api.test(\n    \u0027basic\u0027,\n    api.properties(submit_cl\u003dTrue,\n                   total_cq_checks\u003d2,\n                   interval_between_checks_in_secs\u003d60),\n    api.step_data(\u0027Read %s\u0027 % VARIANTS_PYL_PATH,\n        api.file.read_text(TEST_VARIANTS_PYL)),\n    ...\n)\n\nIf you want to switch to that style, please don\u0027t do it at the same time you\u0027re making other changes because it will be too hard to find the actual changes.",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 471,
+        "endChar": 28
+      },
+      "revId": "e636793d36fff4ce5cf66e1af04a5b18d1290f7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7eba4da2_e470102c",
+        "filename": "recipes/recipes/build_weblayer_version_tests_apk_cipd_pkg.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2020-09-25T22:01:10Z",
+      "side": 1,
+      "message": "This gets pretty repetitive and noisy, could you add some functions for the step names?",
+      "range": {
+        "startLine": 495,
+        "startChar": 0,
+        "endLine": 497,
+        "endChar": 65
+      },
+      "revId": "e636793d36fff4ce5cf66e1af04a5b18d1290f7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
