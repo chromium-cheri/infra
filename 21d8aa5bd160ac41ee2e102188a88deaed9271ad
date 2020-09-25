@@ -16,6 +16,23 @@
       "revId": "21d8aa5bd160ac41ee2e102188a88deaed9271ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16872553_3e3cfa9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-09-25T16:53:24Z",
+      "side": 1,
+      "message": "Should we update the `reason for revert` to mention http://go/monorail-vrp-emails?",
+      "revId": "21d8aa5bd160ac41ee2e102188a88deaed9271ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
