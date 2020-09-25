@@ -11,6 +11,8 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 
 	"infra/monorail"
+
+	cpb "infra/appengine/cr-audit-commits/app/proto"
 )
 
 func TestMergeApprovalRules(t *testing.T) {
@@ -41,8 +43,10 @@ func TestMergeApprovalRules(t *testing.T) {
 		}
 
 		r := OnlyMergeApprovedChange{
-			AllowedRobots: []string{"bot@example.com"},
-			AllowedUsers:  []string{"human@example.com"},
+			&cpb.OnlyMergeApprovedChange{
+				AllowedRobots: []string{"bot@example.com"},
+				AllowedUsers:  []string{"human@example.com"},
+			},
 		}
 		Convey("Change to commit has a valid bug with merge approval label in comment history", func() {
 			testClients.Monorail = MockMonorailClient{
