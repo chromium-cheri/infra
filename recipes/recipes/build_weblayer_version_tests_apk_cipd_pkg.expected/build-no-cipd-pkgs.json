@@ -355,7 +355,7 @@
       "/path/to/tmp/"
     ],
     "infra_step": true,
-    "name": "Read variants.pyl",
+    "name": "Read src/testing/buildbot/variants.pyl",
     "~followup_annotations": [
       "@@@STEP_LOG_LINE@variants.pyl@{@@@",
       "@@@STEP_LOG_LINE@variants.pyl@  'WEBLAYER_CLIENT_SKEW_TESTS_NTH_MILESTONE': {@@@",
