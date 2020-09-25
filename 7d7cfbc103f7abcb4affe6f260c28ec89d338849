@@ -16,6 +16,24 @@
       "revId": "7d7cfbc103f7abcb4affe6f260c28ec89d338849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d60daa84_94ea4753",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-25T00:02:46Z",
+      "side": 1,
+      "message": "yep, reserved IPs will also be shown (although it\u0027s may be long)",
+      "parentUuid": "762652e6_a7cdba4e",
+      "revId": "7d7cfbc103f7abcb4affe6f260c28ec89d338849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
