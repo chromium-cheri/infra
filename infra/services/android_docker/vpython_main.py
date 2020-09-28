@@ -10,9 +10,6 @@ following vpython spec handles the needed non-std py libs, while the system
 path manipulation below it handles the path setup.
 
 This should allow the package to be invoked by either vpython or //run.py.
-
-TODO(crbug.com/977627): Migrate all *_docker packages to vpython and tear out
-VENV support if things work well.
 """
 
 # [VPYTHON:BEGIN]
