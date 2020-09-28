@@ -22,6 +22,30 @@
       "revId": "571c314c10ff0df0ceed6002caef400f7c348190",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da43c871_b88c78de",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-09-28T22:41:58Z",
+      "side": 1,
+      "message": "Why do you think this is not formatted?\n\nI have `goimports` on save, which is a superset of gofmt.\n\ngofmt doesn\u0027t align field/types in columns if there are comments in-between.",
+      "parentUuid": "bbcb00c4_803385c3",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 0
+      },
+      "revId": "571c314c10ff0df0ceed6002caef400f7c348190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
