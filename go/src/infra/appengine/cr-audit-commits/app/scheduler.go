@@ -5,12 +5,10 @@
 package main
 
 import (
-	"context"
 	"fmt"
 	"net/http"
 	"net/url"
 	"os"
-	"time"
 
 	"go.chromium.org/luci/common/logging"
 	ds "go.chromium.org/luci/gae/service/datastore"
@@ -77,9 +75,6 @@ func (s *app) Schedule(rc *router.Context) {
 				},
 			}
 
-			// CreateTask call will fail without this timeout
-			ctx, cancel := context.WithTimeout(ctx, time.Duration(s.cloudTasksTimeoutMs)*time.Millisecond)
-			defer cancel()
 			_, err = s.cloudTasksClient.CreateTask(ctx, req)
 
 			if err != nil {
