@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0f2651c_595205ad",
+        "filename": "go/src/infra/appengine/cr-rev/backend/gitiles/retriable_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1367760
+      },
+      "writtenOn": "2020-09-28T20:59:03Z",
+      "side": 1,
+      "message": "should this be 32?  64?",
+      "range": {
+        "startLine": 16,
+        "startChar": 16,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "c689dfdf38925dc3f1f0985685760dde9d88ff3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3626964_ce61d1d6",
+        "filename": "go/src/infra/appengine/cr-rev/backend/gitiles/retriable_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1367760
+      },
+      "writtenOn": "2020-09-28T20:59:03Z",
+      "side": 1,
+      "message": "I don\u0027t know how important this is, but looking at the ExponentialBackoff code it looks like it doesn\u0027t add jitter?\n\nIn general it\u0027s a good idea to not make everything a flat power curve, because it\u0027s got the potential for your original load to just keep pounding the servers at the same time, and you lose the benefit of exponential backoff\n\nbut it\u0027s really the impl\u0027s problem",
+      "range": {
+        "startLine": 29,
+        "startChar": 16,
+        "endLine": 29,
+        "endChar": 34
+      },
+      "revId": "c689dfdf38925dc3f1f0985685760dde9d88ff3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
