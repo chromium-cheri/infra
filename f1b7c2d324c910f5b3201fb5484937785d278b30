@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47c0e22f_080f6aee",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-09-28T22:48:01Z",
+      "side": 1,
+      "message": "the repair is scheduled for repair task every hour (https://source.corp.google.com/chromium_infra/go/src/infra/appengine/crosskylabadmin/app/appengine/cron.yaml;l\u003d17) when for needs_manual_repair need to be scheduled once per day only?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 183
+      },
+      "revId": "f1b7c2d324c910f5b3201fb5484937785d278b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
