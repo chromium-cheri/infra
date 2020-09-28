@@ -16,6 +16,23 @@
       "revId": "7f2e60d7664fc9255255d805b042fb3afa384741",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46475ff7_32848422",
+        "filename": "infra/config/subprojects/weblayer.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2020-09-28T16:55:43Z",
+      "side": 1,
+      "message": "These are the bots that match all your \"non-cores\" criteria:\nhttps://chromium-swarm.appspot.com/botlist?c\u003did\u0026c\u003dtask\u0026c\u003dos\u0026c\u003dstatus\u0026d\u003dasc\u0026f\u003dbuilderless%3A1\u0026f\u003dos%3AUbuntu-16.04\u0026f\u003dcpu%3Ax86-64\u0026f\u003dpool%3Aluci.infra.cron\u0026s\u003did\n\nOnly the two \"medium\" bots have 8 cores. Is two bots enough? If your processing needs are modest, you might be better off with the 2-core \"small\" bots, since there are more of those (and probably easier to add even more if we need to).",
+      "revId": "7f2e60d7664fc9255255d805b042fb3afa384741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
