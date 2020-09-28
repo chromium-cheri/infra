@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "266fe451_46f8177c",
+        "filename": "appengine/monorail/features/send_notifications.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-28T22:28:44Z",
+      "side": 1,
+      "message": "That\u0027s a really good point.\nContext / counter point: the cloud_tasks_helpers could\u0027ve been written to actually accept url path and params, but the motivation for using this interface was to expose the underlying cloud tasks client library and protos, so that future task creation can easily reference the actual client library without needing to figure out the helper layer, and to also allow easily changing task enqueue behavior per use case, such as enqueue failure behavior, retry behavior, target, using body instead of query params etc.\n\nHowever to reduce boiler plate code I think it is a good idea to use a method to generate simple task.\n\nGiven the size of this CL, I will create a separate CL and do the refactor there.",
+      "parentUuid": "d7ef35d4_60cb86f0",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 57
+      },
+      "revId": "2611b956ee2218068bd0feac2f5806b61cbc3d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5e4aa3d_e84fcebc",
         "filename": "appengine/monorail/features/test/send_notifications_test.py",
         "patchSetId": 2
@@ -53,6 +77,30 @@
       "writtenOn": "2020-09-28T22:13:55Z",
       "side": 1,
       "message": "Some of these code blocks look like they could be reused? Are we planning to rewrite this soon or should we extract these into a helper?",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 69
+      },
+      "revId": "2611b956ee2218068bd0feac2f5806b61cbc3d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f860449b_a702c2df",
+        "filename": "appengine/monorail/features/test/send_notifications_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-28T22:28:44Z",
+      "side": 1,
+      "message": "Yes, writing a helper method for extracting app_engine_http_request\u0027s relative_uri can be done. Opted to keep it as simple as possible here. \n\nDo not expect to rewrite this soon. Does that mean you would prefer to extract these into a helper?",
+      "parentUuid": "e5e4aa3d_e84fcebc",
       "range": {
         "startLine": 93,
         "startChar": 4,
