@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f4139db_2353a223",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-09-28T16:47:22Z",
+      "side": 1,
+      "message": "Hi Michael\n\nThis CL sets the core count to 8 and timeout to 6 hours for the skew test creator recipe. Currently the chromium-lkgr-finder uses 8 cores. So there should be machines with 8 cores that can run this recipe.\n\nPTAL\nRegards\nRakib Hasan",
+      "revId": "7f2e60d7664fc9255255d805b042fb3afa384741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
