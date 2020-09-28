@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "b725e75e_f20d6ea8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-09-28T22:38:04Z",
+      "side": 1,
+      "message": "Dropping myself from review since I have been out of the loop on these migrations",
+      "revId": "2611b956ee2218068bd0feac2f5806b61cbc3d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7ef35d4_60cb86f0",
         "filename": "appengine/monorail/features/send_notifications.py",
         "patchSetId": 2
