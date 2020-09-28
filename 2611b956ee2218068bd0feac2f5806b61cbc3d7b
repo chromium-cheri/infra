@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "16e9fd7d_d9acde0b",
+        "filename": "appengine/monorail/features/send_notifications.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-09-28T22:32:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "266fe451_46f8177c",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 57
+      },
+      "revId": "2611b956ee2218068bd0feac2f5806b61cbc3d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5e4aa3d_e84fcebc",
         "filename": "appengine/monorail/features/test/send_notifications_test.py",
         "patchSetId": 2
@@ -101,6 +125,30 @@
       "side": 1,
       "message": "Yes, writing a helper method for extracting app_engine_http_request\u0027s relative_uri can be done. Opted to keep it as simple as possible here. \n\nDo not expect to rewrite this soon. Does that mean you would prefer to extract these into a helper?",
       "parentUuid": "e5e4aa3d_e84fcebc",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 69
+      },
+      "revId": "2611b956ee2218068bd0feac2f5806b61cbc3d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cd1bc36_ac1012a7",
+        "filename": "appengine/monorail/features/test/send_notifications_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-09-28T22:32:36Z",
+      "side": 1,
+      "message": "It would be nice to extract these into a helper in a followup CL that you mentioned.",
+      "parentUuid": "f860449b_a702c2df",
       "range": {
         "startLine": 93,
         "startChar": 4,
