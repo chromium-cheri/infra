@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0823181_824dff7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-28T18:32:51Z",
+      "side": 1,
+      "message": "Demo:\n\n1. Visit https://35413-8b953c9-kweng-monorial-8327-send-notific-dot-monorail-dev.appspot.com/p/monkeyrail and be signed in\n2. Create a new bug with no owners and no cc\n3. Examine log for this version\u0027s default module, filter for \"/p/monkeyrail/issues/entry.do\"\n4. Expect to see one log entry for issue creation, expand all entries for that log\n4a. Expect to see \"Enqueueing /_task/notifyIssueChange.do...\" (verifies enqueue)\n4b. Expect to see \"Enqueueing /_task/publishPubsubIssueChange.do...\" (verifies enqueue)\n5. Examine log for this version\u0027s latency-insensitive module, filter for \"/_task/notifyIssueChange.do\"\n5a. Expect to see one log entry for issue creation (verifies dispatch)\n6. Examine log for this version\u0027s latency-insensitive, filter for \"/_task/publishPubsubIssueChange.do\"\n6a. Expect to see one log entry for issue creation (verifies dispatch)",
+      "revId": "2611b956ee2218068bd0feac2f5806b61cbc3d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
