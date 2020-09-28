@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90fe0170_1a699aaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2020-09-28T20:03:44Z",
+      "side": 1,
+      "message": "You\u0027ll want someone in this file to review:\nhttps://chromium.googlesource.com/infra/infra/+/master/go/src/infra/appengine/sheriff-o-matic/OWNERS",
+      "revId": "56f795ec13f0fa2975eb21dce380615d3a938cfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
