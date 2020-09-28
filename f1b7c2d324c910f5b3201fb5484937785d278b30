@@ -22,6 +22,30 @@
       "revId": "f1b7c2d324c910f5b3201fb5484937785d278b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6aaeb5d_4019603c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-09-28T22:53:53Z",
+      "side": 1,
+      "message": "ack. split into two RPCs.",
+      "parentUuid": "47c0e22f_080f6aee",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 183
+      },
+      "revId": "f1b7c2d324c910f5b3201fb5484937785d278b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
