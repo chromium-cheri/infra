@@ -16,6 +16,52 @@
       "revId": "2611b956ee2218068bd0feac2f5806b61cbc3d7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7ef35d4_60cb86f0",
+        "filename": "appengine/monorail/features/send_notifications.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-09-28T22:13:55Z",
+      "side": 1,
+      "message": "It seems like the only parameter that changes is the URL and params. Would these be worth putting into a helper method to be recycled throughout this class?",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 57
+      },
+      "revId": "2611b956ee2218068bd0feac2f5806b61cbc3d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5e4aa3d_e84fcebc",
+        "filename": "appengine/monorail/features/test/send_notifications_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-09-28T22:13:55Z",
+      "side": 1,
+      "message": "Some of these code blocks look like they could be reused? Are we planning to rewrite this soon or should we extract these into a helper?",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 69
+      },
+      "revId": "2611b956ee2218068bd0feac2f5806b61cbc3d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
