@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5caeb208_2e4a634f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-28T16:30:35Z",
+      "side": 1,
+      "message": "generally in the backend, we need to block wrongly-formatted request to be saved to the backend, e.g. ldap is missing, or sth important is missing.",
+      "revId": "c8d66ff8b4865945c6bd74bb500a732e4bc6e9fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
