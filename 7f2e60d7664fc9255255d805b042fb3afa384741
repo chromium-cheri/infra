@@ -33,6 +33,24 @@
       "revId": "7f2e60d7664fc9255255d805b042fb3afa384741",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97c24fc1_c14f843b",
+        "filename": "infra/config/subprojects/weblayer.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-09-28T21:22:28Z",
+      "side": 1,
+      "message": "The workload is actually a lot. Although having 2 machines might not be enough. I will remove the cores dimension and study the runtime of the builder and how\nthe core count affects the run time before making a final decision.",
+      "parentUuid": "46475ff7_32848422",
+      "revId": "7f2e60d7664fc9255255d805b042fb3afa384741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
