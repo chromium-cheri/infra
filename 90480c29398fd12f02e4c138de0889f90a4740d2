@@ -22,6 +22,30 @@
       "revId": "90480c29398fd12f02e4c138de0889f90a4740d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9847add1_60847602",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-09-28T22:26:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75758f70_111b4a51",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "90480c29398fd12f02e4c138de0889f90a4740d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
