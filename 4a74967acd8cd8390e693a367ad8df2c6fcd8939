@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3d688fc_a110d5c0",
+        "filename": "infra/config/subprojects/weblayer.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2020-09-28T16:02:47Z",
+      "side": 0,
+      "message": "FYI, it looks like the small bots that this builder was previously picking up were only 2-core, not 4.",
+      "revId": "4a74967acd8cd8390e693a367ad8df2c6fcd8939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
