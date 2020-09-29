@@ -481,7 +481,7 @@ func validateReservedIPs(ctx context.Context, vlan *ufspb.Vlan) error {
 	if len(vlan.GetReservedIps()) == 0 {
 		return nil
 	}
-	ips, _, _, _, err := util.ParseVlan(vlan.GetName(), vlan.GetVlanAddress())
+	ips, _, _, _, err := util.ParseVlan(vlan.GetName(), vlan.GetVlanAddress(), vlan.GetFreeStartIpv4Str(), vlan.GetFreeEndIpv4Str())
 	if err != nil {
 		return status.Errorf(codes.InvalidArgument, "Invalid %s: %s", vlan.GetVlanAddress(), err.Error())
 	}
@@ -495,13 +495,6 @@ func validateReservedIPs(ctx context.Context, vlan *ufspb.Vlan) error {
 		}
 		if !ipMap[ip] {
 			return status.Errorf(codes.InvalidArgument, "ip %s doesn't belong to vlan %s", ip, vlan.GetVlanAddress())
-		}
-		dhcps, err := configuration.QueryDHCPConfigByPropertyName(ctx, "ipv4", ip)
-		if err != nil {
-			return err
-		}
-		for _, dhcp := range dhcps {
-			return status.Errorf(codes.InvalidArgument, "ip %s is already occupied by hostname %s", dhcp.GetIp(), dhcp.GetHostname())
 		}
 	}
 	return nil
