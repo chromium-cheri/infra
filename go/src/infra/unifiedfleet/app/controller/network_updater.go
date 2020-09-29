@@ -100,7 +100,14 @@ func getSpecifiedIP(ctx context.Context, ipv4Str string) (*ufspb.IP, error) {
 		return nil, errors.Annotate(err, "Fail to query ip entity by %s", ipv4Str).Err()
 	}
 	if len(ips) == 0 {
-		return nil, status.Errorf(codes.InvalidArgument, "Ip %s cannot be used, it may be reserved automatically", ipv4Str)
+		return nil, status.Errorf(codes.InvalidArgument, "Ip %s doesn't exist", ipv4Str)
+	}
+	if len(ips) > 1 {
+		var vlans []string
+		for _, ip := range ips {
+			vlans = append(vlans, ip.GetVlan())
+		}
+		return nil, status.Errorf(codes.InvalidArgument, "Ip %s exists in multiple vlans: %#v", ipv4Str, vlans)
 	}
 	if ips[0].GetOccupied() {
 		dhcps, err := configuration.QueryDHCPConfigByPropertyName(ctx, "ipv4", ipv4Str)
