@@ -21,7 +21,6 @@ import (
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
 
-	"infra/appengine/cr-audit-commits/app/config"
 	"infra/appengine/cr-audit-commits/app/rules"
 )
 
@@ -47,6 +46,11 @@ func TestStatusPage(t *testing.T) {
 		srv := httptest.NewServer(r)
 		client := &http.Client{}
 		Convey("Invalid Repo", func() {
+			// Mock global configuration.
+			configGet = func(context.Context) map[string]*rules.RefConfig {
+				return nil
+			}
+
 			resp, err := client.Get(srv.URL + statusPath + "?refUrl=unknown")
 			So(err, ShouldBeNil)
 			defer resp.Body.Close()
@@ -56,27 +60,33 @@ func TestStatusPage(t *testing.T) {
 			So(resp.StatusCode, ShouldEqual, 200)
 		})
 		Convey("Valid Repo", func() {
-			// TODO: Do not mutate global state.
-			config.GetRuleMap()["new-repo"] = &rules.RefConfig{
-				BaseRepoURL:    "https://new.googlesource.com/new.git",
-				GerritURL:      "https://new-review.googlesource.com",
-				BranchName:     "master",
-				StartingCommit: "000000",
-				Rules: map[string]rules.AccountRules{"rules": {
-					Account: "new@test.com",
-					Rules: []rules.Rule{
-						rules.DummyRule{
-							Name: "DummyRule",
-							Result: &rules.RuleResult{
-								RuleName:         "Dummy rule",
-								RuleResultStatus: rules.RulePassed,
-								Message:          "",
-								MetaData:         "",
+			// Mock global configuration.
+			expectedRuleMap := map[string]*rules.RefConfig{
+				"new-repo": {
+					BaseRepoURL:    "https://new.googlesource.com/new.git",
+					GerritURL:      "https://new-review.googlesource.com",
+					BranchName:     "master",
+					StartingCommit: "000000",
+					Rules: map[string]rules.AccountRules{"rules": {
+						Account: "new@test.com",
+						Rules: []rules.Rule{
+							rules.DummyRule{
+								Name: "DummyRule",
+								Result: &rules.RuleResult{
+									RuleName:         "Dummy rule",
+									RuleResultStatus: rules.RulePassed,
+									Message:          "",
+									MetaData:         "",
+								},
 							},
 						},
-					},
-				}},
+					}},
+				},
 			}
+			configGet = func(context.Context) map[string]*rules.RefConfig {
+				return expectedRuleMap
+			}
+
 			Convey("No interesting revisions", func() {
 				rs := &rules.RepoState{
 					RepoURL:            "https://new.googlesource.com/new.git/+/master",
@@ -93,8 +103,7 @@ func TestStatusPage(t *testing.T) {
 				// There is a link to the last scanned rev
 				b, err := ioutil.ReadAll(resp.Body)
 				resp.Body.Close()
-				// TODO: Do not depend on global state.
-				linkText := fmt.Sprintf("%s/+/000000", config.GetRuleMap()["new-repo"].BaseRepoURL)
+				linkText := fmt.Sprintf("%s/+/000000", expectedRuleMap["new-repo"].BaseRepoURL)
 				So(string(b), ShouldContainSubstring, linkText)
 			})
 			Convey("Some interesting revisions", func() {
@@ -148,8 +157,7 @@ func TestStatusPage(t *testing.T) {
 				b, err := ioutil.ReadAll(resp.Body)
 				So(resp.StatusCode, ShouldEqual, 200)
 				for i := 1; i < 12; i++ {
-					// TODO: Do not depend on global state.
-					linkText := fmt.Sprintf("%s/+/%02d%02d%02d", config.GetRuleMap()["new-repo"].BaseRepoURL, i, i, i)
+					linkText := fmt.Sprintf("%s/+/%02d%02d%02d", expectedRuleMap["new-repo"].BaseRepoURL, i, i, i)
 					So(string(b), ShouldContainSubstring, linkText)
 				}
 			})
