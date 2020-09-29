@@ -37,6 +37,8 @@ var UpdateVlanCmd = &subcommands.Command{
 		c.Flags.StringVar(&c.state, "state", "", cmdhelp.StateHelp)
 		c.Flags.StringVar(&c.zones, "zone", "", "comma separated zones, You can only append/add new zones here or clean it out."+cmdhelp.ZoneHelpText+cmdhelp.ClearFieldHelpText)
 		c.Flags.StringVar(&c.reservedIPs, "reserved_ips", "", "comma separated ips. You can only append/add new ips here. "+cmdhelp.ClearFieldHelpText)
+		c.Flags.StringVar(&c.freeStartIP, "free-start-ip", "", "the start IPv4 string of the vlan's free DHCP range. "+cmdhelp.ClearFieldHelpText)
+		c.Flags.StringVar(&c.freeEndIP, "free-end-ip", "", "the end IPv4 string of the vlan's free DHCP range. "+cmdhelp.ClearFieldHelpText)
 		return c
 	},
 }
@@ -52,6 +54,8 @@ type updateVlan struct {
 	state       string
 	reservedIPs string
 	zones       string
+	freeStartIP string
+	freeEndIP   string
 }
 
 func (c *updateVlan) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -90,10 +94,12 @@ func (c *updateVlan) innerRun(a subcommands.Application, args []string, env subc
 	res, err := ic.UpdateVlan(ctx, &ufsAPI.UpdateVlanRequest{
 		Vlan: &vlan,
 		UpdateMask: utils.GetUpdateMask(&c.Flags, map[string]string{
-			"desc":         "description",
-			"state":        "resourceState",
-			"reserved_ips": "reserved_ips",
-			"zone":         "zones",
+			"desc":          "description",
+			"state":         "resourceState",
+			"reserved_ips":  "reserved_ips",
+			"zone":          "zones",
+			"free-start-ip": "free_start_ip",
+			"free-end-ip":   "free_end_ip",
 		}),
 	})
 	if err != nil {
@@ -128,6 +134,16 @@ func (c *updateVlan) parseArgs(vlan *ufspb.Vlan) {
 			ufsZones[i] = ufsUtil.ToUFSZone(z)
 		}
 		vlan.Zones = ufsZones
+	}
+	if c.freeStartIP == utils.ClearFieldValue {
+		vlan.FreeStartIpv4Str = ""
+	} else {
+		vlan.FreeStartIpv4Str = c.freeStartIP
+	}
+	if c.freeEndIP == utils.ClearFieldValue {
+		vlan.FreeEndIpv4Str = ""
+	} else {
+		vlan.FreeEndIpv4Str = c.freeEndIP
 	}
 }
 
