@@ -22,6 +22,30 @@
       "revId": "51510c804dc968f0d48352085ad086831d0bb7bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ac9538d_2752b50e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-09-29T17:18:55Z",
+      "side": 1,
+      "message": "The rest of the code will auto-set the LastScanned time if the time doesn\u0027t exist. If it doesn\u0027t exist, datastore will send ErrNoSuchEntity.",
+      "parentUuid": "bc10ba5c_f3ec9cc5",
+      "range": {
+        "startLine": 508,
+        "startChar": 1,
+        "endLine": 511,
+        "endChar": 2
+      },
+      "revId": "51510c804dc968f0d48352085ad086831d0bb7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
