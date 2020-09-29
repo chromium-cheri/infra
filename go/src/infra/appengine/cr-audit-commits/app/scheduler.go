@@ -28,7 +28,14 @@ import (
 func (a *app) Schedule(rc *router.Context) {
 	ctx, resp := rc.Context, rc.Writer
 
-	for configName, config := range config.GetRuleMap() {
+	var configClient config.ClientInterface
+	if configTestClient != nil {
+		configClient = configTestClient
+	} else {
+		configClient = &config.Client{}
+	}
+
+	for configName, config := range configClient.GetUpdatedRuleMap(ctx) {
 		var refConfigs []*rules.RefConfig
 		var err error
 		if config.DynamicRefFunction != nil {

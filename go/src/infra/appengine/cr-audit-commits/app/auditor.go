@@ -29,6 +29,7 @@ import (
 
 // Tests can put mock clients here, prod code will ignore this global.
 var auditorTestClients *rules.Clients
+var configTestClient config.ClientInterface
 
 // pauseRefErr is used to indicate that a ref needs to be paused.
 var errPauseRef = errors.New("ref needs to be paused")
@@ -52,7 +53,14 @@ func Auditor(rc *router.Context) {
 	ctx, cancelInnerCtx := context.WithTimeout(outerCtx, 9*time.Minute+30*time.Second)
 	defer cancelInnerCtx()
 
-	cfg, repoState, err := loadConfig(rc.Context, rc.Request.FormValue("refUrl"))
+	var configClient config.ClientInterface
+	if configTestClient != nil {
+		configClient = configTestClient
+	} else {
+		configClient = &config.Client{}
+	}
+
+	cfg, repoState, err := loadConfig(rc.Context, rc.Request.FormValue("refUrl"), configClient)
 	if err != nil {
 		http.Error(resp, err.Error(), 400)
 		return
@@ -560,14 +568,14 @@ func reportAuditFailure(ctx context.Context, cfg *rules.RefConfig, rc *rules.Rel
 }
 
 // loadConfig returns both repository status and config based on given refURL.
-func loadConfig(ctx context.Context, refURL string) (*rules.RefConfig, *rules.RepoState, error) {
+func loadConfig(ctx context.Context, refURL string, client config.ClientInterface) (*rules.RefConfig, *rules.RepoState, error) {
 	rs := &rules.RepoState{RepoURL: refURL}
 	err := ds.Get(ctx, rs)
 	if err != nil {
 		return nil, nil, err
 	}
 
-	cfg, ok := config.GetRuleMap()[rs.ConfigName]
+	cfg, ok := client.GetUpdatedRuleMap(ctx)[rs.ConfigName]
 	if !ok {
 		return nil, nil, fmt.Errorf("Unknown or missing config %s", rs.ConfigName)
 	}

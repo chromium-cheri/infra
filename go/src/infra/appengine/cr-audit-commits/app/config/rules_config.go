@@ -500,9 +500,17 @@ func getAccountRules(protoAccountRules map[string]*cpb.AccountRules) map[string]
 	return accountRules
 }
 
+// ClientInterface provides methods for getting rule's configs.
+type ClientInterface interface {
+	GetUpdatedRuleMap(context.Context) map[string]*rules.RefConfig
+}
+
+// Client is a client for getting rule's configs.
+type Client struct{}
+
 // GetUpdatedRuleMap returns a map of each monitored repository to a list of
 // account/rules structs.
-func GetUpdatedRuleMap(c context.Context) map[string]*rules.RefConfig {
+func (client *Client) GetUpdatedRuleMap(c context.Context) map[string]*rules.RefConfig {
 	updatedRuleMap := map[string]*rules.RefConfig{}
 	for k, v := range ruleMap {
 		updatedRuleMap[k] = v
@@ -524,13 +532,4 @@ func GetUpdatedRuleMap(c context.Context) map[string]*rules.RefConfig {
 	}
 
 	return updatedRuleMap
-}
-
-// GetRuleMap returns a map of each monitored repository to a list of
-// account/rules structs.
-//
-// TODO: Replace all the use of GetRuleMap with GetUpdatedRuleMap.
-func GetRuleMap() map[string]*rules.RefConfig {
-	// TODO: Load from a configuration store.
-	return ruleMap
 }
