@@ -16,6 +16,23 @@
       "revId": "5acb60402abbacd110c6182bd4952e8f2788c555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f6af8ee_889c4f3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-09-29T23:40:08Z",
+      "side": 1,
+      "message": "Currently there are \u003c3000 running tasks in quota scheduler state.\nAlso the number of running tasks is bounded by #of bots + leaked tasks we\u0027re trying to cull.\n\nSo the increased load is likely manageable.\n\nWe\u0027d want to do the release when we can have folks watching health on both swarming and qs side.",
+      "revId": "5acb60402abbacd110c6182bd4952e8f2788c555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
