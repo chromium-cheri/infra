@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "684b72e5_97b62ee9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/appengine/cron.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-09-29T00:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c568b606_3bd5649e",
+      "range": {
+        "startLine": 16,
+        "startChar": 7,
+        "endLine": 16,
+        "endChar": 67
+      },
+      "revId": "e12010f0b3c29a3d0e2420f4cb47fc706fe0d167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff066db8_50d51baa",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/appengine/cron.yaml",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "47e2638e_f8900c4d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/appengine/cron.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-09-29T00:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff066db8_50d51baa",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 68
+      },
+      "revId": "e12010f0b3c29a3d0e2420f4cb47fc706fe0d167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75d2c5e7_34becc90",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/appengine/cron.yaml",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "e12010f0b3c29a3d0e2420f4cb47fc706fe0d167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eb503b0_7227b0e9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/appengine/cron.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-09-29T00:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75d2c5e7_34becc90",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 24
+      },
+      "revId": "e12010f0b3c29a3d0e2420f4cb47fc706fe0d167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
