@@ -170,7 +170,9 @@ func (s *BatchedQSchedulerServer) GetCallbacks(ctx context.Context, r *swarming.
 	}
 	for _, w := range sp.Scheduler.GetWorkers() {
 		if !w.IsIdle() {
-			if rand.Int31n(100) <= 4 {
+			// TODO(crbug.com/1133379) Revert to <= 4 once we've purged bad
+			// tasks.
+			if rand.Int31n(100) <= 100 {
 				requestIDs = append(requestIDs, string(w.RunningRequest().ID))
 			}
 		}
