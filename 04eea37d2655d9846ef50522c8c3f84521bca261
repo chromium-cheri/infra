@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c978c544_b36ab016",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-09-29T22:47:00Z",
+      "side": 1,
+      "message": "The code looks good, I am less sure of other implications:\nAre we announcing this change? I would assume users would notice.\nOther impacts?",
+      "revId": "04eea37d2655d9846ef50522c8c3f84521bca261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
