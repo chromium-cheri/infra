@@ -154,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "6a55e6b3_a554768b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-09-29T00:51:59Z",
+      "side": 1,
+      "message": "The old one was an `if ... else if`. I put the switch in a new CL.",
+      "parentUuid": "16d79679_fe121033",
+      "range": {
+        "startLine": 273,
+        "startChar": 2,
+        "endLine": 280,
+        "endChar": 3
+      },
+      "revId": "02d46a0ea909e0f30734bf1709aa96e2995fc4db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c9f2ed6_96e6b682",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker_test.go",
         "patchSetId": 6
