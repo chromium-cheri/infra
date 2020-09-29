@@ -28,10 +28,18 @@ func Status(rctx *router.Context) {
 	if refURL == "" {
 		refURL = "https://chromium.googlesource.com/chromium/src.git/+/master"
 	}
-	cfg, repoState, err := loadConfig(ctx, refURL)
+
+	var configClient config.ClientInterface
+	if configTestClient != nil {
+		configClient = configTestClient
+	} else {
+		configClient = &config.Client{}
+	}
+
+	cfg, repoState, err := loadConfig(ctx, refURL, configClient)
 	if err != nil {
 		args := templates.Args{
-			"RuleMap": config.GetRuleMap(),
+			"RuleMap": configClient.GetUpdatedRuleMap(ctx),
 			"Error":   fmt.Sprintf("Unknown repository %s", refURL),
 		}
 		templates.MustRender(ctx, resp, "pages/status.html", args)
