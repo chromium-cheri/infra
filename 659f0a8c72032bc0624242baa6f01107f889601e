@@ -46,6 +46,30 @@
       "revId": "659f0a8c72032bc0624242baa6f01107f889601e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea480d38_a9737be0",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-29T17:45:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7323257a_05d32ac9",
+      "range": {
+        "startLine": 508,
+        "startChar": 1,
+        "endLine": 508,
+        "endChar": 57
+      },
+      "revId": "659f0a8c72032bc0624242baa6f01107f889601e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
