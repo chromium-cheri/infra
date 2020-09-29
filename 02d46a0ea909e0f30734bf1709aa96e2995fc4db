@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fd93b6f_46e6ba54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-09-29T00:34:13Z",
+      "side": 1,
+      "message": "Sorry for the late comments. I thought the CL will be split :)",
+      "revId": "02d46a0ea909e0f30734bf1709aa96e2995fc4db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37afcf0d_f6bfbf08",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/appengine/cron.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-09-29T00:34:13Z",
+      "side": 1,
+      "message": "for MTV it will be 01:00? if we want to run at night?",
+      "range": {
+        "startLine": 26,
+        "startChar": 22,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "02d46a0ea909e0f30734bf1709aa96e2995fc4db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16d79679_fe121033",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-09-29T00:34:13Z",
+      "side": 1,
+      "message": "please make it switch",
+      "range": {
+        "startLine": 273,
+        "startChar": 2,
+        "endLine": 280,
+        "endChar": 3
+      },
+      "revId": "02d46a0ea909e0f30734bf1709aa96e2995fc4db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c9f2ed6_96e6b682",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-09-29T00:34:13Z",
+      "side": 1,
+      "message": "please update description to tell that we not expect any tasks?",
+      "range": {
+        "startLine": 196,
+        "startChar": 10,
+        "endLine": 196,
+        "endChar": 47
+      },
+      "revId": "02d46a0ea909e0f30734bf1709aa96e2995fc4db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
