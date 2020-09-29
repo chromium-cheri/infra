@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df60b304_64854a40",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-09-29T17:22:01Z",
+      "side": 1,
+      "message": "\"The rest of the code will auto-set the LastScanned time if the time doesn\u0027t exist. If it doesn\u0027t exist, datastore will send ErrNoSuchEntity.\"\n\nif there\u0027s no lastScanned, err \u003d ds.ErrNoSuchEntity, metadataEntity\u003dnil, the code will go to line 518, which will raise error?",
+      "range": {
+        "startLine": 508,
+        "startChar": 1,
+        "endLine": 508,
+        "endChar": 57
+      },
+      "revId": "659f0a8c72032bc0624242baa6f01107f889601e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
