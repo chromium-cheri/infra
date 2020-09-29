@@ -218,6 +218,30 @@
     },
     {
       "key": {
+        "uuid": "81da7d12_71139144",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-29T20:40:19Z",
+      "side": 1,
+      "message": "It should be stored in local memory, and cleaned up every minute. It\u0027s simple and efficient.\n\nIt\u0027s fine to do in a follow up.",
+      "parentUuid": "4e017101_3234535a",
+      "range": {
+        "startLine": 513,
+        "startChar": 22,
+        "endLine": 513,
+        "endChar": 39
+      },
+      "revId": "26cd90208ad2e3c68d88430c6e94c9109928dec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fcc00a7_aaed4a07",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/config/test_utils.go",
         "patchSetId": 2

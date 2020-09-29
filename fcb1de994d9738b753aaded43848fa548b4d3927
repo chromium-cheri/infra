@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44dc574d_cee6dda3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-29T20:40:19Z",
+      "side": 1,
+      "message": "Thanks, small unit test mocking issue.",
+      "revId": "fcb1de994d9738b753aaded43848fa548b4d3927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7817804_f93562cd",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-29T20:40:19Z",
+      "side": 1,
+      "message": "Convert to something like:\n\n// Mocks the global configuration.\nconfigGetOld :\u003d configGet\nconfigGet \u003d func(context.Context) map[string]*rules.RefConfig {\n  return expectedRuleMap\n}\ndefer func() {\n  configGet \u003d configGetOld\n}()\n\n\notherwise the test leaves global state modified.",
+      "revId": "fcb1de994d9738b753aaded43848fa548b4d3927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e80aaf80_3c5012f0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/config_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-29T20:40:19Z",
+      "side": 1,
+      "message": "Remove empty line while at it",
+      "revId": "fcb1de994d9738b753aaded43848fa548b4d3927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b610afe0_7746f5ad",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/scheduler_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-29T20:40:19Z",
+      "side": 1,
+      "message": "Same thing about reverting state.",
+      "revId": "fcb1de994d9738b753aaded43848fa548b4d3927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdf7c2b7_81213000",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-29T20:40:19Z",
+      "side": 1,
+      "message": "Merge back into top group",
+      "revId": "fcb1de994d9738b753aaded43848fa548b4d3927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdd46c02_e9984487",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-29T20:40:19Z",
+      "side": 1,
+      "message": "Remove empty line",
+      "revId": "fcb1de994d9738b753aaded43848fa548b4d3927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76059816_11073bfc",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/status_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-29T20:40:19Z",
+      "side": 1,
+      "message": "Since you\u0027re modifying it multiple times, only do it once.",
+      "revId": "fcb1de994d9738b753aaded43848fa548b4d3927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
