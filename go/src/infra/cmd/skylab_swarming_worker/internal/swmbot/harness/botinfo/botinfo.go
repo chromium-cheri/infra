@@ -66,7 +66,7 @@ func (s *Store) Close(ctx context.Context) error {
 // afterward to write it back.
 func Open(b *swmbot.Info, dutName string) (*Store, error) {
 	s := Store{bot: b, dutName: dutName}
-	data, err := ioutil.ReadFile(botinfoFilePath(b, b.DUTID))
+	data, err := ioutil.ReadFile(botinfoFilePath(b, dutName))
 	if err != nil {
 		return nil, errors.Annotate(err, "open botinfo").Err()
 	}
