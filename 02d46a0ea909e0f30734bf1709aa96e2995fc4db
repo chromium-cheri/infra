@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "550a91a4_51a98c1e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/appengine/cron.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-09-29T00:37:46Z",
+      "side": 1,
+      "message": "I set the timezone to America/Los_Angeles on line 27. I think this runs it every day at 08:00AM our time.\n\nShould we run it overnight instead?",
+      "parentUuid": "37afcf0d_f6bfbf08",
+      "range": {
+        "startLine": 26,
+        "startChar": 22,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "02d46a0ea909e0f30734bf1709aa96e2995fc4db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "16d79679_fe121033",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
         "patchSetId": 6
