@@ -16,6 +16,154 @@
       "revId": "26cd90208ad2e3c68d88430c6e94c9109928dec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54141c1d_25c22f51",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-29T18:01:15Z",
+      "side": 1,
+      "message": "One warning with this kind of flow is that tests must not be run in parallel. Maybe worth writing this as a comment explicitly.\n\nAlso, you can do instead:\n\n  var configGet \u003d config.GetRulesConfig\n\n\ninstead of using an interface. I don\u0027t see the interface ever getting a second method, so I don\u0027t think it\u0027s necessary, a simple function pointer reduces the amount of refactoring needed, and removes the need for conditions below.",
+      "revId": "26cd90208ad2e3c68d88430c6e94c9109928dec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de35fe08_8517ab18",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-29T18:01:15Z",
+      "side": 1,
+      "message": "Add a comment because it\u0027s not clear:\n\n// Mock global configuration.",
+      "revId": "26cd90208ad2e3c68d88430c6e94c9109928dec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da2d544b_7f4cf458",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-29T18:01:15Z",
+      "side": 1,
+      "message": "I think you should have this variable on the stack so it can be referenced to instead of reading back and casting.",
+      "range": {
+        "startLine": 442,
+        "startChar": 22,
+        "endLine": 442,
+        "endChar": 59
+      },
+      "revId": "26cd90208ad2e3c68d88430c6e94c9109928dec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8ab1584_88e1b91a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-29T18:01:15Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary, as I don\u0027t see what second method would be added here. A function will do.",
+      "revId": "26cd90208ad2e3c68d88430c6e94c9109928dec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "118c6d9d_899825d4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-29T18:01:15Z",
+      "side": 1,
+      "message": "I\u0027m a bit concerned about performance, since the dict is reconstructed every single time instead of being reused across calls.",
+      "range": {
+        "startLine": 513,
+        "startChar": 22,
+        "endLine": 513,
+        "endChar": 39
+      },
+      "revId": "26cd90208ad2e3c68d88430c6e94c9109928dec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fcc00a7_aaed4a07",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/test_utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-29T18:01:15Z",
+      "side": 1,
+      "message": "In Go, the file name suffix implicitly determines build flags. For example _linux.go is only built on linux, _test.go is only built in unit test.\n\nI don\u0027t think this should be built into the executable, hence I\u0027d recommend to revert this file and move the global back into one of the test file.",
+      "revId": "26cd90208ad2e3c68d88430c6e94c9109928dec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54baecf9_9f70e82b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/test_utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-29T18:01:15Z",
+      "side": 1,
+      "message": "remove empty space",
+      "revId": "26cd90208ad2e3c68d88430c6e94c9109928dec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8454491c_a8ab1232",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/test_utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-09-29T18:01:15Z",
+      "side": 1,
+      "message": "In particular this will only be used in app/, so there\u0027s no need to export it here.",
+      "revId": "26cd90208ad2e3c68d88430c6e94c9109928dec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
