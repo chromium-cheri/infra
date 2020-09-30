@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "21a554ce_37ad8076",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-09-30T22:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d15890c_8f35e90b",
+      "range": {
+        "startLine": 25,
+        "startChar": 25,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "fa95f2bfa43ab18a8363613a85e0ffbc85907a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0539e3de_714f16e5",
         "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
         "patchSetId": 1
@@ -332,6 +356,30 @@
     },
     {
       "key": {
+        "uuid": "671f3204_a5b1ebfb",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-09-30T22:21:12Z",
+      "side": 1,
+      "message": "Kept and add Filename method",
+      "parentUuid": "dde7a7ae_f92e31ca",
+      "range": {
+        "startLine": 49,
+        "startChar": 44,
+        "endLine": 49,
+        "endChar": 49
+      },
+      "revId": "fa95f2bfa43ab18a8363613a85e0ffbc85907a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df2907b9_b0173451",
         "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
         "patchSetId": 1
@@ -400,6 +448,30 @@
       "revId": "fa95f2bfa43ab18a8363613a85e0ffbc85907a49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "166ad96e_f213d6d6",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-09-30T22:21:12Z",
+      "side": 1,
+      "message": "Alright, I\u0027ll just keep the same logic as in the line I mentioned",
+      "parentUuid": "2f202d8d_2a45a64c",
+      "range": {
+        "startLine": 53,
+        "startChar": 21,
+        "endLine": 53,
+        "endChar": 34
+      },
+      "revId": "fa95f2bfa43ab18a8363613a85e0ffbc85907a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
