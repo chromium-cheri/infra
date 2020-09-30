@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d2cd4810_25428d4c",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-09-30T20:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a236fdd_592e8ca4",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 13
+      },
+      "revId": "fa95f2bfa43ab18a8363613a85e0ffbc85907a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "604668f7_2221eaee",
         "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2f785e44_ac1bd4f8",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-09-30T20:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "604668f7_2221eaee",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 13
+      },
+      "revId": "fa95f2bfa43ab18a8363613a85e0ffbc85907a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd8d7ba9_8d7d142d",
         "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2020-09-30T20:02:50Z",
       "side": 1,
       "message": "Consider making this method public (i.e. Add). That way, it\u0027s clear to clients that this is okay to be called anywhere, and it\u0027s not some internal method. This applies to all other methods too.",
+      "range": {
+        "startLine": 25,
+        "startChar": 25,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "fa95f2bfa43ab18a8363613a85e0ffbc85907a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cfe01e2_a46cc671",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-09-30T20:34:48Z",
+      "side": 1,
+      "message": "I agree for concurrentSet, but wouldn\u0027t concurrentMap be used for package_index alone? With filehashes and filenamesByHash being specific to package_index\n\nAlso, should concurrentSet become ConcurrentSet if Add is public?",
+      "parentUuid": "dd8d7ba9_8d7d142d",
       "range": {
         "startLine": 25,
         "startChar": 25,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "0928d233_5b428d63",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-09-30T20:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0539e3de_714f16e5",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 57
+      },
+      "revId": "fa95f2bfa43ab18a8363613a85e0ffbc85907a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "360f25e5_13fc1bba",
         "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "fa95f2bfa43ab18a8363613a85e0ffbc85907a49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5180ccc8_3476c776",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-09-30T20:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "360f25e5_13fc1bba",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 19
+      },
+      "revId": "fa95f2bfa43ab18a8363613a85e0ffbc85907a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "24522f4e_8cb1a497",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-09-30T20:34:48Z",
+      "side": 1,
+      "message": "Its only use is for debugging in package_index.py: https://source.chromium.org/chromium/chromium/tools/build/+/master:recipes/recipe_modules/codesearch/resources/package_index.py;l\u003d459;drc\u003d148f326679ac909a6afb4b265722ad8c2161285d",
+      "parentUuid": "ce2e2505_d4ac6a4e",
+      "range": {
+        "startLine": 49,
+        "startChar": 44,
+        "endLine": 49,
+        "endChar": 49
+      },
+      "revId": "fa95f2bfa43ab18a8363613a85e0ffbc85907a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df2907b9_b0173451",
         "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
         "patchSetId": 1
@@ -151,6 +295,30 @@
       "writtenOn": "2020-09-30T20:02:50Z",
       "side": 1,
       "message": "If you plan to call setFileHashEntry shortly after, then we don\u0027t need filehashesHas at all. It would be duplicate work. It could make sense if we want to use Rlock() here, but I don\u0027t think it\u0027s necessary as I expect most to return false here.",
+      "range": {
+        "startLine": 53,
+        "startChar": 21,
+        "endLine": 53,
+        "endChar": 34
+      },
+      "revId": "fa95f2bfa43ab18a8363613a85e0ffbc85907a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65dbb568_9c062927",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-09-30T20:34:48Z",
+      "side": 1,
+      "message": "There\u0027s a little bit of logic in package_index.py before checking if a fname is in filehashes before calling _SetFileHashEntry: \nhttps://source.chromium.org/chromium/chromium/tools/build/+/master:recipes/recipe_modules/codesearch/resources/package_index.py;l\u003d446;drc\u003d148f326679ac909a6afb4b265722ad8c2161285d\n\nI assume it\u0027s okay to reformat this in the rewrite to only ever need setFileHashEntry?",
+      "parentUuid": "df2907b9_b0173451",
       "range": {
         "startLine": 53,
         "startChar": 21,
