@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d56ee7a0_5a4b00f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2020-09-30T12:46:57Z",
+      "side": 1,
+      "message": "I do not see any validation from the input side to ensure a properly formatted IP is being provided by the user. A custom function should work fine to verify the formatting since the format is known, simple, and consistent. You can also use a regex, but they can be tricky if you get it wrong. Are you planning to do anything like that separately or were you just going to use the getSpecifiedIP function to do the validation?",
+      "revId": "df2c41e2123a3126da5e768a85169aeb92ee4735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7055054_51cbb241",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/vlan/add_vlan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2020-09-30T12:46:57Z",
+      "side": 1,
+      "message": "I am on the fence about the flag names, but I think they should just be start-ip and end-ip rather than free-start-ip and free-end-ip. The description explains that this is about the DHCP range. And I think that is good enough.",
+      "range": {
+        "startLine": 40,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 50
+      },
+      "revId": "df2c41e2123a3126da5e768a85169aeb92ee4735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cd1b270_555988aa",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/vlan/update_vlan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2020-09-30T12:46:57Z",
+      "side": 1,
+      "message": "Same here...  start-ip and end-ip rather than free-start-ip and free-end-ip.",
+      "revId": "df2c41e2123a3126da5e768a85169aeb92ee4735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07562557_3e8c6856",
+        "filename": "go/src/infra/unifiedfleet/app/controller/network_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2020-09-30T12:46:57Z",
+      "side": 1,
+      "message": "IP %s does not exist\n\n1. Ip should be ip or IP.\n2. Contractions are frowned up in documentation by tech writers. So I prefer to also leave them out of code.",
+      "range": {
+        "startLine": 103,
+        "startChar": 52,
+        "endLine": 103,
+        "endChar": 71
+      },
+      "revId": "df2c41e2123a3126da5e768a85169aeb92ee4735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2bfd249_a6e2927e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/network_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2020-09-30T12:46:57Z",
+      "side": 1,
+      "message": "IP %s exists in multiple vlans: %v\n\n1. Ip should be ip or IP.\n2. Use %v rather than %#v for the slice of strings. Error codes for the user do not need to have Go literal representations of a slice of vlans.",
+      "range": {
+        "startLine": 110,
+        "startChar": 52,
+        "endLine": 110,
+        "endChar": 87
+      },
+      "revId": "df2c41e2123a3126da5e768a85169aeb92ee4735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
