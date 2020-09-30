@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd43df31_8f85e246",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-09-30T00:47:47Z",
+      "side": 1,
+      "message": "I\u0027m not very familiar with findit service. Asked questions in comments but I don\u0027t know certain answers myself.",
+      "revId": "86f475b3554099b942274f55c9bfd8ddd4612e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "919cb5ee_9e74e6f6",
+        "filename": "appengine/findit/coverage_main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-09-30T00:47:47Z",
+      "side": 1,
+      "message": "Should this be a frontend handler? In the bug we expect users trigger this in webpage.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 43
+      },
+      "revId": "86f475b3554099b942274f55c9bfd8ddd4612e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57fe942f_fa027043",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-09-30T00:47:47Z",
+      "side": 1,
+      "message": "If this is for users to toggle visibility, will this permission work when the request comes from user\u0027s webpage?",
+      "range": {
+        "startLine": 1620,
+        "startChar": 21,
+        "endLine": 1620,
+        "endChar": 40
+      },
+      "revId": "86f475b3554099b942274f55c9bfd8ddd4612e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
