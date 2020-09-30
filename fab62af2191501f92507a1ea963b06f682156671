@@ -33,6 +33,29 @@
       "revId": "fab62af2191501f92507a1ea963b06f682156671",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81ffc823_0536827b",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-09-30T19:52:13Z",
+      "side": 1,
+      "message": "i find this part a bit fragile. I had to think \"what happens if it is v2 ENDED_MASK\", mentally execute L421-423 and think \"ok, if it is not legacy, then expected_statuses_v1 is None because of L383\". This seems like a bunch of assumptions.\n\nConsider making this code more aligned with code above:\n\n  if q.status \u003d common_pb2.ENDED_MASK:\n    pass # once a build is ended, it status is immutable\n  else \u003cthe rest\u003e",
+      "range": {
+        "startLine": 418,
+        "startChar": 34,
+        "endLine": 418,
+        "endChar": 67
+      },
+      "revId": "fab62af2191501f92507a1ea963b06f682156671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
