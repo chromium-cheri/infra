@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "a4e5ca5b_423f11c1",
+        "filename": "appengine/findit/coverage_main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-09-30T17:12:02Z",
+      "side": 1,
+      "message": "I am not sure. This doesn\u0027t have a UI(URL) of its own. User action would trigger a http request in the backend. So maybe it shouldn\u0027t be in frontend handler",
+      "parentUuid": "919cb5ee_9e74e6f6",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 43
+      },
+      "revId": "86f475b3554099b942274f55c9bfd8ddd4612e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "57fe942f_fa027043",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 1
@@ -62,6 +86,30 @@
       "revId": "86f475b3554099b942274f55c9bfd8ddd4612e6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "996817be_91c7e197",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-09-30T17:12:02Z",
+      "side": 1,
+      "message": "Good catch!\n\nChanged it to CORP_USER\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/findit/gae_libs/handlers/base_handler.py;l\u003d60",
+      "parentUuid": "57fe942f_fa027043",
+      "range": {
+        "startLine": 1620,
+        "startChar": 21,
+        "endLine": 1620,
+        "endChar": 40
+      },
+      "revId": "86f475b3554099b942274f55c9bfd8ddd4612e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
