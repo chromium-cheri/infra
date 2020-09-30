@@ -16,6 +16,24 @@
       "revId": "04eea37d2655d9846ef50522c8c3f84521bca261",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3587703_4ed15688",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-09-30T18:08:52Z",
+      "side": 1,
+      "message": "Announced this to http://g/monorail-eng/DzISwNsAlAM.\n\nIf users have scripts that rely on specifically obscured email addresses, it would be interesting to find out now.",
+      "parentUuid": "c978c544_b36ab016",
+      "revId": "04eea37d2655d9846ef50522c8c3f84521bca261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
