@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b8e336b_c1e67f86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-30T22:36:28Z",
+      "side": 1,
+      "message": "It might be a good time to start thinking about unit tests. Those are very simple functions, but it\u0027s still good to have tests.",
+      "revId": "c3fe0464c9c7c6d9bd5ef4533a885000ada4e02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a04ac04e_ced5a205",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-30T22:36:28Z",
+      "side": 1,
+      "message": "I noticed this file is in utils/ directory. So, the package has to be either utils (which  also requires fileHashMap and concurrentSet to be public), or needs to be moved in go/src/infra/cmd/package_index (no changes necessary).",
+      "revId": "c3fe0464c9c7c6d9bd5ef4533a885000ada4e02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "577aedf1_5e53aab6",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-30T22:36:28Z",
+      "side": 1,
+      "message": "cm doesn\u0027t match fileHashMap, rename to m or fhm?",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 8
+      },
+      "revId": "c3fe0464c9c7c6d9bd5ef4533a885000ada4e02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4462a619_4a3257c8",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-30T22:36:28Z",
+      "side": 1,
+      "message": "replace with\n\n  return cm.filenamesByHash[contentHash]",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 7
+      },
+      "revId": "c3fe0464c9c7c6d9bd5ef4533a885000ada4e02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dda9091_e05ba8fc",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-30T22:36:28Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 8
+      },
+      "revId": "c3fe0464c9c7c6d9bd5ef4533a885000ada4e02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e80a227_36137567",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-30T22:36:28Z",
+      "side": 1,
+      "message": "replace with\n\n  return cm.filehashes[fname]",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 7
+      },
+      "revId": "c3fe0464c9c7c6d9bd5ef4533a885000ada4e02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
