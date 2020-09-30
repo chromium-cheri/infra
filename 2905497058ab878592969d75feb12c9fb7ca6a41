@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9344b92d_6d38f55c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-09-30T01:16:45Z",
+      "side": 1,
+      "message": "Thanks for surfacing this issue.\nWe plan to implement some FetchIssues/ListIssues that should have the same benefits as BatchGetIssues (e.g can fetch issues from several projects) that won\u0027t fail when some issues aren\u0027t found. ",
+      "revId": "2905497058ab878592969d75feb12c9fb7ca6a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
