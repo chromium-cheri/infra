@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "e2bb2350_3a2d559e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2020-09-30T17:07:13Z",
+      "side": 1,
+      "message": "IIUC both fallbackId and convertedID get added to devCfgIds b/c both need to be fetched (I think from datastore?).\n\nCould be cleaner to just loop over fallbackId and convertedId since the same code runs for each of them?",
+      "parentUuid": "3d267f2c_f45151db",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 198,
+        "endChar": 75
+      },
+      "revId": "1d7b5cd16fe2667344bc72e48812c2fcb7a64d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d227063a_9bba3e26",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
         "patchSetId": 1
