@@ -16,6 +16,24 @@
       "revId": "0d9394817a97dbe0cc2f63fe0b04406d3b582b84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2640d9d3_fb628ff6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-09-30T21:10:39Z",
+      "side": 1,
+      "message": "That makes sense. Fixed in patchset 3.",
+      "parentUuid": "5203a204_0c8784d2",
+      "revId": "0d9394817a97dbe0cc2f63fe0b04406d3b582b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
