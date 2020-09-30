@@ -50,6 +50,23 @@
       "revId": "5acb60402abbacd110c6182bd4952e8f2788c555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "842156bf_ac2b45a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-09-30T01:35:19Z",
+      "side": 1,
+      "message": "Thank you for sharing.\nPlease send announcement (maybe luci-releases@) when deploying it, and reverting it.",
+      "revId": "5acb60402abbacd110c6182bd4952e8f2788c555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
