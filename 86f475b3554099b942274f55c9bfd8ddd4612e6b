@@ -110,6 +110,30 @@
       "revId": "86f475b3554099b942274f55c9bfd8ddd4612e6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0dec060_457bb5fa",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-09-30T17:29:37Z",
+      "side": 1,
+      "message": "Realized that tests are failing with 401 error with CORP_USER permission. Changed it to anyone. This is in line with rest of the \"frontend\" end points\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/findit/handlers/code_coverage.py;l\u003d1118",
+      "parentUuid": "996817be_91c7e197",
+      "range": {
+        "startLine": 1620,
+        "startChar": 21,
+        "endLine": 1620,
+        "endChar": 40
+      },
+      "revId": "86f475b3554099b942274f55c9bfd8ddd4612e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
