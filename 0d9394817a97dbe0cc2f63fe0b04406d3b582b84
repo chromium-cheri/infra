@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5203a204_0c8784d2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2020-09-30T20:06:06Z",
+      "side": 1,
+      "message": "you should get these at startup time, from srv in the Main callback in app.go: https://chromium-review.googlesource.com/c/infra/infra/+/2441650/1/go/src/infra/appengine/cr-audit-commits/app/app.go\n\nso you can access them here without having to construct new Options on every request (they won\u0027t change from request to request, since they\u0027re set once for the life of the process). example: https://chromium-review.googlesource.com/c/infra/infra/+/2441650/1/go/src/infra/appengine/cr-audit-commits/app/scheduler.go",
+      "revId": "0d9394817a97dbe0cc2f63fe0b04406d3b582b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
