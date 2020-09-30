@@ -5,6 +5,8 @@
 package main
 
 import (
+	"fmt"
+
 	"go.chromium.org/luci/appengine/gaemiddleware"
 	"go.chromium.org/luci/config/server/cfgmodule"
 	"go.chromium.org/luci/server"
@@ -25,6 +27,7 @@ import (
 // fake implementations, doubles etc for testing.
 type app struct {
 	cloudTasksClient *cloudtasks.Client
+	opts *server.Options
 }
 
 func main() {
@@ -50,8 +53,9 @@ func main() {
 
 		appServer := &app{
 			cloudTasksClient: tasksClient,
+			opts: &srv.Options,
 		}
-
+		fmt.Printf("\n\n%+v\n\n", srv.Options)
 		srv.Routes.GET("/", templatesmw, func(c *router.Context) {
 			index(c)
 		})
