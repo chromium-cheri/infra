@@ -148,6 +148,30 @@
     },
     {
       "key": {
+        "uuid": "df0317ce_28b9f9a2",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-30T23:27:58Z",
+      "side": 1,
+      "message": "Ah, a little bit of go magic... Let\u0027s keep things as is then.",
+      "parentUuid": "f1dbb118_fe8db991",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 7
+      },
+      "revId": "c3fe0464c9c7c6d9bd5ef4533a885000ada4e02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0dda9091_e05ba8fc",
         "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
         "patchSetId": 3
@@ -215,6 +239,30 @@
       "revId": "c3fe0464c9c7c6d9bd5ef4533a885000ada4e02e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e9c2665_41451873",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-30T23:27:58Z",
+      "side": 1,
+      "message": "not needed",
+      "parentUuid": "3e80a227_36137567",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 7
+      },
+      "revId": "c3fe0464c9c7c6d9bd5ef4533a885000ada4e02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
