@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b500183_f22e46e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-09-30T04:52:12Z",
+      "side": 1,
+      "message": "Angle Project requires Type field when filing bug. We should set default to Defect.",
+      "revId": "87399a77ded2ba25ff9d46452597399cc1537324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
