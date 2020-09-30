@@ -6,6 +6,7 @@ package machine
 
 import (
 	"fmt"
+	"os"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
@@ -16,6 +17,7 @@ import (
 	"infra/cmd/shivas/site"
 	"infra/cmd/shivas/utils"
 	"infra/cmdsupport/cmdlib"
+	"infra/libs/interactive"
 	ufspb "infra/unifiedfleet/api/v1/proto"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "infra/unifiedfleet/app/util"
@@ -33,6 +35,7 @@ var AddMachineCmd = &subcommands.Command{
 		c.commonFlags.Register(&c.Flags)
 
 		c.Flags.StringVar(&c.newSpecsFile, "f", "", cmdhelp.MachineRegistrationFileText)
+		c.Flags.BoolVar(&c.interactive, "i", false, cmdhelp.MachineRegistrationFileText)
 
 		c.Flags.StringVar(&c.machineName, "name", "", "the name of the machine to add")
 		c.Flags.StringVar(&c.zoneName, "zone", "", cmdhelp.ZoneHelpText)
@@ -54,6 +57,7 @@ type addMachine struct {
 	commonFlags site.CommonFlags
 
 	newSpecsFile string
+	interactive  bool
 
 	machineName      string
 	zoneName         string
@@ -100,6 +104,13 @@ func (c *addMachine) innerRun(a subcommands.Application, args []string, env subc
 		}
 		ufsZone := machineRegistrationReq.GetMachine().GetLocation().GetZone()
 		machineRegistrationReq.GetMachine().Realm = ufsUtil.ToUFSRealm(ufsZone.String())
+	} else if c.interactive {
+		//TODO(anushruth): Call automatic interactive lib input
+		m, err := interactive.SerialInputProtoV1(os.Stdin, machineRegistrationReq.Machine)
+		if err == nil {
+			machineRegistrationReq.Machine = m.(*ufspb.Machine)
+			fmt.Println(machineRegistrationReq.Machine)
+		}
 	} else {
 		c.parseArgs(&machineRegistrationReq)
 	}
@@ -171,6 +182,8 @@ func (c *addMachine) validateArgs() error {
 		if c.tags != "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe JSON mode is specified. '-tags' cannot be specified at the same time.")
 		}
+	} else if c.interactive {
+		return nil
 	} else {
 		if c.machineName == "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n'-name' is required, no mode ('-f') is setup.")
