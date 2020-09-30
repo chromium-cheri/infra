@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "533ef1f8_ec8e812b",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-09-30T22:59:42Z",
+      "side": 1,
+      "message": "I\u0027ll put it in package_index",
+      "parentUuid": "a04ac04e_ced5a205",
+      "revId": "c3fe0464c9c7c6d9bd5ef4533a885000ada4e02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "577aedf1_5e53aab6",
         "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
         "patchSetId": 3
@@ -59,6 +77,30 @@
     },
     {
       "key": {
+        "uuid": "271bd4e9_9384e519",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-09-30T22:59:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "577aedf1_5e53aab6",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 8
+      },
+      "revId": "c3fe0464c9c7c6d9bd5ef4533a885000ada4e02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4462a619_4a3257c8",
         "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
         "patchSetId": 3
@@ -70,6 +112,30 @@
       "writtenOn": "2020-09-30T22:36:28Z",
       "side": 1,
       "message": "replace with\n\n  return cm.filenamesByHash[contentHash]",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 7
+      },
+      "revId": "c3fe0464c9c7c6d9bd5ef4533a885000ada4e02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1dbb118_fe8db991",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-09-30T22:59:42Z",
+      "side": 1,
+      "message": "I\u0027m getting\n\n./prog.go:59:2: not enough arguments to return\n\thave (string)\n\twant (string, bool)",
+      "parentUuid": "4462a619_4a3257c8",
       "range": {
         "startLine": 59,
         "startChar": 0,
@@ -102,6 +168,30 @@
       "revId": "c3fe0464c9c7c6d9bd5ef4533a885000ada4e02e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16d61c98_9f234f0a",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-09-30T22:59:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dda9091_e05ba8fc",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 8
+      },
+      "revId": "c3fe0464c9c7c6d9bd5ef4533a885000ada4e02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
