@@ -8,14 +8,12 @@ import (
 	"fmt"
 	"net/http"
 	"net/url"
-	"os"
 
 	"go.chromium.org/luci/common/logging"
 	ds "go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/router"
-
 	taskspb "google.golang.org/genproto/googleapis/cloud/tasks/v2"
-
 	"infra/appengine/cr-audit-commits/app/config"
 	"infra/appengine/cr-audit-commits/app/rules"
 )
@@ -27,6 +25,8 @@ import (
 //   - Schedules an audit task for each active ref in the appropriate queue.
 func (a *app) Schedule(rc *router.Context) {
 	ctx, resp := rc.Context, rc.Writer
+	o := &server.Options{}
+	o.FromGAEEnv()
 
 	for configName, config := range config.GetRuleMap() {
 		var refConfigs []*rules.RefConfig
@@ -64,7 +64,7 @@ func (a *app) Schedule(rc *router.Context) {
 
 			// Build the Task payload.
 			req := &taskspb.CreateTaskRequest{
-				Parent: "projects/" + os.Getenv("GOOGLE_CLOUD_PROJECT") + "/locations/us-central1/queues/default",
+				Parent: "projects/" + o.CloudProject + "/locations/" + o.CloudRegion + "/queues/default",
 				Task: &taskspb.Task{
 					MessageType: &taskspb.Task_AppEngineHttpRequest{
 						AppEngineHttpRequest: &taskspb.AppEngineHttpRequest{
