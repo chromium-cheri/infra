@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "6d15890c_8f35e90b",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-30T21:09:57Z",
+      "side": 1,
+      "message": "When you have a variable, it\u0027s nice to know what functions are considered internal, and which ones are okay to call.\n\nconcurrentSet can remain private.",
+      "parentUuid": "8cfe01e2_a46cc671",
+      "range": {
+        "startLine": 25,
+        "startChar": 25,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "fa95f2bfa43ab18a8363613a85e0ffbc85907a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0539e3de_714f16e5",
         "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
         "patchSetId": 1
@@ -284,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "dde7a7ae_f92e31ca",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-30T21:09:57Z",
+      "side": 1,
+      "message": "Got it. Let\u0027s keep it, but we should then have function to get fname from hash",
+      "parentUuid": "24522f4e_8cb1a497",
+      "range": {
+        "startLine": 49,
+        "startChar": 44,
+        "endLine": 49,
+        "endChar": 49
+      },
+      "revId": "fa95f2bfa43ab18a8363613a85e0ffbc85907a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df2907b9_b0173451",
         "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
         "patchSetId": 1
@@ -319,6 +367,30 @@
       "side": 1,
       "message": "There\u0027s a little bit of logic in package_index.py before checking if a fname is in filehashes before calling _SetFileHashEntry: \nhttps://source.chromium.org/chromium/chromium/tools/build/+/master:recipes/recipe_modules/codesearch/resources/package_index.py;l\u003d446;drc\u003d148f326679ac909a6afb4b265722ad8c2161285d\n\nI assume it\u0027s okay to reformat this in the rewrite to only ever need setFileHashEntry?",
       "parentUuid": "df2907b9_b0173451",
+      "range": {
+        "startLine": 53,
+        "startChar": 21,
+        "endLine": 53,
+        "endChar": 34
+      },
+      "revId": "fa95f2bfa43ab18a8363613a85e0ffbc85907a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f202d8d_2a45a64c",
+        "filename": "go/src/infra/cmd/package_index/utils/concurrent_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-09-30T21:09:57Z",
+      "side": 1,
+      "message": "Got it. We have ~200 such errors [1] so at most we are going to do extra work that many times. There is little benefit to optimize that, so I suggest to do whatever is the easiest / least convoluted.\n\n[1] https://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket.appspot.com/8867728034374274144/+/u/create_kythe_index_pack/stdout",
+      "parentUuid": "65dbb568_9c062927",
       "range": {
         "startLine": 53,
         "startChar": 21,
