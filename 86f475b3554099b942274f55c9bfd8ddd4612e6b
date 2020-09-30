@@ -134,6 +134,30 @@
       "revId": "86f475b3554099b942274f55c9bfd8ddd4612e6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69846c77_558033b1",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-09-30T17:44:45Z",
+      "side": 1,
+      "message": "Maybe we should change test assumptions a bit. \"Permission.ANYONE\" looks will give anyone power to change coverage report through an http request thus sounds super unsafe.",
+      "parentUuid": "e0dec060_457bb5fa",
+      "range": {
+        "startLine": 1620,
+        "startChar": 21,
+        "endLine": 1620,
+        "endChar": 40
+      },
+      "revId": "86f475b3554099b942274f55c9bfd8ddd4612e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
