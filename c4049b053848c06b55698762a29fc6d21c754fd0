@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fbf02e0_d717c5a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2020-10-01T03:10:46Z",
+      "side": 1,
+      "message": "Thanks, Weilun!\n\n+Quinten for OWNERS approval",
+      "revId": "c4049b053848c06b55698762a29fc6d21c754fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09a5874c_dde47901",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2020-10-01T03:10:46Z",
+      "side": 1,
+      "message": "Let\u0027s rephrase to something like:\n\n\"(You don\u0027t need to move newly marked obsolete histograms to obsolete_histograms.xml. However, if you *have* moved histograms across files, you\u0027ll see this message as a false-positive; feel free to ignore it in that case.)\"",
+      "range": {
+        "startLine": 51,
+        "startChar": 410,
+        "endLine": 51,
+        "endChar": 541
+      },
+      "revId": "c4049b053848c06b55698762a29fc6d21c754fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
