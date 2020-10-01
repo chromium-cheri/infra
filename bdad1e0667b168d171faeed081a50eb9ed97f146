@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17d86c22_ed28a1a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-10-01T17:07:41Z",
+      "side": 1,
+      "message": "lgtm but there\u0027s an issue, I\u0027ll email about it.",
+      "revId": "bdad1e0667b168d171faeed081a50eb9ed97f146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "170cef06_cc44875c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/validate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-10-01T17:07:41Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to inline this function, since it\u0027s trivial and it\u0027s not called directly by the unit test.",
+      "revId": "bdad1e0667b168d171faeed081a50eb9ed97f146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d738860_edd96df2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/validate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-10-01T17:07:41Z",
+      "side": 1,
+      "message": "Could it be valid?",
+      "revId": "bdad1e0667b168d171faeed081a50eb9ed97f146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
