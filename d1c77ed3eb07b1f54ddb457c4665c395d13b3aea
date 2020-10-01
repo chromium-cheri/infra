@@ -63,6 +63,30 @@
       "revId": "d1c77ed3eb07b1f54ddb457c4665c395d13b3aea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "725fedc8_a732e943",
+        "filename": "appengine/monorail/framework/test/deleteusers_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-10-01T20:32:11Z",
+      "side": 1,
+      "message": "Yeah, scoping it into this test file seems reasonable. I thought it would be too much work to make it a general test helper",
+      "parentUuid": "f33f4ac3_f159978c",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 13
+      },
+      "revId": "d1c77ed3eb07b1f54ddb457c4665c395d13b3aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
