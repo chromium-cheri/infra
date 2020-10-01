@@ -5,18 +5,22 @@
 package main
 
 import (
+	"context"
+
+	"google.golang.org/protobuf/proto"
+
 	"go.chromium.org/luci/appengine/gaemiddleware"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config/server/cfgmodule"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
+	"go.chromium.org/luci/server/tq"
 
 	"infra/appengine/cr-audit-commits/app/config"
-	cloudtasksmodule "infra/libs/grpcclient/cloudtasks"
-
-	cloudtasks "cloud.google.com/go/cloudtasks/apiv2"
+	"infra/appengine/cr-audit-commits/app/taskpb"
 )
 
 // app struct contains clients for services the app depends on.
@@ -24,16 +28,30 @@ import (
 // a tool like https://github.com/google/wire would use. Assign
 // fake implementations, doubles etc for testing.
 type app struct {
-	cloudTasksClient *cloudtasks.Client
-	opts             *server.Options
+	opts *server.Options
+}
+
+func init() {
+	tq.RegisterTaskClass(tq.TaskClass{
+		// The tq version of the /_task/auditor handler below.
+		ID:        "audit-task",
+		Prototype: (*taskpb.AuditTask)(nil),
+		Kind:      tq.FollowsContext,
+		Queue:     "default",
+		Handler: func(ctx context.Context, payload proto.Message) error {
+			task := payload.(*taskpb.AuditTask)
+			logging.Errorf(ctx, "\n\nshould do something with this task pb: %+v\n\n", task)
+			// Auditor(c)
+			return nil
+		},
+	})
 }
 
 func main() {
-	cloudtasksCfg := cloudtasksmodule.NewOptionsFromFlags()
-
 	modules := []module.Module{
 		gaeemulation.NewModuleFromFlags(),
 		cfgmodule.NewModuleFromFlags(),
+		tq.NewModuleFromFlags(),
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {
@@ -44,14 +62,8 @@ func main() {
 			FuncMap: templateFuncs,
 		}))
 
-		tasksClient, err := cloudtasksCfg.NewClient(srv.Context)
-		if err != nil {
-			return err
-		}
-
 		appServer := &app{
-			cloudTasksClient: tasksClient,
-			opts:             &srv.Options,
+			opts: &srv.Options,
 		}
 
 		srv.Routes.GET("/", templatesmw, func(c *router.Context) {

@@ -5,15 +5,16 @@
 package main
 
 import (
-	"fmt"
 	"net/http"
 	"net/url"
 
 	"go.chromium.org/luci/common/logging"
 	ds "go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/router"
-	taskspb "google.golang.org/genproto/googleapis/cloud/tasks/v2"
+	"go.chromium.org/luci/server/tq"
+
 	"infra/appengine/cr-audit-commits/app/rules"
+	"infra/appengine/cr-audit-commits/app/taskpb"
 )
 
 // Scheduler is the periodic task that:
@@ -58,20 +59,12 @@ func (a *app) Schedule(rc *router.Context) {
 				return
 			}
 
-			// Build the Task payload.
-			req := &taskspb.CreateTaskRequest{
-				Parent: "projects/" + a.opts.CloudProject + "/locations/" + a.opts.CloudRegion + "/queues/default",
-				Task: &taskspb.Task{
-					MessageType: &taskspb.Task_AppEngineHttpRequest{
-						AppEngineHttpRequest: &taskspb.AppEngineHttpRequest{
-							HttpMethod:  taskspb.HttpMethod_GET,
-							RelativeUri: fmt.Sprintf("/_task/auditor?refUrl=%s", url.QueryEscape(refConfig.RepoURL())),
-						},
-					},
+			err = tq.AddTask(ctx, &tq.Task{
+				Payload: &taskpb.AuditTask{
+					RepoUrl: refConfig.RepoURL(),
 				},
-			}
-
-			_, err = a.cloudTasksClient.CreateTask(ctx, req)
+				Title: "audit-" + url.QueryEscape(refConfig.RepoURL()),
+			})
 
 			if err != nil {
 				logging.WithError(err).Errorf(ctx, "Could not schedule audit for %s due to %s", refConfig.RepoURL(), err.Error())
