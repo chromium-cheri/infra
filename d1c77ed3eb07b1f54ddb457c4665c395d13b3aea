@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f7b291e_3008f790",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-10-01T17:51:54Z",
+      "side": 1,
+      "message": "Demo: \n\n\n1. Visit https://35528-c647f24-kweng-monorail-8447-task-formpos-dot-monorail-dev.appspot.com/p/monkeyrail/issues/list and sign in\n2. Bulk edit any one issue by appending a comment \u003e 3000 characters, example: https://paste.googleplex.com/6052986797162496\n3. Examine default module logs for this version: https://pantheon.corp.google.com/logs/viewer?project\u003dmonorail-dev\u0026src\u003dac\u0026resource\u003dgae_app%2Fmodule_id%2Fdefault%2Fversion_id%2F35528-c647f24-kweng-monorail-8447-task-formpos\u0026minLogLevel\u003d0\u0026logName\u003dprojects%2Fmonorail-dev%2Flogs%2Fappengine.googleapis.com%252Frequest_log\n3a. Filter for \"issues/bulkedit.do\"\n3b. Expect to see one entry with 302 response\n3c. Expand all and expect to see \"Enqueueing /_task/notifyBulkEdit.do task to projects/monorail-dev/locations/us-central1/queues/notifications\"\n4. Examine latency-insensitive module log for default version\n4a. Filter for \"/_task/notifyBulkEdit\"\n4b. Expect to see one entry with 200 response",
+      "revId": "d1c77ed3eb07b1f54ddb457c4665c395d13b3aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
