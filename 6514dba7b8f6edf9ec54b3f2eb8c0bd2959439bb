@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d22bdb40_2ec654ce",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-10-01T17:09:01Z",
+      "side": 1,
+      "message": "Please add a comment that this is allowed because by-model leases will alwas get a \"ready\" DUT.",
+      "revId": "6514dba7b8f6edf9ec54b3f2eb8c0bd2959439bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df62dcb8_52b510cf",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-10-01T17:09:01Z",
+      "side": 1,
+      "message": "Please add a comment that this is allowed because by-model lease will always pick a ready DUT.",
+      "revId": "6514dba7b8f6edf9ec54b3f2eb8c0bd2959439bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
