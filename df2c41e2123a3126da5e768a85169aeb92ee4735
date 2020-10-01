@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5bbab327_e431acba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-01T06:20:39Z",
+      "side": 1,
+      "message": "the user-specified IP range\u0027s format is validated at server side, so we don\u0027t have any format check in shivas.",
+      "parentUuid": "d56ee7a0_5a4b00f0",
+      "revId": "df2c41e2123a3126da5e768a85169aeb92ee4735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7055054_51cbb241",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/vlan/add_vlan.go",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "19a7ceed_7f65ee76",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/vlan/add_vlan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-01T06:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7055054_51cbb241",
+      "range": {
+        "startLine": 40,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 50
+      },
+      "revId": "df2c41e2123a3126da5e768a85169aeb92ee4735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cd1b270_555988aa",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/vlan/update_vlan.go",
         "patchSetId": 2
@@ -56,6 +98,24 @@
       "revId": "df2c41e2123a3126da5e768a85169aeb92ee4735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f41d385_c1cca6a7",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/vlan/update_vlan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-01T06:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cd1b270_555988aa",
+      "revId": "df2c41e2123a3126da5e768a85169aeb92ee4735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "fe474196_e835a4b7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/network_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-01T06:20:39Z",
+      "side": 1,
+      "message": "ack, Done",
+      "parentUuid": "07562557_3e8c6856",
+      "range": {
+        "startLine": 103,
+        "startChar": 52,
+        "endLine": 103,
+        "endChar": 71
+      },
+      "revId": "df2c41e2123a3126da5e768a85169aeb92ee4735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2bfd249_a6e2927e",
         "filename": "go/src/infra/unifiedfleet/app/controller/network_updater.go",
         "patchSetId": 2
@@ -102,6 +186,30 @@
       "revId": "df2c41e2123a3126da5e768a85169aeb92ee4735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6313ede4_4309dbdf",
+        "filename": "go/src/infra/unifiedfleet/app/controller/network_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-01T06:20:39Z",
+      "side": 1,
+      "message": "Ack, done",
+      "parentUuid": "a2bfd249_a6e2927e",
+      "range": {
+        "startLine": 110,
+        "startChar": 52,
+        "endLine": 110,
+        "endChar": 87
+      },
+      "revId": "df2c41e2123a3126da5e768a85169aeb92ee4735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
