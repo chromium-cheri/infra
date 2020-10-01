@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "c7d26ec2_494b16ed",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-01T06:12:44Z",
+      "side": 1,
+      "message": "logging is for potential debugging. I want to make sure that it\u0027s logged before any \"continue\" so that no missing logs.\n\nyep. reorganized.",
+      "parentUuid": "e2bb2350_3a2d559e",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 198,
+        "endChar": 75
+      },
+      "revId": "1d7b5cd16fe2667344bc72e48812c2fcb7a64d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d227063a_9bba3e26",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
         "patchSetId": 1
@@ -86,6 +110,30 @@
       "revId": "1d7b5cd16fe2667344bc72e48812c2fcb7a64d53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "175822de_7a7352a0",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-01T06:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d227063a_9bba3e26",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 54
+      },
+      "revId": "1d7b5cd16fe2667344bc72e48812c2fcb7a64d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
