@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "d290638c_5b11dc67",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/validate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-10-01T19:28:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "170cef06_cc44875c",
+      "revId": "bdad1e0667b168d171faeed081a50eb9ed97f146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d738860_edd96df2",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/config/validate.go",
         "patchSetId": 1
@@ -47,6 +65,24 @@
       "writtenOn": "2020-10-01T17:07:41Z",
       "side": 1,
       "message": "Could it be valid?",
+      "revId": "bdad1e0667b168d171faeed081a50eb9ed97f146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf7eea72_bd2b52ee",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/validate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-10-01T19:28:22Z",
+      "side": 1,
+      "message": "I checked the code and realized that we don\u0027t need the NotifierEmail anymore. In the past, it was used as an email address for sending mail notification. But the mail notification function has been deleted. Therefore I deleted the notifier_email in proto definition in patchset 2.",
+      "parentUuid": "9d738860_edd96df2",
       "revId": "bdad1e0667b168d171faeed081a50eb9ed97f146",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
