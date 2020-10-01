@@ -17,9 +17,11 @@ import {TemplateResult} from 'lit-html';
 import {isEmpty} from 'lodash';
 import {connect} from 'pwa-helpers';
 
+import {parseQueryStringToDict} from '../shared/helpers';
 import {router} from '../shared/router';
 import {SHARED_STYLES} from '../shared/shared-styles';
-import {store} from '../state/store';
+import {receiveQueryStore} from '../state/reducers/query';
+import {store, thunkDispatch} from '../state/store';
 
 
 @customElement('manual-repair')
@@ -51,7 +53,13 @@ export default class ManualRepair extends connect
 
   constructor() {
     super();
-    router.on('repairs', () => {this.route = html`<repair-form></repair-form>`})
+    router
+        .on('repairs',
+            (_, query) => {
+              this.route = html`<repair-form></repair-form>`;
+              const queryStore = parseQueryStringToDict(query);
+              thunkDispatch(receiveQueryStore(queryStore));
+            })
         .on('*', () => {this.route = html`<home-view></home-view>`});
     router.resolve();
   }

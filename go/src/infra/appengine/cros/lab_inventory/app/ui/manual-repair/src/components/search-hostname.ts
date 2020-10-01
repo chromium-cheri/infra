@@ -46,6 +46,15 @@ export default class SearchHostname extends connect
     this.deviceInfo = state.record.info.deviceInfo;
     this.recordInfo = state.record.info.recordInfo;
     this.user = state.user;
+
+    if (this.user.signedIn &&
+        ((this.input === '' && state.queryStore?.hostname) ||
+         (this.input !== '' && state.queryStore?.hostname &&
+          this.input !== state.queryStore?.hostname))) {
+      this.input = state.queryStore?.hostname;
+      this.queryHostname(this.input);
+      this.setPath();
+    }
   }
 
   render() {
@@ -55,6 +64,7 @@ export default class SearchHostname extends connect
           outlined
           label="Enter a hostname"
           helper="Enter a device hostname to add or update repair records."
+          value="${this.input}"
           ?disabled="${this.submitting}"
           @input="${this.handleInput}"
           @keydown="${this.keyboardListener}">
@@ -62,8 +72,16 @@ export default class SearchHostname extends connect
     `;
   }
 
+  setPath() {
+    router.pause();
+    if (this.input !== undefined)
+      router.navigate(`/repairs?hostname=${this.input}`);
+    router.resume();
+  }
+
   handleInput(e: InputEvent) {
     this.input = (<HTMLTextAreaElement>e.target!).value;
+    this.setPath();
   }
 
   getResultMessaging() {
@@ -82,19 +100,22 @@ export default class SearchHostname extends connect
     return null;
   }
 
+  queryHostname(hostname: string) {
+    this.submitting = true;
+    thunkDispatch(getRepairRecord(hostname, this.user.authHeaders))
+        .then(() => this.getResultMessaging())
+        .finally(() => {
+          this.submitting = false;
+        });
+  }
+
   keyboardListener(e: KeyboardEvent) {
     if (e.key === 'Enter') {
       thunkDispatch(clearAppMessage());
 
       e.preventDefault();
       if (this.input && this.user.signedIn) {
-        this.submitting = true;
-        thunkDispatch(getRepairRecord(this.input, this.user.authHeaders))
-            .then(() => this.getResultMessaging())
-            .then(() => router.navigate('/repairs'))
-            .finally(() => {
-              this.submitting = false;
-            });
+        this.queryHostname(this.input);
       } else if (!this.user.signedIn) {
         thunkDispatch(receiveAppMessage('Please sign in to continue!'));
       } else if (!this.input) {
