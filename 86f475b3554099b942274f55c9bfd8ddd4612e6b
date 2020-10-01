@@ -182,6 +182,30 @@
       "revId": "86f475b3554099b942274f55c9bfd8ddd4612e6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90583bd3_39224085",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-10-01T17:50:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "299bb7ce_16571223",
+      "range": {
+        "startLine": 1620,
+        "startChar": 21,
+        "endLine": 1620,
+        "endChar": 40
+      },
+      "revId": "86f475b3554099b942274f55c9bfd8ddd4612e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
