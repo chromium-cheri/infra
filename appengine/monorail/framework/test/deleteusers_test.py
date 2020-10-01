@@ -43,8 +43,11 @@ class TestWipeoutSyncCron(unittest.TestCase):
     expected_task = {
         'app_engine_http_request':
             {
-                'relative_uri':
-                    urls.SEND_WIPEOUT_USER_LISTS_TASK + '.do?limit=2&offset=0'
+                'relative_uri': urls.SEND_WIPEOUT_USER_LISTS_TASK + '.do',
+                'body': 'limit=2&offset=0',
+                'headers': {
+                    'Content-type': 'application/x-www-form-urlencoded'
+                }
             }
     }
     get_client_mock().create_task.assert_any_call(
@@ -55,8 +58,11 @@ class TestWipeoutSyncCron(unittest.TestCase):
     expected_task = {
         'app_engine_http_request':
             {
-                'relative_uri':
-                    urls.SEND_WIPEOUT_USER_LISTS_TASK + '.do?limit=2&offset=2'
+                'relative_uri': urls.SEND_WIPEOUT_USER_LISTS_TASK + '.do',
+                'body': 'limit=2&offset=2',
+                'headers': {
+                    'Content-type': 'application/x-www-form-urlencoded'
+                }
             }
     }
     get_client_mock().create_task.assert_any_call(
@@ -67,7 +73,11 @@ class TestWipeoutSyncCron(unittest.TestCase):
     expected_task = {
         'app_engine_http_request':
             {
-                'relative_uri': urls.DELETE_WIPEOUT_USERS_TASK + '.do'
+                'relative_uri': urls.DELETE_WIPEOUT_USERS_TASK + '.do',
+                'body': '',
+                'headers': {
+                    'Content-type': 'application/x-www-form-urlencoded'
+                }
             }
     }
     get_client_mock().create_task.assert_any_call(
@@ -83,10 +93,11 @@ class TestWipeoutSyncCron(unittest.TestCase):
     expected_task = {
         'app_engine_http_request':
             {
-                'relative_uri':
-                    '{}.do?limit={}&offset=0'.format(
-                        urls.SEND_WIPEOUT_USER_LISTS_TASK,
-                        deleteusers.MAX_BATCH_SIZE)
+                'relative_uri': urls.SEND_WIPEOUT_USER_LISTS_TASK + '.do',
+                'body': 'limit={}&offset=0'.format(deleteusers.MAX_BATCH_SIZE),
+                'headers': {
+                    'Content-type': 'application/x-www-form-urlencoded'
+                }
             }
     }
     get_client_mock().create_task.assert_any_call(
@@ -176,7 +187,11 @@ class DeleteWipeoutUsersTaskTest(unittest.TestCase):
     expected_task = {
         'app_engine_http_request':
             {
-                'relative_uri': urls.DELETE_USERS_TASK + '.do?' + query
+                'relative_uri': urls.DELETE_USERS_TASK + '.do',
+                'body': query,
+                'headers': {
+                    'Content-type': 'application/x-www-form-urlencoded'
+                }
             }
     }
     get_client_mock().create_task.assert_any_call(
@@ -188,7 +203,11 @@ class DeleteWipeoutUsersTaskTest(unittest.TestCase):
     expected_task = {
         'app_engine_http_request':
             {
-                'relative_uri': urls.DELETE_USERS_TASK + '.do?' + query
+                'relative_uri': urls.DELETE_USERS_TASK + '.do',
+                'body': query,
+                'headers': {
+                    'Content-type': 'application/x-www-form-urlencoded'
+                }
             }
     }
     get_client_mock().create_task.assert_any_call(
@@ -210,7 +229,11 @@ class DeleteWipeoutUsersTaskTest(unittest.TestCase):
     expected_task = {
         'app_engine_http_request':
             {
-                'relative_uri': urls.DELETE_USERS_TASK + '.do?' + query
+                'relative_uri': urls.DELETE_USERS_TASK + '.do',
+                'body': query,
+                'headers': {
+                    'Content-type': 'application/x-www-form-urlencoded'
+                }
             }
     }
     get_client_mock().create_task.assert_any_call(
