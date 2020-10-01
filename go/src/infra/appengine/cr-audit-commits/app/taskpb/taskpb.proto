@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package infra.appengine.crauditcommits.app.taskpb;
+
+option go_package = "infra/appengine/cr-audit-commits/app/taskpb";
+
+message AuditTask {
+  string repo_url = 1;
+}
