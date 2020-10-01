@@ -86,6 +86,24 @@
       "revId": "bdad1e0667b168d171faeed081a50eb9ed97f146",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f66b53fe_eb74fab2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/validate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-10-01T21:05:52Z",
+      "side": 1,
+      "message": "Ok. Note that generally once a proto is defined, \"it\u0027s forever\". That is true through only once it\u0027s actually used in practice, and especially in binary format. In our case it\u0027s in text format, so the numbering is \"safe\" to be redone if you want.",
+      "parentUuid": "cf7eea72_bd2b52ee",
+      "revId": "bdad1e0667b168d171faeed081a50eb9ed97f146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
