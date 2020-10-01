@@ -6,7 +6,6 @@ package main
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -14,13 +13,14 @@ import (
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/router"
+	"go.chromium.org/luci/server/tq"
+	"go.chromium.org/luci/server/tq/tqtesting"
 
 	"infra/appengine/cr-audit-commits/app/rules"
-	cloudtasksmodule "infra/libs/grpcclient/cloudtasks"
-
-	taskspb "google.golang.org/genproto/googleapis/cloud/tasks/v2"
+	"infra/appengine/cr-audit-commits/app/taskpb"
 
 	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 // Remaining cases that can fail, which we probably want to verify:
@@ -65,41 +65,49 @@ func TestScheduler(t *testing.T) {
 		}()
 
 		Convey("CreateTask fails", func() {
-			fakeCloudTasks := &cloudtasksmodule.FakeServer{
-				CreateTaskError: fmt.Errorf("default error for testing"),
-			}
-			fakeServer, err := fakeCloudTasks.Start(ctx)
-			defer fakeServer.Stop()
-			So(err, ShouldBeNil)
-
-			tasksClient, err := fakeCloudTasks.NewClient(ctx)
-			So(err, ShouldBeNil)
-
 			appServer := &app{
-				cloudTasksClient: tasksClient,
-				opts:             &server.Options{},
+				opts: &server.Options{},
 			}
+
+			ctx, sched := tq.TestingContext(ctx, nil)
+			c.Context = ctx
+			var succeeded tqtesting.TaskList
+			// Can tweak it more, if necessary.
+			sched.TaskSucceeded = tqtesting.TasksCollector(&succeeded)
+			sched.TaskFailed = func(ctx context.Context, task *tqtesting.Task) { panic("should not fail") }
+
 			appServer.Schedule(c)
+
+			// Simulate the Cloud Tasks run loop until there's no more pending or
+			// executing tasks left
+			sched.Run(ctx, tqtesting.StopWhenDrained())
+
 			So(w.Code, ShouldEqual, http.StatusInternalServerError)
 		})
 
 		Convey("CreateTask succeeds", func() {
-			fakeCloudTasks := &cloudtasksmodule.FakeServer{
-				CreateTaskResponse: &taskspb.Task{},
-			}
-			fakeServer, err := fakeCloudTasks.Start(ctx)
-			defer fakeServer.Stop()
-			So(err, ShouldBeNil)
-
-			tasksClient, err := fakeCloudTasks.NewClient(ctx)
-			So(err, ShouldBeNil)
 			appServer := &app{
-				cloudTasksClient: tasksClient,
-				opts:             &server.Options{},
+				opts: &server.Options{},
 			}
+
+			ctx, sched := tq.TestingContext(ctx, nil)
+			c.Context = ctx
+			var succeeded tqtesting.TaskList
+			// Can tweak it more, if necessary.
+			sched.TaskSucceeded = tqtesting.TasksCollector(&succeeded)
+			sched.TaskFailed = func(ctx context.Context, task *tqtesting.Task) { panic("should not fail") }
+
 			appServer.Schedule(c)
 
+			// Simulate the Cloud Tasks run loop until there's no more pending or
+			// executing tasks left
+			sched.Run(ctx, tqtesting.StopWhenDrained())
+
 			So(w.Code, ShouldEqual, http.StatusOK)
+			So(succeeded.Payloads(), ShouldResembleProto, []*taskpb.AuditTask{
+				{RepoUrl: "https://new.googlesource.com/new.git/+/master"},
+			})
+
 		})
 	})
 }
