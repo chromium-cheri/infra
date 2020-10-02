@@ -40,31 +40,45 @@ def str_attr_field(attr):
   )
 
 _BUILD_FIELDS = {
-    'bucket': BuildMetricField(
-        value_type=str,
-        field_type=gae_ts_mon.StringField,
-        getter=lambda b: api_common.legacy_bucket_name(b.bucket_id, b.is_luci),
-    ),
-    'builder': BuildMetricField(
-        value_type=str,
-        field_type=gae_ts_mon.StringField,
-        getter=lambda b: b.proto.builder.builder,
-    ),
-    'canary': BuildMetricField(
-        value_type=bool,
-        field_type=gae_ts_mon.BooleanField,
-        getter=lambda b: b.canary,
-    ),
-    'cancelation_reason': str_attr_field('cancelation_reason'),
-    'failure_reason': str_attr_field('failure_reason'),
-    'result': str_attr_field('result'),
-    'status': str_attr_field('status_legacy'),
-    'user_agent': BuildMetricField(
-        value_type=str,
-        field_type=gae_ts_mon.StringField,
-        getter=lambda b: (
-            dict(buildtags.parse(t) for t in b.tags).get('user_agent')),
-    ),
+    'bucket':
+        BuildMetricField(
+            value_type=str,
+            field_type=gae_ts_mon.StringField,
+            getter=lambda b: b.proto.builder.bucket,
+        ),
+    'project':
+        BuildMetricField(
+            value_type=str,
+            field_type=gae_ts_mon.StringField,
+            getter=lambda b: b.proto.builder.project,
+        ),
+    'builder':
+        BuildMetricField(
+            value_type=str,
+            field_type=gae_ts_mon.StringField,
+            getter=lambda b: b.proto.builder.builder,
+        ),
+    'canary':
+        BuildMetricField(
+            value_type=bool,
+            field_type=gae_ts_mon.BooleanField,
+            getter=lambda b: b.canary,
+        ),
+    'cancelation_reason':
+        str_attr_field('cancelation_reason'),
+    'failure_reason':
+        str_attr_field('failure_reason'),
+    'result':
+        str_attr_field('result'),
+    'status':
+        str_attr_field('status_legacy'),
+    'user_agent':
+        BuildMetricField(
+            value_type=str,
+            field_type=gae_ts_mon.StringField,
+            getter=lambda b:
+            (dict(buildtags.parse(t) for t in b.tags).get('user_agent')),
+        ),
 }
 _METRIC_PREFIX_PROD = 'buildbucket/builds/'
 _METRIC_PREFIX_EXPERIMENTAL = 'buildbucket/builds-experimental/'
