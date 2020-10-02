@@ -80,6 +80,30 @@
       "revId": "020d513d5594fd5979ed19cf7a46474696145096",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f9be4d9_668c8ce1",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-10-02T22:54:40Z",
+      "side": 1,
+      "message": "people don\u0027t usually migrate easily, and TBH i have enough migrations on team\u0027s hands. If you are willing to do it all, then we can consider this.\n\nBtw, why not emit an entirely new metric, say with v2 prefix? Then you\u0027d be able to migrate to it first and announce migration to others and given them 6 months.",
+      "parentUuid": "1701fcdf_f68032bf",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 52
+      },
+      "revId": "020d513d5594fd5979ed19cf7a46474696145096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
