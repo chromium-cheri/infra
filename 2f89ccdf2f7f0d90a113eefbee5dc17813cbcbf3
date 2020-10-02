@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31f2da09_deb62c15",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-10-02T20:48:15Z",
+      "side": 1,
+      "message": "I fixed this but I\u0027m not sure whether it\u0027s correct?",
+      "revId": "2f89ccdf2f7f0d90a113eefbee5dc17813cbcbf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
