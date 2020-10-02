@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14a0e887_54e857c3",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/search-hostname.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-02T20:04:23Z",
+      "side": 1,
+      "message": "should be a helper function",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 54
+      },
+      "revId": "b7044d02f6c861dbef78db05e164e7daade011ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "289e75cc_edf917b2",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/search-hostname.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-02T20:04:23Z",
+      "side": 1,
+      "message": "google3 code style is to have {} after if.",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 33
+      },
+      "revId": "b7044d02f6c861dbef78db05e164e7daade011ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7519d5d5_94cc5005",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/shared/helpers.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-02T20:04:23Z",
+      "side": 1,
+      "message": "add return type",
+      "range": {
+        "startLine": 11,
+        "startChar": 59,
+        "endLine": 11,
+        "endChar": 61
+      },
+      "revId": "b7044d02f6c861dbef78db05e164e7daade011ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
