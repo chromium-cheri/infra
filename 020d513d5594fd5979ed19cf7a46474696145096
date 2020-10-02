@@ -56,6 +56,30 @@
       "revId": "020d513d5594fd5979ed19cf7a46474696145096",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1701fcdf_f68032bf",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2020-10-02T21:26:03Z",
+      "side": 1,
+      "message": "Good point. I can fix our dashboards, but http://shortn/_FmDNW2Milf says there are 39 files with this, so that\u0027s a fairly big number.\n\nWe should probably make a like actual automon buildbucket dashboard. Although maybe that wouldn\u0027t really work. But that would avoid these issues probably.\n\nWe could add a \u0027bucket_v2\u0027 field, put this there, tell people to change, then get rid of bucket_v2. I think that\u0027s ok for metric fields?",
+      "parentUuid": "c81d5d8e_ddcc0f22",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 52
+      },
+      "revId": "020d513d5594fd5979ed19cf7a46474696145096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
