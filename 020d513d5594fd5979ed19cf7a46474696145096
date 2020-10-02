@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "6a08b3c0_0ead7fd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-10-02T23:38:27Z",
+      "side": 1,
+      "message": "How urgent is this?",
+      "revId": "020d513d5594fd5979ed19cf7a46474696145096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c81d5d8e_ddcc0f22",
         "filename": "appengine/cr-buildbucket/metrics.py",
         "patchSetId": 2
@@ -95,6 +112,30 @@
       "side": 1,
       "message": "people don\u0027t usually migrate easily, and TBH i have enough migrations on team\u0027s hands. If you are willing to do it all, then we can consider this.\n\nBtw, why not emit an entirely new metric, say with v2 prefix? Then you\u0027d be able to migrate to it first and announce migration to others and given them 6 months.",
       "parentUuid": "1701fcdf_f68032bf",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 52
+      },
+      "revId": "020d513d5594fd5979ed19cf7a46474696145096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dca4a9d9_e1fdb650",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-10-02T23:38:27Z",
+      "side": 1,
+      "message": "From one perspective making the breaking change is better because we only have to port one thing over to Buildbucket in Go. If you add a second metric then you\u0027re creating more work for us. In general anyone making changes to Python Buildbucket is being asked to make the same changes to Go Buildbucket, so you may be on the hook for that as well if there are two metrics (vs. one metric it\u0027s the same amount of work for us to port either the old or new version of the metric).\n\nThat said, certainly we don\u0027t want to break all users of Buildbucket so the second metric is safer, but will require coordinating with all teams relying on the old version of the metrics to migrate their dashboards. I don\u0027t really know what this entails, nor do I know anything about automon.",
+      "parentUuid": "1f9be4d9_668c8ce1",
       "range": {
         "startLine": 47,
         "startChar": 12,
