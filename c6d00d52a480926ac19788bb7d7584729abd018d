@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0af90065_4abb563c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-10-02T21:01:16Z",
+      "side": 1,
+      "message": "PTAL\n\nBefore the change: https://ci.chromium.org/ui/inv/u-chanli-2020-10-02-19-20-00-425f993436488906/test-results\n\nAfter the change: https://ci.chromium.org/ui/inv/u-chanli-2020-10-02-19-47-00-f28779c46457ae08/test-results",
+      "revId": "c6d00d52a480926ac19788bb7d7584729abd018d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
