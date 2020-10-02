@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b148437_1ded0f96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2020-10-02T00:13:12Z",
+      "side": 1,
+      "message": "PTAL. Is this reasonable? \n\nContext is that i\u0027m trying to make our dashboards be consistent about how we use bucket, and the metrics are using the old style. I vaguely remember we added the \u0027luci\u0027 prefix while we were migrating away from buildbot.\n\nIf you don\u0027t want to land this because of buildbucket rewrite I can handle it internally.",
+      "revId": "020d513d5594fd5979ed19cf7a46474696145096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
