@@ -26,6 +26,6 @@ tar -xzf ${ARCHIVE_PATH}
 cd $(get_archive_dir ${ARCHIVE_PATH})
 
 export PYTHONPATH=${XPYTHONPATH}
-python \
+${PYTHON:-python} \
   setup.py install \
   --prefix=${CROSS_PREFIX}
