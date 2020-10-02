@@ -16,6 +16,46 @@
       "revId": "020d513d5594fd5979ed19cf7a46474696145096",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "788564ed_95516005",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-10-02T21:23:15Z",
+      "side": 1,
+      "message": "I don\u0027t think this should land -- see comment,\nbut I defer to Sana for ultimate approval/disapproval.",
+      "revId": "020d513d5594fd5979ed19cf7a46474696145096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c81d5d8e_ddcc0f22",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-10-02T21:23:15Z",
+      "side": 1,
+      "message": "this is backwards incompatible. Can we be certain it won\u0027t break alerts/dashboards for other customers?",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 52
+      },
+      "revId": "020d513d5594fd5979ed19cf7a46474696145096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
