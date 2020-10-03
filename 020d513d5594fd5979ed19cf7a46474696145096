@@ -145,6 +145,30 @@
       "revId": "020d513d5594fd5979ed19cf7a46474696145096",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68047038_6ee10730",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-10-03T00:16:07Z",
+      "side": 1,
+      "message": "We need to coordinate with all teams relying on the old version, either we updates the existing metrics with backward-incompatible changes or create new metrics.\n\nIf we make the breaking changes, then we need to announce that other teams\u0027 alerts will stop working until a follow-up patch is made. It is not going to be as simple as it may sound.\nTeams won\u0027t be able to test their CLs for monitoring updates. First of all, \"metric:project\" doesn\u0027t exist yet, and, therefore, presubmit will fail with an error like \"unknown metric field\".\n\nYes, we can add a separate CL to just populate metric:project, first, though.\nEven if we add a separate CL to populate metric:project, teams may not be able to update their monitoring configs such that it works with both legacy and new buckets. \n\nAt the worst case,\n(1) each team prepared a CL which they believe should work.\n(2) We push this CL with breaking changes.\n(3) We send a PSA, and ask all teams to submit their CL asap.\n(4a) for magical reasons, we have to revert this CL.....oops\nor\n(4b) Some of the CLs that the team prepared to update the monitoring configs didn\u0027t work well. well....\n\nIf we assume that everything will go smoothly, then it\u0027s all good.\n\n-----------------------------------------\n+1 for making a new set of metrics, like /chrome/infra/luci_builds, builds_v2, or similar.\nHopefully, all teams will update their monitoring configs in a reasonable period of time, like in the following week of new metrics submitted.\n\nThen, we can delete the existing metric definitions from pybb, and we won\u0027t have to port the legacy metrics to gobb.",
+      "parentUuid": "dca4a9d9_e1fdb650",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 52
+      },
+      "revId": "020d513d5594fd5979ed19cf7a46474696145096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
