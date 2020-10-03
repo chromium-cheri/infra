@@ -93,6 +93,9 @@ service Fleet {
   // Delete delete the machine
   rpc DeleteMachine(DeleteMachineRequest) returns (google.protobuf.Empty);
 
+  // Rename rename the machine
+  rpc RenameMachine(RenameMachineRequest) returns (proto.Machine);
+
   // Import machines from sources
   //
   // This doesn't return google.longrunning.Operation as the corresponding
@@ -723,6 +726,20 @@ message ListMachinesResponse {
 message DeleteMachineRequest {
   // The name of the Machine to delete
   string name = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = { type: "unified-fleet-system.appspot.com/Machine" }
+  ];
+}
+
+message RenameMachineRequest {
+  // The name of the Machine to rename
+  string name = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = { type: "unified-fleet-system.appspot.com/Machine" }
+  ];
+
+  // The new name of the Machine
+  string new_name = 2 [
     (google.api.field_behavior) = REQUIRED,
     (google.api.resource_reference) = { type: "unified-fleet-system.appspot.com/Machine" }
   ];

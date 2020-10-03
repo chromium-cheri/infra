@@ -311,6 +311,23 @@ func updateIndexingForMachineResources(ctx context.Context, oldMachine *ufspb.Ma
 			for _, vm := range vms {
 				vm.Zone = v
 			}
+		case "machine":
+			for _, machinelse := range machinelses {
+				machines := machinelse.GetMachines()
+				for i := range machines {
+					if machines[i] == oldIndexMap["machine"] {
+						machines[i] = v
+						break
+					}
+				}
+				machinelse.Machines = machines
+			}
+			for _, nic := range nics {
+				nic.Machine = v
+			}
+			for _, drac := range dracs {
+				drac.Machine = v
+			}
 		}
 	}
 
@@ -429,6 +446,57 @@ func DeleteMachine(ctx context.Context, id string) error {
 		return errors.Annotate(err, "DeleteMachine - failed to delete machine and its associated nics and drac in datastore").Err()
 	}
 	return nil
+}
+
+// RenameMachine renames the machine and updates the associated nics, drac and machinelse in datastore
+func RenameMachine(ctx context.Context, oldName, newName string) (*ufspb.Machine, error) {
+	var machine *ufspb.Machine
+	var err error
+	f := func(ctx context.Context) error {
+		// Get the old machine
+		machine, err = registration.GetMachine(ctx, oldName)
+		if status.Code(err) == codes.Internal {
+			return errors.Annotate(err, "failed to get machine %s", oldName).Err()
+		}
+		if machine == nil {
+			return status.Errorf(codes.NotFound, ufsds.NotFound)
+		}
+		oldMachineCopy := proto.Clone(machine).(*ufspb.Machine)
+		hc := getMachineHistoryClient(oldMachineCopy)
+
+		// Update indexing for MachineLSE/Drac/Nic with new Machine name
+		indexMap := map[string]string{"machine": newName}
+		oldIndexMap := map[string]string{"machine": oldName}
+		if err := updateIndexingForMachineResources(ctx, machine, indexMap, oldIndexMap, hc); err != nil {
+			return errors.Annotate(err, "failed to update indexing").Err()
+		}
+
+		// Delete old machine
+		err = registration.DeleteMachine(ctx, machine.Name)
+		if err != nil {
+			return err
+		}
+
+		// Create new machine
+		machine.Name = newName
+		_, err = registration.BatchUpdateMachines(ctx, []*ufspb.Machine{machine})
+		if err != nil {
+			return err
+		}
+
+		// Log history change events
+		hc.LogMachineChanges(oldMachineCopy, machine)
+		return hc.SaveChangeEvents(ctx)
+	}
+
+	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
+		return nil, errors.Annotate(err, "RenameMachine - failed to rename machine in datastore").Err()
+	}
+	// Nics or Drac info not associated with CrOS machines, yet.
+	if machine.GetChromeBrowserMachine() != nil {
+		setMachine(ctx, machine)
+	}
+	return machine, nil
 }
 
 // ImportMachines creates or updates a batch of machines in datastore

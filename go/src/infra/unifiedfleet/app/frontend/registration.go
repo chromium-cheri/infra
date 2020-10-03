@@ -155,6 +155,23 @@ func (fs *FleetServerImpl) DeleteMachine(ctx context.Context, req *ufsAPI.Delete
 	return &empty.Empty{}, err
 }
 
+// RenameMachine renames the machine in database.
+func (fs *FleetServerImpl) RenameMachine(ctx context.Context, req *ufsAPI.RenameMachineRequest) (rsp *ufspb.Machine, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
+	machine, err := controller.RenameMachine(ctx, util.RemovePrefix(req.Name), util.RemovePrefix(req.NewName))
+	if err != nil {
+		return nil, err
+	}
+	// https://aip.dev/122 - as per AIP guideline
+	machine.Name = util.AddPrefix(util.MachineCollection, machine.Name)
+	return machine, err
+}
+
 // ImportMachines imports the machines from parent sources.
 func (fs *FleetServerImpl) ImportMachines(ctx context.Context, req *ufsAPI.ImportMachinesRequest) (rsp *status.Status, err error) {
 	defer func() {
