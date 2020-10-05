@@ -10,8 +10,10 @@ import (
 	"fmt"
 	"regexp"
 	"strconv"
+	"strings"
 
 	"go.chromium.org/luci/common/logging"
+	infons "go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/openid"
@@ -34,6 +36,9 @@ import (
 // error to update their client to this major version or above.
 const SupportedClientMajorVersionNumber = 3
 
+const osNamepsace = "os"
+const browserNamespace = "browser"
+
 func main() {
 	modules := []module.Module{
 		gaeemulation.NewModuleFromFlags(),
@@ -52,6 +57,7 @@ func main() {
 
 		srv.Context = config.Use(srv.Context, cfgLoader.Config())
 		srv.RegisterUnaryServerInterceptor(versionInterceptor)
+		srv.RegisterUnaryServerInterceptor(namespaceInterceptor)
 		frontend.InstallServices(srv.PRPC)
 
 		// Add authenticator for handling JWT tokens. This is required to
@@ -67,6 +73,30 @@ func main() {
 		frontend.InstallHandlers(srv.Routes, router.NewMiddlewareChain(openIDCheck.GetMiddleware()))
 		return nil
 	})
+}
+
+// namespaceInterceptor interceptor to set namespace for the datastore
+func namespaceInterceptor(ctx context.Context, req interface{}, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (resp interface{}, err error) {
+	md, ok := metadata.FromIncomingContext(ctx)
+	if !ok {
+		return nil, status.Errorf(codes.InvalidArgument, "Retrieving metadata failed.")
+	}
+	namespace, ok := md["namespace"]
+	if !ok {
+		return nil, status.Errorf(codes.InvalidArgument, "namespace not set in the context metadata. Please set it as either browser or os")
+	}
+	ns := strings.ToLower(namespace[0])
+	if ns != osNamepsace && ns != browserNamespace {
+		return nil, status.Errorf(codes.InvalidArgument, "namespace is set as %s in the context metadata. Please set it as either browser or os", namespace[0])
+	}
+	if ns == osNamepsace {
+		ctx, err = infons.Namespace(ctx, osNamepsace)
+		if err != nil {
+			return nil, err
+		}
+	}
+	resp, err = handler(ctx, req)
+	return
 }
 
 // versionInterceptor interceptor to handle client version check per RPC call
