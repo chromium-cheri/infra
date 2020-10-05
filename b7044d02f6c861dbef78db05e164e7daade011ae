@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d0094be_033fd13b",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/components/search-hostname.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-05T20:56:32Z",
+      "side": 1,
+      "message": "actually I mean the whole codes in \"if\" should be a helper function.",
+      "parentUuid": "f71b9930_72e47f4e",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 54
+      },
+      "revId": "b7044d02f6c861dbef78db05e164e7daade011ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "289e75cc_edf917b2",
