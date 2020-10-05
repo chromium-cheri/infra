@@ -131,6 +131,7 @@ var ruleMap = map[string]*rules.RefConfig{
 					"chromeos/profiles",
 				}),
 			"autoroll-rules-chromium-internal": rules.AutoRollRules("chromium-internal-autoroll@skia-corp.google.com.iam.gserviceaccount.com", []string{"DEPS"}, nil),
+			"autoroll-rules-weblayer":          rules.AutoRollRules("chrome-weblayer-builder@chops-service-accounts.iam.gserviceaccount.com", nil, []string{"testing/buildbot/variants.pyl"}),
 			"autoroll-rules-wpt":               rules.AutoRollRules("wpt-autoroller@chops-service-accounts.iam.gserviceaccount.com", nil, []string{"third_party/blink/web_tests"}),
 			"findit-rules": {
 				Account: "findit-for-me@appspot.gserviceaccount.com",
