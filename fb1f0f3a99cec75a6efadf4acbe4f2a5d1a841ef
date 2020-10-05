@@ -16,6 +16,24 @@
       "message": "optional\n\nyou can now do:\n\n  configs :\u003d Get(c).RefConfigs\n  out :\u003d make(map[string]*rules.RefConfig, len(configs))\n  for k, refConfig :\u003d range configs {\n    ...\n  }\n  return out",
       "revId": "fb1f0f3a99cec75a6efadf4acbe4f2a5d1a841ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "994eb15e_ffb99fd3",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-10-05T19:46:06Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "3d1762b5_94500506",
+      "revId": "fb1f0f3a99cec75a6efadf4acbe4f2a5d1a841ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
