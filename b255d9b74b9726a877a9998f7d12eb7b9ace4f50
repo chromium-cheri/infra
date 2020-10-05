@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "322620d7_d2459fa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-05T21:09:20Z",
+      "side": 1,
+      "message": "could we separate this CL to proto \u0026 tooling \u0026 backend? to make CL short enough.",
+      "revId": "b255d9b74b9726a877a9998f7d12eb7b9ace4f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd2233a_6b53a862",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-05T21:09:20Z",
+      "side": 1,
+      "message": "oldname?",
+      "range": {
+        "startLine": 736,
+        "startChar": 9,
+        "endLine": 736,
+        "endChar": 13
+      },
+      "revId": "b255d9b74b9726a877a9998f7d12eb7b9ace4f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f8beea_0759ded9",
+        "filename": "go/src/infra/unifiedfleet/app/controller/change.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-05T21:09:20Z",
+      "side": 1,
+      "message": "if it\u0027s a rename change,  could we just move the check to the very beginning:\n\nif oldData.GetName() !\u003d newData.GetName() {\n    hc.changes \u003d append(hc.changes, logLifeCycle(resourceName, \"machine\", LifeCycleRename)...)\nhc.changes \u003d append(hc.changes, logLifeCycle(machines/(old name), \"machine\", LifeCycleRename)...)\n}\n\nthe name change will affect the resourceName.",
+      "range": {
+        "startLine": 129,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 114
+      },
+      "revId": "b255d9b74b9726a877a9998f7d12eb7b9ace4f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
