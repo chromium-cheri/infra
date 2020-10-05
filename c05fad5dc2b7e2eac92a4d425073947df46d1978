@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b1e1bf_c42fb327",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-10-05T20:55:46Z",
+      "side": 1,
+      "message": "Bypass the CQ due to the timed out `infra-try-mac` job.",
+      "revId": "c05fad5dc2b7e2eac92a4d425073947df46d1978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
