@@ -89,6 +89,11 @@ var (
 	VirtualDatacenterFilterName string = "vdc"
 )
 
+var (
+	OSNamepsace      = "os"
+	BrowserNamespace = "browser"
+)
+
 const separator string = "/"
 
 // GetPageSize gets the correct page size for List pagination
