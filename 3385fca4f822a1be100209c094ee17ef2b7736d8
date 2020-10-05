@@ -16,6 +16,23 @@
       "message": "This failure is unrelated so you can just submit this without going through CQ by doing \"Submit\" from the \"...\" menu.",
       "revId": "3385fca4f822a1be100209c094ee17ef2b7736d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce242b7_3167d821",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-10-05T18:31:41Z",
+      "side": 1,
+      "message": "I\u0027m trying to bypass the CQ because the infra-try-mac builder timed out 3 times and seemed to be overloaded.",
+      "revId": "3385fca4f822a1be100209c094ee17ef2b7736d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
