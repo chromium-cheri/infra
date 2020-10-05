@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8847e840_c00c6b3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-05T22:18:47Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "322620d7_d2459fa1",
+      "revId": "b255d9b74b9726a877a9998f7d12eb7b9ace4f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fd2233a_6b53a862",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f132c434_f2fca972",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-05T22:18:47Z",
+      "side": 1,
+      "message": "Feel like keeping it name sounds better as you are renaming the current_name with new_name.",
+      "parentUuid": "7fd2233a_6b53a862",
+      "range": {
+        "startLine": 736,
+        "startChar": 9,
+        "endLine": 736,
+        "endChar": 13
+      },
+      "revId": "b255d9b74b9726a877a9998f7d12eb7b9ace4f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54f8beea_0759ded9",
         "filename": "go/src/infra/unifiedfleet/app/controller/change.go",
         "patchSetId": 2
@@ -54,6 +96,30 @@
       "writtenOn": "2020-10-05T21:09:20Z",
       "side": 1,
       "message": "if it\u0027s a rename change,  could we just move the check to the very beginning:\n\nif oldData.GetName() !\u003d newData.GetName() {\n    hc.changes \u003d append(hc.changes, logLifeCycle(resourceName, \"machine\", LifeCycleRename)...)\nhc.changes \u003d append(hc.changes, logLifeCycle(machines/(old name), \"machine\", LifeCycleRename)...)\n}\n\nthe name change will affect the resourceName.",
+      "range": {
+        "startLine": 129,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 114
+      },
+      "revId": "b255d9b74b9726a877a9998f7d12eb7b9ace4f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "253700e8_2cef7b76",
+        "filename": "go/src/infra/unifiedfleet/app/controller/change.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-05T22:18:47Z",
+      "side": 1,
+      "message": "line 111 sets resourceName to newData.GetName(). That take care of it right?",
+      "parentUuid": "54f8beea_0759ded9",
       "range": {
         "startLine": 129,
         "startChar": 1,
