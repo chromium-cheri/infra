@@ -152,6 +152,30 @@
       },
       "revId": "b255d9b74b9726a877a9998f7d12eb7b9ace4f50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "313818f5_0712261a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/change.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-05T22:32:37Z",
+      "side": 1,
+      "message": "I saw your code snippet in more detail. Ill add the records for old name and new name.",
+      "parentUuid": "0d25747c_872d37a6",
+      "range": {
+        "startLine": 129,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 114
+      },
+      "revId": "b255d9b74b9726a877a9998f7d12eb7b9ace4f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
