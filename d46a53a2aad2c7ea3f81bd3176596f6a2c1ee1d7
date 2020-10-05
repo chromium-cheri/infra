@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "929dec81_b4d4a54d",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Please add unit test for this file as part of this CL.",
       "revId": "d46a53a2aad2c7ea3f81bd3176596f6a2c1ee1d7",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "698a6efc_ee21e0bd",
         "filename": "/PATCHSET_LEVEL",
@@ -32,10 +33,28 @@
       "message": "Gotcha, I\u0027ll upload it in the following patchsets",
       "parentUuid": "929dec81_b4d4a54d",
       "revId": "d46a53a2aad2c7ea3f81bd3176596f6a2c1ee1d7",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03135928_1be9bc50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-05T23:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "698a6efc_ee21e0bd",
+      "revId": "d46a53a2aad2c7ea3f81bd3176596f6a2c1ee1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "a5a64847_5f0c6b2c",
         "filename": "go/src/infra/cmd/package_index/utils.go",
@@ -49,10 +68,10 @@
       "side": 1,
       "message": "Where is this used? I wonder if we should be using stringset and make it O(1)",
       "revId": "d46a53a2aad2c7ea3f81bd3176596f6a2c1ee1d7",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "910b0d4d_e3710ef5",
         "filename": "go/src/infra/cmd/package_index/utils.go",
@@ -67,10 +86,28 @@
       "message": "The majority is from isMojomTarget[1] and once in the Mojom part of _GenerateUnitFiles[2]\n\nI don\u0027t think it\u0027s a bad idea to use stringset, but given its usages here, what do you think?\n\n[1]https://source.chromium.org/chromium/chromium/tools/build/+/master:recipes/recipe_modules/codesearch/resources/package_index.py;l\u003d384;drc\u003d148f326679ac909a6afb4b265722ad8c2161285d\n[2]https://source.chromium.org/chromium/chromium/tools/build/+/master:recipes/recipe_modules/codesearch/resources/package_index.py;l\u003d712;drc\u003d148f326679ac909a6afb4b265722ad8c2161285d",
       "parentUuid": "a5a64847_5f0c6b2c",
       "revId": "d46a53a2aad2c7ea3f81bd3176596f6a2c1ee1d7",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f894fa62_4eee07ce",
+        "filename": "go/src/infra/cmd/package_index/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-05T23:11:59Z",
+      "side": 1,
+      "message": "I decided to remove it and replace its usage with stringset",
+      "parentUuid": "910b0d4d_e3710ef5",
+      "revId": "d46a53a2aad2c7ea3f81bd3176596f6a2c1ee1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "e4c6ec86_447f3417",
         "filename": "go/src/infra/cmd/package_index/utils.go",
@@ -90,10 +127,10 @@
         "endChar": 6
       },
       "revId": "d46a53a2aad2c7ea3f81bd3176596f6a2c1ee1d7",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "fb470b05_423555b2",
         "filename": "go/src/infra/cmd/package_index/utils.go",
@@ -114,10 +151,10 @@
         "endChar": 6
       },
       "revId": "d46a53a2aad2c7ea3f81bd3176596f6a2c1ee1d7",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "e3ed51d6_cdbb8027",
         "filename": "go/src/infra/cmd/package_index/utils.go",
@@ -131,10 +168,10 @@
       "side": 1,
       "message": "Since this is used only for mojom, I suggest to move it to mojom parser.",
       "revId": "d46a53a2aad2c7ea3f81bd3176596f6a2c1ee1d7",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "7bcf6411_1d01ba61",
         "filename": "go/src/infra/cmd/package_index/utils.go",
@@ -149,8 +186,7 @@
       "message": "Done",
       "parentUuid": "e3ed51d6_cdbb8027",
       "revId": "d46a53a2aad2c7ea3f81bd3176596f6a2c1ee1d7",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
