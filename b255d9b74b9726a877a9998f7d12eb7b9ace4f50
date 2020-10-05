@@ -128,6 +128,30 @@
       },
       "revId": "b255d9b74b9726a877a9998f7d12eb7b9ace4f50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d25747c_872d37a6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/change.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-05T22:29:49Z",
+      "side": 1,
+      "message": "I\u0027m a little worried about for the old name, we don\u0027t have any change record to reflect it\u0027s renamed.",
+      "parentUuid": "253700e8_2cef7b76",
+      "range": {
+        "startLine": 129,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 114
+      },
+      "revId": "b255d9b74b9726a877a9998f7d12eb7b9ace4f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
