@@ -34,6 +34,24 @@
       "parentUuid": "42c7146b_bb12f806",
       "revId": "9b3075c7d83f9966dead6816c204fedcfce9bc92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58e018ba_522f26f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2020-10-06T20:20:39Z",
+      "side": 1,
+      "message": "Sound good, and thanks for looking into that. I feel it\u0027s probably hard to guarantee that get state never fail, so the question probably should convert to in such scenario(DUT get state fail):\n1. Will the defaulted needs_deploy state override existing dut_state in UFS?\n2. Will the DUT state recover automatically later if get_state working again, in the case of outage or transient failure.",
+      "parentUuid": "40a7f018_6db8ddf8",
+      "revId": "9b3075c7d83f9966dead6816c204fedcfce9bc92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
