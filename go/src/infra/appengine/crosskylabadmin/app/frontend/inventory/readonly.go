@@ -445,7 +445,8 @@ func getCrosVersionFromServoHost(ctx context.Context, ic inventoryClient, hostna
 	if looksLikeLabstation(hostname) {
 		dut, err := getDUT(ctx, ic, hostname)
 		if err != nil {
-			return "", errors.Annotate(err, "get labstation dut info").Err()
+			logging.Infof(ctx, "get labstation dut info; %s", err)
+			return "", nil
 		}
 		buildTarget := dut.GetCommon().GetLabels().GetBoard()
 		model := dut.GetCommon().GetLabels().GetModel()
