@@ -91,6 +91,14 @@ var (
 
 const separator string = "/"
 
+// Namesapce names in the datastore
+var (
+	OSNamespace      = "os"
+	BrowserNamespace = "browser"
+	//namespace key value in the incoming context metadata
+	Namespace = "namespace"
+)
+
 // GetPageSize gets the correct page size for List pagination
 func GetPageSize(pageSize int32) int32 {
 	switch {
