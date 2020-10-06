@@ -66,11 +66,19 @@ func dump(ctx context.Context) error {
 	ctx = logging.SetLevel(ctx, logging.Info)
 	// Execute importing before dumping
 	err1 := importCrimson(ctx)
+	// dump the default namespace(browser) data to BQ
 	err2 := dumpToBQ(ctx)
-	if err1 == nil && err2 == nil {
+	// dump the os namesapce(OS) data to BQ
+	var err3 error
+	ctx, err3 = util.SetupNamespace(ctx, util.OSNamespace)
+	if err3 != nil {
+		return errors.NewMultiError(err1, err2, err3)
+	}
+	err3 = dumpToBQ(ctx)
+	if err1 == nil && err2 == nil && err3 == nil {
 		return nil
 	}
-	return errors.NewMultiError(err1, err2)
+	return errors.NewMultiError(err1, err2, err3)
 }
 
 func dumpToBQ(ctx context.Context) (err error) {
@@ -108,8 +116,19 @@ func dumpChangeEvent(ctx context.Context) (err error) {
 		dumpChangeEventTick.Add(ctx, 1, err == nil)
 	}()
 	ctx = logging.SetLevel(ctx, logging.Info)
-	logging.Debugf(ctx, "Dumping change event to BQ")
-	return dumpChangeEventHelper(ctx, get(ctx))
+	logging.Debugf(ctx, "Dumping browser change event to BQ")
+	err1 := dumpChangeEventHelper(ctx, get(ctx))
+
+	logging.Debugf(ctx, "Dumping os change event to BQ")
+	ctx, err = util.SetupNamespace(ctx, util.OSNamespace)
+	if err != nil {
+		return errors.NewMultiError(err1, err)
+	}
+	err = dumpChangeEventHelper(ctx, get(ctx))
+	if err1 == nil && err == nil {
+		return nil
+	}
+	return errors.NewMultiError(err1, err)
 }
 
 func dumpChangeSnapshots(ctx context.Context) (err error) {
@@ -117,14 +136,30 @@ func dumpChangeSnapshots(ctx context.Context) (err error) {
 		dumpChangeSnapshotTick.Add(ctx, 1, err == nil)
 	}()
 	ctx = logging.SetLevel(ctx, logging.Info)
-	logging.Debugf(ctx, "Dumping change snapshots to BQ")
-	return dumpChangeSnapshotHelper(ctx, get(ctx))
+	logging.Debugf(ctx, "Dumping browser change snapshots to BQ")
+	err1 := dumpChangeSnapshotHelper(ctx, get(ctx))
+
+	logging.Debugf(ctx, "Dumping os change snapshots to BQ")
+	ctx, err = util.SetupNamespace(ctx, util.OSNamespace)
+	if err != nil {
+		return errors.NewMultiError(err1, err)
+	}
+	err = dumpChangeSnapshotHelper(ctx, get(ctx))
+	if err1 == nil && err == nil {
+		return nil
+	}
+	return errors.NewMultiError(err1, err)
 }
 
 func dumpCrosInventory(ctx context.Context) (err error) {
 	defer func() {
 		dumpCrosInventoryTick.Add(ctx, 1, err == nil)
 	}()
+	// In UFS write to 'os' namespace
+	ctx, err = util.SetupNamespace(ctx, util.OSNamespace)
+	if err != nil {
+		return err
+	}
 	ctx = logging.SetLevel(ctx, logging.Info)
 	return importCrosInventory(ctx)
 }
@@ -133,6 +168,11 @@ func dumpCrosNetwork(ctx context.Context) (err error) {
 	defer func() {
 		dumpCrosNetworkTick.Add(ctx, 1, err == nil)
 	}()
+	// In UFS write to 'os' namespace
+	ctx, err = util.SetupNamespace(ctx, util.OSNamespace)
+	if err != nil {
+		return err
+	}
 	return importCrosNetwork(ctx)
 }
 
