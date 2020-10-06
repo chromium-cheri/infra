@@ -5,8 +5,11 @@
 package util
 
 import (
+	"context"
 	"fmt"
 	"strings"
+
+	"go.chromium.org/luci/gae/service/info"
 
 	ufspb "infra/unifiedfleet/api/v1/proto"
 )
@@ -98,6 +101,11 @@ var (
 	//namespace key value in the incoming context metadata
 	Namespace = "namespace"
 )
+
+// SetupNamespace sets the datastore namespace in the context to access the correct namespace in the datastore
+func SetupNamespace(ctx context.Context, namespace string) (context.Context, error) {
+	return info.Namespace(ctx, namespace)
+}
 
 // GetPageSize gets the correct page size for List pagination
 func GetPageSize(pageSize int32) int32 {
