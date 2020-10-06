@@ -22,6 +22,13 @@ type concurrentSet struct {
 	set stringset.Set
 }
 
+// NewConcurrentSet initializes a new concurrentSet.
+func NewConcurrentSet(sizeHint int) *concurrentSet {
+	cs := &concurrentSet{}
+	cs.set = stringset.New(sizeHint)
+	return cs
+}
+
 // Add attempts to add string s to the set.
 // Returns true if added and false if s is already in set.
 func (cs *concurrentSet) Add(s string) bool {
@@ -34,6 +41,14 @@ func (cs *concurrentSet) Add(s string) bool {
 
 	cs.set.Add(s)
 	return true
+}
+
+// NewFileHashMap initializes a new fileHashMap.
+func NewFileHashMap() *fileHashMap {
+	m := &fileHashMap{}
+	m.filehashes = make(map[string]string)
+	m.filenamesByHash = make(map[string]string)
+	return m
 }
 
 // Add stores the filename and hash in the relevant dicts.
