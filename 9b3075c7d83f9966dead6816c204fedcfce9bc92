@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "42c7146b_bb12f806",
         "filename": "/PATCHSET_LEVEL",
@@ -14,8 +15,25 @@
       "side": 1,
       "message": "What\u0027s the chance that we could not get DUT state from UFS(e.g. an outage or transient failure), and makes a good DUT in needs_depoly state?",
       "revId": "9b3075c7d83f9966dead6816c204fedcfce9bc92",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a7f018_6db8ddf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-10-06T20:06:25Z",
+      "side": 1,
+      "message": "Xixuan is working to get list of the DUT which facing this issue. I think we should not have any DUT for that. Let wait till Xixuan will give the answer for that.",
+      "parentUuid": "42c7146b_bb12f806",
+      "revId": "9b3075c7d83f9966dead6816c204fedcfce9bc92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
