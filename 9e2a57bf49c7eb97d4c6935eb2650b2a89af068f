@@ -46,6 +46,30 @@
       },
       "revId": "9e2a57bf49c7eb97d4c6935eb2650b2a89af068f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ed06b4a_3dbb2c65",
+        "filename": "go/deps.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-06T18:24:37Z",
+      "side": 0,
+      "message": "I believe those are not pinned to a release, but to an active branch. Based on git logs, this is expected.\nExample:\nhttps://chromium.googlesource.com/infra/infra/+/b57f561ad4ad624bd399b8b7b500aa1955276d41%5E%21/#F1\nhttps://chromium.googlesource.com/infra/infra/+log/9e2a57bf49c7eb97d4c6935eb2650b2a89af068f/go/deps.lock",
+      "parentUuid": "9b5e5658_9e4b0a13",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 0
+      },
+      "revId": "9e2a57bf49c7eb97d4c6935eb2650b2a89af068f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
