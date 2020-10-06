@@ -372,10 +372,10 @@ func getStableVersionImplWithHostname(ctx context.Context, ic inventoryClient, h
 	}
 	servoStableVersion, err := getCrosVersionFromServoHost(ctx, ic, servoHostHostname)
 	if err != nil {
-		return nil, errors.Annotate(err, "getting cros version from servo host %q", servoHostHostname).Err()
+		logging.Infof(ctx, "getting cros version from servo host %q: %s", servoHostHostname, err)
+	} else {
+		out.ServoCrosVersion = servoStableVersion
 	}
-	out.ServoCrosVersion = servoStableVersion
-
 	return out, nil
 }
 
