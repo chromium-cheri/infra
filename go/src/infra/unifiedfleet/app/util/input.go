@@ -6,7 +6,12 @@ package util
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
+
+	"github.com/golang/protobuf/proto"
+	descriptorpb "github.com/golang/protobuf/protoc-gen-go/descriptor"
+	"google.golang.org/genproto/googleapis/api/annotations"
 
 	ufspb "infra/unifiedfleet/api/v1/proto"
 )
@@ -57,6 +62,8 @@ const (
 	MaxPageSize int32 = 1000
 )
 
+var collectionsRe = regexp.MustCompile(`\/{[a-zA-Z0-9]*}$`)
+
 // Filter names for indexed properties in datastore for different entities
 var (
 	ZoneFilterName              string = "zone"
@@ -101,6 +108,24 @@ func GetPageSize(pageSize int32) int32 {
 	default:
 		return pageSize
 	}
+}
+
+// GetResourcePrefix gets the resource name given to the proto message.
+//
+// See also: https://blog.golang.org/protobuf-apiv2
+func GetResourcePrefix(message proto.Message) string {
+	m := proto.MessageReflect(message)
+	x, ok := m.Descriptor().Options().(*descriptorpb.MessageOptions)
+	if !ok {
+		return ""
+	}
+	y, _ := proto.GetExtension(x, annotations.E_Resource)
+	z, ok := y.(*annotations.ResourceDescriptor)
+	if !ok {
+		return ""
+	}
+	prefix := collectionsRe.ReplaceAllString(z.Pattern[0], "")
+	return prefix
 }
 
 // FormatInputNames formats a given array of resource names

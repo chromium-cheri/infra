@@ -106,6 +106,68 @@ func (hc *HistoryClient) logMsgEntity(resourceName string, delete bool, pm proto
 	}
 }
 
+// LogAssetChanges logs the change of the given asset.
+func (hc *HistoryClient) LogAssetChanges(oldData, newData *ufspb.Asset) {
+	if oldData == nil && newData == nil {
+		return
+	}
+	var resName string
+	if oldData != nil {
+		resName = util.AddPrefix(util.GetResourcePrefix(newData), oldData.GetName())
+	} else if newData != nil {
+		resName = util.AddPrefix(util.GetResourcePrefix(newData), newData.GetName())
+	}
+	if oldData == nil {
+		hc.changes = append(hc.changes, logLifeCycle(resName, "asset", LifeCycleRegistration)...)
+		hc.logMsgEntity(resName, false, newData)
+		return
+	}
+	if newData == nil {
+		hc.changes = append(hc.changes, logLifeCycle(resName, "asset", LifeCycleRetire)...)
+		hc.logMsgEntity(resName, true, oldData)
+		return
+	}
+	hc.changes = append(hc.changes, logCommon(resName, "asset.type", oldData.GetType(), newData.GetType())...)
+	hc.changes = append(hc.changes, logCommon(resName, "asset.model", oldData.GetModel(), newData.GetModel())...)
+	hc.changes = append(hc.changes, logCommon(resName, "asset.location", oldData.GetLocation(), newData.GetLocation())...)
+	var oldInfo, newInfo *ufspb.AssetInfo
+	// Assign blank infos to avoid panic in the following code.
+	if oldInfo = oldData.GetInfo(); oldInfo == nil {
+		oldInfo = &ufspb.AssetInfo{}
+	}
+	if newInfo = newData.GetInfo(); newInfo == nil {
+		newInfo = &ufspb.AssetInfo{}
+	}
+	if newInfo.GetSerialNumber() != oldInfo.GetSerialNumber() {
+		hc.changes = append(hc.changes, logCommon(resName, "asset.info.serial_number", oldInfo.GetSerialNumber(), newInfo.GetSerialNumber())...)
+	}
+	if newInfo.GetCostCenter() != oldInfo.GetCostCenter() {
+		hc.changes = append(hc.changes, logCommon(resName, "asset.info.cost_center", oldInfo.GetCostCenter(), newInfo.GetCostCenter())...)
+	}
+	if newInfo.GetGoogleCodeName() != oldInfo.GetGoogleCodeName() {
+		hc.changes = append(hc.changes, logCommon(resName, "asset.info.google_code_name", oldInfo.GetGoogleCodeName(), newInfo.GetGoogleCodeName())...)
+	}
+	if newInfo.GetModel() != oldInfo.GetModel() {
+		hc.changes = append(hc.changes, logCommon(resName, "asset.info.model", oldInfo.GetModel(), newInfo.GetModel())...)
+	}
+	if newInfo.GetBuildTarget() != oldInfo.GetBuildTarget() {
+		hc.changes = append(hc.changes, logCommon(resName, "asset.info.build_target", oldInfo.GetBuildTarget(), newInfo.GetBuildTarget())...)
+	}
+	if newInfo.GetReferenceBoard() != oldInfo.GetReferenceBoard() {
+		hc.changes = append(hc.changes, logCommon(resName, "asset.info.reference_board", oldInfo.GetReferenceBoard(), newInfo.GetReferenceBoard())...)
+	}
+	if newInfo.GetEthernetMacAddress() != oldInfo.GetEthernetMacAddress() {
+		hc.changes = append(hc.changes, logCommon(resName, "asset.info.ethernet_mac_address", oldInfo.GetEthernetMacAddress(), newInfo.GetEthernetMacAddress())...)
+	}
+	if newInfo.GetSku() != oldInfo.GetSku() {
+		hc.changes = append(hc.changes, logCommon(resName, "asset.info.sku", oldInfo.GetSku(), newInfo.GetSku())...)
+	}
+	if newInfo.GetPhase() != oldInfo.GetPhase() {
+		hc.changes = append(hc.changes, logCommon(resName, "asset.info.phase", oldInfo.GetPhase(), newInfo.GetPhase())...)
+	}
+	hc.logMsgEntity(resName, false, newData)
+}
+
 // LogMachineChanges logs the change of the given machine.
 func (hc *HistoryClient) LogMachineChanges(oldData *ufspb.Machine, newData *ufspb.Machine) {
 	if oldData == nil && newData == nil {
