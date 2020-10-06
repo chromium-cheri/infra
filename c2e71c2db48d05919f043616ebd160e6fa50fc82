@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39890036_ea4bbd80",
+        "filename": "go/src/infra/cmd/package_index/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-06T19:51:46Z",
+      "side": 1,
+      "message": "Errorf will just log and move forward. I suspect you want to break from function at this point. This applies to all\n\n  if err !\u003d nil\n\nOne possibility could be to return error, or we can panic",
+      "revId": "c2e71c2db48d05919f043616ebd160e6fa50fc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d191baac_c480086d",
+        "filename": "go/src/infra/cmd/package_index/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-06T19:51:46Z",
+      "side": 1,
+      "message": "this may also fail",
+      "revId": "c2e71c2db48d05919f043616ebd160e6fa50fc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5036c927_a35c8fcc",
+        "filename": "go/src/infra/cmd/package_index/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-06T19:51:46Z",
+      "side": 1,
+      "message": "([]byte, error) should be returned. In that case, if there is error, we can return it ([]byte will be nil).\n\nIf this is not expected at all, I suggest using panic",
+      "revId": "c2e71c2db48d05919f043616ebd160e6fa50fc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0664442_391004c1",
+        "filename": "go/src/infra/cmd/package_index/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-06T19:51:46Z",
+      "side": 1,
+      "message": "we can\u0027t safely continue if err !\u003d nil",
+      "revId": "c2e71c2db48d05919f043616ebd160e6fa50fc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25fdf77b_352dba0c",
+        "filename": "go/src/infra/cmd/package_index/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-06T19:51:46Z",
+      "side": 1,
+      "message": "you can use and remove line below (159)\n\n  (imports []string)",
+      "range": {
+        "startLine": 158,
+        "startChar": 96,
+        "endLine": 158,
+        "endChar": 104
+      },
+      "revId": "c2e71c2db48d05919f043616ebd160e6fa50fc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
