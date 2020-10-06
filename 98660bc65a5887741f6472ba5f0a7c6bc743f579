@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "592db58b_2e5491fd",
+        "filename": "appengine/monorail/api/v3_test_call.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-06T02:51:13Z",
+      "side": 1,
+      "message": "This was an issue Andrew and I ran into, but before submitting this CL, I suddenly could not reproduce. Adding this in case the issue comes back or until we understand the root cause.",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 23
+      },
+      "revId": "98660bc65a5887741f6472ba5f0a7c6bc743f579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4f77bc5_7e0b2e72",
+        "filename": "appengine/monorail/api/v3_test_call.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-06T02:51:13Z",
+      "side": 1,
+      "message": "leaving all these in on purpose.",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 0
+      },
+      "revId": "98660bc65a5887741f6472ba5f0a7c6bc743f579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
