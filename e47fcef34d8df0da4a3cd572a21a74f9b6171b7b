@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f815329b_e8f1965e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-10-06T21:18:30Z",
+      "side": 1,
+      "message": "Out of curiosity, have you looked into https://golang.org/pkg/sync/#Map?",
+      "revId": "e47fcef34d8df0da4a3cd572a21a74f9b6171b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
