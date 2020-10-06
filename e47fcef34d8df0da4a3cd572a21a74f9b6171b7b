@@ -16,6 +16,24 @@
       "message": "Out of curiosity, have you looked into https://golang.org/pkg/sync/#Map?",
       "revId": "e47fcef34d8df0da4a3cd572a21a74f9b6171b7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c034daf_74ac0ac7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-06T22:44:25Z",
+      "side": 1,
+      "message": "I haven\u0027t, but looking at it now, that might work for concurrentSet. But for some parts of package_index, there are two maps that need to be in sync together [1]. fileHashMap should be threadsafe, but I\u0027m thinking that two sync.Maps might not be\n\n[1]https://source.chromium.org/chromium/chromium/tools/build/+/master:recipes/recipe_modules/codesearch/resources/package_index.py;l\u003d428;drc\u003d148f326679ac909a6afb4b265722ad8c2161285d",
+      "parentUuid": "f815329b_e8f1965e",
+      "revId": "e47fcef34d8df0da4a3cd572a21a74f9b6171b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
