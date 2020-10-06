@@ -70,6 +70,24 @@
       "parentUuid": "58e018ba_522f26f1",
       "revId": "9b3075c7d83f9966dead6816c204fedcfce9bc92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "824c5686_98ca2e44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2020-10-06T23:06:56Z",
+      "side": 1,
+      "message": "Yes, the reason makes sense to me. So is there a way we can differentiate the queried DUT not exists in inventory and the get_state call failed? E.g. from different return code?",
+      "parentUuid": "87ea1d16_3642c604",
+      "revId": "9b3075c7d83f9966dead6816c204fedcfce9bc92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
