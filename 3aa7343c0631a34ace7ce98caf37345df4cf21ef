@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a1e2b5_f6960856",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-06T07:52:36Z",
+      "side": 1,
+      "message": "I have to update skylab/skylab_swarming_worker/skylab_local_state before i can merge this change.\nWill work on the clients and send separate CLs.",
+      "revId": "3aa7343c0631a34ace7ce98caf37345df4cf21ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
