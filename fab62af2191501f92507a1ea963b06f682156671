@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "bbc93676_fe88f3d0",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Hi Sana, can you help to review it? Thanks.",
       "revId": "fab62af2191501f92507a1ea963b06f682156671",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "cc8b3601_0c2d0e8e",
         "filename": "/PATCHSET_LEVEL",
@@ -31,10 +32,10 @@
       "side": 1,
       "message": "+nodir@, can you help to stamp it as it says missing a LGTM from the OWNERS file.",
       "revId": "fab62af2191501f92507a1ea963b06f682156671",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "81ffc823_0536827b",
         "filename": "appengine/cr-buildbucket/search.py",
@@ -54,8 +55,31 @@
         "endChar": 67
       },
       "revId": "fab62af2191501f92507a1ea963b06f682156671",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92938cf9_9eb9dd83",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2020-10-06T17:07:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81ffc823_0536827b",
+      "range": {
+        "startLine": 418,
+        "startChar": 34,
+        "endLine": 418,
+        "endChar": 67
+      },
+      "revId": "fab62af2191501f92507a1ea963b06f682156671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
