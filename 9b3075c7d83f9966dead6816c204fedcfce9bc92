@@ -52,6 +52,24 @@
       "parentUuid": "40a7f018_6db8ddf8",
       "revId": "9b3075c7d83f9966dead6816c204fedcfce9bc92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87ea1d16_3642c604",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-10-06T21:31:59Z",
+      "side": 1,
+      "message": "1. get only provide state not update in the UFS. but if some task will get it and send (update) to UFS then yes if will be updated in UFS.  \n\n2.if bot-script take it and nobody did anything then next time when bot_script will update dimensions the state will be updated to proper one.\n\nThe reason to set this state for the DUTs which was not in the inventory and first state has to be needs_deploy.",
+      "parentUuid": "58e018ba_522f26f1",
+      "revId": "9b3075c7d83f9966dead6816c204fedcfce9bc92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
