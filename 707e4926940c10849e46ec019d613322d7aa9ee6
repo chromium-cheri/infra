@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc22d25a_a6403a48",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/hostinfo/borrower.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-06T22:43:34Z",
+      "side": 1,
+      "message": "nit: Try to avoid lower case L as variable name when possible, since it can be confusing with upper case i or number 1.  I think k for keys works here",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "707e4926940c10849e46ec019d613322d7aa9ee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3cc87e6_bf35013c",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/hostinfo/borrower_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-06T22:43:34Z",
+      "side": 1,
+      "message": "s/ nothing//",
+      "range": {
+        "startLine": 21,
+        "startChar": 24,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "707e4926940c10849e46ec019d613322d7aa9ee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
