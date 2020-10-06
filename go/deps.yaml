@@ -576,3 +576,10 @@ import:
 - package: github.com/kr/fs
   version: master
   repo: https://fuchsia.googlesource.com/third_party/github.com/kr/fs.git
+- package: kythe.io
+  version: ^0.0.48
+  repo: https://chromium.googlesource.com/external/github.com/kythe/kythe.git
+  subpackages:
+  - kythe/proto/analysis_go_proto
+  - kythe/proto/buildinfo_go_proto
+  - kythe/proto/storage_go_proto
