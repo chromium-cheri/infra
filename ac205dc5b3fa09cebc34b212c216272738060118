@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "ac205dc5b3fa09cebc34b212c216272738060118",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34086808_954d4d70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-06T03:02:17Z",
+      "side": 1,
+      "message": "Didn\u0027t see that you removed reviewers. Removing +1",
+      "revId": "ac205dc5b3fa09cebc34b212c216272738060118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
