@@ -16,6 +16,23 @@
       "message": "Demo:\n\n1. Open https://script.google.com/corp/home/projects/1beP4tltyz0eBDVrb2LzF1ef3yJaSM-Pfr0_9_2ORn98iSsTafFDpQy6K/edit\n2. Adjust URL to be \u0027https://35582-4102810-kweng-monorail-8410-search-pagin-dot-monorail-dev.appspot.com/prpc/\u0027\n3. Test run search issues for the monorail project with query \"has:owner\"\n4. Expect ~854 returned results in the logs",
       "revId": "b1887ebb08424210c07477ae62f6ade6042abe70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b32ee9_4c4169a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-06T01:45:49Z",
+      "side": 1,
+      "message": "nice, thanks!",
+      "revId": "b1887ebb08424210c07477ae62f6ade6042abe70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
