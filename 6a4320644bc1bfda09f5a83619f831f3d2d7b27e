@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58e919e8_63c179c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-10-06T04:50:16Z",
+      "side": 1,
+      "message": "\u003e \"resul\" is a possible misspelling of \"result\".\n\nPlease fix.",
+      "parentUuid": "a5bbea29_bbb1fc17",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "6a4320644bc1bfda09f5a83619f831f3d2d7b27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ad07de_322e8759",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-10-06T04:50:16Z",
+      "side": 1,
+      "message": "\u003e \"excution\" is a possible misspelling of \"execution\".\n\nPlease fix.",
+      "parentUuid": "28b74d2c_90be4d26",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "6a4320644bc1bfda09f5a83619f831f3d2d7b27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
