@@ -46,13 +46,20 @@ func (b *Borrower) Close(ctx context.Context) error {
 		return nil
 	}
 	hi, bi := b.hostInfo, b.botInfo
+	labels := make(map[string]string)
 	for _, label := range hi.Labels {
 		parts := strings.SplitN(label, ":", 2)
 		if len(parts) != 2 {
 			continue
 		}
-		if _, ok := provisionableLabelKeys[parts[0]]; ok {
-			bi.ProvisionableLabels[parts[0]] = parts[1]
+		labels[parts[0]] = parts[1]
+	}
+	for l := range provisionableLabelKeys {
+		v, ok := labels[l]
+		if ok {
+			bi.ProvisionableLabels[l] = v
+		} else {
+			delete(bi.ProvisionableLabels, l)
 		}
 	}
 	for attribute, value := range hi.Attributes {
