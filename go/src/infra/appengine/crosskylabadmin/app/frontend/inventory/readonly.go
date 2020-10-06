@@ -437,6 +437,7 @@ func looksLikeFakeServo(hostname string) bool {
 // getCrosVersionFromServoHost returns the cros version associated with a particular servo host
 // hostname : hostname of the servo host (e.g. labstation)
 // NOTE: If hostname is "", this indicates the absence of a relevant servo host.
+// NOTE: The cros version will be empty ("") if labstation is not exist.
 // This can happen if the DUT in question is already a labstation, for instance.
 func getCrosVersionFromServoHost(ctx context.Context, ic inventoryClient, hostname string) (string, error) {
 	if hostname == "" {
@@ -445,7 +446,8 @@ func getCrosVersionFromServoHost(ctx context.Context, ic inventoryClient, hostna
 	if looksLikeLabstation(hostname) {
 		dut, err := getDUT(ctx, ic, hostname)
 		if err != nil {
-			return "", errors.Annotate(err, "get labstation dut info").Err()
+			logging.Infof(ctx, "get labstation dut info; %s", err)
+			return "", nil
 		}
 		buildTarget := dut.GetCommon().GetLabels().GetBoard()
 		model := dut.GetCommon().GetLabels().GetModel()
