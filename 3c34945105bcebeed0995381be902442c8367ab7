@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba8eeec0_5b889ad7",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/hostinfo/borrower.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-10-06T20:32:17Z",
+      "side": 1,
+      "message": "Here labels map is data from host-info file. where data saved as list of strings. after parsing  i keep it to avoid double parsing for next ProvisionableLabels.\n\nWe cannot just extend logic for delete because the label is not present in the list of hi.Labels (line 50)",
+      "parentUuid": "9ff284a6_537e7476",
+      "revId": "3c34945105bcebeed0995381be902442c8367ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb0cafa8_983752c5",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/hostinfo/borrower_test.go",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2020-10-06T20:06:01Z",
       "side": 1,
       "message": "What\u0027s this?",
+      "revId": "3c34945105bcebeed0995381be902442c8367ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f840efb_8ec40ac1",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/hostinfo/borrower_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-10-06T20:32:17Z",
+      "side": 1,
+      "message": "forgot to delete. Done",
+      "parentUuid": "eb0cafa8_983752c5",
       "revId": "3c34945105bcebeed0995381be902442c8367ab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
