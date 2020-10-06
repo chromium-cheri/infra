@@ -33,6 +33,24 @@
       "message": "The cros version will be empty \"\" if the labstation does not exist. Because we don\u0027t reimage labstations as part of repair, the absence of a stable CrOS version for a labstation is not an error.",
       "revId": "19600971596a38eb46148998552ec975f6a57dcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "939eb676_e002242e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-10-06T20:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "320195c2_99a29549",
+      "revId": "19600971596a38eb46148998552ec975f6a57dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
