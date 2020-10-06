@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "d22bdb40_2ec654ce",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
@@ -14,10 +15,28 @@
       "side": 1,
       "message": "Please add a comment that this is allowed because by-model leases will alwas get a \"ready\" DUT.",
       "revId": "6514dba7b8f6edf9ec54b3f2eb8c0bd2959439bb",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d94c21a7_38e647f1",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-10-06T04:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d22bdb40_2ec654ce",
+      "revId": "6514dba7b8f6edf9ec54b3f2eb8c0bd2959439bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "df62dcb8_52b510cf",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
@@ -31,10 +50,28 @@
       "side": 1,
       "message": "Please add a comment that this is allowed because by-model lease will always pick a ready DUT.",
       "revId": "6514dba7b8f6edf9ec54b3f2eb8c0bd2959439bb",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ffc76cd_0446e37f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-10-06T04:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df62dcb8_52b510cf",
+      "revId": "6514dba7b8f6edf9ec54b3f2eb8c0bd2959439bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "6f38038b_0bf54dea",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator_test.go",
@@ -48,10 +85,28 @@
       "side": 1,
       "message": "needs_repair*",
       "revId": "6514dba7b8f6edf9ec54b3f2eb8c0bd2959439bb",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f69a062_2b38ec29",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-10-06T04:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f38038b_0bf54dea",
+      "revId": "6514dba7b8f6edf9ec54b3f2eb8c0bd2959439bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "70d5d24e_16e0cbf9",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator_test.go",
@@ -65,8 +120,25 @@
       "side": 1,
       "message": "needs_repair*",
       "revId": "6514dba7b8f6edf9ec54b3f2eb8c0bd2959439bb",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "400d7556_f97046ec",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-10-06T04:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70d5d24e_16e0cbf9",
+      "revId": "6514dba7b8f6edf9ec54b3f2eb8c0bd2959439bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
