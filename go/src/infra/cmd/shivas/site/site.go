@@ -10,12 +10,15 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/gcloud/gs"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 
-	"go.chromium.org/luci/common/gcloud/gs"
+	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // Environment contains environment specific values.
@@ -98,12 +101,14 @@ func (f *OutputFlags) NoEmit() bool {
 
 // EnvFlags controls selection of the environment: either prod (default) or dev.
 type EnvFlags struct {
-	dev bool
+	dev       bool
+	namespace string
 }
 
 // Register sets up the -dev argument.
 func (f *EnvFlags) Register(fl *flag.FlagSet) {
 	fl.BoolVar(&f.dev, "dev", false, "Run in dev environment.")
+	fl.StringVar(&f.namespace, "namespace", "", "namespace where data resides. Please set is as either borwser or os. Users can also set os env SHIVAS_NAMESPACE to brower or os.")
 }
 
 // Env returns the environment, either dev or prod.
@@ -112,6 +117,24 @@ func (f EnvFlags) Env() Environment {
 		return Dev
 	}
 	return Prod
+}
+
+// Namespace returns the namespace
+func (f EnvFlags) Namespace() (string, error) {
+	ns := strings.ToLower(f.namespace)
+	if ns != "" {
+		if ns == ufsUtil.OSNamespace || ns == ufsUtil.BrowserNamespace {
+			return ns, nil
+		}
+	}
+	ns = strings.ToLower(os.Getenv("SHIVAS_NAMESPACE"))
+	if ns != "" {
+		if ns == ufsUtil.OSNamespace || ns == ufsUtil.BrowserNamespace {
+			return ns, nil
+		}
+		return ns, nil
+	}
+	return ns, errors.New(fmt.Sprintf("namespace is a required field. Please set it as either broswer or os. Users can also set os env SHIVAS_NAMESPACE to brower or os."))
 }
 
 // DefaultAuthOptions is an auth.Options struct prefilled with chrome-infra
