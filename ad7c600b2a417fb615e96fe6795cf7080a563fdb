@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9fd30de_89dcf13f",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-07T23:51:33Z",
+      "side": 1,
+      "message": "I lowercase ns, want to print whatever client provides.",
+      "parentUuid": "487eee92_f77b52e7",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 18
+      },
+      "revId": "ad7c600b2a417fb615e96fe6795cf7080a563fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0394fd15_9d3eb287",
         "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
         "patchSetId": 3
@@ -77,6 +101,30 @@
       "writtenOn": "2020-10-07T23:17:20Z",
       "side": 1,
       "message": "ns? you\u0027re using ns to do check",
+      "range": {
+        "startLine": 107,
+        "startChar": 127,
+        "endLine": 107,
+        "endChar": 139
+      },
+      "revId": "ad7c600b2a417fb615e96fe6795cf7080a563fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6533e9db_73131ce4",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-07T23:51:33Z",
+      "side": 1,
+      "message": "Client sends namespace[0], ns is lower cased. So error message will have whatever client sent.",
+      "parentUuid": "0394fd15_9d3eb287",
       "range": {
         "startLine": 107,
         "startChar": 127,
