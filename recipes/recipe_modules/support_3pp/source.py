@@ -6,7 +6,9 @@
 
 import functools
 import operator
+import os
 import re
+import urllib
 
 from pkg_resources import parse_version
 
@@ -246,6 +248,32 @@ def fetch_source(api, workdir, spec, version, source_hash, spec_lookup,
 
 
 #### Private stuff
+
+def _download_source(api, spec, url, checkout_path,
+                     source_hash=None): # pragma: no cover
+  """Downloader workflow for source:{git,script,url} methods.
+
+  Given a download manifest with URL, path/to/checkout and optional hash, this
+  method fetches the raw souce from a remote location.
+
+  Args:
+    * api - The ThirdPartyPackagesNGApi's `self.m` module collection.
+    * spec (ResolvedSpec) - The package we want to build.
+    * url - Remote source URL to download package.
+    * checkout_path - Path to place the downloaded source.
+    * source_hash - Optional source hash, used for git method.
+  """
+  # TODO(akashmukherjee): Add download rule for source:url after updating proto.
+  method_name, _ = spec.source_method
+  # Checkout a raw git source given remote git hash.
+  if method_name == 'git':
+    api.git.checkout(url, source_hash, checkout_path)
+  elif method_name == 'script':
+    if 'windows' in spec.create_pb.platform_re:
+      outfile = os.path.join(checkout_path, 'install.exe')
+    else:
+      outfile = os.path.join(checkout_path, 'install')
+    urllib.urlretrieve(url, outfile)
 
 
 def _do_checkout(api, workdir, spec, version, source_hash='',
