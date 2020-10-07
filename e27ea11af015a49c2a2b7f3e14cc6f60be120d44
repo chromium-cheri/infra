@@ -16,6 +16,24 @@
       "message": "what happened if users pass browser namespace? all browser data is in default namespace?",
       "revId": "e27ea11af015a49c2a2b7f3e14cc6f60be120d44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76cd9802_b68bafa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-07T22:56:20Z",
+      "side": 1,
+      "message": "Yes. When client sends browser namespace, UFS will read/write in default datastore namespace.\n\nUFS honors whatever the client sends the namespace as. If client sends browser, UFS will read/write in default namespace. If client sends os, UFS will read/write in os namespace.\n\nsame element with same id can exist in both namespaces.",
+      "parentUuid": "27d0ec84_409c9498",
+      "revId": "e27ea11af015a49c2a2b7f3e14cc6f60be120d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
