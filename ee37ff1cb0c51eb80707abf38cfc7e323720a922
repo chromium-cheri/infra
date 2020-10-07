@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c075ff3_3cd87827",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-07T23:12:17Z",
+      "side": 1,
+      "message": "LGTM % some refactor suggestions",
+      "revId": "ee37ff1cb0c51eb80707abf38cfc7e323720a922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ff63b89_33bbfa02",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-07T23:12:17Z",
+      "side": 1,
+      "message": "looks like the whole loop can be a helper function as the only difference is the dump function? (dumpChangeEventHelper or dumpChangeSnapshotHelper or dumpToBQ (may need some refactor though)).",
+      "range": {
+        "startLine": 129,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 53
+      },
+      "revId": "ee37ff1cb0c51eb80707abf38cfc7e323720a922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe975cd_83a6010a",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-07T23:12:17Z",
+      "side": 1,
+      "message": "%q, same as other quote for namespace string",
+      "range": {
+        "startLine": 161,
+        "startChar": 71,
+        "endLine": 161,
+        "endChar": 73
+      },
+      "revId": "ee37ff1cb0c51eb80707abf38cfc7e323720a922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
