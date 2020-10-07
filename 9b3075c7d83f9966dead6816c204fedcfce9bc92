@@ -88,6 +88,24 @@
       "parentUuid": "87ea1d16_3642c604",
       "revId": "9b3075c7d83f9966dead6816c204fedcfce9bc92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a54d2e_a9965c90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-10-07T20:26:04Z",
+      "side": 1,
+      "message": "Chatted with Garry offline: \n1) if UFS will DOWN if will effect all DUTs but get is not going to chenge the state in the UFS. and When service will come back the DUT state will be restored to the state in UFS. During period when UFS is down the state cannot be updated as well.\n\n2) for new appeared DUTs set state needs_deploy is expected.",
+      "parentUuid": "824c5686_98ca2e44",
+      "revId": "9b3075c7d83f9966dead6816c204fedcfce9bc92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
