@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "788a9c76_768ec2df",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-10-07T23:24:24Z",
+      "side": 1,
+      "message": "FYI aip.dev/136 says\n\"Custom methods should usually return a response message matching the RPC name, with a -Response suffix. When operating on a specific resource, a custom method may return the resource itself.\"\n\nI\u0027m not the happiest with this pattern, suggestions welcome.\n\nFor reference v0 prpc sometimes uses empty_pb2.Empty and sometimes uses an empty response message like message DeleteIssueCommentResponse {}",
+      "revId": "4726caceb212fd1e7456707e137e37ad5382775e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
