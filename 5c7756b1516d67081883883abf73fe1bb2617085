@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4312a8a5_ce6e1d55",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-10-07T01:05:22Z",
+      "side": 1,
+      "message": "I think you need remove default namespace (started on line 147)?",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 80
+      },
+      "revId": "5c7756b1516d67081883883abf73fe1bb2617085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d49c8cd_4bc0437b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-10-07T01:05:22Z",
+      "side": 1,
+      "message": "can we use result from first call?",
+      "range": {
+        "startLine": 154,
+        "startChar": 8,
+        "endLine": 154,
+        "endChar": 50
+      },
+      "revId": "5c7756b1516d67081883883abf73fe1bb2617085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
