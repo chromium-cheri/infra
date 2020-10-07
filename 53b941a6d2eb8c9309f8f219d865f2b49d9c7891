@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e5cff0_f1565b90",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-07T22:00:06Z",
+      "side": 1,
+      "message": "Not used any more. Del",
+      "revId": "53b941a6d2eb8c9309f8f219d865f2b49d9c7891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f3e5e0b_3720d0cf",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-07T22:00:06Z",
+      "side": 1,
+      "message": "nit: If you don\u0027t plan to use it elsewhere, you can just inline it.",
+      "revId": "53b941a6d2eb8c9309f8f219d865f2b49d9c7891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

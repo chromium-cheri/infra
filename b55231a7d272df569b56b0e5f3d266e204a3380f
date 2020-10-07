@@ -227,6 +227,24 @@
       "parentUuid": "fed61971_9c099f0c",
       "revId": "b55231a7d272df569b56b0e5f3d266e204a3380f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f8f098_44a68c27",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-07T22:00:06Z",
+      "side": 1,
+      "message": "Yes. It will show up as the child step of the current step.",
+      "parentUuid": "5f26f02e_e68c1747",
+      "revId": "b55231a7d272df569b56b0e5f3d266e204a3380f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
