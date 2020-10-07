@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99a9edda_b97d0780",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-07T16:28:07Z",
+      "side": 1,
+      "message": "Ill remove this entire code block and revert to previous code.\nOnce fallback read is not needed, we will just read directly from give namespace.",
+      "parentUuid": "4312a8a5_ce6e1d55",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 80
+      },
+      "revId": "5c7756b1516d67081883883abf73fe1bb2617085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d49c8cd_4bc0437b",
         "filename": "go/src/infra/unifiedfleet/app/controller/state.go",
         "patchSetId": 1
@@ -60,6 +84,54 @@
       "writtenOn": "2020-10-07T05:55:58Z",
       "side": 1,
       "message": "we cannot use `state.GetStateRecord(ctx, resourceName)` directly?",
+      "range": {
+        "startLine": 147,
+        "startChar": 1,
+        "endLine": 154,
+        "endChar": 50
+      },
+      "revId": "5c7756b1516d67081883883abf73fe1bb2617085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "131b5f59_d3284176",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-07T16:28:07Z",
+      "side": 1,
+      "message": "Every call im returning back. Not storing any result.\nLine 140 - Reads and returns from whatever namespace client has set\nLine 142 - Reads and returns from os namespace\nLine 151 - Reads and returns from whatever namespace client has set\nLine 154 - Reads and returns from default namespace",
+      "parentUuid": "6d49c8cd_4bc0437b",
+      "range": {
+        "startLine": 154,
+        "startChar": 8,
+        "endLine": 154,
+        "endChar": 50
+      },
+      "revId": "5c7756b1516d67081883883abf73fe1bb2617085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cae7b41e_b4f883a4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-07T16:28:07Z",
+      "side": 1,
+      "message": "This code is backward compatible. It will work for client 3.0.0(user-agent version) and client 6.0.0.\n\nI will merge all these CLs(changes in clients and UFS with namespace interceptor). When this version of UFS goes to prod, it will support both 3.0.0 and 6.0.0 versions of clients.\n\nfor 3.0.0 client call, there will not be any namespace set, So we read from OS namespace first and then read from default\n\nfor 6.0.0 client call, the namespace will be set as os, but we set it to os namespace again here and read. If it fails then we read from default.\n\nOnce all the clients have migrated to 6.0.0, I will revert this func back to previous code and reject all calls without namespace(in namespace interceptor).",
+      "parentUuid": "f4d9c9d6_4257f028",
       "range": {
         "startLine": 147,
         "startChar": 1,
