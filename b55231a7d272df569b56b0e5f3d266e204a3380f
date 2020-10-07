@@ -16,6 +16,109 @@
       "message": "Added Yiwei, Brian (OOO).\n\nAdding Robbie to CC, not to bother during his time off, but keep it under his radar.",
       "revId": "b55231a7d272df569b56b0e5f3d266e204a3380f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db608fc_25b2647a",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-07T21:05:35Z",
+      "side": 1,
+      "message": "nit: Del? I think the following paragraph is a better docstring for this function.",
+      "range": {
+        "startLine": 254,
+        "startChar": 5,
+        "endLine": 254,
+        "endChar": 61
+      },
+      "revId": "b55231a7d272df569b56b0e5f3d266e204a3380f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa5e03a9_6e86864f",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-07T21:05:35Z",
+      "side": 1,
+      "message": "nit: I would simplify this to \u0027Fetches the raw source from the given remote location.\u0027. Other inputs are very clear from the function signature.",
+      "range": {
+        "startLine": 256,
+        "startChar": 2,
+        "endLine": 257,
+        "endChar": 54
+      },
+      "revId": "b55231a7d272df569b56b0e5f3d266e204a3380f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8002741_ea879501",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-07T21:05:35Z",
+      "side": 1,
+      "message": "Use path module (i.e. `api.path.join(...)`) instead. Using os.path will make test behave differently depending on the platform they are running while path module helps you to normalize it.\n\nhttps://chromium.googlesource.com/infra/luci/recipes-py/+/ff32fd7f9aa8328eb61ee5083611f9fb1112958a/README.recipes.md#class-pathapi_recipeapi",
+      "range": {
+        "startLine": 273,
+        "startChar": 16,
+        "endLine": 273,
+        "endChar": 23
+      },
+      "revId": "b55231a7d272df569b56b0e5f3d266e204a3380f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "305ca579_86a654a8",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-07T21:05:35Z",
+      "side": 1,
+      "message": "From some existing fetch scripts (e.g. [1]), we are not always getting an executable back. Sometimes, it could be an archive. So should we just make output path say \u0027$checkout_path/asset\u0027 or \u0027$checkout_path/source\u0027 and don\u0027t branch on platform. After that, different packages can have different process logic on the downloaded artifact.\n\n[1]: https://chromium.googlesource.com/infra/infra/+/refs/heads/master/3pp/gcloud/fetch.py",
+      "revId": "b55231a7d272df569b56b0e5f3d266e204a3380f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fed61971_9c099f0c",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-07T21:05:35Z",
+      "side": 1,
+      "message": "This will make actual remote call even in test simulation. Instead, you can use the `get_file` method in the `recipe_engine/url` module which will let you mock the response in the test. You\u0027ll need to add that to DEPS of this module defined in __init__.py first.\n\nhttps://chromium.googlesource.com/infra/luci/recipes-py/+/ff32fd7f9aa8328eb61ee5083611f9fb1112958a/README.recipes.md#class-urlapi_recipeapi",
+      "revId": "b55231a7d272df569b56b0e5f3d266e204a3380f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
