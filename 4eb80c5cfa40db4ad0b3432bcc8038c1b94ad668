@@ -80,6 +80,30 @@
       },
       "revId": "4eb80c5cfa40db4ad0b3432bcc8038c1b94ad668",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f063ad7_f783bbb3",
+        "filename": "recipes/recipes/publish_tarball.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1161299
+      },
+      "writtenOn": "2020-10-07T13:28:47Z",
+      "side": 1,
+      "message": "Ha right, I somehow missed this :) , LGTM then! (but it\u0027s not worth much because I\u0027m not an owner)",
+      "parentUuid": "286cbf47_7149c8a1",
+      "range": {
+        "startLine": 170,
+        "startChar": 25,
+        "endLine": 170,
+        "endChar": 29
+      },
+      "revId": "4eb80c5cfa40db4ad0b3432bcc8038c1b94ad668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
