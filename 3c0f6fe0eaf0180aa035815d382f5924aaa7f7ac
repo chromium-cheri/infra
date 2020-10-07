@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c22300d_a0b732b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-10-07T01:15:16Z",
+      "side": 1,
+      "message": "lgtm 🤷‍♂️ I\u0027m not very familiar with this code though.",
+      "revId": "3c0f6fe0eaf0180aa035815d382f5924aaa7f7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "563e6f8b_48c35e0d",
+        "filename": "infra/tools/dockerbuild/resources/install-07-python3.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-10-07T01:15:16Z",
+      "side": 1,
+      "message": "nit: document CROSS_CONFIG_SITE",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 56
+      },
+      "revId": "3c0f6fe0eaf0180aa035815d382f5924aaa7f7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2206f4a3_73f0b6af",
+        "filename": "infra/tools/dockerbuild/resources/install-07-python3.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-10-07T01:15:16Z",
+      "side": 1,
+      "message": "Is this still relevant? It looks like pybuilddir.txt is not actually preserved?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 38
+      },
+      "revId": "3c0f6fe0eaf0180aa035815d382f5924aaa7f7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecd9e302_e17ed32f",
+        "filename": "infra/tools/dockerbuild/resources/install-07-python3.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-10-07T01:15:16Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 16
+      },
+      "revId": "3c0f6fe0eaf0180aa035815d382f5924aaa7f7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
