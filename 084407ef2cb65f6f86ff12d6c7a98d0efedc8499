@@ -118,6 +118,30 @@
       },
       "revId": "084407ef2cb65f6f86ff12d6c7a98d0efedc8499",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4346dd2_9aa811ab",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-07T22:51:42Z",
+      "side": 1,
+      "message": "Disregard my previous statement \"Pushing UFS to prod will hold the fallback read CL for UFS\"\n\nThe namespace interceptor CL for UFS is the one which sets the actual datastore namespace. So until that CL is not in prod, all clients are ok. All data is read from default namespace only. (Deosnt matter if clients set or dont set the namespace in their context metadata)",
+      "parentUuid": "1bf9e727_deab8288",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 45
+      },
+      "revId": "084407ef2cb65f6f86ff12d6c7a98d0efedc8499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
