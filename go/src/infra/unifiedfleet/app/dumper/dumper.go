@@ -19,6 +19,9 @@ import (
 	"infra/unifiedfleet/app/util"
 )
 
+// browser data is stored in default namespace and os data in os namespace
+var datastoreNamespaces = []string{"", util.OSNamespace}
+
 // Options is the dumper server configuration.
 type Options struct {
 	// CronInterval setups the user-specific cron interval for data dumping
@@ -63,14 +66,32 @@ func run(ctx context.Context, minInterval time.Duration) {
 }
 
 func dump(ctx context.Context) error {
+	var err error
 	ctx = logging.SetLevel(ctx, logging.Info)
 	// Execute importing before dumping
 	err1 := importCrimson(ctx)
-	err2 := dumpToBQ(ctx)
-	if err1 == nil && err2 == nil {
-		return nil
+	if err1 != nil {
+		err1 = errors.Annotate(err, "importCrimson failed").Err()
+		err = errors.NewMultiError(err, err1)
 	}
-	return errors.NewMultiError(err1, err2)
+	for _, ns := range datastoreNamespaces {
+		newCtx, err2 := util.SetupNamespace(ctx, ns)
+		if ns == "" {
+			// This is only for printing error message for default namespace.
+			ns = "default"
+		}
+		if err2 != nil {
+			err2 = errors.Annotate(err, "Setting namespace %s failed. BQ dump skipped for namespace %s", ns, ns).Err()
+			err = errors.NewMultiError(err, err2)
+			continue
+		}
+		err2 = dumpToBQ(newCtx)
+		if err2 != nil {
+			err2 = errors.Annotate(err, "BQ dump for namespace %s failed", ns).Err()
+			err = errors.NewMultiError(err, err2)
+		}
+	}
+	return err
 }
 
 func dumpToBQ(ctx context.Context) (err error) {
@@ -108,8 +129,25 @@ func dumpChangeEvent(ctx context.Context) (err error) {
 		dumpChangeEventTick.Add(ctx, 1, err == nil)
 	}()
 	ctx = logging.SetLevel(ctx, logging.Info)
-	logging.Debugf(ctx, "Dumping change event to BQ")
-	return dumpChangeEventHelper(ctx, get(ctx))
+	for _, ns := range datastoreNamespaces {
+		newCtx, err1 := util.SetupNamespace(ctx, ns)
+		if ns == "" {
+			// This is only for printing error message for default namespace.
+			ns = "default"
+		}
+		logging.Debugf(newCtx, "Dumping change events to BQ for namesapce %s", ns)
+		if err1 != nil {
+			err1 = errors.Annotate(err, "Setting namespace %s failed. BQ dump for change events skipped for namespace %s", ns, ns).Err()
+			err = errors.NewMultiError(err, err1)
+			continue
+		}
+		err1 = dumpChangeEventHelper(newCtx, get(newCtx))
+		if err1 != nil {
+			err1 = errors.Annotate(err, "BQ dump for change events for namespace %s failed", ns).Err()
+			err = errors.NewMultiError(err, err1)
+		}
+	}
+	return err
 }
 
 func dumpChangeSnapshots(ctx context.Context) (err error) {
@@ -117,14 +155,36 @@ func dumpChangeSnapshots(ctx context.Context) (err error) {
 		dumpChangeSnapshotTick.Add(ctx, 1, err == nil)
 	}()
 	ctx = logging.SetLevel(ctx, logging.Info)
-	logging.Debugf(ctx, "Dumping change snapshots to BQ")
-	return dumpChangeSnapshotHelper(ctx, get(ctx))
+	for _, ns := range datastoreNamespaces {
+		newCtx, err1 := util.SetupNamespace(ctx, ns)
+		if ns == "" {
+			// This is only for printing error message for default namespace.
+			ns = "default"
+		}
+		logging.Debugf(newCtx, "Dumping change snapshots to BQ for namesapce %s", ns)
+		if err1 != nil {
+			err1 = errors.Annotate(err, "Setting namespace %s failed. BQ dump for change snapshots skipped for namespace %s", ns, ns).Err()
+			err = errors.NewMultiError(err, err1)
+			continue
+		}
+		err1 = dumpChangeSnapshotHelper(newCtx, get(newCtx))
+		if err1 != nil {
+			err1 = errors.Annotate(err, "BQ dump for change snapshots for namespace %s failed", ns).Err()
+			err = errors.NewMultiError(err, err1)
+		}
+	}
+	return err
 }
 
 func dumpCrosInventory(ctx context.Context) (err error) {
 	defer func() {
 		dumpCrosInventoryTick.Add(ctx, 1, err == nil)
 	}()
+	// In UFS write to 'os' namespace
+	ctx, err = util.SetupNamespace(ctx, util.OSNamespace)
+	if err != nil {
+		return err
+	}
 	ctx = logging.SetLevel(ctx, logging.Info)
 	return importCrosInventory(ctx)
 }
@@ -133,6 +193,11 @@ func dumpCrosNetwork(ctx context.Context) (err error) {
 	defer func() {
 		dumpCrosNetworkTick.Add(ctx, 1, err == nil)
 	}()
+	// In UFS write to 'os' namespace
+	ctx, err = util.SetupNamespace(ctx, util.OSNamespace)
+	if err != nil {
+		return err
+	}
 	return importCrosNetwork(ctx)
 }
 
