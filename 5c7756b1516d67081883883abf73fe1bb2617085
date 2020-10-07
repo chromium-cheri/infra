@@ -45,6 +45,29 @@
       },
       "revId": "5c7756b1516d67081883883abf73fe1bb2617085",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d9c9d6_4257f028",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-07T05:55:58Z",
+      "side": 1,
+      "message": "we cannot use `state.GetStateRecord(ctx, resourceName)` directly?",
+      "range": {
+        "startLine": 147,
+        "startChar": 1,
+        "endLine": 154,
+        "endChar": 50
+      },
+      "revId": "5c7756b1516d67081883883abf73fe1bb2617085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
