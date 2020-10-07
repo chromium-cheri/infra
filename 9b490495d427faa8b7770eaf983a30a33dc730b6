@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95c2bd93_2ae1ba9c",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-07T05:59:05Z",
+      "side": 1,
+      "message": "better to use for-loop in all BQ dump jobs, e.g.\n\nfor _, ns :\u003d range []string{\"\", util.OSNamespace} {\n    ctx :\u003d ...\n    err :\u003d dumpToBQ(ctx)\n    ...\n}",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 55
+      },
+      "revId": "9b490495d427faa8b7770eaf983a30a33dc730b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
