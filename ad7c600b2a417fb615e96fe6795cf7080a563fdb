@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d7e877_3e947954",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-07T23:17:20Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "ad7c600b2a417fb615e96fe6795cf7080a563fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a3c1dfd_2dbbccf0",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-07T23:17:20Z",
+      "side": 1,
+      "message": "ns",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 9
+      },
+      "revId": "ad7c600b2a417fb615e96fe6795cf7080a563fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "487eee92_f77b52e7",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-07T23:17:20Z",
+      "side": 1,
+      "message": "you don\u0027t need this? just declare ns and use ns for logging.",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 18
+      },
+      "revId": "ad7c600b2a417fb615e96fe6795cf7080a563fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0394fd15_9d3eb287",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-07T23:17:20Z",
+      "side": 1,
+      "message": "ns? you\u0027re using ns to do check",
+      "range": {
+        "startLine": 107,
+        "startChar": 127,
+        "endLine": 107,
+        "endChar": 139
+      },
+      "revId": "ad7c600b2a417fb615e96fe6795cf7080a563fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
