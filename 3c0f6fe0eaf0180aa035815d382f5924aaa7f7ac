@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e0b743_de656b4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-10-07T01:45:01Z",
+      "side": 1,
+      "message": "Thanks Vadim. Seems that all of the people who are familiar are OOO for a while. I\u0027ll just submit for now and perhaps get a second look later on.",
+      "parentUuid": "0c22300d_a0b732b8",
+      "revId": "3c0f6fe0eaf0180aa035815d382f5924aaa7f7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "563e6f8b_48c35e0d",
@@ -31,6 +49,30 @@
       "writtenOn": "2020-10-07T01:15:16Z",
       "side": 1,
       "message": "nit: document CROSS_CONFIG_SITE",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 56
+      },
+      "revId": "3c0f6fe0eaf0180aa035815d382f5924aaa7f7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "666a01e3_ab0ab74a",
+        "filename": "infra/tools/dockerbuild/resources/install-07-python3.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-10-07T01:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "563e6f8b_48c35e0d",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -64,6 +106,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4693ee34_04ee4122",
+        "filename": "infra/tools/dockerbuild/resources/install-07-python3.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-10-07T01:45:01Z",
+      "side": 1,
+      "message": "Yeah I think you\u0027re right - looks like this was copied from the original install-03-python.sh script. Removed.",
+      "parentUuid": "2206f4a3_73f0b6af",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 38
+      },
+      "revId": "3c0f6fe0eaf0180aa035815d382f5924aaa7f7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19fadaa3_0d0ef067",
+        "filename": "infra/tools/dockerbuild/resources/install-07-python3.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-10-07T01:45:01Z",
+      "side": 1,
+      "message": "Yeah I think you\u0027re right - looks like this was copied from the original install-03-python.sh script. Removed.",
+      "parentUuid": "2206f4a3_73f0b6af",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 38
+      },
+      "revId": "3c0f6fe0eaf0180aa035815d382f5924aaa7f7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecd9e302_e17ed32f",
@@ -77,6 +167,30 @@
       "writtenOn": "2020-10-07T01:15:16Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 16
+      },
+      "revId": "3c0f6fe0eaf0180aa035815d382f5924aaa7f7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98fa7830_3ea6b7aa",
+        "filename": "infra/tools/dockerbuild/resources/install-07-python3.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-10-07T01:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecd9e302_e17ed32f",
       "range": {
         "startLine": 66,
         "startChar": 0,
