@@ -22,6 +22,30 @@
       },
       "revId": "084407ef2cb65f6f86ff12d6c7a98d0efedc8499",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f12b88a5_698bf29f",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-07T16:15:49Z",
+      "side": 1,
+      "message": "No. Thats why we have a fallback read for State in UFS.\nRead from os namespace first and then read from default.",
+      "parentUuid": "cf08d67f_dbce9d61",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 45
+      },
+      "revId": "084407ef2cb65f6f86ff12d6c7a98d0efedc8499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
