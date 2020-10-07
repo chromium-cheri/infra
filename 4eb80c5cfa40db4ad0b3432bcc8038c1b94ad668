@@ -16,6 +16,46 @@
       "message": "+mmoss for formal review, +thomasanderson for an informal one, +sebmarchand FYI",
       "revId": "4eb80c5cfa40db4ad0b3432bcc8038c1b94ad668",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "577639b4_1294bf3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161299
+      },
+      "writtenOn": "2020-10-07T13:21:31Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "4eb80c5cfa40db4ad0b3432bcc8038c1b94ad668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90df0e6e_c2d0c688",
+        "filename": "recipes/recipes/publish_tarball.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1161299
+      },
+      "writtenOn": "2020-10-07T13:21:31Z",
+      "side": 1,
+      "message": "Do we need chrome/build/pgo_profiles/*.profdata here?",
+      "range": {
+        "startLine": 170,
+        "startChar": 25,
+        "endLine": 170,
+        "endChar": 29
+      },
+      "revId": "4eb80c5cfa40db4ad0b3432bcc8038c1b94ad668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
