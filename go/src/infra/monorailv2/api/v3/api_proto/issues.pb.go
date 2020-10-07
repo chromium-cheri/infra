@@ -1130,6 +1130,103 @@ func (x *ListApprovalValuesResponse) GetApprovalValues() []*ApprovalValue {
 	return nil
 }
 
+// The request message for Issues.ChangeCommentState.
+// Next available tag: 3
+type ChangeCommentStateRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Comment string            `protobuf:"bytes,1,opt,name=comment,proto3" json:"comment,omitempty"`
+	State   IssueContentState `protobuf:"varint,2,opt,name=state,proto3,enum=monorail.v3.IssueContentState" json:"state,omitempty"`
+}
+
+func (x *ChangeCommentStateRequest) Reset() {
+	*x = ChangeCommentStateRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_api_v3_api_proto_issues_proto_msgTypes[15]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ChangeCommentStateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChangeCommentStateRequest) ProtoMessage() {}
+
+func (x *ChangeCommentStateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_v3_api_proto_issues_proto_msgTypes[15]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChangeCommentStateRequest.ProtoReflect.Descriptor instead.
+func (*ChangeCommentStateRequest) Descriptor() ([]byte, []int) {
+	return file_api_v3_api_proto_issues_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *ChangeCommentStateRequest) GetComment() string {
+	if x != nil {
+		return x.Comment
+	}
+	return ""
+}
+
+func (x *ChangeCommentStateRequest) GetState() IssueContentState {
+	if x != nil {
+		return x.State
+	}
+	return IssueContentState_STATE_UNSPECIFIED
+}
+
+// The response message for Issues.ChangeCommentState.
+// Next available tag: 1
+type ChangeCommentStateResponse struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *ChangeCommentStateResponse) Reset() {
+	*x = ChangeCommentStateResponse{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_api_v3_api_proto_issues_proto_msgTypes[16]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ChangeCommentStateResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChangeCommentStateResponse) ProtoMessage() {}
+
+func (x *ChangeCommentStateResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_v3_api_proto_issues_proto_msgTypes[16]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChangeCommentStateResponse.ProtoReflect.Descriptor instead.
+func (*ChangeCommentStateResponse) Descriptor() ([]byte, []int) {
+	return file_api_v3_api_proto_issues_proto_rawDescGZIP(), []int{16}
+}
+
 // The request message for MakeIssueFromTemplate.
 // Next available tag: 5
 type MakeIssueFromTemplateRequest struct {
@@ -1153,7 +1250,7 @@ type MakeIssueFromTemplateRequest struct {
 func (x *MakeIssueFromTemplateRequest) Reset() {
 	*x = MakeIssueFromTemplateRequest{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_api_v3_api_proto_issues_proto_msgTypes[15]
+		mi := &file_api_v3_api_proto_issues_proto_msgTypes[17]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1166,7 +1263,7 @@ func (x *MakeIssueFromTemplateRequest) String() string {
 func (*MakeIssueFromTemplateRequest) ProtoMessage() {}
 
 func (x *MakeIssueFromTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_v3_api_proto_issues_proto_msgTypes[15]
+	mi := &file_api_v3_api_proto_issues_proto_msgTypes[17]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1179,7 +1276,7 @@ func (x *MakeIssueFromTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MakeIssueFromTemplateRequest.ProtoReflect.Descriptor instead.
 func (*MakeIssueFromTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_api_v3_api_proto_issues_proto_rawDescGZIP(), []int{15}
+	return file_api_v3_api_proto_issues_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *MakeIssueFromTemplateRequest) GetTemplate() string {
@@ -1230,7 +1327,7 @@ type MakeIssueRequest struct {
 func (x *MakeIssueRequest) Reset() {
 	*x = MakeIssueRequest{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_api_v3_api_proto_issues_proto_msgTypes[16]
+		mi := &file_api_v3_api_proto_issues_proto_msgTypes[18]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1243,7 +1340,7 @@ func (x *MakeIssueRequest) String() string {
 func (*MakeIssueRequest) ProtoMessage() {}
 
 func (x *MakeIssueRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_v3_api_proto_issues_proto_msgTypes[16]
+	mi := &file_api_v3_api_proto_issues_proto_msgTypes[18]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1256,7 +1353,7 @@ func (x *MakeIssueRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MakeIssueRequest.ProtoReflect.Descriptor instead.
 func (*MakeIssueRequest) Descriptor() ([]byte, []int) {
-	return file_api_v3_api_proto_issues_proto_rawDescGZIP(), []int{16}
+	return file_api_v3_api_proto_issues_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *MakeIssueRequest) GetParent() string {
@@ -1448,7 +1545,18 @@ var file_api_v3_api_proto_issues_proto_rawDesc = []byte{
 	0x72, 0x6f, 0x76, 0x61, 0x6c, 0x5f, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x73, 0x18, 0x01, 0x20, 0x03,
 	0x28, 0x0b, 0x32, 0x1a, 0x2e, 0x6d, 0x6f, 0x6e, 0x6f, 0x72, 0x61, 0x69, 0x6c, 0x2e, 0x76, 0x33,
 	0x2e, 0x41, 0x70, 0x70, 0x72, 0x6f, 0x76, 0x61, 0x6c, 0x56, 0x61, 0x6c, 0x75, 0x65, 0x52, 0x0e,
-	0x61, 0x70, 0x70, 0x72, 0x6f, 0x76, 0x61, 0x6c, 0x56, 0x61, 0x6c, 0x75, 0x65, 0x73, 0x22, 0x9a,
+	0x61, 0x70, 0x70, 0x72, 0x6f, 0x76, 0x61, 0x6c, 0x56, 0x61, 0x6c, 0x75, 0x65, 0x73, 0x22, 0x8f,
+	0x01, 0x0a, 0x19, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x43, 0x6f, 0x6d, 0x6d, 0x65, 0x6e, 0x74,
+	0x53, 0x74, 0x61, 0x74, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x3c, 0x0a, 0x07,
+	0x63, 0x6f, 0x6d, 0x6d, 0x65, 0x6e, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x42, 0x22, 0xfa,
+	0x41, 0x1c, 0x0a, 0x1a, 0x61, 0x70, 0x69, 0x2e, 0x63, 0x72, 0x62, 0x75, 0x67, 0x2e, 0x63, 0x6f,
+	0x6d, 0x2f, 0x49, 0x73, 0x73, 0x75, 0x65, 0x43, 0x6f, 0x6d, 0x6d, 0x65, 0x6e, 0x74, 0xe0, 0x41,
+	0x02, 0x52, 0x07, 0x63, 0x6f, 0x6d, 0x6d, 0x65, 0x6e, 0x74, 0x12, 0x34, 0x0a, 0x05, 0x73, 0x74,
+	0x61, 0x74, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x1e, 0x2e, 0x6d, 0x6f, 0x6e, 0x6f,
+	0x72, 0x61, 0x69, 0x6c, 0x2e, 0x76, 0x33, 0x2e, 0x49, 0x73, 0x73, 0x75, 0x65, 0x43, 0x6f, 0x6e,
+	0x74, 0x65, 0x6e, 0x74, 0x53, 0x74, 0x61, 0x74, 0x65, 0x52, 0x05, 0x73, 0x74, 0x61, 0x74, 0x65,
+	0x22, 0x1c, 0x0a, 0x1a, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x43, 0x6f, 0x6d, 0x6d, 0x65, 0x6e,
+	0x74, 0x53, 0x74, 0x61, 0x74, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x9a,
 	0x02, 0x0a, 0x1c, 0x4d, 0x61, 0x6b, 0x65, 0x49, 0x73, 0x73, 0x75, 0x65, 0x46, 0x72, 0x6f, 0x6d,
 	0x54, 0x65, 0x6d, 0x70, 0x6c, 0x61, 0x74, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12,
 	0x37, 0x0a, 0x08, 0x74, 0x65, 0x6d, 0x70, 0x6c, 0x61, 0x74, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28,
@@ -1484,7 +1592,7 @@ var file_api_v3_api_proto_issues_proto_rawDesc = []byte{
 	0x4f, 0x54, 0x49, 0x46, 0x59, 0x5f, 0x54, 0x59, 0x50, 0x45, 0x5f, 0x55, 0x4e, 0x53, 0x50, 0x45,
 	0x43, 0x49, 0x46, 0x49, 0x45, 0x44, 0x10, 0x00, 0x12, 0x09, 0x0a, 0x05, 0x45, 0x4d, 0x41, 0x49,
 	0x4c, 0x10, 0x01, 0x12, 0x13, 0x0a, 0x0f, 0x4e, 0x4f, 0x5f, 0x4e, 0x4f, 0x54, 0x49, 0x46, 0x49,
-	0x43, 0x41, 0x54, 0x49, 0x4f, 0x4e, 0x10, 0x02, 0x32, 0xad, 0x06, 0x0a, 0x06, 0x49, 0x73, 0x73,
+	0x43, 0x41, 0x54, 0x49, 0x4f, 0x4e, 0x10, 0x02, 0x32, 0x96, 0x07, 0x0a, 0x06, 0x49, 0x73, 0x73,
 	0x75, 0x65, 0x73, 0x12, 0x3e, 0x0a, 0x08, 0x47, 0x65, 0x74, 0x49, 0x73, 0x73, 0x75, 0x65, 0x12,
 	0x1c, 0x2e, 0x6d, 0x6f, 0x6e, 0x6f, 0x72, 0x61, 0x69, 0x6c, 0x2e, 0x76, 0x33, 0x2e, 0x47, 0x65,
 	0x74, 0x49, 0x73, 0x73, 0x75, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x12, 0x2e,
@@ -1525,19 +1633,25 @@ var file_api_v3_api_proto_issues_proto_rawDesc = []byte{
 	0x6f, 0x76, 0x61, 0x6c, 0x56, 0x61, 0x6c, 0x75, 0x65, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
 	0x74, 0x1a, 0x27, 0x2e, 0x6d, 0x6f, 0x6e, 0x6f, 0x72, 0x61, 0x69, 0x6c, 0x2e, 0x76, 0x33, 0x2e,
 	0x4c, 0x69, 0x73, 0x74, 0x41, 0x70, 0x70, 0x72, 0x6f, 0x76, 0x61, 0x6c, 0x56, 0x61, 0x6c, 0x75,
-	0x65, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00, 0x12, 0x58, 0x0a, 0x15,
-	0x4d, 0x61, 0x6b, 0x65, 0x49, 0x73, 0x73, 0x75, 0x65, 0x46, 0x72, 0x6f, 0x6d, 0x54, 0x65, 0x6d,
-	0x70, 0x6c, 0x61, 0x74, 0x65, 0x12, 0x29, 0x2e, 0x6d, 0x6f, 0x6e, 0x6f, 0x72, 0x61, 0x69, 0x6c,
-	0x2e, 0x76, 0x33, 0x2e, 0x4d, 0x61, 0x6b, 0x65, 0x49, 0x73, 0x73, 0x75, 0x65, 0x46, 0x72, 0x6f,
-	0x6d, 0x54, 0x65, 0x6d, 0x70, 0x6c, 0x61, 0x74, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
-	0x1a, 0x12, 0x2e, 0x6d, 0x6f, 0x6e, 0x6f, 0x72, 0x61, 0x69, 0x6c, 0x2e, 0x76, 0x33, 0x2e, 0x49,
-	0x73, 0x73, 0x75, 0x65, 0x22, 0x00, 0x12, 0x40, 0x0a, 0x09, 0x4d, 0x61, 0x6b, 0x65, 0x49, 0x73,
-	0x73, 0x75, 0x65, 0x12, 0x1d, 0x2e, 0x6d, 0x6f, 0x6e, 0x6f, 0x72, 0x61, 0x69, 0x6c, 0x2e, 0x76,
-	0x33, 0x2e, 0x4d, 0x61, 0x6b, 0x65, 0x49, 0x73, 0x73, 0x75, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65,
-	0x73, 0x74, 0x1a, 0x12, 0x2e, 0x6d, 0x6f, 0x6e, 0x6f, 0x72, 0x61, 0x69, 0x6c, 0x2e, 0x76, 0x33,
-	0x2e, 0x49, 0x73, 0x73, 0x75, 0x65, 0x22, 0x00, 0x42, 0x12, 0x5a, 0x10, 0x61, 0x70, 0x69, 0x2f,
-	0x76, 0x33, 0x2f, 0x61, 0x70, 0x69, 0x5f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x06, 0x70, 0x72,
-	0x6f, 0x74, 0x6f, 0x33,
+	0x65, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00, 0x12, 0x67, 0x0a, 0x12,
+	0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x43, 0x6f, 0x6d, 0x6d, 0x65, 0x6e, 0x74, 0x53, 0x74, 0x61,
+	0x74, 0x65, 0x12, 0x26, 0x2e, 0x6d, 0x6f, 0x6e, 0x6f, 0x72, 0x61, 0x69, 0x6c, 0x2e, 0x76, 0x33,
+	0x2e, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x43, 0x6f, 0x6d, 0x6d, 0x65, 0x6e, 0x74, 0x53, 0x74,
+	0x61, 0x74, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x27, 0x2e, 0x6d, 0x6f, 0x6e,
+	0x6f, 0x72, 0x61, 0x69, 0x6c, 0x2e, 0x76, 0x33, 0x2e, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x43,
+	0x6f, 0x6d, 0x6d, 0x65, 0x6e, 0x74, 0x53, 0x74, 0x61, 0x74, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f,
+	0x6e, 0x73, 0x65, 0x22, 0x00, 0x12, 0x58, 0x0a, 0x15, 0x4d, 0x61, 0x6b, 0x65, 0x49, 0x73, 0x73,
+	0x75, 0x65, 0x46, 0x72, 0x6f, 0x6d, 0x54, 0x65, 0x6d, 0x70, 0x6c, 0x61, 0x74, 0x65, 0x12, 0x29,
+	0x2e, 0x6d, 0x6f, 0x6e, 0x6f, 0x72, 0x61, 0x69, 0x6c, 0x2e, 0x76, 0x33, 0x2e, 0x4d, 0x61, 0x6b,
+	0x65, 0x49, 0x73, 0x73, 0x75, 0x65, 0x46, 0x72, 0x6f, 0x6d, 0x54, 0x65, 0x6d, 0x70, 0x6c, 0x61,
+	0x74, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x12, 0x2e, 0x6d, 0x6f, 0x6e, 0x6f,
+	0x72, 0x61, 0x69, 0x6c, 0x2e, 0x76, 0x33, 0x2e, 0x49, 0x73, 0x73, 0x75, 0x65, 0x22, 0x00, 0x12,
+	0x40, 0x0a, 0x09, 0x4d, 0x61, 0x6b, 0x65, 0x49, 0x73, 0x73, 0x75, 0x65, 0x12, 0x1d, 0x2e, 0x6d,
+	0x6f, 0x6e, 0x6f, 0x72, 0x61, 0x69, 0x6c, 0x2e, 0x76, 0x33, 0x2e, 0x4d, 0x61, 0x6b, 0x65, 0x49,
+	0x73, 0x73, 0x75, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x12, 0x2e, 0x6d, 0x6f,
+	0x6e, 0x6f, 0x72, 0x61, 0x69, 0x6c, 0x2e, 0x76, 0x33, 0x2e, 0x49, 0x73, 0x73, 0x75, 0x65, 0x22,
+	0x00, 0x42, 0x12, 0x5a, 0x10, 0x61, 0x70, 0x69, 0x2f, 0x76, 0x33, 0x2f, 0x61, 0x70, 0x69, 0x5f,
+	0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -1553,7 +1667,7 @@ func file_api_v3_api_proto_issues_proto_rawDescGZIP() []byte {
 }
 
 var file_api_v3_api_proto_issues_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_api_v3_api_proto_issues_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
+var file_api_v3_api_proto_issues_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
 var file_api_v3_api_proto_issues_proto_goTypes = []interface{}{
 	(NotifyType)(0),                           // 0: monorail.v3.NotifyType
 	(*GetIssueRequest)(nil),                   // 1: monorail.v3.GetIssueRequest
@@ -1571,61 +1685,67 @@ var file_api_v3_api_proto_issues_proto_goTypes = []interface{}{
 	(*ModifyIssueApprovalValuesResponse)(nil), // 13: monorail.v3.ModifyIssueApprovalValuesResponse
 	(*ListApprovalValuesRequest)(nil),         // 14: monorail.v3.ListApprovalValuesRequest
 	(*ListApprovalValuesResponse)(nil),        // 15: monorail.v3.ListApprovalValuesResponse
-	(*MakeIssueFromTemplateRequest)(nil),      // 16: monorail.v3.MakeIssueFromTemplateRequest
-	(*MakeIssueRequest)(nil),                  // 17: monorail.v3.MakeIssueRequest
-	(*Issue)(nil),                             // 18: monorail.v3.Issue
-	(*Comment)(nil),                           // 19: monorail.v3.Comment
-	(*field_mask.FieldMask)(nil),              // 20: google.protobuf.FieldMask
-	(*IssueRef)(nil),                          // 21: monorail.v3.IssueRef
-	(*FieldValue)(nil),                        // 22: monorail.v3.FieldValue
-	(*ApprovalValue)(nil),                     // 23: monorail.v3.ApprovalValue
+	(*ChangeCommentStateRequest)(nil),         // 16: monorail.v3.ChangeCommentStateRequest
+	(*ChangeCommentStateResponse)(nil),        // 17: monorail.v3.ChangeCommentStateResponse
+	(*MakeIssueFromTemplateRequest)(nil),      // 18: monorail.v3.MakeIssueFromTemplateRequest
+	(*MakeIssueRequest)(nil),                  // 19: monorail.v3.MakeIssueRequest
+	(*Issue)(nil),                             // 20: monorail.v3.Issue
+	(*Comment)(nil),                           // 21: monorail.v3.Comment
+	(*field_mask.FieldMask)(nil),              // 22: google.protobuf.FieldMask
+	(*IssueRef)(nil),                          // 23: monorail.v3.IssueRef
+	(*FieldValue)(nil),                        // 24: monorail.v3.FieldValue
+	(*ApprovalValue)(nil),                     // 25: monorail.v3.ApprovalValue
+	(IssueContentState)(0),                    // 26: monorail.v3.IssueContentState
 }
 var file_api_v3_api_proto_issues_proto_depIdxs = []int32{
-	18, // 0: monorail.v3.BatchGetIssuesResponse.issues:type_name -> monorail.v3.Issue
-	18, // 1: monorail.v3.SearchIssuesResponse.issues:type_name -> monorail.v3.Issue
-	19, // 2: monorail.v3.ListCommentsResponse.comments:type_name -> monorail.v3.Comment
-	18, // 3: monorail.v3.IssueDelta.issue:type_name -> monorail.v3.Issue
-	20, // 4: monorail.v3.IssueDelta.update_mask:type_name -> google.protobuf.FieldMask
-	21, // 5: monorail.v3.IssueDelta.blocked_on_issues_remove:type_name -> monorail.v3.IssueRef
-	21, // 6: monorail.v3.IssueDelta.blocking_issues_remove:type_name -> monorail.v3.IssueRef
-	22, // 7: monorail.v3.IssueDelta.field_vals_remove:type_name -> monorail.v3.FieldValue
-	23, // 8: monorail.v3.ApprovalDelta.approval_value:type_name -> monorail.v3.ApprovalValue
-	20, // 9: monorail.v3.ApprovalDelta.update_mask:type_name -> google.protobuf.FieldMask
-	22, // 10: monorail.v3.ApprovalDelta.field_vals_remove:type_name -> monorail.v3.FieldValue
+	20, // 0: monorail.v3.BatchGetIssuesResponse.issues:type_name -> monorail.v3.Issue
+	20, // 1: monorail.v3.SearchIssuesResponse.issues:type_name -> monorail.v3.Issue
+	21, // 2: monorail.v3.ListCommentsResponse.comments:type_name -> monorail.v3.Comment
+	20, // 3: monorail.v3.IssueDelta.issue:type_name -> monorail.v3.Issue
+	22, // 4: monorail.v3.IssueDelta.update_mask:type_name -> google.protobuf.FieldMask
+	23, // 5: monorail.v3.IssueDelta.blocked_on_issues_remove:type_name -> monorail.v3.IssueRef
+	23, // 6: monorail.v3.IssueDelta.blocking_issues_remove:type_name -> monorail.v3.IssueRef
+	24, // 7: monorail.v3.IssueDelta.field_vals_remove:type_name -> monorail.v3.FieldValue
+	25, // 8: monorail.v3.ApprovalDelta.approval_value:type_name -> monorail.v3.ApprovalValue
+	22, // 9: monorail.v3.ApprovalDelta.update_mask:type_name -> google.protobuf.FieldMask
+	24, // 10: monorail.v3.ApprovalDelta.field_vals_remove:type_name -> monorail.v3.FieldValue
 	8,  // 11: monorail.v3.ModifyIssuesRequest.deltas:type_name -> monorail.v3.IssueDelta
 	0,  // 12: monorail.v3.ModifyIssuesRequest.notify_type:type_name -> monorail.v3.NotifyType
-	18, // 13: monorail.v3.ModifyIssuesResponse.issues:type_name -> monorail.v3.Issue
+	20, // 13: monorail.v3.ModifyIssuesResponse.issues:type_name -> monorail.v3.Issue
 	9,  // 14: monorail.v3.ModifyIssueApprovalValuesRequest.deltas:type_name -> monorail.v3.ApprovalDelta
 	0,  // 15: monorail.v3.ModifyIssueApprovalValuesRequest.notify_type:type_name -> monorail.v3.NotifyType
-	23, // 16: monorail.v3.ModifyIssueApprovalValuesResponse.approval_values:type_name -> monorail.v3.ApprovalValue
-	23, // 17: monorail.v3.ListApprovalValuesResponse.approval_values:type_name -> monorail.v3.ApprovalValue
-	8,  // 18: monorail.v3.MakeIssueFromTemplateRequest.template_issue_delta:type_name -> monorail.v3.IssueDelta
-	9,  // 19: monorail.v3.MakeIssueFromTemplateRequest.template_approval_deltas:type_name -> monorail.v3.ApprovalDelta
-	18, // 20: monorail.v3.MakeIssueRequest.issue:type_name -> monorail.v3.Issue
-	0,  // 21: monorail.v3.MakeIssueRequest.notify_type:type_name -> monorail.v3.NotifyType
-	1,  // 22: monorail.v3.Issues.GetIssue:input_type -> monorail.v3.GetIssueRequest
-	2,  // 23: monorail.v3.Issues.BatchGetIssues:input_type -> monorail.v3.BatchGetIssuesRequest
-	4,  // 24: monorail.v3.Issues.SearchIssues:input_type -> monorail.v3.SearchIssuesRequest
-	6,  // 25: monorail.v3.Issues.ListComments:input_type -> monorail.v3.ListCommentsRequest
-	10, // 26: monorail.v3.Issues.ModifyIssues:input_type -> monorail.v3.ModifyIssuesRequest
-	12, // 27: monorail.v3.Issues.ModifyIssueApprovalValues:input_type -> monorail.v3.ModifyIssueApprovalValuesRequest
-	14, // 28: monorail.v3.Issues.ListApprovalValues:input_type -> monorail.v3.ListApprovalValuesRequest
-	16, // 29: monorail.v3.Issues.MakeIssueFromTemplate:input_type -> monorail.v3.MakeIssueFromTemplateRequest
-	17, // 30: monorail.v3.Issues.MakeIssue:input_type -> monorail.v3.MakeIssueRequest
-	18, // 31: monorail.v3.Issues.GetIssue:output_type -> monorail.v3.Issue
-	3,  // 32: monorail.v3.Issues.BatchGetIssues:output_type -> monorail.v3.BatchGetIssuesResponse
-	5,  // 33: monorail.v3.Issues.SearchIssues:output_type -> monorail.v3.SearchIssuesResponse
-	7,  // 34: monorail.v3.Issues.ListComments:output_type -> monorail.v3.ListCommentsResponse
-	11, // 35: monorail.v3.Issues.ModifyIssues:output_type -> monorail.v3.ModifyIssuesResponse
-	13, // 36: monorail.v3.Issues.ModifyIssueApprovalValues:output_type -> monorail.v3.ModifyIssueApprovalValuesResponse
-	15, // 37: monorail.v3.Issues.ListApprovalValues:output_type -> monorail.v3.ListApprovalValuesResponse
-	18, // 38: monorail.v3.Issues.MakeIssueFromTemplate:output_type -> monorail.v3.Issue
-	18, // 39: monorail.v3.Issues.MakeIssue:output_type -> monorail.v3.Issue
-	31, // [31:40] is the sub-list for method output_type
-	22, // [22:31] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	25, // 16: monorail.v3.ModifyIssueApprovalValuesResponse.approval_values:type_name -> monorail.v3.ApprovalValue
+	25, // 17: monorail.v3.ListApprovalValuesResponse.approval_values:type_name -> monorail.v3.ApprovalValue
+	26, // 18: monorail.v3.ChangeCommentStateRequest.state:type_name -> monorail.v3.IssueContentState
+	8,  // 19: monorail.v3.MakeIssueFromTemplateRequest.template_issue_delta:type_name -> monorail.v3.IssueDelta
+	9,  // 20: monorail.v3.MakeIssueFromTemplateRequest.template_approval_deltas:type_name -> monorail.v3.ApprovalDelta
+	20, // 21: monorail.v3.MakeIssueRequest.issue:type_name -> monorail.v3.Issue
+	0,  // 22: monorail.v3.MakeIssueRequest.notify_type:type_name -> monorail.v3.NotifyType
+	1,  // 23: monorail.v3.Issues.GetIssue:input_type -> monorail.v3.GetIssueRequest
+	2,  // 24: monorail.v3.Issues.BatchGetIssues:input_type -> monorail.v3.BatchGetIssuesRequest
+	4,  // 25: monorail.v3.Issues.SearchIssues:input_type -> monorail.v3.SearchIssuesRequest
+	6,  // 26: monorail.v3.Issues.ListComments:input_type -> monorail.v3.ListCommentsRequest
+	10, // 27: monorail.v3.Issues.ModifyIssues:input_type -> monorail.v3.ModifyIssuesRequest
+	12, // 28: monorail.v3.Issues.ModifyIssueApprovalValues:input_type -> monorail.v3.ModifyIssueApprovalValuesRequest
+	14, // 29: monorail.v3.Issues.ListApprovalValues:input_type -> monorail.v3.ListApprovalValuesRequest
+	16, // 30: monorail.v3.Issues.ChangeCommentState:input_type -> monorail.v3.ChangeCommentStateRequest
+	18, // 31: monorail.v3.Issues.MakeIssueFromTemplate:input_type -> monorail.v3.MakeIssueFromTemplateRequest
+	19, // 32: monorail.v3.Issues.MakeIssue:input_type -> monorail.v3.MakeIssueRequest
+	20, // 33: monorail.v3.Issues.GetIssue:output_type -> monorail.v3.Issue
+	3,  // 34: monorail.v3.Issues.BatchGetIssues:output_type -> monorail.v3.BatchGetIssuesResponse
+	5,  // 35: monorail.v3.Issues.SearchIssues:output_type -> monorail.v3.SearchIssuesResponse
+	7,  // 36: monorail.v3.Issues.ListComments:output_type -> monorail.v3.ListCommentsResponse
+	11, // 37: monorail.v3.Issues.ModifyIssues:output_type -> monorail.v3.ModifyIssuesResponse
+	13, // 38: monorail.v3.Issues.ModifyIssueApprovalValues:output_type -> monorail.v3.ModifyIssueApprovalValuesResponse
+	15, // 39: monorail.v3.Issues.ListApprovalValues:output_type -> monorail.v3.ListApprovalValuesResponse
+	17, // 40: monorail.v3.Issues.ChangeCommentState:output_type -> monorail.v3.ChangeCommentStateResponse
+	20, // 41: monorail.v3.Issues.MakeIssueFromTemplate:output_type -> monorail.v3.Issue
+	20, // 42: monorail.v3.Issues.MakeIssue:output_type -> monorail.v3.Issue
+	33, // [33:43] is the sub-list for method output_type
+	23, // [23:33] is the sub-list for method input_type
+	23, // [23:23] is the sub-list for extension type_name
+	23, // [23:23] is the sub-list for extension extendee
+	0,  // [0:23] is the sub-list for field type_name
 }
 
 func init() { file_api_v3_api_proto_issues_proto_init() }
@@ -1816,7 +1936,7 @@ func file_api_v3_api_proto_issues_proto_init() {
 			}
 		}
 		file_api_v3_api_proto_issues_proto_msgTypes[15].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*MakeIssueFromTemplateRequest); i {
+			switch v := v.(*ChangeCommentStateRequest); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -1828,6 +1948,30 @@ func file_api_v3_api_proto_issues_proto_init() {
 			}
 		}
 		file_api_v3_api_proto_issues_proto_msgTypes[16].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*ChangeCommentStateResponse); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_api_v3_api_proto_issues_proto_msgTypes[17].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*MakeIssueFromTemplateRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_api_v3_api_proto_issues_proto_msgTypes[18].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*MakeIssueRequest); i {
 			case 0:
 				return &v.state
@@ -1846,7 +1990,7 @@ func file_api_v3_api_proto_issues_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_api_v3_api_proto_issues_proto_rawDesc,
 			NumEnums:      1,
-			NumMessages:   17,
+			NumMessages:   19,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
@@ -1943,6 +2087,12 @@ type IssuesClient interface {
 	//   NOT_FOUND if the parent issue does not exist.
 	//   PERMISSION_DENIED if the requester is not allowed to view parent issue.
 	ListApprovalValues(ctx context.Context, in *ListApprovalValuesRequest, opts ...grpc.CallOption) (*ListApprovalValuesResponse, error)
+	// status: ALPHA
+	// Changes state for a comment.
+	//
+	// Raises:
+	//   TODO(crbug/monorail/7867): Document errors when implemented
+	ChangeCommentState(ctx context.Context, in *ChangeCommentStateRequest, opts ...grpc.CallOption) (*ChangeCommentStateResponse, error)
 	// status: NOT READY
 	// Makes an issue from an IssueTemplate and deltas.
 	//
@@ -2034,6 +2184,15 @@ func (c *issuesPRPCClient) ListApprovalValues(ctx context.Context, in *ListAppro
 	return out, nil
 }
 
+func (c *issuesPRPCClient) ChangeCommentState(ctx context.Context, in *ChangeCommentStateRequest, opts ...grpc.CallOption) (*ChangeCommentStateResponse, error) {
+	out := new(ChangeCommentStateResponse)
+	err := c.client.Call(ctx, "monorail.v3.Issues", "ChangeCommentState", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *issuesPRPCClient) MakeIssueFromTemplate(ctx context.Context, in *MakeIssueFromTemplateRequest, opts ...grpc.CallOption) (*Issue, error) {
 	out := new(Issue)
 	err := c.client.Call(ctx, "monorail.v3.Issues", "MakeIssueFromTemplate", in, out, opts...)
@@ -2117,6 +2276,15 @@ func (c *issuesClient) ModifyIssueApprovalValues(ctx context.Context, in *Modify
 func (c *issuesClient) ListApprovalValues(ctx context.Context, in *ListApprovalValuesRequest, opts ...grpc.CallOption) (*ListApprovalValuesResponse, error) {
 	out := new(ListApprovalValuesResponse)
 	err := c.cc.Invoke(ctx, "/monorail.v3.Issues/ListApprovalValues", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *issuesClient) ChangeCommentState(ctx context.Context, in *ChangeCommentStateRequest, opts ...grpc.CallOption) (*ChangeCommentStateResponse, error) {
+	out := new(ChangeCommentStateResponse)
+	err := c.cc.Invoke(ctx, "/monorail.v3.Issues/ChangeCommentState", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2213,6 +2381,12 @@ type IssuesServer interface {
 	//   NOT_FOUND if the parent issue does not exist.
 	//   PERMISSION_DENIED if the requester is not allowed to view parent issue.
 	ListApprovalValues(context.Context, *ListApprovalValuesRequest) (*ListApprovalValuesResponse, error)
+	// status: ALPHA
+	// Changes state for a comment.
+	//
+	// Raises:
+	//   TODO(crbug/monorail/7867): Document errors when implemented
+	ChangeCommentState(context.Context, *ChangeCommentStateRequest) (*ChangeCommentStateResponse, error)
 	// status: NOT READY
 	// Makes an issue from an IssueTemplate and deltas.
 	//
@@ -2258,6 +2432,9 @@ func (*UnimplementedIssuesServer) ModifyIssueApprovalValues(context.Context, *Mo
 }
 func (*UnimplementedIssuesServer) ListApprovalValues(context.Context, *ListApprovalValuesRequest) (*ListApprovalValuesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListApprovalValues not implemented")
+}
+func (*UnimplementedIssuesServer) ChangeCommentState(context.Context, *ChangeCommentStateRequest) (*ChangeCommentStateResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ChangeCommentState not implemented")
 }
 func (*UnimplementedIssuesServer) MakeIssueFromTemplate(context.Context, *MakeIssueFromTemplateRequest) (*Issue, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method MakeIssueFromTemplate not implemented")
@@ -2396,6 +2573,24 @@ func _Issues_ListApprovalValues_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Issues_ChangeCommentState_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ChangeCommentStateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IssuesServer).ChangeCommentState(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/monorail.v3.Issues/ChangeCommentState",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IssuesServer).ChangeCommentState(ctx, req.(*ChangeCommentStateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Issues_MakeIssueFromTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(MakeIssueFromTemplateRequest)
 	if err := dec(in); err != nil {
@@ -2463,6 +2658,10 @@ var _Issues_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListApprovalValues",
 			Handler:    _Issues_ListApprovalValues_Handler,
+		},
+		{
+			MethodName: "ChangeCommentState",
+			Handler:    _Issues_ChangeCommentState_Handler,
 		},
 		{
 			MethodName: "MakeIssueFromTemplate",
