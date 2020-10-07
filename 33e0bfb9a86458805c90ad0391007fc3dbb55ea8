@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "561c760f_6a89677c",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-07T06:05:04Z",
+      "side": 1,
+      "message": "better to change the check to if _, ok :\u003d validNamespace[ns]; ...  for further extendability",
+      "range": {
+        "startLine": 97,
+        "startChar": 5,
+        "endLine": 97,
+        "endChar": 59
+      },
+      "revId": "33e0bfb9a86458805c90ad0391007fc3dbb55ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8933165b_8c4e6ef3",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-07T06:05:04Z",
+      "side": 1,
+      "message": "same here, use a generated string to represent the valid namespaces?",
+      "range": {
+        "startLine": 99,
+        "startChar": 126,
+        "endLine": 99,
+        "endChar": 139
+      },
+      "revId": "33e0bfb9a86458805c90ad0391007fc3dbb55ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "843941cb_e4c147a9",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-07T06:05:04Z",
+      "side": 1,
+      "message": "can be merged",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 29
+      },
+      "revId": "33e0bfb9a86458805c90ad0391007fc3dbb55ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "953abb58_6b8a9f52",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-07T06:05:04Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 110,
+        "startChar": 119,
+        "endLine": 110,
+        "endChar": 133
+      },
+      "revId": "33e0bfb9a86458805c90ad0391007fc3dbb55ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
