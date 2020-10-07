@@ -132,8 +132,10 @@ WORKDIR $${SETUP_ROOT}/python3
 COPY \
   ${resources_relpath}/install-07-python3.sh \
   ${python3_relpath} \
+  ${resources_relpath}/config.site.xcc_python \
   ./
 RUN ARCHIVE_PATH=$$(basename ${python3_relpath}) \
+  CROSS_CONFIG_SITE=config.site.xcc_python \
   ./install-07-python3.sh \
 && rm -rf $${SETUP_ROOT}/python3
 
