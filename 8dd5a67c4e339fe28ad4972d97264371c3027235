@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b70777ac_9cb091d0",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-08T20:31:22Z",
+      "side": 1,
+      "message": "Should we also add a new method here?",
+      "revId": "8dd5a67c4e339fe28ad4972d97264371c3027235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ab9082d_4cfb88f4",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-08T20:31:22Z",
+      "side": 1,
+      "message": "nit: make this the first sentence of the comment as it describes what this method is doing.",
+      "revId": "8dd5a67c4e339fe28ad4972d97264371c3027235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c6f93a_b2e10e42",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-08T20:31:22Z",
+      "side": 1,
+      "message": "just url maybe for brevity or are you planning to add some other types of urls into this method?",
+      "range": {
+        "startLine": 426,
+        "startChar": 9,
+        "endLine": 426,
+        "endChar": 30
+      },
+      "revId": "8dd5a67c4e339fe28ad4972d97264371c3027235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
