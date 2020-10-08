@@ -39,6 +39,30 @@
       },
       "revId": "d63590e1c881f1a92ce4dc315bbb8d5304115da6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12f57256_8bb6efcf",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-08T21:31:25Z",
+      "side": 1,
+      "message": "Moved regex to utils. Not using a helper function, because regex object is more useful as it allows us access to all the regex functions instead of just match string.",
+      "parentUuid": "95b71dd2_4b8151ed",
+      "range": {
+        "startLine": 380,
+        "startChar": 1,
+        "endLine": 380,
+        "endChar": 4
+      },
+      "revId": "d63590e1c881f1a92ce4dc315bbb8d5304115da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
