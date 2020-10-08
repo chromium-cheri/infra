@@ -25,7 +25,7 @@ import (
 	"infra/unifiedfleet/app/util"
 )
 
-var macAddress = regexp.MustCompile(`^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$`)
+var macAddress = regexp.MustCompile(`^([0-9A-Fa-f]{2}[:\.-]){5}([0-9A-Fa-f]{2})$`)
 var chromeoslab = regexp.MustCompile(`chromeos[0-9]{1,2}`)
 
 // List of regexps for recognizing assets stored with googlers or out of lab.
