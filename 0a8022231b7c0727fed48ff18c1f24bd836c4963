@@ -16,6 +16,23 @@
       "message": "Refactored the code. Just take a Look.",
       "revId": "0a8022231b7c0727fed48ff18c1f24bd836c4963",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf2a6291_5db8bf4f",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-08T00:37:54Z",
+      "side": 1,
+      "message": "Made a change here.",
+      "revId": "0a8022231b7c0727fed48ff18c1f24bd836c4963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
