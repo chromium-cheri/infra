@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95b71dd2_4b8151ed",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-08T21:03:35Z",
+      "side": 1,
+      "message": "macRegex\n\nshould be a helper function",
+      "range": {
+        "startLine": 380,
+        "startChar": 1,
+        "endLine": 380,
+        "endChar": 4
+      },
+      "revId": "d63590e1c881f1a92ce4dc315bbb8d5304115da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
