@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a76dbaea_1b82a752",
+        "filename": "go/src/infra/cmd/package_index/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-08T20:21:17Z",
+      "side": 1,
+      "message": "This needs to be updated to use internal package since kythe.io doesn\u0027t work on win",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 1
+      },
+      "revId": "09159a46aa602c60bbad641299c6cd1021136df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5b0fb31_e43b7507",
+        "filename": "go/src/infra/cmd/package_index/utils_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-08T20:21:17Z",
+      "side": 1,
+      "message": "Same as utils.go file",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 44
+      },
+      "revId": "09159a46aa602c60bbad641299c6cd1021136df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
