@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0707de2a_b8974446",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-08T20:53:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3cf1dc2_53bfb248",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "09159a46aa602c60bbad641299c6cd1021136df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a76dbaea_1b82a752",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-08T20:21:17Z",
       "side": 1,
       "message": "This needs to be updated to use internal package since kythe.io doesn\u0027t work on win",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 1
+      },
+      "revId": "09159a46aa602c60bbad641299c6cd1021136df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "995d2fc1_e8fd7ec3",
+        "filename": "go/src/infra/cmd/package_index/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-08T20:53:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a76dbaea_1b82a752",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd1b830b_25cf5c62",
+        "filename": "go/src/infra/cmd/package_index/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-08T20:53:47Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "53c350d6_6cc4de53",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 13
+      },
+      "revId": "09159a46aa602c60bbad641299c6cd1021136df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5b0fb31_e43b7507",
@@ -83,6 +155,30 @@
       "writtenOn": "2020-10-08T20:21:17Z",
       "side": 1,
       "message": "Same as utils.go file",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 44
+      },
+      "revId": "09159a46aa602c60bbad641299c6cd1021136df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0376435_155672c1",
+        "filename": "go/src/infra/cmd/package_index/utils_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-08T20:53:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5b0fb31_e43b7507",
       "range": {
         "startLine": 14,
         "startChar": 0,
