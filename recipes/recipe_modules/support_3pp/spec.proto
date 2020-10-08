@@ -415,3 +415,13 @@ message ScriptSource {
   repeated string name = 1;
 }
 
+// This will be used for replacement of CipdSource where packages are manually
+// uploaded to cipd.
+//
+// This will provide a original download url to fetch sources from third party.
+//
+message ScriptUrl {
+  // (required) The URL to the download page where we obtained this source. This
+  // is required, it is used to fetch source.
+  string original_download_url = 1;
+}
