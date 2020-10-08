@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8ff6ffe_cb66d295",
+        "filename": "go/src/infra/cmd/package_index/indexpack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-08T23:58:19Z",
+      "side": 1,
+      "message": "There\u0027s a lot of methods outside of this file which I\u0027m currently in the process of debugging. Should I include those here?",
+      "parentUuid": "8696def3_8b92eb5f",
+      "revId": "49f3e2b44a36002302b93eeb56812ded25a74536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1523b573_7722c5c4",
         "filename": "go/src/infra/cmd/package_index/indexpack.go",
         "patchSetId": 1
