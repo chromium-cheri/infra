@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95471ca0_27523afa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-10-08T03:27:09Z",
+      "side": 1,
+      "message": "I\u0027m fine with this.",
+      "revId": "154337abd94fab0b7e18b9b14039f0709fa33d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c69be42f_c22ec881",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-10-08T03:27:09Z",
+      "side": 1,
+      "message": "`comment`?",
+      "range": {
+        "startLine": 414,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 23
+      },
+      "revId": "154337abd94fab0b7e18b9b14039f0709fa33d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
