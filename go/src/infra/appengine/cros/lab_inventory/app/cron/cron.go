@@ -377,9 +377,13 @@ func syncAssetInfoFromHaRT(c *router.Context) error {
 		return err
 	}
 
+	mac := regexp.MustCompile(`^([a-zA-Z0-9]{2}[:.-]){5}[a-zA-Z0-9]{2}$`)
+
 	ids := make([]string, 0, len(assets))
 	for _, a := range assets {
-		ids = append(ids, a.Id)
+		if !mac.MatchString(a.Id) {
+			ids = append(ids, a.Id)
+		}
 	}
 
 	// Filter assets not yet in datastore
