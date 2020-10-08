@@ -63,6 +63,30 @@
       },
       "revId": "d63590e1c881f1a92ce4dc315bbb8d5304115da6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a9c140_9d15309e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-08T22:51:06Z",
+      "side": 1,
+      "message": "I mean it should be in some functions like if validAssetID()\n\nvalidAssetID() {\n    return ***regexp.Match()...\n}\n\nIt\u0027s generally used for code extendability if you have other callers for this or you want to add more (regexp) check. But not a big deal as maybe you only need to check in one case.\n\nSimilar to another CL, where you have multiple checks in the \"if\".",
+      "parentUuid": "12f57256_8bb6efcf",
+      "range": {
+        "startLine": 380,
+        "startChar": 1,
+        "endLine": 380,
+        "endChar": 4
+      },
+      "revId": "d63590e1c881f1a92ce4dc315bbb8d5304115da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
