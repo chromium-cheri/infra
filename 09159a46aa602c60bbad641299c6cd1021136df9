@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3cf1dc2_53bfb248",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-10-08T20:30:48Z",
+      "side": 1,
+      "message": "Nit: this is repeated.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "09159a46aa602c60bbad641299c6cd1021136df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a76dbaea_1b82a752",
         "filename": "go/src/infra/cmd/package_index/utils.go",
         "patchSetId": 5
@@ -19,6 +42,29 @@
         "startChar": 0,
         "endLine": 20,
         "endChar": 1
+      },
+      "revId": "09159a46aa602c60bbad641299c6cd1021136df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53c350d6_6cc4de53",
+        "filename": "go/src/infra/cmd/package_index/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-10-08T20:30:48Z",
+      "side": 1,
+      "message": "Why not use ioutil.ReadFile?",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 13
       },
       "revId": "09159a46aa602c60bbad641299c6cd1021136df9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
