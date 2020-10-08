@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8696def3_8b92eb5f",
+        "filename": "go/src/infra/cmd/package_index/indexpack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-08T23:52:26Z",
+      "side": 1,
+      "message": "It\u0027s hard to know how this fits in the overall project. Is this struct that holds just data, with no methods planned? If so, I can see a few distinct things here:\nconfig: contains outputFile, rootPath, outDir, compDbPath, gnTargetPath, existingJavaKzipsPath (renamed), corpus, buildConfig\n\nWe may not need to have config object in the first place, if everything is consumed within main() function.\n\ngnTargetsMap can be owned by gnTarget processor which should receive gnTargetPath.\n\nfilesDir and unitsDir should be constants as they never change\n\nIf there are planned methods, could you extend this CL to contain those?",
+      "revId": "49f3e2b44a36002302b93eeb56812ded25a74536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1523b573_7722c5c4",
+        "filename": "go/src/infra/cmd/package_index/indexpack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-08T23:52:26Z",
+      "side": 1,
+      "message": "new",
+      "range": {
+        "startLine": 44,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 34
+      },
+      "revId": "49f3e2b44a36002302b93eeb56812ded25a74536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
