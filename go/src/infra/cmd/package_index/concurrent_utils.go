@@ -36,6 +36,14 @@ func (cs *concurrentSet) Add(s string) bool {
 	return true
 }
 
+// NewFileHashMap initializes a new FileHashMap.
+func NewFileHashMap() *fileHashMap {
+	m := &fileHashMap{}
+	m.filehashes = make(map[string]string)
+	m.filenamesByHash = make(map[string]string)
+	return m
+}
+
 // Add stores the filename and hash in the relevant dicts.
 // Returns true if the filehash hasn't been seen before, otherwise false.
 func (m *fileHashMap) Add(fname, contentHash string) bool {
