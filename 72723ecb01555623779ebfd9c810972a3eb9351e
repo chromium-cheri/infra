@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "203828e0_2d870823",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-08T06:05:03Z",
+      "side": 1,
+      "message": "This CL adds source:url to spec proto, nothing else. One more important thing, at this time we only support https downloads for weird packages that use cipd today.\n\nWe would still need to convert packages that use cipd to port to this new method.",
+      "revId": "72723ecb01555623779ebfd9c810972a3eb9351e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
