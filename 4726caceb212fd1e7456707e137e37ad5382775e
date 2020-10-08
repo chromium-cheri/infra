@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7acc62fa_e555279d",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-10-08T00:30:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b311b050_a61b4c2f",
+      "range": {
+        "startLine": 101,
+        "startChar": 13,
+        "endLine": 101,
+        "endChar": 18
+      },
+      "revId": "4726caceb212fd1e7456707e137e37ad5382775e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75b88efb_18ace042",
@@ -88,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "516b8c75_2cae5656",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-10-08T00:30:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d02e7dd_05529be5",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 24
+      },
+      "revId": "4726caceb212fd1e7456707e137e37ad5382775e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8af77c6_415d37a4",
@@ -101,6 +149,30 @@
       "writtenOn": "2020-10-08T00:01:29Z",
       "side": 1,
       "message": "although these are trivial, each field does require a comment.",
+      "range": {
+        "startLine": 398,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 22
+      },
+      "revId": "4726caceb212fd1e7456707e137e37ad5382775e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d57a31_b6f9bb4e",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-10-08T00:30:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8af77c6_415d37a4",
       "range": {
         "startLine": 398,
         "startChar": 0,
@@ -160,6 +232,24 @@
       "side": 1,
       "message": "I lean towards returning empty response rather than the resource itself, but open to returning the resource. Do you mind explaining why we should?",
       "parentUuid": "f0271c3a_3607ebb4",
+      "revId": "4726caceb212fd1e7456707e137e37ad5382775e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef00c23_dadfb428",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-10-08T00:30:53Z",
+      "side": 1,
+      "message": "Custom field should return *Response [aip/136]\nIn standard delete that supports soft delete response message should be the resource itself [aip/135]\nThe response message must be the resource itself. There is no UndeleteBookResponse [aip/164]\n\nGiven the confluence of aip recommendations I believe patchset 2 has best solution.",
+      "parentUuid": "f3b103f4_3c3e02d1",
       "revId": "4726caceb212fd1e7456707e137e37ad5382775e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
