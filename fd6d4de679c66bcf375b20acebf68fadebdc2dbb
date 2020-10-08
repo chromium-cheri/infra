@@ -16,6 +16,29 @@
       "message": "PTAL\n\nIlia, I assumed the links field has changed the format in all gtest tests, hence the change, LMK if that\u0027s not true.",
       "revId": "fd6d4de679c66bcf375b20acebf68fadebdc2dbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09e14d6e_c7475aa1",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-10-08T21:33:02Z",
+      "side": 1,
+      "message": "hmm, why not type safe?\n\n  Links map[string]GTestLink  `json:\"links\"`\n\ntype GTestLink struct {\n  Content string `json:\"content\"`\n}\n\n?",
+      "range": {
+        "startLine": 99,
+        "startChar": 18,
+        "endLine": 99,
+        "endChar": 35
+      },
+      "revId": "fd6d4de679c66bcf375b20acebf68fadebdc2dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
