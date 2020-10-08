@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "357718c7_badf26d1",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/internalcmds/internal-print-bot-info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-08T23:43:11Z",
+      "side": 1,
+      "message": "what\u0027s the bot state used for later? Why make storage_state \u0026 servo_usb_state as state value not dimension value?",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 19
+      },
+      "revId": "7763e92d993fef2118abead9723031336a204b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
