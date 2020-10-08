@@ -1,6 +1,92 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8ef8066_9d3a5f0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-10-08T00:01:29Z",
+      "side": 1,
+      "message": "Defer to Joanna for final review, as my week is wrapping up",
+      "revId": "4726caceb212fd1e7456707e137e37ad5382775e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b311b050_a61b4c2f",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-10-08T00:01:29Z",
+      "side": 1,
+      "message": "not ready?",
+      "range": {
+        "startLine": 101,
+        "startChar": 13,
+        "endLine": 101,
+        "endChar": 18
+      },
+      "revId": "4726caceb212fd1e7456707e137e37ad5382775e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b88efb_18ace042",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-10-08T00:01:29Z",
+      "side": 1,
+      "message": "Modify rather than change, so it lines up with our other names?",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 24
+      },
+      "revId": "4726caceb212fd1e7456707e137e37ad5382775e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8af77c6_415d37a4",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-10-08T00:01:29Z",
+      "side": 1,
+      "message": "although these are trivial, each field does require a comment.",
+      "range": {
+        "startLine": 398,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 22
+      },
+      "revId": "4726caceb212fd1e7456707e137e37ad5382775e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "788a9c76_768ec2df",
@@ -14,6 +100,24 @@
       "writtenOn": "2020-10-07T23:24:24Z",
       "side": 1,
       "message": "FYI aip.dev/136 says\n\"Custom methods should usually return a response message matching the RPC name, with a -Response suffix. When operating on a specific resource, a custom method may return the resource itself.\"\n\nI\u0027m not the happiest with this pattern, suggestions welcome.\n\nFor reference v0 prpc sometimes uses empty_pb2.Empty and sometimes uses an empty response message like message DeleteIssueCommentResponse {}",
+      "revId": "4726caceb212fd1e7456707e137e37ad5382775e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0271c3a_3607ebb4",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-10-08T00:01:29Z",
+      "side": 1,
+      "message": "Should we return the resource itself?",
+      "parentUuid": "788a9c76_768ec2df",
       "revId": "4726caceb212fd1e7456707e137e37ad5382775e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
