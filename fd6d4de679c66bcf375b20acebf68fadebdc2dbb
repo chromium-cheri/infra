@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "122b0a7d_1c2aa2e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-10-08T21:16:57Z",
+      "side": 1,
+      "message": "PTAL\n\nIlia, I assumed the links field has changed the format in all gtest tests, hence the change, LMK if that\u0027s not true.",
+      "revId": "fd6d4de679c66bcf375b20acebf68fadebdc2dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
