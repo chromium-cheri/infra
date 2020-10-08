@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54f016c0_28bdaeb7",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-08T19:01:28Z",
+      "side": 1,
+      "message": "I don\u0027t actually see why lower case version cannot be printed... What user passes is not what you actually check. Even if user pass upper case, printing lower case looks correct to me from the debugging persbective.",
+      "parentUuid": "c9fd30de_89dcf13f",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 18
+      },
+      "revId": "ad7c600b2a417fb615e96fe6795cf7080a563fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0394fd15_9d3eb287",
         "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
         "patchSetId": 3
