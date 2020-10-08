@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cdaa15d_924a807e",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-08T17:20:11Z",
+      "side": 1,
+      "message": "good to call out, thanks\n\nWe should be careful to make sure the internal state of the comment (iow tracker_pb2.IssueComment) never ends up as both spam and deleted. If all comment state changes are done via this method, then should be fine.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 23
+      },
+      "revId": "18e81c6873352bb80a769af6f3be507e389f5004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0eef35e_a2a9da2d",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-08T17:20:11Z",
+      "side": 1,
+      "message": "I just noticed  \nideally:\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/api/v3/api_proto/issue_objects.proto;l\u003d77?q\u003dComment\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nthis should just be `api.crbug.com/Comment` to match `message Comment {}`\n\nCould you add a TODO or fix in this CL, not urgent. I don\u0027t believe this is a breaking change.",
+      "range": {
+        "startLine": 404,
+        "startChar": 60,
+        "endLine": 404,
+        "endChar": 65
+      },
+      "revId": "18e81c6873352bb80a769af6f3be507e389f5004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
