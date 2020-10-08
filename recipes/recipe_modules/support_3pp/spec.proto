@@ -44,6 +44,7 @@ message Spec {
         GitSource git = 1;
         CipdSource cipd = 2;
         ScriptSource script = 3;
+        UrlSource url = 4;
       }
 
       // (optional) Run checkout in this subdirectory of the install script's
@@ -415,3 +416,13 @@ message ScriptSource {
   repeated string name = 1;
 }
 
+// This will provide a original download url to fetch sources from third party.
+//
+// This will be used for replacement of CipdSource where packages are manually
+// uploaded to cipd.
+//
+message UrlSource {
+  // (required) The URL to the download page where we obtained this source. This
+  // is required, it is used to fetch source.
+  string download_url = 1;
+}
