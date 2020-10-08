@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d02e7dd_05529be5",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-10-08T00:07:37Z",
+      "side": 1,
+      "message": "Yeah that works for me. @jojwang does that work?",
+      "parentUuid": "75b88efb_18ace042",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 24
+      },
+      "revId": "4726caceb212fd1e7456707e137e37ad5382775e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8af77c6_415d37a4",
         "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
         "patchSetId": 1
@@ -118,6 +142,24 @@
       "side": 1,
       "message": "Should we return the resource itself?",
       "parentUuid": "788a9c76_768ec2df",
+      "revId": "4726caceb212fd1e7456707e137e37ad5382775e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3b103f4_3c3e02d1",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-10-08T00:07:37Z",
+      "side": 1,
+      "message": "I lean towards returning empty response rather than the resource itself, but open to returning the resource. Do you mind explaining why we should?",
+      "parentUuid": "f0271c3a_3607ebb4",
       "revId": "4726caceb212fd1e7456707e137e37ad5382775e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
