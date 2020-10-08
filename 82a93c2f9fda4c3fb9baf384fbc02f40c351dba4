@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4f653b3_7a79813b",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/result_reader.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-10-08T06:02:07Z",
+      "side": 1,
+      "message": "We\u0027ve settled on the convention of moving the actions to a module in the actions directory. I\u0027d suggest \u0027results.py\u0027 beside \u0027tests.py\u0027 and \u0027builds.py\u0027.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "82a93c2f9fda4c3fb9baf384fbc02f40c351dba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b3e18f_b47349ef",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/result_reader.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-10-08T06:02:07Z",
+      "side": 1,
+      "message": "a trailing comma before the closing parenthesis would probably aid the formatter here make this look nicer?",
+      "range": {
+        "startLine": 257,
+        "startChar": 41,
+        "endLine": 257,
+        "endChar": 66
+      },
+      "revId": "82a93c2f9fda4c3fb9baf384fbc02f40c351dba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e18c94a8_ac1deeaa",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/result_reader.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-10-08T06:02:07Z",
+      "side": 1,
+      "message": "Can we think about ways to not make the \u0027perf_results.json\u0027 file not hard-coded? Maybe take the result filename as an input?",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 266,
+        "endChar": 69
+      },
+      "revId": "82a93c2f9fda4c3fb9baf384fbc02f40c351dba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c1b8f4_95b78d71",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/result_reader.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-10-08T06:02:07Z",
+      "side": 1,
+      "message": "f-string maybe?",
+      "range": {
+        "startLine": 273,
+        "startChar": 31,
+        "endLine": 273,
+        "endChar": 72
+      },
+      "revId": "82a93c2f9fda4c3fb9baf384fbc02f40c351dba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03519457_2667231d",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/result_reader.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-10-08T06:02:07Z",
+      "side": 1,
+      "message": "maybe rename to _is_windows(...)?",
+      "range": {
+        "startLine": 368,
+        "startChar": 4,
+        "endLine": 368,
+        "endChar": 14
+      },
+      "revId": "82a93c2f9fda4c3fb9baf384fbc02f40c351dba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37bf3ec0_6b8bad07",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/tracing/histograms.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-10-08T06:02:07Z",
+      "side": 1,
+      "message": "Consider inlining this where we need it, instead of having a module dedicated to the minimal version of the histograms type.",
+      "revId": "82a93c2f9fda4c3fb9baf384fbc02f40c351dba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d31e25d_7fd19bdf",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/tracing/reserved_infos.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-10-08T06:02:07Z",
+      "side": 1,
+      "message": "Same here, please move where we need it instead of having a dedicated module for it.",
+      "revId": "82a93c2f9fda4c3fb9baf384fbc02f40c351dba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
