@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50ec22d8_ea7ca0d3",
+        "filename": "go/src/infra/cmd/package_index/indexpack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-09T00:09:01Z",
+      "side": 1,
+      "message": "That sounds okay. If there is a lot of code (\u003e1000 lines with tests), then it\u0027s probably better to create a simple diagram (UML) so we can review that before reviewing individual CLs.",
+      "parentUuid": "a8ff6ffe_cb66d295",
+      "revId": "49f3e2b44a36002302b93eeb56812ded25a74536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1523b573_7722c5c4",
         "filename": "go/src/infra/cmd/package_index/indexpack.go",
         "patchSetId": 1
