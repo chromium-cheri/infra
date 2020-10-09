@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e758245d_09535ee4",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-09T19:29:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0712256_95e2e882",
+      "revId": "69e1ba50d23cdf1db9c5fb90aafc9e9a919ccfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e22e75c_1a3602ae",
@@ -31,6 +49,30 @@
       "writtenOn": "2020-10-09T18:45:47Z",
       "side": 1,
       "message": "Is UrlSource solely for replacing CIPD source or we have some other usecase in mind?\n\nI\u0027m asking because I\u0027m a bit concerned to overload this version with both version that download_url points to and the version to be used when package is built without version specified. IMO, I would probably separate them to different fields (i.e. `version` and `default_version` maybe) so that user can upgrade separately. WDYT?",
+      "range": {
+        "startLine": 428,
+        "startChar": 16,
+        "endLine": 430,
+        "endChar": 43
+      },
+      "revId": "69e1ba50d23cdf1db9c5fb90aafc9e9a919ccfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1d750ef_9fc011f1",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-09T19:29:55Z",
+      "side": 1,
+      "message": "I see. I accepted the suggestion with a caveat. I agree to your point that having default_version and building at that makes sense, it also will provide us to fall back easily.\n\nBut download_url and version fields are interrelated. One thing that does worry me though, this will affect the logic of the recipe. If we have mismatched version and default_version, that would mean we are building default_version and it can completely skip downloading source for `version`.\n\nWhich can be confusing? Since all of sources will be cached in cipd, very first thing we will do after flattening the spec is looking at what version we are building (in this case default_version), and seeing if there\u0027s a cache entry for that, if we do find, there\u0027s no downloader flow! Hence, version remains unused mostly. WDYT?\n\n\n\u003e Is UrlSource solely for replacing CIPD source or we have some other usecase in mind?\n\nWherever there\u0027s a scope of automation for source artifact we will replace source:cipd into urlsource, but we anticipate packages where it cannot be done or very hard to achieve, so we are not getting rid of CipdSource completely.",
+      "parentUuid": "8e22e75c_1a3602ae",
       "range": {
         "startLine": 428,
         "startChar": 16,
@@ -100,6 +142,30 @@
       "writtenOn": "2020-10-09T18:45:47Z",
       "side": 1,
       "message": "This sounds to me that 3pp script will automatically reflect the change in the other if you change one while in fact, we have no way to do that but very much rely on the user input. WDYT refactoring it to\n\n    (required) The version of the package source fetched from `download_url`. Please make sure those two are in sync.\n\nI would also suggest move this to top of documentation of this field as this is the primary usage IIUC.",
+      "range": {
+        "startLine": 436,
+        "startChar": 5,
+        "endLine": 437,
+        "endChar": 21
+      },
+      "revId": "69e1ba50d23cdf1db9c5fb90aafc9e9a919ccfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b6d1e74_bebfd1f7",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-09T19:29:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "514f96f6_927bcfbc",
       "range": {
         "startLine": 436,
         "startChar": 5,
