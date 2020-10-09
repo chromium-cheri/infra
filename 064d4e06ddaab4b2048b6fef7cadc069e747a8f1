@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d5032a2_f0721c19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-10-09T23:37:54Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "064d4e06ddaab4b2048b6fef7cadc069e747a8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3883c55e_249f88dd",
@@ -59,6 +76,53 @@
         "startChar": 1,
         "endLine": 328,
         "endChar": 2
+      },
+      "revId": "064d4e06ddaab4b2048b6fef7cadc069e747a8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d39bd2f7_90fb0cb3",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-10-09T23:37:54Z",
+      "side": 1,
+      "message": "+1. simpler.\n\n%q instead of %s",
+      "parentUuid": "0ffb23a9_7848b2cf",
+      "range": {
+        "startLine": 315,
+        "startChar": 1,
+        "endLine": 328,
+        "endChar": 2
+      },
+      "revId": "064d4e06ddaab4b2048b6fef7cadc069e747a8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec344b25_c9f2e157",
+        "filename": "go/src/infra/tools/result_adapter/gtest_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-10-09T23:37:54Z",
+      "side": 1,
+      "message": "just using literal doesn\u0027t work?\n  \"logcat\": \"https:...\n\n?\n\nsame below",
+      "range": {
+        "startLine": 117,
+        "startChar": 17,
+        "endLine": 117,
+        "endChar": 33
       },
       "revId": "064d4e06ddaab4b2048b6fef7cadc069e747a8f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
