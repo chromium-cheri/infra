@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "418639f6_93c7b299",
+        "filename": "go/src/infra/cmd/package_index/indexpack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-09T22:38:58Z",
+      "side": 1,
+      "message": "Updated diagram: https://screenshot.googleplex.com/35THL5tV3iBwUgX",
+      "parentUuid": "50ec22d8_ea7ca0d3",
+      "revId": "49f3e2b44a36002302b93eeb56812ded25a74536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1523b573_7722c5c4",
@@ -85,6 +103,30 @@
       "writtenOn": "2020-10-08T23:52:26Z",
       "side": 1,
       "message": "new",
+      "range": {
+        "startLine": 44,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 34
+      },
+      "revId": "49f3e2b44a36002302b93eeb56812ded25a74536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fd49b54_78713e95",
+        "filename": "go/src/infra/cmd/package_index/indexpack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-09T22:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1523b573_7722c5c4",
       "range": {
         "startLine": 44,
         "startChar": 30,
