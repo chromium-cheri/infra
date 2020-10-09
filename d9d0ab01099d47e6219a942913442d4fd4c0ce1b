@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a42c2dbf_1eb0194b",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-10-09T02:47:03Z",
+      "side": 1,
+      "message": "Just for my education, does this skip_plat mean to skip building for the platforms?\n\nIs the wheels.md file generated based on this file?",
+      "revId": "d9d0ab01099d47e6219a942913442d4fd4c0ce1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
