@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa395ce9_bd13c483",
+        "filename": "go/src/infra/cmd/package_index/indexpack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-09T17:55:59Z",
+      "side": 1,
+      "message": "Here\u0027s the diagram. Let me know if anything needs to be clarified/changed before I upload the rest of the files. https://screenshot.googleplex.com/HxzZ7J4ZA3533yK",
+      "parentUuid": "50ec22d8_ea7ca0d3",
+      "revId": "49f3e2b44a36002302b93eeb56812ded25a74536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1523b573_7722c5c4",
         "filename": "go/src/infra/cmd/package_index/indexpack.go",
         "patchSetId": 1
