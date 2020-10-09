@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c81108c6_3543a19a",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-09T21:51:06Z",
+      "side": 1,
+      "message": "Correct me if I am wrong as I didn\u0027t read the full 3pp module from end to end. If I understand correctly, a package X may be built in two scenarios (also in different steps).\n  1. A dedicated step building package X only, in this case, I propose that we use *version* which should strictly correlate to `download_url` (though in the current cipd scenario, we use default_version as it is currently overloaded)\n  2. When we are in the step of building package Y and X is included in Y\u0027s deps or tools (unpinned). In this case, I think we should use `default_version`, which MUST have a version number \u003c\u003d `version` as I would expect `version` is trying to keep up with the latest. That way, the source of default_version should have been cached in cipd at the time we build X in this version during scenario 1. I think `default_version` itself is a confusing name, maybe we could name it `default_dep_version` to indicate that this version only matters when the package is build as a dep or tool for other packages.",
+      "parentUuid": "f1d750ef_9fc011f1",
+      "range": {
+        "startLine": 428,
+        "startChar": 16,
+        "endLine": 430,
+        "endChar": 43
+      },
+      "revId": "69e1ba50d23cdf1db9c5fb90aafc9e9a919ccfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7797c772_92711c68",
         "filename": "recipes/recipe_modules/support_3pp/spec.proto",
         "patchSetId": 4
