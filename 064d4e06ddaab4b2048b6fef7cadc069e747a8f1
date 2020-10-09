@@ -16,6 +16,52 @@
       "message": "PTAL.\n",
       "revId": "064d4e06ddaab4b2048b6fef7cadc069e747a8f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3883c55e_249f88dd",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-10-09T23:07:03Z",
+      "side": 1,
+      "message": "nit; doesn\u0027t `name` look simpler than `lName`?",
+      "range": {
+        "startLine": 315,
+        "startChar": 5,
+        "endLine": 315,
+        "endChar": 10
+      },
+      "revId": "064d4e06ddaab4b2048b6fef7cadc069e747a8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ffb23a9_7848b2cf",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-10-09T23:07:03Z",
+      "side": 1,
+      "message": "I think the following could be better.\n\n```\nvar l Link\nvar s string\nfor lName, link :\u003d range result.Links {\n  switch {\n    case json.unmarshal(link, l) \u003d\u003d nil:\n      links[lName] \u003d l.Content\n    case json.unmarshal(link, s) \u003d\u003d nil:\n      links[lName] \u003d s\n    default:\n      return nil, errors.Reason(\"unsupported data format for a link: %s\", link).Err()\n  }\n}\n```",
+      "range": {
+        "startLine": 315,
+        "startChar": 1,
+        "endLine": 328,
+        "endChar": 2
+      },
+      "revId": "064d4e06ddaab4b2048b6fef7cadc069e747a8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
