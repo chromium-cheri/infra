@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba49033e_21e881bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-09T22:56:38Z",
+      "side": 1,
+      "message": "Error: the following files need to be regenerated: cr-buildbucket.cfg.\n  Run `lucicfg generate \"main.star\"` to update them.\n\nbut lgtm otherwise.",
+      "revId": "b50e0443ffc0f0edfdd7a621993ee8e202c39be4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
