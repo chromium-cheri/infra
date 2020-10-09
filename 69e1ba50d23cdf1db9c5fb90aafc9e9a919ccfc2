@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0712256_95e2e882",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-09T18:45:47Z",
+      "side": 1,
+      "message": "nit: Del empty line.",
+      "revId": "69e1ba50d23cdf1db9c5fb90aafc9e9a919ccfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e22e75c_1a3602ae",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-09T18:45:47Z",
+      "side": 1,
+      "message": "Is UrlSource solely for replacing CIPD source or we have some other usecase in mind?\n\nI\u0027m asking because I\u0027m a bit concerned to overload this version with both version that download_url points to and the version to be used when package is built without version specified. IMO, I would probably separate them to different fields (i.e. `version` and `default_version` maybe) so that user can upgrade separately. WDYT?",
+      "range": {
+        "startLine": 428,
+        "startChar": 16,
+        "endLine": 430,
+        "endChar": 43
+      },
+      "revId": "69e1ba50d23cdf1db9c5fb90aafc9e9a919ccfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7797c772_92711c68",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-09T18:45:47Z",
+      "side": 1,
+      "message": "I think you can delete this, it is covered in your last paragraph. See my suggestion for the last paragraph.",
+      "range": {
+        "startLine": 432,
+        "startChar": 0,
+        "endLine": 432,
+        "endChar": 74
+      },
+      "revId": "69e1ba50d23cdf1db9c5fb90aafc9e9a919ccfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f29950_255d7651",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-09T18:45:47Z",
+      "side": 1,
+      "message": "I think we can drop this comment as\n  * cipd source is going to be deprecated\n  * It is actually not mentioning in the cipd source documentation either that version is constant and only upgraded if `default_version` is updated.",
+      "range": {
+        "startLine": 433,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 45
+      },
+      "revId": "69e1ba50d23cdf1db9c5fb90aafc9e9a919ccfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "514f96f6_927bcfbc",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-09T18:45:47Z",
+      "side": 1,
+      "message": "This sounds to me that 3pp script will automatically reflect the change in the other if you change one while in fact, we have no way to do that but very much rely on the user input. WDYT refactoring it to\n\n    (required) The version of the package source fetched from `download_url`. Please make sure those two are in sync.\n\nI would also suggest move this to top of documentation of this field as this is the primary usage IIUC.",
+      "range": {
+        "startLine": 436,
+        "startChar": 5,
+        "endLine": 437,
+        "endChar": 21
+      },
+      "revId": "69e1ba50d23cdf1db9c5fb90aafc9e9a919ccfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
