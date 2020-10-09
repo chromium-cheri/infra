@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ddba712_a1616562",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-10-09T22:08:35Z",
+      "side": 1,
+      "message": "\u003e Missing JSDoc @return for function.\n\u003e To disable, add: // eslint-disable-line valid-jsdoc\n\nPlease fix.",
+      "parentUuid": "0fc7cf00_60a39c9b",
+      "range": {
+        "startLine": 1146,
+        "startChar": 0,
+        "endLine": 1150,
+        "endChar": 3
+      },
+      "revId": "bdced560b04e364597a620fbd97842f50feac83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
