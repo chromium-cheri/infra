@@ -39,22 +39,6 @@ def gsubtreed_cron(
     )
 
 gsubtreed_cron(
-    name = "gsubtreed-chromiumos-platform2",
-    target_repo = "https://chromium.googlesource.com/chromiumos/platform2",
-)
-gsubtreed_cron(
-    name = "gsubtreed-llvm-clang",
-    target_repo = "https://chromium.googlesource.com/external/github.com/llvm-mirror/clang",
-)
-gsubtreed_cron(
-    name = "gsubtreed-llvm-project",
-    target_repo = "https://chromium.googlesource.com/external/github.com/llvm/llvm-project",
-)
-gsubtreed_cron(
-    name = "gsubtreed-selenium",
-    target_repo = "https://chromium.googlesource.com/external/github.com/SeleniumHQ/selenium",
-)
-gsubtreed_cron(
     name = "gsubtreed-luci-py",
     target_repo = "https://chromium.googlesource.com/infra/luci/luci-py",
 )
