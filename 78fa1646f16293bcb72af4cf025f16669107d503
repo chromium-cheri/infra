@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c52f211_2fe044b6",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-10-10T01:06:33Z",
+      "side": 1,
+      "message": "%q, as nodir@ suggested in a comment",
+      "range": {
+        "startLine": 325,
+        "startChar": 67,
+        "endLine": 325,
+        "endChar": 68
+      },
+      "revId": "78fa1646f16293bcb72af4cf025f16669107d503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
