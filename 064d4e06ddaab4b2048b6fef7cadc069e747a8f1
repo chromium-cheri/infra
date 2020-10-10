@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ba4ded_43d84269",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-10-10T00:54:00Z",
+      "side": 1,
+      "message": "It also works, just wanted to make sure it was not confused with the name at L276",
+      "parentUuid": "3883c55e_249f88dd",
+      "range": {
+        "startLine": 315,
+        "startChar": 5,
+        "endLine": 315,
+        "endChar": 10
+      },
+      "revId": "064d4e06ddaab4b2048b6fef7cadc069e747a8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ffb23a9_7848b2cf",
@@ -105,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a4affa_123630e2",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-10-10T00:54:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d39bd2f7_90fb0cb3",
+      "range": {
+        "startLine": 315,
+        "startChar": 1,
+        "endLine": 328,
+        "endChar": 2
+      },
+      "revId": "064d4e06ddaab4b2048b6fef7cadc069e747a8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec344b25_c9f2e157",
@@ -118,6 +166,30 @@
       "writtenOn": "2020-10-09T23:37:54Z",
       "side": 1,
       "message": "just using literal doesn\u0027t work?\n  \"logcat\": \"https:...\n\n?\n\nsame below",
+      "range": {
+        "startLine": 117,
+        "startChar": 17,
+        "endLine": 117,
+        "endChar": 33
+      },
+      "revId": "064d4e06ddaab4b2048b6fef7cadc069e747a8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5d5be91_1c3bea36",
+        "filename": "go/src/infra/tools/result_adapter/gtest_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-10-10T00:54:00Z",
+      "side": 1,
+      "message": "It doesn\u0027t:\n\n`cannot use \"https://luci-logdog.appspot.com/v/?s\u003dlogcat\" (type string) as type json.RawMessage in map value`",
+      "parentUuid": "ec344b25_c9f2e157",
       "range": {
         "startLine": 117,
         "startChar": 17,
