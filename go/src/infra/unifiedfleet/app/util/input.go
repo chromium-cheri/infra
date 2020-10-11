@@ -323,6 +323,20 @@ func IsUFSZone(zone string) bool {
 	return ok
 }
 
+// ValidAssetTypeStr returns a valid str list for AssetTypes
+func ValidAssetTypeStr() string {
+	keys := ""
+	for k, v := range ufspb.AssetType_name {
+		// 0 is UNDEFINED
+		if k != 0 {
+			keys = keys + v + ", "
+		}
+	}
+	keys = strings.TrimSpace(keys)
+	keys = strings.TrimSuffix(keys, ",")
+	return keys
+}
+
 // ValidZoneStr returns a valid str list for zone strings.
 func ValidZoneStr() []string {
 	ks := make([]string, 0, len(StrToUFSZone))
