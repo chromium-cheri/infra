@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58161f2f_373585ce",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/result_reader.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-10-11T23:54:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4f653b3_7a79813b",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "82a93c2f9fda4c3fb9baf384fbc02f40c351dba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22b3e18f_b47349ef",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-08T06:02:07Z",
       "side": 1,
       "message": "a trailing comma before the closing parenthesis would probably aid the formatter here make this look nicer?",
+      "range": {
+        "startLine": 257,
+        "startChar": 41,
+        "endLine": 257,
+        "endChar": 66
+      },
+      "revId": "82a93c2f9fda4c3fb9baf384fbc02f40c351dba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb08a8f_d983d2aa",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/result_reader.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-10-11T23:54:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22b3e18f_b47349ef",
       "range": {
         "startLine": 257,
         "startChar": 41,
@@ -93,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c7710aa_41a1227b",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/result_reader.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-10-11T23:54:25Z",
+      "side": 1,
+      "message": "Ah...I thought it\u0027s in python2 codebase 😂",
+      "parentUuid": "b5c1b8f4_95b78d71",
+      "range": {
+        "startLine": 273,
+        "startChar": 31,
+        "endLine": 273,
+        "endChar": 72
+      },
+      "revId": "82a93c2f9fda4c3fb9baf384fbc02f40c351dba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03519457_2667231d",
@@ -106,6 +178,30 @@
       "writtenOn": "2020-10-08T06:02:07Z",
       "side": 1,
       "message": "maybe rename to _is_windows(...)?",
+      "range": {
+        "startLine": 368,
+        "startChar": 4,
+        "endLine": 368,
+        "endChar": 14
+      },
+      "revId": "82a93c2f9fda4c3fb9baf384fbc02f40c351dba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bafcfc91_318b6b36",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/result_reader.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-10-11T23:54:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03519457_2667231d",
       "range": {
         "startLine": 368,
         "startChar": 4,
