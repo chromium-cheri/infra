@@ -39,6 +39,30 @@
       },
       "revId": "3258efc156007b115ccee8bc66580d51cbab6062",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ebaac5_8629679b",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/result_reader.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-10-12T10:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e5220a8_4962b73b",
+      "range": {
+        "startLine": 370,
+        "startChar": 21,
+        "endLine": 370,
+        "endChar": 37
+      },
+      "revId": "3258efc156007b115ccee8bc66580d51cbab6062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

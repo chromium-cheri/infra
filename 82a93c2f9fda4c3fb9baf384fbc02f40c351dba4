@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed4fa592_ff1cebce",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/result_reader.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-10-12T10:08:42Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "e18c94a8_ac1deeaa",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 266,
+        "endChar": 69
+      },
+      "revId": "82a93c2f9fda4c3fb9baf384fbc02f40c351dba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5c1b8f4_95b78d71",
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "It\u0027s still not an f-string? 😊",
       "parentUuid": "1c7710aa_41a1227b",
+      "range": {
+        "startLine": 273,
+        "startChar": 31,
+        "endLine": 273,
+        "endChar": 72
+      },
+      "revId": "82a93c2f9fda4c3fb9baf384fbc02f40c351dba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "868561d4_9013710b",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/result_reader.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-10-12T10:08:42Z",
+      "side": 1,
+      "message": "Ops. Fixed.",
+      "parentUuid": "42be28df_8afb27d2",
       "range": {
         "startLine": 273,
         "startChar": 31,
@@ -253,6 +301,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "223fba87_cd77cfe2",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/tracing/histograms.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-10-12T10:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37bf3ec0_6b8bad07",
+      "revId": "82a93c2f9fda4c3fb9baf384fbc02f40c351dba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d31e25d_7fd19bdf",
@@ -266,6 +332,24 @@
       "writtenOn": "2020-10-08T06:02:07Z",
       "side": 1,
       "message": "Same here, please move where we need it instead of having a dedicated module for it.",
+      "revId": "82a93c2f9fda4c3fb9baf384fbc02f40c351dba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb5f36bc_7d5e7fe7",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/tracing/reserved_infos.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-10-12T10:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d31e25d_7fd19bdf",
       "revId": "82a93c2f9fda4c3fb9baf384fbc02f40c351dba4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
