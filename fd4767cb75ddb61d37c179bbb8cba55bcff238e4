@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edac536d_180da7af",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-12T18:57:08Z",
+      "side": 1,
+      "message": "I\u0027ve seen the use of logging.WithError(err).Warningf...\nout there too. Do you know off the top of your head if it logs a stacktrace? Would that option be preferred?",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 110
+      },
+      "revId": "fd4767cb75ddb61d37c179bbb8cba55bcff238e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
