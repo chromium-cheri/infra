@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a386f0d_19fba059",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/asset.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-12T22:15:47Z",
+      "side": 1,
+      "message": "no need to change the number. Add \"string realm\u003d7\"",
+      "range": {
+        "startLine": 30,
+        "startChar": 42,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "885a4d390f2036df19ccc9e9d6e7d7602265b08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ac99f1_4b864e97",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-12T22:15:47Z",
+      "side": 1,
+      "message": "one line between functions",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 4
+      },
+      "revId": "885a4d390f2036df19ccc9e9d6e7d7602265b08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b9f3c2_a0e5cf06",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-12T22:15:47Z",
+      "side": 1,
+      "message": "verify change events and msg snapshots",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 4
+      },
+      "revId": "885a4d390f2036df19ccc9e9d6e7d7602265b08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "488f6ce0_16f57835",
+        "filename": "go/src/infra/unifiedfleet/app/controller/change.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-12T22:15:47Z",
+      "side": 1,
+      "message": "no need to check equality. logCommon will omit the logging if there\u0027s no change. Same for others.",
+      "range": {
+        "startLine": 143,
+        "startChar": 1,
+        "endLine": 143,
+        "endChar": 60
+      },
+      "revId": "885a4d390f2036df19ccc9e9d6e7d7602265b08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "761e8e6e_6b20c1e5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/change.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-12T22:15:47Z",
+      "side": 1,
+      "message": "move it to logAssetInfoChange()",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 169,
+        "endChar": 2
+      },
+      "revId": "885a4d390f2036df19ccc9e9d6e7d7602265b08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
