@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0bd3374_2ee44831",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-10-12T23:01:07Z",
+      "side": 1,
+      "message": "Hi Michael\n\nThis CL uses --r-owners to set the reviewer for CL\u0027s uploaded by the recipe since service ID\u0027s are no longer allowed to set the code-review+1 label.\n\nPTAL\nRegards\nRakib",
+      "revId": "b1ccbe372f0b884c496009ef2d0b58990fec8d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
