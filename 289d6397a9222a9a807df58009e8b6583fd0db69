@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c43b68_d19419c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-10-12T17:35:35Z",
+      "side": 1,
+      "message": "Hi Michael\n\nThis CL makes the recipe check if a CIPD tag is inside variants.pyl right before it does a check\nif the tag exists in the CIPD server.\n\nPTAL\nRegards\nRakib Hasan",
+      "revId": "289d6397a9222a9a807df58009e8b6583fd0db69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
