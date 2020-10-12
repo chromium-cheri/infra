@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7816da8_f9bb4e3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-10-12T10:28:54Z",
+      "side": 1,
+      "message": "LGTM\n\n% some more readability suggestions.\n\nThanks for the patience here!",
+      "revId": "4f742f7833ee673af40b4d82a36cf2148157cc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4569a1_543ec245",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/result_reader.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-10-12T10:28:54Z",
+      "side": 1,
+      "message": "a trailing comma here would help out with the layout.",
+      "range": {
+        "startLine": 341,
+        "startChar": 67,
+        "endLine": 341,
+        "endChar": 68
+      },
+      "revId": "4f742f7833ee673af40b4d82a36cf2148157cc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7249ccc5_eb243f45",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/result_reader.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-10-12T10:28:54Z",
+      "side": 1,
+      "message": "Line too long -- please remember yapf leaves comments alone, so we\u0027ll have to fix this ourselves.",
+      "range": {
+        "startLine": 667,
+        "startChar": 74,
+        "endLine": 667,
+        "endChar": 81
+      },
+      "revId": "4f742f7833ee673af40b4d82a36cf2148157cc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "669384ab_c7f3aefa",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/result_reader.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-10-12T10:28:54Z",
+      "side": 1,
+      "message": "Yeah, this formatting isn\u0027t great. 😞 A trailing comma would help.",
+      "range": {
+        "startLine": 670,
+        "startChar": 45,
+        "endLine": 670,
+        "endChar": 46
+      },
+      "revId": "4f742f7833ee673af40b4d82a36cf2148157cc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc40f09_688b0085",
+        "filename": "chromeperf/tests/bisection_test_util.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-10-12T10:28:54Z",
+      "side": 1,
+      "message": "trailing comma here too for readability?",
+      "range": {
+        "startLine": 157,
+        "startChar": 38,
+        "endLine": 157,
+        "endChar": 39
+      },
+      "revId": "4f742f7833ee673af40b4d82a36cf2148157cc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
