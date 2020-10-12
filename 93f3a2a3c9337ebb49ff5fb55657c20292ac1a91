@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a1c99f_df5d32a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-12T20:27:59Z",
+      "side": 1,
+      "message": "lgtm again",
+      "revId": "93f3a2a3c9337ebb49ff5fb55657c20292ac1a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a5795db_e3e97b1d",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-12T20:27:59Z",
+      "side": 1,
+      "message": "nit: when this package is built without version specified (e.g. as a dep of other packages)\n\nRationale: I believe dep is not the only usecase? you can also do this in `tools`.",
+      "range": {
+        "startLine": 438,
+        "startChar": 35,
+        "endLine": 439,
+        "endChar": 14
+      },
+      "revId": "93f3a2a3c9337ebb49ff5fb55657c20292ac1a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f5e13b8_f501e124",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-12T20:27:59Z",
+      "side": 1,
+      "message": "nit: current *CIPDSource* behavior.",
+      "range": {
+        "startLine": 439,
+        "startChar": 33,
+        "endLine": 439,
+        "endChar": 54
+      },
+      "revId": "93f3a2a3c9337ebb49ff5fb55657c20292ac1a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
