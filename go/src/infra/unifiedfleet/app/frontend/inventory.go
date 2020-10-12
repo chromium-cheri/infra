@@ -507,3 +507,15 @@ func (fs *FleetServerImpl) ImportOSMachineLSEs(ctx context.Context, req *ufsAPI.
 	}
 	return successStatus.Proto(), nil
 }
+
+// CreateAsset creates an asset entry in database.
+func (fs *FleetServerImpl) CreateAsset(ctx context.Context, req *ufsAPI.CreateAssetRequest) (response *ufspb.Asset, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	res, err := controller.AssetRegistration(ctx, req.GetAsset())
+	if err != nil {
+		return nil, err
+	}
+	return res, err
+}
