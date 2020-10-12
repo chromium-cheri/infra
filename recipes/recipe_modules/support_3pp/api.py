@@ -129,6 +129,9 @@ and will be applied with `git apply`).
     version. Python fetch scripts will be executed with `vpython`, and so
     may have a .vpython file (or similar) in the usual manner to pull in
     dependencies like `requests`.
+  * `url` - This is used for packages that do not provide a stable distribution
+    like git for their source code. An original download url will be passed in
+    this method to download the source artifact from third party distribution.
 
 Additionally the Source message contains a `patch_version` field to allow symver
 disambiguation of the built packages when they contain patches or other
