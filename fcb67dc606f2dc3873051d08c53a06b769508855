@@ -22,6 +22,30 @@
       },
       "revId": "fcb67dc606f2dc3873051d08c53a06b769508855",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f781135f_59e2397d",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-10-12T22:43:25Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/2466777",
+      "parentUuid": "47dd6372_afcae08f",
+      "range": {
+        "startLine": 116,
+        "startChar": 3,
+        "endLine": 116,
+        "endChar": 74
+      },
+      "revId": "fcb67dc606f2dc3873051d08c53a06b769508855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
