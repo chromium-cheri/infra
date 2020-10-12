@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75861045_f7b77648",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/result_reader.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-10-12T23:39:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e4569a1_543ec245",
+      "range": {
+        "startLine": 341,
+        "startChar": 67,
+        "endLine": 341,
+        "endChar": 68
+      },
+      "revId": "4f742f7833ee673af40b4d82a36cf2148157cc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7249ccc5_eb243f45",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-12T10:28:54Z",
       "side": 1,
       "message": "Line too long -- please remember yapf leaves comments alone, so we\u0027ll have to fix this ourselves.",
+      "range": {
+        "startLine": 667,
+        "startChar": 74,
+        "endLine": 667,
+        "endChar": 81
+      },
+      "revId": "4f742f7833ee673af40b4d82a36cf2148157cc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d02738_2a04072b",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/result_reader.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-10-12T23:39:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7249ccc5_eb243f45",
       "range": {
         "startLine": 667,
         "startChar": 74,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "956698c6_2aea8974",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/result_reader.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-10-12T23:39:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "669384ab_c7f3aefa",
+      "range": {
+        "startLine": 670,
+        "startChar": 45,
+        "endLine": 670,
+        "endChar": 46
+      },
+      "revId": "4f742f7833ee673af40b4d82a36cf2148157cc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cc40f09_688b0085",
@@ -100,6 +172,54 @@
       "writtenOn": "2020-10-12T10:28:54Z",
       "side": 1,
       "message": "trailing comma here too for readability?",
+      "range": {
+        "startLine": 157,
+        "startChar": 38,
+        "endLine": 157,
+        "endChar": 39
+      },
+      "revId": "4f742f7833ee673af40b4d82a36cf2148157cc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1feea1bc_3e5989bc",
+        "filename": "chromeperf/tests/bisection_test_util.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-10-12T23:39:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cc40f09_688b0085",
+      "range": {
+        "startLine": 157,
+        "startChar": 38,
+        "endLine": 157,
+        "endChar": 39
+      },
+      "revId": "4f742f7833ee673af40b4d82a36cf2148157cc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c1a560_704ee37b",
+        "filename": "chromeperf/tests/bisection_test_util.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-10-12T23:39:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cc40f09_688b0085",
       "range": {
         "startLine": 157,
         "startChar": 38,
