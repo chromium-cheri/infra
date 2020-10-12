@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f595a5de_d24956a4",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-12T18:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c81108c6_3543a19a",
+      "range": {
+        "startLine": 428,
+        "startChar": 16,
+        "endLine": 430,
+        "endChar": 43
+      },
+      "revId": "69e1ba50d23cdf1db9c5fb90aafc9e9a919ccfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7797c772_92711c68",
@@ -130,6 +154,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "477d0147_6f2f59f7",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-12T18:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7797c772_92711c68",
+      "range": {
+        "startLine": 432,
+        "startChar": 0,
+        "endLine": 432,
+        "endChar": 74
+      },
+      "revId": "69e1ba50d23cdf1db9c5fb90aafc9e9a919ccfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28f29950_255d7651",
@@ -143,6 +191,30 @@
       "writtenOn": "2020-10-09T18:45:47Z",
       "side": 1,
       "message": "I think we can drop this comment as\n  * cipd source is going to be deprecated\n  * It is actually not mentioning in the cipd source documentation either that version is constant and only upgraded if `default_version` is updated.",
+      "range": {
+        "startLine": 433,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 45
+      },
+      "revId": "69e1ba50d23cdf1db9c5fb90aafc9e9a919ccfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e4c8518_e11c6dc8",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-12T18:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28f29950_255d7651",
       "range": {
         "startLine": 433,
         "startChar": 0,
