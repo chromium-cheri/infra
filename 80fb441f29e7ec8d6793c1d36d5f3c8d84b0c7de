@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cae26c18_1d0ac730",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-10-12T20:39:23Z",
+      "side": 1,
+      "message": "This CL introduces a bug in that `err` is overwritten before this check, so it can never be nil here.\n\nBut this is fixed in the next CL in the stack.",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 9
+      },
+      "revId": "80fb441f29e7ec8d6793c1d36d5f3c8d84b0c7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
