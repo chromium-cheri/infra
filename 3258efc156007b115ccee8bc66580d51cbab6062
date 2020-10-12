@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f96b3529_807f1146",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-10-12T04:20:34Z",
+      "side": 1,
+      "message": "Almost there.",
+      "revId": "3258efc156007b115ccee8bc66580d51cbab6062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e5220a8_4962b73b",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/result_reader.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-10-12T04:20:34Z",
+      "side": 1,
+      "message": "nit: We\u0027ve gotten feedback that this really ought to be changed to something more descriptive (because it ends up being \u0027trace.html\u0027 for all the cases in some URLs) so I\u0027d ask for a TODO comment against https://crbug.com/1123554 to fix this. We probably need to associate the story to the trace URL somehow or instead of how this is being computed.",
+      "range": {
+        "startLine": 370,
+        "startChar": 21,
+        "endLine": 370,
+        "endChar": 37
+      },
+      "revId": "3258efc156007b115ccee8bc66580d51cbab6062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

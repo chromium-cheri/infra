@@ -167,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42be28df_8afb27d2",
+        "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/result_reader.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-10-12T04:20:34Z",
+      "side": 1,
+      "message": "It\u0027s still not an f-string? 😊",
+      "parentUuid": "1c7710aa_41a1227b",
+      "range": {
+        "startLine": 273,
+        "startChar": 31,
+        "endLine": 273,
+        "endChar": 72
+      },
+      "revId": "82a93c2f9fda4c3fb9baf384fbc02f40c351dba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03519457_2667231d",
         "filename": "chromeperf/src/chromeperf/pinpoint/evaluators/result_reader.py",
         "patchSetId": 2
