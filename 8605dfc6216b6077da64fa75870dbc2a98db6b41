@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24500669_ca1b5aab",
+        "filename": "chromeperf/tests/evaluators/isolate_finder_feature_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-10-13T23:47:09Z",
+      "side": 1,
+      "message": "Yeah, though the formatter isn\u0027t happy with that and moves it to the next line. 😞\n\nRemoved the parens to reduce confusion with whether we meant a tuple in exchange for slightly worse auto-formatting.",
+      "parentUuid": "05e390f5_9a81f5ff",
+      "range": {
+        "startLine": 118,
+        "startChar": 22,
+        "endLine": 118,
+        "endChar": 31
+      },
+      "revId": "8605dfc6216b6077da64fa75870dbc2a98db6b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9222582_2424f1f2",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "794e1880_0dccb64b",
+        "filename": "chromeperf/tests/evaluators/isolate_finder_feature_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-10-13T23:47:09Z",
+      "side": 1,
+      "message": "Nope, for testing purposes I just needed a random string of 16 characters. 16 was also arbitrary. 😊",
+      "parentUuid": "c9222582_2424f1f2",
+      "range": {
+        "startLine": 164,
+        "startChar": 12,
+        "endLine": 164,
+        "endChar": 73
+      },
+      "revId": "8605dfc6216b6077da64fa75870dbc2a98db6b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "654ac0ad_68676ea2",
@@ -77,6 +125,24 @@
       "writtenOn": "2020-10-13T04:18:32Z",
       "side": 1,
       "message": "Maybe add\n\n    else:\n        assert false, f\"invalid article: {article}\"\n\nto catch typos in the then statement?",
+      "revId": "8605dfc6216b6077da64fa75870dbc2a98db6b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71bc1d21_fa36baa0",
+        "filename": "chromeperf/tests/evaluators/isolate_finder_feature_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-10-13T23:47:09Z",
+      "side": 1,
+      "message": "Great catch -- yes, done.",
+      "parentUuid": "654ac0ad_68676ea2",
       "revId": "8605dfc6216b6077da64fa75870dbc2a98db6b41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
