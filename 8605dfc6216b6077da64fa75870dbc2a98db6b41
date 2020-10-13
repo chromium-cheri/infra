@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "980c4b9a_582dd507",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-10-13T04:18:32Z",
+      "side": 1,
+      "message": "Shiny!",
+      "revId": "8605dfc6216b6077da64fa75870dbc2a98db6b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05e390f5_9a81f5ff",
+        "filename": "chromeperf/tests/evaluators/isolate_finder_feature_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-10-13T04:18:32Z",
+      "side": 1,
+      "message": "Nit: you don\u0027t need these parens.",
+      "range": {
+        "startLine": 118,
+        "startChar": 22,
+        "endLine": 118,
+        "endChar": 31
+      },
+      "revId": "8605dfc6216b6077da64fa75870dbc2a98db6b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9222582_2424f1f2",
+        "filename": "chromeperf/tests/evaluators/isolate_finder_feature_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-10-13T04:18:32Z",
+      "side": 1,
+      "message": "Does uniqueness matter here?  Although I realise 16¹⁶ is a large enough number that this should rarely be an issue…",
+      "range": {
+        "startLine": 164,
+        "startChar": 12,
+        "endLine": 164,
+        "endChar": 73
+      },
+      "revId": "8605dfc6216b6077da64fa75870dbc2a98db6b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "654ac0ad_68676ea2",
+        "filename": "chromeperf/tests/evaluators/isolate_finder_feature_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-10-13T04:18:32Z",
+      "side": 1,
+      "message": "Maybe add\n\n    else:\n        assert false, f\"invalid article: {article}\"\n\nto catch typos in the then statement?",
+      "revId": "8605dfc6216b6077da64fa75870dbc2a98db6b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
