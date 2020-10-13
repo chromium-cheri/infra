@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a76f9c20_f1f5a06d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-13T21:14:37Z",
+      "side": 1,
+      "message": "Generating pbs after lgtm.\n\nThis is NOT a breaking change AFAICT.\n\n+andrewjc and + zhangtiff, who I remember have brought up user display_names before and may have thoughts/visions I should keep in mind.",
+      "revId": "273e0be9053f7107dbdb930bf12c83a822770a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "794bd3a7_7f2a9468",
+        "filename": "appengine/monorail/api/v3/api_proto/user_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-13T21:14:37Z",
+      "side": 1,
+      "message": "see crbug/monorail/8510 for description of the problem.\n\nproposal:\nno changes in how we calculate `display_name` -\u003e \na) obscured/unobscured emails for normal users and allowlisted accounts with no display_name set\nb) for allowlisted accounts with display_name set, use the display_name\n\n`email` -\u003e obscured/unobscured emails for all users (normal or api allowlisted)\n\n\nThis should also align with our long-term wishes of letting all users set a display_name.",
+      "range": {
+        "startLine": 35,
+        "startChar": 64,
+        "endLine": 35,
+        "endChar": 65
+      },
+      "revId": "273e0be9053f7107dbdb930bf12c83a822770a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
