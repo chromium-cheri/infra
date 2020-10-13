@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e3ea75d_6cac1807",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-13T21:56:14Z",
+      "side": 1,
+      "message": "TLS client here:\nhttps://source.corp.google.com/chromeos_public/src/third_party/autotest/files/server/hosts/drone_api_client/client.py;l\u003d15?q\u003d7152%20file:py%20tls\u0026ss\u003dpiper%2FGoogle%2Fchromeos_public\n\nMight not be correct",
+      "parentUuid": "0b0b029c_f6c779a8",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 70
+      },
+      "revId": "2402bbfc6e2bd37a7aa41729bb338a524b60016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18ceff43_43ed1669",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go",
         "patchSetId": 3
