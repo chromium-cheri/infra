@@ -8,6 +8,7 @@ import (
 	"context"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/gae/service/datastore"
 
 	ufspb "infra/unifiedfleet/api/v1/proto"
 	"infra/unifiedfleet/app/model/registration"
@@ -19,6 +20,34 @@ func AssetRegistration(ctx context.Context, asset *ufspb.Asset) (*ufspb.Asset, e
 		return nil, err
 	}
 	return registration.CreateAsset(ctx, asset)
+}
+
+// UpdateAsset updates the asset record to the datastore after validation
+func UpdateAsset(ctx context.Context, asset *ufspb.Asset) (*ufspb.Asset, error) {
+	var oldAsset *ufspb.Asset
+	var err error
+	hc := &HistoryClient{}
+	if err = validateAsset(ctx, asset); err != nil {
+		return nil, errors.Annotate(err, "UpdateAsset - bad input %s", asset.GetName()).Err()
+	}
+	f := func(ctx context.Context) error {
+		// TODO(anshruth): Support validation of DUT/Labstation/Servo
+		// created using this asset. And update them accordingly or fail.
+		oldAsset, err = registration.GetAsset(ctx, asset.GetName())
+		if err != nil {
+			return err
+		}
+		_, err = registration.BatchUpdateAssets(ctx, []*ufspb.Asset{asset})
+		if err != nil {
+			return err
+		}
+		hc.LogAssetChanges(oldAsset, asset)
+		return hc.SaveChangeEvents(ctx)
+	}
+	if err = datastore.RunInTransaction(ctx, f, nil); err != nil {
+		return nil, errors.Annotate(err, "UpdateAsset - unable to update asset %s", asset.GetName()).Err()
+	}
+	return asset, err
 }
 
 func validateAsset(ctx context.Context, asset *ufspb.Asset) error {
