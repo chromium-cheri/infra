@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea224f11_1f2eabbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-10-13T21:18:31Z",
+      "side": 1,
+      "message": "Hi Michael\n\nThis CL changes the waiting period for CL submission to 60 mins for the skew test creator recipe.\n\nPTAL\nBest Regards\nRakib Hasan",
+      "revId": "829a0567ab638c7d2468970759e75646969211be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
