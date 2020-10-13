@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf04a55_b23f5c78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-13T21:45:56Z",
+      "side": 1,
+      "message": "Actually somewhat of a breaking change in that user\u0027s shouldn\u0027t expect \u0027display_name\u0027 to be the email anymore.\nBut there\u0027s not behavior change (so far) for how display_name is computed, so I think it\u0027s fine not to do the 1 week notice thing. We will let users know when we deploy and they can switch to user.email on their own time.",
+      "parentUuid": "a76f9c20_f1f5a06d",
+      "revId": "273e0be9053f7107dbdb930bf12c83a822770a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "794bd3a7_7f2a9468",
