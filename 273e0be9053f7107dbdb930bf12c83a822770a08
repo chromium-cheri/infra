@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dff155c_ea0aca5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-10-13T21:22:51Z",
+      "side": 1,
+      "message": "Generally LGTM with some questions just to better understand. CCing pawalls@ as well since I think he has some opinions on display names. ",
+      "revId": "273e0be9053f7107dbdb930bf12c83a822770a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "794bd3a7_7f2a9468",
@@ -31,6 +48,30 @@
       "writtenOn": "2020-10-13T21:14:37Z",
       "side": 1,
       "message": "see crbug/monorail/8510 for description of the problem.\n\nproposal:\nno changes in how we calculate `display_name` -\u003e \na) obscured/unobscured emails for normal users and allowlisted accounts with no display_name set\nb) for allowlisted accounts with display_name set, use the display_name\n\n`email` -\u003e obscured/unobscured emails for all users (normal or api allowlisted)\n\n\nThis should also align with our long-term wishes of letting all users set a display_name.",
+      "range": {
+        "startLine": 35,
+        "startChar": 64,
+        "endLine": 35,
+        "endChar": 65
+      },
+      "revId": "273e0be9053f7107dbdb930bf12c83a822770a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e872a79a_2c4a0d0d",
+        "filename": "appengine/monorail/api/v3/api_proto/user_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-10-13T21:22:51Z",
+      "side": 1,
+      "message": "Thanks for the context! Having a separate email from display_name field where the display_name is the user\u0027s email by default SGTM. \n\nSome questions to help me better understand the direction: \n* In cases where they\u0027re the same - would we set both display_name and email to the same value or would we send just one or the other? \n* In the future, if a user has a custom display name, does this split imply that we would still need to support obscured emails for the email field? Or would we potentially make hiding your email a separate thing from your display name?",
+      "parentUuid": "794bd3a7_7f2a9468",
       "range": {
         "startLine": 35,
         "startChar": 64,
