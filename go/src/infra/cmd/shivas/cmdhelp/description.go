@@ -30,6 +30,18 @@ Adds a switch by specifying several attributes directly.
 shivas add switch -i
 Adds a switch by reading input through interactive mode.`
 
+	// AddAssetLongDesc log description for AddAssetCmd
+	AddAssetLongDesc string = `Add an asset to UFS
+Examples:
+shivas add asset -json asset.json
+Adds an asset by reading a JSON file input.
+
+shivas add asset -name {asset name} -location {asset location} -type DUT
+Adds an asset by specifying several attributes directly
+
+shivas add asset -name {asset name} -lab {lab name} -aisle {aisle} -row {row number}-rack {rack name} -type {asset type} -position {asset position}
+Alternate location specification for finer details.`
+
 	// UpdateSwitchLongDesc long description for UpdateSwitchCmd
 	UpdateSwitchLongDesc string = `Update a switch by name.
 
