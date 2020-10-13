@@ -13,11 +13,15 @@ import (
 	"strings"
 	"time"
 
+	"github.com/golang/protobuf/ptypes/duration"
 	"github.com/maruel/subcommands"
+	"go.chromium.org/chromiumos/config/go/api/test/tls"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/phosphorus"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/proto/google"
+	"google.golang.org/genproto/googleapis/longrunning"
+	"google.golang.org/grpc"
 
 	"infra/cros/cmd/phosphorus/internal/autotest/atutil"
 )
@@ -162,4 +166,91 @@ func runReset(ctx context.Context, r phosphorus.PrejobRequest) (*atutil.Result, 
 		return nil, errors.Annotate(err, "run reset").Err()
 	}
 	return ar, nil
+}
+
+type tlsConfig struct {
+	Port int
+}
+
+// runTLSProvision provisions a DUT via the TLS API.
+// See go/cros-tls go/cros-prover
+//
+// Errors returned from the actual provision operation are interpreted into
+// the response. An error is returned for failure modes that can not be mapped
+// to a response.
+func runTLSProvision(ctx context.Context, r phosphorus.PrejobRequest, tc tlsConfig) (*phosphorus.PrejobResponse, error) {
+	p, err := gsPathToImage(r.DesiredProvisionableLabels)
+	if err != nil {
+		return nil, errors.Annotate(err, "run TLS Provision").Err()
+	}
+	req := tls.ProvisionRequest{
+		Name: r.DutHostname,
+		Image: &tls.ProvisionRequest_ChromeOSImage{
+			PathOneof: &tls.ProvisionRequest_ChromeOSImage_GsPathPrefix{
+				GsPathPrefix: p,
+			},
+		},
+	}
+
+	conn, err := grpc.Dial(fmt.Sprintf("localhost:%d", tc.Port), grpc.WithInsecure())
+	if err != nil {
+		return nil, errors.Annotate(err, "run TLS Provision").Err()
+	}
+	defer conn.Close()
+
+	c := tls.NewCommonClient(conn)
+
+	op, err := c.Provision(ctx, &req)
+	if err != nil {
+		// Errors here indicate a failure in starting the operation, not failure
+		// in the provision attempt.
+		return nil, errors.Annotate(err, "run TLS Provision").Err()
+	}
+
+	opcli := longrunning.NewOperationsClient(conn)
+	wReq := longrunning.WaitOperationRequest{
+		Name: op.GetName(),
+		Timeout: &duration.Duration{
+			Seconds: 3600,
+		},
+	}
+
+	// Wait for result
+	//   for {
+	//     if done() { return interpret(result) }
+	//     timeout within deadline, leaving headroom for cancel.
+	//     // this bit is confusing: WaitOperation takes both a Context and an explicit timeout.
+	//     // Unclear what the returned errors are.
+	//   }
+	// If timeout,
+	//   Cancel op
+	//   return aborted/timed_out
+
+	for {
+		op, err = opcli.WaitOperation(ctx, &wReq)
+		if err != nil {
+			// Errors here indicate a failure in starting the operation, not failure
+			// in the provision attempt.
+			return nil, errors.Annotate(err, "run TLS Provision").Err()
+		}
+	}
+
+	if errStatus := op.GetError(); errStatus != nil {
+		panic(fmt.Sprintf("Operation error details: %v", errStatus.GetDetails()))
+	}
+	return nil, errors.Reason("Not implemented").Err()
+}
+
+const (
+	osVersionKey         = "cros-version"
+	gsImageArchivePrefix = "gs://chromeos-image-archive"
+)
+
+func gsPathToImage(labels map[string]string) (string, error) {
+	for k, v := range labels {
+		if k == osVersionKey {
+			return fmt.Sprintf("%s/%s", gsImageArchivePrefix, v), nil
+		}
+	}
+	return "", errors.Reason("failed to determine GS location for image").Err()
 }
