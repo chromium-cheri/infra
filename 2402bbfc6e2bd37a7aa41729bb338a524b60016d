@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cde85253_d246bedb",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-10-13T22:17:42Z",
+      "side": 1,
+      "message": "Hard-coded 7152 with a TODO.\n\nLet\u0027s get something to play with quickly.",
+      "parentUuid": "8e3ea75d_6cac1807",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 70
+      },
+      "revId": "2402bbfc6e2bd37a7aa41729bb338a524b60016d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18ceff43_43ed1669",
