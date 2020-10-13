@@ -140,33 +140,15 @@ func (hc *HistoryClient) LogAssetChanges(oldData, newData *ufspb.Asset) {
 	if newInfo = newData.GetInfo(); newInfo == nil {
 		newInfo = &ufspb.AssetInfo{}
 	}
-	if newInfo.GetSerialNumber() != oldInfo.GetSerialNumber() {
-		hc.changes = append(hc.changes, logCommon(resName, "asset.info.serial_number", oldInfo.GetSerialNumber(), newInfo.GetSerialNumber())...)
-	}
-	if newInfo.GetCostCenter() != oldInfo.GetCostCenter() {
-		hc.changes = append(hc.changes, logCommon(resName, "asset.info.cost_center", oldInfo.GetCostCenter(), newInfo.GetCostCenter())...)
-	}
-	if newInfo.GetGoogleCodeName() != oldInfo.GetGoogleCodeName() {
-		hc.changes = append(hc.changes, logCommon(resName, "asset.info.google_code_name", oldInfo.GetGoogleCodeName(), newInfo.GetGoogleCodeName())...)
-	}
-	if newInfo.GetModel() != oldInfo.GetModel() {
-		hc.changes = append(hc.changes, logCommon(resName, "asset.info.model", oldInfo.GetModel(), newInfo.GetModel())...)
-	}
-	if newInfo.GetBuildTarget() != oldInfo.GetBuildTarget() {
-		hc.changes = append(hc.changes, logCommon(resName, "asset.info.build_target", oldInfo.GetBuildTarget(), newInfo.GetBuildTarget())...)
-	}
-	if newInfo.GetReferenceBoard() != oldInfo.GetReferenceBoard() {
-		hc.changes = append(hc.changes, logCommon(resName, "asset.info.reference_board", oldInfo.GetReferenceBoard(), newInfo.GetReferenceBoard())...)
-	}
-	if newInfo.GetEthernetMacAddress() != oldInfo.GetEthernetMacAddress() {
-		hc.changes = append(hc.changes, logCommon(resName, "asset.info.ethernet_mac_address", oldInfo.GetEthernetMacAddress(), newInfo.GetEthernetMacAddress())...)
-	}
-	if newInfo.GetSku() != oldInfo.GetSku() {
-		hc.changes = append(hc.changes, logCommon(resName, "asset.info.sku", oldInfo.GetSku(), newInfo.GetSku())...)
-	}
-	if newInfo.GetPhase() != oldInfo.GetPhase() {
-		hc.changes = append(hc.changes, logCommon(resName, "asset.info.phase", oldInfo.GetPhase(), newInfo.GetPhase())...)
-	}
+	hc.changes = append(hc.changes, logCommon(resName, "asset.info.serial_number", oldInfo.GetSerialNumber(), newInfo.GetSerialNumber())...)
+	hc.changes = append(hc.changes, logCommon(resName, "asset.info.cost_center", oldInfo.GetCostCenter(), newInfo.GetCostCenter())...)
+	hc.changes = append(hc.changes, logCommon(resName, "asset.info.google_code_name", oldInfo.GetGoogleCodeName(), newInfo.GetGoogleCodeName())...)
+	hc.changes = append(hc.changes, logCommon(resName, "asset.info.model", oldInfo.GetModel(), newInfo.GetModel())...)
+	hc.changes = append(hc.changes, logCommon(resName, "asset.info.build_target", oldInfo.GetBuildTarget(), newInfo.GetBuildTarget())...)
+	hc.changes = append(hc.changes, logCommon(resName, "asset.info.reference_board", oldInfo.GetReferenceBoard(), newInfo.GetReferenceBoard())...)
+	hc.changes = append(hc.changes, logCommon(resName, "asset.info.ethernet_mac_address", oldInfo.GetEthernetMacAddress(), newInfo.GetEthernetMacAddress())...)
+	hc.changes = append(hc.changes, logCommon(resName, "asset.info.sku", oldInfo.GetSku(), newInfo.GetSku())...)
+	hc.changes = append(hc.changes, logCommon(resName, "asset.info.phase", oldInfo.GetPhase(), newInfo.GetPhase())...)
 	hc.logMsgEntity(resName, false, newData)
 }
 

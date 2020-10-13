@@ -10,6 +10,7 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 
 	ufspb "infra/unifiedfleet/api/v1/proto"
+	"infra/unifiedfleet/app/model/history"
 	"infra/unifiedfleet/app/model/registration"
 )
 
@@ -92,7 +93,11 @@ func TestUpdateAsset(t *testing.T) {
 			b := mockAsset("C001001", "eve", "2", "chromeos6-row2-rack3", "1", "chromeos6-row2-rack3-host1", ufspb.AssetType_DUT, ufspb.Zone_ZONE_CHROMEOS6)
 			_, err = UpdateAsset(ctx, b)
 			So(err.Error(), ShouldContainSubstring, "Entity not found")
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "assets/C001001")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 0)
 		})
+
 		Convey("Move asset to non-existent rack", func() {
 			a := mockAsset("C001001", "eve", "2", "chromeos6-row2-rack3", "1", "chromeos6-row2-rack3-host1", ufspb.AssetType_DUT, ufspb.Zone_ZONE_CHROMEOS6)
 			_, err := AssetRegistration(ctx, a)
@@ -100,7 +105,11 @@ func TestUpdateAsset(t *testing.T) {
 			b := mockAsset("C001001", "eve", "2", "chromeos6-row2-rack4", "1", "chromeos6-row2-rack3-host1", ufspb.AssetType_DUT, ufspb.Zone_ZONE_CHROMEOS6)
 			_, err = UpdateAsset(ctx, b)
 			So(err.Error(), ShouldContainSubstring, "There is no Rack with RackID chromeos6-row2-rack4")
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "assets/C001001")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 0)
 		})
+
 		Convey("Move Asset to existing rack", func() {
 			r := mockRack("chromeos6-row2-rack5", "2", ufspb.Zone_ZONE_CHROMEOS6)
 			_, err := registration.CreateRack(ctx, r)
@@ -114,7 +123,11 @@ func TestUpdateAsset(t *testing.T) {
 			b := mockAsset("C001002", "eve", "2", "chromeos6-row2-rack6", "2", "chromeos6-row2-rack4-host2", ufspb.AssetType_DUT, ufspb.Zone_ZONE_CHROMEOS6)
 			_, err = UpdateAsset(ctx, b)
 			So(err, ShouldBeNil)
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "assets/C001002")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 1)
 		})
+
 		Convey("Update Asset info of an asset", func() {
 			r := mockRack("chromeos6-row2-rack7", "2", ufspb.Zone_ZONE_CHROMEOS6)
 			_, err := registration.CreateRack(ctx, r)
@@ -122,10 +135,16 @@ func TestUpdateAsset(t *testing.T) {
 			a := mockAsset("C001003", "eve", "2", "chromeos6-row2-rack5", "3", "chromeos6-row2-rack3-host1", ufspb.AssetType_DUT, ufspb.Zone_ZONE_CHROMEOS6)
 			_, err = AssetRegistration(ctx, a)
 			So(err, ShouldBeNil)
-			ai := mockAssetInfo("MTV100212", "ChromeOS", "eve", "eve", "eve", "eve", "11:12:13:14:15:16", "SKU 2", "EVT")
+			ai := mockAssetInfo("MTV100212", "", "", "", "", "", "", "", "")
 			a.Info = ai
 			_, err = UpdateAsset(ctx, a)
 			So(err, ShouldBeNil)
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "assets/C001003")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 1)
+			So(changes[0].GetEventLabel(), ShouldEqual, "asset.info.serial_number")
+			So(changes[0].GetOldValue(), ShouldEqual, "")
+			So(changes[0].GetNewValue(), ShouldEqual, "MTV100212")
 		})
 	})
 }
