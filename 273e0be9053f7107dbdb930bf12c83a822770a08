@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9afb3dc_6e54f251",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-10-13T21:39:26Z",
+      "side": 1,
+      "message": "LGTM, thanks for the answers! ",
+      "revId": "273e0be9053f7107dbdb930bf12c83a822770a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "794bd3a7_7f2a9468",
@@ -96,6 +113,30 @@
       "side": 1,
       "message": "* In cases where they\u0027re the same - would we set both display_name and email to the same value or would we send just one or the other?\nWe would set both\n\n* In the future, if a user has a custom display name, does this split imply that we would still need to support obscured emails for the email field? Or would we potentially make hiding your email a separate thing from your display name?\n\nBoth of these cases seem like the same thing to me, so sorry if the below doesn\u0027t answer your question well.\n\nYes i\u0027m thinking we would still need to support obscured emails. If we did not have the problem that we\u0027re currently trying to solve, i think it\u0027s not required to support obscured emails long term. \nHowever, I don\u0027t know a good way of doing this now without splitting into \u0027display_name\u0027 and \u0027email\u0027. And if we do this split now, there\u0027s no going back w/out a breaking change. \nAlso long term, when we do allow user\u0027s to set display_names, I just think we should still have both display_name (chosen by user) and email (obscured/unobscured according to user\u0027s wishes). The last few weeks have shown people need all kinds of information from Monorail. (bug migration, vrp) \n\nIf we move towards a future where it\u0027s either display_name or email rather than both, may regret.",
       "parentUuid": "e872a79a_2c4a0d0d",
+      "range": {
+        "startLine": 35,
+        "startChar": 64,
+        "endLine": 35,
+        "endChar": 65
+      },
+      "revId": "273e0be9053f7107dbdb930bf12c83a822770a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8de0f625_e5588463",
+        "filename": "appengine/monorail/api/v3/api_proto/user_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-10-13T21:39:26Z",
+      "side": 1,
+      "message": "Thank you! That SGTM.",
+      "parentUuid": "d11dbbf9_2e3d6b2e",
       "range": {
         "startLine": 35,
         "startChar": 64,
