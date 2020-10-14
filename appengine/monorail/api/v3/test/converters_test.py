@@ -846,6 +846,7 @@ class ConverterFunctionsTest(unittest.TestCase):
     expected_user = user_objects_pb2.User(
         name='users/111',
         display_name='one@example.com',
+        email='one@example.com',
         availability_message='non-empty-string')
     self.assertEqual(self.converter.ConvertUser(self.user_1), expected_user)
 
@@ -861,6 +862,7 @@ class ConverterFunctionsTest(unittest.TestCase):
             user_objects_pb2.User(
                 name='users/111',
                 display_name='one@example.com',
+                email='one@example.com',
                 availability_message='non-empty-string')
     }
     self.assertEqual(self.converter.ConvertUsers(user_ids), expected_user_dict)
