@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29c8071f_7adaa453",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-10-14T22:32:53Z",
+      "side": 1,
+      "message": "Deployed to https://35797-0837bee-andrew-disable-predict-component-dot-monorail-dev.appspot.com/p/chromium/issues/detail?id\u003d908982\n- Verify under Network pane, no calls to PredictComponent are made.\n- Compare to production in which visiting any Chromium issue will make a request to PredictComponent that fails.",
+      "revId": "7fdcc220f8a4730da050d03639ac987f101b890a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
