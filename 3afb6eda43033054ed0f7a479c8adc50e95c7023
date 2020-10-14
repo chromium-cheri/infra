@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddaf1b59_bd7a8a98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-10-14T22:50:20Z",
+      "side": 1,
+      "message": "Hi Michael\n\nThis CL adds a check to prevent the recipe from replacing versions that are higher than the versions released in beta.\n\nPTAL\nRegards\nRakib Hasan",
+      "revId": "3afb6eda43033054ed0f7a479c8adc50e95c7023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
