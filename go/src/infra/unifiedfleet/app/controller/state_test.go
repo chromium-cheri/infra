@@ -72,3 +72,104 @@ func TestGetState(t *testing.T) {
 		})
 	})
 }
+
+func TestUpdateState(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	// default -> os-machine-1, os-machine-2  => Both are Registered
+	// os -> os-machine-1, os-machine-3 => both are Serving
+	state.UpdateStateRecord(ctx, &ufspb.StateRecord{
+		ResourceName: "machine/os-machine-1",
+		State:        ufspb.State_STATE_REGISTERED,
+	})
+	state.UpdateStateRecord(ctx, &ufspb.StateRecord{
+		ResourceName: "machine/os-machine-2",
+		State:        ufspb.State_STATE_REGISTERED,
+	})
+	osCtx, _ := util.SetupDatastoreNamespace(ctx, util.OSNamespace)
+	state.UpdateStateRecord(osCtx, &ufspb.StateRecord{
+		ResourceName: "machine/os-machine-1",
+		State:        ufspb.State_STATE_SERVING,
+	})
+	state.UpdateStateRecord(osCtx, &ufspb.StateRecord{
+		ResourceName: "machine/os-machine-3",
+		State:        ufspb.State_STATE_SERVING,
+	})
+	Convey("UpdateState", t, func() {
+		Convey("UpdateState for machine in both namespace", func() {
+			sr := &ufspb.StateRecord{
+				ResourceName: "machine/os-machine-1",
+				State:        ufspb.State_STATE_NEEDS_REPAIR,
+			}
+			res, err := UpdateState(ctx, sr)
+			So(err, ShouldBeNil)
+			So(res, ShouldResembleProto, sr)
+
+			res, err = state.GetStateRecord(ctx, "machine/os-machine-1")
+			So(err, ShouldBeNil)
+			So(res, ShouldResembleProto, sr)
+
+			res, err = state.GetStateRecord(osCtx, "machine/os-machine-1")
+			So(err, ShouldBeNil)
+			So(res.GetResourceName(), ShouldEqual, "machine/os-machine-1")
+			So(res.GetState(), ShouldEqual, ufspb.State_STATE_NEEDS_REPAIR)
+		})
+
+		Convey("UpdateState for machine only in os namespace", func() {
+			sr := &ufspb.StateRecord{
+				ResourceName: "machine/os-machine-2",
+				State:        ufspb.State_STATE_NEEDS_REPAIR,
+			}
+			res, err := UpdateState(ctx, sr)
+			So(err, ShouldBeNil)
+			So(res, ShouldResembleProto, sr)
+
+			res, err = state.GetStateRecord(ctx, "machine/os-machine-2")
+			So(err, ShouldBeNil)
+			So(res, ShouldResembleProto, sr)
+
+			res, err = state.GetStateRecord(osCtx, "machine/os-machine-2")
+			So(err, ShouldBeNil)
+			So(res.GetResourceName(), ShouldEqual, "machine/os-machine-2")
+			So(res.GetState(), ShouldEqual, ufspb.State_STATE_NEEDS_REPAIR)
+		})
+
+		Convey("UpdateState for machine only in default namespace", func() {
+			sr := &ufspb.StateRecord{
+				ResourceName: "machine/os-machine-3",
+				State:        ufspb.State_STATE_NEEDS_REPAIR,
+			}
+			res, err := UpdateState(ctx, sr)
+			So(err, ShouldBeNil)
+			So(res, ShouldResembleProto, sr)
+
+			res, err = state.GetStateRecord(ctx, "machine/os-machine-3")
+			So(err, ShouldBeNil)
+			So(res, ShouldResembleProto, sr)
+
+			res, err = state.GetStateRecord(osCtx, "machine/os-machine-3")
+			So(err, ShouldBeNil)
+			So(res.GetResourceName(), ShouldEqual, "machine/os-machine-3")
+			So(res.GetState(), ShouldEqual, ufspb.State_STATE_NEEDS_REPAIR)
+		})
+
+		Convey("UpdateState for non-existing machine in none of the namespace", func() {
+			sr := &ufspb.StateRecord{
+				ResourceName: "machine/os-machine-4",
+				State:        ufspb.State_STATE_NEEDS_REPAIR,
+			}
+			res, err := UpdateState(ctx, sr)
+			So(err, ShouldBeNil)
+			So(res, ShouldResembleProto, sr)
+
+			res, err = state.GetStateRecord(ctx, "machine/os-machine-4")
+			So(err, ShouldBeNil)
+			So(res, ShouldResembleProto, sr)
+
+			res, err = state.GetStateRecord(osCtx, "machine/os-machine-4")
+			So(err, ShouldBeNil)
+			So(res.GetResourceName(), ShouldEqual, "machine/os-machine-4")
+			So(res.GetState(), ShouldEqual, ufspb.State_STATE_NEEDS_REPAIR)
+		})
+	})
+}
