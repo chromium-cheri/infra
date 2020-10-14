@@ -34,6 +34,24 @@
       "parentUuid": "2e0d8fc0_7b39670f",
       "revId": "d6d1ef0f060d466ddf44799991767282e5b3cbab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d9ee8e_73cc0ecb",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-10-14T23:59:02Z",
+      "side": 1,
+      "message": "Yeah, that seems like a good choice.",
+      "parentUuid": "7f724fb4_339f1ca1",
+      "revId": "d6d1ef0f060d466ddf44799991767282e5b3cbab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
