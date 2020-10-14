@@ -16,6 +16,24 @@
       "message": "Where does the string \u0027raw_source\u0027 come from? Are scripts expected to always put their output in a file with this name? I don\u0027t see any occurrences of this string in the repo today.",
       "revId": "d6d1ef0f060d466ddf44799991767282e5b3cbab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f724fb4_339f1ca1",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-14T05:36:18Z",
+      "side": 1,
+      "message": "Yep, there is no occurrences of this string. Idea here is, get_file from Url module requires a file path to put the files, as well this can come handy when we build this as a source cipd package.\n\nCurrently closest match we can see is if you look at fetch.py scripts, it inserts the downloaded file into `install.exe`, but that would not work across different OSs. Hence, a generic file name `raw_source`.",
+      "parentUuid": "2e0d8fc0_7b39670f",
+      "revId": "d6d1ef0f060d466ddf44799991767282e5b3cbab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
