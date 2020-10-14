@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b1a6cd_1b22ef48",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-10-14T02:41:16Z",
+      "side": 1,
+      "message": "Just as a readability suggestion, this might make more sense between \"git\" and \"cipd\", because it is an alternative to git, and because \"script\" seems like kind of a catch-all/unusual case that should be mentioned last.\n\nOf course that\u0027s different from the order in the proto, so I can also see the argument if you want to keep the two consistent.",
+      "revId": "81a36b2d7db348dbc578d39ec7583b20f4f0d2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d0d8769_1ccd8779",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-10-14T02:41:16Z",
+      "side": 1,
+      "message": "Just as a future suggestion, it would be very handy to have a presubmit check that if one of these is changed, the other is also changed.",
+      "revId": "81a36b2d7db348dbc578d39ec7583b20f4f0d2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
