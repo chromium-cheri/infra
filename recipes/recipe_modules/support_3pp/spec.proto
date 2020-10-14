@@ -44,6 +44,7 @@ message Spec {
         GitSource git = 1;
         CipdSource cipd = 2;
         ScriptSource script = 3;
+        UrlSource url = 4;
       }
 
       // (optional) Run checkout in this subdirectory of the install script's
@@ -415,3 +416,28 @@ message ScriptSource {
   repeated string name = 1;
 }
 
+// This will provide a original download url to fetch sources from third party.
+//
+// This will be used for replacement of CipdSource where packages are manually
+// uploaded to cipd.
+message UrlSource {
+  // (required) The URL to the download page where we obtained this source. This
+  // is required and used to fetch source.
+  string download_url = 1;
+  // (required) The version of the package source fetched from `download_url`.
+  // Please make sure those two are in sync.
+  // TODO(akashmukherjee): Implement a presubmit check to make sure of the sync.
+  //
+  // For example:
+  // source {
+  //   url {
+  //     download_url: "https://ftp.gnu.org/gnu/autoconf/autoconf-2.69.tar.gz"
+  //     version: "2.69"
+  //   }
+  // }
+  //
+  // This version may also be used when this package is built without version
+  // specified (e.g. as a dep of other packages). This matches the current
+  // CIPDSource behavior.
+  string version = 2;
+}
