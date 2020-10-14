@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e0d8fc0_7b39670f",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-10-14T02:50:44Z",
+      "side": 1,
+      "message": "Where does the string \u0027raw_source\u0027 come from? Are scripts expected to always put their output in a file with this name? I don\u0027t see any occurrences of this string in the repo today.",
+      "revId": "d6d1ef0f060d466ddf44799991767282e5b3cbab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
