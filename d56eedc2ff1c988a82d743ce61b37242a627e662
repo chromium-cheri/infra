@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b127fb70_28d5e0f3",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-10-14T18:43:19Z",
+      "side": 1,
+      "message": "the error msg uses a regex, but here we used a prefix. They are inconsistent.\nwhy not use only a regex?  a global variable with `regexp.MustCompile`. Then use https://godoc.org/regexp#Regexp.FindStringSubmatch",
+      "range": {
+        "startLine": 80,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 24
+      },
+      "revId": "d56eedc2ff1c988a82d743ce61b37242a627e662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65760b2c_c12124f4",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-10-14T18:43:19Z",
+      "side": 1,
+      "message": "strings.TrimPrefix",
+      "range": {
+        "startLine": 83,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 48
+      },
+      "revId": "d56eedc2ff1c988a82d743ce61b37242a627e662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4a59f77_8cbebb4d",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-10-14T18:43:19Z",
+      "side": 1,
+      "message": "yes, looks like it is always a number",
+      "range": {
+        "startLine": 86,
+        "startChar": 91,
+        "endLine": 86,
+        "endChar": 93
+      },
+      "revId": "d56eedc2ff1c988a82d743ce61b37242a627e662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e05c51cc_31c6ce6c",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-10-14T18:43:19Z",
+      "side": 1,
+      "message": "is it always a number? then why is it a string?",
+      "range": {
+        "startLine": 72,
+        "startChar": 37,
+        "endLine": 72,
+        "endChar": 43
+      },
+      "revId": "d56eedc2ff1c988a82d743ce61b37242a627e662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
