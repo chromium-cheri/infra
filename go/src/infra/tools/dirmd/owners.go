@@ -20,7 +20,7 @@ import (
 // The file implements reading of metadata from legacy OWNERS files.
 // TODO(crbug.com/1104246): delete this file.
 
-var ownerKeyValuePairRe = regexp.MustCompile(`#\s*([\w\-]+)\s*:\s*(\S+)`)
+var ownerKeyValuePairRe = regexp.MustCompile(`#\s*([\w\-]+|Internal Component)\s*:\s*(\S+)`)
 
 // readOwners reads metadata from legacy OWNERS of the given directory.
 // Returns (nil, nil) if OWNERS file does not exist.
@@ -74,6 +74,16 @@ func parseOwners(r io.Reader) (*dirmdpb.Metadata, error) {
 					ret.Wpt = &dirmdpb.WPT{Notify: dirmdpb.Trinary_NO}
 				default:
 					return nil, errors.Reason("WPT-NOTIFY: expected true or false, got %q", value).Err()
+				}
+
+			case "Internal Component":
+				componentsPrefix := "b/components/"
+				if strings.HasPrefix(value, componentsPrefix) {
+					ret.Buganizer = &dirmdpb.Buganizer{
+						ComponentId: value[len(componentsPrefix):],
+					}
+				} else {
+					return nil, errors.Reason("Internal Component: Expected component id \"b/components/\\d+\", got %q", value).Err()
 				}
 			}
 		}
