@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f7017ce_0174cd0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-14T20:56:05Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "92d9a3548a981d41e500e9f758a7d5db3e9b866c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f1d6b43_279764f5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-14T20:56:05Z",
+      "side": 1,
+      "message": "strongly suggest to move these functions to the corresponding tests to explicitly distinguish different tests. It makes reading the test harder as from the first glance, all tests are the same...",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 3
+      },
+      "revId": "92d9a3548a981d41e500e9f758a7d5db3e9b866c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
