@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b0eb49_dc3e4ed1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-15T19:40:59Z",
+      "side": 1,
+      "message": "+1 for eshwarn\u0027s comments, this CL seems doesn\u0027t address full update mode, only mask-based update.",
+      "revId": "bd734b7132c9f6731097b00f3c48503b380fecac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5217f6d8_b0b15def",
+        "filename": "go/src/infra/unifiedfleet/app/controller/change.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-15T19:40:59Z",
+      "side": 1,
+      "message": "please extract this to a separate function. It\u0027s about making a function shorter and focused.",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 152,
+        "endChar": 41
+      },
+      "revId": "bd734b7132c9f6731097b00f3c48503b380fecac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
