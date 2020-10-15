@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79d64981_b5b8d1e2",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/asset.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-15T18:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b69f810_642d810d",
+      "range": {
+        "startLine": 30,
+        "startChar": 42,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "885a4d390f2036df19ccc9e9d6e7d7602265b08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "591cec10_9bff1191",
@@ -65,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e60523_26e8ff3b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-15T18:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "591cec10_9bff1191",
+      "revId": "885a4d390f2036df19ccc9e9d6e7d7602265b08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25ac99f1_4b864e97",
@@ -78,6 +120,30 @@
       "writtenOn": "2020-10-12T22:15:47Z",
       "side": 1,
       "message": "one line between functions",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 4
+      },
+      "revId": "885a4d390f2036df19ccc9e9d6e7d7602265b08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5115fd4f_6b4e7852",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-15T18:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ac99f1_4b864e97",
       "range": {
         "startLine": 95,
         "startChar": 2,
@@ -111,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e761019b_d4d56f01",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-15T18:33:51Z",
+      "side": 1,
+      "message": "Added change events verification. Need to add snapshots and change events to AssetRegistration, will do it in another CL",
+      "parentUuid": "d2b9f3c2_a0e5cf06",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 4
+      },
+      "revId": "885a4d390f2036df19ccc9e9d6e7d7602265b08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "488f6ce0_16f57835",
@@ -134,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "494e9834_484ca0be",
+        "filename": "go/src/infra/unifiedfleet/app/controller/change.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-15T18:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "488f6ce0_16f57835",
+      "range": {
+        "startLine": 143,
+        "startChar": 1,
+        "endLine": 143,
+        "endChar": 60
+      },
+      "revId": "885a4d390f2036df19ccc9e9d6e7d7602265b08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "761e8e6e_6b20c1e5",
@@ -147,6 +261,30 @@
       "writtenOn": "2020-10-12T22:15:47Z",
       "side": 1,
       "message": "move it to logAssetInfoChange()",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 169,
+        "endChar": 2
+      },
+      "revId": "885a4d390f2036df19ccc9e9d6e7d7602265b08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99ffff00_78315cca",
+        "filename": "go/src/infra/unifiedfleet/app/controller/change.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-15T18:33:51Z",
+      "side": 1,
+      "message": "No need to separate asset and asset_info. UFS stores both as a singular entity",
+      "parentUuid": "761e8e6e_6b20c1e5",
       "range": {
         "startLine": 135,
         "startChar": 1,
