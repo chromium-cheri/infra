@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af0634cf_52edb401",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T20:09:07Z",
+      "side": 1,
+      "message": "shivas is not the only client for UFS. Other client can just pass the complete object and not pass the field mask at all.\n\nGenerating a mask in frontend and copying all the fields in json adds no value in UFS RPC layer.",
+      "parentUuid": "5f3b4f1a_6544b078",
+      "revId": "bd734b7132c9f6731097b00f3c48503b380fecac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5217f6d8_b0b15def",
         "filename": "go/src/infra/unifiedfleet/app/controller/change.go",
         "patchSetId": 8
