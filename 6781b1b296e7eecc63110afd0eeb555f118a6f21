@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a73bae28_7b92b2d5",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T19:36:43Z",
+      "side": 1,
+      "message": "-f (not -json)",
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03cb1920_12a3b475",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T19:36:43Z",
+      "side": 1,
+      "message": "Follow this pattern: \n// ZoneFilterHelpText help text for zone filters for list command\t\nZoneFilterHelpText string \u003d fmt.Sprintf(\"\\nValid zone filters: [%s]\\n\", strings.Join(ufsUtil.ValidZoneStr(), \", \"))",
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e3557eb_f3be1330",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T19:36:43Z",
+      "side": 1,
+      "message": "Same here. Follow the pattern above.",
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0af5d961_9d121b00",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T19:36:43Z",
+      "side": 1,
+      "message": "newSpecsFile string\n\nWe can read the file name and determine if its a csv of json.\n\n-f is good enough. Remove json and csv.",
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6faa1a5e_27d29a85",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T19:36:43Z",
+      "side": 1,
+      "message": "Try to use same func names across all commands.\nEgs: func (c *addMachine) parseArgs(req *ufsAPI.MachineRegistrationRequest) {}",
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ba25de1_2670ba5b",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T19:36:43Z",
+      "side": 1,
+      "message": "new line",
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bb7708b_2889c284",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T19:36:43Z",
+      "side": 1,
+      "message": "You can split this into separate error messages. Refer add_machine.go",
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bcc0381_dcea951d",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T19:36:43Z",
+      "side": 1,
+      "message": "No need to check. Same for all.",
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02668741_b5e30736",
+        "filename": "go/src/infra/unifiedfleet/app/util/input.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T19:36:43Z",
+      "side": 1,
+      "message": "You can do similar to ValidZoneStr.",
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
