@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bdeb0af9_3c232904",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/asset.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-15T20:05:04Z",
+      "side": 1,
+      "message": "Nope. As per design in go/ufs2. Asset is either registered or decommissioned. Don\u0027t need state for that",
+      "parentUuid": "a607c210_7598d7ba",
+      "revId": "7ab4297f8855e148855db1c909feebf4dadc7ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9040e2d8_1a9ec013",
         "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
         "patchSetId": 7
@@ -31,6 +49,24 @@
       "writtenOn": "2020-10-15T19:20:17Z",
       "side": 1,
       "message": "Need to do this inside a transaction.\n\nAlso check if the asset already exists in validateCreateAsset.",
+      "revId": "7ab4297f8855e148855db1c909feebf4dadc7ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d42f8909_ecf9575e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-15T20:05:04Z",
+      "side": 1,
+      "message": "Another CL in works to fix AssetRegistration. Will upload changes there",
+      "parentUuid": "9040e2d8_1a9ec013",
       "revId": "7ab4297f8855e148855db1c909feebf4dadc7ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2020-10-15T19:20:17Z",
       "side": 1,
       "message": "Do this inside a transaction.\n\nValidateUpdateAsset - to check if asset already exists.",
+      "revId": "7ab4297f8855e148855db1c909feebf4dadc7ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6569666_e2fe6943",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-15T20:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b271a8aa_8881fd62",
       "revId": "7ab4297f8855e148855db1c909feebf4dadc7ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d2a16db_559eb6cc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-15T20:05:04Z",
+      "side": 1,
+      "message": "JSON object???. I assume that you mean proto message generated using a json object. For this use case, shivas will include the valid update mask. I plan to only run mask based update, complete updates should not be possible. I don\u0027t see an use case for that.",
+      "parentUuid": "4e928404_b0122505",
+      "revId": "7ab4297f8855e148855db1c909feebf4dadc7ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3bcbaea_7b9fc28b",
         "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
         "patchSetId": 7
@@ -82,6 +154,24 @@
       "writtenOn": "2020-10-15T19:20:17Z",
       "side": 1,
       "message": "with partial update, rack can be empty.",
+      "revId": "7ab4297f8855e148855db1c909feebf4dadc7ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ab70bc_fd812114",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-15T20:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3bcbaea_7b9fc28b",
       "revId": "7ab4297f8855e148855db1c909feebf4dadc7ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5667e3c_c86f5e42",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-15T20:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e66ec7d0_59cb919b",
+      "revId": "7ab4297f8855e148855db1c909feebf4dadc7ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfc4a03e_ad471324",
@@ -116,6 +224,24 @@
       "writtenOn": "2020-10-15T19:20:17Z",
       "side": 1,
       "message": "Try to keep the func names similar across all resources. Egs: processMachineLSEUpdateMask",
+      "revId": "7ab4297f8855e148855db1c909feebf4dadc7ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87597958_9f6293c1",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-15T20:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfc4a03e_ad471324",
       "revId": "7ab4297f8855e148855db1c909feebf4dadc7ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

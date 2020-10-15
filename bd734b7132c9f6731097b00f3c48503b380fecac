@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f3b4f1a_6544b078",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-15T20:05:04Z",
+      "side": 1,
+      "message": "Full update can be done using a complete valid mask. I don\u0027t see a use case where we have to have to support both. We could also generate a valid mask in frontend RPC call to support a full update mode. But logically should that be in controller?",
+      "parentUuid": "74b0eb49_dc3e4ed1",
+      "revId": "bd734b7132c9f6731097b00f3c48503b380fecac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5217f6d8_b0b15def",
@@ -31,6 +49,30 @@
       "writtenOn": "2020-10-15T19:40:59Z",
       "side": 1,
       "message": "please extract this to a separate function. It\u0027s about making a function shorter and focused.",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 152,
+        "endChar": 41
+      },
+      "revId": "bd734b7132c9f6731097b00f3c48503b380fecac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4078745e_b85ce625",
+        "filename": "go/src/infra/unifiedfleet/app/controller/change.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-15T20:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5217f6d8_b0b15def",
       "range": {
         "startLine": 135,
         "startChar": 1,
