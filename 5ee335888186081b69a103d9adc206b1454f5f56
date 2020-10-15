@@ -69,6 +69,24 @@
       "parentUuid": "07d9d6d7_b96fc50d",
       "revId": "5ee335888186081b69a103d9adc206b1454f5f56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4df8189c_cc8ce093",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-10-15T18:40:57Z",
+      "side": 1,
+      "message": "Okay found the 60 second timeout origin. HTTP requests for Python 2 runtimes have an appengine specified timeout of 60 seconds:\n\n\"For legacy runtimes (Java 8, PHP 5, and Python 2):\n\nThe timeout for task queue tasks and requests from Cron jobs is 10 minutes.\nThe timeout for other HTTP requests is 1 minute.\"\n\n\"10 minutes for HTTP requests and task queue tasks. If your app doesn\u0027t return a request within this time limit, App Engine interrupts the request handler and emits an error for your code to handle.\"\n\nThese are quotes for automatic scaling applications.",
+      "parentUuid": "07d9d6d7_b96fc50d",
+      "revId": "5ee335888186081b69a103d9adc206b1454f5f56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
