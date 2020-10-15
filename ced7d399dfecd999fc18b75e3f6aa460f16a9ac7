@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eec59dcd_49d977b0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T22:26:50Z",
+      "side": 1,
+      "message": "Exists does a key only query. Do all exists validation check before you call GetAsset (This will get the entire object). In a single Exists call you can pass asset id and rack id.\n\n1. Check if asset already exists\n2. if location.rack !\u003d nil -\u003e check if rack exists\n\nBoth the above check needs to be done irrespective of mask\u003dnil or mask!\u003dnil\n\nNo need to check for exists rack in validateAssetUpdateMask",
+      "parentUuid": "cd81b23f_0384da13",
+      "revId": "ced7d399dfecd999fc18b75e3f6aa460f16a9ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d2c0ea8_3628adf1",
         "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
         "patchSetId": 10
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "That wouldn\u0027t work as if there is no mask with location.rack path, then the input need not have a valid rack",
       "parentUuid": "5d2c0ea8_3628adf1",
+      "revId": "ced7d399dfecd999fc18b75e3f6aa460f16a9ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe21d6c_01b4d851",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T22:26:50Z",
+      "side": 1,
+      "message": "check exists resource only if location.rack !\u003d nil/empty",
+      "parentUuid": "7f5b5194_c3f7970c",
       "revId": "ced7d399dfecd999fc18b75e3f6aa460f16a9ac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

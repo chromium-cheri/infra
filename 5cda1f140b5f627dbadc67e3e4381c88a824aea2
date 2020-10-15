@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15685759_c37809e2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T22:26:50Z",
+      "side": 1,
+      "message": "Do the validationUpdateAsset check here.",
+      "revId": "5cda1f140b5f627dbadc67e3e4381c88a824aea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc911641_bcae20ab",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T22:26:50Z",
+      "side": 1,
+      "message": "Is it mandatory to give a zone?",
+      "revId": "5cda1f140b5f627dbadc67e3e4381c88a824aea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37f6ece9_b7861a24",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T22:26:50Z",
+      "side": 1,
+      "message": "Why do you need regex matching here?\n\nWe can just check asset.GetLocation() \u003d\u003d nil in case for location fields\ncheck asset.GetInfo() \u003d\u003d nil for other cases\n \nWhy run regex for every path? Regex are costly operations and we dont need to do it for every path. You can use fallthrough in switch and list all the fields.",
+      "revId": "5cda1f140b5f627dbadc67e3e4381c88a824aea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
