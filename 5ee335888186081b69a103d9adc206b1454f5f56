@@ -105,6 +105,29 @@
       "parentUuid": "2253d3f8_80dbcea4",
       "revId": "5ee335888186081b69a103d9adc206b1454f5f56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbf29b1_e74c5322",
+        "filename": "appengine/monorail/tracker/tracker_constants.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-10-15T18:51:38Z",
+      "side": 1,
+      "message": "Given that tasks executions have 10x higher timeout should we make this 1000 to give ourselves a bit more room?",
+      "range": {
+        "startLine": 239,
+        "startChar": 38,
+        "endLine": 239,
+        "endChar": 41
+      },
+      "revId": "5ee335888186081b69a103d9adc206b1454f5f56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
