@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d98bbe4_a2427af6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-15T21:42:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3104e34f_5f0e429c",
+      "revId": "ced7d399dfecd999fc18b75e3f6aa460f16a9ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "960acfff_a053afaf",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd81b23f_0384da13",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-15T21:42:25Z",
+      "side": 1,
+      "message": "Avoiding doing the validation in a separate function because we need the old asset proto for history updates and to process mask. So doing an exists check will actually take more resources. \n\nDoing it this way consumes more resources only on bad update mask inputs. Your way would add exists check overhead to all of the inputs.",
+      "parentUuid": "960acfff_a053afaf",
+      "revId": "ced7d399dfecd999fc18b75e3f6aa460f16a9ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d2c0ea8_3628adf1",
         "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
         "patchSetId": 10
@@ -65,6 +101,24 @@
       "writtenOn": "2020-10-15T21:02:54Z",
       "side": 1,
       "message": "you can move this to top of transaction - for both mask\u003dnil and mask!\u003dnil",
+      "revId": "ced7d399dfecd999fc18b75e3f6aa460f16a9ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f5b5194_c3f7970c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-15T21:42:25Z",
+      "side": 1,
+      "message": "That wouldn\u0027t work as if there is no mask with location.rack path, then the input need not have a valid rack",
+      "parentUuid": "5d2c0ea8_3628adf1",
       "revId": "ced7d399dfecd999fc18b75e3f6aa460f16a9ac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
