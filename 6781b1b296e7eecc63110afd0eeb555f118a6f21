@@ -122,6 +122,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be584ae5_5c95966b",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-15T19:45:22Z",
+      "side": 1,
+      "message": "it should be in validateArgs?",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 2
+      },
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bcc0381_dcea951d",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
         "patchSetId": 3
@@ -133,6 +156,29 @@
       "writtenOn": "2020-10-15T19:36:43Z",
       "side": 1,
       "message": "No need to check. Same for all.",
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "835cd7bd_bb55d594",
+        "filename": "go/src/infra/cmd/shivas/utils/location.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-15T19:45:22Z",
+      "side": 1,
+      "message": "naming issue for all regex here, these are numRegex, not num",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 7
+      },
       "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
