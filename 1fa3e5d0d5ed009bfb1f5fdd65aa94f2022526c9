@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d5ad97e_02c5e9da",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T22:30:42Z",
+      "side": 1,
+      "message": "validation to check if the resource name is valid.\n\nIm not sure if we need to use GetResourcePrefix to get collection name. Its lot of extra code execution for of a simple string \"Assets\".",
+      "revId": "1fa3e5d0d5ed009bfb1f5fdd65aa94f2022526c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
