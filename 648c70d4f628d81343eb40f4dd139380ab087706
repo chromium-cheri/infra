@@ -16,6 +16,29 @@
       "message": "This impacts error messages for all v3 methods that throw NoSuchIssueExceptions:\nv3.Issues/GetIssue\nv3.Issues/ListCOmments\nv3.Issues/ListApprovalValues\nv3.Issues/ModifyIssues\nv3.Issues/ModifyIssueApprovalValues\nv3.Issues/CommentState\nv3.Hotlsits/RerankHotlistItems\n\nDemo: \n\n1. Add a test function like https://paste.googleplex.com/6188993986166784 to an app script project using this library: https://script.google.com/a/google.com/d/1beP4tltyz0eBDVrb2LzF1ef3yJaSM-Pfr0_9_2ORn98iSsTafFDpQy6K/edit\n2. Run test function\n3. Expect to fail\n4. Examine log and expect to see this in error message: \"Issue(s) [\u0027projects/monkeyrail/issues/100\u0027, \u0027projects/monkeyrail/issues/130\u0027] not found\"\n\nExpect same error messages for impacted methods",
       "revId": "648c70d4f628d81343eb40f4dd139380ab087706",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc1d007_12e96ebc",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-15T19:01:15Z",
+      "side": 1,
+      "message": "would prefer to not have this\ntype docs and oneline docstring should be sufficient for simple methods.",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 506,
+        "endChar": 31
+      },
+      "revId": "648c70d4f628d81343eb40f4dd139380ab087706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
