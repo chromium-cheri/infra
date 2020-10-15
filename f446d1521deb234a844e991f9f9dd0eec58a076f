@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "447cc52a_38417171",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T19:37:58Z",
+      "side": 1,
+      "message": "Need to make it AIP compliant.\n\nShouldnt Asset be in registration?",
+      "revId": "f446d1521deb234a844e991f9f9dd0eec58a076f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
