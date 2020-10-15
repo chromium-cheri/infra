@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a607c210_7598d7ba",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/asset.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T19:20:17Z",
+      "side": 1,
+      "message": "Does asset have a state?",
+      "revId": "7ab4297f8855e148855db1c909feebf4dadc7ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9040e2d8_1a9ec013",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T19:20:17Z",
+      "side": 1,
+      "message": "Need to do this inside a transaction.\n\nAlso check if the asset already exists in validateCreateAsset.",
+      "revId": "7ab4297f8855e148855db1c909feebf4dadc7ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b271a8aa_8881fd62",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T19:20:17Z",
+      "side": 1,
+      "message": "Do this inside a transaction.\n\nValidateUpdateAsset - to check if asset already exists.",
+      "revId": "7ab4297f8855e148855db1c909feebf4dadc7ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e928404_b0122505",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T19:20:17Z",
+      "side": 1,
+      "message": "What happens when mask is nil and user passes complete json object?",
+      "revId": "7ab4297f8855e148855db1c909feebf4dadc7ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3bcbaea_7b9fc28b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T19:20:17Z",
+      "side": 1,
+      "message": "with partial update, rack can be empty.",
+      "revId": "7ab4297f8855e148855db1c909feebf4dadc7ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e66ec7d0_59cb919b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T19:20:17Z",
+      "side": 1,
+      "message": "Same here - Function name same as other resources - Egs: validateMachineLSEUpdateMask",
+      "revId": "7ab4297f8855e148855db1c909feebf4dadc7ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfc4a03e_ad471324",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T19:20:17Z",
+      "side": 1,
+      "message": "Try to keep the func names similar across all resources. Egs: processMachineLSEUpdateMask",
+      "revId": "7ab4297f8855e148855db1c909feebf4dadc7ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
