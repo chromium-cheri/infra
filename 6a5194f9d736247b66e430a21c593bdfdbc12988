@@ -39,6 +39,52 @@
       },
       "revId": "6a5194f9d736247b66e430a21c593bdfdbc12988",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "962355ef_9624b9e8",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-10-15T17:14:56Z",
+      "side": 1,
+      "message": "I wonder if this will surprise someone that expects an \"@\" in an email? I believe even the obscured emails include the \"@\"",
+      "range": {
+        "startLine": 224,
+        "startChar": 29,
+        "endLine": 224,
+        "endChar": 66
+      },
+      "revId": "6a5194f9d736247b66e430a21c593bdfdbc12988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63a9e93c_5b693325",
+        "filename": "appengine/monorail/framework/test/framework_bizobj_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-10-15T17:14:56Z",
+      "side": 1,
+      "message": "Do we have a test to cover a deleted user (or service account)?",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 59
+      },
+      "revId": "6a5194f9d736247b66e430a21c593bdfdbc12988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
