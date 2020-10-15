@@ -16,6 +16,57 @@
       "message": "Changed the behavior of UpdateAsset on empty mask to do a blanket update",
       "revId": "ced7d399dfecd999fc18b75e3f6aa460f16a9ac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3104e34f_5f0e429c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T21:02:54Z",
+      "side": 1,
+      "message": "All other func are named as validateXXXUpdateMask. Suggestion to use similar names.",
+      "revId": "ced7d399dfecd999fc18b75e3f6aa460f16a9ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "960acfff_a053afaf",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T21:02:54Z",
+      "side": 1,
+      "message": "Do validation in the beginning before getAsset. It takes less resources to check exists than get.\n\nAs mentioned in the previous review comment. Create a new func validateUpdateAsset and check if the asset does not exist.\n\nlocationPathRe.MatchString(path)\ninfoPathRe.MatchString(path)\nAll the validations need to be done for complete object as well when mask\u003dnil",
+      "revId": "ced7d399dfecd999fc18b75e3f6aa460f16a9ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d2c0ea8_3628adf1",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T21:02:54Z",
+      "side": 1,
+      "message": "you can move this to top of transaction - for both mask\u003dnil and mask!\u003dnil",
+      "revId": "ced7d399dfecd999fc18b75e3f6aa460f16a9ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
