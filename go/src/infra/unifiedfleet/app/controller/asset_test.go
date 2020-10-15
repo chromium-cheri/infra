@@ -277,3 +277,28 @@ func TestListAssets(t *testing.T) {
 		})
 	})
 }
+
+func TestDeleteAsset(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	Convey("Testing DeleteAsset", t, func() {
+		Convey("Delete existing assets", func() {
+			r := mockRack("chromeos6-row2-rack3", "2", ufspb.Zone_ZONE_CHROMEOS6)
+			_, err := RackRegistration(ctx, r)
+			So(err, ShouldBeNil)
+			a := mockAsset("C001001", "eve", "2", "chromeos6-row2-rack3", "1", "chromeos6-row2-rack3-host1", ufspb.AssetType_DUT, ufspb.Zone_ZONE_CHROMEOS6)
+			_, err = AssetRegistration(ctx, a)
+			So(err, ShouldBeNil)
+			err = DeleteAsset(ctx, "C001001")
+			So(err, ShouldBeNil)
+		})
+		Convey("Delete non existing assets", func() {
+			err := DeleteAsset(ctx, "C001004")
+			So(err, ShouldNotBeNil)
+		})
+		Convey("Delete invalid assets", func() {
+			err := DeleteAsset(ctx, "")
+			So(err, ShouldNotBeNil)
+		})
+	})
+}
