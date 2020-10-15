@@ -16,6 +16,24 @@
       "message": "do we need add_asset command? I thought asset will be added by scan which you already have a command for this.",
       "revId": "ef3b5b922d61fbb3f4b39d98e359fa05f87d7533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b4d0d69_018586fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-15T18:35:05Z",
+      "side": 1,
+      "message": "Will include scan as an input type in add asset command instead of a separate scan mode command",
+      "parentUuid": "85a08e6b_a7797a06",
+      "revId": "ef3b5b922d61fbb3f4b39d98e359fa05f87d7533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
