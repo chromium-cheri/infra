@@ -262,6 +262,24 @@
       "parentUuid": "dfc4a03e_ad471324",
       "revId": "7ab4297f8855e148855db1c909feebf4dadc7ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2efe42c1_7b834847",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-15T20:33:21Z",
+      "side": 1,
+      "message": "Assign it back to me when done. Deleting my name form assignee field. Once you assign it to me, i will know that it is ready for review again.",
+      "parentUuid": "87597958_9f6293c1",
+      "revId": "7ab4297f8855e148855db1c909feebf4dadc7ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
