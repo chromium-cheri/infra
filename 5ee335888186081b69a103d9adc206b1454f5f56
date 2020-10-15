@@ -33,6 +33,42 @@
       "message": "FYI, I believe you\u0027re observing ~17ms task enqueue time, not task execution time.\nFrom a cloud task perspective, task execution has a time limit of 10 minutes [source](https://cloud.google.com/tasks/docs/dual-overview#appe)\n\n\"For worker services running in the standard environment:\n\nAutomatic scaling: task processing must finish in 10 minutes.\nManual and basic scaling: requests can run up to 24 hours.\nFor worker services running in the flex environment: all types have a 60 minute timeout.\n\nIf your handler misses the deadline, the queue assumes the task failed and retries it.\"\n\nI\u0027m not sure where the current 60 second timeout is defined. If it\u0027s defined on the Monorail service, then we\u0027ll keep running into that.",
       "revId": "5ee335888186081b69a103d9adc206b1454f5f56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2253d3f8_80dbcea4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-10-15T18:39:27Z",
+      "side": 1,
+      "message": "Are you asking for me to deploy a dev instance? We can only reproduce the errors on a project that has 1 million+ issues.",
+      "parentUuid": "bbc71d31_f9b5f594",
+      "revId": "5ee335888186081b69a103d9adc206b1454f5f56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ec9359e_d55a896d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-10-15T18:39:27Z",
+      "side": 1,
+      "message": "Please read the CL description more carefully. It does say 77s total enqueue time and that task execution takes ~15s per task.\n\nApp Engine Standard Environment in Python 2 has a 60 second timeout for user (non-task queue) HTTP requests. This is why the enqueue time matters, because enqueueing happens while responding to the user request. This is not defined on the Monorail service, but rather an inherent limitation in App Engine Standard Python 2 specifically.\n\nhttps://cloud.google.com/appengine/docs/standard/python/how-instances-are-managed#timeout",
+      "parentUuid": "07d9d6d7_b96fc50d",
+      "revId": "5ee335888186081b69a103d9adc206b1454f5f56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
