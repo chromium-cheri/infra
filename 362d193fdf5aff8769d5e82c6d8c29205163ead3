@@ -16,6 +16,24 @@
       "message": "Impacted methods:\nconverters.IngestIssue\nconverters.IngestIssueDeltas\nconverters.IngestApprovalDeltas\n\nImpacted services:\nv3.Issues/ModifyIssueApprovalValues\nv3.Issues/ModifyIssues\nv3.Issues/MakeIssue\n\nSide note:\nNoticed that ModifyIssues doesn\u0027t autocreate users for neither owners, ccs, nor user fields.\n\nE2E testing:\n* MakeIssue with invalid field resource name should return InputException\n* MakeIssue with non-existent field def should return InputException\n* ModifyIssues a user-type field set to a non-existent user should return InputException\n",
       "revId": "362d193fdf5aff8769d5e82c6d8c29205163ead3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d71ce67e_62a66a4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-10-16T19:46:56Z",
+      "side": 1,
+      "message": "Testing steps:\n1. Migrate monorail-dev api traffic to version `35828-a80eaa9-kweng-monorail-8050-raise-ingest`\n2. Visit https://script.google.com/d/1dHhWOhl-vdGwN0u_3LyxEFAOL9u_lBR59NFZFO9zCjvTzgNPz6MRVjy_/edit?usp\u003dsharing\n3. Run testIngestFieldValueError\n4. Examine execution logs and expect to see appropriate messages",
+      "parentUuid": "eb171629_45753cd4",
+      "revId": "362d193fdf5aff8769d5e82c6d8c29205163ead3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
