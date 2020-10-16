@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc689c2_562f6f3a",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-16T21:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0af356ef_e15987aa",
+      "revId": "3d729ff0502a35ef59d1ef65153873226358ab97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4c96a13_9e585700",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-10-16T20:54:30Z",
       "side": 1,
       "message": "return error instead of panic and panic in client code",
+      "revId": "3d729ff0502a35ef59d1ef65153873226358ab97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16b95de1_16531668",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-16T21:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4c96a13_9e585700",
       "revId": "3d729ff0502a35ef59d1ef65153873226358ab97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e51aec6_dccacc5c",
+        "filename": "go/src/infra/cmd/package_index/kzip_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-16T21:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc52d5c0_f6ff2e59",
+      "revId": "3d729ff0502a35ef59d1ef65153873226358ab97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4955094_9a0cbb48",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b078cd52_ff753f79",
+        "filename": "go/src/infra/cmd/package_index/kzip_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-16T21:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4955094_9a0cbb48",
+      "revId": "3d729ff0502a35ef59d1ef65153873226358ab97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f418b3e_280a7aa6",
@@ -82,6 +154,24 @@
       "writtenOn": "2020-10-16T20:54:30Z",
       "side": 1,
       "message": "if you do defer cancel(), you don\u0027t need this here",
+      "revId": "3d729ff0502a35ef59d1ef65153873226358ab97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a262d71_08f3fcd7",
+        "filename": "go/src/infra/cmd/package_index/kzip_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-16T21:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f418b3e_280a7aa6",
       "revId": "3d729ff0502a35ef59d1ef65153873226358ab97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
