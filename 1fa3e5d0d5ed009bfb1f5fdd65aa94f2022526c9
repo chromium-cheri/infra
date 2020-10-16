@@ -34,6 +34,24 @@
       "parentUuid": "2d5ad97e_02c5e9da",
       "revId": "1fa3e5d0d5ed009bfb1f5fdd65aa94f2022526c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5359cb69_fd563f3a",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-16T03:39:36Z",
+      "side": 1,
+      "message": "Ack for GetResourcePrefix.\n\nCan you add a validation function for input?\n\tif err :\u003d req.Validate(); err !\u003d nil {\n\t\treturn nil, err\n\t}\nSimilar to https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/rpc/validation.go#162",
+      "parentUuid": "30d1cda4_94320987",
+      "revId": "1fa3e5d0d5ed009bfb1f5fdd65aa94f2022526c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
