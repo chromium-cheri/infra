@@ -263,12 +263,49 @@ def _download_source(api, spec, url, checkout_path,
   # Checkout a raw git source given remote git hash.
   if method_name == 'git':
     api.git.checkout(url, source_hash, checkout_path)
+  elif method_name == 'url':
+    api.url.get_file(url, api.path.join(checkout_path, 'raw_source'))
   elif method_name == 'script':
     api.url.get_file(url, api.path.join(checkout_path, 'raw_source'))
   else:  # pragma: no cover
     assert False, 'Unknown source type %r' % (method_name,)
 
 
+def _generate_download_manifest(spec, workdir,
+                                source_hash=None):  # pragma: no cover
+  """Generates download manifest Tuple (URL, Hash [Optional], Path [Optional]).
+
+  Args:
+    * spec (ResolvedSpec) - The package we want to build.
+    * version (str) - The symver of the package we want to build (e.g. '1.2.0').
+    * workdir (Workdir) - The working directory object we're going to build the
+      spec in. This function will create the checkout in `workdir.checkout`.
+    * source_hash - Optional source hash, used for git method.
+  """
+  method_name, source_method_pb = spec.source_method
+  source_pb = spec.create_pb.source
+
+  checkout_dir = workdir.checkout
+  if source_pb.subdir:
+    checkout_dir = checkout_dir.join(*(source_pb.subdir.split('/')))
+
+  if method_name == 'git':
+    manifest = (source_method_pb.repo, source_hash, checkout_dir)
+
+  elif method_name == 'url':
+    manifest = (source_method_pb.download_url, source_hash, checkout_dir)
+
+  elif method_name == 'script':
+    # version is already in env as $_3PP_VERSION
+    script = spec.host_dir.join(source_method_pb.name[0])
+    args = map(str, source_method_pb.name[1:])
+    result = run_script(api, script, *args, stdout=api.raw_io.output())
+    manifest = (result.stdout, source_hash, checkout_dir)
+
+  else:  # pragma: no cover
+    assert False, 'Unknown source type %r' % (method_name,)
+
+  return manifest
 
 def _do_checkout(api, workdir, spec, version, source_hash='',
                  source_cipd_spec=None):
