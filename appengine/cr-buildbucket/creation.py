@@ -36,6 +36,7 @@ import search
 import sequence
 import swarming
 import swarmingcfg
+import tokens
 import tq
 
 # Default value of Build.infra.swarming.priority.
@@ -489,6 +490,9 @@ def add_many_async(build_requests):
         ) for nb, build_id in zip(to_create, build_ids)
     ]
     for nb, build in zip(to_create, builds):
+      # generate and store a build token in the build so that
+      # the token can be used to validate an update build request.
+      build.update_token = tokens.generate_build_token(build.id)
       nb.build = build
 
     yield _update_builders_async(to_create, now)
