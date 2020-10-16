@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f929479_137e306c",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-16T22:32:47Z",
+      "side": 1,
+      "message": "Good idea, done",
+      "parentUuid": "f990935a_d74d5d98",
+      "revId": "042e4e12598e3ece95041087f9bdc146e70a448e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9257291_82a124fc",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abfb901c_00440836",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-16T22:32:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9257291_82a124fc",
+      "range": {
+        "startLine": 129,
+        "startChar": 46,
+        "endLine": 129,
+        "endChar": 52
+      },
+      "revId": "042e4e12598e3ece95041087f9bdc146e70a448e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc31197a_3afcdddd",
@@ -54,6 +96,30 @@
       "writtenOn": "2020-10-16T20:20:03Z",
       "side": 1,
       "message": "Should use ctx here",
+      "range": {
+        "startLine": 173,
+        "startChar": 36,
+        "endLine": 173,
+        "endChar": 50
+      },
+      "revId": "042e4e12598e3ece95041087f9bdc146e70a448e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ca11eca_bfbf3edd",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-16T22:32:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc31197a_3afcdddd",
       "range": {
         "startLine": 173,
         "startChar": 36,
