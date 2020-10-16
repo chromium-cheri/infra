@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c56543d0_d50bfa55",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-10-16T18:18:34Z",
+      "side": 1,
+      "message": "Do we need copyright notice?",
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ea5558f9_0c4b0a4c",
@@ -19,6 +36,29 @@
         "startChar": 0,
         "endLine": 1,
         "endChar": 12
+      },
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c72ab9b7_047f680b",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-10-16T18:18:34Z",
+      "side": 1,
+      "message": "Could we move this to its own method, or refactor the code so that we don\u0027t need to use labels?",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 18
       },
       "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
