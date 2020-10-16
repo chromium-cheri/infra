@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a3c15af_912af89e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-16T18:38:00Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "8b1305c0a98c25a4623e9c2af7798d2fda23eb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "678c999c_8df63d41",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-16T18:38:00Z",
+      "side": 1,
+      "message": "log error here?",
+      "revId": "8b1305c0a98c25a4623e9c2af7798d2fda23eb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
