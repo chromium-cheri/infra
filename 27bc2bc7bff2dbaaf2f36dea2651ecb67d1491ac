@@ -417,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35987097_1c5facdf",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T20:54:30Z",
+      "side": 1,
+      "message": "My bad, I thought it was using filename, and not output key.",
+      "parentUuid": "b3f150bf_ba9fa915",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 15
+      },
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66cd1379_2ce41ff7",
