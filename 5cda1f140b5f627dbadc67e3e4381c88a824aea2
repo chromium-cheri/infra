@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "420aa3f0_4e792414",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-16T03:27:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15685759_c37809e2",
+      "revId": "5cda1f140b5f627dbadc67e3e4381c88a824aea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc911641_bcae20ab",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2107c7e_d5c9c0d6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-16T03:27:57Z",
+      "side": 1,
+      "message": "Yes. Zone is required to create an asset",
+      "parentUuid": "cc911641_bcae20ab",
+      "revId": "5cda1f140b5f627dbadc67e3e4381c88a824aea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37f6ece9_b7861a24",
@@ -48,6 +84,24 @@
       "writtenOn": "2020-10-15T22:26:50Z",
       "side": 1,
       "message": "Why do you need regex matching here?\n\nWe can just check asset.GetLocation() \u003d\u003d nil in case for location fields\ncheck asset.GetInfo() \u003d\u003d nil for other cases\n \nWhy run regex for every path? Regex are costly operations and we dont need to do it for every path. You can use fallthrough in switch and list all the fields.",
+      "revId": "5cda1f140b5f627dbadc67e3e4381c88a824aea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b20d68_154df4cc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-16T03:27:57Z",
+      "side": 1,
+      "message": "Removed regex",
+      "parentUuid": "37f6ece9_b7861a24",
       "revId": "5cda1f140b5f627dbadc67e3e4381c88a824aea2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
