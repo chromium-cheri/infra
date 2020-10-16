@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5a1d732_89e1823b",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "yeah, let\u0027s add it",
+      "parentUuid": "c56543d0_d50bfa55",
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ea5558f9_0c4b0a4c",
@@ -43,6 +61,103 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7693b502_48710769",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "return error, let client handle it (via panic)",
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebf10a03_f9771ac2",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "although we don\u0027t have line limit for go, it could be more readable if this is broken into multiple lines",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 180
+      },
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05a877ab_cf059d75",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "This doesn\u0027t look like a good pattern. Why wouldn\u0027t you call wg.Done() from client? If you are using\n\n  go ip.processExistingKzips(...)\n\nrewrite it to:\n\n  go func() {\n    ip.processExistingKzips(...)\n    wg.Done()\n  }",
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97bccde6_381f0e8c",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "extract this into its own function to avoid loop label.\n\nfunc(ip *indexPack) processExistingKzip(ctx context.Context, kzip kzipEntry) error\n\nerror would be all logging.Warningf",
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3961fa8f_fdbaff40",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "warning",
+      "range": {
+        "startLine": 110,
+        "startChar": 13,
+        "endLine": 110,
+        "endChar": 18
+      },
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c72ab9b7_047f680b",
         "filename": "go/src/infra/cmd/package_index/kzip.go",
         "patchSetId": 4
@@ -59,6 +174,396 @@
         "startChar": 0,
         "endLine": 111,
         "endChar": 18
+      },
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fe5b2ac_ad4ab967",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "warning",
+      "range": {
+        "startLine": 122,
+        "startChar": 11,
+        "endLine": 122,
+        "endChar": 16
+      },
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e5b0d9_8fd7081f",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "Can we use ip.hashMaps instead?",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 15
+      },
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66cd1379_2ce41ff7",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "This is used below so consider making a function\n\n  func indexedCompilationToKzipEntry(indexedCompilationProto) (kzipEntry, error)\n\nmake sure to check for error",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 0
+      },
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a0df37_bc81a49b",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "debug",
+      "range": {
+        "startLine": 168,
+        "startChar": 11,
+        "endLine": 168,
+        "endChar": 16
+      },
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8888a2b_8131b6d0",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "Drop the name, since there is nothing java specific",
+      "range": {
+        "startLine": 168,
+        "startChar": 37,
+        "endLine": 168,
+        "endChar": 41
+      },
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2995f6e3_351fa14f",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "drop the name",
+      "range": {
+        "startLine": 190,
+        "startChar": 38,
+        "endLine": 190,
+        "endChar": 42
+      },
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15dc24ca_fda50689",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "feels more like debug",
+      "range": {
+        "startLine": 190,
+        "startChar": 12,
+        "endLine": 190,
+        "endChar": 17
+      },
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f026363_f5e0f080",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 201,
+        "startChar": 141,
+        "endLine": 201,
+        "endChar": 161
+      },
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "696b424d_857a41ac",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "debug",
+      "range": {
+        "startLine": 205,
+        "startChar": 11,
+        "endLine": 205,
+        "endChar": 16
+      },
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "138f7639_c094e1ed",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "duplicated code as in previous function",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 54
+      },
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df53911_1219e657",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 229,
+        "startChar": 126,
+        "endLine": 229,
+        "endChar": 146
+      },
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3af03b51_d1dc2918",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "We should print at least warning in this case",
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9734d50c_b5db209b",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "since we are running this concurrently, construct message in string and than use logging.Warningf once",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 5
+      },
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac69d98e_32908fad",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "I guess we can drop this and set logging level based on this flag.",
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03d9c954_c6c9b0f6",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "debug",
+      "range": {
+        "startLine": 260,
+        "startChar": 12,
+        "endLine": 260,
+        "endChar": 17
+      },
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33e65a6a_853ae5c3",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "maybe return error and let caller panic. Also, wg shouldn\u0027t be passed",
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45bdf99d_ce5064ac",
+        "filename": "go/src/infra/cmd/package_index/kzip_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "set deadline (e.g. 1 second)",
+      "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c39530a_480de595",
+        "filename": "go/src/infra/cmd/package_index/kzip_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-16T18:53:01Z",
+      "side": 1,
+      "message": "fyi - you can use kzipWg without explicitly passing it here.",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 13
       },
       "revId": "27bc2bc7bff2dbaaf2f36dea2651ecb67d1491ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
