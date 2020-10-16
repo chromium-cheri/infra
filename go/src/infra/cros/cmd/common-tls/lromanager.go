@@ -21,6 +21,7 @@ import (
 type operation struct {
 	op           *longrunning.Operation
 	creationTime time.Time
+	listeners    map[chan<- *longrunning.Operation]struct{}
 }
 
 type lroManager struct {
@@ -73,6 +74,7 @@ func (m *lroManager) new() *longrunning.Operation {
 				Name: name,
 			},
 			creationTime: time.Now(),
+			listeners:    make(map[chan<- *longrunning.Operation]struct{}),
 		}
 		return proto.Clone(m.operations[name].op).(*longrunning.Operation)
 	}
@@ -107,6 +109,32 @@ func (m *lroManager) update(newOp *longrunning.Operation) error {
 		return fmt.Errorf("lroManager update: unknown name %s", name)
 	}
 	m.operations[name].op = proto.Clone(newOp).(*longrunning.Operation)
+
+	// Send to listeners and close channel once operation is done.
+	if newOp.Done {
+		for listener := range m.operations[name].listeners {
+			listener <- proto.Clone(newOp).(*longrunning.Operation)
+			delete(m.operations[name].listeners, listener)
+		}
+	}
+
+	return nil
+}
+
+func (m *lroManager) listenForDone(name string, listener chan<- *longrunning.Operation) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+
+	if _, ok := m.operations[name]; !ok {
+		return fmt.Errorf("lroManager add listener: unkown name %s", name)
+	}
+
+	if m.operations[name].op.Done {
+		listener <- proto.Clone(m.operations[name].op).(*longrunning.Operation)
+		return nil
+	}
+
+	m.operations[name].listeners[listener] = struct{}{}
 	return nil
 }
 
@@ -135,4 +163,27 @@ func (m *lroManager) DeleteOperation(ctx context.Context, in *longrunning.Delete
 
 func (m *lroManager) CancelOperation(ctx context.Context, in *longrunning.CancelOperationRequest) (*empty.Empty, error) {
 	return &empty.Empty{}, status.Error(codes.Unimplemented, "CancelOperation is not implemented")
+}
+
+func (m *lroManager) WaitOperation(ctx context.Context, in *longrunning.WaitOperationRequest) (*longrunning.Operation, error) {
+	name := in.Name
+
+	if in.Timeout != nil && in.Timeout.Seconds > 0 {
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithTimeout(context.TODO(), in.Timeout.AsDuration())
+		defer cancel()
+	}
+
+	listener := make(chan *longrunning.Operation)
+	if err := m.listenForDone(name, listener); err != nil {
+		return nil, status.Error(codes.InvalidArgument, fmt.Sprintf("WaitOperation: failed to listen on Operation name %s, %s", name, err))
+	}
+
+	// Wait until operation is done or timeout.
+	select {
+	case op := <-listener:
+		return op, nil
+	case <-ctx.Done():
+		return nil, status.Error(codes.DeadlineExceeded, "WaitOperation: wait duration timed out")
+	}
 }
