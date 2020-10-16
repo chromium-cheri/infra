@@ -3,6 +3,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "995f59f6_cc4b63d8",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-16T20:21:50Z",
+      "side": 1,
+      "message": "This seems to be a very bold assertion. I don\u0027t know if all package distributions follow this way (though I\u0027ve checked a few current 3pp package and it looks like so). I think, at the very least, if you want to enforce that, you should document this behavior in the spec.proto so that user won\u0027t get unexpected surprise.",
+      "revId": "46d2a6b98a9dc26e3e9fabe53227ecc53f591f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9647286_3b7b4d4d",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-16T20:21:50Z",
+      "side": 1,
+      "message": "Del",
+      "revId": "46d2a6b98a9dc26e3e9fabe53227ecc53f591f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c80efe9_9299b805",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-16T20:21:50Z",
+      "side": 1,
+      "message": "WDYT of modeling manifest as a class instead of passing 3-element tuple around? \n\nRationale:\n  * It\u0027s possible that the tuple grows in the future as we may need more attributes.\n  * a method will not be forced to return an attribute that only matters in other method (e.g. source_hash isn\u0027t necessary for fetch or url source).\n\nAlso, I think you can have a `protocol` attribute in the manifest (example values are \u0027git\u0027, \u0027https\u0027) so that _download_source can be ignorant of the source_method and only look at the manifest protocol and act based on that.",
+      "range": {
+        "startLine": 276,
+        "startChar": 15,
+        "endLine": 276,
+        "endChar": 78
+      },
+      "revId": "46d2a6b98a9dc26e3e9fabe53227ecc53f591f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c89651bf_a8ca072e",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 1
@@ -19,6 +76,76 @@
         "startChar": 15,
         "endLine": 282,
         "endChar": 76
+      },
+      "revId": "46d2a6b98a9dc26e3e9fabe53227ecc53f591f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8d010da_0988b7b3",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-16T20:21:50Z",
+      "side": 1,
+      "message": "+1, and also I don\u0027t think this function create the checkout directory.",
+      "parentUuid": "c89651bf_a8ca072e",
+      "range": {
+        "startLine": 282,
+        "startChar": 15,
+        "endLine": 282,
+        "endChar": 76
+      },
+      "revId": "46d2a6b98a9dc26e3e9fabe53227ecc53f591f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d55b154_6efb43a1",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-16T20:21:50Z",
+      "side": 1,
+      "message": "nit: you can simply do `return source_method_pb.repo, source_hash, checkout_dir` instead of assigning it to a variable. same comment applied to L296, L303",
+      "range": {
+        "startLine": 293,
+        "startChar": 3,
+        "endLine": 293,
+        "endChar": 65
+      },
+      "revId": "46d2a6b98a9dc26e3e9fabe53227ecc53f591f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f69601_bfb33112",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-16T20:21:50Z",
+      "side": 1,
+      "message": "nit: strip",
+      "range": {
+        "startLine": 303,
+        "startChar": 16,
+        "endLine": 303,
+        "endChar": 29
       },
       "revId": "46d2a6b98a9dc26e3e9fabe53227ecc53f591f96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
