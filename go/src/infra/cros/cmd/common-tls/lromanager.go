@@ -21,6 +21,7 @@ import (
 type operation struct {
 	op           *longrunning.Operation
 	creationTime time.Time
+	done	     chan struct{}
 }
 
 type lroManager struct {
@@ -73,6 +74,7 @@ func (m *lroManager) new() *longrunning.Operation {
 				Name: name,
 			},
 			creationTime: time.Now(),
+			done: make(chan struct{}),
 		}
 		return proto.Clone(m.operations[name].op).(*longrunning.Operation)
 	}
@@ -82,7 +84,7 @@ func (m *lroManager) delete(name string) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	if _, ok := m.operations[name]; !ok {
-		return fmt.Errorf("lroManager delete: unkown name %s", name)
+		return fmt.Errorf("lroManager delete: unknown name %s", name)
 	}
 	delete(m.operations, name)
 	return nil
@@ -107,6 +109,12 @@ func (m *lroManager) update(newOp *longrunning.Operation) error {
 		return fmt.Errorf("lroManager update: unknown name %s", name)
 	}
 	m.operations[name].op = proto.Clone(newOp).(*longrunning.Operation)
+
+	// Close channel once operation is done.
+	if newOp.Done {
+		close(m.operations[name].done)
+	}
+
 	return nil
 }
 
@@ -135,4 +143,33 @@ func (m *lroManager) DeleteOperation(ctx context.Context, in *longrunning.Delete
 
 func (m *lroManager) CancelOperation(ctx context.Context, in *longrunning.CancelOperationRequest) (*empty.Empty, error) {
 	return &empty.Empty{}, status.Error(codes.Unimplemented, "CancelOperation is not implemented")
+}
+
+func (m *lroManager) WaitOperation(ctx context.Context, in *longrunning.WaitOperationRequest) (*longrunning.Operation, error) {
+	name := in.Name
+
+	// Check if the name exists.
+	m.mu.Lock()
+	v, ok := m.operations[name]
+	if !ok {
+		m.mu.Unlock()
+		return nil, status.Error(codes.InvalidArgument, fmt.Sprintf("WaitOperation: Operation name %s does not exist", name))
+	}
+	m.mu.Unlock()
+
+	if in.Timeout != nil && in.Timeout.Seconds > 0 {
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithTimeout(ctx, in.Timeout.AsDuration())
+		defer cancel()
+	}
+
+	// Wait until the operation is done or timeout.
+	select {
+	case <-v.done:
+		m.mu.Lock()
+		defer m.mu.Unlock()
+		return v.op, nil
+	case <-ctx.Done():
+		return nil, status.Error(codes.DeadlineExceeded, "WaitOperation: wait duration timed out")
+	}
 }
