@@ -52,6 +52,24 @@
       "parentUuid": "30d1cda4_94320987",
       "revId": "1fa3e5d0d5ed009bfb1f5fdd65aa94f2022526c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e412d8_6f1fabc2",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-16T18:21:13Z",
+      "side": 1,
+      "message": "Added validation and unit tests",
+      "parentUuid": "5359cb69_fd563f3a",
+      "revId": "1fa3e5d0d5ed009bfb1f5fdd65aa94f2022526c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
