@@ -16,6 +16,91 @@
       "message": "Made the changes to run validation first",
       "revId": "0bd19bbd9a5baa2441c61cf34c0fc3191e29195c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "043e732d_1a0dc6c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-16T03:53:07Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "0bd19bbd9a5baa2441c61cf34c0fc3191e29195c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b94bee4_3bc91e83",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-16T03:53:07Z",
+      "side": 1,
+      "message": "You can skip this as you do a getAsset later.",
+      "revId": "0bd19bbd9a5baa2441c61cf34c0fc3191e29195c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbb8d1ae_aec77e56",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-16T03:53:07Z",
+      "side": 1,
+      "message": "\"asset_tag\" instead of name in error message.\n\nUser cant update asset_tag?",
+      "revId": "0bd19bbd9a5baa2441c61cf34c0fc3191e29195c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62f1e1d3_d3357b64",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-16T03:53:07Z",
+      "side": 1,
+      "message": "default:\n\t\t\t\treturn status.Errorf(codes.InvalidArgument, \"validateAssetUpdateMask - unsupported update mask path %q\", path)",
+      "revId": "0bd19bbd9a5baa2441c61cf34c0fc3191e29195c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a8c3f73_9f07547c",
+        "filename": "go/src/infra/unifiedfleet/app/util/input.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-16T03:53:07Z",
+      "side": 1,
+      "message": "Does this return \"asset\" or \"assets\" ?",
+      "revId": "0bd19bbd9a5baa2441c61cf34c0fc3191e29195c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
