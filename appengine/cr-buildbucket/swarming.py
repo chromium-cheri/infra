@@ -548,8 +548,9 @@ def _create_swarming_task(build):
   task_def['request_uuid'] = str(uuid.UUID(int=build_id))
 
   # Insert secret bytes.
+  build_token = (build.update_token or tokens.generate_build_token(build_id))
   secrets = launcher_pb2.BuildSecrets(
-      build_token=tokens.generate_build_token(build_id),
+      build_token=build_token,
       resultdb_invocation_update_token=build.resultdb_update_token,
   )
   secret_bytes_b64 = base64.b64encode(secrets.SerializeToString())
@@ -637,6 +638,9 @@ def _create_swarming_task(build):
         return False
 
       sw.task_id = new_task_id
+
+    if bundle.build.update_token == None:
+      bundle.build.update_token = build_token
 
     bundle.put()
     return True
