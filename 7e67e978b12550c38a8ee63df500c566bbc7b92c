@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fd4b9ab_63e5ded6",
+        "filename": "appengine/cr-buildbucket/test/swarming_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-10-17T00:43:48Z",
+      "side": 1,
+      "message": "The mock doesn\u0027t have assert_not_called() 😞\nIt uses the following mock, installed under ENV, and it doesn\u0027t add assert_not_called() to the mock.\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/pdfium/third_party/pymock/mock.py;l\u003d316-331",
+      "range": {
+        "startLine": 737,
+        "startChar": 47,
+        "endLine": 737,
+        "endChar": 57
+      },
+      "revId": "7e67e978b12550c38a8ee63df500c566bbc7b92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
