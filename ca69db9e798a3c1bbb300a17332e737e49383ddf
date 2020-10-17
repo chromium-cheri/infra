@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1af1f2d_2e3634bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-10-17T01:05:03Z",
+      "side": 1,
+      "message": "ModifyIssueApprovalValuesRequest containing additional non-approval-parent fields should now throw error.\n\nE2E testing example: https://paste.googleplex.com/5312222382260224\n\nThis successfully sets Chrome-Privacy\u0027s ExampleIntField to 4 for issue: https://monorail-dev.appspot.com/p/chromium/issues/detail?id\u003d908944.\nThen we try again but also include field \"zs\" to value 0. Expect this to fail with error message: \"Invalid arguments: Field projects/chromium/fieldDefs/279 does not belong to approval projects/chromium/approvalDefs/120 \"",
+      "revId": "ca69db9e798a3c1bbb300a17332e737e49383ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
