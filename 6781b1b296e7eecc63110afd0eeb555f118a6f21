@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d9bb5e7_ac417b61",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-18T22:15:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a73bae28_7b92b2d5",
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03cb1920_12a3b475",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-10-15T19:36:43Z",
       "side": 1,
       "message": "Follow this pattern: \n// ZoneFilterHelpText help text for zone filters for list command\t\nZoneFilterHelpText string \u003d fmt.Sprintf(\"\\nValid zone filters: [%s]\\n\", strings.Join(ufsUtil.ValidZoneStr(), \", \"))",
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d2bf54_54764d37",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-18T22:15:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03cb1920_12a3b475",
       "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9c47e5a_d453dcbd",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-18T22:15:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e3557eb_f3be1330",
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0af5d961_9d121b00",
@@ -65,6 +119,24 @@
       "writtenOn": "2020-10-15T19:36:43Z",
       "side": 1,
       "message": "newSpecsFile string\n\nWe can read the file name and determine if its a csv of json.\n\n-f is good enough. Remove json and csv.",
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ac4fc91_fc9117e8",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-18T22:15:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0af5d961_9d121b00",
       "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4106fc97_a2f772b3",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-18T22:15:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6faa1a5e_27d29a85",
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ba25de1_2670ba5b",
@@ -103,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89353402_e1fd57c5",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-18T22:15:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ba25de1_2670ba5b",
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bb7708b_2889c284",
@@ -116,6 +224,24 @@
       "writtenOn": "2020-10-15T19:36:43Z",
       "side": 1,
       "message": "You can split this into separate error messages. Refer add_machine.go",
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2026d58c_eb19d769",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-18T22:15:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bb7708b_2889c284",
       "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +269,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d12a52fe_7fdae141",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-18T22:15:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be584ae5_5c95966b",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 2
+      },
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bcc0381_dcea951d",
@@ -156,6 +306,24 @@
       "writtenOn": "2020-10-15T19:36:43Z",
       "side": 1,
       "message": "No need to check. Same for all.",
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3992e40a_06c776c5",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-18T22:15:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bcc0381_dcea951d",
       "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -183,6 +351,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c27c1e_8fdf9f83",
+        "filename": "go/src/infra/cmd/shivas/utils/location.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-18T22:15:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "835cd7bd_bb55d594",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 7
+      },
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02668741_b5e30736",
@@ -196,6 +388,24 @@
       "writtenOn": "2020-10-15T19:36:43Z",
       "side": 1,
       "message": "You can do similar to ValidZoneStr.",
+      "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd00d20f_c994e1be",
+        "filename": "go/src/infra/unifiedfleet/app/util/input.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-18T22:15:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02668741_b5e30736",
       "revId": "6781b1b296e7eecc63110afd0eeb555f118a6f21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
