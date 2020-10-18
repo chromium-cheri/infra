@@ -426,8 +426,6 @@ message UrlSource {
   string download_url = 1;
   // (required) The version of the package source fetched from `download_url`.
   // Please make sure those two are in sync.
-  // TODO(akashmukherjee): Implement a presubmit check to make sure of the sync.
-  //
   // For example:
   // source {
   //   url {
