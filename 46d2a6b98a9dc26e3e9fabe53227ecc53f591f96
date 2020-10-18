@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09f8189e_1a8bc01c",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-18T17:00:38Z",
+      "side": 1,
+      "message": "This is a way Brian suggested on the previous CL of having an API enforcement to keep `download_url` and `version` fields for UrlSource (new source type) in sync.\n\nHowever, you brought up a very good point. As far as I researched it was a safe assumption that the version symver will be present in download_url, however, I am not sure if some weird software out there releases there latest version under: https://my-package/pkg-latest.\n\nThat being said, this code also has a bug, where v1.2.3 will also match v1.2.34, may be I can add a regex field in the proto to solve this? WDYT?",
+      "parentUuid": "995f59f6_cc4b63d8",
+      "revId": "46d2a6b98a9dc26e3e9fabe53227ecc53f591f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9647286_3b7b4d4d",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2020-10-16T20:21:50Z",
       "side": 1,
       "message": "Del",
+      "revId": "46d2a6b98a9dc26e3e9fabe53227ecc53f591f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "499ddc58_8ae12eee",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-18T17:00:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9647286_3b7b4d4d",
       "revId": "46d2a6b98a9dc26e3e9fabe53227ecc53f591f96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,30 @@
       "writtenOn": "2020-10-16T20:21:50Z",
       "side": 1,
       "message": "WDYT of modeling manifest as a class instead of passing 3-element tuple around? \n\nRationale:\n  * It\u0027s possible that the tuple grows in the future as we may need more attributes.\n  * a method will not be forced to return an attribute that only matters in other method (e.g. source_hash isn\u0027t necessary for fetch or url source).\n\nAlso, I think you can have a `protocol` attribute in the manifest (example values are \u0027git\u0027, \u0027https\u0027) so that _download_source can be ignorant of the source_method and only look at the manifest protocol and act based on that.",
+      "range": {
+        "startLine": 276,
+        "startChar": 15,
+        "endLine": 276,
+        "endChar": 78
+      },
+      "revId": "46d2a6b98a9dc26e3e9fabe53227ecc53f591f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d13412b_1b9da7e6",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-18T17:00:38Z",
+      "side": 1,
+      "message": "Did you mean a simple class object? Let me know what you think about the new PS",
+      "parentUuid": "9c80efe9_9299b805",
       "range": {
         "startLine": 276,
         "startChar": 15,
@@ -105,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "411a725d_4f035c0d",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-18T17:00:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8d010da_0988b7b3",
+      "range": {
+        "startLine": 282,
+        "startChar": 15,
+        "endLine": 282,
+        "endChar": 76
+      },
+      "revId": "46d2a6b98a9dc26e3e9fabe53227ecc53f591f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d55b154_6efb43a1",
@@ -128,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbba24f4_6cd6d469",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-18T17:00:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d55b154_6efb43a1",
+      "range": {
+        "startLine": 293,
+        "startChar": 3,
+        "endLine": 293,
+        "endChar": 65
+      },
+      "revId": "46d2a6b98a9dc26e3e9fabe53227ecc53f591f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32f69601_bfb33112",
@@ -141,6 +249,30 @@
       "writtenOn": "2020-10-16T20:21:50Z",
       "side": 1,
       "message": "nit: strip",
+      "range": {
+        "startLine": 303,
+        "startChar": 16,
+        "endLine": 303,
+        "endChar": 29
+      },
+      "revId": "46d2a6b98a9dc26e3e9fabe53227ecc53f591f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9ac6873_a670ea75",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-18T17:00:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32f69601_bfb33112",
       "range": {
         "startLine": 303,
         "startChar": 16,
