@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12bb322f_eb8f59f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-10-18T15:56:42Z",
+      "side": 1,
+      "message": "lgtm % suggestions + another look from Vadim would be useful.",
+      "revId": "f24ea02cebd49080868bdf19cde196db256fe836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ee7d6c_d401d1ab",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-10-18T15:56:42Z",
+      "side": 1,
+      "message": "Shouldn\u0027t here be a TODO to use only build.update_token ~2 days after this CL goes to prod (by which point all non-expired builds will have a .update_token in datastore)",
+      "revId": "f24ea02cebd49080868bdf19cde196db256fe836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fc2e936_77b59b7c",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-10-18T15:56:42Z",
+      "side": 1,
+      "message": "same TODO here. Also, you can add a warning here.\nThen, lack of such warning in logs would corroborate that all new builds now have associated update_token stored in DS at creation time.",
+      "range": {
+        "startLine": 642,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 45
+      },
+      "revId": "f24ea02cebd49080868bdf19cde196db256fe836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
