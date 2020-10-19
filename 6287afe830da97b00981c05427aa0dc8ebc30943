@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c93f0590_343cefe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-10-19T18:18:04Z",
+      "side": 1,
+      "message": "Hi Michael\n\nThis CL adds the --send-mail command line argument to `git cl upload` arguments in the skew test creator recipe.\n\nPTAL\nRegards\nRakib Hasan",
+      "revId": "6287afe830da97b00981c05427aa0dc8ebc30943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
