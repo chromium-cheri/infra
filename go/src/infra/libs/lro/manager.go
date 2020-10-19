@@ -1,7 +1,9 @@
 // Copyright 2020 The Chromium OS Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-package main
+
+// Package lro implements a manager for longrunning.Operation
+package lro
 
 import (
 	"context"
@@ -17,26 +19,27 @@ import (
 	"google.golang.org/grpc/status"
 )
 
-// operation is used by lroManager to hold extra metadata.
-type operation struct {
+// Operation is used by Manager to hold extra metadata.
+type Operation struct {
 	op           *longrunning.Operation
 	creationTime time.Time
 }
 
-type lroManager struct {
+// Manager atomically manages the Operations.
+type Manager struct {
 	mu sync.Mutex
 	// Provide stubs for unimplemented methods
 	longrunning.UnimplementedOperationsServer
 	// Mapping of Operation name to Operation.
-	operations map[string]*operation
+	operations map[string]*Operation
 	// expiryStopper signals the expiration goroutine to terminate.
 	expiryStopper chan struct{}
 }
 
-// newLROManager returns a new lroManager which must be closed after use.
-func newLROManager() *lroManager {
-	m := &lroManager{
-		operations:    make(map[string]*operation),
+// NewManager returns a new Manager which must be closed after use.
+func NewManager() *Manager {
+	m := &Manager{
+		operations:    make(map[string]*Operation),
 		expiryStopper: make(chan struct{}),
 	}
 	go func() {
@@ -52,11 +55,13 @@ func newLROManager() *lroManager {
 	return m
 }
 
-func (m *lroManager) Close() {
+// Close will close the Manager.
+func (m *Manager) Close() {
 	close(m.expiryStopper)
 }
 
-func (m *lroManager) new() *longrunning.Operation {
+// NewOperation returns a copy of a new longrunning.Operation managed by Manager.
+func (m *Manager) NewOperation() *longrunning.Operation {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	// Loop few times until a unique UUID is created.
@@ -68,7 +73,7 @@ func (m *lroManager) new() *longrunning.Operation {
 		if _, ok := m.operations[name]; ok {
 			continue
 		}
-		m.operations[name] = &operation{
+		m.operations[name] = &Operation{
 			op: &longrunning.Operation{
 				Name: name,
 			},
@@ -78,17 +83,17 @@ func (m *lroManager) new() *longrunning.Operation {
 	}
 }
 
-func (m *lroManager) delete(name string) error {
+func (m *Manager) delete(name string) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	if _, ok := m.operations[name]; !ok {
-		return fmt.Errorf("lroManager delete: unkown name %s", name)
+		return fmt.Errorf("Manager delete: unkown name %s", name)
 	}
 	delete(m.operations, name)
 	return nil
 }
 
-func (m *lroManager) deleteExpiredOperations() {
+func (m *Manager) deleteExpiredOperations() {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	cutoff := time.Now().Add(-24 * time.Hour)
@@ -99,22 +104,23 @@ func (m *lroManager) deleteExpiredOperations() {
 	}
 }
 
-func (m *lroManager) update(newOp *longrunning.Operation) error {
+// Update updates the given longrunning.Operation if managed.
+func (m *Manager) Update(op *longrunning.Operation) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	name := newOp.Name
+	name := op.Name
 	if _, ok := m.operations[name]; !ok {
-		return fmt.Errorf("lroManager update: unknown name %s", name)
+		return fmt.Errorf("lro Manager Update: unknown name %s", name)
 	}
-	m.operations[name].op = proto.Clone(newOp).(*longrunning.Operation)
+	if m.operations[name].op.Done {
+		return fmt.Errorf("lro Manager Update: name %s already done", name)
+	}
+	m.operations[name].op = proto.Clone(op).(*longrunning.Operation)
 	return nil
 }
 
-func (m *lroManager) ListOperations(ctx context.Context, in *longrunning.ListOperationsRequest) (*longrunning.ListOperationsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "Listoperations is not implemented")
-}
-
-func (m *lroManager) GetOperation(ctx context.Context, in *longrunning.GetOperationRequest) (*longrunning.Operation, error) {
+// GetOperation returns the longrunning.Operation if managed.
+func (m *Manager) GetOperation(ctx context.Context, in *longrunning.GetOperationRequest) (*longrunning.Operation, error) {
 	name := in.Name
 	m.mu.Lock()
 	defer m.mu.Unlock()
@@ -125,14 +131,11 @@ func (m *lroManager) GetOperation(ctx context.Context, in *longrunning.GetOperat
 	return v.op, nil
 }
 
-func (m *lroManager) DeleteOperation(ctx context.Context, in *longrunning.DeleteOperationRequest) (*empty.Empty, error) {
+// DeleteOperation deletes the longrunning.Operation if managed.
+func (m *Manager) DeleteOperation(ctx context.Context, in *longrunning.DeleteOperationRequest) (*empty.Empty, error) {
 	name := in.Name
 	if err := m.delete(name); err != nil {
 		return nil, status.Error(codes.InvalidArgument, fmt.Sprintf("DeleteOperation: failed to delete Operation name %s, %s", name, err))
 	}
 	return &empty.Empty{}, nil
-}
-
-func (m *lroManager) CancelOperation(ctx context.Context, in *longrunning.CancelOperationRequest) (*empty.Empty, error) {
-	return &empty.Empty{}, status.Error(codes.Unimplemented, "CancelOperation is not implemented")
 }
