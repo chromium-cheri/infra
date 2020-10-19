@@ -33,6 +33,10 @@ class Commit:
                                                      proto.repository)
         return cls(repo, proto.git_hash)
 
+    def to_proto(self) -> change_pb2.Commit:
+        return change_pb2.Commit(repository=self.repository.name,
+                                 git_hash=self.git_hash)
+
     def __str__(self):
         """Returns an informal short string representation of this Commit."""
         return self.repository.name + '@' + self.git_hash[:7]
@@ -75,6 +79,18 @@ class Commit:
         url = repo_url + '/+/' + commit_info['commit']
         d['url'] = url
         return d
+
+    @classmethod
+    def MakeValidated(cls, datastore_client,
+                      repository: repository_module.Repository, git_hash: str
+                      ) -> 'Commit':
+        # TODO: use a commit cache?
+        try:
+            # Use gitiles to resolve aliases like HEAD to a real hash.
+            result = gitiles_service.CommitInfo(repository.url, git_hash)
+            return cls(repository=repository.name, git_hash=result['commit'])
+        except gitiles_service.NotFoundError as e:
+            raise KeyError(str(e))
 
 
 def _parse_commit_position(commit_message):
