@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da40829a_2f1accfc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-19T18:46:27Z",
+      "side": 1,
+      "message": "GPRC validation can do this.",
+      "revId": "3ac1e22014635ae42e1bb734240e50dd763988fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7033e9a8_e66e4548",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-19T18:46:27Z",
+      "side": 1,
+      "message": "Should not be able to delete if a MAchineLSE is referencing this asset.",
+      "revId": "3ac1e22014635ae42e1bb734240e50dd763988fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
