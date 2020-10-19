@@ -51,6 +51,24 @@
       "parentUuid": "678c999c_8df63d41",
       "revId": "8b1305c0a98c25a4623e9c2af7798d2fda23eb22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30558313_0e6b14b3",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-19T19:40:20Z",
+      "side": 1,
+      "message": "We will return the object and err?",
+      "parentUuid": "8b54927a_8b9fe443",
+      "revId": "8b1305c0a98c25a4623e9c2af7798d2fda23eb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
