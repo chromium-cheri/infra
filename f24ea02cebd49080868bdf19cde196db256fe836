@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9abbc299_fa407ca2",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-10-19T21:01:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2ee7d6c_d401d1ab",
+      "revId": "f24ea02cebd49080868bdf19cde196db256fe836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a53a2d29_e5de978e",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86941d41_e0e136e8",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-10-19T21:01:20Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "a53a2d29_e5de978e",
+      "range": {
+        "startLine": 551,
+        "startChar": 16,
+        "endLine": 551,
+        "endChar": 17
+      },
+      "revId": "f24ea02cebd49080868bdf19cde196db256fe836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fc2e936_77b59b7c",
@@ -71,6 +113,30 @@
       "writtenOn": "2020-10-18T15:56:42Z",
       "side": 1,
       "message": "same TODO here. Also, you can add a warning here.\nThen, lack of such warning in logs would corroborate that all new builds now have associated update_token stored in DS at creation time.",
+      "range": {
+        "startLine": 642,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 45
+      },
+      "revId": "f24ea02cebd49080868bdf19cde196db256fe836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "357348f3_e51b7dc5",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-10-19T21:01:20Z",
+      "side": 1,
+      "message": "added a warning. I think one TODO() at L551 is enough, because this function is not visible out of _create_swarming_task().",
+      "parentUuid": "7fc2e936_77b59b7c",
       "range": {
         "startLine": 642,
         "startChar": 0,
