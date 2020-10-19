@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a53a2d29_e5de978e",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-10-19T20:55:51Z",
+      "side": 1,
+      "message": "nit: () are unnecessary",
+      "range": {
+        "startLine": 551,
+        "startChar": 16,
+        "endLine": 551,
+        "endChar": 17
+      },
+      "revId": "f24ea02cebd49080868bdf19cde196db256fe836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fc2e936_77b59b7c",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 6
