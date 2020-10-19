@@ -34,6 +34,24 @@
       "parentUuid": "80f1f01e_6a05ef02",
       "revId": "b1221cd0e5ec870e2afff90eaccf4d7226134629",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a1b9ef_d886292a",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-19T18:16:27Z",
+      "side": 1,
+      "message": "somehow the importCrosInventory is also using ctx with os-namespace to query Inv2. So I just leave the question here with a comment...",
+      "parentUuid": "dfeadab5_d90a6cba",
+      "revId": "b1221cd0e5ec870e2afff90eaccf4d7226134629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
