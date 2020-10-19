@@ -106,6 +106,41 @@ func ListAssets(ctx context.Context, pageSize int32, pageToken, filter string, k
 	return registration.ListAssets(ctx, pageSize, pageToken, filterMap, keysOnly)
 }
 
+// DeleteAsset deletes an asset from UFS
+func DeleteAsset(ctx context.Context, name string) error {
+	hc := &HistoryClient{}
+	f := func(ctx context.Context) error {
+		asset, err := registration.GetAsset(ctx, name)
+		if err != nil {
+			return errors.Annotate(err, "DeleteAsset - cannot find asset %s", name).Err()
+		}
+		switch asset.GetType() {
+		case ufspb.AssetType_DUT:
+			dut, err := registration.GetMachine(ctx, name)
+			if dut != nil {
+				return errors.Annotate(err, "DeleteAsset - failed to delete %s. Asset registered as DUT", name).Err()
+			}
+		case ufspb.AssetType_LABSTATION:
+			labstation, err := registration.GetMachine(ctx, name)
+			if labstation != nil {
+				return errors.Annotate(err, "DeleteAsset - failed to delete %s. Asset registered as Labstation", name).Err()
+			}
+			// TODO(anushruth): Add check for servo once implemented.
+		}
+		err = registration.DeleteAsset(ctx, name)
+		if err != nil {
+			errors.Annotate(err, "DeleteAsset - failed to delete %s", name).Err()
+		}
+		hc.LogAssetChanges(asset, nil)
+		err = hc.SaveChangeEvents(ctx)
+		if err != nil {
+			return errors.Annotate(err, "DeleteAsset- unable to record delete history").Err()
+		}
+		return nil
+	}
+	return datastore.RunInTransaction(ctx, f, nil)
+}
+
 // getAssetIndexedFieldName returns the same string as the mapping is 1:1
 func getAssetIndexedFieldName(name string) (string, error) {
 	return name, nil
