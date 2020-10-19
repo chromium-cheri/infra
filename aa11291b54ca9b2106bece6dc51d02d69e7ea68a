@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "943d20a5_ee721eb6",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-19T17:09:20Z",
+      "side": 1,
+      "message": "I think they want to stop referring the word lab going forward. That was the reason we moved to zone. Please check with stagenut once.",
+      "revId": "aa11291b54ca9b2106bece6dc51d02d69e7ea68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f81bded_a29d4306",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-19T17:09:20Z",
+      "side": 1,
+      "message": "\"Valid types: \" is repetitive here. Its in the help text as well.",
+      "revId": "aa11291b54ca9b2106bece6dc51d02d69e7ea68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a89ccc9_655105b1",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-19T17:09:20Z",
+      "side": 1,
+      "message": "validate if zone/type are valid.\nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/cmd/shivas/ufs/subcmds/machine/add_machine.go#186",
+      "revId": "aa11291b54ca9b2106bece6dc51d02d69e7ea68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
