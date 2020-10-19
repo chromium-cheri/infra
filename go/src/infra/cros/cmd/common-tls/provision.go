@@ -581,7 +581,7 @@ func (s *server) provision(req *tls.ProvisionRequest, op *longrunning.Operation)
 	// Always sets the op to done and update the Operation with lroMgr.
 	defer func() {
 		op.Done = true
-		if err := s.lroMgr.update(op); err != nil {
+		if err := s.lroMgr.Update(op); err != nil {
 			log.Printf("Provision goroutine (not fatal): %s", err)
 		}
 		log.Printf("Provisioning: Finished Operation=%v", op)
