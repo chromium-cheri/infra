@@ -33,6 +33,24 @@
       "message": "log error here?",
       "revId": "8b1305c0a98c25a4623e9c2af7798d2fda23eb22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b54927a_8b9fe443",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-19T17:00:09Z",
+      "side": 1,
+      "message": "defer func should log this error. Logging it here would simply print it twice",
+      "parentUuid": "678c999c_8df63d41",
+      "revId": "8b1305c0a98c25a4623e9c2af7798d2fda23eb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
