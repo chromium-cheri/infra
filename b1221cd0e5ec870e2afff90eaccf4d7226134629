@@ -52,6 +52,24 @@
       "parentUuid": "dfeadab5_d90a6cba",
       "revId": "b1221cd0e5ec870e2afff90eaccf4d7226134629",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15dfab02_e353695e",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-19T18:28:42Z",
+      "side": 1,
+      "message": "Updated the comments:\n\n(@Vadim) As namespaces are datastore concepts, grpc knows nothing about them and they generally do not apply to all APIs.",
+      "parentUuid": "38a1b9ef_d886292a",
+      "revId": "b1221cd0e5ec870e2afff90eaccf4d7226134629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
