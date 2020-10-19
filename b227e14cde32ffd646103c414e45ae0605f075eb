@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08c82be2_5ed837fb",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-19T21:26:10Z",
+      "side": 1,
+      "message": "Operations shouldn\u0027t transition from done\u003dtrue to done\u003dfalse.\nIf that happens it\u0027s updating Operations incorrectly.",
+      "parentUuid": "47ec0a4a_542ac0db",
+      "revId": "b227e14cde32ffd646103c414e45ae0605f075eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "967ba5df_70900d5c",
         "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
         "patchSetId": 2
@@ -54,6 +72,30 @@
       "writtenOn": "2020-10-19T21:19:03Z",
       "side": 1,
       "message": "nit: standard variable name for this is req",
+      "range": {
+        "startLine": 148,
+        "startChar": 56,
+        "endLine": 148,
+        "endChar": 58
+      },
+      "revId": "b227e14cde32ffd646103c414e45ae0605f075eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dabc92c_3db3c542",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-19T21:26:10Z",
+      "side": 1,
+      "message": "Will resolve in the merge lroManager.",
+      "parentUuid": "967ba5df_70900d5c",
       "range": {
         "startLine": 148,
         "startChar": 56,
@@ -77,6 +119,24 @@
       "writtenOn": "2020-10-19T21:19:03Z",
       "side": 1,
       "message": "What\u0027s the point of this lock here?  v.op is a pointer.",
+      "revId": "b227e14cde32ffd646103c414e45ae0605f075eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac04b17f_6c979e0b",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-19T21:26:10Z",
+      "side": 1,
+      "message": "Can remove this lock.",
+      "parentUuid": "afc56da1_e7f4b715",
       "revId": "b227e14cde32ffd646103c414e45ae0605f075eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
