@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5b863e_717ff8ce",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-19T16:39:39Z",
+      "side": 1,
+      "message": "yup i\u0027ve added to user_objects.proto",
+      "parentUuid": "de1c1e91_bb78bb72",
+      "range": {
+        "startLine": 224,
+        "startChar": 29,
+        "endLine": 224,
+        "endChar": 66
+      },
+      "revId": "6a5194f9d736247b66e430a21c593bdfdbc12988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63a9e93c_5b693325",
