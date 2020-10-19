@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80f1f01e_6a05ef02",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-19T17:41:33Z",
+      "side": 1,
+      "message": "The context you pass to IV2 will have OS namespace and read from IV2 OS namespace. \nIV2 doesn\u0027t have OS namespace, but only default.\n\nLet me know if this is not the behavior.",
+      "revId": "b1221cd0e5ec870e2afff90eaccf4d7226134629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
