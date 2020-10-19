@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b06f817_48a44b54",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-19T21:19:03Z",
+      "side": 1,
+      "message": "Why is tab here?",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "b227e14cde32ffd646103c414e45ae0605f075eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ec0a4a_542ac0db",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-19T21:19:03Z",
+      "side": 1,
+      "message": "Have a question about the semantics here, what happens if a client calls update with a operation that is done and then calls again with the operation that is not done?",
+      "revId": "b227e14cde32ffd646103c414e45ae0605f075eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "967ba5df_70900d5c",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-19T21:19:03Z",
+      "side": 1,
+      "message": "nit: standard variable name for this is req",
+      "range": {
+        "startLine": 148,
+        "startChar": 56,
+        "endLine": 148,
+        "endChar": 58
+      },
+      "revId": "b227e14cde32ffd646103c414e45ae0605f075eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afc56da1_e7f4b715",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-19T21:19:03Z",
+      "side": 1,
+      "message": "What\u0027s the point of this lock here?  v.op is a pointer.",
+      "revId": "b227e14cde32ffd646103c414e45ae0605f075eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
