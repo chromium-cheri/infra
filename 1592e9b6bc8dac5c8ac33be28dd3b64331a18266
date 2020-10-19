@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d60699ad_706838e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-10-19T20:06:20Z",
+      "side": 1,
+      "message": "I\u0027m accidentally updating deps now as well in https://chromium-review.googlesource.com/c/infra/infra/+/2485904, and there are issues with OSX.\n\nThis change https://go.googlesource.com/sys.git/+/cec0259cc958035adfa20ac405303250390cb449 breaks https://github.com/shirou/gopsutil (including the latest version), which is one of our dependencies. I believe unpinning gopsutil should fix this issue (this the fix exists on `master`).\n\nI\u0027ll including goldctl roll into my CL. ",
+      "revId": "1592e9b6bc8dac5c8ac33be28dd3b64331a18266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
