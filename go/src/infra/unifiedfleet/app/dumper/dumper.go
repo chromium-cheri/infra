@@ -142,7 +142,7 @@ func dumpCrosInventory(ctx context.Context) (err error) {
 	}
 	logging.Infof(ctx, "Finish exporting diff from Inventory V2 to UFS to Google Storage")
 
-	return importCrosInventory(ctx, crosInventoryHost)
+	return nil // importCrosInventory(ctx, crosInventoryHost)
 }
 
 func dumpCrosNetwork(ctx context.Context) (err error) {
