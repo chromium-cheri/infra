@@ -21,10 +21,23 @@ import (
 
 // AssetRegistration registers the given asset to the datastore after validation
 func AssetRegistration(ctx context.Context, asset *ufspb.Asset) (*ufspb.Asset, error) {
-	if err := validateAsset(ctx, asset); err != nil {
-		return nil, err
+	hc := &HistoryClient{}
+	var err error
+	f := func(ctx context.Context) error {
+		if err := validateAsset(ctx, asset); err != nil {
+			return err
+		}
+		_, err := registration.BatchUpdateAssets(ctx, []*ufspb.Asset{asset})
+		if err != nil {
+			return err
+		}
+		hc.LogAssetChanges(nil, asset)
+		return hc.SaveChangeEvents(ctx)
 	}
-	return registration.CreateAsset(ctx, asset)
+	if err = datastore.RunInTransaction(ctx, f, nil); err != nil {
+		return nil, errors.Annotate(err, "AddAsset - unable to update asset %s", asset.GetName()).Err()
+	}
+	return asset, err
 }
 
 // UpdateAsset updates the asset record to the datastore after validation
