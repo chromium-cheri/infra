@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fbf4190_db974180",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-19T17:20:29Z",
+      "side": 1,
+      "message": "No need to run read only operation within a transaction.",
+      "revId": "4fed340d3c095c21bcc4cca6365b4fa6d1836ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "316b4aa6_ce1bcc6c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-19T17:20:29Z",
+      "side": 1,
+      "message": "resetTypeFilter as well. User should be able to DUT or dut or ASSETTYPE_DUT as input.\n\nOn a different CL:\n// AssetType determines the type of asset\nenum AssetType {\n  UNDEFINED \u003d 0;\n  DUT \u003d 1;\n  SERVO \u003d 2;\n  LABSTATION \u003d 3;\n}\n\nShouldnt the above enum be changed to ASSETTYPE_DUT.....",
+      "revId": "4fed340d3c095c21bcc4cca6365b4fa6d1836ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
