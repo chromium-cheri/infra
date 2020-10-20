@@ -80,6 +80,30 @@
       },
       "revId": "a43d67ff52e919704a11a69af840b31a0f452800",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e52554a_1b10f1ac",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-20T23:46:13Z",
+      "side": 1,
+      "message": "afaik, yes.\nI don\u0027t see anything in ModifyIssueApprovalValues where this applies.\n\nmerged_into_issue_ref may be awkward:\ne.g. \nwe accept `merged_into_issue_ref`, but reject if no merged_into_issue_ref is given.\nwe accept `merged_into_issue_ref.issue`, \nand check for and reject `merged_into_issue_ref.ext_identifier`, unless im wrong about us not letting issues to be merged into external ones.\n\nAlso on second thought, would it be fine if we didn\u0027t document this? If feels like this would involve keeping a list of accepted update_mask values wherever we use update_masks and such a list can easily become out-of-date. And we didn\u0027t keep such a list for the original one-layer `owner,status,ccs` etc.",
+      "parentUuid": "af6b9644_559ca0aa",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 79
+      },
+      "revId": "a43d67ff52e919704a11a69af840b31a0f452800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
