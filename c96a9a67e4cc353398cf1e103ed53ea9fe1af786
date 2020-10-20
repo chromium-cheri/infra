@@ -293,6 +293,30 @@
       },
       "revId": "c96a9a67e4cc353398cf1e103ed53ea9fe1af786",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8848987_08c60d9e",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-20T03:02:47Z",
+      "side": 1,
+      "message": "That\u0027s right. I changed it to url now, will upload with the new PS 😊\n\nKeeping this open till I upload the new PS.",
+      "parentUuid": "aba67d29_744c83e5",
+      "range": {
+        "startLine": 306,
+        "startChar": 21,
+        "endLine": 306,
+        "endChar": 26
+      },
+      "revId": "c96a9a67e4cc353398cf1e103ed53ea9fe1af786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
