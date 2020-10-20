@@ -496,7 +496,8 @@ class Converter(object):
         else:
           delta.status = ''
 
-      if 'owner' in api_delta.update_mask.paths:
+      if ('owner' in api_delta.update_mask.paths or
+          'owner.user' in api_delta.update_mask.paths):
         if api_delta.issue.owner.user:
           delta.owner_id = rnc.IngestUserName(
               self.cnxn, api_delta.issue.owner.user, self.services)
