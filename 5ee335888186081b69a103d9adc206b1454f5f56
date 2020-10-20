@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb5f3d9_66267995",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-10-20T22:17:25Z",
+      "side": 1,
+      "message": "I was able verify the above steps in dev.\n\nTest version: https://35803-00de445-tainted-dtu-block-size-dot-monorail-dev.uc.r.appspot.com/\n\n1. Sign in with a project/site admin account.\n2. On the Chromium project, go to Development Process -\u003e Rules.\n3. Add or remove a filter rule.\n4. Hit Save and time how long it takes. It should come in around 21 seconds (as opposed to 60+).\n5a. Check the legacy logs viewer for /p/chromium/adminRules.do.\n5b. Download the logs as CSV -\u003e open in new tab. Search for word \"enqueueing\". The number of occurrences should be equal to highest Chromium issue number divided by 1000 (which is 909 in monorail-dev).",
+      "parentUuid": "9c569393_8687e13d",
+      "revId": "5ee335888186081b69a103d9adc206b1454f5f56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dbf29b1_e74c5322",
