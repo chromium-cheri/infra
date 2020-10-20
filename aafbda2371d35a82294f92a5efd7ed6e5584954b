@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "4f13dd36_cfbf511e",
         "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
@@ -20,10 +21,10 @@
         "endChar": 42
       },
       "revId": "aafbda2371d35a82294f92a5efd7ed6e5584954b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "1db4d894_2b998037",
         "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
@@ -44,10 +45,10 @@
         "endChar": 42
       },
       "revId": "aafbda2371d35a82294f92a5efd7ed6e5584954b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "47a9ef6e_aa0aa0ea",
         "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
@@ -68,10 +69,34 @@
         "endChar": 42
       },
       "revId": "aafbda2371d35a82294f92a5efd7ed6e5584954b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c238e56_d2658e15",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-10-20T23:25:47Z",
+      "side": 1,
+      "message": "This requires a medium sized refactoring and it out of scope of this CL. I\u0027ve raised the bug to track the same https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1140749",
+      "parentUuid": "47a9ef6e_aa0aa0ea",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 42
+      },
+      "revId": "aafbda2371d35a82294f92a5efd7ed6e5584954b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "014587ae_626ac6fd",
         "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
@@ -91,10 +116,10 @@
         "endChar": 71
       },
       "revId": "aafbda2371d35a82294f92a5efd7ed6e5584954b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "1a6c5b24_99661820",
         "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
@@ -115,10 +140,10 @@
         "endChar": 71
       },
       "revId": "aafbda2371d35a82294f92a5efd7ed6e5584954b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "382d8f7f_61e033c0",
         "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
@@ -139,10 +164,10 @@
         "endChar": 71
       },
       "revId": "aafbda2371d35a82294f92a5efd7ed6e5584954b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "f784f1a2_7b0786b7",
         "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
@@ -162,10 +187,10 @@
         "endChar": 6
       },
       "revId": "aafbda2371d35a82294f92a5efd7ed6e5584954b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "9532779e_fa19a2a3",
         "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
@@ -186,8 +211,7 @@
         "endChar": 6
       },
       "revId": "aafbda2371d35a82294f92a5efd7ed6e5584954b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
