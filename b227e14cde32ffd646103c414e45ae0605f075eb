@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f1e28b_bff7690d",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-20T00:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b06f817_48a44b54",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "b227e14cde32ffd646103c414e45ae0605f075eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47ec0a4a_542ac0db",
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "Operations shouldn\u0027t transition from done\u003dtrue to done\u003dfalse.\nIf that happens it\u0027s updating Operations incorrectly.",
       "parentUuid": "47ec0a4a_542ac0db",
+      "revId": "b227e14cde32ffd646103c414e45ae0605f075eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba63dfdb_90686c77",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-20T00:00:39Z",
+      "side": 1,
+      "message": "Added a check in lro.Update(...)",
+      "parentUuid": "08c82be2_5ed837fb",
       "revId": "b227e14cde32ffd646103c414e45ae0605f075eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +179,24 @@
       "side": 1,
       "message": "Can remove this lock.",
       "parentUuid": "afc56da1_e7f4b715",
+      "revId": "b227e14cde32ffd646103c414e45ae0605f075eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10008398_0e109825",
+        "filename": "go/src/infra/cros/cmd/common-tls/lromanager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-20T00:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac04b17f_6c979e0b",
       "revId": "b227e14cde32ffd646103c414e45ae0605f075eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
