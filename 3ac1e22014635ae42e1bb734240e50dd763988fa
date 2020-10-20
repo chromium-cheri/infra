@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00d4a676_185b5469",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-20T16:37:15Z",
+      "side": 1,
+      "message": "We should be validating the inputs for controller module and not be dependent on GRPC validation. It\u0027s also not costly to do this, and we do it for other APIs too",
+      "parentUuid": "da40829a_2f1accfc",
+      "revId": "3ac1e22014635ae42e1bb734240e50dd763988fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7033e9a8_e66e4548",
         "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2020-10-19T18:46:27Z",
       "side": 1,
       "message": "Should not be able to delete if a MAchineLSE is referencing this asset.",
+      "revId": "3ac1e22014635ae42e1bb734240e50dd763988fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfd10c17_77ca08e1",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-20T16:37:15Z",
+      "side": 1,
+      "message": "Doesn\u0027t MachineLSE implies that the corresponding machine exists [https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/unifiedfleet/app/controller/machine_lse.go;l\u003d818;bpv\u003d0;bpt\u003d0]. Why check for that when just a check for machine will do the job?",
+      "parentUuid": "7033e9a8_e66e4548",
       "revId": "3ac1e22014635ae42e1bb734240e50dd763988fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
