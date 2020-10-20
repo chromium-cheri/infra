@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a49e3b97_261a0f5b",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-10-20T03:52:04Z",
+      "side": 1,
+      "message": "The python case is kind of what I was worried about, though if I navigate to that URL it looks like they\u0027ve normalized their naming scheme now.\n\nI don\u0027t think it\u0027s worth complicating the data structure to make this check work.\n\nWhat do you think about instead, as a separate CL, implementing something using https://dev.chromium.org/developers/how-tos/depottools/presubmit-scripts that just checks that if download_url is modified, so is version, and vice-versa?",
+      "parentUuid": "d8dbc68c_6268fe47",
+      "revId": "46d2a6b98a9dc26e3e9fabe53227ecc53f591f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9647286_3b7b4d4d",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 1
