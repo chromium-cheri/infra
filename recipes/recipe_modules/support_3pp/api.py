@@ -490,6 +490,15 @@ class Support3ppApi(recipe_api.RecipeApi):
           'CIPD Source for `%s/%s` must have `original_download_url`.' % (
           pkgname, platform))
 
+    # TODO(akashmukherjee): Move pragma to next if clause.
+    # after releasing source:url.
+    if method == 'url':  # pragma: no cover
+      if source_pb.url.version not in source_pb.url.download_url:
+        raise Exception(
+          ('URL Source for `%s/%s` must have `download_url` and `version` in'
+          ' sync.') % (
+          pkgname, platform))
+
     assert source_pb.patch_version == source_pb.patch_version.strip('.'), (
       'source.patch_version has starting/trailing dots')
 
