@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c483e7be_e42f3871",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-20T02:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a806adda_ce9d0fa2",
+      "revId": "c96a9a67e4cc353398cf1e103ed53ea9fe1af786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50620456_66c8d453",
@@ -31,6 +49,30 @@
       "writtenOn": "2020-10-20T02:37:12Z",
       "side": 1,
       "message": "typo: specified\n\nAlso this function doesn\u0027t have anything called \u0027workdir.checkout\u0027, can you update this so it\u0027s in terms of the arguments passed in?",
+      "range": {
+        "startLine": 257,
+        "startChar": 6,
+        "endLine": 257,
+        "endChar": 15
+      },
+      "revId": "c96a9a67e4cc353398cf1e103ed53ea9fe1af786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e76c98f4_43de9b5f",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-20T02:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50620456_66c8d453",
       "range": {
         "startLine": 257,
         "startChar": 6,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feedde20_986d083e",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-20T02:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a55767c_3ca11d89",
+      "range": {
+        "startLine": 259,
+        "startChar": 54,
+        "endLine": 259,
+        "endChar": 65
+      },
+      "revId": "c96a9a67e4cc353398cf1e103ed53ea9fe1af786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f6f6612_1f30a56d",
@@ -77,6 +143,30 @@
       "writtenOn": "2020-10-20T02:37:12Z",
       "side": 1,
       "message": "This is not actually an argument to the function.",
+      "range": {
+        "startLine": 294,
+        "startChar": 6,
+        "endLine": 294,
+        "endChar": 13
+      },
+      "revId": "c96a9a67e4cc353398cf1e103ed53ea9fe1af786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b411a0_0098d885",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-20T02:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f6f6612_1f30a56d",
       "range": {
         "startLine": 294,
         "startChar": 6,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29233cc5_883bb654",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-20T02:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aa7978d_4fbd30b5",
+      "range": {
+        "startLine": 298,
+        "startChar": 34,
+        "endLine": 298,
+        "endChar": 38
+      },
+      "revId": "c96a9a67e4cc353398cf1e103ed53ea9fe1af786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23503b25_f71be654",
@@ -123,6 +237,30 @@
       "writtenOn": "2020-10-20T02:37:12Z",
       "side": 1,
       "message": "It seems like the string \u0027https\u0027 is just a placeholder and not actually a requirement that the URL be https:// , is that right?\n\nIf so, I\u0027d suggest changing to \u0027url\u0027 or similar, to avoid confusion.",
+      "range": {
+        "startLine": 306,
+        "startChar": 21,
+        "endLine": 306,
+        "endChar": 26
+      },
+      "revId": "c96a9a67e4cc353398cf1e103ed53ea9fe1af786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c886c4ca_1b9fde2e",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-20T02:56:39Z",
+      "side": 1,
+      "message": "`https` is basically the protocol to download the source file here. Currently we support only two protocols, i.e. `git` uses git recipe_module and `https` which uses url recipe_module. In https protocol, we are using urllib to download the package given it\u0027s URL and destination download path.",
+      "parentUuid": "23503b25_f71be654",
       "range": {
         "startLine": 306,
         "startChar": 21,
