@@ -223,6 +223,7 @@ func (ip *indexPack) unitFileToKzipEntry(ctx context.Context,
 		logging.Infof(ctx, "Writing compilation unit file %s", entry.path)
 	}
 
+	fmt.Println("done unitFileToKzipEntry")
 	return nil
 }
 
@@ -230,7 +231,9 @@ func (ip *indexPack) unitFileToKzipEntry(ctx context.Context,
 // creates a kzipEntry to be written to the kzip archive.
 func (ip *indexPack) dataFileToKzipEntry(ctx context.Context,
 	dataFileChannel <-chan string, kzipEntryChannel chan<- kzipEntry) error {
+	fmt.Println("getting file dataFileToKzipEntry")
 	for fname := range dataFileChannel {
+		fmt.Println("proc file dataFileToKzipEntry")
 		fname, err := filepath.Abs(fname)
 		if err != nil {
 			return err
@@ -266,6 +269,7 @@ func (ip *indexPack) dataFileToKzipEntry(ctx context.Context,
 		}
 	}
 
+	fmt.Println("done dataFileToKzipEntry")
 	return nil
 }
 
