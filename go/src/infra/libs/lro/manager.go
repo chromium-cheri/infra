@@ -23,6 +23,7 @@ import (
 type Operation struct {
 	op           *longrunning.Operation
 	creationTime time.Time
+	done         chan struct{}
 }
 
 // Manager atomically manages the Operations.
@@ -78,6 +79,7 @@ func (m *Manager) NewOperation() *longrunning.Operation {
 				Name: name,
 			},
 			creationTime: time.Now(),
+			done:         make(chan struct{}),
 		}
 		return proto.Clone(m.operations[name].op).(*longrunning.Operation)
 	}
@@ -116,6 +118,12 @@ func (m *Manager) Update(op *longrunning.Operation) error {
 		return fmt.Errorf("Update: name %s already done", name)
 	}
 	m.operations[name].op = proto.Clone(op).(*longrunning.Operation)
+
+	// Close channel once operation is done.
+	if op.Done {
+		close(m.operations[name].done)
+	}
+
 	return nil
 }
 
@@ -138,4 +146,32 @@ func (m *Manager) DeleteOperation(ctx context.Context, req *longrunning.DeleteOp
 		return nil, status.Error(codes.InvalidArgument, fmt.Sprintf("DeleteOperation: failed to delete Operation name %s, %s", name, err))
 	}
 	return &empty.Empty{}, nil
+}
+
+// WaitOperation returns once the longrunning.Operation is done or timeout.
+func (m *Manager) WaitOperation(ctx context.Context, req *longrunning.WaitOperationRequest) (*longrunning.Operation, error) {
+	name := req.Name
+
+	// Check if the name exists.
+	m.mu.Lock()
+	v, ok := m.operations[name]
+	if !ok {
+		m.mu.Unlock()
+		return nil, status.Error(codes.InvalidArgument, fmt.Sprintf("WaitOperation: Operation name %s does not exist", name))
+	}
+	m.mu.Unlock()
+
+	if req.Timeout != nil && req.Timeout.Seconds > 0 {
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithTimeout(ctx, req.Timeout.AsDuration())
+		defer cancel()
+	}
+
+	// Wait until the operation is done or timeout.
+	select {
+	case <-v.done:
+		return v.op, nil
+	case <-ctx.Done():
+		return nil, status.Error(codes.DeadlineExceeded, "WaitOperation: wait duration timed out")
+	}
 }
