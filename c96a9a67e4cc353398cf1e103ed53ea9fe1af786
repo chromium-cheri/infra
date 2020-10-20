@@ -317,6 +317,30 @@
       },
       "revId": "c96a9a67e4cc353398cf1e103ed53ea9fe1af786",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e0ff95b_6c65bc83",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-20T03:12:15Z",
+      "side": 1,
+      "message": "Sorry for making dumb suggestion at the beginning. I think we should just have url field (i.e. the source_url field in your current implementation). We could simply use the scheme of the url to decide which module to use to help us download.",
+      "parentUuid": "b8848987_08c60d9e",
+      "range": {
+        "startLine": 306,
+        "startChar": 21,
+        "endLine": 306,
+        "endChar": 26
+      },
+      "revId": "c96a9a67e4cc353398cf1e103ed53ea9fe1af786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
