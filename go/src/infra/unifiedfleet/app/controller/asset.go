@@ -92,6 +92,31 @@ func ListAssets(ctx context.Context, pageSize int32, pageToken, filter string, k
 	return registration.ListAssets(ctx, pageSize, pageToken, filterMap, keysOnly)
 }
 
+// DeleteAsset deletes an asset from UFS
+func DeleteAsset(ctx context.Context, name string) error {
+	hc := &HistoryClient{}
+	f := func(ctx context.Context) error {
+		if err := validateDeleteAsset(ctx, name); err != nil {
+			return errors.Annotate(err, "DeleteAsset - failed to delete %s", name).Err()
+		}
+		asset, err := registration.GetAsset(ctx, name)
+		if err != nil {
+			return errors.Annotate(err, "DeleteAsset - cannot find asset %s", name).Err()
+		}
+		err = registration.DeleteAsset(ctx, name)
+		if err != nil {
+			return errors.Annotate(err, "DeleteAsset - failed to delete %s", name).Err()
+		}
+		hc.LogAssetChanges(asset, nil)
+		err = hc.SaveChangeEvents(ctx)
+		if err != nil {
+			return errors.Annotate(err, "DeleteAsset- unable to record delete history").Err()
+		}
+		return nil
+	}
+	return datastore.RunInTransaction(ctx, f, nil)
+}
+
 // getAssetIndexedFieldName returns the same string as the mapping is 1:1
 func getAssetIndexedFieldName(name string) (string, error) {
 	return name, nil
@@ -182,6 +207,21 @@ func validateAssetUpdateMask(ctx context.Context, asset *ufspb.Asset, mask *fiel
 			}
 		}
 	}
+	return nil
+}
+
+func validateDeleteAsset(ctx context.Context, name string) error {
+	if name == "" {
+		return status.Error(codes.InvalidArgument, "validateDeleteAsset - Missing asset name")
+	}
+
+	var errMsg strings.Builder
+	errMsg.WriteString("validateDeleteAsset - ")
+	if err := ResourceExist(ctx, []*Resource{GetMachineResource(name)}, &errMsg); err == nil {
+		// Cannot delete asset if its registered as a machine
+		return status.Error(codes.FailedPrecondition, "validateDeleteAsset - Asset registered as DUT/Labstation")
+	}
+	// TODO(anushruth): Add validation for servo resources
 	return nil
 }
 
