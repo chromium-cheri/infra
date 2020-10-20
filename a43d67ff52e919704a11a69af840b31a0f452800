@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e14e5e4_ca4ca9a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-10-20T21:55:35Z",
+      "side": 1,
+      "message": "Demo: https://35930-4671fa1-kweng-monorail-8273-owner-update-dot-monorail-dev.appspot.com\n\nUse appscript to modify an issue by setting a different owner, specifically use delta.updateMask \n\u003d [\u0027owner.user\u0027]. Expect update to work",
+      "revId": "a43d67ff52e919704a11a69af840b31a0f452800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
