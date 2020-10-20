@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ef7416_3d358cfc",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-20T17:24:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d3d9e84_15f738b0",
+      "range": {
+        "startLine": 271,
+        "startChar": 2,
+        "endLine": 271,
+        "endChar": 6
+      },
+      "revId": "e79f1d23293f0e19de9a0e5e61b4fcc691cdb9ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b43b776c_9bb3d576",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-20T17:04:57Z",
       "side": 1,
       "message": "nit: Del. The Manifest object could grow anytime so this is likely to be stale.",
+      "range": {
+        "startLine": 288,
+        "startChar": 39,
+        "endLine": 289,
+        "endChar": 21
+      },
+      "revId": "e79f1d23293f0e19de9a0e5e61b4fcc691cdb9ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1ee9aab_615c6aff",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-20T17:24:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b43b776c_9bb3d576",
       "range": {
         "startLine": 288,
         "startChar": 39,
