@@ -16,6 +16,46 @@
       "message": "Demo: https://35930-4671fa1-kweng-monorail-8273-owner-update-dot-monorail-dev.appspot.com\n\nUse appscript to modify an issue by setting a different owner, specifically use delta.updateMask \n\u003d [\u0027owner.user\u0027]. Expect update to work",
       "revId": "a43d67ff52e919704a11a69af840b31a0f452800",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2127afd4_e677d43d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-20T22:05:53Z",
+      "side": 1,
+      "message": "lgtm one comment",
+      "revId": "a43d67ff52e919704a11a69af840b31a0f452800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3844f27_50c353ed",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-20T22:05:53Z",
+      "side": 1,
+      "message": "The full intention of the bug is the decide on/implement this for all single-valued fields. e.g. Issue.status, we should accept update_mask \u0027status\u0027 and \u0027status.status\u0027.\n\nfine with this documentation in the interim.",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 79
+      },
+      "revId": "a43d67ff52e919704a11a69af840b31a0f452800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
