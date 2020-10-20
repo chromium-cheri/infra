@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9ae5a21_f42af7f2",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-20T23:18:14Z",
+      "side": 1,
+      "message": "Recommend adding a full example of usage to help with documentation.",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a603bb8_6d20fada",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-20T23:18:14Z",
+      "side": 1,
+      "message": "Needs a better comment for a reusable library.  Some other dev should be able to come here and figure out how to use this easily.",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "422478f1_ccd15c2e",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-20T23:18:14Z",
+      "side": 1,
+      "message": "Does this need to be exported?  None of its fields are accessible.",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d52405d0_edc32027",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-20T23:18:14Z",
+      "side": 1,
+      "message": "Manager is redundant, just New() is fine",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee6400d_228e9318",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-20T23:18:14Z",
+      "side": 1,
+      "message": "We don\u0027t need to do extra iterations, just a single heck for collisions.  Realistically collisions shouldn\u0027t happen unless there a bug in the RNG.",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "550a8308_3d8d9076",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-20T23:18:14Z",
+      "side": 1,
+      "message": "Operation names should start with \"operations/\" per AIP guideline on resource names.\n\nhttps://google.aip.dev/122\nhttps://cloud.google.com/service-infrastructure/docs/service-management/reference/rpc/google.longrunning#operation",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f85cde90_9ec84fe9",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-20T23:18:14Z",
+      "side": 1,
+      "message": "All of the error messages need to annotate with the package the error is coming from (lro) since this is now a shared lib, users need more context.",
+      "range": {
+        "startLine": 90,
+        "startChar": 21,
+        "endLine": 90,
+        "endChar": 27
+      },
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e3f084b_bffe6af2",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-20T23:18:14Z",
+      "side": 1,
+      "message": "We should only expire finished operations.  As a general lib, we can\u0027t assume the length of operations.",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c24fb07b_52ed4a13",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-20T23:18:14Z",
+      "side": 1,
+      "message": "I recommend the design in prototype-tlw.  There\u0027s no need to clone and pass around a longrunning.Operation to the caller.  The caller only needs the operation name from New() and to update with either the result or error when done.",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
