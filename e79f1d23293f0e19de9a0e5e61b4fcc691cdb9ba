@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a13fe93_c3c9cd82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-20T03:57:16Z",
+      "side": 1,
+      "message": "Removed the sync check enforcement logic, as Brian suggested, will look at presubmit instead 😊",
+      "revId": "e79f1d23293f0e19de9a0e5e61b4fcc691cdb9ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
