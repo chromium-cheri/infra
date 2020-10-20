@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d137c27_b96896a2",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-20T21:17:17Z",
+      "side": 1,
+      "message": "updated diagram with compdb removed for clarity:\nhttps://screenshot.googleplex.com/8sCvRvEwukUrKpj",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 60
+      },
+      "revId": "71e7a079797a2ec10ff14ea0844d9c20a316af26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
