@@ -341,6 +341,30 @@
       },
       "revId": "c96a9a67e4cc353398cf1e103ed53ea9fe1af786",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a026cc06_b652d75d",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-20T03:39:15Z",
+      "side": 1,
+      "message": "I think I do agree with your first comment Yiwei, I liked the idea of introducing a protocol dictating download method, this way we can avoid unnecessary complex/ugly logic of parsing source_url to make judgement on what to use.\n\nAlso, on Brian\u0027s comment, I think it makes sense to change protocol to url (instead of https).",
+      "parentUuid": "0e0ff95b_6c65bc83",
+      "range": {
+        "startLine": 306,
+        "startChar": 21,
+        "endLine": 306,
+        "endChar": 26
+      },
+      "revId": "c96a9a67e4cc353398cf1e103ed53ea9fe1af786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

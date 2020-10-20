@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8dbc68c_6268fe47",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-20T03:39:15Z",
+      "side": 1,
+      "message": "Well looking at a current package `cpython` that uses source:cipd (to be ported to source:url), it looks like:\n```\ndefault_version: \"2.7.18\",\noriginal_download_url: \"https://www.python.org/downloads/release/python-2718/\"\n```\nBut also for autoconf,\n```\ndownload_url: \"https://ftp.gnu.org/gnu/autoconf/autoconf-2.69.tar.gz\"\nversion: \"2.69\"\n```\n\nversion can translate to url in any weird way, so checking it in here is actually wrong? Also, if we want to go regex route, there will be at least two new fields in UrlSource to make this check work, IMO.",
+      "parentUuid": "5ab79336_08e16214",
+      "revId": "46d2a6b98a9dc26e3e9fabe53227ecc53f591f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9647286_3b7b4d4d",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 1
