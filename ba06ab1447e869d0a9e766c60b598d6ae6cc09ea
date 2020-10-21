@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d01d1fec_00c7ce9d",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-21T21:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52708d99_57b36a34",
+      "range": {
+        "startLine": 19,
+        "startChar": 19,
+        "endLine": 19,
+        "endChar": 78
+      },
+      "revId": "ba06ab1447e869d0a9e766c60b598d6ae6cc09ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f47c527c_5dfe1f2a",
@@ -37,6 +61,24 @@
       "writtenOn": "2020-10-21T17:29:59Z",
       "side": 1,
       "message": "Not used",
+      "revId": "ba06ab1447e869d0a9e766c60b598d6ae6cc09ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e908ef4e_4f6fde12",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-21T21:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f47c527c_5dfe1f2a",
       "revId": "ba06ab1447e869d0a9e766c60b598d6ae6cc09ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8dd4ae5_cc114322",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-21T21:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad926d1d_fee9ad97",
+      "range": {
+        "startLine": 26,
+        "startChar": 17,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "ba06ab1447e869d0a9e766c60b598d6ae6cc09ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45c26d31_173d1e1d",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f11eef16_89781d65",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-21T21:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45c26d31_173d1e1d",
+      "revId": "ba06ab1447e869d0a9e766c60b598d6ae6cc09ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75144f9e_6380fe09",
@@ -94,6 +178,30 @@
       "writtenOn": "2020-10-21T17:29:59Z",
       "side": 1,
       "message": "If type is introduced, this becomes:\n\n  processors []processor",
+      "range": {
+        "startLine": 66,
+        "startChar": 38,
+        "endLine": 66,
+        "endChar": 110
+      },
+      "revId": "ba06ab1447e869d0a9e766c60b598d6ae6cc09ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c69bcf1_e1c39633",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-21T21:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75144f9e_6380fe09",
       "range": {
         "startLine": 66,
         "startChar": 38,
@@ -127,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae71a97a_3ab96480",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-21T21:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0caaa820_47311759",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 9
+      },
+      "revId": "ba06ab1447e869d0a9e766c60b598d6ae6cc09ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "052fd29b_0c958b29",
@@ -140,6 +272,30 @@
       "writtenOn": "2020-10-21T17:29:59Z",
       "side": 1,
       "message": "add type and make it explicit in parameters instead of casting here",
+      "range": {
+        "startLine": 52,
+        "startChar": 38,
+        "endLine": 52,
+        "endChar": 63
+      },
+      "revId": "ba06ab1447e869d0a9e766c60b598d6ae6cc09ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "372b248f_d575eb5d",
+        "filename": "go/src/infra/cmd/package_index/mojom.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-21T21:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "052fd29b_0c958b29",
       "range": {
         "startLine": 52,
         "startChar": 38,
@@ -173,6 +329,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78ea9f8d_743574da",
+        "filename": "go/src/infra/cmd/package_index/mojom.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-21T21:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d879ef8a_f064e451",
+      "range": {
+        "startLine": 185,
+        "startChar": 26,
+        "endLine": 185,
+        "endChar": 39
+      },
+      "revId": "ba06ab1447e869d0a9e766c60b598d6ae6cc09ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12f8698f_c022ce73",
@@ -186,6 +366,24 @@
       "writtenOn": "2020-10-21T17:29:59Z",
       "side": 1,
       "message": "move this up so it would be grouped with the rest of mojomTarget methods",
+      "revId": "ba06ab1447e869d0a9e766c60b598d6ae6cc09ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9e2c212_63937ac5",
+        "filename": "go/src/infra/cmd/package_index/mojom.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-21T21:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12f8698f_c022ce73",
       "revId": "ba06ab1447e869d0a9e766c60b598d6ae6cc09ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
