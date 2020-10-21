@@ -128,6 +128,30 @@
       },
       "revId": "a43d67ff52e919704a11a69af840b31a0f452800",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a0b8d4_0e9edeca",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-21T18:05:14Z",
+      "side": 1,
+      "message": "(1) The original expectation was that update_mask.MergeMessage is all we\u0027d need.\nHowever for non-repeated fields we\u0027re doing our own check: \n```\nif \u0027owner` in update_mask.paths\n```\n\nBecause it was the only way we could tell the difference between\n(a) no Issue.owner specified because the user does not want to modify owner\n(b) no Issue.owner specified because the user wants to remove the owner.\n\n(2) ok i remembered wrong. fine with that behavior. So we could just accept all three\n`merged_into_issue_ref(.issue|ext_identifier`?",
+      "parentUuid": "4a0a1633_914fa9f0",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 79
+      },
+      "revId": "a43d67ff52e919704a11a69af840b31a0f452800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
