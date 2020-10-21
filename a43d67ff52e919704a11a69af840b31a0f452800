@@ -234,6 +234,30 @@
       },
       "revId": "a43d67ff52e919704a11a69af840b31a0f452800",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8a492a8_cc4128b9",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-10-21T20:41:02Z",
+      "side": 1,
+      "message": "I agree with Joanna\u0027s last assessment\n\nAccording to line 126 (of field_mask.proto), to reset to default request delta must look like:\n{ issue: { owner: { user: \u0027\u0027 } }, updateMask: [\u0027owner.user\u0027] }\n\nAccording to line 86 - 88 as well as the example on lines 90 - 120\nif current issue.owner \u003d { user: \u0027users/123\u0027, derivation: EXPLICIT }\nif request delta \u003d { issue: { owner: { user: \u0027\u0027 } }, updateMask: [\u0027owner\u0027] }\nThen the update should result in issue.owner.user \u003d \u0027\u0027\n\nI agree with Jessan then that the following requests will have no effect:\n1. { issue: { owner: { user: \u0027any\u0027 } }, updateMask: [] }\n2. { issue: { owner: {} }, updateMask: [\u0027issue.owner\u0027] }\n3. { issue: { owner: {} }, updateMask: [\u0027issue.owner.user\u0027] }",
+      "parentUuid": "cbad887b_acbcda89",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 79
+      },
+      "revId": "a43d67ff52e919704a11a69af840b31a0f452800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
