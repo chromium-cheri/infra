@@ -16,6 +16,29 @@
       "message": "Wanted to make sure this had as much coverage as possible before making any changes to this core monorail logic.",
       "revId": "0a74ab7fbfb4a86cfe3ff3761d162b9a3dc97694",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dba4e38a_df7cdfdd",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-21T20:42:15Z",
+      "side": 1,
+      "message": "does not have to be true only because of implementation details of MakeMergedIntoAmendment and\n\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/tracker/tracker_bizobj.py;l\u003d1691?q\u003dFormatIssueRef\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nbut i\u0027m not a fan this because it always requires digging into the code. Would like to fix this when we add type annotations everywhere.",
+      "range": {
+        "startLine": 1173,
+        "startChar": 39,
+        "endLine": 1173,
+        "endChar": 40
+      },
+      "revId": "0a74ab7fbfb4a86cfe3ff3761d162b9a3dc97694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
