@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91f44081_a2d5756c",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-10-21T15:45:05Z",
+      "side": 0,
+      "message": "it is used by SOM.\n\nhttps://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_chrome.sql;l\u003d39?q\u003dtest_name%20f:sheriff\n\nWe need to either not delete it, or update SOM to read from both.\n\n  IFNULL(test_metadata.name, (SELECT value FROM UNNEST(tags) WHERE key \u003d \"test_name\")) as test_name",
+      "revId": "1e534c4405edbdbe3b8c8e790d46c1eb42874a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01040470_db26b940",
+        "filename": "go/src/infra/tools/result_adapter/json.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-10-21T15:45:05Z",
+      "side": 0,
+      "message": "same here",
+      "revId": "1e534c4405edbdbe3b8c8e790d46c1eb42874a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
