@@ -152,6 +152,30 @@
       },
       "revId": "a43d67ff52e919704a11a69af840b31a0f452800",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cefacce_69f73855",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-10-21T18:32:09Z",
+      "side": 1,
+      "message": "Ah, I might be missing something, but given this I believe our current implementation may not be meeting the standard prescribed in field_mask\n\n```\nupdate_mask \u003d [issue.owner]\napi_delta \u003d {  issue: {name: \u0027...\u0027}}\n```\nis specified to make no change to issue.owner\nsame for\n```api_delta \u003d {  issue: {name: \u0027...\u0027, owner: {}}}```\n\n\nIf I understand correctly, only\n\n```update_mask \u003d [issue.owner.user]```\n\nshould reset user to the default proto value",
+      "parentUuid": "66a0b8d4_0e9edeca",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 79
+      },
+      "revId": "a43d67ff52e919704a11a69af840b31a0f452800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
