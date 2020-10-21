@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84cb1c0b_0de0523d",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-10-21T01:00:59Z",
+      "side": 1,
+      "message": "IIUC, We will need to migrate existing TestLocation data in Flake Entity.",
+      "parentUuid": "8b7e074b_05c8dc53",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 42
+      },
+      "revId": "aafbda2371d35a82294f92a5efd7ed6e5584954b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "014587ae_626ac6fd",
         "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
         "patchSetId": 3
