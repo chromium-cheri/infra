@@ -168,6 +168,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a576a6c0_a2635084",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-10-21T16:16:42Z",
+      "side": 1,
+      "message": "I guess I\u0027m mistaken. I was under assumption that changing package for an Entity would somehow affect the way it is marshalled/unmarshalled to/from storage. \n\nI\u0027ve made the change: https://chromium-review.googlesource.com/c/infra/infra/+/2490405\n\nThanks for pushing back on this.",
+      "parentUuid": "59f6deaa_6350b9e6",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 42
+      },
+      "revId": "aafbda2371d35a82294f92a5efd7ed6e5584954b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "014587ae_626ac6fd",
