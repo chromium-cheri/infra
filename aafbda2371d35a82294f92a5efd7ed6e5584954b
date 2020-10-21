@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59f6deaa_6350b9e6",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-10-21T05:43:53Z",
+      "side": 1,
+      "message": "Can you help me better understand it? Why Flake entity needs to be migrated?",
+      "parentUuid": "84cb1c0b_0de0523d",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 42
+      },
+      "revId": "aafbda2371d35a82294f92a5efd7ed6e5584954b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "014587ae_626ac6fd",
         "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
         "patchSetId": 3
