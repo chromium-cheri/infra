@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52708d99_57b36a34",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-21T17:29:59Z",
+      "side": 1,
+      "message": "Make this type:\n\n  type processor func(*indexPack, *gnTarget, bool) (*processedTarget, error)\n\nso this would look something like:\n\n  []processor{protoTargetProcessor, mojomTargetProcessor}",
+      "range": {
+        "startLine": 19,
+        "startChar": 19,
+        "endLine": 19,
+        "endChar": 78
+      },
+      "revId": "ba06ab1447e869d0a9e766c60b598d6ae6cc09ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f47c527c_5dfe1f2a",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-21T17:29:59Z",
+      "side": 1,
+      "message": "Not used",
+      "revId": "ba06ab1447e869d0a9e766c60b598d6ae6cc09ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad926d1d_fee9ad97",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-21T17:29:59Z",
+      "side": 1,
+      "message": "you can use struct and unmarshal json to it. I think that would be easier than constantly casting and checking existence of specific keys.",
+      "range": {
+        "startLine": 26,
+        "startChar": 17,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "ba06ab1447e869d0a9e766c60b598d6ae6cc09ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45c26d31_173d1e1d",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-21T17:29:59Z",
+      "side": 1,
+      "message": "I feel this could be it\u0027s own struct. This way we can avoid global variables, while also providing better interface to work from `main`.\n\n  type GnTargets struct {\n    filePath string\n    processors []processor\n    targets chan *gnTarget\n    mutex sync.Mutex\n    channelPopulated bool\n  }\n\n  NewGnTargets(string gnTargetsPath) (*GnTargets) {\n    // sets up processors\n    // stores gnTargetsPath\n  }\n\n  func (gnTargets *GnTargets) populateChannel() {\n    // mutex.Lock()\n    // defer mutex.Unlock()\n    // if channelPopulated { return }\n    // panics on any error\n    // reads from gnTargtets.filePath, serializes into gnTargetsMap map[string]map[string]interface{}\n    // writes to gnTargets.targets channel\n  }\n \n  func (gnTargets *GnTargets) ProcessGnTargets(targetUnitOut chan\u003c- *kpb.CompilationUnit, targetDataOut chan\u003c- string, procFiles bool) {\n    // if !channelPopulated {go gnTargets.populateChannel()}\n    // reads from gnTargets.targets channel\n  }\n\nIn main:\n\n  gnTargets :\u003d NewGnTargets(\"gn_target.json\")\n  for i :\u003d 0; i \u003c N_routines; i++ {\n     gnTargets.ProcessGnTargets(...)\n  }",
+      "revId": "ba06ab1447e869d0a9e766c60b598d6ae6cc09ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75144f9e_6380fe09",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-21T17:29:59Z",
+      "side": 1,
+      "message": "If type is introduced, this becomes:\n\n  processors []processor",
+      "range": {
+        "startLine": 66,
+        "startChar": 38,
+        "endLine": 66,
+        "endChar": 110
+      },
+      "revId": "ba06ab1447e869d0a9e766c60b598d6ae6cc09ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0caaa820_47311759",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-21T17:29:59Z",
+      "side": 1,
+      "message": "no need to else",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 9
+      },
+      "revId": "ba06ab1447e869d0a9e766c60b598d6ae6cc09ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "052fd29b_0c958b29",
+        "filename": "go/src/infra/cmd/package_index/mojom.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-21T17:29:59Z",
+      "side": 1,
+      "message": "add type and make it explicit in parameters instead of casting here",
+      "range": {
+        "startLine": 52,
+        "startChar": 38,
+        "endLine": 52,
+        "endChar": 63
+      },
+      "revId": "ba06ab1447e869d0a9e766c60b598d6ae6cc09ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d879ef8a_f064e451",
+        "filename": "go/src/infra/cmd/package_index/mojom.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-21T17:29:59Z",
+      "side": 1,
+      "message": "instead of passing indexPack, provide arguments it needs directly",
+      "range": {
+        "startLine": 185,
+        "startChar": 26,
+        "endLine": 185,
+        "endChar": 39
+      },
+      "revId": "ba06ab1447e869d0a9e766c60b598d6ae6cc09ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12f8698f_c022ce73",
+        "filename": "go/src/infra/cmd/package_index/mojom.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-21T17:29:59Z",
+      "side": 1,
+      "message": "move this up so it would be grouped with the rest of mojomTarget methods",
+      "revId": "ba06ab1447e869d0a9e766c60b598d6ae6cc09ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
