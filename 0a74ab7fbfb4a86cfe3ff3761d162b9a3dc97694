@@ -39,6 +39,30 @@
       },
       "revId": "0a74ab7fbfb4a86cfe3ff3761d162b9a3dc97694",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb6f0c97_b5eef952",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-10-21T20:49:02Z",
+      "side": 1,
+      "message": "oops I didn\u0027t mean to leave these old comments in here :)\n\nwill fix in a new patchset",
+      "parentUuid": "dba4e38a_df7cdfdd",
+      "range": {
+        "startLine": 1173,
+        "startChar": 39,
+        "endLine": 1173,
+        "endChar": 40
+      },
+      "revId": "0a74ab7fbfb4a86cfe3ff3761d162b9a3dc97694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
