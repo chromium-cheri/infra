@@ -149,10 +149,9 @@ func (r *GTestResults) ToProtos(ctx context.Context) ([]*sinkpb.TestResult, erro
 			Expected: true,
 			Status:   pb.TestStatus_SKIP,
 			Tags: pbutil.StringPairs(
-				// Store the original Gtest test name.
-				"test_name", name,
 				"disabled_test", "true",
 			),
+			TestMetadata: &pb.TestMetadata{Name: name},
 		}
 		tr.Tags = append(tr.Tags, globalTags...)
 
@@ -284,13 +283,12 @@ func (r *GTestResults) convertTestResult(ctx context.Context, testID, name strin
 		Expected: expected,
 		Status:   status,
 		Tags: pbutil.StringPairs(
-			// Store the original Gtest test name.
-			"test_name", name,
 			// Store the original GTest status.
 			"gtest_status", result.Status,
 			// Store the correct output snippet.
 			"lossless_snippet", strconv.FormatBool(result.LosslessSnippet),
 		),
+		TestMetadata: &pb.TestMetadata{Name: name},
 	}
 
 	// Do not set duration if it is unknown.
@@ -357,9 +355,11 @@ func (r *GTestResults) convertTestResult(ctx context.Context, testID, name strin
 		file = stripRepeatedPrefixes(file, "../")
 		file = ensureLeadingDoubleSlash(file)
 		tr.TestLocation = &pb.TestLocation{
+			Repo:     chromiumSrcRepo,
 			FileName: file,
 			Line:     int32(loc.Line),
 		}
+		tr.TestMetadata.Location = tr.TestLocation
 	}
 
 	return tr, nil

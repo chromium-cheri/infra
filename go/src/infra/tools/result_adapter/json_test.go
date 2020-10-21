@@ -230,7 +230,6 @@ func TestJSONConversions(t *testing.T) {
 				Duration: &duration.Duration{Nanos: 3e8},
 				Tags: pbutil.StringPairs(
 					"json_format_status", "PASS",
-					"test_name", "c1/c2/t1.html",
 					"json_format_tag", "linux",
 					"json_format_tag", "ubuntu",
 					"json_format_tag", "desktop",
@@ -242,7 +241,15 @@ func TestJSONConversions(t *testing.T) {
 					},
 				},
 				TestLocation: &pb.TestLocation{
+					Repo:     chromiumSrcRepo,
 					FileName: "c1/c2/t1.html",
+				},
+				TestMetadata: &pb.TestMetadata{
+					Name: "c1/c2/t1.html",
+					Location: &pb.TestLocation{
+						Repo:     chromiumSrcRepo,
+						FileName: "c1/c2/t1.html",
+					},
 				},
 			},
 			{
@@ -252,7 +259,6 @@ func TestJSONConversions(t *testing.T) {
 				Duration: &duration.Duration{Nanos: 2e8},
 				Tags: pbutil.StringPairs(
 					"json_format_status", "PASS",
-					"test_name", "c1/c2/t1.html",
 					"json_format_tag", "linux",
 					"json_format_tag", "ubuntu",
 					"json_format_tag", "desktop",
@@ -264,7 +270,15 @@ func TestJSONConversions(t *testing.T) {
 					},
 				},
 				TestLocation: &pb.TestLocation{
+					Repo:     chromiumSrcRepo,
 					FileName: "c1/c2/t1.html",
+				},
+				TestMetadata: &pb.TestMetadata{
+					Name: "c1/c2/t1.html",
+					Location: &pb.TestLocation{
+						Repo:     chromiumSrcRepo,
+						FileName: "c1/c2/t1.html",
+					},
 				},
 			},
 			{
@@ -274,7 +288,6 @@ func TestJSONConversions(t *testing.T) {
 				Duration: &duration.Duration{Nanos: 1e8},
 				Tags: pbutil.StringPairs(
 					"json_format_status", "PASS",
-					"test_name", "c1/c2/t1.html",
 					"json_format_tag", "linux",
 					"json_format_tag", "ubuntu",
 					"json_format_tag", "desktop",
@@ -286,7 +299,15 @@ func TestJSONConversions(t *testing.T) {
 					},
 				},
 				TestLocation: &pb.TestLocation{
+					Repo:     chromiumSrcRepo,
 					FileName: "c1/c2/t1.html",
+				},
+				TestMetadata: &pb.TestMetadata{
+					Name: "c1/c2/t1.html",
+					Location: &pb.TestLocation{
+						Repo:     chromiumSrcRepo,
+						FileName: "c1/c2/t1.html",
+					},
 				},
 			},
 
@@ -298,14 +319,21 @@ func TestJSONConversions(t *testing.T) {
 				Duration: &duration.Duration{Nanos: 5e7},
 				Tags: pbutil.StringPairs(
 					"json_format_status", "PASS",
-					"test_name", "c1/c2/t2.html",
 					"json_format_tag", "linux",
 					"json_format_tag", "ubuntu",
 					"json_format_tag", "desktop",
 					originalFormatTagKey, formatJTR,
 				),
 				TestLocation: &pb.TestLocation{
+					Repo:     chromiumSrcRepo,
 					FileName: "c1/c2/t2.html",
+				},
+				TestMetadata: &pb.TestMetadata{
+					Name: "c1/c2/t2.html",
+					Location: &pb.TestLocation{
+						Repo:     chromiumSrcRepo,
+						FileName: "c1/c2/t2.html",
+					},
 				},
 			},
 			{
@@ -315,14 +343,21 @@ func TestJSONConversions(t *testing.T) {
 				Duration: &duration.Duration{Nanos: 5e7},
 				Tags: pbutil.StringPairs(
 					"json_format_status", "FAIL",
-					"test_name", "c1/c2/t2.html",
 					"json_format_tag", "linux",
 					"json_format_tag", "ubuntu",
 					"json_format_tag", "desktop",
 					originalFormatTagKey, formatJTR,
 				),
 				TestLocation: &pb.TestLocation{
+					Repo:     chromiumSrcRepo,
 					FileName: "c1/c2/t2.html",
+				},
+				TestMetadata: &pb.TestMetadata{
+					Name: "c1/c2/t2.html",
+					Location: &pb.TestLocation{
+						Repo:     chromiumSrcRepo,
+						FileName: "c1/c2/t2.html",
+					},
 				},
 			},
 			{
@@ -332,14 +367,21 @@ func TestJSONConversions(t *testing.T) {
 				Duration: &duration.Duration{Nanos: 5e7},
 				Tags: pbutil.StringPairs(
 					"json_format_status", "PASS",
-					"test_name", "c1/c2/t2.html",
 					"json_format_tag", "linux",
 					"json_format_tag", "ubuntu",
 					"json_format_tag", "desktop",
 					originalFormatTagKey, formatJTR,
 				),
 				TestLocation: &pb.TestLocation{
+					Repo:     chromiumSrcRepo,
 					FileName: "c1/c2/t2.html",
+				},
+				TestMetadata: &pb.TestMetadata{
+					Name: "c1/c2/t2.html",
+					Location: &pb.TestLocation{
+						Repo:     chromiumSrcRepo,
+						FileName: "c1/c2/t2.html",
+					},
 				},
 			},
 			{
@@ -349,14 +391,21 @@ func TestJSONConversions(t *testing.T) {
 				Duration: &duration.Duration{Nanos: 5e7},
 				Tags: pbutil.StringPairs(
 					"json_format_status", "CRASH",
-					"test_name", "c1/c2/t2.html",
 					"json_format_tag", "linux",
 					"json_format_tag", "ubuntu",
 					"json_format_tag", "desktop",
 					originalFormatTagKey, formatJTR,
 				),
 				TestLocation: &pb.TestLocation{
+					Repo:     chromiumSrcRepo,
 					FileName: "c1/c2/t2.html",
+				},
+				TestMetadata: &pb.TestMetadata{
+					Name: "c1/c2/t2.html",
+					Location: &pb.TestLocation{
+						Repo:     chromiumSrcRepo,
+						FileName: "c1/c2/t2.html",
+					},
 				},
 			},
 
@@ -367,7 +416,6 @@ func TestJSONConversions(t *testing.T) {
 				Expected: false,
 				Tags: pbutil.StringPairs(
 					"json_format_status", "FAIL",
-					"test_name", "c2/t3.html",
 					"json_format_tag", "linux",
 					"json_format_tag", "ubuntu",
 					"json_format_tag", "desktop",
@@ -383,7 +431,15 @@ func TestJSONConversions(t *testing.T) {
 					},
 				},
 				TestLocation: &pb.TestLocation{
+					Repo:     chromiumSrcRepo,
 					FileName: "c2/t3.html",
+				},
+				TestMetadata: &pb.TestMetadata{
+					Name: "c2/t3.html",
+					Location: &pb.TestLocation{
+						Repo:     chromiumSrcRepo,
+						FileName: "c2/t3.html",
+					},
 				},
 			},
 
@@ -395,13 +451,20 @@ func TestJSONConversions(t *testing.T) {
 				Duration: &duration.Duration{Nanos: 3e8},
 				Tags: pbutil.StringPairs(
 					"json_format_status", "PASS",
-					"test_name", "c2/t4.html",
 					"json_format_tag", "linux",
 					"json_format_tag", "ubuntu",
 					"json_format_tag", "desktop",
 					originalFormatTagKey, formatJTR),
 				TestLocation: &pb.TestLocation{
+					Repo:     chromiumSrcRepo,
 					FileName: "c2/t4.html",
+				},
+				TestMetadata: &pb.TestMetadata{
+					Name: "c2/t4.html",
+					Location: &pb.TestLocation{
+						Repo:     chromiumSrcRepo,
+						FileName: "c2/t4.html",
+					},
 				},
 			},
 			{
@@ -410,14 +473,21 @@ func TestJSONConversions(t *testing.T) {
 				Expected: true,
 				Tags: pbutil.StringPairs(
 					"json_format_status", "PASS",
-					"test_name", "c2/t4.html",
 					"json_format_tag", "linux",
 					"json_format_tag", "ubuntu",
 					"json_format_tag", "desktop",
 					originalFormatTagKey, formatJTR,
 				),
 				TestLocation: &pb.TestLocation{
+					Repo:     chromiumSrcRepo,
 					FileName: "c2/t4.html",
+				},
+				TestMetadata: &pb.TestMetadata{
+					Name: "c2/t4.html",
+					Location: &pb.TestLocation{
+						Repo:     chromiumSrcRepo,
+						FileName: "c2/t4.html",
+					},
 				},
 			},
 			{
@@ -426,14 +496,21 @@ func TestJSONConversions(t *testing.T) {
 				Expected: true,
 				Tags: pbutil.StringPairs(
 					"json_format_status", "PASS",
-					"test_name", "c2/t4.html",
 					"json_format_tag", "linux",
 					"json_format_tag", "ubuntu",
 					"json_format_tag", "desktop",
 					originalFormatTagKey, formatJTR,
 				),
 				TestLocation: &pb.TestLocation{
+					Repo:     chromiumSrcRepo,
 					FileName: "c2/t4.html",
+				},
+				TestMetadata: &pb.TestMetadata{
+					Name: "c2/t4.html",
+					Location: &pb.TestLocation{
+						Repo:     chromiumSrcRepo,
+						FileName: "c2/t4.html",
+					},
 				},
 			},
 
@@ -444,14 +521,21 @@ func TestJSONConversions(t *testing.T) {
 				Expected: true,
 				Tags: pbutil.StringPairs(
 					"json_format_status", "SKIP",
-					"test_name", "c2/t5.html",
 					"json_format_tag", "linux",
 					"json_format_tag", "ubuntu",
 					"json_format_tag", "desktop",
 					originalFormatTagKey, formatJTR,
 				),
 				TestLocation: &pb.TestLocation{
+					Repo:     chromiumSrcRepo,
 					FileName: "c2/t5.html",
+				},
+				TestMetadata: &pb.TestMetadata{
+					Name: "c2/t5.html",
+					Location: &pb.TestLocation{
+						Repo:     chromiumSrcRepo,
+						FileName: "c2/t5.html",
+					},
 				},
 			},
 
@@ -462,14 +546,21 @@ func TestJSONConversions(t *testing.T) {
 				Expected: true,
 				Tags: pbutil.StringPairs(
 					"json_format_status", "PASS",
-					"test_name", "c2/t6.html",
 					"json_format_tag", "linux",
 					"json_format_tag", "ubuntu",
 					"json_format_tag", "desktop",
 					originalFormatTagKey, formatJTR,
 				),
 				TestLocation: &pb.TestLocation{
+					Repo:     chromiumSrcRepo,
 					FileName: "c2/t6.html",
+				},
+				TestMetadata: &pb.TestMetadata{
+					Name: "c2/t6.html",
+					Location: &pb.TestLocation{
+						Repo:     chromiumSrcRepo,
+						FileName: "c2/t6.html",
+					},
 				},
 			},
 		})
