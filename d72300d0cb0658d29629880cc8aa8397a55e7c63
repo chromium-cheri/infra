@@ -22,6 +22,30 @@
       },
       "revId": "d72300d0cb0658d29629880cc8aa8397a55e7c63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad929540_b425d189",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/state.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-21T22:50:43Z",
+      "side": 0,
+      "message": "no need to migrate. We don\u0027t change RPC protos, so the client (e.g. skylab) is still able to get response and interpret with old protos.\n\nI test dutstate.Read() by kicking off skylab with old proto path to xixuan.ufs.api.cr.dev with new proto path, it works as expected:\n\n./skylab internal-print-bot-info -by-hostname chromeos1-row4-rack1-host4\nxixuan.ufs.api.cr.dev\n2020/10/21 15:45:59 dutstate: Try to read state for chromeos1-row4-rack1-host4\n{\"Dimensions\":{\"dut_id\":[\"a71c62b9-3e6a-4eed-8708-f9c413222c4d\"],\"dut_name\":[\"chromeos1-row4-rack1-host4\"],\"dut_state\":[\"ready\"], ...\n...",
+      "parentUuid": "3882b105_675f98a1",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "d72300d0cb0658d29629880cc8aa8397a55e7c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
