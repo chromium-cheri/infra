@@ -176,6 +176,30 @@
       },
       "revId": "a43d67ff52e919704a11a69af840b31a0f452800",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbad887b_acbcda89",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-21T19:01:17Z",
+      "side": 1,
+      "message": "I feel like both update_mask \u003d [owner] and update_mask \u003d [owner.user] could be valid for setting and unsettting because while \n[\u0027owner\u0027] does mean replace the whole Issue.owner UserValue, we are free to ignore Issue.owner.derivation because we\u0027ve marked that as output only.\n\nIs this based on documentation somewhere?",
+      "parentUuid": "0cefacce_69f73855",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 79
+      },
+      "revId": "a43d67ff52e919704a11a69af840b31a0f452800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
