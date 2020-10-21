@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3b67a8b_4c0eec5e",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-21T20:26:46Z",
+      "side": 1,
+      "message": "https://pkg.go.dev/testing#hdr-Examples",
+      "parentUuid": "e4735cb4_a1d8af94",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a603bb8_6d20fada",
         "filename": "go/src/infra/libs/lro/manager.go",
         "patchSetId": 2
@@ -166,6 +184,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "979039c0_fcc5bac3",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-21T20:26:46Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "327b71c2_425da593",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "550a8308_3d8d9076",
         "filename": "go/src/infra/libs/lro/manager.go",
         "patchSetId": 2
@@ -195,6 +231,24 @@
       "side": 1,
       "message": "Are you saying \"operation/\" + uuid?",
       "parentUuid": "550a8308_3d8d9076",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f6eb6a_ea89123b",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-21T20:26:46Z",
+      "side": 1,
+      "message": "Yes, operations/",
+      "parentUuid": "d0ccb739_633ab755",
       "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
