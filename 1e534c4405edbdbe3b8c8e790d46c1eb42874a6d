@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f3f6369_f50dc8f5",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-10-21T18:42:48Z",
+      "side": 0,
+      "message": "Ah thanks! I\u0027ll keep it.",
+      "parentUuid": "91f44081_a2d5756c",
+      "revId": "1e534c4405edbdbe3b8c8e790d46c1eb42874a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01040470_db26b940",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-10-21T15:45:05Z",
       "side": 0,
       "message": "same here",
+      "revId": "1e534c4405edbdbe3b8c8e790d46c1eb42874a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6192c5a1_8728514f",
+        "filename": "go/src/infra/tools/result_adapter/json.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-10-21T18:42:48Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "01040470_db26b940",
       "revId": "1e534c4405edbdbe3b8c8e790d46c1eb42874a6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
