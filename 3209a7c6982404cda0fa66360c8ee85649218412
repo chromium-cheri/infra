@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4735cb4_a1d8af94",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-21T03:04:47Z",
+      "side": 1,
+      "message": "Can you point me to a reference to follow?\nNot to sure about golang\n\nDoes it go in comments? Separate file?",
+      "parentUuid": "b9ae5a21_f42af7f2",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a603bb8_6d20fada",
         "filename": "go/src/infra/libs/lro/manager.go",
         "patchSetId": 2
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d294b6c_65c0ac38",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-21T03:04:47Z",
+      "side": 1,
+      "message": "```\n// Package lro provides a manager in to help create/update/delete\n// longrunning.Operations atomically.\n```",
+      "parentUuid": "8a603bb8_6d20fada",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "422478f1_ccd15c2e",
         "filename": "go/src/infra/libs/lro/manager.go",
         "patchSetId": 2
@@ -48,6 +84,24 @@
       "writtenOn": "2020-10-20T23:18:14Z",
       "side": 1,
       "message": "Does this need to be exported?  None of its fields are accessible.",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40947dd4_2c7a222d",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-21T03:04:47Z",
+      "side": 1,
+      "message": "SG, can unexport, it\u0027s actually only used by Manager",
+      "parentUuid": "422478f1_ccd15c2e",
       "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +148,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "327b71c2_425da593",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-21T03:04:47Z",
+      "side": 1,
+      "message": "Let\u0027s just remove this completely, SG?",
+      "parentUuid": "fee6400d_228e9318",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "550a8308_3d8d9076",
         "filename": "go/src/infra/libs/lro/manager.go",
         "patchSetId": 2
@@ -111,6 +183,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0ccb739_633ab755",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-21T03:04:47Z",
+      "side": 1,
+      "message": "Are you saying \"operation/\" + uuid?",
+      "parentUuid": "550a8308_3d8d9076",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f85cde90_9ec84fe9",
         "filename": "go/src/infra/libs/lro/manager.go",
         "patchSetId": 2
@@ -122,6 +212,30 @@
       "writtenOn": "2020-10-20T23:18:14Z",
       "side": 1,
       "message": "All of the error messages need to annotate with the package the error is coming from (lro) since this is now a shared lib, users need more context.",
+      "range": {
+        "startLine": 90,
+        "startChar": 21,
+        "endLine": 90,
+        "endChar": 27
+      },
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "469c9882_a4a1462d",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-21T03:04:47Z",
+      "side": 1,
+      "message": "Will prefix logs with \"lro\"",
+      "parentUuid": "f85cde90_9ec84fe9",
       "range": {
         "startLine": 90,
         "startChar": 21,
@@ -162,6 +276,24 @@
       "writtenOn": "2020-10-20T23:18:14Z",
       "side": 1,
       "message": "I recommend the design in prototype-tlw.  There\u0027s no need to clone and pass around a longrunning.Operation to the caller.  The caller only needs the operation name from New() and to update with either the result or error when done.",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2992d2e_f6e22f0c",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-21T03:04:47Z",
+      "side": 1,
+      "message": "Sure, will need to change provision a bit more then.",
+      "parentUuid": "c24fb07b_52ed4a13",
       "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
