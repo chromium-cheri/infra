@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b452746a_a6cc84f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-21T19:20:39Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1:\n\u003e \n\u003e This is based on my understanding of http://google3/google/protobuf/field_mask.proto?l\u003d86\u0026rcl\u003d317205349\n\u003e \n\u003e lines 86-130\n\u003e \n\u003e I have certainly had time getting the right meaning out of that documentation at times in the past, so please double check.\n\ni view 86-124 and 126-130 as different \u0027topics\u0027.\nif 126-130 mentioned \u0027sub-messages\u0027 instead of \u0027field\u0027 I would agree. \n\nBut i feel like 86-124 is just telling us how we can make updates to only \u0027owner.user\u0027 rather than \u0027owner\u0027\n\nwhereas 126-130 is moving on to the topic of \u0027setting to default values\u0027 and saying to set P to the default  you need specify all of P\u0027s fields where P is what the update_mask will be applied to.\n\ne.g. i don\u0027t think they\u0027re saying \u0027to set P back to the default\u0027 specify all of P\u0027s fields and all of P\u0027s subfields like [\u0027f.b.d\u0027,\u0027f.b.x\u0027, \u0027f.c\u0027]\n \n",
+      "revId": "a43d67ff52e919704a11a69af840b31a0f452800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3844f27_50c353ed",
