@@ -228,8 +228,17 @@ func TestGTestConversions(t *testing.T) {
 				tr, err := results.convertTestResult(ctx, "testId", "TestName", &GTestRunResult{Status: "SUCCESS"})
 				So(err, ShouldBeNil)
 				So(tr.TestLocation, ShouldResembleProto, &pb.TestLocation{
+					Repo:     chromiumSrcRepo,
 					FileName: "//TestFile",
 					Line:     54,
+				})
+				So(tr.TestMetadata, ShouldResembleProto, &pb.TestMetadata{
+					Name: "TestName",
+					Location: &pb.TestLocation{
+						Repo:     chromiumSrcRepo,
+						FileName: "//TestFile",
+						Line:     54,
+					},
 				})
 			})
 			Convey(`Clean path`, func() {
@@ -245,6 +254,7 @@ func TestGTestConversions(t *testing.T) {
 				tr, err := results.convertTestResult(ctx, "testId", "TestName", &GTestRunResult{Status: "SUCCESS"})
 				So(err, ShouldBeNil)
 				So(tr.TestLocation, ShouldResembleProto, &pb.TestLocation{
+					Repo:     chromiumSrcRepo,
 					FileName: "//TestFile",
 					Line:     54,
 				})
@@ -393,11 +403,13 @@ func TestGTestConversions(t *testing.T) {
 					Expected: true,
 					Status:   pb.TestStatus_SKIP,
 					Tags: pbutil.StringPairs(
-						"test_name", "FooTest.TestDoBarDisabled",
 						"disabled_test", "true",
 						"gtest_global_tag", "OS_LINUX",
 						"orig_format", "chromium_gtest",
 					),
+					TestMetadata: &pb.TestMetadata{
+						Name: "FooTest.TestDoBarDisabled",
+					},
 				},
 				// Iteration 1.
 				{
@@ -405,45 +417,53 @@ func TestGTestConversions(t *testing.T) {
 					Expected: true,
 					Status:   pb.TestStatus_PASS,
 					Tags: pbutil.StringPairs(
-						"test_name", "BazTest.DoesQux",
 						"gtest_status", "SUCCESS",
 						"lossless_snippet", "false",
 						"gtest_global_tag", "OS_LINUX",
 						"orig_format", "chromium_gtest",
 					),
+					TestMetadata: &pb.TestMetadata{
+						Name: "BazTest.DoesQux",
+					},
 				},
 				{
 					TestId: "BazTest.DoesQux",
 					Status: pb.TestStatus_FAIL,
 					Tags: pbutil.StringPairs(
-						"test_name", "BazTest.DoesQux",
 						"gtest_status", "FAILURE",
 						"lossless_snippet", "false",
 						"gtest_global_tag", "OS_LINUX",
 						"orig_format", "chromium_gtest",
 					),
+					TestMetadata: &pb.TestMetadata{
+						Name: "BazTest.DoesQux",
+					},
 				},
 				{
 					TestId: "FooTest.DoesBar",
 					Status: pb.TestStatus_FAIL,
 					Tags: pbutil.StringPairs(
-						"test_name", "FooTest.DoesBar",
 						"gtest_status", "EXCESSIVE_OUTPUT",
 						"lossless_snippet", "false",
 						"gtest_global_tag", "OS_LINUX",
 						"orig_format", "chromium_gtest",
 					),
+					TestMetadata: &pb.TestMetadata{
+						Name: "FooTest.DoesBar",
+					},
 				},
 				{
 					TestId: "FooTest.DoesBar",
 					Status: pb.TestStatus_FAIL,
 					Tags: pbutil.StringPairs(
-						"test_name", "FooTest.DoesBar",
 						"gtest_status", "FAILURE_ON_EXIT",
 						"lossless_snippet", "false",
 						"gtest_global_tag", "OS_LINUX",
 						"orig_format", "chromium_gtest",
 					),
+					TestMetadata: &pb.TestMetadata{
+						Name: "FooTest.DoesBar",
+					},
 				},
 
 				// Iteration 2.
@@ -452,46 +472,54 @@ func TestGTestConversions(t *testing.T) {
 					Expected: true,
 					Status:   pb.TestStatus_PASS,
 					Tags: pbutil.StringPairs(
-						"test_name", "BazTest.DoesQux",
 						"gtest_status", "SUCCESS",
 						"lossless_snippet", "false",
 						"gtest_global_tag", "OS_LINUX",
 						"orig_format", "chromium_gtest",
 					),
+					TestMetadata: &pb.TestMetadata{
+						Name: "BazTest.DoesQux",
+					},
 				},
 				{
 					TestId:   "BazTest.DoesQux",
 					Expected: true,
 					Status:   pb.TestStatus_PASS,
 					Tags: pbutil.StringPairs(
-						"test_name", "BazTest.DoesQux",
 						"gtest_status", "SUCCESS",
 						"lossless_snippet", "false",
 						"gtest_global_tag", "OS_LINUX",
 						"orig_format", "chromium_gtest",
 					),
+					TestMetadata: &pb.TestMetadata{
+						Name: "BazTest.DoesQux",
+					},
 				},
 				{
 					TestId: "FooTest.DoesBar",
 					Status: pb.TestStatus_FAIL,
 					Tags: pbutil.StringPairs(
-						"test_name", "FooTest.DoesBar",
 						"gtest_status", "FAILURE",
 						"lossless_snippet", "false",
 						"gtest_global_tag", "OS_LINUX",
 						"orig_format", "chromium_gtest",
 					),
+					TestMetadata: &pb.TestMetadata{
+						Name: "FooTest.DoesBar",
+					},
 				},
 				{
 					TestId: "FooTest.DoesBar",
 					Status: pb.TestStatus_FAIL,
 					Tags: pbutil.StringPairs(
-						"test_name", "FooTest.DoesBar",
 						"gtest_status", "FAILURE_ON_EXIT",
 						"lossless_snippet", "false",
 						"gtest_global_tag", "OS_LINUX",
 						"orig_format", "chromium_gtest",
 					),
+					TestMetadata: &pb.TestMetadata{
+						Name: "FooTest.DoesBar",
+					},
 				},
 			}
 			So(testResults, ShouldHaveLength, len(expected))

@@ -149,12 +149,11 @@ func (r *GTestResults) ToProtos(ctx context.Context) ([]*sinkpb.TestResult, erro
 			Expected: true,
 			Status:   pb.TestStatus_SKIP,
 			Tags: pbutil.StringPairs(
-				// Store the original Gtest test name.
-				"test_name", name,
 				"disabled_test", "true",
 			),
 		}
 		tr.Tags = append(tr.Tags, globalTags...)
+		tr.TestMetadata = &pb.TestMetadata{Name: name}
 
 		ret = append(ret, tr)
 	}
@@ -284,8 +283,6 @@ func (r *GTestResults) convertTestResult(ctx context.Context, testID, name strin
 		Expected: expected,
 		Status:   status,
 		Tags: pbutil.StringPairs(
-			// Store the original Gtest test name.
-			"test_name", name,
 			// Store the original GTest status.
 			"gtest_status", result.Status,
 			// Store the correct output snippet.
@@ -349,6 +346,10 @@ func (r *GTestResults) convertTestResult(ctx context.Context, testID, name strin
 		tr.Artifacts = map[string]*sinkpb.Artifact{"stack_trace": a}
 	}
 
+	tr.TestMetadata = &pb.TestMetadata{
+		Name: name,
+	}
+
 	// Store the test code location.
 	if loc, ok := r.TestLocations[name]; ok {
 		file := normalizePath(loc.File)
@@ -357,9 +358,11 @@ func (r *GTestResults) convertTestResult(ctx context.Context, testID, name strin
 		file = stripRepeatedPrefixes(file, "../")
 		file = ensureLeadingDoubleSlash(file)
 		tr.TestLocation = &pb.TestLocation{
+			Repo:     chromiumSrcRepo,
 			FileName: file,
 			Line:     int32(loc.Line),
 		}
+		tr.TestMetadata.Location = tr.TestLocation
 	}
 
 	return tr, nil
