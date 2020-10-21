@@ -1164,16 +1164,13 @@ def ApplyIssueDelta(cnxn, issue_service, issue, delta, config):
         remove_ref = remove_issue.project_name, remove_issue.local_id
         impacted_iids.add(issue.merged_into)
       except exceptions.NoSuchIssueException:
-        pass
+        pass  # untested
 
-    if federated.IsShortlinkValid(delta.merged_into_external):
-      add_ref = tracker_pb2.DanglingIssueRef(
-          ext_issue_identifier=delta.merged_into_external)
-    else:
-      add_ref = None
-
+    add_ref = tracker_pb2.DanglingIssueRef(
+        ext_issue_identifier=delta.merged_into_external)
     issue.merged_into = 0
     issue.merged_into_external = delta.merged_into_external
+    # TODO - add or remove must be true?
     amendments.append(MakeMergedIntoAmendment([add_ref], [remove_ref],
         default_project_name=issue.project_name))
 
