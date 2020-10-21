@@ -282,6 +282,30 @@
       },
       "revId": "a43d67ff52e919704a11a69af840b31a0f452800",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0af37f4a_0bef94c0",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-21T20:45:09Z",
+      "side": 1,
+      "message": "Comment removed by: Joanna Wang; Reason: commented on wrong thread",
+      "parentUuid": "e8a492a8_cc4128b9",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 79
+      },
+      "revId": "a43d67ff52e919704a11a69af840b31a0f452800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
