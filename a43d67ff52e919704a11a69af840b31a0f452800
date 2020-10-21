@@ -104,6 +104,30 @@
       },
       "revId": "a43d67ff52e919704a11a69af840b31a0f452800",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0a1633_914fa9f0",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-10-21T16:04:32Z",
+      "side": 1,
+      "message": "1. Overall this is odd that we need to do this workaround. Is the some way we\u0027re misusing the library that should handle this for us?\n\n2. Yes, we accept ext_identifier for merged_into_issue_ref https://screenshot.googleplex.com/4LyFnK7HFAZcvce",
+      "parentUuid": "2e52554a_1b10f1ac",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 79
+      },
+      "revId": "a43d67ff52e919704a11a69af840b31a0f452800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
