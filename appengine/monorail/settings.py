@@ -416,14 +416,23 @@ spam_allowlisted_suffixes = (
 
 # These users default to getting a UX that is more similar to
 # corporate systems that they are familiar with.
-corp_mode_user_groups = [
-  'chromeos-all@google.com',
-  'chromeos-acl@google.com',
-  'chromeos-fte-tvc@google.com',
-  'chromeos-fte-tvc@chromium.org',
-  'create-team@google.com',
-  'test-corp-mode@google.com',
-  ]
+restrict_new_issues_user_groups = [
+    'chromeos-all@google.com',
+    'chromeos-acl@google.com',
+    'chromeos-fte-tvc@google.com',
+    'chromeos-fte-tvc@chromium.org',
+    'create-team@google.com',
+    'test-corp-mode@google.com',
+]
+
+public_issue_notice_user_groups = [
+    'chromeos-all@google.com',
+    'chromeos-acl@google.com',
+    'chromeos-fte-tvc@google.com',
+    'chromeos-fte-tvc@chromium.org',
+    'create-team@google.com',
+    'test-corp-mode@google.com',
+]
 
 # These email suffixes are allowed to create new alert bugs via email.
 alert_allowlisted_suffixes = ('@google.com',)
