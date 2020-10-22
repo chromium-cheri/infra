@@ -152,6 +152,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6ea6077_4c1333fc",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-22T21:10:43Z",
+      "side": 1,
+      "message": "should GnTargetInterface be put into a list instead? in the case that the buffered channel size \u003c # of gn targets, sending to the channel would block since receives would need to wait until all gn targets have gone through dataFileToKzip",
+      "parentUuid": "bcc9edfb_a1ff2029",
+      "range": {
+        "startLine": 123,
+        "startChar": 13,
+        "endLine": 123,
+        "endChar": 17
+      },
+      "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bb0ef42_4a3263e5",
         "filename": "go/src/infra/cmd/package_index/gntarget.go",
         "patchSetId": 3
@@ -163,6 +187,24 @@
       "writtenOn": "2020-10-22T00:42:11Z",
       "side": 1,
       "message": "after this line:\n\n  gnTargets.waitGroup.Done()\n  gnTarget.waitGroup.Wait()\n\n  process channel that contains GnTargetInterface",
+      "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d0ea4b_1bb845dc",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-22T21:10:43Z",
+      "side": 1,
+      "message": "Unit processing would need to wait until dataFileToKzip finishes so this would need to pass in a dataFileKzipWg or be put in a separate method to be called in main after waiting for dataFileKzipWg",
+      "parentUuid": "2bb0ef42_4a3263e5",
       "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
