@@ -19,6 +19,7 @@ import (
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
 	"infra/unifiedfleet/app/model/state"
+	"infra/unifiedfleet/app/util"
 )
 
 func TestMachineRegistration(t *testing.T) {
@@ -220,7 +221,9 @@ func TestMachineRegistration(t *testing.T) {
 						},
 					},
 				},
+				Realm: util.BrowserLabAdminRealm,
 			}
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsCreate, util.BrowserLabAdminRealm)
 			m, err := MachineRegistration(ctx, machine)
 			So(err, ShouldBeNil)
 			So(m, ShouldResembleProto, machine)
@@ -267,6 +270,20 @@ func TestMachineRegistration(t *testing.T) {
 			So(changes[0].GetNewValue(), ShouldEqual, LifeCycleRegistration)
 			So(changes[0].GetEventLabel(), ShouldEqual, "machine")
 		})
+
+		Convey("Register machine - permission denied", func() {
+			machine := &ufspb.Machine{
+				Name: "machine-os-4",
+				Device: &ufspb.Machine_ChromeosMachine{
+					ChromeosMachine: &ufspb.ChromeOSMachine{},
+				},
+				Realm: util.AtlLabAdminRealm,
+			}
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsGet, util.AtlLabAdminRealm)
+			_, err := MachineRegistration(ctx, machine)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, PermissionDenied)
+		})
 	})
 }
 
@@ -279,7 +296,7 @@ func TestUpdateMachine(t *testing.T) {
 				Name: "machine-10",
 			}
 			_, err := UpdateMachine(ctx, machine, nil)
-			So(err.Error(), ShouldContainSubstring, "There is no Machine with MachineID machine-10 in the system.")
+			So(err.Error(), ShouldContainSubstring, NotFound)
 		})
 
 		Convey("Update new machine with non existing resource", func() {
@@ -310,6 +327,7 @@ func TestUpdateMachine(t *testing.T) {
 				Device: &ufspb.Machine_ChromeBrowserMachine{
 					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{},
 				},
+				Realm: util.BrowserLabAdminRealm,
 			}
 			_, err := registration.CreateMachine(ctx, machine)
 			registration.CreateNic(ctx, &ufspb.Nic{
@@ -356,7 +374,9 @@ func TestUpdateMachine(t *testing.T) {
 						ChromePlatform: "chromePlatform-2",
 					},
 				},
+				Realm: util.BrowserLabAdminRealm,
 			}
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateMachine(ctx, machine, nil)
 			So(err, ShouldBeNil)
 			So(resp, ShouldResembleProto, machine)
@@ -503,6 +523,23 @@ func TestUpdateMachine(t *testing.T) {
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "kvm port A1 of kvm-update-duplicate1 is already occupied")
 		})
+
+		Convey("Update machine - permission denied", func() {
+			machine := &ufspb.Machine{
+				Name: "machine-os-4",
+				Device: &ufspb.Machine_ChromeosMachine{
+					ChromeosMachine: &ufspb.ChromeOSMachine{},
+				},
+				Realm: util.AtlLabAdminRealm,
+			}
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsCreate, util.AtlLabAdminRealm)
+			_, err := registration.CreateMachine(ctx, machine)
+			So(err, ShouldBeNil)
+
+			_, err = UpdateMachine(ctx, machine, nil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, PermissionDenied)
+		})
 	})
 }
 
@@ -512,7 +549,8 @@ func TestDeleteMachine(t *testing.T) {
 	Convey("DeleteMachine", t, func() {
 		Convey("Delete machine by existing ID with machineLSE reference", func() {
 			machine1 := &ufspb.Machine{
-				Name: "machine-3",
+				Name:  "machine-3",
+				Realm: util.AtlLabAdminRealm,
 			}
 			_, err := registration.CreateMachine(ctx, machine1)
 			So(err, ShouldBeNil)
@@ -524,6 +562,7 @@ func TestDeleteMachine(t *testing.T) {
 			_, err = inventory.CreateMachineLSE(ctx, machineLSE1)
 			So(err, ShouldBeNil)
 
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsDelete, util.AtlLabAdminRealm)
 			err = DeleteMachine(ctx, "machine-3")
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, CannotDelete)
@@ -628,6 +667,20 @@ func TestDeleteMachine(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(msgs, ShouldHaveLength, 1)
 			So(msgs[0].Delete, ShouldBeTrue)
+		})
+
+		Convey("Delete machine - Permission denied", func() {
+			machine2 := &ufspb.Machine{
+				Name:  "machine-6",
+				Realm: util.AtlLabAdminRealm,
+			}
+			_, err := registration.CreateMachine(ctx, machine2)
+			So(err, ShouldBeNil)
+
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsCreate, util.AtlLabAdminRealm)
+			err = DeleteMachine(ctx, "machine-6")
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, PermissionDenied)
 		})
 	})
 }
@@ -744,10 +797,12 @@ func TestRenameMachine(t *testing.T) {
 				Device: &ufspb.Machine_ChromeBrowserMachine{
 					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{},
 				},
+				Realm: util.BrowserLabAdminRealm,
 			}
 			_, err = registration.CreateMachine(ctx, machine)
 			So(err, ShouldBeNil)
 
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			res, err := RenameMachine(ctx, "machine-10", "machine-202")
 			So(err, ShouldBeNil)
 			So(res.Name, ShouldEqual, "machine-202")
@@ -825,7 +880,7 @@ func TestRenameMachine(t *testing.T) {
 		Convey("Rename a non-existing Machine", func() {
 			_, err := RenameMachine(ctx, "machine-11", "machine-211")
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, "There is no Machine with MachineID machine-11 in the system")
+			So(err.Error(), ShouldContainSubstring, NotFound)
 		})
 		Convey("Rename a Machine to an already existing machine name", func() {
 			machine := &ufspb.Machine{
@@ -849,6 +904,23 @@ func TestRenameMachine(t *testing.T) {
 			_, err = RenameMachine(ctx, "machine-12", "machine-212")
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "Machine machine-212 already exists in the system")
+		})
+
+		Convey("Rename a Machine - permission denied", func() {
+			machine := &ufspb.Machine{
+				Name: "machine-13",
+				Device: &ufspb.Machine_ChromeBrowserMachine{
+					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{},
+				},
+				Realm: util.BrowserLabAdminRealm,
+			}
+			_, err := registration.CreateMachine(ctx, machine)
+			So(err, ShouldBeNil)
+
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsGet, util.BrowserLabAdminRealm)
+			_, err = RenameMachine(ctx, "machine-13", "machine-313")
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, PermissionDenied)
 		})
 	})
 }
