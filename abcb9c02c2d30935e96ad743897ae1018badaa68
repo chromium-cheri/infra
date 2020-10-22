@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ed82b39_8573eeb0",
+        "filename": "go/src/infra/unifiedfleet/app/util/realm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-22T17:52:45Z",
+      "side": 1,
+      "message": "I updated realm for all Machines/Racks in prod/dev in default namespace.",
+      "parentUuid": "a747ef48_fff40a6a",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 52
+      },
+      "revId": "abcb9c02c2d30935e96ad743897ae1018badaa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8f5f85f_be46c929",
         "filename": "go/src/infra/unifiedfleet/app/util/realm.go",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-22T17:50:42Z",
       "side": 1,
       "message": "why it\u0027s not private? If it should be private, I feel this helper function doesn\u0027t save too much as there\u0027s only one operation inside this helper function...",
+      "range": {
+        "startLine": 84,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 18
+      },
+      "revId": "abcb9c02c2d30935e96ad743897ae1018badaa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a774931_3593afd7",
+        "filename": "go/src/infra/unifiedfleet/app/util/realm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-22T17:52:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c8f5f85f_be46c929",
       "range": {
         "startLine": 84,
         "startChar": 5,
