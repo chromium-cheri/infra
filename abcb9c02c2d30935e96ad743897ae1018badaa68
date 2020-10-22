@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64dd3703_e5cefe5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-22T16:48:27Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "abcb9c02c2d30935e96ad743897ae1018badaa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc8b2265_5c7bf419",
+        "filename": "go/src/infra/unifiedfleet/app/util/realm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-10-22T16:48:27Z",
+      "side": 1,
+      "message": "Wouldn\u0027t switch statement with fall through be easier to read/maintain here?",
+      "range": {
+        "startLine": 116,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 24
+      },
+      "revId": "abcb9c02c2d30935e96ad743897ae1018badaa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
