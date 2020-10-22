@@ -22,6 +22,30 @@
       },
       "revId": "56c764554e47cf45959fe88c7279dfece7d4fda9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97d94394_4edb6576",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-10-22T20:48:21Z",
+      "side": 1,
+      "message": "Yes. it is better to do nothing if we fail to parse it. That will reset the topology.",
+      "parentUuid": "c40eb400_0cbc3a18",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 19
+      },
+      "revId": "56c764554e47cf45959fe88c7279dfece7d4fda9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
