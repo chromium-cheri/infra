@@ -1,0 +1,210 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81562d72_13fd236a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-22T00:42:11Z",
+      "side": 1,
+      "message": "I feel the code can be simplified with removal of procFiles bool parameter, and restructuring how we collect data.\n\nThe only downside is that channel for gnTargetInterface will be filled before any consumers are ready to process them. We risk heaving a deadlock there, but we can\u0027t move forward with processing GnTargets until all files are processed first. We know what the channel size should be based on number of gnTargets (that is upper bound), and with that we eliminate the risk of deadlocking.",
+      "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20a21204_dfc0da75",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-22T00:42:11Z",
+      "side": 1,
+      "message": "I think it would be easier if this is not processedTarget but something like GnTargetInterface where you would have methods GetUtil() and GetFiles()\n\n  type GnTargetInterface interface {\n    GetUtil() (*kpb.CompilationUnit, error)\n    GetFiles() ([]string, error)\n  }",
+      "range": {
+        "startLine": 22,
+        "startChar": 34,
+        "endLine": 22,
+        "endChar": 49
+      },
+      "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0bfae39_3d98d9ab",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-22T00:42:11Z",
+      "side": 1,
+      "message": "Let\u0027s just have targetChan for gnTarget. We also need to introduce channel for GnTargetInterface, which will be used for processing units. We also need a wait group to ensure all files are processed before moving forward with target processing.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d57fc717_156cd138",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-22T00:42:11Z",
+      "side": 1,
+      "message": "I don\u0027t like this flag, as it pollutes a lot of code. Let\u0027s remove it with suggestions in other comments",
+      "range": {
+        "startLine": 108,
+        "startChar": 94,
+        "endLine": 108,
+        "endChar": 110
+      },
+      "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29bade0c_eb3b0448",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-22T00:42:11Z",
+      "side": 1,
+      "message": "this wouldn\u0027t need to be passed",
+      "range": {
+        "startLine": 110,
+        "startChar": 31,
+        "endLine": 110,
+        "endChar": 40
+      },
+      "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ffdc9c3_4495cb06",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-22T00:42:11Z",
+      "side": 1,
+      "message": "gnTargets.waitGroup.Add(1)",
+      "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcc9edfb_a1ff2029",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-22T00:42:11Z",
+      "side": 1,
+      "message": "if proc returns GnTargetInterface, we can put it in another channel for processing units later on.",
+      "range": {
+        "startLine": 123,
+        "startChar": 13,
+        "endLine": 123,
+        "endChar": 17
+      },
+      "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bb0ef42_4a3263e5",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-22T00:42:11Z",
+      "side": 1,
+      "message": "after this line:\n\n  gnTargets.waitGroup.Done()\n  gnTarget.waitGroup.Wait()\n\n  process channel that contains GnTargetInterface",
+      "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4483b5f7_b85757a0",
+        "filename": "go/src/infra/cmd/package_index/mojom.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-22T00:42:11Z",
+      "side": 1,
+      "message": "this returns GnTargetInterface, and it can be returned on line 212",
+      "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e96bd1db_72304b42",
+        "filename": "go/src/infra/cmd/package_index/proto.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-22T00:42:11Z",
+      "side": 1,
+      "message": "same as mojom.go",
+      "range": {
+        "startLine": 238,
+        "startChar": 35,
+        "endLine": 238,
+        "endChar": 51
+      },
+      "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
