@@ -309,6 +309,12 @@ SPECS.update({
             pyversions=['py2'],
         ),
         SourceOrPrebuilt(
+            'numpy',
+            '1.19.2',
+            skip_plat=('mac-x64-cp38',),
+            pyversions=['py3'],
+        ),
+        SourceOrPrebuilt(
             'pandas',
             '1.1.3',
             packaged=[],
