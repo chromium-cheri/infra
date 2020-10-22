@@ -16,6 +16,29 @@
       "message": "Hi, can you help to review this CL? Thanks. (I\u0027ve tested in Dev with different combinations of pageToken and index tags. All looks good.)",
       "revId": "a7fb1d017866006e045d83c5d6671dd40a9f7dcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4454b21e_7eb19c75",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2020-10-22T23:28:50Z",
+      "side": 1,
+      "message": "The reason to convert db cursor to the id str here instead of inside `fetch_page_async()` is that fetch func is also be used by `peek()` in the leasing feature.",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 49
+      },
+      "revId": "a7fb1d017866006e045d83c5d6671dd40a9f7dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
