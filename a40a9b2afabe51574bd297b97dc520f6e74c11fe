@@ -1,0 +1,245 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39159375_055eced3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-10-22T21:01:40Z",
+      "side": 1,
+      "message": "This is awesome! Thanks for working on this. Partial review for now with a few nits since I have a lot of meetings and may not be able to finish up a full review until tomorrow. \n\nHigh level question - is it possible to set up ES Lint to work for these files? That might help with automatically fixing some style cases like var vs. let/const. I\u0027m not super familiar with AppScript, so I don\u0027t know if the syntax is different than standard JS, but if i\u0027s the same, ES Lint would be awesome. :)",
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "805332c7_cb6abe70",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-10-22T21:01:40Z",
+      "side": 1,
+      "message": "Nit: for multi-line JS comments, it usually more standard to start the comment on the second line. See: https://google.github.io/styleguide/jsguide.html#formatting-block-comment-style",
+      "range": {
+        "startLine": 5,
+        "startChar": 4,
+        "endLine": 5,
+        "endChar": 36
+      },
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de59a208_97127f85",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-10-22T21:01:40Z",
+      "side": 1,
+      "message": "Nit: crbug.com link instead?",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "240288cb_6edc3b78",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-10-22T21:01:40Z",
+      "side": 1,
+      "message": "Nit: We decided on `{string\u003d} filter` as the standard format for optional JS docs, rather than `{string} filter`, per the Google JS style guide.",
+      "range": {
+        "startLine": 107,
+        "startChar": 19,
+        "endLine": 107,
+        "endChar": 27
+      },
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98abf054_f48bdf7f",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-10-22T21:01:40Z",
+      "side": 1,
+      "message": "Nit: Should this be var i, let i, or similar?",
+      "range": {
+        "startLine": 207,
+        "startChar": 7,
+        "endLine": 207,
+        "endChar": 13
+      },
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "696aeb48_5cdb9bca",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-10-22T21:01:40Z",
+      "side": 1,
+      "message": "Nit: \u003d\u003d\u003d instead of \u003d\u003d?",
+      "range": {
+        "startLine": 212,
+        "startChar": 35,
+        "endLine": 212,
+        "endChar": 37
+      },
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35edecf2_2f942766",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-10-22T21:01:40Z",
+      "side": 1,
+      "message": "Nit: space?",
+      "range": {
+        "startLine": 357,
+        "startChar": 79,
+        "endLine": 357,
+        "endChar": 81
+      },
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6b4c04a_d2637ffc",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-10-22T21:01:40Z",
+      "side": 1,
+      "message": "Nit: Prefer arrow functions over the function keywoard. ie: (addRef) \u003d\u003e {} (and below)\n\nSee: https://google.github.io/styleguide/jsguide.html#features-functions-arrow-functions",
+      "range": {
+        "startLine": 359,
+        "startChar": 28,
+        "endLine": 359,
+        "endChar": 44
+      },
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1358615_7e3437c0",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-10-22T21:01:40Z",
+      "side": 1,
+      "message": "Nit: space?",
+      "range": {
+        "startLine": 394,
+        "startChar": 82,
+        "endLine": 394,
+        "endChar": 84
+      },
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "112eb680_aaec01c1",
+        "filename": "appengine/monorail/api/v3/apps-script-client/helpers.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-10-22T21:01:40Z",
+      "side": 1,
+      "message": "Less famiair with AppScript\u0027s environment - are let and const supported? If so, usually \u0027const\u0027 would be recommended for something like this.",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 5
+      },
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a32b26_04b2aa70",
+        "filename": "appengine/monorail/api/v3/apps-script-client/helpers.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-10-22T21:01:40Z",
+      "side": 1,
+      "message": "Nit: If possible, usually, for readability, I recommend ES template strings when there\u0027s more than two things being concatenated. ie:\n\n`projects/${project}/issues/${id}`",
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
