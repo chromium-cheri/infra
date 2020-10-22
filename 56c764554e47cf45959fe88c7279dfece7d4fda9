@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c40eb400_0cbc3a18",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-10-22T18:50:07Z",
+      "side": 1,
+      "message": "Just so I understand, we don\u0027t want to return the error if there is one? i.e. if the ServoTopology can\u0027t be decoded, we just don\u0027t set it?",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 19
+      },
+      "revId": "56c764554e47cf45959fe88c7279dfece7d4fda9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
