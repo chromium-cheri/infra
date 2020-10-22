@@ -19,6 +19,7 @@ import (
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
 	"infra/unifiedfleet/app/model/state"
+	"infra/unifiedfleet/app/util"
 )
 
 func TestRackRegistration(t *testing.T) {
@@ -31,7 +32,9 @@ func TestRackRegistration(t *testing.T) {
 				Rack: &ufspb.Rack_ChromeBrowserRack{
 					ChromeBrowserRack: &ufspb.ChromeBrowserRack{},
 				},
+				Realm: util.BrowserLabAdminRealm,
 			}
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsCreate, util.BrowserLabAdminRealm)
 			resp, err := RackRegistration(ctx, rack)
 			So(err, ShouldBeNil)
 			So(resp, ShouldNotBeNil)
@@ -93,6 +96,20 @@ func TestRackRegistration(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(changes, ShouldHaveLength, 0)
 		})
+
+		Convey("Create new rack - permission denied", func() {
+			rack := &ufspb.Rack{
+				Name: "rack-12",
+				Rack: &ufspb.Rack_ChromeBrowserRack{
+					ChromeBrowserRack: &ufspb.ChromeBrowserRack{},
+				},
+				Realm: util.BrowserLabAdminRealm,
+			}
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsCreate, util.AtlLabAdminRealm)
+			_, err := RackRegistration(ctx, rack)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, PermissionDenied)
+		})
 	})
 }
 
@@ -106,7 +123,7 @@ func TestUpdateRack(t *testing.T) {
 			}
 			_, err := UpdateRack(ctx, rack, nil)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, "There is no Rack with RackID rack-1 in the system.")
+			So(err.Error(), ShouldContainSubstring, NotFound)
 		})
 
 		Convey("Update existing rack", func() {
@@ -115,6 +132,7 @@ func TestUpdateRack(t *testing.T) {
 				Rack: &ufspb.Rack_ChromeBrowserRack{
 					ChromeBrowserRack: &ufspb.ChromeBrowserRack{},
 				},
+				Realm: util.BrowserLabAdminRealm,
 			}
 			_, err := registration.CreateRack(ctx, rack)
 			So(err, ShouldBeNil)
@@ -125,7 +143,9 @@ func TestUpdateRack(t *testing.T) {
 				Rack: &ufspb.Rack_ChromeBrowserRack{
 					ChromeBrowserRack: &ufspb.ChromeBrowserRack{},
 				},
+				Realm: util.BrowserLabAdminRealm,
 			}
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateRack(ctx, rack, nil)
 			So(err, ShouldBeNil)
 			So(resp, ShouldNotBeNil)
@@ -173,6 +193,31 @@ func TestUpdateRack(t *testing.T) {
 			So(resp.GetCapacityRu(), ShouldEqual, 100)
 			So(resp.GetTags(), ShouldResemble, []string{"atl", "megarack"})
 		})
+
+		Convey("Update rack - permission denied", func() {
+			rack := &ufspb.Rack{
+				Name: "rack-21",
+				Rack: &ufspb.Rack_ChromeBrowserRack{
+					ChromeBrowserRack: &ufspb.ChromeBrowserRack{},
+				},
+				Realm: util.BrowserLabAdminRealm,
+			}
+			_, err := registration.CreateRack(ctx, rack)
+			So(err, ShouldBeNil)
+
+			rack = &ufspb.Rack{
+				Name: "rack-21",
+				Tags: []string{"tag-21"},
+				Rack: &ufspb.Rack_ChromeBrowserRack{
+					ChromeBrowserRack: &ufspb.ChromeBrowserRack{},
+				},
+				Realm: util.BrowserLabAdminRealm,
+			}
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.AtlLabAdminRealm)
+			_, err = UpdateRack(ctx, rack, nil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, PermissionDenied)
+		})
 	})
 }
 
@@ -182,7 +227,8 @@ func TestDeleteRack(t *testing.T) {
 	Convey("DeleteRack", t, func() {
 		Convey("Delete rack by existing ID with rackLSE reference", func() {
 			rack1 := &ufspb.Rack{
-				Name: "rack-3",
+				Name:  "rack-3",
+				Realm: util.BrowserLabAdminRealm,
 			}
 			_, err := registration.CreateRack(ctx, rack1)
 			So(err, ShouldBeNil)
@@ -194,6 +240,7 @@ func TestDeleteRack(t *testing.T) {
 			_, err = inventory.CreateRackLSE(ctx, rackLSE1)
 			So(err, ShouldBeNil)
 
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsDelete, util.BrowserLabAdminRealm)
 			err = DeleteRack(ctx, "rack-3")
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, CannotDelete)
@@ -401,6 +448,20 @@ func TestDeleteRack(t *testing.T) {
 			So(changes[0].GetOldValue(), ShouldEqual, LifeCycleRetire)
 			So(changes[0].GetNewValue(), ShouldEqual, LifeCycleRetire)
 			So(changes[0].GetEventLabel(), ShouldEqual, "rack")
+		})
+
+		Convey("Delete rack - Permission denied", func() {
+			rack1 := &ufspb.Rack{
+				Name:  "rack-31",
+				Realm: util.BrowserLabAdminRealm,
+			}
+			_, err := registration.CreateRack(ctx, rack1)
+			So(err, ShouldBeNil)
+
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsDelete, util.AtlLabAdminRealm)
+			err = DeleteRack(ctx, "rack-31")
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, PermissionDenied)
 		})
 	})
 }
