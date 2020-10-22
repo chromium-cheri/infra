@@ -39,6 +39,30 @@
       },
       "revId": "abcb9c02c2d30935e96ad743897ae1018badaa68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf6425a4_98c6496c",
+        "filename": "go/src/infra/unifiedfleet/app/util/realm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-22T17:11:20Z",
+      "side": 1,
+      "message": "Yes. Thought of it. But again there is IsInBrowserZone(ufsZone.String())  used here. We already have so many places categorizing Browser/ATL/ACS lab zones. So didnt do it here, instead used \nIsInBrowserZone(ufsZone.String()) as it was earlier. Moved this function from input.go to realm.go in this CL.\n\nWe need to clean up all places using(categorizing) zones and make it one place.",
+      "parentUuid": "fc8b2265_5c7bf419",
+      "range": {
+        "startLine": 116,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 24
+      },
+      "revId": "abcb9c02c2d30935e96ad743897ae1018badaa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
