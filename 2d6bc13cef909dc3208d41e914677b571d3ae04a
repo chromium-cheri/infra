@@ -22,6 +22,30 @@
       },
       "revId": "2d6bc13cef909dc3208d41e914677b571d3ae04a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27aa7f81_f1b6017b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-22T17:43:07Z",
+      "side": 1,
+      "message": "For now the idea is:\nRealm permission per entity only for Write operations(Create/Update/Delete/Rename) and Reserve(DUT).\n\nI dont want to restrict users from reading the resources in UFS. Unless we opensource UFS and external partners start using UFS. \nList RPC will break if we bring in read permission per entity. Latency will increase substantially that it will be unusable.\n\nBQ already allows users to read all the resources.\n\nIm going to create a document on how we are using realm for per entity based permission. This will have all the info.",
+      "parentUuid": "066c7b3d_7404d1ea",
+      "range": {
+        "startLine": 795,
+        "startChar": 1,
+        "endLine": 797,
+        "endChar": 2
+      },
+      "revId": "2d6bc13cef909dc3208d41e914677b571d3ae04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
