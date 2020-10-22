@@ -22,6 +22,30 @@
       },
       "revId": "c32c5381ce8f6d966f758d9db50ecff9eb24e458",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec779f2_77c96589",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/get_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-22T05:22:32Z",
+      "side": 1,
+      "message": "ack. Changed to lses.",
+      "parentUuid": "cf3d35be_3b449a80",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 10
+      },
+      "revId": "c32c5381ce8f6d966f758d9db50ecff9eb24e458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
