@@ -17,6 +17,7 @@ import (
 	. "infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/history"
 	"infra/unifiedfleet/app/model/registration"
+	"infra/unifiedfleet/app/util"
 )
 
 func mockDrac(id string) *ufspb.Drac {
@@ -44,7 +45,7 @@ func TestCreateDrac(t *testing.T) {
 			resp, err := CreateDrac(ctx, drac1)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, "There is no Machine with MachineID machine-5 in the system.")
+			So(err.Error(), ShouldContainSubstring, NotFound)
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "dracs/drac-1")
 			So(err, ShouldBeNil)
@@ -86,6 +87,7 @@ func TestCreateDrac(t *testing.T) {
 				Device: &ufspb.Machine_ChromeBrowserMachine{
 					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{},
 				},
+				Realm: util.BrowserLabAdminRealm,
 			}
 			_, err := registration.CreateMachine(ctx, machine)
 			So(err, ShouldBeNil)
@@ -100,6 +102,7 @@ func TestCreateDrac(t *testing.T) {
 				Name:    "drac-20",
 				Machine: "machine-10",
 			}
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsCreate, util.BrowserLabAdminRealm)
 			_, err = CreateDrac(ctx, drac)
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "There is already a drac drac-5 associated with machine machine-10")
@@ -171,6 +174,27 @@ func TestCreateDrac(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(resp, ShouldResembleProto, drac2)
 		})
+
+		Convey("Create new drac - Permission denied", func() {
+			machine := &ufspb.Machine{
+				Name: "machine-16",
+				Device: &ufspb.Machine_ChromeBrowserMachine{
+					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{},
+				},
+				Realm: util.BrowserLabAdminRealm,
+			}
+			_, err := registration.CreateMachine(ctx, machine)
+			So(err, ShouldBeNil)
+
+			drac2 := &ufspb.Drac{
+				Name:    "drac-16",
+				Machine: "machine-16",
+			}
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsCreate, util.AtlLabAdminRealm)
+			_, err = CreateDrac(ctx, drac2)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, PermissionDenied)
+		})
 	})
 }
 
@@ -190,7 +214,7 @@ func TestUpdateDrac(t *testing.T) {
 			resp, err := UpdateDrac(ctx, drac, nil)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, "There is no Drac with DracID drac-1 in the system.")
+			So(err.Error(), ShouldContainSubstring, NotFound)
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "dracs/drac-1")
 			So(err, ShouldBeNil)
@@ -198,15 +222,20 @@ func TestUpdateDrac(t *testing.T) {
 		})
 
 		Convey("Update drac with non existing switch", func() {
+			machine1 := &ufspb.Machine{
+				Name: "machine-2",
+			}
+			registration.CreateMachine(ctx, machine1)
 			drac := &ufspb.Drac{
-				Name: "drac-2",
+				Name:    "drac-2",
+				Machine: "machine-2",
 			}
 			_, err := registration.CreateDrac(ctx, drac)
 			So(err, ShouldBeNil)
 
 			drac2 := &ufspb.Drac{
 				Name:    "drac-2",
-				Machine: "machine-1",
+				Machine: "machine-2",
 				SwitchInterface: &ufspb.SwitchInterface{
 					Switch: "switch-1",
 				},
@@ -270,6 +299,7 @@ func TestUpdateDrac(t *testing.T) {
 				Device: &ufspb.Machine_ChromeBrowserMachine{
 					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{},
 				},
+				Realm: util.BrowserLabAdminRealm,
 			}
 			_, err := registration.CreateMachine(ctx, machine)
 			So(err, ShouldBeNil)
@@ -286,6 +316,7 @@ func TestUpdateDrac(t *testing.T) {
 				MacAddress: "ab:cd:ef",
 				Machine:    "machine-5",
 			}
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateDrac(ctx, drac, nil)
 			So(err, ShouldBeNil)
 			So(resp, ShouldNotBeNil)
@@ -301,8 +332,13 @@ func TestUpdateDrac(t *testing.T) {
 		})
 
 		Convey("Update drac with non existing machine", func() {
+			machine1 := &ufspb.Machine{
+				Name: "machine-6.1",
+			}
+			registration.CreateMachine(ctx, machine1)
 			drac := &ufspb.Drac{
-				Name: "drac-6",
+				Name:    "drac-6",
+				Machine: "machine-6.1",
 			}
 			_, err := registration.CreateDrac(ctx, drac)
 			So(err, ShouldBeNil)
@@ -322,8 +358,13 @@ func TestUpdateDrac(t *testing.T) {
 		})
 
 		Convey("Partial Update drac", func() {
+			machine1 := &ufspb.Machine{
+				Name: "machine-7.1",
+			}
+			registration.CreateMachine(ctx, machine1)
 			drac := &ufspb.Drac{
-				Name: "drac-7",
+				Name:    "drac-7",
+				Machine: "machine-7.1",
 				SwitchInterface: &ufspb.SwitchInterface{
 					Switch:   "switch-7",
 					PortName: "25",
@@ -348,8 +389,13 @@ func TestUpdateDrac(t *testing.T) {
 		})
 
 		Convey("Partial Update drac mac address - succeed", func() {
+			machine1 := &ufspb.Machine{
+				Name: "machine-8.1",
+			}
+			registration.CreateMachine(ctx, machine1)
 			drac := &ufspb.Drac{
 				Name:       "drac-8",
+				Machine:    "machine-8.1",
 				MacAddress: "drac-8-address",
 				SwitchInterface: &ufspb.SwitchInterface{
 					Switch:   "switch-8",
@@ -369,8 +415,13 @@ func TestUpdateDrac(t *testing.T) {
 		})
 
 		Convey("Partial Update drac mac address - duplicated mac address", func() {
+			machine1 := &ufspb.Machine{
+				Name: "machine-8.1.1",
+			}
+			registration.CreateMachine(ctx, machine1)
 			drac := &ufspb.Drac{
 				Name:       "drac-8.1",
+				Machine:    "machine-8.1.1",
 				MacAddress: "drac-8.1-address",
 				SwitchInterface: &ufspb.SwitchInterface{
 					Switch:   "switch-8.1",
@@ -399,8 +450,13 @@ func TestUpdateDrac(t *testing.T) {
 		})
 
 		Convey("Partial Update drac mac address - no update at all", func() {
+			machine1 := &ufspb.Machine{
+				Name: "machine-9",
+			}
+			registration.CreateMachine(ctx, machine1)
 			drac := &ufspb.Drac{
 				Name:       "drac-9",
+				Machine:    "machine-9",
 				MacAddress: "drac-9-address",
 				SwitchInterface: &ufspb.SwitchInterface{
 					Switch:   "switch-9",
@@ -419,8 +475,13 @@ func TestUpdateDrac(t *testing.T) {
 		})
 
 		Convey("Fully Update drac mac address - duplicated mac address", func() {
+			machine1 := &ufspb.Machine{
+				Name: "machine-10",
+			}
+			registration.CreateMachine(ctx, machine1)
 			drac := &ufspb.Drac{
 				Name:       "drac-full",
+				Machine:    "machine-10",
 				MacAddress: "drac-full-address",
 				SwitchInterface: &ufspb.SwitchInterface{
 					Switch:   "switch-drac-full",
@@ -428,8 +489,13 @@ func TestUpdateDrac(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateDrac(ctx, drac)
+			machine2 := &ufspb.Machine{
+				Name: "machine-11",
+			}
+			registration.CreateMachine(ctx, machine2)
 			drac2 := &ufspb.Drac{
 				Name:       "drac-full-2",
+				Machine:    "machine-11",
 				MacAddress: "drac-full-address-2",
 				SwitchInterface: &ufspb.SwitchInterface{
 					Switch:   "switch-drac-full",
@@ -446,6 +512,35 @@ func TestUpdateDrac(t *testing.T) {
 			_, err = UpdateDrac(ctx, drac1, nil)
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "mac_address drac-full-address-2 is already occupied")
+		})
+
+		Convey("Update drac -  Permission denied", func() {
+			machine := &ufspb.Machine{
+				Name: "machine-12",
+				Device: &ufspb.Machine_ChromeBrowserMachine{
+					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{},
+				},
+				Realm: util.BrowserLabAdminRealm,
+			}
+			_, err := registration.CreateMachine(ctx, machine)
+			So(err, ShouldBeNil)
+
+			drac := &ufspb.Drac{
+				Name:    "drac-12",
+				Machine: "machine-12",
+			}
+			_, err = registration.CreateDrac(ctx, drac)
+			So(err, ShouldBeNil)
+
+			drac = &ufspb.Drac{
+				Name:       "drac-12",
+				MacAddress: "ab:cd:ef:gh",
+				Machine:    "machine-12",
+			}
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.AtlLabAdminRealm)
+			_, err = UpdateDrac(ctx, drac, nil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, PermissionDenied)
 		})
 	})
 }
@@ -465,10 +560,18 @@ func TestDeleteDrac(t *testing.T) {
 		})
 
 		Convey("Delete drac successfully by existing ID without references", func() {
+			machine1 := &ufspb.Machine{
+				Name:  "machine-2",
+				Realm: util.AtlLabAdminRealm,
+			}
+			registration.CreateMachine(ctx, machine1)
+
 			drac := mockDrac("drac-2")
+			drac.Machine = "machine-2"
 			_, err := registration.CreateDrac(ctx, drac)
 			So(err, ShouldBeNil)
 
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsDelete, util.AtlLabAdminRealm)
 			err = DeleteDrac(ctx, "drac-2")
 			So(err, ShouldBeNil)
 
@@ -486,7 +589,12 @@ func TestDeleteDrac(t *testing.T) {
 		})
 
 		Convey("Delete drac successfully together with deleting ip", func() {
+			machine1 := &ufspb.Machine{
+				Name: "machine-3",
+			}
+			registration.CreateMachine(ctx, machine1)
 			drac := mockDrac("drac-ip")
+			drac.Machine = "machine-3"
 			_, err := registration.CreateDrac(ctx, drac)
 			So(err, ShouldBeNil)
 			_, err = configuration.BatchUpdateDHCPs(ctx, []*ufspb.DHCPConfig{
@@ -536,6 +644,24 @@ func TestDeleteDrac(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(msgs, ShouldHaveLength, 1)
 			So(msgs[0].Delete, ShouldBeTrue)
+		})
+
+		Convey("Delete drac - permission denied", func() {
+			machine1 := &ufspb.Machine{
+				Name:  "machine-4",
+				Realm: util.AtlLabAdminRealm,
+			}
+			registration.CreateMachine(ctx, machine1)
+
+			drac := mockDrac("drac-4")
+			drac.Machine = "machine-4"
+			_, err := registration.CreateDrac(ctx, drac)
+			So(err, ShouldBeNil)
+
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsDelete, util.BrowserLabAdminRealm)
+			err = DeleteDrac(ctx, "drac-4")
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, PermissionDenied)
 		})
 	})
 }
