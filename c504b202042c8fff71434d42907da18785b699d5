@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a65847d_968a9773",
+        "filename": "go/src/infra/unifiedfleet/app/controller/switch_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-23T05:25:47Z",
+      "side": 1,
+      "message": "similar comments for testing the case that permission denied for new rack",
+      "range": {
+        "startLine": 161,
+        "startChar": 10,
+        "endLine": 161,
+        "endChar": 37
+      },
+      "revId": "c504b202042c8fff71434d42907da18785b699d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
