@@ -56,6 +56,30 @@
       },
       "revId": "2f4ff71c1477d09b165cf033c7d083fe93f16b0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47abed9d_6d63607a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-23T20:25:13Z",
+      "side": 1,
+      "message": "Added case for same and different realm for create/update/delete.\nAdded test for update and partial update (new machine) with same/different realm",
+      "parentUuid": "50e0164e_2a19bf32",
+      "range": {
+        "startLine": 296,
+        "startChar": 10,
+        "endLine": 296,
+        "endChar": 40
+      },
+      "revId": "2f4ff71c1477d09b165cf033c7d083fe93f16b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
