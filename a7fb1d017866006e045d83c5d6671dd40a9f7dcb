@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "da9f4366_8a93292a",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-10-23T04:14:58Z",
+      "side": 1,
+      "message": "I think q.start_cursor is implied when evaluating this side of the or, because the \"not q.start_cursor\" condition failed.",
+      "revId": "a7fb1d017866006e045d83c5d6671dd40a9f7dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4454b21e_7eb19c75",
@@ -31,6 +48,30 @@
       "writtenOn": "2020-10-22T23:28:50Z",
       "side": 1,
       "message": "The reason to convert db cursor to the id str here instead of inside `fetch_page_async()` is that fetch func is also be used by `peek()` in the leasing feature.",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 49
+      },
+      "revId": "a7fb1d017866006e045d83c5d6671dd40a9f7dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8d1bb08_92c7f6dc",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-10-23T04:14:58Z",
+      "side": 1,
+      "message": "Ack. In general I think you\u0027d do outgoing cursor conversion at the same level as incoming cursor conversion, so having both parts outside of fetch_page_async make sense to me.",
+      "parentUuid": "4454b21e_7eb19c75",
       "range": {
         "startLine": 435,
         "startChar": 0,
