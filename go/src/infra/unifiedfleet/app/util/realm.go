@@ -16,6 +16,11 @@ import (
 	ufspb "infra/unifiedfleet/api/v1/models"
 )
 
+// OldBrowserLabAdminRealm is the Old realm for browser lab
+//
+// If a client sends this realm, replace it with BrowserLabAdminRealm
+const OldBrowserLabAdminRealm = "chromium:ufs/browser-admin"
+
 // BrowserLabAdminRealm is the admin realm for browser lab.
 const BrowserLabAdminRealm = "@internal:ufs/browser"
 
@@ -117,10 +122,18 @@ func ToUFSRealm(zone string) string {
 	if ufsZone == ufspb.Zone_ZONE_UNSPECIFIED {
 		return ""
 	} else if IsInBrowserZone(ufsZone.String()) {
-		return BrowserLabAdminRealm
+		return OldBrowserLabAdminRealm
 	} else if ufsZone == ufspb.Zone_ZONE_CHROMEOS3 || ufsZone == ufspb.Zone_ZONE_CHROMEOS5 ||
 		ufsZone == ufspb.Zone_ZONE_CHROMEOS7 || ufsZone == ufspb.Zone_ZONE_CHROMEOS15 {
 		return AcsLabAdminRealm
 	}
 	return AtlLabAdminRealm
+}
+
+// GetValidRealmName replaces the older Browser realm with newer realm
+func GetValidRealmName(realm string) string {
+	if realm != "" && realm == OldBrowserLabAdminRealm {
+		return BrowserLabAdminRealm
+	}
+	return realm
 }
