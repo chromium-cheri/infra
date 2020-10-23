@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c70b104f_7dd7b100",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/botinfo/botinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-23T21:06:25Z",
+      "side": 1,
+      "message": "nit: you can pass in b instead of s.bot, like how botinfoFilePath is used above.  Whichever way you choose, it\u0027s best to be consistent within the funciton.",
+      "range": {
+        "startLine": 79,
+        "startChar": 41,
+        "endLine": 79,
+        "endChar": 46
+      },
+      "revId": "01ad045cf7e5f6cb8d1a6bc5d4415c6210b6694f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
