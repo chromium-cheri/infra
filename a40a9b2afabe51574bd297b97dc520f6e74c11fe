@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e87174c_af1a62da",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-23T04:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "805332c7_cb6abe70",
+      "range": {
+        "startLine": 5,
+        "startChar": 4,
+        "endLine": 5,
+        "endChar": 36
+      },
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de59a208_97127f85",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-22T21:01:40Z",
       "side": 1,
       "message": "Nit: crbug.com link instead?",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c344ce1_ee9537fa",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-23T04:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de59a208_97127f85",
       "range": {
         "startLine": 50,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "313a56e9_b61ddc05",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-23T04:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "240288cb_6edc3b78",
+      "range": {
+        "startLine": 107,
+        "startChar": 19,
+        "endLine": 107,
+        "endChar": 27
+      },
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98abf054_f48bdf7f",
@@ -100,6 +172,30 @@
       "writtenOn": "2020-10-22T21:01:40Z",
       "side": 1,
       "message": "Nit: Should this be var i, let i, or similar?",
+      "range": {
+        "startLine": 207,
+        "startChar": 7,
+        "endLine": 207,
+        "endChar": 13
+      },
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b4c340_e8961702",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-23T04:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98abf054_f48bdf7f",
       "range": {
         "startLine": 207,
         "startChar": 7,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a83946eb_c4c14769",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-23T04:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "696aeb48_5cdb9bca",
+      "range": {
+        "startLine": 212,
+        "startChar": 35,
+        "endLine": 212,
+        "endChar": 37
+      },
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35edecf2_2f942766",
@@ -146,6 +266,30 @@
       "writtenOn": "2020-10-22T21:01:40Z",
       "side": 1,
       "message": "Nit: space?",
+      "range": {
+        "startLine": 357,
+        "startChar": 79,
+        "endLine": 357,
+        "endChar": 81
+      },
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af27edb_eb3eb492",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-23T04:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35edecf2_2f942766",
       "range": {
         "startLine": 357,
         "startChar": 79,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "497f77ed_bb48ffcd",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-23T04:38:35Z",
+      "side": 1,
+      "message": "sorry i know apps script used to not handle \u003d\u003e\nbut looks like they support it now.",
+      "parentUuid": "e6b4c04a_d2637ffc",
+      "range": {
+        "startLine": 359,
+        "startChar": 28,
+        "endLine": 359,
+        "endChar": 44
+      },
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1358615_7e3437c0",
@@ -192,6 +360,30 @@
       "writtenOn": "2020-10-22T21:01:40Z",
       "side": 1,
       "message": "Nit: space?",
+      "range": {
+        "startLine": 394,
+        "startChar": 82,
+        "endLine": 394,
+        "endChar": 84
+      },
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e36d1bb7_6613ca19",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-23T04:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1358615_7e3437c0",
       "range": {
         "startLine": 394,
         "startChar": 82,
@@ -225,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef57a238_acbc8948",
+        "filename": "appengine/monorail/api/v3/apps-script-client/helpers.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-23T04:38:35Z",
+      "side": 1,
+      "message": "i know they used to not support const + let, but looks like they do now.",
+      "parentUuid": "112eb680_aaec01c1",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 5
+      },
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22a32b26_04b2aa70",
@@ -238,6 +454,24 @@
       "writtenOn": "2020-10-22T21:01:40Z",
       "side": 1,
       "message": "Nit: If possible, usually, for readability, I recommend ES template strings when there\u0027s more than two things being concatenated. ie:\n\n`projects/${project}/issues/${id}`",
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07cd051b_85b83f9d",
+        "filename": "appengine/monorail/api/v3/apps-script-client/helpers.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-23T04:38:35Z",
+      "side": 1,
+      "message": "again, wasn\u0027t supported before, but seems to work now.",
+      "parentUuid": "22a32b26_04b2aa70",
       "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
