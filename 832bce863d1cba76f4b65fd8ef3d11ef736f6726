@@ -200,6 +200,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ddbecdb7_e72b9cbe",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-23T16:21:14Z",
+      "side": 1,
+      "message": "Based on the code, I think we can safely compute the channel size. However, if we are thinking about merging this with compdb (which I think it\u0027s doable, and I\u0027d suggest it), then it gets more complicated. Since all files need to be processed first, we could store it in a list indeed.",
+      "parentUuid": "a9286fea_cef99518",
+      "range": {
+        "startLine": 123,
+        "startChar": 13,
+        "endLine": 123,
+        "endChar": 17
+      },
+      "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bb0ef42_4a3263e5",
         "filename": "go/src/infra/cmd/package_index/gntarget.go",
         "patchSetId": 3
@@ -229,6 +253,24 @@
       "side": 1,
       "message": "Unit processing would need to wait until dataFileToKzip finishes so this would need to pass in a dataFileKzipWg or be put in a separate method to be called in main after waiting for dataFileKzipWg",
       "parentUuid": "2bb0ef42_4a3263e5",
+      "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06746227_77f4a50b",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-23T16:21:14Z",
+      "side": 1,
+      "message": "if gnTargets hold waitGroup, then it\u0027s not needed to be passed as parameter since all routines will have access to it.",
+      "parentUuid": "19d0ea4b_1bb845dc",
       "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
