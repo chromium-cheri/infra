@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e79c3e_6c21dbbe",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-23T05:29:25Z",
+      "side": 1,
+      "message": "why not directly use json.Marshal?",
+      "range": {
+        "startLine": 256,
+        "startChar": 5,
+        "endLine": 256,
+        "endChar": 16
+      },
+      "revId": "9fc0a24ea6fd088fbf1620dd9a42c5c72683a552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4064118f_6f8bed48",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-23T05:29:25Z",
+      "side": 1,
+      "message": "why discard the last byte?",
+      "range": {
+        "startLine": 266,
+        "startChar": 9,
+        "endLine": 266,
+        "endChar": 26
+      },
+      "revId": "9fc0a24ea6fd088fbf1620dd9a42c5c72683a552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
