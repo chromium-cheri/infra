@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d9f6ea2_06ae2e06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-23T05:33:15Z",
+      "side": 1,
+      "message": "overall LGTM except for one question",
+      "revId": "ede933b67d6f8e1c975e02ec7742bddfe16bc5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a86206d_8ba90e02",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-23T05:33:15Z",
+      "side": 1,
+      "message": "if the format is always the same, you could directly map the whole protos? e.g.\n\ns :\u003d proto.MarshalTextString(i)\nvar newST inventory.ServoTopologyItem\nproto.UnmarshalText(s, \u0026newST)",
+      "range": {
+        "startLine": 185,
+        "startChar": 1,
+        "endLine": 191,
+        "endChar": 1
+      },
+      "revId": "ede933b67d6f8e1c975e02ec7742bddfe16bc5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
