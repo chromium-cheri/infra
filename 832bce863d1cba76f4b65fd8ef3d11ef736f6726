@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93aec275_65f0b0dd",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-23T18:52:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20a21204_dfc0da75",
+      "range": {
+        "startLine": 22,
+        "startChar": 34,
+        "endLine": 22,
+        "endChar": 49
+      },
+      "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0bfae39_3d98d9ab",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-22T00:42:11Z",
       "side": 1,
       "message": "Let\u0027s just have targetChan for gnTarget. We also need to introduce channel for GnTargetInterface, which will be used for processing units. We also need a wait group to ensure all files are processed before moving forward with target processing.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7d8cac9_1246690b",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-23T18:52:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0bfae39_3d98d9ab",
       "range": {
         "startLine": 52,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96664276_8bd353ed",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-23T18:52:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d57fc717_156cd138",
+      "range": {
+        "startLine": 108,
+        "startChar": 94,
+        "endLine": 108,
+        "endChar": 110
+      },
+      "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29bade0c_eb3b0448",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36bfcf82_021dd4e5",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-23T18:52:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29bade0c_eb3b0448",
+      "range": {
+        "startLine": 110,
+        "startChar": 31,
+        "endLine": 110,
+        "endChar": 40
+      },
+      "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ffdc9c3_4495cb06",
@@ -123,6 +219,24 @@
       "writtenOn": "2020-10-22T00:42:11Z",
       "side": 1,
       "message": "gnTargets.waitGroup.Add(1)",
+      "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57216c55_79f97294",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-23T18:52:24Z",
+      "side": 1,
+      "message": "I think we\u0027d need three waitgroups would be needed to handle waiting for dataFileToKzip, closing dataFileOut/dataFileChannel, and closing dataUnitOut/unitProtoChannel",
+      "parentUuid": "1ffdc9c3_4495cb06",
       "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -222,6 +336,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "440467db_81b79c33",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-23T18:52:24Z",
+      "side": 1,
+      "message": "got it, I think I\u0027ll merge in a future CL",
+      "parentUuid": "ddbecdb7_e72b9cbe",
+      "range": {
+        "startLine": 123,
+        "startChar": 13,
+        "endLine": 123,
+        "endChar": 17
+      },
+      "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bb0ef42_4a3263e5",
@@ -271,6 +409,24 @@
       "side": 1,
       "message": "if gnTargets hold waitGroup, then it\u0027s not needed to be passed as parameter since all routines will have access to it.",
       "parentUuid": "19d0ea4b_1bb845dc",
+      "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae98bef5_74210e45",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-23T18:52:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06746227_77f4a50b",
       "revId": "832bce863d1cba76f4b65fd8ef3d11ef736f6726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
