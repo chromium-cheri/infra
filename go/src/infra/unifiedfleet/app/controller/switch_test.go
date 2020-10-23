@@ -17,6 +17,7 @@ import (
 	"infra/unifiedfleet/app/model/history"
 	"infra/unifiedfleet/app/model/registration"
 	"infra/unifiedfleet/app/model/state"
+	"infra/unifiedfleet/app/util"
 )
 
 func mockSwitch(id string) *ufspb.Switch {
@@ -37,11 +38,20 @@ func TestCreateSwitch(t *testing.T) {
 	registration.CreateRack(ctx, rack1)
 	Convey("CreateSwitch", t, func() {
 		Convey("Create new switch with already existing switch - error", func() {
+			rack := &ufspb.Rack{
+				Name: "rack-11",
+				Rack: &ufspb.Rack_ChromeBrowserRack{
+					ChromeBrowserRack: &ufspb.ChromeBrowserRack{},
+				},
+			}
+			_, err := registration.CreateRack(ctx, rack)
+			So(err, ShouldBeNil)
+
 			switch1 := &ufspb.Switch{
 				Name: "switch-1",
-				Rack: "rack-5",
+				Rack: "rack-11",
 			}
-			_, err := registration.CreateSwitch(ctx, switch1)
+			_, err = registration.CreateSwitch(ctx, switch1)
 
 			resp, err := CreateSwitch(ctx, switch1)
 			So(resp, ShouldBeNil)
@@ -61,7 +71,7 @@ func TestCreateSwitch(t *testing.T) {
 			resp, err := CreateSwitch(ctx, switch2)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, "There is no Rack with RackID rack-5 in the system.")
+			So(err.Error(), ShouldContainSubstring, NotFound)
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "switches/switch-2")
 			So(err, ShouldBeNil)
@@ -74,6 +84,7 @@ func TestCreateSwitch(t *testing.T) {
 				Rack: &ufspb.Rack_ChromeBrowserRack{
 					ChromeBrowserRack: &ufspb.ChromeBrowserRack{},
 				},
+				Realm: util.BrowserLabAdminRealm,
 			}
 			_, err := registration.CreateRack(ctx, rack)
 			So(err, ShouldBeNil)
@@ -82,6 +93,7 @@ func TestCreateSwitch(t *testing.T) {
 				Name: "switch-25",
 				Rack: "rack-15",
 			}
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsCreate, util.BrowserLabAdminRealm)
 			resp, err := CreateSwitch(ctx, switch1)
 			So(err, ShouldBeNil)
 			So(resp, ShouldResembleProto, switch1)
@@ -96,6 +108,27 @@ func TestCreateSwitch(t *testing.T) {
 			So(changes[0].GetOldValue(), ShouldEqual, LifeCycleRegistration)
 			So(changes[0].GetNewValue(), ShouldEqual, LifeCycleRegistration)
 			So(changes[0].GetEventLabel(), ShouldEqual, "switch")
+		})
+
+		Convey("Create new switch - Permission denied", func() {
+			rack := &ufspb.Rack{
+				Name: "rack-20",
+				Rack: &ufspb.Rack_ChromeBrowserRack{
+					ChromeBrowserRack: &ufspb.ChromeBrowserRack{},
+				},
+				Realm: util.BrowserLabAdminRealm,
+			}
+			_, err := registration.CreateRack(ctx, rack)
+			So(err, ShouldBeNil)
+
+			switch1 := &ufspb.Switch{
+				Name: "switch-20",
+				Rack: "rack-20",
+			}
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsCreate, util.AtlLabAdminRealm)
+			_, err = CreateSwitch(ctx, switch1)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, PermissionDenied)
 		})
 	})
 }
@@ -118,7 +151,7 @@ func TestUpdateSwitch(t *testing.T) {
 			resp, err := UpdateSwitch(ctx, switch1, nil)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, "There is no Switch with SwitchID switch-1 in the system")
+			So(err.Error(), ShouldContainSubstring, NotFound)
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "switches/switch-1")
 			So(err, ShouldBeNil)
@@ -175,6 +208,7 @@ func TestUpdateSwitch(t *testing.T) {
 				Rack: &ufspb.Rack_ChromeBrowserRack{
 					ChromeBrowserRack: &ufspb.ChromeBrowserRack{},
 				},
+				Realm: util.BrowserLabAdminRealm,
 			}
 			_, err := registration.CreateRack(ctx, rack)
 			So(err, ShouldBeNil)
@@ -186,6 +220,7 @@ func TestUpdateSwitch(t *testing.T) {
 			_, err = registration.CreateSwitch(ctx, switch1)
 			So(err, ShouldBeNil)
 
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateSwitch(ctx, switch1, nil)
 			So(err, ShouldBeNil)
 			So(resp, ShouldNotBeNil)
@@ -202,17 +237,24 @@ func TestUpdateSwitch(t *testing.T) {
 		})
 
 		Convey("Update switch with non existing rack", func() {
-			switch1 := &ufspb.Switch{
-				Name: "switch-6",
+			rack1 := &ufspb.Rack{
+				Name: "rack-6",
 			}
-			_, err := registration.CreateSwitch(ctx, switch1)
+			_, err := registration.CreateRack(ctx, rack1)
 			So(err, ShouldBeNil)
 
-			switch1.Rack = "rack-6"
+			switch1 := &ufspb.Switch{
+				Name: "switch-6",
+				Rack: "rack-6",
+			}
+			_, err = registration.CreateSwitch(ctx, switch1)
+			So(err, ShouldBeNil)
+
+			switch1.Rack = "rack-61"
 			resp, err := UpdateSwitch(ctx, switch1, nil)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, "There is no Rack with RackID rack-6 in the system.")
+			So(err.Error(), ShouldContainSubstring, "There is no Rack with RackID rack-61 in the system")
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "switches/switch-6")
 			So(err, ShouldBeNil)
@@ -220,12 +262,22 @@ func TestUpdateSwitch(t *testing.T) {
 		})
 
 		Convey("Partial Update switch", func() {
+			rack := &ufspb.Rack{
+				Name: "rack-7",
+				Rack: &ufspb.Rack_ChromeBrowserRack{
+					ChromeBrowserRack: &ufspb.ChromeBrowserRack{},
+				},
+			}
+			_, err := registration.CreateRack(ctx, rack)
+			So(err, ShouldBeNil)
+
 			s := &ufspb.Switch{
 				Name:         "switch-7",
+				Rack:         "rack-7",
 				CapacityPort: 10,
 				Description:  "Hello Switch",
 			}
-			_, err := registration.CreateSwitch(ctx, s)
+			_, err = registration.CreateSwitch(ctx, s)
 			So(err, ShouldBeNil)
 
 			switch1 := &ufspb.Switch{
@@ -238,6 +290,30 @@ func TestUpdateSwitch(t *testing.T) {
 			So(resp.GetDescription(), ShouldResemble, "Hello Switch")
 			So(resp.GetCapacityPort(), ShouldEqual, 44)
 		})
+
+		Convey("Update switch - Permission denied", func() {
+			rack := &ufspb.Rack{
+				Name: "rack-51",
+				Rack: &ufspb.Rack_ChromeBrowserRack{
+					ChromeBrowserRack: &ufspb.ChromeBrowserRack{},
+				},
+				Realm: util.BrowserLabAdminRealm,
+			}
+			_, err := registration.CreateRack(ctx, rack)
+			So(err, ShouldBeNil)
+
+			switch1 := &ufspb.Switch{
+				Name: "switch-51",
+				Rack: "rack-51",
+			}
+			_, err = registration.CreateSwitch(ctx, switch1)
+			So(err, ShouldBeNil)
+
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.AtlLabAdminRealm)
+			_, err = UpdateSwitch(ctx, switch1, nil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, PermissionDenied)
+		})
 	})
 }
 
@@ -248,7 +324,7 @@ func TestDeleteSwitch(t *testing.T) {
 		Convey("Delete switch by non-existing ID - error", func() {
 			err := DeleteSwitch(ctx, "switch-10")
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, "Unable to delete switch switch-10")
+			So(err.Error(), ShouldContainSubstring, NotFound)
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "switches/switch-10")
 			So(err, ShouldBeNil)
@@ -266,6 +342,7 @@ func TestDeleteSwitch(t *testing.T) {
 			So(err, ShouldBeNil)
 
 			switch1 := mockSwitch("switch-1")
+			switch1.Rack = "rack-5"
 			_, err = registration.CreateSwitch(ctx, switch1)
 			So(err, ShouldBeNil)
 
@@ -293,8 +370,19 @@ func TestDeleteSwitch(t *testing.T) {
 		})
 
 		Convey("Delete switch successfully", func() {
+			rack := &ufspb.Rack{
+				Name: "rack-52",
+				Rack: &ufspb.Rack_ChromeBrowserRack{
+					ChromeBrowserRack: &ufspb.ChromeBrowserRack{},
+				},
+				Realm: util.BrowserLabAdminRealm,
+			}
+			_, err := registration.CreateRack(ctx, rack)
+			So(err, ShouldBeNil)
+
 			switch2 := mockSwitch("switch-2")
-			_, err := registration.CreateSwitch(ctx, switch2)
+			switch2.Rack = "rack-52"
+			_, err = registration.CreateSwitch(ctx, switch2)
 			So(err, ShouldBeNil)
 			_, err = state.BatchUpdateStates(ctx, []*ufspb.StateRecord{
 				{
@@ -304,6 +392,7 @@ func TestDeleteSwitch(t *testing.T) {
 			})
 			So(err, ShouldBeNil)
 
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsDelete, util.BrowserLabAdminRealm)
 			err = DeleteSwitch(ctx, "switch-2")
 			So(err, ShouldBeNil)
 
@@ -325,6 +414,28 @@ func TestDeleteSwitch(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(msgs, ShouldHaveLength, 1)
 			So(msgs[0].Delete, ShouldBeTrue)
+		})
+
+		Convey("Delete switch - Permission denied", func() {
+			rack := &ufspb.Rack{
+				Name: "rack-53",
+				Rack: &ufspb.Rack_ChromeBrowserRack{
+					ChromeBrowserRack: &ufspb.ChromeBrowserRack{},
+				},
+				Realm: util.BrowserLabAdminRealm,
+			}
+			_, err := registration.CreateRack(ctx, rack)
+			So(err, ShouldBeNil)
+
+			switch2 := mockSwitch("switch-53")
+			switch2.Rack = "rack-53"
+			_, err = registration.CreateSwitch(ctx, switch2)
+			So(err, ShouldBeNil)
+
+			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsDelete, util.AtlLabAdminRealm)
+			err = DeleteSwitch(ctx, "switch-53")
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, PermissionDenied)
 		})
 	})
 }
