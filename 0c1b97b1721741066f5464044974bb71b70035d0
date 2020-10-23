@@ -16,6 +16,24 @@
       "message": "Why the change?",
       "revId": "0c1b97b1721741066f5464044974bb71b70035d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b46aad41_fc3fa37b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-23T21:56:56Z",
+      "side": 1,
+      "message": "I think there\u0027s a new version of protoc, and when you run make dev / make prod, it always regenerates those files. That makes workspace dirty",
+      "parentUuid": "a0fa7ad9_7d5062c4",
+      "revId": "0c1b97b1721741066f5464044974bb71b70035d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
