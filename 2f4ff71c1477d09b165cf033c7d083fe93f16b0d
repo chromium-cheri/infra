@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b95aa692_b9feaa44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-23T05:21:07Z",
+      "side": 1,
+      "message": "LGTM % nits in test",
+      "revId": "2f4ff71c1477d09b165cf033c7d083fe93f16b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50e0164e_2a19bf32",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-23T05:21:07Z",
+      "side": 1,
+      "message": "similar comment: need a test to verify if the user has no permission for the new machine to update?",
+      "range": {
+        "startLine": 296,
+        "startChar": 10,
+        "endLine": 296,
+        "endChar": 40
+      },
+      "revId": "2f4ff71c1477d09b165cf033c7d083fe93f16b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
