@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "10dee1d6_04c9660d",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2020-10-23T18:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da9f4366_8a93292a",
+      "revId": "a7fb1d017866006e045d83c5d6671dd40a9f7dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4454b21e_7eb19c75",
         "filename": "appengine/cr-buildbucket/search.py",
         "patchSetId": 2
