@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fbc6059_cfe9bd4b",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-10-23T19:10:17Z",
+      "side": 1,
+      "message": "id_low \u003d max(id_low or 0, min_id_exclusive + 1)",
+      "range": {
+        "startLine": 403,
+        "startChar": 4,
+        "endLine": 405,
+        "endChar": 5
+      },
+      "revId": "e5a2d55ee1a11e7268d4b1c8a2b16cd2cbce1d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8448aed3_da5c817f",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-10-23T19:10:17Z",
+      "side": 1,
+      "message": "this mutates q. Please document it in the docstring",
+      "range": {
+        "startLine": 406,
+        "startChar": 6,
+        "endLine": 406,
+        "endChar": 18
+      },
+      "revId": "e5a2d55ee1a11e7268d4b1c8a2b16cd2cbce1d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19525eba_2b764058",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-10-23T19:10:17Z",
+      "side": 1,
+      "message": "strictly speaking, we don\u0027t have a guarantee that entities isn\u0027t empty, but this is unlikely and this code is soon-to-be deleted",
+      "range": {
+        "startLine": 437,
+        "startChar": 28,
+        "endLine": 437,
+        "endChar": 40
+      },
+      "revId": "e5a2d55ee1a11e7268d4b1c8a2b16cd2cbce1d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
