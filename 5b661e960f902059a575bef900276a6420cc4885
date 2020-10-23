@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1f88989_6e1960a9",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-23T20:46:56Z",
+      "side": 1,
+      "message": "Let\u0027s set finishTime when operation is done then delete based off that time after 30 days.",
+      "parentUuid": "3e054f8c_9d8efa9c",
+      "revId": "5b661e960f902059a575bef900276a6420cc4885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a4886bd_dc4c7589",
         "filename": "go/src/infra/libs/lro/manager.go",
         "patchSetId": 3
@@ -157,6 +175,24 @@
       "writtenOn": "2020-10-23T20:35:22Z",
       "side": 1,
       "message": "We should document the ownership semantics for SetResult and SetError, e.g.,\n\n After calling this method, the caller must not mutate or read the passed-in argument as the manager must ensure safe concurrent access.",
+      "revId": "5b661e960f902059a575bef900276a6420cc4885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d07e7c0_9b7a8bda",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-23T20:46:56Z",
+      "side": 1,
+      "message": "What about returning an error if op.Done is already true + documentation?",
+      "parentUuid": "41aff510_c315e68b",
       "revId": "5b661e960f902059a575bef900276a6420cc4885",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
