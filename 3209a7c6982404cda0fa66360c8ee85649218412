@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c571dcf4_65f648f4",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-23T02:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3b67a8b_4c0eec5e",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a603bb8_6d20fada",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "```\n// Package lro provides a manager in to help create/update/delete\n// longrunning.Operations atomically.\n```",
       "parentUuid": "8a603bb8_6d20fada",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fd43820_49b0ade7",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-23T02:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d294b6c_65c0ac38",
       "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -124,6 +160,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd43d0c1_420243ea",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-23T02:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40947dd4_2c7a222d",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d52405d0_edc32027",
@@ -137,6 +191,30 @@
       "writtenOn": "2020-10-20T23:18:14Z",
       "side": 1,
       "message": "Manager is redundant, just New() is fine",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1623fb88_a4e3631f",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-23T02:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d52405d0_edc32027",
       "range": {
         "startLine": 40,
         "startChar": 5,
@@ -200,6 +278,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "420ea4ee_d20e956e",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-23T02:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "979039c0_fcc5bac3",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "550a8308_3d8d9076",
@@ -253,6 +349,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c388d86_238d30c1",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-23T02:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68f6eb6a_ea89123b",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f85cde90_9ec84fe9",
@@ -300,6 +414,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2204a6f5_34739aed",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-23T02:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "469c9882_a4a1462d",
+      "range": {
+        "startLine": 90,
+        "startChar": 21,
+        "endLine": 90,
+        "endChar": 27
+      },
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e3f084b_bffe6af2",
@@ -313,6 +451,24 @@
       "writtenOn": "2020-10-20T23:18:14Z",
       "side": 1,
       "message": "We should only expire finished operations.  As a general lib, we can\u0027t assume the length of operations.",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f492fc2_52538593",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-23T02:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e3f084b_bffe6af2",
       "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -348,6 +504,24 @@
       "side": 1,
       "message": "Sure, will need to change provision a bit more then.",
       "parentUuid": "c24fb07b_52ed4a13",
+      "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40d5d0d0_cb9bd343",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-23T02:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2992d2e_f6e22f0c",
       "revId": "3209a7c6982404cda0fa66360c8ee85649218412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
