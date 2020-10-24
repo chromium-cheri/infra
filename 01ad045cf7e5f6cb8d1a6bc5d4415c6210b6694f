@@ -22,6 +22,30 @@
       },
       "revId": "01ad045cf7e5f6cb8d1a6bc5d4415c6210b6694f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a696cce_89f3f898",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/botinfo/botinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-10-24T01:03:12Z",
+      "side": 1,
+      "message": "will use b. Done",
+      "parentUuid": "c70b104f_7dd7b100",
+      "range": {
+        "startLine": 79,
+        "startChar": 41,
+        "endLine": 79,
+        "endChar": 46
+      },
+      "revId": "01ad045cf7e5f6cb8d1a6bc5d4415c6210b6694f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
