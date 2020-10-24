@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b271389_56a5cbb2",
+        "filename": "go/src/infra/cmd/package_index/compdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-24T01:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8b70eca_7e87650e",
+      "revId": "154d808ec59717fe81d0bb9bb389bda706a2742c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40623ba1_5dbb2030",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb31912_bfe741fe",
+        "filename": "go/src/infra/cmd/package_index/compdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-24T01:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40623ba1_5dbb2030",
+      "revId": "154d808ec59717fe81d0bb9bb389bda706a2742c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d585d7c1_1debcfe7",
@@ -48,6 +84,24 @@
       "writtenOn": "2020-10-23T23:33:53Z",
       "side": 1,
       "message": "same here, e.g.\n  unitProto, err :\u003d getUnit(...)\n  // error check\n  targetUnitOut \u003c- unitProto",
+      "revId": "154d808ec59717fe81d0bb9bb389bda706a2742c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15cbab22_f7601a06",
+        "filename": "go/src/infra/cmd/package_index/compdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-24T01:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d585d7c1_1debcfe7",
       "revId": "154d808ec59717fe81d0bb9bb389bda706a2742c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
