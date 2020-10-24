@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44ae98c2_26971500",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-10-24T00:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "643b853a_d1fd78e5",
+      "range": {
+        "startLine": 282,
+        "startChar": 26,
+        "endLine": 282,
+        "endChar": 42
+      },
+      "revId": "11d38b5d76fba90be04ac809fe0f849e1159f039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86f1baa3_c3e1b222",
@@ -87,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb2577f1_191f3df5",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-10-24T00:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86f1baa3_c3e1b222",
+      "range": {
+        "startLine": 288,
+        "startChar": 5,
+        "endLine": 288,
+        "endChar": 28
+      },
+      "revId": "11d38b5d76fba90be04ac809fe0f849e1159f039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc66123d_8ef6b8f9",
@@ -100,6 +148,30 @@
       "writtenOn": "2020-10-23T21:16:23Z",
       "side": 1,
       "message": "Is this ever expected to be nil?",
+      "range": {
+        "startLine": 289,
+        "startChar": 9,
+        "endLine": 289,
+        "endChar": 12
+      },
+      "revId": "11d38b5d76fba90be04ac809fe0f849e1159f039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1393b09e_94ca42f3",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-10-24T00:58:52Z",
+      "side": 1,
+      "message": "Based on all logic this never has to be nil. keeping just in case something will change and it will be a case.",
+      "parentUuid": "cc66123d_8ef6b8f9",
       "range": {
         "startLine": 289,
         "startChar": 9,
