@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee99e37a_e44c2878",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-10-26T21:04:46Z",
+      "side": 1,
+      "message": "Demo: https://36031-d22dd27-tainted-kweng-monorail-8548-dot-monorail-dev.appspot.com\n\nUse appscript to:\n1. Modify an issue by setting a different mergedInto issue, specifically use delta.updateMask \n\u003d [\u0027merged_into_issue_ref.issue\u0027]. Expect update to work\n2. Modify an issue with delta.updateMask \u003d [\u0027merged_into_issue_ref\u0027] and delta.issue.merged_into_issue_ref \u003d {}. Expect no-op\n3. Unset mergedInto, by using delta.updateMask \u003d [\u0027merged_into_issue_ref\u0027] \u003d [\u0027merged_into_issue_ref.issue\u0027]. Expect update to work\n",
+      "revId": "ab7fefb8888d71c3adb8282723d61b6b6699191b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
