@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4a8c0f5_8d623742",
+        "filename": "go/src/infra/cmd/package_index/compdb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-26T16:45:23Z",
+      "side": 1,
+      "message": "should be part of ClangTargets",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 18
+      },
+      "revId": "f0b342cad6efd42b42be23e1cbb2d8b8049143b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51264d22_04863ab2",
+        "filename": "go/src/infra/cmd/package_index/compdb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-26T16:45:23Z",
+      "side": 1,
+      "message": "It\u0027s not obvious what this function does from package perspective (main). It would have been had it been part of ClangTargets struct. I suggest it gets renamed to getClangFiles.",
+      "range": {
+        "startLine": 99,
+        "startChar": 16,
+        "endLine": 99,
+        "endChar": 24
+      },
+      "revId": "f0b342cad6efd42b42be23e1cbb2d8b8049143b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffee7542_4eaf3c19",
+        "filename": "go/src/infra/cmd/package_index/compdb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-26T16:45:23Z",
+      "side": 1,
+      "message": "getClangUnit, same reason as above",
+      "range": {
+        "startLine": 118,
+        "startChar": 15,
+        "endLine": 118,
+        "endChar": 22
+      },
+      "revId": "f0b342cad6efd42b42be23e1cbb2d8b8049143b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
