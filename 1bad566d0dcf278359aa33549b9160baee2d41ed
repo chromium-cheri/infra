@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "180a67ac_842bd8a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-10-26T14:20:53Z",
+      "side": 1,
+      "message": "So, I\u0027ve spent my long lunch trying to see if I can guess where the bottleneck is.\nI couldn\u0027t, though I found some interesting dependencies (see description in `diff` mode).\n\nYiwei, do you have any guess where the bottleneck can be and what additional info we can force bbagent or smth output to make it easier to pinpoint?\n",
+      "revId": "1bad566d0dcf278359aa33549b9160baee2d41ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
