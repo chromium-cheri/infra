@@ -39,6 +39,30 @@
       },
       "revId": "f57b800035d047b550784948d9bf5b95cfe1c9cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3647f563_10a094f3",
+        "filename": "go/src/infra/cmd/package_index/gntarget.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-26T17:06:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51572291_f0242301",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 13
+      },
+      "revId": "f57b800035d047b550784948d9bf5b95cfe1c9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
