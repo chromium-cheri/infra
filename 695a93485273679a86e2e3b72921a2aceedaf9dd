@@ -66,6 +66,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83ecb4a6_de1b6721",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/rtd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-10-26T16:59:30Z",
+      "side": 1,
+      "message": "Conventionally, the file name of the sub-command follows the sub-command verb.\n\nName bikeshedding: `start-rtd-and-invoke` is a mouthful. Can this simply be `invoke-rtd`, with `LongDesc` specifying that this starts a brand new RTD container process and then invokes the RTD command in it?",
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f403eb1e_08f5b46d",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/rtd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-10-26T16:59:30Z",
+      "side": 1,
+      "message": "naming nit: Conventionally, his follows the subcommand verb (e.g., StartRTDAndInvoke). But also see my file comment on simplifying this subcommand verb.",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64730072_4f6d12d6",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/rtd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-10-26T16:59:30Z",
+      "side": 1,
+      "message": "It looks like you actually expect the services to already be running?",
+      "range": {
+        "startLine": 19,
+        "startChar": 28,
+        "endLine": 19,
+        "endChar": 54
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "460617b8_54179682",
         "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/rtd.go",
         "patchSetId": 2
@@ -82,6 +145,207 @@
         "startChar": 5,
         "endLine": 23,
         "endChar": 14
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b358ee8e_3cd16d7b",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/rtd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-10-26T16:59:30Z",
+      "side": 1,
+      "message": "The flag that sets this states \"Default is that an arbitrary port is used\", which doesn\u0027t seem to make sense for this sub-command.\n\nBasically, for the command that starts the services, the default makes sense - pick an arbitrary port.\nBut for this command, the ports must be required to be set.",
+      "range": {
+        "startLine": 43,
+        "startChar": 63,
+        "endLine": 43,
+        "endChar": 83
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cc96db6_afc2a7a4",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/rtd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-10-26T16:59:30Z",
+      "side": 1,
+      "message": "I like to add a wrapper innerRun() for this purpose:\n\nRun() is very short: It calls innerRun(), logs stack-trace for returned error, then returns the right exit code.\n\ninnerRun() has actual logic, with error handling that looks conventional for Go.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 10
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7447c2c_5031f3bc",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/rtd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-10-26T16:59:30Z",
+      "side": 1,
+      "message": "Actually, does connecting to a gRPC service confirm that the service is running? Or would it be useful to have a HelloWorld method in these services for that purpose?",
+      "range": {
+        "startLine": 51,
+        "startChar": 22,
+        "endLine": 51,
+        "endChar": 59
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3217e1f7_7cc890fc",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/rtd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-10-26T16:59:30Z",
+      "side": 1,
+      "message": "You\u0027ll really want a stack trace in these cases.\n\nSee errors.Annotate() and errors.Log()",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 51
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd5e559_486eb68f",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-10-26T16:59:30Z",
+      "side": 1,
+      "message": "Conventionally, the filename should follow the sub-command verb: `start-services.go`",
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "014891f3_d9f69d2f",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-10-26T16:59:30Z",
+      "side": 1,
+      "message": "Doesn\u0027t this need to know the port TLW is running on and/or start the prototype-tlw as well?",
+      "range": {
+        "startLine": 35,
+        "startChar": 21,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92ef8327_fcd72a4e",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-10-26T16:59:30Z",
+      "side": 1,
+      "message": "Currently: launched processes are never stopped (we wait forever, then somehow the process is hard-killed).\n\nPreferred: Handle SIGTERM/SIGINT and stop processes and exit.\n\nOK to leave a TODO and do it in a later CL.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 10
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7bbab24_7fe2c6cf",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/rtd/invoke.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-10-26T16:59:30Z",
+      "side": 1,
+      "message": "Public function needs docstring.\n\n`go vet` should complain about this in preupload.",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83f0c68a_265441c0",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/rtd/invoke.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-10-26T16:59:30Z",
+      "side": 1,
+      "message": "Question about the RTD API, not this CL.\n\nThis assumes something about the filesystem inside the RTD image.\nWe\u0027re trying to assume as little as possible about the RTD image.\n\nI see two options:\n[1] Update the API documentation with this assumption. It should be reasonable to assume that temporary files can be created, but we need to specify how RTS will know where to create the file inside the running container.\n[2] update the API to pass this in via stdin.\n\nI actually prefer [2].",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 26
       },
       "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
