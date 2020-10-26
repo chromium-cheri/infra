@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aff70ace_b7966fbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-26T18:52:53Z",
+      "side": 1,
+      "message": "ES lint works for the these files, sorry i missed this earlier.\nI\u0027ve resolved all the ES lint issues.",
+      "parentUuid": "39159375_055eced3",
+      "revId": "a40a9b2afabe51574bd297b97dc520f6e74c11fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "805332c7_cb6abe70",
