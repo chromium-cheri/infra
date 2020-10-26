@@ -34,6 +34,24 @@
       "parentUuid": "180a67ac_842bd8a0",
       "revId": "1bad566d0dcf278359aa33549b9160baee2d41ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af71d3cb_3710d4ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-10-26T22:17:33Z",
+      "side": 1,
+      "message": "Good find! 5s const showing up as 4.8 in real life is likely due pubsub taking 0.2s to process 5MiB (maybe because 5MiB is split into 1MiB chunks sent sequentially, incurring 50ms each).\nThe 5MiB const being 4MiB in practice is likely due to overhead: each 64byte line probably has 16 byte header, resulting in 80 bytes aka 20% overhead.\n\nI looks like there is yet another bug in butler 😞",
+      "parentUuid": "a157ebed_bd03f1f9",
+      "revId": "1bad566d0dcf278359aa33549b9160baee2d41ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
