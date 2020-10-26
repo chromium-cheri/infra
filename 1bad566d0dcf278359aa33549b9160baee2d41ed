@@ -16,6 +16,24 @@
       "message": "So, I\u0027ve spent my long lunch trying to see if I can guess where the bottleneck is.\nI couldn\u0027t, though I found some interesting dependencies (see description in `diff` mode).\n\nYiwei, do you have any guess where the bottleneck can be and what additional info we can force bbagent or smth output to make it easier to pinpoint?\n",
       "revId": "1bad566d0dcf278359aa33549b9160baee2d41ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a157ebed_bd03f1f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-26T19:55:54Z",
+      "side": 1,
+      "message": "Thanks for the experiment! It\u0027s really helpful data to help me construct my theory.\n\nI think(at least for bbagent) that the ~4s delta is contributed by logdog butler trying to send the log to collector(via PubSub). Butler has an internal buffer[1] for each log stream (i.e. 5MiB or 5s TTL, whichever comes first). Therefore, theoretically, we should see we are blocked on butler flushing data out everytime 5MiB of data is written. Though from the data you\u0027ve shared, the interval seems to ~4MiB (not sure why). I think I can try to add log in butler to verify everytime there\u0027s a jump in log write time, Butler is sending the data to PubSub in the meantime.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/logdog/client/butler/butler.go;l\u003d39-46;drc\u003d4935a7d8c7337eb13921a5c2a9580f0b47fa3fff",
+      "parentUuid": "180a67ac_842bd8a0",
+      "revId": "1bad566d0dcf278359aa33549b9160baee2d41ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
