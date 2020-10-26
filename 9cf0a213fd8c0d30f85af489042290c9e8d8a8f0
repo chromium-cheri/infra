@@ -16,6 +16,24 @@
       "message": "I forgot to mention, you can\u0027t release this with traffic split because there will be instances that don\u0027t know how to interpret the ID page token. Though personally I don\u0027t mind if you 100% this.",
       "revId": "9cf0a213fd8c0d30f85af489042290c9e8d8a8f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ec5528_23ad3c31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2020-10-26T18:29:44Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused. All instances in Go and Py are able to interpret ID page token. The instances in Go cannot interpret the datastore cursor token. \n\nThe release steps in my mind are: \n1) release this code to Prod this morning\n2) remove verification code and turn on 50% traffic in Go this afternoon or tomorrow\n3) turn on 100% traffic in Go in two or three days\n\nThe step #1 should be okay, because the Go version still returns the responses from Py RPC calls due to the verification flow. But I\u0027m going to hold it off until your confirmation.\n\nFor step #2, I think it\u0027s fine because this code will have been running for several hours at that time. Majority users will have the ID page token in their pagination requests. Besides, even if few requests are very old and are datastore cursor tokens, they still have 50% chance to be routed to Py version and they can retry.",
+      "parentUuid": "eef02bae_ab2ea680",
+      "revId": "9cf0a213fd8c0d30f85af489042290c9e8d8a8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
