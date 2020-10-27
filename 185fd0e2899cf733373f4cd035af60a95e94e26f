@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8001808c_13ccd2ee",
+        "filename": "go/deps.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-10-27T05:09:08Z",
+      "side": 1,
+      "message": "are you sure it\u0027s not a flake?\n\nPinning https://code.googlesource.com/gocloud.git is bad, we often need new code there. Its API for most Google Cloud services.",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 51
+      },
+      "revId": "185fd0e2899cf733373f4cd035af60a95e94e26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
