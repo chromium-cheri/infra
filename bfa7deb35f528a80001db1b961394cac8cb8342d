@@ -104,6 +104,30 @@
       },
       "revId": "bfa7deb35f528a80001db1b961394cac8cb8342d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab70821_68bf0789",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-27T17:41:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bb928464_354ad87c",
+      "range": {
+        "startLine": 308,
+        "startChar": 87,
+        "endLine": 308,
+        "endChar": 113
+      },
+      "revId": "bfa7deb35f528a80001db1b961394cac8cb8342d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
