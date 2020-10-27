@@ -70,6 +70,30 @@
       },
       "revId": "185fd0e2899cf733373f4cd035af60a95e94e26f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "930f8972_4aa6e95e",
+        "filename": "go/deps.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-10-27T08:06:14Z",
+      "side": 1,
+      "message": "Done, thank you for finding.",
+      "parentUuid": "351a7667_75f056a5",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 51
+      },
+      "revId": "185fd0e2899cf733373f4cd035af60a95e94e26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
