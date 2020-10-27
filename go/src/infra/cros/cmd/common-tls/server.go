@@ -7,9 +7,11 @@ package main
 import (
 	"context"
 	"fmt"
+	"log"
 	"net"
 	"strings"
 	"sync"
+	"time"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 	"go.chromium.org/chromiumos/config/go/api/test/tls/dependencies/longrunning"
@@ -37,13 +39,21 @@ func newServer(c *grpc.ClientConn, sshConfig *ssh.ClientConfig) server {
 	}
 }
 
-func (s *server) Serve(l net.Listener) error {
+func (s *server) Serve(l net.Listener, timeout time.Duration) error {
 	s.clientPool = sshpool.New(s.sshConfig)
 	defer s.clientPool.Close()
 	s.lroMgr = newLROManager()
 	defer s.lroMgr.Close()
 
 	server := grpc.NewServer()
+	go func() {
+		if timeout.Nanoseconds() <= 0 {
+			return
+		}
+		time.Sleep(timeout)
+		log.Printf("Gracefully stopping the server due to timeout being hit")
+		server.GracefulStop()
+	}()
 	tls.RegisterCommonServer(server, s)
 	longrunning.RegisterOperationsServer(server, s.lroMgr)
 	return server.Serve(l)
