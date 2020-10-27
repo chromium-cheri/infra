@@ -1,0 +1,38 @@
+// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package unifiedfleet.api.v1.models;
+
+option go_package = "infra/unifiedfleet/api/v1/models;ufspb";
+
+import "google/protobuf/timestamp.proto";
+import "go.chromium.org/luci/grpc/proto/google/api/resource.proto";
+import "go.chromium.org/luci/grpc/proto/google/api/field_behavior.proto";
+
+enum deploy_response_status {
+  INVALID = 0;
+  IN_PROGRESS = 1;
+  SUCCEEDED = 2;
+  FAILED = 3;
+}
+
+message deploy_status {
+  option (google.api.resource) = {
+        type: "unified-fleet-system.appspot.com/DeployStatus"
+        pattern: "deploy_status/{deploy_status}"
+    };
+  string id = 1; // Identifier for deploy attempt
+  string machine = 2; // Identifier of target machine
+  bool is_final = 3; // Specifies if the deployment process is complete
+  string change_url = 4;
+  deploy_response_status status = 5;
+  string reason = 6;
+  string triggered_by = 7 [
+      (google.api.field_behavior) = OUTPUT_ONLY]; // LDAP or service account of the triggering entity
+  google.protobuf.Timestamp update_time = 8 [
+      (google.api.field_behavior) = OUTPUT_ONLY]; // Timestamp of last update in UTC timezone
+  repeated string task_ids = 9;
+}
