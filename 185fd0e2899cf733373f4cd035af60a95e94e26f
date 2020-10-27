@@ -46,6 +46,30 @@
       },
       "revId": "185fd0e2899cf733373f4cd035af60a95e94e26f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "351a7667_75f056a5",
+        "filename": "go/deps.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-10-27T07:58:39Z",
+      "side": 1,
+      "message": "Looks like Cloud gRPC client now tries to connect to cloudtasks.googleapis.com:443 instead of a local fake. It was caused by https://code.googlesource.com/gocloud.git/+/f746cfe3e81ce1e9724a3c89fd5374e1f1488e02%5E%21/#F53. There\u0027s probably a way to workaround it, but I haven\u0027t looked deeper than that.\n\nPlease disable the test and reassign the bug to seanmccullough@ since he added the test that uses real Cloud Tasks gRPC client.",
+      "parentUuid": "b5fa79a8_144f19a1",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 51
+      },
+      "revId": "185fd0e2899cf733373f4cd035af60a95e94e26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
