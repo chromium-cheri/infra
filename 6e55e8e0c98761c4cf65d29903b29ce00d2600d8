@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cbfdabf_a264fce6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-27T23:23:09Z",
+      "side": 1,
+      "message": "You\u0027ll need https://chromium-review.googlesource.com/c/chromiumos/config/+/2504610 to land because the new proto.Message interface requires a protobuf compiler update (the one we were using was ~10 months old).",
+      "revId": "6e55e8e0c98761c4cf65d29903b29ce00d2600d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5efb1bc4_a3227e8e",
