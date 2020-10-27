@@ -16,6 +16,160 @@
       "message": "Wrote example since it\u0027s easier than explaining.",
       "revId": "6e55e8e0c98761c4cf65d29903b29ce00d2600d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f26d592_3775a478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-27T23:19:18Z",
+      "side": 1,
+      "message": "I left some comments on the code I wrote, since I wrote a quick draft for demonstration without double checking, and I\u0027m reviewing all code objectively like someone else wrote it.\n\nI\u0027ll let you double check that it makes sense to you and fix the call sites.\n\nLeft some other comments.\n\nFeel free to comment if you disagree with anything.",
+      "revId": "6e55e8e0c98761c4cf65d29903b29ce00d2600d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5efb1bc4_a3227e8e",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-27T23:19:18Z",
+      "side": 1,
+      "message": "s/a day/30 days/",
+      "range": {
+        "startLine": 33,
+        "startChar": 41,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "6e55e8e0c98761c4cf65d29903b29ce00d2600d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e76d579_8c3a16ec",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-27T23:19:18Z",
+      "side": 1,
+      "message": "You should break this comment line since it\u0027s long.  You can wrap it at 72, 79, 80, exact length not important.",
+      "revId": "6e55e8e0c98761c4cf65d29903b29ce00d2600d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ef6becf_ddf05c62",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-27T23:19:18Z",
+      "side": 1,
+      "message": "delete old comment",
+      "revId": "6e55e8e0c98761c4cf65d29903b29ce00d2600d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79282dd2_6025393d",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-27T23:19:18Z",
+      "side": 1,
+      "message": "Recommend panicking here because it\u0027s a programming bug and it shouldn\u0027t happen.",
+      "revId": "6e55e8e0c98761c4cf65d29903b29ce00d2600d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b6276a5_c05be753",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-27T23:19:18Z",
+      "side": 1,
+      "message": "Set done after the anypb conversion below so we don\u0027t end up in a corrupted state.",
+      "revId": "6e55e8e0c98761c4cf65d29903b29ce00d2600d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5cf1fe7_369f6042",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-27T23:19:18Z",
+      "side": 1,
+      "message": "You don\u0027t need (shouldn\u0027t) add the context to the errors from the gRPC methods, since these errors get sent to the remote client.  The client can annotate them if it wants to.",
+      "range": {
+        "startLine": 175,
+        "startChar": 56,
+        "endLine": 175,
+        "endChar": 74
+      },
+      "revId": "6e55e8e0c98761c4cf65d29903b29ce00d2600d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b41b3f_8f971d70",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-27T23:19:18Z",
+      "side": 1,
+      "message": "I think you need a proto clone around here, because the moment this method returns there is no lock on the operation.  There\u0027s a gap between when this method returns and the server sends the network request",
+      "range": {
+        "startLine": 177,
+        "startChar": 8,
+        "endLine": 177,
+        "endChar": 12
+      },
+      "revId": "6e55e8e0c98761c4cf65d29903b29ce00d2600d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
