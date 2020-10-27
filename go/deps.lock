@@ -1,5 +1,5 @@
 hash: a37fbb6aba3555f0a6edea0ce992ad48e82e4c13417845fe871f562c44d033c8
-updated: 2020-10-23T21:36:33.558872982Z
+updated: 2020-10-27T10:44:28.448241763+09:00
 imports:
 - name: cloud.google.com/go
   version: 588048237502afed62c64d39a4fe7e7f8d75f152
@@ -35,7 +35,7 @@ imports:
   version: ddca4b2c4487853f88c0e8f99bd4a0f485aeaf42
   repo: https://chromium.googlesource.com/external/github.com/bazelbuild/remote-apis.git
 - name: github.com/bazelbuild/remote-apis-sdks
-  version: 6e30c0c8676be5f60702b5ec4519b2d8160e21fb
+  version: e8fe0265cadf5c5929d669fc4ec27d1ef7c4857c
   repo: https://chromium.googlesource.com/external/github.com/bazelbuild/remote-apis-sdks.git
 - name: github.com/beorn7/perks
   version: 37c8de3658fcb183f997c4e13e8337516ab753e6
