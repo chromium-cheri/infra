@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d555b7a7_a2c66c3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-10-27T18:34:39Z",
+      "side": 1,
+      "message": "I see! I will use \"rubber-stamper\" then.",
+      "parentUuid": "d38c7597_6a9afbeb",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "04fcc5cb8ee58088cf7b25c2547af69740708a6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "938b315f_7d205e64",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -71,6 +95,30 @@
       "writtenOn": "2020-10-27T03:01:09Z",
       "side": 1,
       "message": "Search/replace 😉",
+      "range": {
+        "startLine": 18,
+        "startChar": 48,
+        "endLine": 18,
+        "endChar": 69
+      },
+      "revId": "04fcc5cb8ee58088cf7b25c2547af69740708a6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab21a0e5_fcdcbaae",
+        "filename": "go/src/infra/appengine/rubber-stamp-bot/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-10-27T18:34:39Z",
+      "side": 1,
+      "message": "Fixed!",
+      "parentUuid": "497c2c67_6e1232c4",
       "range": {
         "startLine": 18,
         "startChar": 48,
