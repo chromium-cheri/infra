@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e24e90d_d9227ea8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-27T17:25:41Z",
+      "side": 1,
+      "message": "Resolved some comments(PS not available yet, will upload together), kept some open for everyone to chime in. ",
+      "revId": "f5cffb49a59526d22448947bbbe96c8b3537d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbc83848_992e7ddb",
@@ -14,6 +31,30 @@
       "writtenOn": "2020-10-27T16:30:00Z",
       "side": 1,
       "message": "Order by order in args",
+      "range": {
+        "startLine": 277,
+        "startChar": 6,
+        "endLine": 277,
+        "endChar": 18
+      },
+      "revId": "f5cffb49a59526d22448947bbbe96c8b3537d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf467937_a3586be9",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-27T17:25:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbc83848_992e7ddb",
       "range": {
         "startLine": 277,
         "startChar": 6,
@@ -49,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc275edd_9d7af32f",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-27T17:25:41Z",
+      "side": 1,
+      "message": "Third party self module collection?\n\nLet\u0027s see what Brian thinks (this has to be changed in multiple places).",
+      "parentUuid": "2568103c_718caa75",
+      "range": {
+        "startLine": 306,
+        "startChar": 12,
+        "endLine": 306,
+        "endChar": 68
+      },
+      "revId": "f5cffb49a59526d22448947bbbe96c8b3537d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a284c18_fbdc4026",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 1
@@ -60,6 +125,30 @@
       "writtenOn": "2020-10-27T16:30:00Z",
       "side": 1,
       "message": "Doc?",
+      "range": {
+        "startLine": 355,
+        "startChar": 4,
+        "endLine": 355,
+        "endChar": 20
+      },
+      "revId": "f5cffb49a59526d22448947bbbe96c8b3537d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "086bc94e_cbcfd57f",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-27T17:25:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a284c18_fbdc4026",
       "range": {
         "startLine": 355,
         "startChar": 4,
