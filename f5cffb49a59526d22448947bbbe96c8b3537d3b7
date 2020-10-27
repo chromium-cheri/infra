@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc83848_992e7ddb",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-10-27T16:30:00Z",
+      "side": 1,
+      "message": "Order by order in args",
+      "range": {
+        "startLine": 277,
+        "startChar": 6,
+        "endLine": 277,
+        "endChar": 18
+      },
+      "revId": "f5cffb49a59526d22448947bbbe96c8b3537d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2568103c_718caa75",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-10-27T16:30:00Z",
+      "side": 1,
+      "message": "Is there a way to write this a little more clearly?",
+      "range": {
+        "startLine": 306,
+        "startChar": 12,
+        "endLine": 306,
+        "endChar": 68
+      },
+      "revId": "f5cffb49a59526d22448947bbbe96c8b3537d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a284c18_fbdc4026",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-10-27T16:30:00Z",
+      "side": 1,
+      "message": "Doc?",
+      "range": {
+        "startLine": 355,
+        "startChar": 4,
+        "endLine": 355,
+        "endChar": 20
+      },
+      "revId": "f5cffb49a59526d22448947bbbe96c8b3537d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5064a552_f175fade",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-10-27T16:30:00Z",
+      "side": 1,
+      "message": "Orly?",
+      "range": {
+        "startLine": 413,
+        "startChar": 13,
+        "endLine": 413,
+        "endChar": 21
+      },
+      "revId": "f5cffb49a59526d22448947bbbe96c8b3537d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
