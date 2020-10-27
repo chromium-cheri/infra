@@ -83,7 +83,7 @@ func TestPackageIndexWindows(t *testing.T) {
 		}
 
 		ip := newIndexPack(ctx, outputPath, rootDir, "src/out/Debug", modCompDbPath, gnPath, kzipPath,
-			"chromium-test", "win", false)
+			"chromium-test", "win")
 
 		// Read expected units and place into a map.
 		unitMap := make(map[unitKey]string)
