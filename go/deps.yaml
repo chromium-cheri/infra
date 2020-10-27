@@ -134,7 +134,8 @@ import:
   - user
   - cmd/aedeploy
 - package: cloud.google.com/go
-  version: master
+  # TODO(crbug.com/1142678): back to master.
+  version: 588048237502afed62c64d39a4fe7e7f8d75f152
   repo: https://code.googlesource.com/gocloud.git
   subpackages:
   - bigtable
