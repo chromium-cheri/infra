@@ -22,6 +22,30 @@
       },
       "revId": "d1e59b299d2f013b2f7e6d45908160925625dce7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aec5859f_6194ba3d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-27T18:45:47Z",
+      "side": 1,
+      "message": "Ack. Abstracted the func getMachineForHost.\n\nNow vm will derive zone info from Machine instead of MachineLSE",
+      "parentUuid": "7aa9ef6d_6ecfa649",
+      "range": {
+        "startLine": 425,
+        "startChar": 1,
+        "endLine": 440,
+        "endChar": 2
+      },
+      "revId": "d1e59b299d2f013b2f7e6d45908160925625dce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
