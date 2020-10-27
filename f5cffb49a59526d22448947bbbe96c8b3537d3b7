@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35f746b2_92933b37",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-27T19:16:47Z",
+      "side": 1,
+      "message": "Should this be `spec` as the variable is still used inside this method?",
+      "range": {
+        "startLine": 276,
+        "startChar": 6,
+        "endLine": 276,
+        "endChar": 22
+      },
+      "revId": "f5cffb49a59526d22448947bbbe96c8b3537d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbc83848_992e7ddb",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 1
@@ -114,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c97a17cb_92186330",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-27T19:16:47Z",
+      "side": 1,
+      "message": "I would just say \u0027The module injection site for support_3pp recipe module (i.e. `self.m`)",
+      "parentUuid": "fc275edd_9d7af32f",
+      "range": {
+        "startLine": 306,
+        "startChar": 12,
+        "endLine": 306,
+        "endChar": 68
+      },
+      "revId": "f5cffb49a59526d22448947bbbe96c8b3537d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a284c18_fbdc4026",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 1
@@ -154,6 +201,69 @@
         "startChar": 4,
         "endLine": 355,
         "endChar": 20
+      },
+      "revId": "f5cffb49a59526d22448947bbbe96c8b3537d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05e58349_749392a9",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-27T19:16:47Z",
+      "side": 1,
+      "message": "I think this method is mostly a copy of existing _do_checkout method and differs only on logic from L371-L394. Consider using a boolean to for logic switching instead of duplicating the method.\n\nMoreover, I suggest using `properties` module to control the behavior instead of just a boolean in the code. So that\n  * You can control the behavior by changing the builder definition[1] which has a better iteration cycle than changing a boolean inline and waiting for the it to be submitted and packaged.\n  * You can test both branch now by mocking the property value so that you have better coverage for tests.\n\nThe pseudo code looks something like\n\n```\ndef _do_checkout(api, ...)\n  # ....\n  if api.properties.get(\u0027use_new_source_checkout\u0027)\n    _new_source_checkout(....)\n  else\n     _old_source_checkout(...)\n  # ...\n```\n\n[1]: https://chrome-internal.googlesource.com/infra/infra_internal/+/refs/heads/master/infra/config/subprojects/3pp.star#25",
+      "revId": "f5cffb49a59526d22448947bbbe96c8b3537d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "212707bd_5e8c5bde",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-27T19:16:47Z",
+      "side": 1,
+      "message": "Is this guaranteed to be non-None for non-cipd method (it is a kwarg which default to None now)? If not, you will encounter a failure on L391 as you are accessing attribute of NoneType.",
+      "range": {
+        "startLine": 371,
+        "startChar": 5,
+        "endLine": 371,
+        "endChar": 21
+      },
+      "revId": "f5cffb49a59526d22448947bbbe96c8b3537d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08aa9f03_52a8927f",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-27T19:16:47Z",
+      "side": 1,
+      "message": "Should this be source_method_pb.pkg?",
+      "range": {
+        "startLine": 390,
+        "startChar": 8,
+        "endLine": 390,
+        "endChar": 37
       },
       "revId": "f5cffb49a59526d22448947bbbe96c8b3537d3b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
