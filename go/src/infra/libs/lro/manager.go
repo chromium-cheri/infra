@@ -23,6 +23,7 @@ import (
 type operation struct {
 	op         *longrunning.Operation
 	finishTime time.Time
+	done       chan struct{}
 }
 
 // Manager keeps track of longrunning operations and serves operations related requests.
@@ -147,6 +148,10 @@ func (m *Manager) SetError(name string, err *longrunning.Operation_Error) error 
 	m.operations[name].op.Done = true
 	m.operations[name].op.Result = err
 	m.operations[name].finishTime = time.Now()
+
+	// Close channel once operation is done.
+	close(m.operations[name].done)
+
 	return nil
 }
 
@@ -169,4 +174,32 @@ func (m *Manager) DeleteOperation(ctx context.Context, req *longrunning.DeleteOp
 		return nil, status.Error(codes.NotFound, fmt.Sprintf("lro DeleteOperation: failed to delete Operation name %s, %s", name, err))
 	}
 	return &empty.Empty{}, nil
+}
+
+// WaitOperation returns once the longrunning.Operation is done or timeout.
+func (m *Manager) WaitOperation(ctx context.Context, req *longrunning.WaitOperationRequest) (*longrunning.Operation, error) {
+	name := req.Name
+
+	// Check if the name exists.
+	m.mu.Lock()
+	v, ok := m.operations[name]
+	if !ok {
+		m.mu.Unlock()
+		return nil, status.Error(codes.InvalidArgument, fmt.Sprintf("WaitOperation: Operation name %s does not exist", name))
+	}
+	m.mu.Unlock()
+
+	if req.Timeout != nil && req.Timeout.Seconds > 0 {
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithTimeout(ctx, req.Timeout.AsDuration())
+		defer cancel()
+	}
+
+	// Wait until the operation is done or timeout.
+	select {
+	case <-v.done:
+		return v.op, nil
+	case <-ctx.Done():
+		return nil, status.Error(codes.DeadlineExceeded, "WaitOperation: wait duration timed out")
+	}
 }
