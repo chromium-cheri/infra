@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc28c205_7e887059",
+        "filename": "go/src/infra/cros/cmd/common-tls/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-27T23:39:11Z",
+      "side": 1,
+      "message": "Note that this works for dynamically allocated ports, so if\n\nport :\u003d 0\nl, err :\u003d net.Listen(\"tcp\", fmt.Sprintf(\"127.0.0.1:%d\", *port))\n\nthen you\u0027d get back something like\nCommonServer listening at address 127.0.0.1:40187",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 61
+      },
+      "revId": "0420e31e8d75ba5a3963f5bc17faf91e087e169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
