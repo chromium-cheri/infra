@@ -52,6 +52,24 @@
       "parentUuid": "55ec5528_23ad3c31",
       "revId": "9cf0a213fd8c0d30f85af489042290c9e8d8a8f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "525a4103_886a8527",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2020-10-27T17:55:46Z",
+      "side": 1,
+      "message": "Currently, default service serves 99% traffic and default-go serves 1% traffic. \nAre you saying when I run `gae.py switch` to a newer version in default service, there will be a short time window where both old and new instances are serving? But anyway, to be safe, I created another CL to have `default` get 100% traffic - http://crrev.com/c/2503455",
+      "parentUuid": "e56f862f_97b639a4",
+      "revId": "9cf0a213fd8c0d30f85af489042290c9e8d8a8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
