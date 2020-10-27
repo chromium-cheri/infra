@@ -62,7 +62,7 @@ func TestPackageIndexUnix(t *testing.T) {
 			t.Fatal(err)
 		}
 		ip := newIndexPack(ctx, outputPath, rootDir, "src/out/Debug", compDbPath, gnPath, kzipPath,
-			"chromium-test", "linux", false)
+			"chromium-test", "linux")
 
 		// Read expected units and place into a map.
 		unitMap := make(map[unitKey]string)
