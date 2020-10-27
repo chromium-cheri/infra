@@ -34,6 +34,24 @@
       "parentUuid": "eef02bae_ab2ea680",
       "revId": "9cf0a213fd8c0d30f85af489042290c9e8d8a8f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e56f862f_97b639a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-10-27T05:16:35Z",
+      "side": 1,
+      "message": "This CL in isolation, not all of SearchBuilds + verification.\n\nThis CL is adding code which can handle two types of page token and only returns the ID style page token. Suppose you release this CL at \u003c 100%. Then there may be a case where a request returns an ID style page token, then the client makes a second request with that page token, but hits an instance that doesn\u0027t have this CL. The server will reject the request because of a malformed page token.\n\nSo this only affects step #1 you\u0027re describing. \"release this code\" has to be 100% without traffic split.",
+      "parentUuid": "55ec5528_23ad3c31",
+      "revId": "9cf0a213fd8c0d30f85af489042290c9e8d8a8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
