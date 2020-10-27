@@ -134,7 +134,8 @@ import:
   - user
   - cmd/aedeploy
 - package: cloud.google.com/go
-  version: master
+  # TODO(crbug.com/1142678): back to master.
+  version: 588048237502afed62c64d39a4fe7e7f8d75f152
   repo: https://code.googlesource.com/gocloud.git
   subpackages:
   - bigtable
@@ -259,7 +260,8 @@ import:
   subpackages:
   - gerrit
 - package: github.com/shirou/gopsutil
-  version: master
+  # TODO(): back to master.
+  version: 3202231bcdbd3a6d236dbcc3ec92a96ddfa7168f
   repo: https://chromium.googlesource.com/external/github.com/shirou/gopsutil.git
 - package: github.com/shirou/w32
   version: master
