@@ -15,7 +15,7 @@ import (
 )
 
 // cache implements the logic for the CacheForDut method and runs as a goroutine.
-func (s *server) cache(ctx context.Context, parsedURL *url.URL, dutName string, opName string) {
+func (s *server) cache(ctx context.Context, parsedURL *url.URL, dutName, opName string) {
 	log.Printf("CacheForDut: Started Operation = %v", opName)
 	// Devserver URL to be used. In the "real" CacheForDut implementation,
 	// devservers should be resolved here.
@@ -29,7 +29,7 @@ func (s *server) cache(ctx context.Context, parsedURL *url.URL, dutName string, 
 	opResult := &longrunning.Operation_Response{
 		Response: a,
 	}
-	if err := s.lroMgr.setResult(opName, opResult); err != nil {
+	if err := s.lroMgr.SetResult(opName, opResult); err != nil {
 		log.Printf("CacheForDut: failed while updating result due to: %s", err)
 	}
 	log.Printf("CacheForDut: Operation Completed = %v", opName)
