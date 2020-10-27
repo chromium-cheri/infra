@@ -324,9 +324,13 @@ func TestCreateVM(t *testing.T) {
 	tf, validate := newTestFixtureWithContext(ctx, t)
 	defer validate()
 	Convey("CreateVM", t, func() {
+		registration.CreateMachine(ctx, &ufspb.Machine{
+			Name: "inventory-create-machine",
+		})
 		inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
-			Name: "inventory-create-host",
-			Zone: "fake_zone",
+			Name:     "inventory-create-host",
+			Zone:     "fake_zone",
+			Machines: []string{"inventory-create-machine"},
 		})
 		Convey("Create new VM - happy path", func() {
 			vm1 := &ufspb.VM{
@@ -411,9 +415,13 @@ func TestUpdateVM(t *testing.T) {
 	tf, validate := newTestFixtureWithContext(ctx, t)
 	defer validate()
 	Convey("UpdateVM", t, func() {
+		registration.CreateMachine(ctx, &ufspb.Machine{
+			Name: "inventory-update-machine",
+		})
 		inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
-			Name: "inventory-update-host",
-			Zone: "fake_zone",
+			Name:     "inventory-update-host",
+			Zone:     "fake_zone",
+			Machines: []string{"inventory-update-machine"},
 		})
 		Convey("Update existing VM", func() {
 			vm1 := &ufspb.VM{
@@ -517,9 +525,13 @@ func TestDeleteVM(t *testing.T) {
 	tf, validate := newTestFixtureWithContext(ctx, t)
 	defer validate()
 	Convey("DeleteVM", t, func() {
+		registration.CreateMachine(ctx, &ufspb.Machine{
+			Name: "inventory-delete-machine",
+		})
 		inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
-			Name: "inventory-delete-host",
-			Zone: "fake_zone",
+			Name:     "inventory-delete-host",
+			Zone:     "fake_zone",
+			Machines: []string{"inventory-delete-machine"},
 		})
 		Convey("Delete vm by existing ID", func() {
 			vm1 := &ufspb.VM{
