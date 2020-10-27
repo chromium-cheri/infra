@@ -264,32 +264,16 @@ class Manifest(object):  # pragma: no cover
 
 #### Private stuff
 
-def _download_source(api, protocol, url, checkout_path,
-                     source_hash=None): # pragma: no cover
-  """Fetches the raw source from the given remote location.
 
-  Args:
-    * api - The ThirdPartyPackagesNGApi's `self.m` module collection.
-    * protocol - Protocol to use for downloading the artifact.
-    * url - Remote source URL to download package.
-    * checkout_path - Path to place the downloaded source.
-    * source_hash - Optional source hash, used for git method.
-  """
-  # Checkout a raw git source given remote git hash.
-  if protocol == 'git':
-    api.git.checkout(url, source_hash, checkout_path)
-  elif protocol == 'url':
-    api.url.get_file(url, api.path.join(checkout_path, 'raw_source'))
-  else:  # pragma: no cover
-    assert False, 'Unknown download protocol  %r' % (protocol,)
-
-
-def _generate_download_manifest(spec, checkout_dir,
+def _generate_download_manifest(method_name,
+                                checkout_dir,
+                                source_method_pb,
                                 source_hash=None):  # pragma: no cover
   """Generates download manifest object for current 3pp package.
 
   Args:
-    * spec (ResolvedSpec) - The package we want to build.
+    * method_name - Source method to download remote source (e.g. git, url).
+    * source_method_pb - Resolved protocol buffer for source method.
     * checkout_dir (Workdir) - The destination directory for remote sources.
     * source_hash - Optional source hash, used for git method.
 
@@ -312,6 +296,144 @@ def _generate_download_manifest(spec, checkout_dir,
 
   else:  # pragma: no cover
     assert False, 'Unknown source type %r' % (method_name,)
+
+
+def _download_source(api, protocol, url, checkout_path,
+                     source_hash=None):  # pragma: no cover
+  """Fetches the raw source from the given remote location.
+
+  Args:
+    * api - The ThirdPartyPackagesNGApi's `self.m` module collection.
+    * protocol - Protocol to use for downloading the artifact.
+    * url - Remote source URL to download package.
+    * checkout_path - Path to place the downloaded source.
+    * source_hash - Optional source hash, used for git method.
+  """
+  # Checkout a raw git source given remote git hash.
+  if protocol == 'git':
+    api.git.checkout(url, source_hash, checkout_path)
+  elif protocol == 'url':
+    api.url.get_file(url, api.path.join(checkout_path, 'raw_source'))
+  else:  # pragma: no cover
+    assert False, 'Unknown download protocol  %r' % (protocol,)
+
+
+def _source_upload(checkout_dir,
+                   method_name,
+                   source_cipd_spec,
+                   external_hash=None):
+  """Builds and uploads the copy of the source package we have on the
+  local machine to the CIPD server.
+
+  This method will upload source files into CIPD with `infra/3pp/sources`
+  prefix for provided version. Essentially, uploading the source only for the
+  first time. In later builds, 3pp recipe will use these uploaded artifacts
+  when building the same version of a package.
+
+  Args:
+    * checkout_dir - The checkout directory we're going to checkout the
+      source in.
+    * method_name - Source method in spec protobuf.
+    * source_cipd_spec (spec) - CIPDSpec obj for source.
+    * external_hash - Tag the output package with this hash.
+  """
+  if method_name == 'cipd':
+    return
+
+  # Double checking if source is uploaded by a concurrent recipe
+  if not source_cipd_spec.check():
+    # building the source CIPDSpec into a source type package
+    source_cipd_spec.build(
+        root=checkout_dir,
+        install_mode=None,
+        version_file=None,
+        exclusions=['\.git'] if method_name == 'git' else [])
+    extra_tags = {'external_hash': external_hash} if external_hash else {}
+    source_cipd_spec.ensure_uploaded(extra_tags=extra_tags)
+
+
+def _source_checkout(api,
+                     workdir,
+                     spec,
+                     version,
+                     source_hash='',
+                     source_cipd_spec=None):  # pragma: no cover
+  method_name, source_method_pb = spec.source_method
+  source_pb = spec.create_pb.source
+
+  checkout_dir = workdir.checkout
+  if source_pb.subdir:
+    checkout_dir = checkout_dir.join(*(source_pb.subdir.split('/')))
+
+  api.file.ensure_directory(
+      'mkdir -p [workdir]/checkout/%s' % (str(source_pb.subdir),), checkout_dir)
+
+  if source_cipd_spec and not source_cipd_spec.check():
+    # If source is not cached already, downloads, builds and uploads source.
+    download_manifest = _generate_download_manifest(method_name, checkout_dir,
+                                                    source_method_pb,
+                                                    source_hash)
+    _download_source(api, download_manifest.protocol, download_manifest.url,
+                     download_manifest.checkout_path,
+                     download_manifest.source_hash)
+
+    with api.step.nest('upload source to cipd'):
+      try:
+        _source_upload(checkout_dir, method_name, source_cipd_spec, source_hash)
+      except api.step.StepFailure:  # pragma: no cover
+        api.step.active_result.presentation.status = api.step.FAILURE
+        api.step.active_result.presentation.step_text = 'Source upload failed.'
+
+  # Fetches source from cipd for all types.
+  else:
+    source_package = str(
+        source_cipd_spec.source_cache) if method_name == 'cipd' else str(
+            source_cipd_spec.source_cache)
+    api.cipd.ensure(
+        checkout_dir,
+        api.cipd.EnsureFile().add_package(source_package,
+                                          'version:' + str(version)))
+
+  if source_pb.unpack_archive:
+    with api.step.nest('unpack_archive'):
+      paths = api.file.glob_paths('find archive to unpack', checkout_dir, '*.*')
+      assert len(paths) == 1, (
+          'unpack_archive==true - expected single archive file, '
+          'but %s are extracted' % (paths,))
+
+      archive = paths[0]
+      archive_name = archive.pieces[-1]
+      api.step.active_result.presentation.step_text = ('found %r' %
+                                                       (archive_name,))
+
+      tmpdir = api.path.mkdtemp()
+      # Use copy instead of move because archive might be a symlink (e.g. when
+      # using a "cipd" source mode).
+      #
+      # TODO(iannucci): Have a way for `cipd pkg-deploy` to always deploy in
+      # copy mode and change this to a move.
+      api.file.copy('cp %r [tmpdir]' % archive_name, archive,
+                    tmpdir.join(archive_name))
+
+      # blow away any other files (e.g. .git)
+      api.file.rmtree('rm -rf [checkout_dir]', checkout_dir)
+
+      api.archive.extract('extracting [tmpdir]/%s' % archive_name,
+                          tmpdir.join(archive_name), checkout_dir)
+
+      if not source_pb.no_archive_prune:
+        api.file.flatten_single_directories('prune archive subdirs',
+                                            checkout_dir)
+
+  if source_pb.patch_dir:
+    patches = []
+    for patch_dir in source_pb.patch_dir:
+      patch_dir = str(patch_dir)
+      patches.extend(
+          api.file.glob_paths('find patches in %s' % patch_dir,
+                              spec.host_dir.join(*(patch_dir.split('/'))), '*'))
+    with api.context(cwd=checkout_dir):
+      api.git('apply', '-v', *patches)
 
 
 def _do_checkout(api, workdir, spec, version, source_hash='',
@@ -394,35 +516,3 @@ def _do_checkout(api, workdir, spec, version, source_hash='',
         spec.host_dir.join(*(patch_dir.split('/'))), '*'))
     with api.context(cwd=checkout_dir):
       api.git('apply', '-v', *patches)
-
-
-def _source_upload(checkout_dir, method_name, source_cipd_spec,
-                   external_hash=None):
-  """Builds and uploads the copy of the source package we have on the
-  local machine to the CIPD server.
-
-  This method will upload source files into CIPD with `infra/3pp/sources`
-  prefix for provided version. Essentially, uploading the source only for the
-  first time. In later builds, 3pp recipe will use these uploaded artifacts
-  when building the same version of a package.
-
-  Args:
-    * checkout_dir - The checkout directory we're going to checkout the
-      source in.
-    * method_name - Source method in spec protobuf.
-    * source_cipd_spec (spec) - CIPDSpec obj for source.
-    * external_hash - Tag the output package with this hash.
-  """
-  if method_name == 'cipd':
-    return
-
-  # Double checking if source is uploaded by a concurrent recipe
-  if not source_cipd_spec.check():
-    # building the source CIPDSpec into a source type package
-    source_cipd_spec.build(root=checkout_dir,
-                           install_mode=None,
-                           version_file=None,
-                           exclusions=['\.git'] if method_name == 'git' else [])
-    extra_tags = {'external_hash':
-        external_hash} if external_hash else {}
-    source_cipd_spec.ensure_uploaded(extra_tags=extra_tags)
