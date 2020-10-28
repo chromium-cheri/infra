@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd321bd6_af92617e",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-28T01:23:50Z",
+      "side": 1,
+      "message": "changed to do/while,\nbut just for my own understanding, can you re-iterate:\n\u0027is it possible to restructure this to have the break condition in the loop?\u0027\nthere was a break in the loop. Were you saying it would be better to put it somewhere else?",
+      "parentUuid": "995c9dad_f285143a",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 16
+      },
+      "revId": "190f35e7dcdecc89efa53783cb5ea1d0ce6e22ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee4d53c2_5f0f4b4f",
         "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
         "patchSetId": 8
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-26T19:20:21Z",
       "side": 1,
       "message": "Same comment as above re: while(true) loops.",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 16
+      },
+      "revId": "190f35e7dcdecc89efa53783cb5ea1d0ce6e22ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0782f82b_38b9afab",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-28T01:23:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee4d53c2_5f0f4b4f",
       "range": {
         "startLine": 123,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1253099c_ed0421c6",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-28T01:23:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "901ac7c9_88c05b67",
+      "range": {
+        "startLine": 143,
+        "startChar": 32,
+        "endLine": 143,
+        "endChar": 45
+      },
+      "revId": "190f35e7dcdecc89efa53783cb5ea1d0ce6e22ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3f7d9f6_aeff820b",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e49a6f42_e135be1c",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-28T01:23:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3f7d9f6_aeff820b",
+      "range": {
+        "startLine": 160,
+        "startChar": 28,
+        "endLine": 160,
+        "endChar": 30
+      },
+      "revId": "190f35e7dcdecc89efa53783cb5ea1d0ce6e22ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4769c160_6f41e22d",
@@ -123,6 +219,30 @@
       "writtenOn": "2020-10-26T19:20:21Z",
       "side": 1,
       "message": "Optional: It\u0027s not obvious to me that this is more readable, but if you prefer, this could be: \n\nreturn issue.labels.some(({label}) \u003d\u003e testLabel \u003d\u003d\u003d label.toLowerCase());",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 5
+      },
+      "revId": "190f35e7dcdecc89efa53783cb5ea1d0ce6e22ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ac93c76_928e29f6",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-28T01:23:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4769c160_6f41e22d",
       "range": {
         "startLine": 194,
         "startChar": 4,
