@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a86b6e34_d33077fc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-28T19:32:22Z",
+      "side": 1,
+      "message": "There is some difference here.\n\nNic - No need to update index as we are deleting and adding new nics. Save one operation of updating index.\n\nDrac - Need to update indexing and added updateIndexingForDrac.\n\nMachineLSE - was updating both machine name and nic name in MachineLSE, so was undecided whether to have a updateIndexingForMachineLSE. Adding updateIndexingForMachineLSE because when machine name changes, its corresponding nic name in MachineLSE should also change.\n\nFor future CLs for rename switch/... im adding similar structure for Nic\nupdateIndexingForNic",
+      "parentUuid": "fb6e5dc0_c5b0cc8d",
+      "range": {
+        "startLine": 539,
+        "startChar": 1,
+        "endLine": 539,
+        "endChar": 37
+      },
+      "revId": "f6f52ac8b407565b4db040df589e99d06669a6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da9fb459_64df863f",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-28T18:56:52Z",
       "side": 1,
       "message": "util.GetNicName?",
+      "range": {
+        "startLine": 555,
+        "startChar": 3,
+        "endLine": 555,
+        "endChar": 80
+      },
+      "revId": "f6f52ac8b407565b4db040df589e99d06669a6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4f16058_cdf4ebf3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-28T19:32:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "da9fb459_64df863f",
       "range": {
         "startLine": 555,
         "startChar": 3,
@@ -60,6 +108,30 @@
       "writtenOn": "2020-10-28T18:56:52Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 583,
+        "startChar": 3,
+        "endLine": 583,
+        "endChar": 78
+      },
+      "revId": "f6f52ac8b407565b4db040df589e99d06669a6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c9d4842_20394605",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-28T19:32:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8fd03fb9_3edeeaa8",
       "range": {
         "startLine": 583,
         "startChar": 3,
