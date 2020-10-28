@@ -16,6 +16,69 @@
       "message": "Adding Tiffany for frontend changes.",
       "revId": "e477b0d03a0e2ee9149643ce3bc43792344430a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e7db31_490a5939",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-10-28T23:02:10Z",
+      "side": 1,
+      "message": "LGTM with just a few tiny nits ",
+      "revId": "e477b0d03a0e2ee9149643ce3bc43792344430a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d929518f_2c4ad491",
+        "filename": "appengine/monorail/static_src/elements/help/mr-click-throughs/mr-click-throughs.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-10-28T23:02:10Z",
+      "side": 1,
+      "message": "Nit: Indent?",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 76
+      },
+      "revId": "e477b0d03a0e2ee9149643ce3bc43792344430a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c60b86b8_4c7a13d1",
+        "filename": "appengine/monorail/static_src/elements/help/mr-click-throughs/mr-click-throughs.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-10-28T23:02:10Z",
+      "side": 1,
+      "message": "Nit: spaces",
+      "range": {
+        "startLine": 117,
+        "startChar": 9,
+        "endLine": 117,
+        "endChar": 10
+      },
+      "revId": "e477b0d03a0e2ee9149643ce3bc43792344430a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
