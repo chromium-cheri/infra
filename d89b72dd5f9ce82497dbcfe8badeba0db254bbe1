@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5276f37d_517413fa",
+        "filename": "go/src/infra/cmd/package_index/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-10-28T17:51:23Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the Wait() calls be outside a goroutine? Otherwise we won\u0027t block on them, right?",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 191,
+        "endChar": 4
+      },
+      "revId": "d89b72dd5f9ce82497dbcfe8badeba0db254bbe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
