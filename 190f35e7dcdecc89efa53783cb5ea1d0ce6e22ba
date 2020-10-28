@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "133b0479_0382cea1",
+        "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-10-28T16:51:19Z",
+      "side": 1,
+      "message": "Thanks! I wasn\u0027t sure what the right words to use were here - I meant moving the break condition from being a break into being part of the loop declaration. ie: \n\nwhile (condition) {} \n\nas opposed to \n\nwhile (true) {\n  if (!condition) break;\n}",
+      "parentUuid": "fd321bd6_af92617e",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 16
+      },
+      "revId": "190f35e7dcdecc89efa53783cb5ea1d0ce6e22ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee4d53c2_5f0f4b4f",
         "filename": "appengine/monorail/api/v3/apps-script-client/IssueService.js",
         "patchSetId": 8
