@@ -289,6 +289,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8bfe2f_1884968c",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-28T18:56:12Z",
+      "side": 1,
+      "message": "sg",
+      "parentUuid": "887ba9f1_ba0b1059",
+      "revId": "f5cffb49a59526d22448947bbbe96c8b3537d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "212707bd_5e8c5bde",
