@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e437dad_52ad774a",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2723,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-10-28T22:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "154038a7_26ff4166",
+      "range": {
+        "startLine": 2723,
+        "startChar": 11,
+        "endLine": 2723,
+        "endChar": 25
+      },
+      "revId": "5ad87b44ec325c161971a53ec699baa3b3184ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "140fc0c8_4343f92c",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e29af7_a3c7e0ae",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-10-28T22:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "140fc0c8_4343f92c",
+      "range": {
+        "startLine": 437,
+        "startChar": 4,
+        "endLine": 437,
+        "endChar": 27
+      },
+      "revId": "5ad87b44ec325c161971a53ec699baa3b3184ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a33ce59d_a47964a0",
@@ -77,6 +125,24 @@
       "writtenOn": "2020-10-28T01:38:12Z",
       "side": 1,
       "message": "since it\u0027s no longer a general \u0027corp mode\u0027 can there be a comment above both explaining exactly what each list gets?\ne.g. \"New issues are created with \u0027Restrict-View-Google\" etc.",
+      "revId": "5ad87b44ec325c161971a53ec699baa3b3184ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bf6e184_17632b70",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-10-28T22:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a33ce59d_a47964a0",
       "revId": "5ad87b44ec325c161971a53ec699baa3b3184ffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
