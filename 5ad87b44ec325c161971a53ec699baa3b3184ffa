@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "154038a7_26ff4166",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2723,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-28T01:38:12Z",
+      "side": 1,
+      "message": "nit: crbug.com/monorail/5462",
+      "range": {
+        "startLine": 2723,
+        "startChar": 11,
+        "endLine": 2723,
+        "endChar": 25
+      },
+      "revId": "5ad87b44ec325c161971a53ec699baa3b3184ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "140fc0c8_4343f92c",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-28T01:38:12Z",
+      "side": 1,
+      "message": "here and below missing #type annotations for new methods",
+      "range": {
+        "startLine": 437,
+        "startChar": 4,
+        "endLine": 437,
+        "endChar": 27
+      },
+      "revId": "5ad87b44ec325c161971a53ec699baa3b3184ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a33ce59d_a47964a0",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-28T01:38:12Z",
+      "side": 1,
+      "message": "since it\u0027s no longer a general \u0027corp mode\u0027 can there be a comment above both explaining exactly what each list gets?\ne.g. \"New issues are created with \u0027Restrict-View-Google\" etc.",
+      "revId": "5ad87b44ec325c161971a53ec699baa3b3184ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
