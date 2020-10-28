@@ -51,7 +51,6 @@ class GetIsolateShaPipelineTest(WaterfallTestCase):
 
   @mock.patch.object(swarming, 'GetIsolatedShaForStep')
   def testGetIsolateShaForBuildPipeline(self, mocked_get_isolate_sha):
-    master_name = 'm'
     builder_name = 'b'
     build_number = 100
     step_name = 's'
@@ -60,7 +59,6 @@ class GetIsolateShaPipelineTest(WaterfallTestCase):
     mocked_get_isolate_sha.return_value = sha
 
     get_build_sha_parameters = GetIsolateShaForBuildParameters(
-        master_name=master_name,
         builder_name=builder_name,
         build_number=build_number,
         url=url,
