@@ -39,6 +39,30 @@
       },
       "revId": "09ae3c1ec8acabfd194997c7fa4f9bef028de653",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5405e25a_28623fbc",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-10-28T16:05:46Z",
+      "side": 1,
+      "message": "will merge as it is. and think about optimization later as i do not see big win in that.",
+      "parentUuid": "1a796fbc_51155077",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 188,
+        "endChar": 34
+      },
+      "revId": "09ae3c1ec8acabfd194997c7fa4f9bef028de653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
