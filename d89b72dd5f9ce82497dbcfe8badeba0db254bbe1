@@ -22,6 +22,30 @@
       },
       "revId": "d89b72dd5f9ce82497dbcfe8badeba0db254bbe1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be20a80b_98c4bd67",
+        "filename": "go/src/infra/cmd/package_index/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-28T18:03:05Z",
+      "side": 1,
+      "message": "You\u0027re right, we\u0027re not blocking on them. We\u0027re closing the channels once they\u0027ve been used by all goroutines using them, but we don\u0027t want to wait to close before writing to kzip, i.e. concurrent processing/writing. If we did call Wait() outside these, we might run into deadlock with kzipEntryChannel as well.",
+      "parentUuid": "5276f37d_517413fa",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 191,
+        "endChar": 4
+      },
+      "revId": "d89b72dd5f9ce82497dbcfe8badeba0db254bbe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
