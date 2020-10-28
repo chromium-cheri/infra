@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50581f5b_f9e6131c",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-28T00:23:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35f746b2_92933b37",
+      "range": {
+        "startLine": 276,
+        "startChar": 6,
+        "endLine": 276,
+        "endChar": 22
+      },
+      "revId": "f5cffb49a59526d22448947bbbe96c8b3537d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbc83848_992e7ddb",
@@ -159,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8120d676_74b1a0de",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-28T00:23:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c97a17cb_92186330",
+      "range": {
+        "startLine": 306,
+        "startChar": 12,
+        "endLine": 306,
+        "endChar": 68
+      },
+      "revId": "f5cffb49a59526d22448947bbbe96c8b3537d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a284c18_fbdc4026",
@@ -225,6 +273,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "887ba9f1_ba0b1059",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-28T00:23:49Z",
+      "side": 1,
+      "message": "I understand the duplicate code here between the new and old one, however I\u0027d like to point out a few things:\n  * Shared code between these are only unpack_archive and patch_dir related code.\n  * Logic flow is different (contradicting at places) completely how they fetch the sources and \n    when to build, also what source to use for a build.\n  * Also old_checkout will be removed once this is final, thus implementing separate fetch_raw \n    and process as discussed.\n\nI do like the idea of introducing build properties in fetch_sources for us to better test it.\n\nLet me know what you think on the new PS.",
+      "parentUuid": "05e58349_749392a9",
+      "revId": "f5cffb49a59526d22448947bbbe96c8b3537d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "212707bd_5e8c5bde",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 1
@@ -236,6 +302,30 @@
       "writtenOn": "2020-10-27T19:16:47Z",
       "side": 1,
       "message": "Is this guaranteed to be non-None for non-cipd method (it is a kwarg which default to None now)? If not, you will encounter a failure on L391 as you are accessing attribute of NoneType.",
+      "range": {
+        "startLine": 371,
+        "startChar": 5,
+        "endLine": 371,
+        "endChar": 21
+      },
+      "revId": "f5cffb49a59526d22448947bbbe96c8b3537d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd77153a_490b9dc1",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-28T00:23:49Z",
+      "side": 1,
+      "message": "Yes, for methods other than cipd, it will have a source spec. Due to CipdSource we are keeping the default to None.",
+      "parentUuid": "212707bd_5e8c5bde",
       "range": {
         "startLine": 371,
         "startChar": 5,
@@ -259,6 +349,30 @@
       "writtenOn": "2020-10-27T19:16:47Z",
       "side": 1,
       "message": "Should this be source_method_pb.pkg?",
+      "range": {
+        "startLine": 390,
+        "startChar": 8,
+        "endLine": 390,
+        "endChar": 37
+      },
+      "revId": "f5cffb49a59526d22448947bbbe96c8b3537d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a4d5a76_63729ac0",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-28T00:23:49Z",
+      "side": 1,
+      "message": "Oops",
+      "parentUuid": "08aa9f03_52a8927f",
       "range": {
         "startLine": 390,
         "startChar": 8,
