@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5c9d77a_f9a79b40",
+        "filename": "go/src/infra/cmd/package_index/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-28T21:31:20Z",
+      "side": 1,
+      "message": "use logging",
+      "revId": "d89b72dd5f9ce82497dbcfe8badeba0db254bbe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde6135d_a7cab06e",
+        "filename": "go/src/infra/cmd/package_index/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-28T21:31:20Z",
+      "side": 1,
+      "message": "move to the first line of main function",
+      "revId": "d89b72dd5f9ce82497dbcfe8badeba0db254bbe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5276f37d_517413fa",
         "filename": "go/src/infra/cmd/package_index/main.go",
         "patchSetId": 2
