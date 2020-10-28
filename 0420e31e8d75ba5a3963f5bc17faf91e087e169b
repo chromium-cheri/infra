@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb107111_294cf908",
+        "filename": "go/src/infra/cros/cmd/common-tls/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-28T15:07:05Z",
+      "side": 1,
+      "message": "That\u0027s kind of the point in having an eventual os.Exit though, since otherwise the program may be stuck somewhere and unable to finish in a normal fashion.\n\nI don\u0027t want to extensively try to architect this program; I just need to make sure it will terminate on its own before I can start launching it as part of test_runner. You\u0027re all totally welcome to change this around afterward",
+      "parentUuid": "7b0328ab_947276e7",
+      "revId": "0420e31e8d75ba5a3963f5bc17faf91e087e169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bc28c205_7e887059",

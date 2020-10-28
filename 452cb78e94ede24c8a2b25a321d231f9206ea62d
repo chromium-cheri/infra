@@ -16,6 +16,24 @@
       "message": "Recommend running this goroutine parallel to the Serve() call\n\nNote that originally this method had the same signature as grpc.Server.Serve(), but now it doesn\u0027t.\n\nAlso, I think it\u0027ll end up more readable to have all of the timeout goroutine running at the top level main than have them distributed across various files/functions.",
       "revId": "452cb78e94ede24c8a2b25a321d231f9206ea62d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "944a0564_1443443d",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-28T15:07:05Z",
+      "side": 1,
+      "message": "That would require some bigger changes, since server.Serve(l) is the line that blocks, so this func would need to call server.Serve(l) in a goroutine and return while it\u0027s running\n\nSo long as it\u0027s just stylistic, could I leave this as is for this CL, then let you clean it up however you\u0027d like later on? I just see this as a way for me to unblock test_runner running TLS; I don\u0027t want to try to own any of the code here",
+      "parentUuid": "eb8b4721_508906a5",
+      "revId": "452cb78e94ede24c8a2b25a321d231f9206ea62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
