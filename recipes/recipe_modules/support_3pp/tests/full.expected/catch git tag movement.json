@@ -102,6 +102,9 @@
       "@@@STEP_LOG_LINE@3pp.pb@        repo: \"https://chromium.googlesource.com/external/go.repo/dep\"@@@",
       "@@@STEP_LOG_LINE@3pp.pb@        tag_pattern: \"v%s\"@@@",
       "@@@STEP_LOG_LINE@3pp.pb@      }@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@      subdir: \"src/go.repo/tool\"@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@      patch_dir: \"patches\"@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@      patch_version: \"chops.1\"@@@",
       "@@@STEP_LOG_LINE@3pp.pb@    }@@@",
       "@@@STEP_LOG_LINE@3pp.pb@    build {}@@@",
       "@@@STEP_LOG_LINE@3pp.pb@  }@@@",
@@ -191,6 +194,7 @@
       "GOARCH": "amd64",
       "GOOS": "linux",
       "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-amd64",
       "_3PP_TOOL_PLATFORM": "linux-amd64"
     },
@@ -207,7 +211,7 @@
       "describe",
       "3pp/pkg/dep/linux-amd64",
       "-version",
-      "version:1.5.0-rc1",
+      "version:1.5.0-rc1.chops.1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -216,13 +220,14 @@
       "GOARCH": "amd64",
       "GOOS": "linux",
       "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-amd64",
       "_3PP_TOOL_PLATFORM": "linux-amd64"
     },
     "name": "building dep.cipd describe 3pp/pkg/dep/linux-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:1.5.0-rc1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:1.5.0-rc1.chops.1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -247,6 +252,7 @@
       "GOARCH": "amd64",
       "GOOS": "linux",
       "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-amd64",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
       "_3PP_VERSION": "1.5.0-rc1"
@@ -280,6 +286,7 @@
       "GOARCH": "amd64",
       "GOOS": "linux",
       "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-amd64",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
       "_3PP_VERSION": "1.5.0-rc1"
@@ -340,191 +347,110 @@
       "ensure-directory",
       "--mode",
       "0777",
-      "[START_DIR]/3pp/wd/dep/linux-amd64/1.5.0-rc1/checkout"
+      "[START_DIR]/3pp/wd/dep/linux-amd64/1.5.0-rc1/checkout/src/go.repo/tool"
     ],
     "env": {
       "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
       "GOARCH": "amd64",
       "GOOS": "linux",
       "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-amd64",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
       "_3PP_VERSION": "1.5.0-rc1"
     },
     "infra_step": true,
-    "name": "building dep.fetch sources.mkdir -p [workdir]/checkout/",
+    "name": "building dep.fetch sources.mkdir -p [workdir]/checkout/src/go.repo/tool",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@"
     ]
   },
   {
     "cmd": [
-      "python",
-      "-u",
-      "RECIPE_MODULE[depot_tools::git]/resources/git_setup.py",
-      "--path",
-      "[START_DIR]/3pp/wd/dep/linux-amd64/1.5.0-rc1/checkout",
-      "--url",
-      "https://chromium.googlesource.com/external/go.repo/dep"
+      "cipd",
+      "ensure",
+      "-root",
+      "[START_DIR]/3pp/wd/dep/linux-amd64/1.5.0-rc1/checkout/src/go.repo/tool",
+      "-ensure-file",
+      "3pp/sources/git/go.repo/dep version:1.5.0-rc1",
+      "-max-threads",
+      "0",
+      "-json-output",
+      "/path/to/tmp/json"
     ],
     "env": {
       "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
       "GOARCH": "amd64",
       "GOOS": "linux",
       "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-amd64",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
       "_3PP_VERSION": "1.5.0-rc1"
     },
-    "name": "building dep.fetch sources.git setup",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "git",
-      "fetch",
-      "origin",
-      "hash",
-      "--progress"
-    ],
-    "cwd": "[START_DIR]/3pp/wd/dep/linux-amd64/1.5.0-rc1/checkout",
-    "env": {
-      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "PATH": "RECIPE_REPO[depot_tools]:<PATH>",
-      "_3PP_PACKAGE_NAME": "dep",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.5.0-rc1"
-    },
-    "infra_step": true,
-    "name": "building dep.fetch sources.git fetch",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "git",
-      "checkout",
-      "-f",
-      "FETCH_HEAD"
-    ],
-    "cwd": "[START_DIR]/3pp/wd/dep/linux-amd64/1.5.0-rc1/checkout",
-    "env": {
-      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "dep",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.5.0-rc1"
-    },
-    "infra_step": true,
-    "name": "building dep.fetch sources.git checkout",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "git",
-      "rev-parse",
-      "HEAD"
-    ],
-    "cwd": "[START_DIR]/3pp/wd/dep/linux-amd64/1.5.0-rc1/checkout",
-    "env": {
-      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "dep",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.5.0-rc1"
-    },
-    "infra_step": true,
-    "name": "building dep.fetch sources.read revision",
+    "name": "building dep.fetch sources.ensure_installed",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@<br/>checked out 'deadbeef'<br/>@@@"
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@      {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-version:1.5.0-rc\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"package\": \"3pp/sources/git/go.repo/dep\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }@@@",
+      "@@@STEP_LOG_LINE@json.output@    ]@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
     ]
   },
   {
     "cmd": [
-      "git",
-      "clean",
-      "-f",
-      "-d",
-      "-x"
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "glob",
+      "[CACHE]/builder/package_repo/dep/patches",
+      "*"
     ],
-    "cwd": "[START_DIR]/3pp/wd/dep/linux-amd64/1.5.0-rc1/checkout",
     "env": {
       "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
       "GOARCH": "amd64",
       "GOOS": "linux",
       "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-amd64",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
       "_3PP_VERSION": "1.5.0-rc1"
     },
     "infra_step": true,
-    "name": "building dep.fetch sources.git clean",
+    "name": "building dep.fetch sources.find patches in patches",
     "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@"
+      "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_LOG_END@glob@@@"
     ]
   },
   {
     "cmd": [
       "git",
-      "submodule",
-      "sync"
+      "apply",
+      "-v"
     ],
-    "cwd": "[START_DIR]/3pp/wd/dep/linux-amd64/1.5.0-rc1/checkout",
+    "cwd": "[START_DIR]/3pp/wd/dep/linux-amd64/1.5.0-rc1/checkout/src/go.repo/tool",
     "env": {
       "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
       "GOARCH": "amd64",
       "GOOS": "linux",
       "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-amd64",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
       "_3PP_VERSION": "1.5.0-rc1"
     },
     "infra_step": true,
-    "name": "building dep.fetch sources.submodule sync",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "git",
-      "submodule",
-      "update",
-      "--init",
-      "--recursive"
-    ],
-    "cwd": "[START_DIR]/3pp/wd/dep/linux-amd64/1.5.0-rc1/checkout",
-    "env": {
-      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
-      "GOARCH": "amd64",
-      "GOOS": "linux",
-      "_3PP_PACKAGE_NAME": "dep",
-      "_3PP_PLATFORM": "linux-amd64",
-      "_3PP_TOOL_PLATFORM": "linux-amd64",
-      "_3PP_VERSION": "1.5.0-rc1"
-    },
-    "infra_step": true,
-    "name": "building dep.fetch sources.submodule update",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "name": "building dep.fetch sources.upload source to cipd",
+    "name": "building dep.fetch sources.git apply",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@"
     ]
@@ -545,6 +471,7 @@
       "GOARCH": "amd64",
       "GOOS": "linux",
       "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-amd64",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
       "_3PP_VERSION": "1.5.0-rc1"
@@ -579,6 +506,7 @@
       "GOARCH": "amd64",
       "GOOS": "linux",
       "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-amd64",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
       "_3PP_VERSION": "1.5.0-rc1"
@@ -622,6 +550,9 @@
       "GOARCH",
       "amd64",
       "--env",
+      "_3PP_PATCH_VERSION",
+      "chops.1",
+      "--env",
       "_3PP_PLATFORM",
       "linux-amd64",
       "--env",
@@ -640,6 +571,7 @@
       "GOOS": "linux",
       "PYTHONPATH": "RECIPE_REPO[infra]",
       "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-amd64",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
       "_3PP_VERSION": "1.5.0-rc1"
@@ -673,6 +605,7 @@
       "GOARCH": "amd64",
       "GOOS": "linux",
       "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-amd64",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
       "_3PP_VERSION": "1.5.0-rc1"
@@ -706,6 +639,7 @@
       "GOARCH": "amd64",
       "GOOS": "linux",
       "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-amd64",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
       "_3PP_VERSION": "1.5.0-rc1"
@@ -732,6 +666,7 @@
       "GOARCH": "amd64",
       "GOOS": "linux",
       "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-amd64",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
       "_3PP_VERSION": "1.5.0-rc1"
@@ -755,7 +690,7 @@
       "describe",
       "3pp/pkg/dep/linux-amd64",
       "-version",
-      "version:1.5.0-rc1",
+      "version:1.5.0-rc1.chops.1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -764,6 +699,7 @@
       "GOARCH": "amd64",
       "GOOS": "linux",
       "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-amd64",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
       "_3PP_VERSION": "1.5.0-rc1"
@@ -788,7 +724,7 @@
       "-tag",
       "3pp_ecosystem_hash:5428f29eb8e0873b4b5fd4ad30843f6b867b8ca49f9f22caaab8222bc4ef8841",
       "-tag",
-      "version:1.5.0-rc1",
+      "version:1.5.0-rc1.chops.1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -797,6 +733,7 @@
       "GOARCH": "amd64",
       "GOOS": "linux",
       "_3PP_PACKAGE_NAME": "dep",
+      "_3PP_PATCH_VERSION": "chops.1",
       "_3PP_PLATFORM": "linux-amd64",
       "_3PP_TOOL_PLATFORM": "linux-amd64",
       "_3PP_VERSION": "1.5.0-rc1"
@@ -944,6 +881,36 @@
     "name": "building tool.fetch sources.mkdir -p [workdir]/checkout/",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "describe",
+      "3pp/sources/git/https://go.repo/tool",
+      "-version",
+      "version:1.5.0-rc1",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "1.5.0-rc1"
+    },
+    "name": "building tool.fetch sources.cipd describe 3pp/sources/git/https://go.repo/tool",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_TEXT@tag 'version:1.5.0-rc1' not found@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
     ]
   },
   {
@@ -1590,7 +1557,7 @@
       "-t",
       "https://go.repo/tool"
     ],
-    "cwd": "[START_DIR]/3pp/wd/dep/linux-amd64/1.5.0-rc1/checkout",
+    "cwd": "[START_DIR]/3pp/wd/tool/linux-amd64/1.5.0-rc1/checkout",
     "env": {
       "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
       "GOARCH": "amd64",
@@ -1761,6 +1728,36 @@
     "name": "building tool (2).fetch sources.mkdir -p [workdir]/checkout/",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "describe",
+      "3pp/sources/git/https://go.repo/tool",
+      "-version",
+      "version:v1.4.1",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "_3PP_PACKAGE_NAME": "tool",
+      "_3PP_PLATFORM": "linux-amd64",
+      "_3PP_TOOL_PLATFORM": "linux-amd64",
+      "_3PP_VERSION": "v1.4.1"
+    },
+    "name": "building tool (2).fetch sources.cipd describe 3pp/sources/git/https://go.repo/tool (2)",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_TEXT@tag 'version:v1.4.1' not found@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
     ]
   },
   {

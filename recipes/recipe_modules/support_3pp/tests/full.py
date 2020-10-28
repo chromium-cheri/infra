@@ -469,6 +469,9 @@ def GenTests(api):
         repo: "https://chromium.googlesource.com/external/go.repo/dep"
         tag_pattern: "v%s"
       }
+      subdir: "src/go.repo/tool"
+      patch_dir: "patches"
+      patch_version: "chops.1"
     }
     build {}
   }
@@ -494,7 +497,7 @@ def GenTests(api):
   create { verify { test: "verify.py" } }
   '''
   yield (api.test('catch git tag movement')
-      + api.properties(GOOS='linux', GOARCH='amd64')
+      + api.properties(GOOS='linux', GOARCH='amd64', use_new_checkout=True)
       + api.step_data(
           'find package specs',
           api.file.glob_paths(['[CACHE]/builder/package_repo/%s/3pp.pb' % pkg
@@ -516,4 +519,54 @@ def GenTests(api):
         version='version:1.5.0-rc1',
         test_data_tags=['version:1.5.0-rc1','external_hash:deadbeef']),
       )
+  )
+
+  # test for source url package.
+  dep = '''
+  create {
+    platform_re: "linux-amd64|mac-.*"
+    source {
+      url {
+        download_url: "https://some.internet.example.com"
+        version: "1.2.3"
+      }
+    }
+    build {}
+  }
+  upload { pkg_prefix: "pkg" }
+  '''
+  tool = '''
+  create {
+    platform_re: "linux-amd64|mac-.*"
+    source {
+      git {
+        repo: "https://go.repo/tool"
+        version_restriction { op: LT val: "1.5rc" }
+        version_restriction { op: GE val: "1.4" }
+      }
+    }
+    build {
+      tool: "dep"
+    }
+  }
+  upload { pkg_prefix: "pkg" }
+  '''
+  unsupported = '''
+  create { verify { test: "verify.py" } }
+  '''
+  yield (api.test('source url test')
+      + api.properties(GOOS='linux', GOARCH='amd64', use_new_checkout=True)
+      + api.step_data(
+          'find package specs',
+          api.file.glob_paths(['[CACHE]/builder/package_repo/%s/3pp.pb' % pkg
+                               for pkg in ['dep', 'tool', 'unsupported']]))
+      + api.step_data(
+          "load package specs.read 'dep'",
+          api.file.read_text(dep))
+      + api.step_data(
+          "load package specs.read 'tool'",
+          api.file.read_text(tool))
+      + api.step_data(
+          "load package specs.read 'unsupported'",
+          api.file.read_text(unsupported))
   )
