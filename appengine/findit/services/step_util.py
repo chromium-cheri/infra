@@ -91,18 +91,18 @@ def _GetLowerBoundBuildNumber(
   return upper_bound_build_number / 2
 
 
-def _GetLowerBoundBuild(master_name, builder_name, lower_bound_build_number,
+def _GetLowerBoundBuild(builder_name, lower_bound_build_number,
                         upper_bound_build_number, step_name):
   """Gets a valid lower build near build_number."""
   # Search 10 below then 10 above for a valid build.
-  return (GetValidBuild(
-      master_name, builder_name, lower_bound_build_number, step_name, False,
-      min(10, lower_bound_build_number)) or GetValidBuild(
-          master_name, builder_name, lower_bound_build_number, step_name, True,
-          min(10, upper_bound_build_number - lower_bound_build_number)))
+  return (GetValidBuild(builder_name, lower_bound_build_number, step_name,
+                        False, min(10, lower_bound_build_number)) or
+          GetValidBuild(
+              builder_name, lower_bound_build_number, step_name, True,
+              min(10, upper_bound_build_number - lower_bound_build_number)))
 
 
-def GetValidBuild(master_name, builder_name, requested_build_number, step_name,
+def GetValidBuild(builder_name, requested_build_number, step_name,
                   search_ascending, maximum_search_distance):
   """Gets a valid bound at or near the requested build number.
 
@@ -135,15 +135,13 @@ def GetValidBuild(master_name, builder_name, requested_build_number, step_name,
     if (candidate_build and candidate_build.commit_position is not None and
         (candidate_build.result != common_pb2.INFRA_FAILURE or
          swarming.CanFindSwarmingTaskFromBuildForAStep(
-             _HTTP_CLIENT, master_name, builder_name, candidate_build_number,
-             step_name))):
+             _HTTP_CLIENT, builder_name, candidate_build_number, step_name))):
       return candidate_build
 
     increment += 1
 
-  logging.warning('Failed to find valid build for %s/%s/%s within %s builds',
-                  master_name, builder_name, requested_build_number,
-                  maximum_search_distance)
+  logging.warning('Failed to find valid build for %s/%s within %s builds',
+                  builder_name, requested_build_number, maximum_search_distance)
   return None
 
 
@@ -241,7 +239,7 @@ def GetValidBoundingBuildsForStep(
   logging.info('Found lower_bound_build_number to be %d.',
                lower_bound_build_number)
 
-  earliest_build_info = _GetLowerBoundBuild(master_name, builder_name,
+  earliest_build_info = _GetLowerBoundBuild(builder_name,
                                             lower_bound_build_number,
                                             upper_bound_build_number, step_name)
 
@@ -254,8 +252,7 @@ def GetValidBoundingBuildsForStep(
 
   if requested_commit_position <= earliest_build_info.commit_position:
     if not swarming.CanFindSwarmingTaskFromBuildForAStep(
-        _HTTP_CLIENT, master_name, builder_name, lower_bound_build_number,
-        step_name):
+        _HTTP_CLIENT, builder_name, lower_bound_build_number, step_name):
       # TODO(crbug.com/831828): Support newly added test steps for this case.
       # Cannot find valid artifact in earliest_build for the step.
       return None, None
@@ -266,8 +263,7 @@ def GetValidBoundingBuildsForStep(
 
   if requested_commit_position >= latest_build_info.commit_position:
     if not swarming.CanFindSwarmingTaskFromBuildForAStep(
-        _HTTP_CLIENT, master_name, builder_name, upper_bound_build_number,
-        step_name):
+        _HTTP_CLIENT, builder_name, upper_bound_build_number, step_name):
       # Cannot find valid artifact in latest_build for the step.
       return None, None
     if latest_build_info.commit_position == requested_commit_position:
@@ -281,12 +277,10 @@ def GetValidBoundingBuildsForStep(
       lower_bound_build_number, requested_commit_position)
 
   # Get valid builds at or near the candidate build bounds.
-  lower_bound_build = GetValidBuild(master_name, builder_name, lower_bound,
-                                    step_name, False,
+  lower_bound_build = GetValidBuild(builder_name, lower_bound, step_name, False,
                                     lower_bound - lower_bound_build_number)
 
-  upper_bound_build = GetValidBuild(master_name, builder_name, upper_bound,
-                                    step_name, True,
+  upper_bound_build = GetValidBuild(builder_name, upper_bound, step_name, True,
                                     upper_bound_build_number - upper_bound)
 
   return lower_bound_build, upper_bound_build

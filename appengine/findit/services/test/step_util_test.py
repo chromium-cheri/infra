@@ -102,8 +102,7 @@ class StepUtilTest(wf_testcase.WaterfallTestCase):
 
     self.assertEqual(
         valid_build_102,
-        step_util.GetValidBuild(master_name, builder_name, 100, step_name, True,
-                                2))
+        step_util.GetValidBuild(builder_name, 100, step_name, True, 2))
 
   @mock.patch.object(build_util, 'GetBuildInfo')
   def testGetValidBuildSearchAscendingOutOfRange(self, mocked_get_build_info):
@@ -123,8 +122,7 @@ class StepUtilTest(wf_testcase.WaterfallTestCase):
     ]
 
     self.assertIsNone(
-        step_util.GetValidBuild(master_name, builder_name, 100, step_name, True,
-                                1))
+        step_util.GetValidBuild(builder_name, 100, step_name, True, 1))
 
   @mock.patch.object(build_util, 'GetBuildInfo')
   def testGetValidBuildSearchDescending(self, mocked_get_build_info):
@@ -145,8 +143,7 @@ class StepUtilTest(wf_testcase.WaterfallTestCase):
 
     self.assertEqual(
         valid_build_98,
-        step_util.GetValidBuild(master_name, builder_name, 100, step_name, True,
-                                2))
+        step_util.GetValidBuild(builder_name, 100, step_name, True, 2))
 
   @mock.patch.object(
       swarming, 'CanFindSwarmingTaskFromBuildForAStep', return_value=True)
