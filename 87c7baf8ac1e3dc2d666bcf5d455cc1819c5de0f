@@ -34,6 +34,24 @@
       "parentUuid": "74b50988_d57c7c9f",
       "revId": "87c7baf8ac1e3dc2d666bcf5d455cc1819c5de0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff8ab49a_c7e73cc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-10-28T05:37:36Z",
+      "side": 1,
+      "message": "Fixed the tests, PTAL",
+      "parentUuid": "2a51a8a5_cc9128ab",
+      "revId": "87c7baf8ac1e3dc2d666bcf5d455cc1819c5de0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
