@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1107a07f_d6666e2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-10-28T21:37:59Z",
+      "side": 1,
+      "message": "PTAL.\n\nwill land after https://crbug.com/1143121 is fixed.",
+      "revId": "8dbd8fcadedfe49604471dacf5890685e2ba546d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
