@@ -180,6 +180,30 @@
       },
       "revId": "11d38b5d76fba90be04ac809fe0f849e1159f039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c00a6f8_9f66839f",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-10-28T16:48:37Z",
+      "side": 1,
+      "message": "oh forgot it is nil till we merge changes from autotest.",
+      "parentUuid": "1393b09e_94ca42f3",
+      "range": {
+        "startLine": 289,
+        "startChar": 9,
+        "endLine": 289,
+        "endChar": 12
+      },
+      "revId": "11d38b5d76fba90be04ac809fe0f849e1159f039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
