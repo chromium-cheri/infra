@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8ab4ca4_fc85279f",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-28T20:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb919509_73c62843",
+      "range": {
+        "startLine": 239,
+        "startChar": 46,
+        "endLine": 239,
+        "endChar": 64
+      },
+      "revId": "b4cd183e7a7f7f79ff6de0120cf4a5ba76e2cf59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5db4eeb1_54bc9e5b",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c863a217_8649c053",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-28T20:11:33Z",
+      "side": 1,
+      "message": "Had it for flexibility to download additional stuff if required, but guess we don\u0027t have enough use case.\n\nChanged it to manifest obj instead.",
+      "parentUuid": "5db4eeb1_54bc9e5b",
+      "range": {
+        "startLine": 310,
+        "startChar": 25,
+        "endLine": 311,
+        "endChar": 37
+      },
+      "revId": "b4cd183e7a7f7f79ff6de0120cf4a5ba76e2cf59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ec810ff_a1d50201",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-10-28T18:56:12Z",
       "side": 1,
       "message": "I would make this an arg instead of a kwarg as this is a required argument in your downloader workflow. Also, from reading the code, it looks like this won\u0027t be None even for cipd method?",
+      "range": {
+        "startLine": 370,
+        "startChar": 21,
+        "endLine": 370,
+        "endChar": 42
+      },
+      "revId": "b4cd183e7a7f7f79ff6de0120cf4a5ba76e2cf59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07aa4dcd_20f07901",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-28T20:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ec810ff_a1d50201",
       "range": {
         "startLine": 370,
         "startChar": 21,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42462f81_b725b55a",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-28T20:11:33Z",
+      "side": 1,
+      "message": "Not sure if I understood. When we checkout a source, that\u0027s when we call source_upload method to upload to cipd inside here.\n\nsource_upload method does the actual build and uploading the source package, but has to be called during checkout?",
+      "parentUuid": "1f743a9a_10f3a7b0",
+      "range": {
+        "startLine": 409,
+        "startChar": 4,
+        "endLine": 409,
+        "endChar": 48
+      },
+      "revId": "b4cd183e7a7f7f79ff6de0120cf4a5ba76e2cf59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20210d87_79315e39",
         "filename": "recipes/recipe_modules/support_3pp/tests/full.py",
         "patchSetId": 4
@@ -106,6 +202,30 @@
       "writtenOn": "2020-10-28T18:56:12Z",
       "side": 1,
       "message": "It looks like these are added just for better test coverage. Consider one of the followings instead:\n  * temporarily add `pragma: no cover` before switching old test to use_new_checkout\n  * duplicate the existing test case and set use_new_checkout\u003dTrue.\n  * make unpack and patch a function so that it can be shared in new and old checkout way.",
+      "range": {
+        "startLine": 472,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 30
+      },
+      "revId": "b4cd183e7a7f7f79ff6de0120cf4a5ba76e2cf59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "278c9e8c_f15bc401",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-28T20:11:33Z",
+      "side": 1,
+      "message": "This makes sense. To avoid having too many duplicate tests when we completely switch over to new checkout, I added no cover for test and a todo for a rmeinder.",
+      "parentUuid": "20210d87_79315e39",
       "range": {
         "startLine": 472,
         "startChar": 0,
@@ -129,6 +249,30 @@
       "writtenOn": "2020-10-28T18:56:12Z",
       "side": 1,
       "message": "Is it possible to remove these? they are not adding much value to the test.",
+      "range": {
+        "startLine": 538,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 41
+      },
+      "revId": "b4cd183e7a7f7f79ff6de0120cf4a5ba76e2cf59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9de9794_c1e9c035",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-28T20:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b08ebbd4_efb4d685",
       "range": {
         "startLine": 538,
         "startChar": 0,
