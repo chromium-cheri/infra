@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb6e5dc0_c5b0cc8d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-28T18:56:52Z",
+      "side": 1,
+      "message": "following the same structure, should this be in a helper function called updateIndexingForNic?\n\nsame for updateIndexForMachineLSE",
+      "range": {
+        "startLine": 539,
+        "startChar": 1,
+        "endLine": 539,
+        "endChar": 37
+      },
+      "revId": "f6f52ac8b407565b4db040df589e99d06669a6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da9fb459_64df863f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-28T18:56:52Z",
+      "side": 1,
+      "message": "util.GetNicName?",
+      "range": {
+        "startLine": 555,
+        "startChar": 3,
+        "endLine": 555,
+        "endChar": 80
+      },
+      "revId": "f6f52ac8b407565b4db040df589e99d06669a6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fd03fb9_3edeeaa8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-28T18:56:52Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 583,
+        "startChar": 3,
+        "endLine": 583,
+        "endChar": 78
+      },
+      "revId": "f6f52ac8b407565b4db040df589e99d06669a6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
