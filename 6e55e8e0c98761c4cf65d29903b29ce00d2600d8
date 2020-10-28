@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17281de8_22dd1e2a",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-28T01:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5efb1bc4_a3227e8e",
+      "range": {
+        "startLine": 33,
+        "startChar": 41,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "6e55e8e0c98761c4cf65d29903b29ce00d2600d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e76d579_8c3a16ec",
@@ -88,6 +112,24 @@
       "writtenOn": "2020-10-27T23:19:18Z",
       "side": 1,
       "message": "You should break this comment line since it\u0027s long.  You can wrap it at 72, 79, 80, exact length not important.",
+      "revId": "6e55e8e0c98761c4cf65d29903b29ce00d2600d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2980c89_ba645b7f",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-28T01:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e76d579_8c3a16ec",
       "revId": "6e55e8e0c98761c4cf65d29903b29ce00d2600d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +151,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c98ee442_3050292b",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-28T01:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ef6becf_ddf05c62",
+      "revId": "6e55e8e0c98761c4cf65d29903b29ce00d2600d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79282dd2_6025393d",
@@ -126,6 +186,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b7e2076_efc9608a",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-28T01:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79282dd2_6025393d",
+      "revId": "6e55e8e0c98761c4cf65d29903b29ce00d2600d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b6276a5_c05be753",
@@ -139,6 +217,24 @@
       "writtenOn": "2020-10-27T23:19:18Z",
       "side": 1,
       "message": "Set done after the anypb conversion below so we don\u0027t end up in a corrupted state.",
+      "revId": "6e55e8e0c98761c4cf65d29903b29ce00d2600d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b63718a_4a8d393a",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-28T01:10:18Z",
+      "side": 1,
+      "message": "Move setting Done to end of both |Set*| functions.",
+      "parentUuid": "2b6276a5_c05be753",
       "revId": "6e55e8e0c98761c4cf65d29903b29ce00d2600d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -166,6 +262,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "746f55d7_785d8e2e",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-28T01:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5cf1fe7_369f6042",
+      "range": {
+        "startLine": 175,
+        "startChar": 56,
+        "endLine": 175,
+        "endChar": 74
+      },
+      "revId": "6e55e8e0c98761c4cf65d29903b29ce00d2600d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09b41b3f_8f971d70",
@@ -179,6 +299,30 @@
       "writtenOn": "2020-10-27T23:19:18Z",
       "side": 1,
       "message": "I think you need a proto clone around here, because the moment this method returns there is no lock on the operation.  There\u0027s a gap between when this method returns and the server sends the network request",
+      "range": {
+        "startLine": 177,
+        "startChar": 8,
+        "endLine": 177,
+        "endChar": 12
+      },
+      "revId": "6e55e8e0c98761c4cf65d29903b29ce00d2600d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a350551c_7e76d14e",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-28T01:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09b41b3f_8f971d70",
       "range": {
         "startLine": 177,
         "startChar": 8,
