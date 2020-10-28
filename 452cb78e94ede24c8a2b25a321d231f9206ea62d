@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb8b4721_508906a5",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-28T01:06:23Z",
+      "side": 1,
+      "message": "Recommend running this goroutine parallel to the Serve() call\n\nNote that originally this method had the same signature as grpc.Server.Serve(), but now it doesn\u0027t.\n\nAlso, I think it\u0027ll end up more readable to have all of the timeout goroutine running at the top level main than have them distributed across various files/functions.",
+      "revId": "452cb78e94ede24c8a2b25a321d231f9206ea62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
