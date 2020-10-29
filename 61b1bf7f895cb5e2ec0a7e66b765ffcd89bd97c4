@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54164ed6_b25de8f1",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-10-29T18:38:48Z",
+      "side": 1,
+      "message": "use_stdout_url_workflow or something more descriptive. Protobuf fields can be deprecated but they can never be removed.",
+      "range": {
+        "startLine": 426,
+        "startChar": 7,
+        "endLine": 426,
+        "endChar": 23
+      },
+      "revId": "61b1bf7f895cb5e2ec0a7e66b765ffcd89bd97c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
