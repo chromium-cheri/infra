@@ -16,6 +16,24 @@
       "message": "Can the whole file just be deleted now?",
       "revId": "949b081096eaf26510949cb0e9dad456865a6e71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f57d769a_64d82571",
+        "filename": "3pp/.vpython",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-10-29T22:29:07Z",
+      "side": 0,
+      "message": "I think vpython requires a spec, even if empty? The empty file was Robbie\u0027s suggestion but I don\u0027t recall the specifics, and he\u0027s out for a few weeks still.",
+      "parentUuid": "c71e97ec_f5b8f263",
+      "revId": "949b081096eaf26510949cb0e9dad456865a6e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
