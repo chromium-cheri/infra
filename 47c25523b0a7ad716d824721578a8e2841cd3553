@@ -52,6 +52,24 @@
       "parentUuid": "45d47c5a_90fc8ef9",
       "revId": "47c25523b0a7ad716d824721578a8e2841cd3553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d35f969_f53b945a",
+        "filename": "go/src/infra/cmd/package_index/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-10-29T02:07:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68019eed_a69f45cf",
+      "revId": "47c25523b0a7ad716d824721578a8e2841cd3553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
