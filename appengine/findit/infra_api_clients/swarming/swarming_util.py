@@ -4,6 +4,7 @@
 """Client library to interact with swarming API."""
 
 import json
+import logging
 import urllib
 
 from infra_api_clients import http_client_util
@@ -22,7 +23,9 @@ _TASK_RESULT_URL = 'https://%s/_ah/api/swarming/v1/task/%s/result'
 def GetSwarmingTaskRequest(host, task_id, http_client):
   """Returns request data of the given task."""
   url = _TASK_ID_URL % (host, task_id)
+  logging.info('Requesting %s from Swarming', url)
   content, error = http_client_util.SendRequestToServer(url, http_client)
+  logging.info('Response from Swarming: %s', content)
 
   if not error:
     json_data = json.loads(content)
