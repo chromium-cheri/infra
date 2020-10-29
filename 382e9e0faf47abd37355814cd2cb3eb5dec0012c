@@ -22,6 +22,30 @@
       },
       "revId": "382e9e0faf47abd37355814cd2cb3eb5dec0012c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba28d9a_fb48c3af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-10-29T16:06:30Z",
+      "side": 1,
+      "message": "1) Yes, right\n2) Yes, it can be reason of fail and they can miss-lead debugging.",
+      "parentUuid": "2665edfe_c967bb20",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 131
+      },
+      "revId": "382e9e0faf47abd37355814cd2cb3eb5dec0012c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
