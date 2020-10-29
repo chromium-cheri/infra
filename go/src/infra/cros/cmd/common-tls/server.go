@@ -51,11 +51,11 @@ func (s *server) Serve(l net.Listener) error {
 	return server.Serve(l)
 }
 
-func (s *server) Provision(ctx context.Context, req *tls.ProvisionRequest) (*longrunning.Operation, error) {
+func (s *server) ProvisionDut(ctx context.Context, req *tls.ProvisionDutRequest) (*longrunning.Operation, error) {
 	op := s.lroMgr.NewOperation()
 	go s.provision(req, op.Name)
 
-	return op, status.Error(codes.OK, "Provisioning started")
+	return op, status.Error(codes.OK, "ProvisionDut started")
 }
 
 func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Common_ExecDutCommandServer) error {
