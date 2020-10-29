@@ -67,6 +67,40 @@
       "message": "So if I understand correctly, only either command or extra_args is populated, but not both?\n\nJust a sanity check if new_request.properties.extra_args can be null, or it will always be array here?",
       "revId": "729a2b049acd5d3e00637972f04989198d5a8f7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04bb1cb1_2a05b641",
+        "filename": "appengine/findit/services/test/swarming_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-10-29T03:33:01Z",
+      "side": 1,
+      "message": "Perhaps you want to add --isolated-script-test-filter here, for completeness?",
+      "revId": "729a2b049acd5d3e00637972f04989198d5a8f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83921975_55f8560f",
+        "filename": "appengine/findit/services/test/swarming_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-10-29T03:33:01Z",
+      "side": 1,
+      "message": "Perhaps you want to add --isolated-script-test-filter here, for completeness?",
+      "revId": "729a2b049acd5d3e00637972f04989198d5a8f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
