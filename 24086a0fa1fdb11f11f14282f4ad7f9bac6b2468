@@ -16,6 +16,23 @@
       "message": "tandrii: please take a look.",
       "revId": "24086a0fa1fdb11f11f14282f4ad7f9bac6b2468",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "297c592e_15d716a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-10-29T15:39:14Z",
+      "side": 1,
+      "message": "lgtm % how much more data will there be? If it\u0027s 1+ GiB, you should tell make sure Infra\u003eClient\u003eChrome folks bless this change.",
+      "revId": "24086a0fa1fdb11f11f14282f4ad7f9bac6b2468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
