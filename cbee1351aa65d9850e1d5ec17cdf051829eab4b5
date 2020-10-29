@@ -22,6 +22,30 @@
       },
       "revId": "cbee1351aa65d9850e1d5ec17cdf051829eab4b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "181a271b_0d3bb815",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-10-29T21:12:38Z",
+      "side": 1,
+      "message": "I realized that the error is on gerrit side(Get change API is failing more often). But now that I think of it more, we should not be exposing this detail to coverage service\u0027s clients and this should perhaps be a 500 error only(also, I realize my change was incomplete).\n\n\nThanks for reminding about private links. Will keep in mind.\n\nI\u0027m abandoning this change.",
+      "parentUuid": "16b38225_b89a49e1",
+      "range": {
+        "startLine": 9,
+        "startChar": 63,
+        "endLine": 9,
+        "endChar": 112
+      },
+      "revId": "cbee1351aa65d9850e1d5ec17cdf051829eab4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
