@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3773e8e_b28c3f5f",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-29T22:40:38Z",
+      "side": 1,
+      "message": "There seems to be no way to add Details with New/Newf.\nJust messages",
+      "parentUuid": "84da6f0d_a2cd1855",
+      "revId": "0141ba88f38e51ea1cb9f3b6e7bbeecbc8ec32e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3220289f_b931446f",
         "filename": "go/src/infra/libs/lro/manager.go",
         "patchSetId": 7
@@ -31,6 +49,30 @@
       "writtenOn": "2020-10-29T22:19:33Z",
       "side": 1,
       "message": "Fix comment",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 54
+      },
+      "revId": "0141ba88f38e51ea1cb9f3b6e7bbeecbc8ec32e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e36c6c27_80a3141f",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-29T22:40:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3220289f_b931446f",
       "range": {
         "startLine": 104,
         "startChar": 2,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26141057_e8bbb0ef",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-29T22:40:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b62cc8eb_89d1d245",
+      "range": {
+        "startLine": 124,
+        "startChar": 20,
+        "endLine": 124,
+        "endChar": 43
+      },
+      "revId": "0141ba88f38e51ea1cb9f3b6e7bbeecbc8ec32e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed0e03e2_9f2e27d4",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d79658f4_5d11386a",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-29T22:40:38Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "ed0e03e2_9f2e27d4",
+      "range": {
+        "startLine": 156,
+        "startChar": 12,
+        "endLine": 156,
+        "endChar": 17
+      },
+      "revId": "0141ba88f38e51ea1cb9f3b6e7bbeecbc8ec32e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ca5bc7e_fea78286",
@@ -100,6 +190,30 @@
       "writtenOn": "2020-10-29T22:19:33Z",
       "side": 1,
       "message": "rename ProvisionDut",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "0141ba88f38e51ea1cb9f3b6e7bbeecbc8ec32e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a76dab8d_aaca5e2c",
+        "filename": "go/src/infra/libs/lro/manager_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-29T22:40:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ca5bc7e_fea78286",
       "range": {
         "startLine": 30,
         "startChar": 24,
