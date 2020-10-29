@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2665edfe_c967bb20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-10-29T04:57:23Z",
+      "side": 1,
+      "message": "Is my following understanding right?\n\n1) if previous servo_type/topology has some value, which may cause deployment to fail.\n2) if deployment fails, the previous \"wrong\" servo_type \u0026 topology will block you debugging?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 131
+      },
+      "revId": "382e9e0faf47abd37355814cd2cb3eb5dec0012c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
