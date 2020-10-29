@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94ee3863_dfaccc05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-10-29T20:52:39Z",
+      "side": 1,
+      "message": "How is it translated to 500? And why changing to use endpoints\u0027s exception solves the problem? Any single CL is supposed to be self-contained, and I think this CL is missing a lot of context.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "dd72c8eeff54407322765281829b092f4692013b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
