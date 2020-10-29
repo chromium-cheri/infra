@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46b90d84_2871e804",
+        "filename": "appengine/findit/infra_api_clients/swarming/test/swarming_util_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-10-29T03:52:44Z",
+      "side": 1,
+      "message": "No, it\u0027s just dummy data for the test. Not important what it is.",
+      "parentUuid": "2a62696c_94401de1",
+      "revId": "729a2b049acd5d3e00637972f04989198d5a8f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8446950b_7905729f",
@@ -48,6 +66,24 @@
       "writtenOn": "2020-10-29T03:26:09Z",
       "side": 1,
       "message": "Perhaps we should rename this to _ReplaceTestFilters? Reading the name only, I do not expect it to do any remove action.",
+      "revId": "729a2b049acd5d3e00637972f04989198d5a8f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996317c6_803eca15",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-10-29T03:52:44Z",
+      "side": 1,
+      "message": "Renamed to _SetTestFilters and added a docstring. Replace is also misleading, since there aren\u0027t always existing args to remove.",
+      "parentUuid": "8446950b_7905729f",
       "revId": "729a2b049acd5d3e00637972f04989198d5a8f7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52e753d3_d660e535",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-10-29T03:52:44Z",
+      "side": 1,
+      "message": "Both extra_args and command should always be an empty ListOfBasestring if they\u0027re unset, as per the initialization code in swarming_task_request.py.",
+      "parentUuid": "0537d6c3_2d7fb93c",
+      "revId": "729a2b049acd5d3e00637972f04989198d5a8f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04bb1cb1_2a05b641",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ff485c8_8eca0d60",
+        "filename": "appengine/findit/services/test/swarming_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-10-29T03:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04bb1cb1_2a05b641",
+      "revId": "729a2b049acd5d3e00637972f04989198d5a8f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83921975_55f8560f",
@@ -99,6 +171,24 @@
       "writtenOn": "2020-10-29T03:33:01Z",
       "side": 1,
       "message": "Perhaps you want to add --isolated-script-test-filter here, for completeness?",
+      "revId": "729a2b049acd5d3e00637972f04989198d5a8f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99adb004_6a9b6fea",
+        "filename": "appengine/findit/services/test/swarming_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-10-29T03:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83921975_55f8560f",
       "revId": "729a2b049acd5d3e00637972f04989198d5a8f7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
