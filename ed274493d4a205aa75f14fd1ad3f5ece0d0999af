@@ -51,6 +51,41 @@
       "parentUuid": "5b326925_ee51c21e",
       "revId": "ed274493d4a205aa75f14fd1ad3f5ece0d0999af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ad2de84_47a8247f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-29T20:39:01Z",
+      "side": 1,
+      "message": "SGTM 😊",
+      "parentUuid": "9c231c26_a0c82d11",
+      "revId": "ed274493d4a205aa75f14fd1ad3f5ece0d0999af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26694c33_61fbdf03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-29T20:39:01Z",
+      "side": 1,
+      "message": "LGTM then, unfortunately don\u0027t have owner\u0027s permission",
+      "revId": "ed274493d4a205aa75f14fd1ad3f5ece0d0999af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
