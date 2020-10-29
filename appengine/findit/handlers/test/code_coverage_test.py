@@ -4,6 +4,7 @@
 # found in the LICENSE file.
 
 from datetime import datetime
+import endpoints
 import json
 import mock
 import webapp2
@@ -771,8 +772,7 @@ class ServeCodeCoverageDataTest(WaterfallTestCase):
     mid_data.put()
 
     mock_get_equivalent_ps.return_value = [patchset_src, patchset_mid]
-    mock_rebase_data.side_effect = (
-        code_coverage_util.MissingChangeDataException(''))
+    mock_rebase_data.side_effect = (endpoints.NotFoundException(''))
 
     request_url = ('/coverage/api/coverage-data?host=%s&project=%s&change=%d'
                    '&patchset=%d&concise=1') % (host, project, change,
