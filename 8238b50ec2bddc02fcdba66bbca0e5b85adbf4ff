@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ccd8ac_a10e3f4f",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-29T19:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50952e65_3b972b95",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 50
+      },
+      "revId": "8238b50ec2bddc02fcdba66bbca0e5b85adbf4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8a37de2_d3d4f99d",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-29T19:20:20Z",
       "side": 1,
       "message": "nit: You can pick a larger number (e.g. 1001) since it is a short-lived field and if we happen to add any required field to ScriptSource during the migration, the number will be contiguous.",
+      "range": {
+        "startLine": 426,
+        "startChar": 32,
+        "endLine": 426,
+        "endChar": 33
+      },
+      "revId": "8238b50ec2bddc02fcdba66bbca0e5b85adbf4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af4cb3c0_dc536080",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-29T19:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8a37de2_d3d4f99d",
       "range": {
         "startLine": 426,
         "startChar": 32,
