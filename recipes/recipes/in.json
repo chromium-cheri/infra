@@ -1,0 +1,221 @@
+{
+  "buildbucket": {
+    "bbagent_args": {
+      "payload_path": "kitchen-checkout",
+      "cache_dir": "cache",
+      "known_public_gerrit_hosts": [
+        "android.googlesource.com",
+        "aomedia.googlesource.com",
+        "boringssl.googlesource.com",
+        "chromium.googlesource.com",
+        "dart.googlesource.com",
+        "dawn.googlesource.com",
+        "fuchsia.googlesource.com",
+        "gn.googlesource.com",
+        "go.googlesource.com",
+        "llvm.googlesource.com",
+        "pdfium.googlesource.com",
+        "quiche.googlesource.com",
+        "skia.googlesource.com",
+        "swiftshader.googlesource.com",
+        "webrtc.googlesource.com"
+      ],
+      "build": {
+        "builder": {
+          "project": "infra",
+          "bucket": "try",
+          "builder": "infra-try-xenial-64"
+        },
+        "input": {
+          "properties": {
+              "$kitchen": {
+                    "emulate_gce": true
+                  },
+              "recipe": "infra_repo_trybot"
+            },
+          "gerrit_changes": [
+            {
+              "host": "chromium-review.googlesource.com",
+              "project": "infra/infra",
+              "change": "2443955",
+              "patchset": "2"
+            }
+          ],
+          "experimental": true,
+          "experiments": [
+            "luci.use_realms"
+          ]
+        },
+        "infra": {
+          "buildbucket": {
+
+          },
+          "swarming": {
+            "hostname": "chromium-swarm.appspot.com",
+            "task_service_account": "infra-try-builder@chops-service-accounts.iam.gserviceaccount.com",
+            "priority": 40,
+            "task_dimensions": [
+              {
+                "key": "cpu",
+                "value": "x86-64",
+                "expiration": "0s"
+              },
+              {
+                "key": "os",
+                "value": "Ubuntu-16.04",
+                "expiration": "0s"
+              },
+              {
+                "key": "pool",
+                "value": "luci.flex.try",
+                "expiration": "0s"
+              }
+            ],
+            "caches": [
+              {
+                "name": "vpython",
+                "path": "vpython",
+                "wait_for_warm_cache": "0s",
+                "env_var": "VPYTHON_VIRTUALENV_ROOT"
+              }
+            ]
+          },
+          "logdog": {
+            "hostname": "logs.chromium.org",
+            "project": "infra"
+          },
+          "resultdb": {
+            "hostname": "results.api.cr.dev"
+          }
+        },
+        "exe": {
+          "cipd_package": "infra/recipe_bundles/chromium.googlesource.com/infra/infra",
+          "cipd_version": "refs/heads/master",
+          "cmd": [
+            "luciexe"
+          ]
+        },
+        "scheduling_timeout": "21600s",
+        "execution_timeout": "2700s"
+      }
+    },
+    "cipd_packages": [
+      {
+        "package_name": "infra/tools/luci/bbagent/${platform}",
+        "version": "git_revision:cce8a0cbb60f8c539038717948a3045a860af880",
+        "dest_path": "."
+      },
+      {
+        "package_name": "infra/tools/luci/kitchen/${platform}",
+        "version": "git_revision:862e6558d1f2abd9bc47c8db51cc7422aecebaa3",
+        "dest_path": "."
+      },
+      {
+        "package_name": "infra/3pp/tools/git/${platform}",
+        "version": "version:2.24.1.chromium.6",
+        "dest_path": "cipd_bin_packages"
+      },
+      {
+        "package_name": "infra/tools/bb/${platform}",
+        "version": "git_revision:165c851a5838dd48e66240a0de3da872b4b31d01",
+        "dest_path": "cipd_bin_packages"
+      },
+      {
+        "package_name": "infra/tools/buildbucket/${platform}",
+        "version": "git_revision:a27ace719dcaeacad62228948a9e7f642024b8ed",
+        "dest_path": "cipd_bin_packages"
+      },
+      {
+        "package_name": "infra/tools/cloudtail/${platform}",
+        "version": "git_revision:edd5644be66d37cdf82978efb0e5d6504d0d552f",
+        "dest_path": "cipd_bin_packages"
+      },
+      {
+        "package_name": "infra/tools/git/${platform}",
+        "version": "git_revision:a1405fbb951e1f4b17597179559fb05d3018ba8d",
+        "dest_path": "cipd_bin_packages"
+      },
+      {
+        "package_name": "infra/tools/luci-auth/${platform}",
+        "version": "git_revision:510e7187aa80b1b0d490f069437d119c28d1ea48",
+        "dest_path": "cipd_bin_packages"
+      },
+      {
+        "package_name": "infra/tools/luci/docker-credential-luci/${platform}",
+        "version": "git_revision:4dee0ef5a74893d559f4cef7b26258851336fe34",
+        "dest_path": "cipd_bin_packages"
+      },
+      {
+        "package_name": "infra/tools/luci/git-credential-luci/${platform}",
+        "version": "git_revision:edd5644be66d37cdf82978efb0e5d6504d0d552f",
+        "dest_path": "cipd_bin_packages"
+      },
+      {
+        "package_name": "infra/tools/luci/lucicfg/${platform}",
+        "version": "git_revision:71ad967b1f3b33b610a3d523706d43162f6a1907",
+        "dest_path": "cipd_bin_packages"
+      },
+      {
+        "package_name": "infra/tools/luci/vpython-native/${platform}",
+        "version": "git_revision:b01b3ede35a24f76f21420f11d13f234848e5d34",
+        "dest_path": "cipd_bin_packages"
+      },
+      {
+        "package_name": "infra/tools/luci/vpython/${platform}",
+        "version": "git_revision:b01b3ede35a24f76f21420f11d13f234848e5d34",
+        "dest_path": "cipd_bin_packages"
+      },
+      {
+        "package_name": "infra/tools/prpc/${platform}",
+        "version": "git_revision:edd5644be66d37cdf82978efb0e5d6504d0d552f",
+        "dest_path": "cipd_bin_packages"
+      },
+      {
+        "package_name": "infra/tools/rdb/${platform}",
+        "version": "git_revision:576741d3eed0fa33971fb34cd823650e6f5b47fb",
+        "dest_path": "cipd_bin_packages"
+      },
+      {
+        "package_name": "infra/3pp/tools/cpython/${platform}",
+        "version": "version:2.7.17.chromium.24",
+        "dest_path": "cipd_bin_packages/cpython"
+      },
+      {
+        "package_name": "infra/3pp/tools/cpython3/${platform}",
+        "version": "version:3.8.1rc1.chromium.10",
+        "dest_path": "cipd_bin_packages/cpython3"
+      }
+    ],
+    "env_prefixes": [
+      {
+        "key": "PATH",
+        "values": [
+          "cipd_bin_packages",
+          "cipd_bin_packages/bin",
+          "cipd_bin_packages/cpython",
+          "cipd_bin_packages/cpython/bin",
+          "cipd_bin_packages/cpython3",
+          "cipd_bin_packages/cpython3/bin"
+        ]
+      },
+      {
+        "key": "VPYTHON_VIRTUALENV_ROOT",
+        "values": [
+          "cache/vpython"
+        ]
+      }
+    ],
+    "grace_period": "30s",
+    "bot_ping_tolerance": "0s",
+    "legacy_kitchen": true,
+    "containment": {
+
+    },
+    "name": "led: get-build 8865382352074572448",
+    "final_build_proto_path": "build.proto.json"
+  },
+  "user_payload": {
+    "server": "https://isolateserver.appspot.com/",
+    "namespace": "default-gzip"
+  }
+}
