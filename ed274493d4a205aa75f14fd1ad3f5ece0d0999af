@@ -16,6 +16,41 @@
       "message": "Cq-Depend required on crrev.com/c/2505884",
       "revId": "ed274493d4a205aa75f14fd1ad3f5ece0d0999af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bbd8e0b_4dab21e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-10-29T20:33:44Z",
+      "side": 1,
+      "message": "Not really?\n\n",
+      "revId": "ed274493d4a205aa75f14fd1ad3f5ece0d0999af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c231c26_a0c82d11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-10-29T20:33:44Z",
+      "side": 1,
+      "message": "\u003e Cq-Depend required on crrev.com/c/2505884\n\nNot really?\nTechnically, both need to land together to not break anything.\nBut nothing runs this in prod, so we can land both freely.",
+      "parentUuid": "5b326925_ee51c21e",
+      "revId": "ed274493d4a205aa75f14fd1ad3f5ece0d0999af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
