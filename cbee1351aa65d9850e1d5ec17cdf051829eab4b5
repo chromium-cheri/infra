@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16b38225_b89a49e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-10-29T21:03:02Z",
+      "side": 1,
+      "message": "Can you avoid using private links? This code base is open sourced, and according to the community\u0027s guidelines, all resources are supposed to publicly accessible.\n\nAnd can you explain why changing to endpoints\u0027 NotFoundException solves the problem? Is it assuming that it\u0027s not a subclass of Exception?",
+      "range": {
+        "startLine": 9,
+        "startChar": 63,
+        "endLine": 9,
+        "endChar": 112
+      },
+      "revId": "cbee1351aa65d9850e1d5ec17cdf051829eab4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
