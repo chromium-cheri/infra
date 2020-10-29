@@ -204,6 +204,7 @@ ALL = {
             cipd_platform='mac-amd64',
         ),
         Platform(
+            # TODO: Rename to -py3 to conform to other Python 3 platform names.
             name='mac-x64-cp38',
             manylinux_name=None,
             cross_triple='',
@@ -230,6 +231,17 @@ ALL = {
             manylinux_name=None,
             cross_triple='',
             wheel_abi='cp27m',
+            wheel_plat=('win_amd64',),
+            dockcross_base=None,
+            openssl_target='Cygwin-x86_64',
+            packaged=True,
+            cipd_platform='windows-amd64',
+        ),
+        Platform(
+            name='windows-x64-py3',
+            manylinux_name=None,
+            cross_triple='',
+            wheel_abi='cp38',
             wheel_plat=('win_amd64',),
             dockcross_base=None,
             openssl_target='Cygwin-x86_64',
