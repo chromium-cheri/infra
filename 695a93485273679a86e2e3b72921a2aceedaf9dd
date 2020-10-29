@@ -652,6 +652,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e787c38c_8c4a638c",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/rtd/invoke.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-10-29T18:49:18Z",
+      "side": 1,
+      "message": "Huh. I\u0027m disappointed in `go vet`. If I meant to keep a function internal (even within the internal package path), I\u0027d keep it that way.\n\nPublic functions should be treated the same whether they\u0027re in internal packages or not.",
+      "parentUuid": "2276c842_561c15f0",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83f0c68a_265441c0",
@@ -689,6 +713,30 @@
       "side": 1,
       "message": "Ah, that\u0027s a good point. It could look something like this\n\ndocker exec -i container sh -c \"/path/to/tast-or-whatever invoke\" \u003c input.binaryproto\n\nassuming we can get Tast and other RTDs to accept input in that way",
       "parentUuid": "83f0c68a_265441c0",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 26
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2113f6a8_1fda4583",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/rtd/invoke.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-10-29T18:49:18Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s what I prefer.\n\nStart a discussion at g/cros-f20-discuss ?",
+      "parentUuid": "163ddc45_9d5dd5d6",
       "range": {
         "startLine": 71,
         "startChar": 5,
