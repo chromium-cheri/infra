@@ -414,6 +414,16 @@ message ScriptSource {
   //     /path/to/repo/subdir/package_name/fetch.py url checkout \
   //     /path/to/checkout
   repeated string name = 1;
+  // TODO(akashmukherjee): Remove this field after complete migration.
+  // (optional) Boolean to use new downloader workflow.
+  //
+  // If present, script source will use new workflow and fetch scripts will only
+  // spit out download URL, recipe will use it's downloader workflow to download
+  // the artifact.
+  //
+  // This proto field is temporarily used during migration and will be removed
+  // when all traffic is diverted via new worflow.
+  bool use_new_workflow = 2;
 }
 
 // This will provide a original download url to fetch sources from third party.
