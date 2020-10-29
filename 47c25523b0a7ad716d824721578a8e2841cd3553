@@ -34,6 +34,24 @@
       "parentUuid": "a7e9871d_2099d4e4",
       "revId": "47c25523b0a7ad716d824721578a8e2841cd3553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68019eed_a69f45cf",
+        "filename": "go/src/infra/cmd/package_index/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-10-29T00:22:31Z",
+      "side": 1,
+      "message": "You are right, I missed the fact that ProcessClangTargets depends on filehash being computed, which is done by dataFileToKzipEntry. Both solutions have no advantage over current solution, so let\u0027s keep it. Only advice is to make those all wg public since they are used outside of their own struct:\n\nclangTargets.DataWg\nclangTargets.UnitWg\nclangTargets.KzipDataWg\n\ngnTargets.DataWg\ngnTargets.KzipDataWg\ngnTargets.UnitWg",
+      "parentUuid": "45d47c5a_90fc8ef9",
+      "revId": "47c25523b0a7ad716d824721578a8e2841cd3553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
