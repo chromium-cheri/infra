@@ -22,6 +22,30 @@
       },
       "revId": "dd72c8eeff54407322765281829b092f4692013b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0acc401_4c3ee615",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-10-29T20:56:07Z",
+      "side": 1,
+      "message": "I mentioned it in detail in the bug. Added some info in CL desc too. Let me know if its okay",
+      "parentUuid": "94ee3863_dfaccc05",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "dd72c8eeff54407322765281829b092f4692013b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
