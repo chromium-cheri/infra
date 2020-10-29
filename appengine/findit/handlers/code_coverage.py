@@ -8,6 +8,7 @@ https://chromium.googlesource.com/infra/infra/+/refs/heads/master/appengine/find
 """
 
 import collections
+import endpoints
 import json
 import logging
 import re
@@ -1267,9 +1268,9 @@ class ServeCodeCoverageData(BaseHandler):
               patchset_src=latest_entity.cl_patchset.patchset,
               patchset_dest=patchset,
               coverage_data_src=latest_entity.data))
-    except code_coverage_util.MissingChangeDataException as mcde:
+    except endpoints.NotFoundException as e:
       return BaseHandler.CreateError(
-          'Requested coverage data is not found. %s' % mcde.message,
+          'Requested coverage data is not found. %s' % e.message,
           404,
           allowed_origin='*')
 
