@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62aee65d_45ac37f0",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/flags.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-29T13:02:33Z",
+      "side": 1,
+      "message": "Done, with a slight rename due to the usage",
+      "parentUuid": "0ff531d8_c44ba69c",
+      "range": {
+        "startLine": 5,
+        "startChar": 5,
+        "endLine": 5,
+        "endChar": 13
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c0df689_8a353aa7",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-23T23:04:17Z",
       "side": 1,
       "message": "Will harp on shorter names a bit for the first round of review: \n\n  f :\u003d Flags{}\n  f.Init()\n\nis shorter than\n\n  f :\u003d Flags{}\n  f.InitFlags()\n\nand doesn\u0027t lose any context.\n\nMore importantly though, the pattern in Go is to try to make the zero value of types usable. When that is not possible (like here), you add a New*() free function to get an initialized instance. So,\n\n  f :\u003d NewFlags() // already initialized.",
+      "range": {
+        "startLine": 12,
+        "startChar": 19,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17012fd0_bb0ff4f2",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/flags.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-29T13:02:33Z",
+      "side": 1,
+      "message": "Done. Thanks",
+      "parentUuid": "0c0df689_8a353aa7",
       "range": {
         "startLine": 12,
         "startChar": 19,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e4e927_9e992902",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/rtd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-29T13:02:33Z",
+      "side": 1,
+      "message": "That\u0027s better. Done",
+      "parentUuid": "83ecb4a6_de1b6721",
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f403eb1e_08f5b46d",
@@ -94,6 +160,30 @@
       "writtenOn": "2020-10-26T16:59:30Z",
       "side": 1,
       "message": "naming nit: Conventionally, his follows the subcommand verb (e.g., StartRTDAndInvoke). But also see my file comment on simplifying this subcommand verb.",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "004f0f24_cee11144",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/rtd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-29T13:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f403eb1e_08f5b46d",
       "range": {
         "startLine": 16,
         "startChar": 5,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dac33cde_7cb54aa7",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/rtd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-29T13:02:33Z",
+      "side": 1,
+      "message": "Oops, yeah, done",
+      "parentUuid": "64730072_4f6d12d6",
+      "range": {
+        "startLine": 19,
+        "startChar": 28,
+        "endLine": 19,
+        "endChar": 54
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "460617b8_54179682",
@@ -140,6 +254,30 @@
       "writtenOn": "2020-10-23T23:04:17Z",
       "side": 1,
       "message": "Looking at the usage here, if you prefer to not follow the the NewFlags() pattern I suggested elsewhere, a better name here might be InitRTSFlags() or InitCommonFlags()",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec3dd88_2424edc6",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/rtd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-29T13:02:33Z",
+      "side": 1,
+      "message": "SGTM. Ya, it would be confusing in this usage to just have \"c.Init()\"",
+      "parentUuid": "460617b8_54179682",
       "range": {
         "startLine": 23,
         "startChar": 5,
@@ -173,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b000526_9e146d61",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/rtd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-29T13:02:33Z",
+      "side": 1,
+      "message": "the flag says \"default value [which is 0] implies a random port selection\", which is true, since a value of 0 here will actually lead to a random open port being picked",
+      "parentUuid": "b358ee8e_3cd16d7b",
+      "range": {
+        "startLine": 43,
+        "startChar": 63,
+        "endLine": 43,
+        "endChar": 83
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cc96db6_afc2a7a4",
@@ -186,6 +348,30 @@
       "writtenOn": "2020-10-26T16:59:30Z",
       "side": 1,
       "message": "I like to add a wrapper innerRun() for this purpose:\n\nRun() is very short: It calls innerRun(), logs stack-trace for returned error, then returns the right exit code.\n\ninnerRun() has actual logic, with error handling that looks conventional for Go.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 10
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dca67dbf_722cdb5d",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/rtd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-29T13:02:33Z",
+      "side": 1,
+      "message": "SGTM. Done",
+      "parentUuid": "5cc96db6_afc2a7a4",
       "range": {
         "startLine": 45,
         "startChar": 2,
@@ -219,6 +405,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afee4641_4fb57f1f",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/rtd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-29T13:02:33Z",
+      "side": 1,
+      "message": "This does confirm that a gRPC server is running on that port, but it doesn\u0027t check that the correct services are being offered there. It seemed like an easy validation to start with. Ideally we\u0027d do something like a `grpc_cli ls` against the servers to check if they\u0027re offering the right services",
+      "parentUuid": "e7447c2c_5031f3bc",
+      "range": {
+        "startLine": 51,
+        "startChar": 22,
+        "endLine": 51,
+        "endChar": 59
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3217e1f7_7cc890fc",
@@ -232,6 +442,30 @@
       "writtenOn": "2020-10-26T16:59:30Z",
       "side": 1,
       "message": "You\u0027ll really want a stack trace in these cases.\n\nSee errors.Annotate() and errors.Log()",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 51
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "124303b7_a47b2985",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/rtd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-29T13:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3217e1f7_7cc890fc",
       "range": {
         "startLine": 54,
         "startChar": 2,
@@ -259,6 +493,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46dced51_6da384e0",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-29T13:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acd5e559_486eb68f",
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "014891f3_d9f69d2f",
@@ -272,6 +524,30 @@
       "writtenOn": "2020-10-26T16:59:30Z",
       "side": 1,
       "message": "Doesn\u0027t this need to know the port TLW is running on and/or start the prototype-tlw as well?",
+      "range": {
+        "startLine": 35,
+        "startChar": 21,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59eff15_c0a251c8",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-29T13:02:33Z",
+      "side": 1,
+      "message": "Good point. Added a TODO. I\u0027ll decide afterward between those options",
+      "parentUuid": "014891f3_d9f69d2f",
       "range": {
         "startLine": 35,
         "startChar": 21,
@@ -305,6 +581,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e137f135_67396cee",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-29T13:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92ef8327_fcd72a4e",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 10
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7bbab24_7fe2c6cf",
@@ -328,6 +628,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2276c842_561c15f0",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/rtd/invoke.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-29T13:02:33Z",
+      "side": 1,
+      "message": "Done, though `go vet` never complained, maybe because it\u0027s in an \"internal\" package?",
+      "parentUuid": "b7bbab24_7fe2c6cf",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83f0c68a_265441c0",
@@ -341,6 +665,30 @@
       "writtenOn": "2020-10-26T16:59:30Z",
       "side": 1,
       "message": "Question about the RTD API, not this CL.\n\nThis assumes something about the filesystem inside the RTD image.\nWe\u0027re trying to assume as little as possible about the RTD image.\n\nI see two options:\n[1] Update the API documentation with this assumption. It should be reasonable to assume that temporary files can be created, but we need to specify how RTS will know where to create the file inside the running container.\n[2] update the API to pass this in via stdin.\n\nI actually prefer [2].",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 26
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "163ddc45_9d5dd5d6",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/rtd/invoke.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-29T13:02:33Z",
+      "side": 1,
+      "message": "Ah, that\u0027s a good point. It could look something like this\n\ndocker exec -i container sh -c \"/path/to/tast-or-whatever invoke\" \u003c input.binaryproto\n\nassuming we can get Tast and other RTDs to accept input in that way",
+      "parentUuid": "83f0c68a_265441c0",
       "range": {
         "startLine": 71,
         "startChar": 5,
