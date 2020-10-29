@@ -564,12 +564,35 @@ func ImportOSMachineLSEs(ctx context.Context, labConfigs []*invV2Api.ListCrosDev
 	}
 	allRes = append(allRes, *res...)
 
+	resp, err := registration.GetAllMachines(ctx)
+	if err != nil {
+		return nil, err
+	}
+	existingMachines := make(map[string]*ufspb.Machine, 0)
+	for _, sr := range resp.Passed() {
+		s := sr.Data.(*ufspb.Machine)
+		existingMachines[s.GetName()] = s
+	}
 	lses := util.ToOSMachineLSEs(labConfigs)
+	machines := util.ToOSMachines(labConfigs, existingMachines)
 	deleteNonExistingMachineLSEs(ctx, lses, pageSize, "os")
-	logging.Infof(ctx, "Importing %d lses", len(lses))
+	logging.Infof(ctx, "Importing %d os duts/labstations", len(lses))
 	for i := 0; ; i += pageSize {
 		end := util.Min(i+pageSize, len(lses))
 		res, err := inventory.ImportMachineLSEs(ctx, lses[i:end])
+		allRes = append(allRes, *res...)
+		if err != nil {
+			return &allRes, err
+		}
+		if i+pageSize >= len(lses) {
+			break
+		}
+	}
+
+	logging.Infof(ctx, "Importing %d os machines", len(machines))
+	for i := 0; ; i += pageSize {
+		end := util.Min(i+pageSize, len(lses))
+		res, err := registration.ImportMachines(ctx, machines[i:end])
 		allRes = append(allRes, *res...)
 		if err != nil {
 			return &allRes, err

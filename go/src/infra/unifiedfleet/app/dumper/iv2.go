@@ -26,14 +26,6 @@ import (
 )
 
 var macRegex = regexp.MustCompile(`^([0-9A-Fa-f]{2}[:\.-]){5}([0-9A-Fa-f]{2})$`)
-var chromeoslab = regexp.MustCompile(`chromeos[0-9]{1,2}`)
-
-// List of regexps for recognizing assets stored with googlers or out of lab.
-var googlers = []*regexp.Regexp{
-	regexp.MustCompile(`container`),
-	regexp.MustCompile(`desk`),
-	regexp.MustCompile(`testbed`),
-}
 
 // List of fields to be ignored when comparing a machine object to another.
 // Field names here should reflect *.proto not generated *.pb.go
@@ -274,35 +266,6 @@ func Cmp(iv2Asset, ufsAsset *ufspb.Asset) bool {
 	return cmp.Equal(iv2Asset, ufsAsset, opts1, opts2)
 }
 
-// LabToZone converts deprecated Lab type to Zone
-func LabToZone(lab string) ufspb.Zone {
-	switch chromeoslab.FindString(lab) {
-	case "chromeos1":
-		return ufspb.Zone_ZONE_CHROMEOS1
-	case "chromeos2":
-		return ufspb.Zone_ZONE_CHROMEOS2
-	case "chromeos3":
-		return ufspb.Zone_ZONE_CHROMEOS3
-	case "chromeos4":
-		return ufspb.Zone_ZONE_CHROMEOS4
-	case "chromeos5":
-		return ufspb.Zone_ZONE_CHROMEOS5
-	case "chromeos6":
-		return ufspb.Zone_ZONE_CHROMEOS6
-	case "chromeos7":
-		return ufspb.Zone_ZONE_CHROMEOS7
-	case "chromeos15":
-		return ufspb.Zone_ZONE_CHROMEOS15
-	default:
-		for _, r := range googlers {
-			if r.MatchString(lab) {
-				return ufspb.Zone_ZONE_CROS_GOOGLER_DESK
-			}
-		}
-		return ufspb.Zone_ZONE_UNSPECIFIED
-	}
-}
-
 // CreateAssetsFromChopsAsset returns Asset proto constructed from ChopsAsset and AssetInfo proto
 func CreateAssetsFromChopsAsset(asset *iv2pr.ChopsAsset, assetinfo *iv2pr2.AssetInfo, hostname string) (*ufspb.Asset, error) {
 	a := &ufspb.Asset{
@@ -330,7 +293,7 @@ func CreateAssetsFromChopsAsset(asset *iv2pr.ChopsAsset, assetinfo *iv2pr2.Asset
 		}
 	}
 
-	a.Location.Zone = LabToZone(asset.GetLocation().GetLab())
+	a.Location.Zone = util.LabToZone(asset.GetLocation().GetLab())
 	if a.Location.Zone == ufspb.Zone_ZONE_CROS_GOOGLER_DESK && hostname == "" {
 		a.Location.BarcodeName = asset.GetLocation().GetLab()
 	}

@@ -5,6 +5,7 @@
 package util
 
 import (
+	"fmt"
 	"regexp"
 	"strings"
 
@@ -26,6 +27,12 @@ const (
 	wifiLSEPrototype       = "acs:wificell"
 )
 
+var oslabRegexp = regexp.MustCompile(`chromeos[0-9]{1,2}`)
+var rackRegexp = regexp.MustCompile(`rack[0-9]{1,2}`)
+var rowRegexp = regexp.MustCompile(`row[0-9]{1,2}`)
+var hostRegexp = regexp.MustCompile(`host[0-9]{1,3}`)
+var labstationRegexp = regexp.MustCompile(`labstation[0-9]{1,3}`)
+
 // ToOSMachineLSEs converts cros inventory data to UFS LSEs for ChromeOS machines.
 func ToOSMachineLSEs(labConfigs []*invV2Api.ListCrosDevicesLabConfigResponse_LabConfig) []*ufspb.MachineLSE {
 	lses := make([]*ufspb.MachineLSE, 0, len(labConfigs))
@@ -39,6 +46,81 @@ func ToOSMachineLSEs(labConfigs []*invV2Api.ListCrosDevicesLabConfigResponse_Lab
 		}
 	}
 	return lses
+}
+
+// ToOSMachines converts cros inventory data to UFS ChromeOS machines.
+func ToOSMachines(labConfigs []*invV2Api.ListCrosDevicesLabConfigResponse_LabConfig, existingMachines map[string]*ufspb.Machine) []*ufspb.Machine {
+	machines := make([]*ufspb.Machine, 0, len(labConfigs))
+	for _, lc := range labConfigs {
+		machineID := lc.GetConfig().GetId().GetValue()
+		devConfigID := lc.GetConfig().GetDeviceConfigId()
+		oldMachine, ok := existingMachines[machineID]
+		if ok {
+			oldMachine.GetChromeosMachine().BuildTarget = devConfigID.GetPlatformId().GetValue()
+			oldMachine.GetChromeosMachine().Model = devConfigID.GetModelId().GetValue()
+			oldMachine.GetChromeosMachine().Sku = devConfigID.GetVariantId().GetValue()
+			oldMachine.GetChromeosMachine().Hwid = lc.GetConfig().GetManufacturingId().GetValue()
+			oldMachine.SerialNumber = lc.GetConfig().GetSerialNumber()
+			oldMachine.Realm = ToUFSRealm(oldMachine.GetLocation().GetZone().String())
+			oldMachine.ResourceState = ufspb.State_STATE_REGISTERED
+			machines = append(machines, oldMachine)
+		} else {
+			dut := lc.GetConfig().GetDut()
+			hostname := dut.GetHostname()
+			if dut == nil {
+				hostname = lc.GetConfig().GetLabstation().GetHostname()
+			}
+			location := hostnameToLocation(hostname)
+			machines = append(machines, &ufspb.Machine{
+				Name:          machineID,
+				SerialNumber:  lc.GetConfig().GetSerialNumber(),
+				Location:      location,
+				Realm:         ToUFSRealm(location.GetZone().String()),
+				ResourceState: ufspb.State_STATE_REGISTERED,
+				Device: &ufspb.Machine_ChromeosMachine{
+					ChromeosMachine: &ufspb.ChromeOSMachine{
+						BuildTarget: devConfigID.GetPlatformId().GetValue(),
+						Model:       devConfigID.GetModelId().GetValue(),
+						Sku:         devConfigID.GetVariantId().GetValue(),
+						Hwid:        lc.GetConfig().GetManufacturingId().GetValue(),
+					},
+				},
+			})
+		}
+	}
+	return machines
+}
+
+func hostnameToLocation(hostname string) *ufspb.Location {
+	location := &ufspb.Location{
+		BarcodeName: hostname,
+	}
+	lab := oslabRegexp.FindString(hostname)
+	row := rowRegexp.FindString(hostname)
+	rack := rackRegexp.FindString(hostname)
+
+	zone := LabToZone(lab)
+	if zone == ufspb.Zone_ZONE_UNSPECIFIED {
+		return location
+	}
+	location.Zone = zone
+	if row != "" {
+		location.Row = row[len("row"):]
+	}
+	if rack != "" {
+		location.Rack = fmt.Sprintf("%s-%s-%s", lab, row, rack)
+		location.RackNumber = rack[len("rack"):]
+	}
+	position := hostRegexp.FindString(hostname)
+	if position == "" {
+		position = labstationRegexp.FindString(hostname)
+		if position != "" {
+			location.Position = position[len("labstation"):]
+		}
+	} else {
+		location.Position = position[len("host"):]
+	}
+	return location
 }
 
 // DUTToLSE converts a DUT spec to a UFS machine LSE
