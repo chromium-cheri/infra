@@ -22,6 +22,30 @@
       },
       "revId": "87aa66698f3504bf4df619b55b909e96feda82a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "494d99af_3a1744ef",
+        "filename": "build/gae/infra/rubber-stamper.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-10-29T20:51:21Z",
+      "side": 1,
+      "message": "Oh sry... Fixed",
+      "parentUuid": "6bef4d83_b5d410b4",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 33
+      },
+      "revId": "87aa66698f3504bf4df619b55b909e96feda82a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
