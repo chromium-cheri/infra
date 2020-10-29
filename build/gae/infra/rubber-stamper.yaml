@@ -1,0 +1,8 @@
+name: infra/rubber-stamper
+extends: ../base.yaml
+
+inputsdir: ../../../go/src/infra/appengine/rubber-stamper
+
+build:
+  - go_gae_bundle: ${inputsdir}/appengine/app.yaml
+    dest: ${contextdir}/appengine
