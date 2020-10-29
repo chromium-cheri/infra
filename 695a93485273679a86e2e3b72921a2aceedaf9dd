@@ -745,6 +745,30 @@
       },
       "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80141775_32d89cb3",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/rtd/invoke.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-29T19:25:46Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "2113f6a8_1fda4583",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 26
+      },
+      "revId": "695a93485273679a86e2e3b72921a2aceedaf9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
