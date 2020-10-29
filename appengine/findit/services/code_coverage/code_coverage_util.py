@@ -9,6 +9,7 @@ https://chromium.googlesource.com/infra/infra/+/refs/heads/master/appengine/find
 
 import base64
 import difflib
+import endpoints
 import json
 import urllib2
 
@@ -59,10 +60,6 @@ _NON_CONFLICT_CHANGE_KIND = [
     # No changes; same commit message, same tree and same parent tree.
     'NO_CHANGE'
 ]
-
-
-class MissingChangeDataException(Exception):
-  pass
 
 
 def GetMetricsBasedOnCoverageTool(coverage_tool):
@@ -176,7 +173,7 @@ def _CheckChangeDetailsResponseCode(status_code, response):
       'Failed to get change details with status code: %d, response: %s' %
       (status_code, response))
   if status_code == 404:
-    raise MissingChangeDataException(error_message)
+    raise endpoints.NotFoundException(error_message)
   raise RuntimeError(error_message)
 
 
@@ -507,7 +504,7 @@ def _GetPatchsetRevision(patchset, change_details):
     if patchset == value['_number']:
       return revision
 
-  raise MissingChangeDataException(
+  raise endpoints.NotFoundException(
       'Patchset %d is not found in the returned change details: %s' %
       (patchset, json.dumps(change_details)))
 
