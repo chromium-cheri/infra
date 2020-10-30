@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb71a576_c672d711",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-30T20:40:02Z",
+      "side": 1,
+      "message": "You need an error check either way.  In fact, the existing code here is discarding the error from MarshalAny which is a small bug actually.  WithDetails calls MarshalAny internally so we don\u0027t have to do it.\n\nI recommend going with WithDetails and panicking if there\u0027s an error (I believe the only case is if reason is nil which would be a bug with the code rather than an error from external input).",
+      "parentUuid": "3b940464_4a83151a",
+      "revId": "0141ba88f38e51ea1cb9f3b6e7bbeecbc8ec32e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3220289f_b931446f",
         "filename": "go/src/infra/libs/lro/manager.go",
         "patchSetId": 7
