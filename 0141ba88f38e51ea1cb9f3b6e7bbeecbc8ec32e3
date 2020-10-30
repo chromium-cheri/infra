@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b940464_4a83151a",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-30T00:26:07Z",
+      "side": 1,
+      "message": "Can we stick with this approach as it doesn\u0027t require an error check?",
+      "parentUuid": "77e2f72c_6570034f",
+      "revId": "0141ba88f38e51ea1cb9f3b6e7bbeecbc8ec32e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3220289f_b931446f",
         "filename": "go/src/infra/libs/lro/manager.go",
         "patchSetId": 7
