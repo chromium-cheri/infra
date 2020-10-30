@@ -22,6 +22,30 @@
       },
       "revId": "ca0ab78101f531409aa6c0f9de826f38bbd8efcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3ca9f7b_9515a222",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-30T00:35:08Z",
+      "side": 1,
+      "message": "Oops.",
+      "parentUuid": "8ee3874c_40a9fc58",
+      "range": {
+        "startLine": 421,
+        "startChar": 44,
+        "endLine": 421,
+        "endChar": 48
+      },
+      "revId": "ca0ab78101f531409aa6c0f9de826f38bbd8efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
