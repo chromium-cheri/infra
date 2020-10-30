@@ -95,9 +95,7 @@ func (c *saveRun) innerRun(a subcommands.Application, args []string, env subcomm
 		return err
 	}
 
-	s := &lab_platform.DutState{
-		State: request.DutState,
-	}
+	s := &lab_platform.DutState{}
 
 	updateDutStateFromHostInfo(s, i)
 

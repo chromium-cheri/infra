@@ -30,14 +30,11 @@ func TestUpdateDutStateFromHostInfo(t *testing.T) {
 			SerializerVersion: 1,
 		}
 
-		state := &lab_platform.DutState{
-			State: "dummy_state",
-		}
+		state := &lab_platform.DutState{}
 
 		updateDutStateFromHostInfo(state, i)
 
 		want := &lab_platform.DutState{
-			State: "dummy_state",
 			ProvisionableAttributes: map[string]string{
 				"job_repo_url":   "dummy-url",
 				"outlet_changed": "true",
