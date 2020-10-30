@@ -29,10 +29,10 @@ type Environment struct {
 	ServiceAccount     string
 
 	// Buildbucket-specific values.
-	BuildbucketHost    string
-	BuildbucketProject string
-	BuildbucketBucket  string
-	BuildbucketBuilder string
+	BuildbucketHost       string
+	BuildbucketProject    string
+	BuildbucketBucket     string
+	BuildbucketCTPBuilder string
 
 	// UFS-specific values
 	UFSService string
@@ -76,10 +76,10 @@ var Prod = Environment{
 	QueenDroneHostname: "drone-queen-ENVIRONMENT_PROD",
 	ServiceAccount:     "skylab-admin-task@chromeos-service-accounts.iam.gserviceaccount.com",
 
-	BuildbucketHost:    "cr-buildbucket.appspot.com",
-	BuildbucketProject: "chromeos",
-	BuildbucketBucket:  "testplatform",
-	BuildbucketBuilder: "cros_test_platform",
+	BuildbucketHost:       "cr-buildbucket.appspot.com",
+	BuildbucketProject:    "chromeos",
+	BuildbucketBucket:     "testplatform",
+	BuildbucketCTPBuilder: "cros_test_platform",
 
 	UFSService: "ufs.api.cr.dev",
 }
@@ -95,10 +95,10 @@ var Dev = Environment{
 	QueenDroneHostname: "drone-queen-ENVIRONMENT_STAGING",
 	ServiceAccount:     "skylab-admin-task@chromeos-service-accounts-dev.iam.gserviceaccount.com",
 
-	BuildbucketHost:    "cr-buildbucket.appspot.com",
-	BuildbucketProject: "chromeos",
-	BuildbucketBucket:  "testplatform",
-	BuildbucketBuilder: "cros_test_platform-dev",
+	BuildbucketHost:       "cr-buildbucket.appspot.com",
+	BuildbucketProject:    "chromeos",
+	BuildbucketBucket:     "testplatform",
+	BuildbucketCTPBuilder: "cros_test_platform-dev",
 
 	UFSService: "staging.ufs.api.cr.dev",
 }
