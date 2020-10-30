@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7491d6f6_eb758614",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-30T20:52:33Z",
+      "side": 1,
+      "message": "The lock has to be release before waiting on the channel to close.\nOtherwise calling on WaitOperation would cause a deadlock on the goroutine that\u0027s trying to complete the operation by closing the channel.\n\nExactly as you stated, we don\u0027t have (2).\nSo how would you prefer the wait on v.done to happen?",
+      "parentUuid": "7e2823d8_9344cceb",
+      "revId": "e04a8d1ad3167fc3b82baa03c12192914b774b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc6c50d0_ff83da3e",
         "filename": "go/src/infra/libs/lro/manager.go",
         "patchSetId": 7
