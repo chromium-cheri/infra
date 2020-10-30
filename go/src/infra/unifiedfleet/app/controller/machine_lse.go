@@ -566,7 +566,7 @@ func ImportOSMachineLSEs(ctx context.Context, labConfigs []*invV2Api.ListCrosDev
 
 	lses := util.ToOSMachineLSEs(labConfigs)
 	deleteNonExistingMachineLSEs(ctx, lses, pageSize, "os")
-	logging.Infof(ctx, "Importing %d lses", len(lses))
+	logging.Infof(ctx, "Importing %d os duts/labstations", len(lses))
 	for i := 0; ; i += pageSize {
 		end := util.Min(i+pageSize, len(lses))
 		res, err := inventory.ImportMachineLSEs(ctx, lses[i:end])
@@ -578,6 +578,7 @@ func ImportOSMachineLSEs(ctx context.Context, labConfigs []*invV2Api.ListCrosDev
 			break
 		}
 	}
+
 	return &allRes, nil
 }
 

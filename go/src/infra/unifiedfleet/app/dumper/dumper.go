@@ -28,32 +28,32 @@ type Options struct {
 
 // InitServer initializes a purger server.
 func InitServer(srv *server.Server, opts Options) {
-	srv.RunInBackground("ufs.dumper", func(ctx context.Context) {
-		minInterval := 24 * 60 * time.Minute
-		if opts.CronInterval > 0 {
-			minInterval = opts.CronInterval
-		}
-		run(ctx, minInterval)
-	})
-	srv.RunInBackground("ufs.cros_inventory.dump", func(ctx context.Context) {
-		cron.Run(ctx, 60*time.Minute, dumpCrosInventory)
-	})
-	srv.RunInBackground("ufs.change_event.BqDump", func(ctx context.Context) {
-		cron.Run(ctx, 10*time.Minute, dumpChangeEvent)
-	})
-	srv.RunInBackground("ufs.snapshot_msg.BqDump", func(ctx context.Context) {
-		cron.Run(ctx, 10*time.Minute, dumpChangeSnapshots)
-	})
-	srv.RunInBackground("ufs.cros_network.dump", func(ctx context.Context) {
-		cron.Run(ctx, 60*time.Minute, dumpCrosNetwork)
-	})
+	// srv.RunInBackground("ufs.dumper", func(ctx context.Context) {
+	// 	minInterval := 24 * 60 * time.Minute
+	// 	if opts.CronInterval > 0 {
+	// 		minInterval = opts.CronInterval
+	// 	}
+	// 	run(ctx, minInterval)
+	// })
+	// srv.RunInBackground("ufs.cros_inventory.dump", func(ctx context.Context) {
+	// 	cron.Run(ctx, 60*time.Minute, dumpCrosInventory)
+	// })
+	// srv.RunInBackground("ufs.change_event.BqDump", func(ctx context.Context) {
+	// 	cron.Run(ctx, 10*time.Minute, dumpChangeEvent)
+	// })
+	// srv.RunInBackground("ufs.snapshot_msg.BqDump", func(ctx context.Context) {
+	// 	cron.Run(ctx, 10*time.Minute, dumpChangeSnapshots)
+	// })
+	// srv.RunInBackground("ufs.cros_network.dump", func(ctx context.Context) {
+	// 	cron.Run(ctx, 60*time.Minute, dumpCrosNetwork)
+	// })
 	// TODO(anushruth): Disabled machine sync as it's broken currently. Will enable it later
 	// srv.RunInBackground("ufs.sync_machines.sync", func(ctx context.Context) {
 	// 	cron.Run(ctx, 60*time.Minute, SyncMachinesFromAssets)
 	// })
-	srv.RunInBackground("ufs.sync_devices.sync", func(ctx context.Context) {
-		cron.Run(ctx, 60*time.Minute, SyncAssetInfoFromHaRT)
-	})
+	// srv.RunInBackground("ufs.sync_devices.sync", func(ctx context.Context) {
+	// 	cron.Run(ctx, 60*time.Minute, SyncAssetInfoFromHaRT)
+	// })
 	srv.RunInBackground("ufs.sync_assets.sync", func(ctx context.Context) {
 		cron.Run(ctx, 60*time.Minute, SyncAssetsFromIV2)
 	})

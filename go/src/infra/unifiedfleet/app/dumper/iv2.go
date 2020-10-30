@@ -2,19 +2,23 @@ package dumper
 
 import (
 	"context"
+	"net/http"
 	"regexp"
 	"strings"
 
 	"cloud.google.com/go/bigquery"
 	"cloud.google.com/go/datastore"
-	"github.com/golang/protobuf/ptypes"
+	//"github.com/golang/protobuf/ptypes"
 	"github.com/google/go-cmp/cmp"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/grpc/prpc"
+	"go.chromium.org/luci/server/auth"
 	"google.golang.org/api/iterator"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/testing/protocmp"
 
+	invV2Api "infra/appengine/cros/lab_inventory/api/v1"
 	iv2ds "infra/libs/cros/lab_inventory/datastore"
 	iv2pr "infra/libs/fleet/protos"
 	iv2pr2 "infra/libs/fleet/protos/go"
@@ -26,14 +30,6 @@ import (
 )
 
 var macRegex = regexp.MustCompile(`^([0-9A-Fa-f]{2}[:\.-]){5}([0-9A-Fa-f]{2})$`)
-var chromeoslab = regexp.MustCompile(`chromeos[0-9]{1,2}`)
-
-// List of regexps for recognizing assets stored with googlers or out of lab.
-var googlers = []*regexp.Regexp{
-	regexp.MustCompile(`container`),
-	regexp.MustCompile(`desk`),
-	regexp.MustCompile(`testbed`),
-}
 
 // List of fields to be ignored when comparing a machine object to another.
 // Field names here should reflect *.proto not generated *.pb.go
@@ -52,66 +48,100 @@ var assetCmpIgnoreFields = []protoreflect.Name{
 // SyncAssetsFromIV2 updates assets table in UFS using data from IV2
 func SyncAssetsFromIV2(ctx context.Context) error {
 	logging.Infof(ctx, "SyncAssetsFromIV2")
-	ut := ptypes.TimestampNow()
-	host := strings.TrimSuffix(config.Get(ctx).CrosInventoryHost, ".appspot.com")
-	client, err := datastore.NewClient(ctx, host)
-	if err != nil {
-		return err
-	}
-	// BQ Client to get asset tag to hostname mapping
-	bqClient := ctx.Value(contextKey).(*bigquery.Client)
+	// ut := ptypes.TimestampNow()
+	// host := strings.TrimSuffix(config.Get(ctx).CrosInventoryHost, ".appspot.com")
+	// client, err := datastore.NewClient(ctx, host)
+	// if err != nil {
+	// 	return err
+	// }
+	// // BQ Client to get asset tag to hostname mapping
+	// bqClient := ctx.Value(contextKey).(*bigquery.Client)
 
-	assets, err := GetAllAssets(ctx, client)
+	// assets, err := GetAllAssets(ctx, client)
+	// if err != nil {
+	// 	return err
+	// }
+	// assetInfos, err := GetAllAssetInfo(ctx, client)
+	// if err != nil {
+	// 	return err
+	// }
+	// assetsToHostname, err := GetAssetToHostnameMap(ctx, bqClient)
+	// if err != nil {
+	// 	logging.Warningf(ctx, "Unable to get hostnames [%v], will"+
+	// 		"continue sync ignoring hostnames", err)
+	// }
+
+	// // In UFS write to 'os' namespace
+	// ctx, err = util.SetupDatastoreNamespace(ctx, util.OSNamespace)
+	// if err != nil {
+	// 	return err
+	// }
+	// assetsToUpdate := make([]*ufspb.Asset, 0, len(assets))
+	// for _, asset := range assets {
+	// 	var iv2Asset *ufspb.Asset
+	// 	ufsAsset, err := registration.GetAsset(ctx, asset.GetId())
+	// 	iv2Asset, convErr := CreateAssetsFromChopsAsset(asset, assetInfos[asset.GetId()], assetsToHostname[asset.GetId()])
+	// 	if convErr != nil {
+	// 		logging.Warningf(ctx, "Unable to create asset %v: %v", asset, convErr)
+	// 		continue
+	// 	}
+	// 	if err != nil {
+	// 		// Asset doesn't exist in UFS. Create a new one
+	// 		if err := checkRackExists(ctx, iv2Asset.GetLocation().GetRack()); err != nil {
+	// 			registerRacksForAsset(ctx, iv2Asset)
+	// 		}
+	// 		iv2Asset.UpdateTime = ut
+	// 		_, err := controller.AssetRegistration(ctx, iv2Asset)
+	// 		if err != nil {
+	// 			logging.Warningf(ctx, "Failed to register asset %v: %v", asset, err)
+	// 		}
+	// 		continue
+	// 	}
+	// 	if !Cmp(iv2Asset, ufsAsset) {
+	// 		// Avoid updating assetinfo from IV2. It will be updated directly
+	// 		iv2Asset.Info = ufsAsset.Info
+	// 		iv2Asset.UpdateTime = ut
+	// 		assetsToUpdate = append(assetsToUpdate, iv2Asset)
+	// 	}
+	// }
+	// logging.Infof(ctx, "Updating: %v", assetsToUpdate)
+	// _, err = registration.BatchUpdateAssets(ctx, assetsToUpdate)
+	// if err != nil {
+	// 	return err
+	// }
+
+	return updateAssetsFromInventoryV2(ctx)
+}
+
+func updateAssetsFromInventoryV2(ctx context.Context) error {
+	t, err := auth.GetRPCTransport(ctx, auth.AsSelf)
 	if err != nil {
 		return err
 	}
-	assetInfos, err := GetAllAssetInfo(ctx, client)
+	inv2Client := invV2Api.NewInventoryPRPCClient(&prpc.Client{
+		C:    &http.Client{Transport: t},
+		Host: config.Get(ctx).CrosInventoryHost,
+	})
+	resp, err := inv2Client.ListCrosDevicesLabConfig(ctx, &invV2Api.ListCrosDevicesLabConfigRequest{})
 	if err != nil {
 		return err
-	}
-	assetsToHostname, err := GetAssetToHostnameMap(ctx, bqClient)
-	if err != nil {
-		logging.Warningf(ctx, "Unable to get hostnames [%v], will"+
-			"continue sync ignoring hostnames", err)
 	}
 
-	// In UFS write to 'os' namespace
-	ctx, err = util.SetupDatastoreNamespace(ctx, util.OSNamespace)
+	assets, err := registration.GetAllAssets(ctx)
 	if err != nil {
 		return err
 	}
-	assetsToUpdate := make([]*ufspb.Asset, 0, len(assets))
-	for _, asset := range assets {
-		var iv2Asset *ufspb.Asset
-		ufsAsset, err := registration.GetAsset(ctx, asset.GetId())
-		iv2Asset, convErr := CreateAssetsFromChopsAsset(asset, assetInfos[asset.GetId()], assetsToHostname[asset.GetId()])
-		if convErr != nil {
-			logging.Warningf(ctx, "Unable to create asset %v: %v", asset, convErr)
-			continue
-		}
-		if err != nil {
-			// Asset doesn't exist in UFS. Create a new one
-			if err := checkRackExists(ctx, iv2Asset.GetLocation().GetRack()); err != nil {
-				registerRacksForAsset(ctx, iv2Asset)
-			}
-			iv2Asset.UpdateTime = ut
-			_, err := controller.AssetRegistration(ctx, iv2Asset)
-			if err != nil {
-				logging.Warningf(ctx, "Failed to register asset %v: %v", asset, err)
-			}
-			continue
-		}
-		if !Cmp(iv2Asset, ufsAsset) {
-			// Avoid updating assetinfo from IV2. It will be updated directly
-			iv2Asset.Info = ufsAsset.Info
-			iv2Asset.UpdateTime = ut
-			assetsToUpdate = append(assetsToUpdate, iv2Asset)
-		}
+	existingAssetMap := make(map[string]*ufspb.Asset, 0)
+	for _, a := range assets {
+		existingAssetMap[a.GetName()] = a
 	}
-	logging.Infof(ctx, "Updating: %v", assetsToUpdate)
-	_, err = registration.BatchUpdateAssets(ctx, assetsToUpdate)
-	return err
-
+	assetsToUpdate := util.ToOSAssets(resp.GetLabConfigs(), existingAssetMap)
+	logging.Infof(ctx, "Updating %d assets based on inventory", len(assetsToUpdate[0:1]))
+	_, err = registration.BatchUpdateAssets(ctx, assetsToUpdate[0:1])
+	if err != nil {
+		return err
+	}
+	return nil
 }
 
 func checkRackExists(ctx context.Context, rack string) error {
@@ -274,35 +304,6 @@ func Cmp(iv2Asset, ufsAsset *ufspb.Asset) bool {
 	return cmp.Equal(iv2Asset, ufsAsset, opts1, opts2)
 }
 
-// LabToZone converts deprecated Lab type to Zone
-func LabToZone(lab string) ufspb.Zone {
-	switch chromeoslab.FindString(lab) {
-	case "chromeos1":
-		return ufspb.Zone_ZONE_CHROMEOS1
-	case "chromeos2":
-		return ufspb.Zone_ZONE_CHROMEOS2
-	case "chromeos3":
-		return ufspb.Zone_ZONE_CHROMEOS3
-	case "chromeos4":
-		return ufspb.Zone_ZONE_CHROMEOS4
-	case "chromeos5":
-		return ufspb.Zone_ZONE_CHROMEOS5
-	case "chromeos6":
-		return ufspb.Zone_ZONE_CHROMEOS6
-	case "chromeos7":
-		return ufspb.Zone_ZONE_CHROMEOS7
-	case "chromeos15":
-		return ufspb.Zone_ZONE_CHROMEOS15
-	default:
-		for _, r := range googlers {
-			if r.MatchString(lab) {
-				return ufspb.Zone_ZONE_CROS_GOOGLER_DESK
-			}
-		}
-		return ufspb.Zone_ZONE_UNSPECIFIED
-	}
-}
-
 // CreateAssetsFromChopsAsset returns Asset proto constructed from ChopsAsset and AssetInfo proto
 func CreateAssetsFromChopsAsset(asset *iv2pr.ChopsAsset, assetinfo *iv2pr2.AssetInfo, hostname string) (*ufspb.Asset, error) {
 	a := &ufspb.Asset{
@@ -330,7 +331,7 @@ func CreateAssetsFromChopsAsset(asset *iv2pr.ChopsAsset, assetinfo *iv2pr2.Asset
 		}
 	}
 
-	a.Location.Zone = LabToZone(asset.GetLocation().GetLab())
+	a.Location.Zone = util.LabToZone(asset.GetLocation().GetLab())
 	if a.Location.Zone == ufspb.Zone_ZONE_CROS_GOOGLER_DESK && hostname == "" {
 		a.Location.BarcodeName = asset.GetLocation().GetLab()
 	}
