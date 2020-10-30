@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b256db05_e38537d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-10-30T17:19:45Z",
+      "side": 1,
+      "message": "Thanks for starting this. We need to clean up all the error messages in UFS.\ngRPC truncates error messages if its too long. We have to send only important info in the error message.",
+      "revId": "23e6e42519ab591db02d65a8dda0f5a0cc64cd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
