@@ -84,7 +84,8 @@ func (c *createSuiteRun) validateArgs() error {
 }
 
 func (c *createSuiteRun) innerRunBB(ctx context.Context, a subcommands.Application, suiteName string) error {
-	client, err := bb.NewClient(ctx, c.envFlags.Env(), c.authFlags)
+	e := c.envFlags.Env()
+	client, err := bb.NewClient(ctx, e.BuildBucketCTPBuilder, e, c.authFlags)
 	if err != nil {
 		return err
 	}

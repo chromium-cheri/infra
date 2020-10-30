@@ -81,7 +81,8 @@ func (c *waitTaskRun) innerRunBuildbucket(a subcommands.Application, env subcomm
 	ctx, cancel := cmdlib.MaybeWithTimeout(ctx, c.timeoutMins)
 	defer cancel(context.Canceled)
 
-	bClient, err := bb.NewClient(ctx, c.envFlags.Env(), c.authFlags)
+	e := c.envFlags.Env()
+	bClient, err := bb.NewClient(ctx, e.BuildBucketCTPBuilder, e, c.authFlags)
 	if err != nil {
 		return nil, err
 	}
