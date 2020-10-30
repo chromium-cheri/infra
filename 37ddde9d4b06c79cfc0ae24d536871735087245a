@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02751121_7fc1cc65",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2020-10-30T20:43:38Z",
+      "side": 1,
+      "message": "is this typo by any chance?",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 5
+      },
+      "revId": "37ddde9d4b06c79cfc0ae24d536871735087245a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
