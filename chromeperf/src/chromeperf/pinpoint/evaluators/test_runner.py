@@ -272,9 +272,19 @@ def task_id(change, attempt):
 class TaskOptions:
     build_options: isolate_finder.TaskOptions
     swarming_server: str
-    dimensions: list
+    dimensions: typing.Dict[str, str]
     extra_args: list
     attempts: int
+
+    def to_proto(self):
+      # Excludes nested task options.
+      return test_runner_payload_pb2.TestRunnerTaskOptions(
+          swarming_server=self.swarming_server,
+          dimensions=[test_runner_payload.TestRunnerPayload.Dimension(key=k,
+                                                                      value=v)
+                      for (k, v) in sorted(self.dimensions.items())],
+          extra_args=self.extra_args,
+          attempts=self.attempts)
 
 
 def create_graph(options: TaskOptions) -> evaluator.TaskGraph:

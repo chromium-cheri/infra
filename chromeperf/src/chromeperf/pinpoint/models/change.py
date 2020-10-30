@@ -244,6 +244,11 @@ class Change:
                             for c in proto.commits],
                    patch=GerritPatch.FromProto(proto.patch))
 
+    def to_proto(self) -> change_pb2.Change:
+        return change_pb2.Change(
+                commits=[commit.to_proto() for commit in self.commits],
+                patch=self.patch.to_proto() if self.patch is not None else None)
+
     def __str__(self):
         """Returns an informal short string representation of this Change."""
         string = ' '.join(str(commit) for commit in self.commits)
