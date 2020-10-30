@@ -205,9 +205,11 @@ def MakeTestIssue(
   return issue
 
 
-def MakeTestComponentDef(project_id, comp_id, path=''):
+def MakeTestComponentDef(project_id, comp_id, path='', cc_ids=None):
+  if cc_ids is None:
+    cc_ids = []
   return tracker_bizobj.MakeComponentDef(
-      comp_id, project_id, path, '', False, [], [], None, None)
+      comp_id, project_id, path, '', False, [], cc_ids, None, None)
 
 
 def MakeTestConfig(project_id, labels, statuses):
@@ -281,8 +283,8 @@ class UserGroupService(object):
 
   def TestAddGroupSettings(
       self, group_id, email, who_can_view=None, anyone_can_join=False,
-      who_can_add=None, external_group_type=None,
-      last_sync_time=0, friend_projects=None):
+      who_can_add=None, external_group_type=None, last_sync_time=0,
+      friend_projects=None, notify_members=True, notify_group=False):
     """Set up a fake group for testing.
 
     Args:
@@ -295,8 +297,8 @@ class UserGroupService(object):
     """
     friend_projects = friend_projects or []
     group_settings = usergroup_pb2.MakeSettings(
-        who_can_view or 'members',
-        external_group_type, last_sync_time, friend_projects)
+        who_can_view or 'members', external_group_type, last_sync_time,
+        friend_projects, notify_members, notify_group)
     self.group_settings[group_id] = group_settings
     self.group_addrs[group_id] = email
     # TODO(jrobbins): store the other settings.
