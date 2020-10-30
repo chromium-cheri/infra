@@ -13,7 +13,7 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_local_state"
 )
 
-func TestUpdateDutStateFromHostInfo(t *testing.T) {
+func TestNewDutStateFromHostInfo(t *testing.T) {
 	Convey("When a DUT state is updated only provisionable labels and attributes are changed.", t, func() {
 		i := &skylab_local_state.AutotestHostInfo{
 			Attributes: map[string]string{
@@ -30,14 +30,9 @@ func TestUpdateDutStateFromHostInfo(t *testing.T) {
 			SerializerVersion: 1,
 		}
 
-		state := &lab_platform.DutState{
-			State: "dummy_state",
-		}
-
-		updateDutStateFromHostInfo(state, i)
+		state := newDutStateFromHostInfo(i)
 
 		want := &lab_platform.DutState{
-			State: "dummy_state",
 			ProvisionableAttributes: map[string]string{
 				"job_repo_url":   "dummy-url",
 				"outlet_changed": "true",

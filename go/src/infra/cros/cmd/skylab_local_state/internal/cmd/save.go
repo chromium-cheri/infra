@@ -95,11 +95,7 @@ func (c *saveRun) innerRun(a subcommands.Application, args []string, env subcomm
 		return err
 	}
 
-	s := &lab_platform.DutState{
-		State: request.DutState,
-	}
-
-	updateDutStateFromHostInfo(s, i)
+	s := newDutStateFromHostInfo(i)
 
 	// Write DUT state into two files: one by DUT name, one by DUT ID.
 	// TODO(crbug.com/994404): Stop saving the DUT ID-based state file.
@@ -175,14 +171,10 @@ var provisionableAttributes = map[string]bool{
 	"outlet_changed": true,
 }
 
-// updateDutStateFromHostInfo populates provisionable labels and provisionable
-// attributes inside the DUT state with whitelisted labels and attributes from
-// the host info.
-func updateDutStateFromHostInfo(s *lab_platform.DutState, i *skylab_local_state.AutotestHostInfo) {
-	// Should never happen.
-	if s == nil {
-		return
-	}
+// newDutStateFromHostInfo creates new structure with populates provisionable labels and provisionable
+// attributes inside with whitelisted labels and attributes from the host info.
+func newDutStateFromHostInfo(i *skylab_local_state.AutotestHostInfo) *lab_platform.DutState {
+	s := &lab_platform.DutState{}
 
 	s.ProvisionableLabels = map[string]string{}
 
@@ -203,6 +195,7 @@ func updateDutStateFromHostInfo(s *lab_platform.DutState, i *skylab_local_state.
 			s.ProvisionableAttributes[attribute] = value
 		}
 	}
+	return s
 }
 
 // writeDutState writes a JSON-encoded DutState proto to the cache file inside
