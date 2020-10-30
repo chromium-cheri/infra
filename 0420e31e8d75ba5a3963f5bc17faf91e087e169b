@@ -74,6 +74,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ad525b9b_34e5821f",
+        "filename": "go/src/infra/cros/cmd/common-tls/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-30T00:08:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bb107111_294cf908",
+      "revId": "0420e31e8d75ba5a3963f5bc17faf91e087e169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bc28c205_7e887059",
         "filename": "go/src/infra/cros/cmd/common-tls/main.go",
         "patchSetId": 3

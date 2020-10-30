@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6181f320_71e899a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-30T00:08:57Z",
+      "side": 1,
+      "message": "Sorry, I was OOO yesterday.  I do my best to maintain the recommended max 24 hr code review latency.",
+      "parentUuid": "ba5f54e1_849421b9",
+      "revId": "452cb78e94ede24c8a2b25a321d231f9206ea62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb8b4721_508906a5",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "That would require some bigger changes, since server.Serve(l) is the line that blocks, so this func would need to call server.Serve(l) in a goroutine and return while it\u0027s running\n\nSo long as it\u0027s just stylistic, could I leave this as is for this CL, then let you clean it up however you\u0027d like later on? I just see this as a way for me to unblock test_runner running TLS; I don\u0027t want to try to own any of the code here",
       "parentUuid": "eb8b4721_508906a5",
+      "revId": "452cb78e94ede24c8a2b25a321d231f9206ea62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "900619c0_f5faf009",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-30T00:08:57Z",
+      "side": 1,
+      "message": "I don\u0027t see why it would require a big change.  It\u0027s basically what you\u0027re doing here, just moved up into main.  You need a goroutine either way.\n\nI understand you don\u0027t want to be the OWNER here, but that\u0027s why I\u0027m asking to preserve the existing code structure here. The role of the OWNER isn\u0027t to clean up after other people\u0027s one-off changes to unblock themselves.",
+      "parentUuid": "944a0564_1443443d",
       "revId": "452cb78e94ede24c8a2b25a321d231f9206ea62d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
