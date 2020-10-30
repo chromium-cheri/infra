@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4b41de9_f2fd0936",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-30T16:17:52Z",
+      "side": 1,
+      "message": "are those parentheses doing anything? I think they can be dropped, here and elsewhere\nhttps://play.golang.org/p/zXqEwJ1dk2Z",
+      "range": {
+        "startLine": 128,
+        "startChar": 12,
+        "endLine": 128,
+        "endChar": 25
+      },
+      "revId": "db922326d47e18c174e46a3538a217f055a44f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "512a92d0_9754cb1b",
         "filename": "go/src/infra/cmd/skylab/internal/site/site.go",
         "patchSetId": 2
@@ -59,6 +82,52 @@
         "startChar": 1,
         "endLine": 35,
         "endChar": 22
+      },
+      "revId": "db922326d47e18c174e46a3538a217f055a44f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f6d5bc8_47c72928",
+        "filename": "go/src/infra/cmd/skylab/internal/site/site.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-30T16:17:52Z",
+      "side": 1,
+      "message": "formatting is off. Do\n\ncd path/to/skylab/internal (or whatever dir)\ngo fmt ./...\n\nto fix it all at once",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "db922326d47e18c174e46a3538a217f055a44f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f54ac39_6dcf7502",
+        "filename": "go/src/infra/cmd/skylab/internal/site/site.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-30T16:17:52Z",
+      "side": 1,
+      "message": "go fmt",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 45
       },
       "revId": "db922326d47e18c174e46a3538a217f055a44f09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
