@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b149553b_14588d1e",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-30T17:14:40Z",
+      "side": 1,
+      "message": "Will remove comment",
+      "parentUuid": "43f581d8_2fc2b481",
+      "revId": "e04a8d1ad3167fc3b82baa03c12192914b774b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97936be0_48b92c71",
         "filename": "go/src/infra/libs/lro/manager.go",
         "patchSetId": 7
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43838949_38b65dc1",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-30T17:14:40Z",
+      "side": 1,
+      "message": "I thought golang doesn\u0027t require locks around channels when used like this?\n\nI\u0027ll do an mutex lock and make copy before returning v.op.",
+      "parentUuid": "97936be0_48b92c71",
+      "revId": "e04a8d1ad3167fc3b82baa03c12192914b774b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc6c50d0_ff83da3e",
         "filename": "go/src/infra/libs/lro/manager.go",
         "patchSetId": 7
@@ -48,6 +84,24 @@
       "writtenOn": "2020-10-30T00:50:28Z",
       "side": 1,
       "message": "You should return v.op in both cases\n\n\t// Waits for the specified long-running operation until it is done or reaches\n\t// at most a specified timeout, returning the latest state.  If the operation\n\t// is already done, the latest state is immediately returned.  If the timeout\n\t// specified is greater than the default HTTP/RPC timeout, the HTTP/RPC\n\t// timeout is used.  If the server does not support this method, it returns\n\t// `google.rpc.Code.UNIMPLEMENTED`.\n\t// Note that this method is on a best-effort basis.  It may return the latest\n\t// state before the specified timeout (including immediately), meaning even an\n\t// immediate response is no guarantee that the operation is done.\n\tWaitOperation(context.Context, *WaitOperationRequest) (*Operation, error)\n\nIt\u0027s fine even if the operation isn\u0027t done it.",
+      "revId": "e04a8d1ad3167fc3b82baa03c12192914b774b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb510a42_623c93a4",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-10-30T17:14:40Z",
+      "side": 1,
+      "message": "Will do!",
+      "parentUuid": "cc6c50d0_ff83da3e",
       "revId": "e04a8d1ad3167fc3b82baa03c12192914b774b12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
