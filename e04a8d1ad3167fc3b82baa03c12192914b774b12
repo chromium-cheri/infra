@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e2823d8_9344cceb",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-10-30T20:45:44Z",
+      "side": 1,
+      "message": "You haven\u0027t accessed the channel before releasing the lock.\n\nfor example\n\n1. release lock on line 208\n2. something else modifies v.done, e.g. `v.done \u003d make(chan)`\n3. on line 218 we access v.done which will race with step 2.  Do we get the old channel or the new channel or corrupted memory?\n\nI know there\u0027s nothing currently doing step 2, but that puts a burden on future devs to know that some code is accessing v.done without a lock in case we need to modify it in the future.",
+      "parentUuid": "43838949_38b65dc1",
+      "revId": "e04a8d1ad3167fc3b82baa03c12192914b774b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc6c50d0_ff83da3e",
         "filename": "go/src/infra/libs/lro/manager.go",
         "patchSetId": 7
