@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a8b1476_5dc09a91",
+        "filename": "appengine/monorail/features/test/notify_reasons_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-10-30T17:08:28Z",
+      "side": 1,
+      "message": "Is the difference between this assert and the one below it that this is verifying the directly CC\u0027d address and the one below is verifying the CC\u0027d because of component?",
+      "range": {
+        "startLine": 278,
+        "startChar": 4,
+        "endLine": 279,
+        "endChar": 21
+      },
+      "revId": "75b6055d61e3af05d1f6d10600b55ec6439bdb05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76befe0c_669b66e6",
+        "filename": "appengine/monorail/features/test/notify_reasons_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-10-30T17:08:28Z",
+      "side": 1,
+      "message": "Does the index of actual correspond to derived_cc_ids\u0027s order? If so, I wonder if it would make it more readable to add a comment or use a similarly named variable?",
+      "range": {
+        "startLine": 293,
+        "startChar": 53,
+        "endLine": 293,
+        "endChar": 56
+      },
+      "revId": "75b6055d61e3af05d1f6d10600b55ec6439bdb05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
