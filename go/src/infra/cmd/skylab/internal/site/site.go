@@ -32,7 +32,7 @@ type Environment struct {
 	BuildbucketHost    string
 	BuildbucketProject string
 	BuildbucketBucket  string
-	BuildbucketBuilder string
+	BuildbucketCTPBuilder string
 
 	// UFS-specific values
 	UFSService string
@@ -79,7 +79,7 @@ var Prod = Environment{
 	BuildbucketHost:    "cr-buildbucket.appspot.com",
 	BuildbucketProject: "chromeos",
 	BuildbucketBucket:  "testplatform",
-	BuildbucketBuilder: "cros_test_platform",
+	BuildbucketCTPBuilder: "cros_test_platform",
 
 	UFSService: "ufs.api.cr.dev",
 }
@@ -98,7 +98,7 @@ var Dev = Environment{
 	BuildbucketHost:    "cr-buildbucket.appspot.com",
 	BuildbucketProject: "chromeos",
 	BuildbucketBucket:  "testplatform",
-	BuildbucketBuilder: "cros_test_platform-dev",
+	BuildbucketCTPBuilder: "cros_test_platform-dev",
 
 	UFSService: "staging.ufs.api.cr.dev",
 }
