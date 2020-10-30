@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b694106d_9ba4f985",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-10-30T16:03:27Z",
+      "side": 1,
+      "message": "The builder bucket and builder name are closely tied together (e.g., the intent of this CL - addition of a lease builder - should likely not be in the test_runner bucket, but instead in the test_platform bucket).\n\nIt\u0027d make for a better interface to simply except the buildbucket_pb.BuilderID as an argument to this function.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 20
+      },
+      "revId": "db922326d47e18c174e46a3538a217f055a44f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "512a92d0_9754cb1b",
+        "filename": "go/src/infra/cmd/skylab/internal/site/site.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-10-30T16:03:27Z",
+      "side": 1,
+      "message": "Similar to my comment in bb.go, it\u0027s probably better to store the buildbucket_pb.BuilderID in env directly.\n\nYou can have different ones for BuildbucketCTPBuilderID vs BuildbucketDUTLeaserBuilderID etc.",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "db922326d47e18c174e46a3538a217f055a44f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
