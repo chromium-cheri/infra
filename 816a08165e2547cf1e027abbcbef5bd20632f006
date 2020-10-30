@@ -16,6 +16,24 @@
       "message": "Could you comment on what this is doing? It\u0027s not very obvious to me.",
       "revId": "816a08165e2547cf1e027abbcbef5bd20632f006",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a1dc02_3e69a2d4",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-10-30T00:46:30Z",
+      "side": 1,
+      "message": "Added comment around that.\n\nThis part is taken from existing checkout flow.\n\nSample 3pp.pb: https://source.chromium.org/chromium/infra/infra/+/master:3pp/dep/3pp.pb\n\nFor more details: https://source.chromium.org/chromium/infra/infra/+/master:recipes/recipe_modules/support_3pp/spec.proto;drc\u003d8695c6922ddbd88b644810c44ea194ee115263e8;l\u003d60",
+      "parentUuid": "373e9b5e_f59c1ce0",
+      "revId": "816a08165e2547cf1e027abbcbef5bd20632f006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
