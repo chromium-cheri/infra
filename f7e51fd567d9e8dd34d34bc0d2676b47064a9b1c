@@ -16,6 +16,24 @@
       "message": "LGTM, thanks for fixing this! \n\nWas this a regression or something reported by a user?",
       "revId": "f7e51fd567d9e8dd34d34bc0d2676b47064a9b1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11caf20f_f6eba0fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-30T19:22:36Z",
+      "side": 1,
+      "message": "Reported by user",
+      "parentUuid": "b83c7eab_7c1b13b0",
+      "revId": "f7e51fd567d9e8dd34d34bc0d2676b47064a9b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
