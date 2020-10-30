@@ -29,13 +29,19 @@ type Environment struct {
 	ServiceAccount     string
 
 	// Buildbucket-specific values.
-	BuildbucketHost    string
-	BuildbucketProject string
-	BuildbucketBucket  string
-	BuildbucketBuilder string
+	CTPBuilderInfo BuildbucketBuilderInfo
 
 	// UFS-specific values
 	UFSService string
+}
+
+// BuildbucketBuilderInfo contains information for initializing a
+// Buildbucket client that talks to a specific builder.
+type BuildbucketBuilderInfo struct {
+	Host    string
+	Project string
+	Bucket  string
+	Builder string
 }
 
 // Wrapped returns the environment wrapped in a helper type to satisfy
@@ -76,10 +82,12 @@ var Prod = Environment{
 	QueenDroneHostname: "drone-queen-ENVIRONMENT_PROD",
 	ServiceAccount:     "skylab-admin-task@chromeos-service-accounts.iam.gserviceaccount.com",
 
-	BuildbucketHost:    "cr-buildbucket.appspot.com",
-	BuildbucketProject: "chromeos",
-	BuildbucketBucket:  "testplatform",
-	BuildbucketBuilder: "cros_test_platform",
+	CTPBuilderInfo: BuildbucketBuilderInfo{
+		Host:    "cr-buildbucket.appspot.com",
+		Project: "chromeos",
+		Bucket:  "testplatform",
+		Builder: "cros_test_platform",
+	},
 
 	UFSService: "ufs.api.cr.dev",
 }
@@ -95,10 +103,12 @@ var Dev = Environment{
 	QueenDroneHostname: "drone-queen-ENVIRONMENT_STAGING",
 	ServiceAccount:     "skylab-admin-task@chromeos-service-accounts-dev.iam.gserviceaccount.com",
 
-	BuildbucketHost:    "cr-buildbucket.appspot.com",
-	BuildbucketProject: "chromeos",
-	BuildbucketBucket:  "testplatform",
-	BuildbucketBuilder: "cros_test_platform-dev",
+	CTPBuilderInfo: BuildbucketBuilderInfo{
+		Host:    "cr-buildbucket.appspot.com",
+		Project: "chromeos",
+		Bucket:  "testplatform",
+		Builder: "cros_test_platform-dev",
+	},
 
 	UFSService: "staging.ufs.api.cr.dev",
 }
