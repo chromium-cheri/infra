@@ -87,6 +87,24 @@
       "parentUuid": "944a0564_1443443d",
       "revId": "452cb78e94ede24c8a2b25a321d231f9206ea62d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4238acde_f24158dd",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-10-30T16:53:58Z",
+      "side": 1,
+      "message": "OK, done, and I\u0027ve maintained the grpc.Server signatures",
+      "parentUuid": "900619c0_f5faf009",
+      "revId": "452cb78e94ede24c8a2b25a321d231f9206ea62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
