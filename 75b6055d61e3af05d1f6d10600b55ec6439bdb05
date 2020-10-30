@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3186215_4b69de16",
+        "filename": "appengine/monorail/features/test/notify_reasons_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-30T19:37:02Z",
+      "side": 1,
+      "message": "yes added comments to clarify",
+      "parentUuid": "6a8b1476_5dc09a91",
+      "range": {
+        "startLine": 278,
+        "startChar": 4,
+        "endLine": 279,
+        "endChar": 21
+      },
+      "revId": "75b6055d61e3af05d1f6d10600b55ec6439bdb05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76befe0c_669b66e6",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-30T17:08:28Z",
       "side": 1,
       "message": "Does the index of actual correspond to derived_cc_ids\u0027s order? If so, I wonder if it would make it more readable to add a comment or use a similarly named variable?",
+      "range": {
+        "startLine": 293,
+        "startChar": 53,
+        "endLine": 293,
+        "endChar": 56
+      },
+      "revId": "75b6055d61e3af05d1f6d10600b55ec6439bdb05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f54bb8f_ebffd7ca",
+        "filename": "appengine/monorail/features/test/notify_reasons_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-10-30T19:37:02Z",
+      "side": 1,
+      "message": "the index comes from the fact that the component (list, reason) tuple is added as the 7th item of the group_reasons_list that ComputeGroupReasonList returns\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/features/notify_reasons.py;l\u003d405?q\u003dnotify_reasons\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\ninstead of using an index, i pulled it out as a tuple instead, similar to how CheckGroupReasonList() does it",
+      "parentUuid": "76befe0c_669b66e6",
       "range": {
         "startLine": 293,
         "startChar": 53,
