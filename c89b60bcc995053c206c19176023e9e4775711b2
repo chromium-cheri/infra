@@ -39,6 +39,30 @@
       },
       "revId": "c89b60bcc995053c206c19176023e9e4775711b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c73ffd_d90083c5",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-11-01T22:27:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "167836d1_4f076e46",
+      "range": {
+        "startLine": 148,
+        "startChar": 44,
+        "endLine": 148,
+        "endChar": 77
+      },
+      "revId": "c89b60bcc995053c206c19176023e9e4775711b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
