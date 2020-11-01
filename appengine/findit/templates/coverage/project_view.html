@@ -114,7 +114,13 @@
                 <a href="https://ci.chromium.org/b/{{datum.build_id}}">Build</a>
               </td>
               {% if show_invisible_report %}
-                <td>{{datum.visible}}</td>
+                <td>
+                  {% if datum.visible %}
+                    <input type="checkbox"  id="inline" checked={{datum.visible}}> {{datum.visible}}
+                  {% else %}
+                    <input type="checkbox"  id="inline"> {{datum.visible}}
+                  {% endif %}
+                </td>
               {% endif %}
             </tr>
           {% endif %}
