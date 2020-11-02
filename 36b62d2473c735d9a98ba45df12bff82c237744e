@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42abf1e7_71b6ede5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-11-02T22:59:18Z",
+      "side": 1,
+      "message": "thank you for sending this patch in, I know it\u0027s been a frustrating issue for group members\n\nare you able to run \n`make test` to run tests?",
+      "revId": "36b62d2473c735d9a98ba45df12bff82c237744e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b6be3e0_daa2477a",
+        "filename": "appengine/monorail/features/notify_reasons.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-11-02T22:59:18Z",
+      "side": 1,
+      "message": "This is an issue for rules-derived ccs and component-derived ccs.\nWould you mind adding a TODO above this line\n`TODO(crbug.com/monorail/2857): separate reasons for notification to group members resulting from component and rules derived ccs. `",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 16
+      },
+      "revId": "36b62d2473c735d9a98ba45df12bff82c237744e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
