@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cccc991_1d14f35a",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-11-02T04:04:24Z",
+      "side": 1,
+      "message": "Looks like this is this the only place pool_caches is used? Simpler to inline it as\n  e[\u0027name\u0027] !\u003d \u0027task_template_vpython_cache\u0027\ninstead?",
+      "range": {
+        "startLine": 160,
+        "startChar": 60,
+        "endLine": 160,
+        "endChar": 78
+      },
+      "revId": "31f50adfefc336c20c163d07017139f51d090061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
