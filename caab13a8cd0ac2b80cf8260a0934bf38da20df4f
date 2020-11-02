@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7ac5d0c_29bc12b9",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/deploy_status.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-02T19:24:33Z",
+      "side": 1,
+      "message": "This will be UUID/System generated? If so, put in a comment.",
+      "revId": "caab13a8cd0ac2b80cf8260a0934bf38da20df4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3479801_df3c2b6a",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/deploy_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-02T19:24:33Z",
+      "side": 1,
+      "message": "`gae:\"machine\"` \u003d\u003e host",
+      "revId": "caab13a8cd0ac2b80cf8260a0934bf38da20df4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdbaf3c8_df26e7fc",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/deploy_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-02T19:24:33Z",
+      "side": 1,
+      "message": "name it as DeployStatus?",
+      "revId": "caab13a8cd0ac2b80cf8260a0934bf38da20df4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64267c1f_baa5bb46",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/deploy_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-02T19:24:33Z",
+      "side": 1,
+      "message": "You may want to index this as well deploy_response_status status \u003d 5;? for filtering if needed.",
+      "revId": "caab13a8cd0ac2b80cf8260a0934bf38da20df4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
