@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01fcb449_1f2cc57e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-11-02T23:29:41Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "0e7203775226682856e9c2c9699f09fd8d579cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e468ff79_30bc5297",
+        "filename": "chromeperf/src/chromeperf/pinpoint/service/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-11-02T23:29:41Z",
+      "side": 1,
+      "message": "From a URL crafting perspective, I would suggest using `job` instead of `jobs` if it\u0027s for a specific job.",
+      "range": {
+        "startLine": 100,
+        "startChar": 23,
+        "endLine": 100,
+        "endChar": 27
+      },
+      "revId": "0e7203775226682856e9c2c9699f09fd8d579cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4135dc1_de5e0a80",
+        "filename": "chromeperf/src/chromeperf/pinpoint/service/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-11-02T23:29:41Z",
+      "side": 1,
+      "message": "Let\u0027s move this to a different route, like `/debug/jobs` to create a new one.",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 122,
+        "endChar": 36
+      },
+      "revId": "0e7203775226682856e9c2c9699f09fd8d579cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6edc5bd9_3521da9b",
