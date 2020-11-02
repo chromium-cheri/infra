@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "231f8933_15e92591",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365047
+      },
+      "writtenOn": "2020-11-02T23:11:35Z",
+      "side": 1,
+      "message": "Frankly, I was hoping to avoid that with a couple rounds of `git cl try`!\n\n(Sorry: Looks like I sent this your way a little early.)",
+      "revId": "36b62d2473c735d9a98ba45df12bff82c237744e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b6be3e0_daa2477a",
