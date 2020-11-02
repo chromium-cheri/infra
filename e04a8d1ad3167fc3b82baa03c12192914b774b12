@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d6cc20d_bfeab915",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-02T20:01:49Z",
+      "side": 1,
+      "message": "ch :\u003d v.done\nm.mu.Unlock()\nselect {\ncase \u003c-ch:\n}",
+      "parentUuid": "7491d6f6_eb758614",
+      "revId": "e04a8d1ad3167fc3b82baa03c12192914b774b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc6c50d0_ff83da3e",
         "filename": "go/src/infra/libs/lro/manager.go",
         "patchSetId": 7
