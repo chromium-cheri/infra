@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b0d20e0_8ad64c11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2020-11-03T04:16:53Z",
+      "side": 1,
+      "message": "Cloud Debugger doesn\u0027t support the expression rr.response.whichOneof() in logpoint to detect types. Have to add the a log in code.",
+      "revId": "771b68bc6db2a7711a88be7504499e3c0ce91bca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
