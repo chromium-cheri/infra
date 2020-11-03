@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be48e89_1e94b2de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-11-03T22:28:29Z",
+      "side": 1,
+      "message": "The commit message for this CL is currently \"Tested on monorail-dev as well as chromiumdash-staging\n\" - Could we change this to something a bit more indicative? \n\nLGTM, given that it sounds like the parent CL was already relanded with a fix. Let me know if this needs a more detailed re-review, and if so, if there are any parts you\u0027d like for me to focus my attention on. ",
+      "revId": "4420b20fc25a52a86fde664326ccb13fd06f6d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
