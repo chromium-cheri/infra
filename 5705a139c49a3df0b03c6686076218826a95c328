@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91fd6c2a_20977a66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-03T00:54:20Z",
+      "side": 1,
+      "message": "Yep, I broke this in https://chromium-review.googlesource.com/c/infra/infra/+/2397020 :-(\n\nThanks for fixing it!\n",
+      "revId": "5705a139c49a3df0b03c6686076218826a95c328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
