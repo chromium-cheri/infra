@@ -34,6 +34,24 @@
       "parentUuid": "ba28ef8f_efb7b3e3",
       "revId": "eb7a750546d1bde16a5a70452d95e76094458bb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ced0509_9281c380",
+        "filename": "infra/tools/dockerbuild/runtime.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-03T04:46:29Z",
+      "side": 1,
+      "message": "Fair enough. How about addressing the first case by asserting that \u0027name\u0027 doesn\u0027t contain os.sep, and otherwise this seems fine?",
+      "parentUuid": "ed4b49e8_93f45e99",
+      "revId": "eb7a750546d1bde16a5a70452d95e76094458bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
