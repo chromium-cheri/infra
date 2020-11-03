@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93127142_e35c8f5e",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-11-03T02:50:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "424fb7b8_9b9469a7",
+      "range": {
+        "startLine": 106,
+        "startChar": 44,
+        "endLine": 106,
+        "endChar": 55
+      },
+      "revId": "41a6d16fdff0706287b785e38d832179cea8dbba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faa16743_579a285d",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-11-02T19:49:43Z",
       "side": 1,
       "message": "the operation\u003d is redundant since the name includes operations/",
+      "range": {
+        "startLine": 111,
+        "startChar": 61,
+        "endLine": 111,
+        "endChar": 70
+      },
+      "revId": "41a6d16fdff0706287b785e38d832179cea8dbba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "403a5b0b_b4e9bfe3",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-11-03T02:50:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faa16743_579a285d",
       "range": {
         "startLine": 111,
         "startChar": 61,
