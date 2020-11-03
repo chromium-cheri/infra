@@ -516,7 +516,7 @@ class Support3ppApi(recipe_api.RecipeApi):
     self._resolved_packages[key] = ret
     return ret
 
-  def _build_resolved_spec(self, spec, version, force_build):
+  def _build_resolved_spec(self, spec, version, force_build, force_upload):
     """Builds the resolved spec. All dependencies for this spec must already be
     built.
 
@@ -527,9 +527,10 @@ class Support3ppApi(recipe_api.RecipeApi):
 
     Returns CIPDSpec for the built package.
     """
-    return create.build_resolved_spec(
-      self.m, self._resolve_for, self._built_packages, force_build,
-      spec, version, self._infra_3pp_hash.hexdigest())
+    return create.build_resolved_spec(self.m, self._resolve_for,
+                                      self._built_packages, force_build, spec,
+                                      version, self._infra_3pp_hash.hexdigest(),
+                                      force_upload)
 
   def load_packages_from_path(self, path):
     """Loads all package definitions from the given path.
@@ -557,8 +558,7 @@ class Support3ppApi(recipe_api.RecipeApi):
     load a package which was registered under one of the earlier calls.
     """
     known_package_specs = self.m.file.glob_paths(
-      'find package specs', path,
-      self.m.path.join('*', '3pp.pb'))
+        'find package specs', path, self.m.path.join('**', '3pp.pb'))
 
     discovered = set()
 
@@ -620,7 +620,11 @@ class Support3ppApi(recipe_api.RecipeApi):
                                     base_path=base_path,
                                     test_data='deadbeef')
 
-  def ensure_uploaded(self, packages=(), platform='', force_build=False):
+  def ensure_uploaded(self,
+                      packages=(),
+                      platform='',
+                      force_build=False,
+                      force_upload=True):
     """Executes entire {fetch,build,package,verify,upload} pipeline for all the
     packages listed, targeting the given platform.
 
@@ -660,5 +664,6 @@ class Support3ppApi(recipe_api.RecipeApi):
     ret = []
     with self.m.step.defer_results():
       for spec, version in sorted(expanded_build_plan):
-        ret.append(self._build_resolved_spec(spec, version, force_build))
+        ret.append(
+            self._build_resolved_spec(spec, version, force_build, force_upload))
     return ret, unsupported

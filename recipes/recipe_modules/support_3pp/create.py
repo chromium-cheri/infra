@@ -19,7 +19,7 @@ from PB.recipe_modules.infra.support_3pp.spec import Spec
 
 
 def build_resolved_spec(api, spec_lookup, cache, force_build, spec, version,
-                        ecosystem_hash):
+                        ecosystem_hash, force_upload):
   """Builds a resolved spec at a specific version, then uploads it.
 
   Args:
@@ -81,18 +81,17 @@ def build_resolved_spec(api, spec_lookup, cache, force_build, spec, version,
       # See if the specific version is uploaded
       if force_build or not cipd_spec.check():
         # Otherwise, build it
-        _build_impl(
-          api, cipd_spec, is_latest, spec_lookup, force_build,
-          (lambda spec, version: build_resolved_spec(
-            api, spec_lookup, cache, force_build, spec, version,
-            ecosystem_hash)),
-          spec, version, git_hash, ecosystem_hash)
+        _build_impl(api, cipd_spec, is_latest, spec_lookup, force_build,
+                    (lambda spec, version: build_resolved_spec(
+                        api, spec_lookup, cache, force_build, spec, version,
+                        ecosystem_hash, force_upload)), spec, version, git_hash,
+                    ecosystem_hash, force_upload)
 
       return set_cache(cipd_spec)
 
 
 def _build_impl(api, cipd_spec, is_latest, spec_lookup, force_build, recurse_fn,
-                spec, version, git_hash, ecosystem_hash):
+                spec, version, git_hash, ecosystem_hash, force_upload):
   workdir = Workdir(api, spec, version)
   with api.context(env={'_3PP_VERSION': version}):
     api.file.ensure_directory('mkdir -p [workdir]', workdir.base)
@@ -118,7 +117,7 @@ def _build_impl(api, cipd_spec, is_latest, spec_lookup, force_build, recurse_fn,
       with api.step.nest('run test'):
         verify.run_test(api, workdir, spec, cipd_spec)
 
-    if not force_build:
+    if not force_build or force_upload:
       with api.step.nest('do upload'):
         extra_tags = {'3pp_ecosystem_hash': ecosystem_hash}
         if spec.create_pb.package.alter_version_re:
