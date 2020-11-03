@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "685226a2_1e6b5d38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-11-03T06:47:09Z",
+      "side": 1,
+      "message": "PTAL.\n\nSome sample invocations:\n- when test pass: https://ci.chromium.org/ui/inv/u-chanli-2020-10-23-23-56-00-bf8b8a1163c87182/test-results\n- when test fail: https://ci.chromium.org/ui/inv/u-chanli-2020-10-23-23-56-00-92ceaa02b4738400/test-results\n- when test result is invalid (I\u0027m recording the result as aborted for now): https://ci.chromium.org/ui/inv/u-chanli-2020-10-23-23-57-00-c2cf5e8eef68f3ed/test-results\n",
+      "revId": "b009f1ca083c84bc80e49e9fe3b32537c291dae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
