@@ -16,6 +16,115 @@
       "message": "PTAL.\n\nSome sample invocations:\n- when test pass: https://ci.chromium.org/ui/inv/u-chanli-2020-10-23-23-56-00-bf8b8a1163c87182/test-results\n- when test fail: https://ci.chromium.org/ui/inv/u-chanli-2020-10-23-23-56-00-92ceaa02b4738400/test-results\n- when test result is invalid (I\u0027m recording the result as aborted for now): https://ci.chromium.org/ui/inv/u-chanli-2020-10-23-23-57-00-c2cf5e8eef68f3ed/test-results\n",
       "revId": "b009f1ca083c84bc80e49e9fe3b32537c291dae9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7736301d_0f0485fb",
+        "filename": "go/src/infra/tools/result_adapter/cmd_single.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-03T07:01:54Z",
+      "side": 1,
+      "message": "is this format specific to integration tests?\n\nsame below",
+      "range": {
+        "startLine": 22,
+        "startChar": 53,
+        "endLine": 22,
+        "endChar": 64
+      },
+      "revId": "b009f1ca083c84bc80e49e9fe3b32537c291dae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c8924b7_d2c371be",
+        "filename": "go/src/infra/tools/result_adapter/cmd_single.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-03T07:01:54Z",
+      "side": 1,
+      "message": "there is a single result. why batch?",
+      "range": {
+        "startLine": 22,
+        "startChar": 14,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "b009f1ca083c84bc80e49e9fe3b32537c291dae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7615b352_8c1b4c9e",
+        "filename": "go/src/infra/tools/result_adapter/cmd_single.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-03T07:01:54Z",
+      "side": 1,
+      "message": "now this code is copied the third time. sigh",
+      "revId": "b009f1ca083c84bc80e49e9fe3b32537c291dae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6986ba3a_c79ccc5c",
+        "filename": "go/src/infra/tools/result_adapter/single.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-03T07:01:54Z",
+      "side": 1,
+      "message": "wouldn\u0027t it be simpler if it wasn\u0027t a pointer?\n\nbut stepping back, this is unused",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 11
+      },
+      "revId": "b009f1ca083c84bc80e49e9fe3b32537c291dae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ad8718_75594b8d",
+        "filename": "go/src/infra/tools/result_adapter/single.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-03T07:01:54Z",
+      "side": 1,
+      "message": "this should be HTML-escaped",
+      "range": {
+        "startLine": 55,
+        "startChar": 19,
+        "endLine": 55,
+        "endChar": 49
+      },
+      "revId": "b009f1ca083c84bc80e49e9fe3b32537c291dae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
