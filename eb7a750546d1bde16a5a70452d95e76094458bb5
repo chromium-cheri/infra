@@ -16,6 +16,24 @@
       "message": "Going by https://github.com/python/cpython/blob/master/Lib/distutils/spawn.py , there are a couple of cases that will no longer work with this implementation:\n- \u0027name\u0027 is an absolute or relative path pointing to the binary (\"/bin/foo\" or \"./foo\")\n- the case where PATH is not set and it falls back to os.confdir(\"CS_PATH\") or os.defpath",
       "revId": "eb7a750546d1bde16a5a70452d95e76094458bb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed4b49e8_93f45e99",
+        "filename": "infra/tools/dockerbuild/runtime.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-11-03T03:58:30Z",
+      "side": 1,
+      "message": "True, but do these cases matter? _find_tool is only called once, with the argument \u0027cipd\u0027. For this argument the first case doesn\u0027t apply, and if PATH isn\u0027t set then cipd won\u0027t be found in any of the default paths anyway (since it\u0027s installed under depot_tools).",
+      "parentUuid": "ba28ef8f_efb7b3e3",
+      "revId": "eb7a750546d1bde16a5a70452d95e76094458bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
