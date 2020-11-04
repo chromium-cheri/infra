@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ac95e8_5c0149d6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-11-04T01:03:43Z",
+      "side": 1,
+      "message": "This isn\u0027t necessary, we check that bucket \u003d\u003d \"ci\" at the end",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 2
+      },
+      "revId": "2a5ffb1f760ef01fee87ac193e6033ea33fd0af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b39b73_eb71cf13",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-11-04T01:03:43Z",
+      "side": 1,
+      "message": "just put findit in here",
+      "range": {
+        "startLine": 153,
+        "startChar": 1,
+        "endLine": 153,
+        "endChar": 16
+      },
+      "revId": "2a5ffb1f760ef01fee87ac193e6033ea33fd0af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e43000e0_201d5a56",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-11-04T01:03:43Z",
+      "side": 1,
+      "message": "just put findit in here",
+      "range": {
+        "startLine": 194,
+        "startChar": 1,
+        "endLine": 194,
+        "endChar": 16
+      },
+      "revId": "2a5ffb1f760ef01fee87ac193e6033ea33fd0af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
