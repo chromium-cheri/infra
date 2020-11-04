@@ -46,6 +46,23 @@
       },
       "revId": "0150de6936228275dd60a251df03a1c377801daa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f348c5dd_aa2b9783",
+        "filename": "3pp/gcloud/fetch.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-11-04T17:45:00Z",
+      "side": 1,
+      "message": "If there\u0027s more than one attributes that the script generate through stdout. I would make it a json to have a more structured output instead of a space separated string. i.e.\n\n```\n{\n  \u0027url\u0027: \u0027https://....\u0027,\n  \u0027ext\u0027: \u0027zip\u0027\n}\n```\n\nso that it is more sustainable to have additional attributes output in the future if needed. When running the script, you can redirect stdout to `api.json.output()` placeholder instead of `api.raw_io.output()`.",
+      "revId": "0150de6936228275dd60a251df03a1c377801daa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
