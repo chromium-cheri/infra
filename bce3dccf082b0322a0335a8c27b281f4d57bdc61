@@ -94,6 +94,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00a05752_757f9e65",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-11-04T03:05:28Z",
+      "side": 1,
+      "message": "Here we suppose the caller and TLW run on same server. This may not true if they are run in different containers. We\u0027d get the IP of the caller. See https://godoc.org/google.golang.org/grpc/peer",
+      "range": {
+        "startLine": 77,
+        "startChar": 10,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea41d24b_f0c9a196",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-11-04T03:05:28Z",
+      "side": 1,
+      "message": "Shall we also make this as a library?",
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c866459_9699039b",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel.go",
         "patchSetId": 3
@@ -151,6 +191,24 @@
       "writtenOn": "2020-11-04T00:51:25Z",
       "side": 1,
       "message": "Do you have a plan for stopping these tunnels?",
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc09492_3418374b",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-11-04T03:05:28Z",
+      "side": 1,
+      "message": "Currently there\u0027s no API to close created tunnels. One of my thoughts is to close them when we stop the RTD, but it will couple this work and RTD container APIs. \nI think I can revise the proposal of ExposePortToDut to allow callers to close tunnels.",
+      "parentUuid": "7ed5c1ad_6ca01759",
       "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
