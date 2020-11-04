@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d30650e_eb26bf41",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-04T04:39:51Z",
+      "side": 1,
+      "message": "Do we allow repo URLs that are just plain http://? If so, please handle that as well.",
+      "revId": "05151f4625c479cf856af80c70563710e59b8aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
