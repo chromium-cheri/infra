@@ -146,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecbefbab_647969da",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-04T19:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f62b8112_30d18223",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 21
+      },
+      "revId": "e37dcf4bb12afba1e41e7e83ab61a095cbad9ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd14c671_2b375b62",
@@ -159,6 +183,30 @@
       "writtenOn": "2020-11-04T17:48:24Z",
       "side": 1,
       "message": "e",
+      "range": {
+        "startLine": 83,
+        "startChar": 52,
+        "endLine": 83,
+        "endChar": 53
+      },
+      "revId": "e37dcf4bb12afba1e41e7e83ab61a095cbad9ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2af55a7c_ab70d463",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-04T19:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd14c671_2b375b62",
       "range": {
         "startLine": 83,
         "startChar": 52,
@@ -192,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a166d8_4faa1a22",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-04T19:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2eefb784_e7151ba6",
+      "range": {
+        "startLine": 85,
+        "startChar": 32,
+        "endLine": 85,
+        "endChar": 40
+      },
+      "revId": "e37dcf4bb12afba1e41e7e83ab61a095cbad9ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a493ed2b_8e9b8cae",
@@ -205,6 +277,30 @@
       "writtenOn": "2020-11-04T17:48:24Z",
       "side": 1,
       "message": "e",
+      "range": {
+        "startLine": 87,
+        "startChar": 52,
+        "endLine": 87,
+        "endChar": 53
+      },
+      "revId": "e37dcf4bb12afba1e41e7e83ab61a095cbad9ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca255b6_d961e322",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-04T19:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a493ed2b_8e9b8cae",
       "range": {
         "startLine": 87,
         "startChar": 52,
@@ -276,6 +372,30 @@
       "side": 1,
       "message": "you wouldn\u0027t have to HasPrefix, TrimPrefix, \nbut not big deal",
       "parentUuid": "b95bb967_b09b5214",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 5
+      },
+      "revId": "e37dcf4bb12afba1e41e7e83ab61a095cbad9ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d67352_463d4631",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-04T19:22:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "735eccdf_eedef6a7",
       "range": {
         "startLine": 81,
         "startChar": 0,
