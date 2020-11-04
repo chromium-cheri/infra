@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dd359f1_2c051177",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-11-04T22:19:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dca6295_d84b3c93",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "f00277e943ed8d277f6f34b0aec1bc8368c65e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0d6a4b5_c29ae9a4",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-21T16:55:14Z",
       "side": 1,
       "message": "Can you move this to be a constant? It\u0027s hard to notice any changes made to it.",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "f00277e943ed8d277f6f34b0aec1bc8368c65e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "362e9f89_72150870",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-11-04T22:19:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0d6a4b5_c29ae9a4",
       "range": {
         "startLine": 25,
         "startChar": 16,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88230a76_18778c77",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-11-04T22:19:23Z",
+      "side": 1,
+      "message": "Don\u0027t think it is needed. It is mentioned in the \"Returns a dict...\" statement above",
+      "parentUuid": "51d1b0a5_bd1d2586",
+      "revId": "f00277e943ed8d277f6f34b0aec1bc8368c65e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b1253dc_47eaa89d",
@@ -77,6 +143,30 @@
       "writtenOn": "2020-10-21T16:55:14Z",
       "side": 1,
       "message": "I think it can be assumed that paths start with \u0027//\u0027",
+      "range": {
+        "startLine": 63,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 36
+      },
+      "revId": "f00277e943ed8d277f6f34b0aec1bc8368c65e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3af3a23b_176fbdc2",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-11-04T22:19:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b1253dc_47eaa89d",
       "range": {
         "startLine": 63,
         "startChar": 11,
@@ -123,6 +213,30 @@
       "writtenOn": "2020-10-21T16:55:14Z",
       "side": 1,
       "message": "I probably missed this in an earlier CL, but what\u0027s the point of using parameterized tests if there is only one case?",
+      "range": {
+        "startLine": 106,
+        "startChar": 21,
+        "endLine": 106,
+        "endChar": 48
+      },
+      "revId": "f00277e943ed8d277f6f34b0aec1bc8368c65e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0262a86_23271f3e",
+        "filename": "appengine/findit/services/code_coverage/test/per_cl_metrics_test.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-11-04T22:19:23Z",
+      "side": 1,
+      "message": "Good point. Have removed parameterization",
+      "parentUuid": "3d1d4eca_a8c08376",
       "range": {
         "startLine": 106,
         "startChar": 21,
