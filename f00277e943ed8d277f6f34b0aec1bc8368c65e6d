@@ -200,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91dcadcf_12271fd4",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-11-04T22:22:50Z",
+      "side": 1,
+      "message": "Did a demo run of this code and it executed without fail. So I don\u0027t think it is possible to have missing absolute percentages.",
+      "parentUuid": "391f5c4e_c97279bb",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 38
+      },
+      "revId": "f00277e943ed8d277f6f34b0aec1bc8368c65e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d1d4eca_a8c08376",
