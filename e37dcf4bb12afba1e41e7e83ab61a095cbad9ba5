@@ -16,6 +16,138 @@
       "message": "PTAL",
       "revId": "e37dcf4bb12afba1e41e7e83ab61a095cbad9ba5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ebca98_14987426",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-04T17:48:24Z",
+      "side": 1,
+      "message": "sorry for the delay. The email slipped through the cracks. Thanks for the ping.",
+      "revId": "e37dcf4bb12afba1e41e7e83ab61a095cbad9ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c370706_77e693dd",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-04T17:48:24Z",
+      "side": 1,
+      "message": "this is case-sensitive. Is this intentional?\n\nnote that all other are all-caps and use dash instead of space.\nwhy inconsistency?",
+      "range": {
+        "startLine": 24,
+        "startChar": 59,
+        "endLine": 24,
+        "endChar": 77
+      },
+      "revId": "e37dcf4bb12afba1e41e7e83ab61a095cbad9ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f62b8112_30d18223",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-04T17:48:24Z",
+      "side": 1,
+      "message": "const commonPrefix \u003d",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 21
+      },
+      "revId": "e37dcf4bb12afba1e41e7e83ab61a095cbad9ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd14c671_2b375b62",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-04T17:48:24Z",
+      "side": 1,
+      "message": "e",
+      "range": {
+        "startLine": 83,
+        "startChar": 52,
+        "endLine": 83,
+        "endChar": 53
+      },
+      "revId": "e37dcf4bb12afba1e41e7e83ab61a095cbad9ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a493ed2b_8e9b8cae",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-04T17:48:24Z",
+      "side": 1,
+      "message": "e",
+      "range": {
+        "startLine": 87,
+        "startChar": 52,
+        "endLine": 87,
+        "endChar": 53
+      },
+      "revId": "e37dcf4bb12afba1e41e7e83ab61a095cbad9ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc828431_89d780ef",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-04T17:48:24Z",
+      "side": 1,
+      "message": "did you consider using regexp for all of this? `b/components/(\\d+)`\nit would result in less code and precise error message",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 5
+      },
+      "revId": "e37dcf4bb12afba1e41e7e83ab61a095cbad9ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
