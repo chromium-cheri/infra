@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bc52451_a26a2386",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/sshpool/sshpool.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-04T00:51:25Z",
+      "side": 1,
+      "message": "Eurgh, let\u0027s pull this out into a shared lib.  The handling of SSH connections is likely to get messy in the future, and we will want to share any modifications and so will have to copy changes back and forth.",
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99b4b948_68c9accd",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-04T00:51:25Z",
+      "side": 1,
+      "message": "Just hard code/include the key here.  It\u0027s a public file\n\nhttps://chromium.googlesource.com/chromiumos/chromite/+/master/ssh_keys/testing_rsa\n\n\"It\u0027s a secret to everybody\"\n\nAlso include a comment/link to the above so a new reader doesn\u0027t panic that there\u0027s a private key committed to a git repo.\n\nThis saves having to pass around an extra argument and keeping the file on drones somewhere.",
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efc45f3b_f557113c",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-04T00:51:25Z",
+      "side": 1,
+      "message": "You don\u0027t need this?  This is the wiring service.",
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f9e3ab_89a0b44c",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-04T00:51:25Z",
+      "side": 1,
+      "message": "You don\u0027t need Sprintf, Errorf already does that",
+      "range": {
+        "startLine": 62,
+        "startChar": 55,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4f2c23b_6c9bacde",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-04T00:51:25Z",
+      "side": 1,
+      "message": "This is overkill.  We are the wiring service, we don\u0027t need to do a gRPC request to ourself.",
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c866459_9699039b",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-04T00:51:25Z",
+      "side": 1,
+      "message": "It doesn\u0027t look like you ever really use the separate Host and Port here?  You always make them into host:port strings first.  In which case, it\u0027s simpler to make them into strings immediately and not have ConnEndpoint.  This is also how the net package treats addresses.",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13cbdcc8_8cb746ef",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-04T00:51:25Z",
+      "side": 1,
+      "message": "method receiver names are usually short, e.g., (e *ConnEndpoint)",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed5c1ad_6ca01759",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-04T00:51:25Z",
+      "side": 1,
+      "message": "Do you have a plan for stopping these tunnels?",
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
