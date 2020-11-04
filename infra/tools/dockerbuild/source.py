@@ -20,6 +20,7 @@ import subprocess
 import tarfile
 import tempfile
 import zipfile
+import time
 
 from . import cipd
 from . import util
@@ -226,7 +227,12 @@ class Repository(object):
 
       archive_base = os.path.join(tdir, contents[0])
       dest = os.path.join(dest_dir, os.path.basename(archive_base))
-      os.rename(archive_base, dest)
+      time.sleep(5)
+      print('os.rename(%r, %r)' % (archive_base, dest))
+      if not os.path.isfile(archive_base) and os.path.isfile(dest):
+        print('It already exists somehow??? skipping')
+      else:
+        os.rename(archive_base, dest)
     return dest
 
   @staticmethod
