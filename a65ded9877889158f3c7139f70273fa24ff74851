@@ -22,6 +22,30 @@
       },
       "revId": "a65ded9877889158f3c7139f70273fa24ff74851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beeff3c7_d4d2470e",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-11-04T19:33:07Z",
+      "side": 1,
+      "message": "(a) Need a fallback to roll out the config changes to set this.\n(b) I though this was OK to not blow up in case of misconfiguration (slower logs upload regression instead of INFRA_FAILURE).\n\nI could be convinced otherwise about (b).",
+      "parentUuid": "b9f556a2_e7249612",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 10
+      },
+      "revId": "a65ded9877889158f3c7139f70273fa24ff74851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
