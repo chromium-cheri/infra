@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d49fb435_925ce08d",
+        "filename": "go/src/infra/chromeperf/workflows/workflows.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-11-04T15:23:23Z",
+      "side": 1,
+      "message": "\u003e Found 3 Spacey/TrailingSpace warnings in this file\n\nPlease fix.",
+      "parentUuid": "4f1b4fb5_ee2f63b8",
+      "revId": "b9782a97027c7ac7bee3cf912eb1b78b4070f948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49c9fcf_c46ec3e7",
+        "filename": "go/src/infra/chromeperf/workflows/workflows.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-11-04T15:23:23Z",
+      "side": 1,
+      "message": "Maybe \u0027arguments\u0027? I\u0027m fine with both.",
+      "revId": "b9782a97027c7ac7bee3cf912eb1b78b4070f948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
