@@ -211,6 +211,24 @@
       "parentUuid": "7ed5c1ad_6ca01759",
       "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17ed6835_227c3914",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-04T21:12:38Z",
+      "side": 1,
+      "message": "It doesn\u0027t have to be the RTD that closes the tunnels.  We can have APIs that are not TLS/TLW APIs.  For example, an API just between Fleet and CTP to signal \"test done\" and clean up all resources for that test/DUT.\n\nFor this CL, there should at least be a mechanism to clean up tunnels, e.g., when the server is shutting down.  We don\u0027t have a shutdown API yet, but once we add it, it should be easy to hook it together.",
+      "parentUuid": "8cc09492_3418374b",
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
