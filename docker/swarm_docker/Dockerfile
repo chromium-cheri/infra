@@ -5,10 +5,17 @@ ENV DEBIAN_FRONTEND noninteractive
 ARG ARCH_PACKAGES
 ENV ARCH_PACKAGES ${ARCH_PACKAGES:-}
 
+ARG ARCH_LLVM_DIR
+ENV ARCH_LLVM_DIR ${ARCH_LLVM_DIR:-}
+
 RUN /usr/bin/apt-get update
 RUN /usr/bin/apt-get -y dist-upgrade
 RUN /usr/bin/apt-get -y install curl lsof openssh-client python sudo \
        $ARCH_PACKAGES
+
+# Add link to LLVM for this architecture and version.
+RUN if [ -n "${ARCH_LLVM_DIR}" ] ; then \
+    cd /usr/lib ; ln -s ${ARCH_LLVM_DIR} llvm ; fi
 
 # Cleanup to shrink image sizes.
 RUN /usr/bin/find /var/lib/apt/lists /tmp /var/tmp /usr/share/info \
