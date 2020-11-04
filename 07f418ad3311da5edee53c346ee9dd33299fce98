@@ -16,6 +16,24 @@
       "message": "This removes the UI element that allows creating error filter rules.\nThis does not prevent existing error filter rules from being rendered.\n\nDemo:\n1. Visit https://36230-b680064-tainted-kweng-monorail-8571-dot-monorail-dev.appspot.com/p/monkeyrail/adminRules\n2. Try to create error filter rule\n3. Expect \"Show error:\" to not exist as dropdown list of options.",
       "revId": "07f418ad3311da5edee53c346ee9dd33299fce98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a52c3839_7863cebc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-11-04T23:56:38Z",
+      "side": 1,
+      "message": "When I visit https://36230-b680064-tainted-kweng-monorail-8571-dot-monorail-dev.appspot.com/p/monkeyrail/adminRules?saved\u003d1\u0026ts\u003d1604534152, show error seems to still show up in my list of dropdown options - does this happen for you as well?",
+      "parentUuid": "302e8dd0_e0b37fa6",
+      "revId": "07f418ad3311da5edee53c346ee9dd33299fce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
