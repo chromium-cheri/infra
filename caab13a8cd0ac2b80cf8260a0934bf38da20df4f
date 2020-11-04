@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23591eea_1755c4b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-11-04T00:00:29Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this. It\u0027s a legacy method that supported by crosskylabadmin. UFS is only responsible for adding DUT to inventory, not be responsible for doing any following deploy tasks (plus track them).",
+      "revId": "caab13a8cd0ac2b80cf8260a0934bf38da20df4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7ac5d0c_29bc12b9",
