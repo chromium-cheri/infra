@@ -226,6 +226,7 @@ class Repository(object):
 
       archive_base = os.path.join(tdir, contents[0])
       dest = os.path.join(dest_dir, os.path.basename(archive_base))
+      print('os.rename(%r, %r)' % (archive_base, dest))
       os.rename(archive_base, dest)
     return dest
 
