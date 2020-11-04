@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ee94d8d_4cfb9acc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-11-04T00:01:48Z",
+      "side": 1,
+      "message": "for following implementations, we probably need to discuss more before implementing it. lots of crosskylabadmin codes we want to drop off instead of copying them into UFS.",
+      "revId": "caab13a8cd0ac2b80cf8260a0934bf38da20df4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7ac5d0c_29bc12b9",
