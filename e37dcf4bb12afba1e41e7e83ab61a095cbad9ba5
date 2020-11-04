@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03d87ae5_85bd1d55",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-04T18:23:16Z",
+      "side": 1,
+      "message": "That\u0027s what existing files use: https://source.chromium.org/chromium/chromium/src/+/master:chromeos/components/help_app_ui/OWNERS\n\nSo this tool must use that too.",
+      "parentUuid": "4c370706_77e693dd",
+      "range": {
+        "startLine": 24,
+        "startChar": 59,
+        "endLine": 24,
+        "endChar": 77
+      },
+      "revId": "e37dcf4bb12afba1e41e7e83ab61a095cbad9ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f62b8112_30d18223",
         "filename": "go/src/infra/tools/dirmd/owners.go",
         "patchSetId": 8
@@ -140,6 +164,30 @@
       "writtenOn": "2020-11-04T17:48:24Z",
       "side": 1,
       "message": "did you consider using regexp for all of this? `b/components/(\\d+)`\nit would result in less code and precise error message",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 5
+      },
+      "revId": "e37dcf4bb12afba1e41e7e83ab61a095cbad9ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b95bb967_b09b5214",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-04T18:23:16Z",
+      "side": 1,
+      "message": "I think I\u0027d still need to parse it into an integer, so it would result in the same amount of code.\n\nI don\u0027t feel strongly about either option, WDYT?",
+      "parentUuid": "cc828431_89d780ef",
       "range": {
         "startLine": 81,
         "startChar": 0,
