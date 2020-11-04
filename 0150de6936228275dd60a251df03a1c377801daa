@@ -22,6 +22,30 @@
       },
       "revId": "0150de6936228275dd60a251df03a1c377801daa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "001be596_1a308b75",
+        "filename": "3pp/gcloud/fetch.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-04T04:49:23Z",
+      "side": 1,
+      "message": "I noticed certain fetch scripts doing some complicated stuff than just extension.\n\nHence decided it will make sense to use suffix instead.\n\nHere we are stdout the download_url and extension/suffix. Later splitting it into these two different variables to construct the manifest object.",
+      "parentUuid": "24ec6439_a85c25c8",
+      "range": {
+        "startLine": 54,
+        "startChar": 24,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "0150de6936228275dd60a251df03a1c377801daa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
