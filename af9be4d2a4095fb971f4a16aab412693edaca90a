@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e16cbd90_a85d152e",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-11-05T17:25:59Z",
+      "side": 1,
+      "message": "Good catch! Thanks\nAlso need for deleteExpiredOperations",
+      "parentUuid": "4b3cf35a_f6478155",
+      "revId": "af9be4d2a4095fb971f4a16aab412693edaca90a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "622030a9_68801bc3",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-11-03T23:32:00Z",
       "side": 1,
       "message": "You can simplify the mutex management here by adding a helper method\n\n ch, ok :\u003d m.getOpDoneChannel()\n\n getOpDoneChannel() {\n   m.mu.Lock()\n   defer m.mu.Unlock()\n   ...\n }",
+      "revId": "af9be4d2a4095fb971f4a16aab412693edaca90a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcdfd2b4_1950328e",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-11-05T17:25:59Z",
+      "side": 1,
+      "message": "Good idea, created a local func",
+      "parentUuid": "622030a9_68801bc3",
       "revId": "af9be4d2a4095fb971f4a16aab412693edaca90a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0371afd8_90d6f16b",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-11-05T17:25:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b41cedd7_6ed9e604",
+      "range": {
+        "startLine": 200,
+        "startChar": 63,
+        "endLine": 200,
+        "endChar": 76
+      },
+      "revId": "af9be4d2a4095fb971f4a16aab412693edaca90a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e2f3528_a401225e",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-11-05T17:25:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fa14e9c_61cbbb2b",
+      "revId": "af9be4d2a4095fb971f4a16aab412693edaca90a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5be714e_6cc28f32",
@@ -88,6 +166,24 @@
       "writtenOn": "2020-11-03T23:32:00Z",
       "side": 1,
       "message": "You can deduplicate the mutex and cloning logic here and in GetOperation with a helper.\n\n\n func (m *Manager) GetOperation(ctx context.Context, req *longrunning.GetOperationRequest) (*longrunning.Operation, error) {\n      return m.getOperationCopy(req.Name)\n }\n\n func getOperationCopy(name string) (*longrunning.Operation, error) {\n\tm.mu.Lock()\n\tdefer m.mu.Unlock()\n\tv, ok :\u003d m.operations[name]\n\tif !ok {\n\t\treturn nil, status.Error(codes.NotFound, fmt.Sprintf(\"Operation name %s does not exist\", name))\n\t}\n\treturn proto.Clone(v.op).(*longrunning.Operation), nil\n }\n\nYou can also simplify the code here by merging the two selects.  You don\u0027t need to handle timeout specially.\n\n\tselect {\n\tcase \u003c-ch:\n\tcase \u003c-ctx.Done():\n\t}\n        return m.getOperationCopy(name)",
+      "revId": "af9be4d2a4095fb971f4a16aab412693edaca90a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c810db0_dfa5b56a",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-11-05T17:25:59Z",
+      "side": 1,
+      "message": "\"Waits for the specified long-running operation until it is done or reaches at most a specified timeout, returning the latest state\"\n\nDone",
+      "parentUuid": "c5be714e_6cc28f32",
       "revId": "af9be4d2a4095fb971f4a16aab412693edaca90a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
