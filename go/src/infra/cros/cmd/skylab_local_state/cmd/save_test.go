@@ -13,6 +13,11 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_local_state"
 )
 
+// Fake state loader that always returns a protected state.
+func fakeStateLoader(autotestDir string, dutID string) (*lab_platform.DutState, error) {
+	return &lab_platform.DutState{State: "needs_replacement"}, nil
+}
+
 func TestUpdateDutStateFromHostInfo(t *testing.T) {
 	Convey("When a DUT state is updated only provisionable labels and attributes are changed.", t, func() {
 		i := &skylab_local_state.AutotestHostInfo{
@@ -50,5 +55,24 @@ func TestUpdateDutStateFromHostInfo(t *testing.T) {
 		}
 
 		So(want, ShouldResemble, state)
+	})
+}
+
+func TestOverwriteRequestedDUTStateIfProtected(t *testing.T) {
+	Convey("When current DUT state is in protected list, requested DUT state in the save request should be overwritten with current state.", t, func() {
+		saveRequest := &skylab_local_state.SaveRequest{
+			Config:   &skylab_local_state.Config{AutotestDir: "dummy_autotest_dir"},
+			DutId:    "dummy_dut_id",
+			DutState: "dummy_state",
+		}
+		_ = ensureNoProtectedStateOverwrite(saveRequest, fakeStateLoader)
+
+		want := &skylab_local_state.SaveRequest{
+			Config:   &skylab_local_state.Config{AutotestDir: "dummy_autotest_dir"},
+			DutId:    "dummy_dut_id",
+			DutState: "needs_replacement",
+		}
+
+		So(want, ShouldResemble, saveRequest)
 	})
 }
