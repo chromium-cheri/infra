@@ -33,6 +33,24 @@
       "message": "too slow",
       "revId": "52269268585b72cd6baee8de57bcafb83b17efe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b51a8039_0d55f822",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-05T20:56:21Z",
+      "side": 1,
+      "message": "that goes through Browser Infra code review which is slower.",
+      "parentUuid": "564ed660_c5a83ffd",
+      "revId": "52269268585b72cd6baee8de57bcafb83b17efe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
