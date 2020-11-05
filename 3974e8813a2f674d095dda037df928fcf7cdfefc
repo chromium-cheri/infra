@@ -16,6 +16,207 @@
       "message": "PTAL",
       "revId": "3974e8813a2f674d095dda037df928fcf7cdfefc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5631a783_d4de3115",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-05T22:58:12Z",
+      "side": 1,
+      "message": "luci imports should be a in separate import block, after third-party stuff like protobuf",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "3974e8813a2f674d095dda037df928fcf7cdfefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b3b7a1c_94d322b4",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-05T22:58:12Z",
+      "side": 1,
+      "message": "Advanced: true\n\n? this command seems specialized",
+      "revId": "3974e8813a2f674d095dda037df928fcf7cdfefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bc776ec_fc5a37ac",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-05T22:58:12Z",
+      "side": 1,
+      "message": "seems like a perfect candidate to process owners in parallel,\nsince there is a lot of IO\nhttps://pkg.go.dev/github.com/luci/luci-go/common/sync/parallel#WorkPool",
+      "range": {
+        "startLine": 47,
+        "startChar": 28,
+        "endLine": 47,
+        "endChar": 39
+      },
+      "revId": "3974e8813a2f674d095dda037df928fcf7cdfefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c64532f_8b4e2da6",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-05T22:58:12Z",
+      "side": 1,
+      "message": "I find it weird that the tool accepts files with names other than OWNERS, and then reads the OWNERS file in their directory. Given that we write DIR_METADATA files in the directory of the input file, I think it would be cleaner to accept directories as input, or enforce that files are called \"OWNERS\", or both",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "3974e8813a2f674d095dda037df928fcf7cdfefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66b2a10e_ff36acd8",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-05T22:58:12Z",
+      "side": 1,
+      "message": "maybe create it just once?",
+      "range": {
+        "startLine": 53,
+        "startChar": 21,
+        "endLine": 53,
+        "endChar": 40
+      },
+      "revId": "3974e8813a2f674d095dda037df928fcf7cdfefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b81a2ba5_ad8a9e53",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-05T22:58:12Z",
+      "side": 1,
+      "message": "this reads like it modifies files",
+      "range": {
+        "startLine": 26,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 13
+      },
+      "revId": "3974e8813a2f674d095dda037df928fcf7cdfefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff2d8960_e5d6c553",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-05T22:58:12Z",
+      "side": 1,
+      "message": "neither comment nor the function signature explains what is this string.\nplease give this return variable a name. With comments below:\n\n  func ReadOwners(dir string) (md *dirmdpb.Metadata, ignored []string, err error) {\n\nsame below",
+      "range": {
+        "startLine": 29,
+        "startChar": 48,
+        "endLine": 29,
+        "endChar": 54
+      },
+      "revId": "3974e8813a2f674d095dda037df928fcf7cdfefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53511532_8f69b70b",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-05T22:58:12Z",
+      "side": 1,
+      "message": "nit: this name did not trigger in me the true meaning of this variable in.\nconsider \"ignored\"",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "revId": "3974e8813a2f674d095dda037df928fcf7cdfefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0173ca69_31f8ef16",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-05T22:58:12Z",
+      "side": 1,
+      "message": "this logic seems specific to the call-site, i.e. this function seems to be doing more than it its purpose.\nwhy not return []string? if the caller really needs to join lines, they can do so",
+      "range": {
+        "startLine": 103,
+        "startChar": 12,
+        "endLine": 103,
+        "endChar": 40
+      },
+      "revId": "3974e8813a2f674d095dda037df928fcf7cdfefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
