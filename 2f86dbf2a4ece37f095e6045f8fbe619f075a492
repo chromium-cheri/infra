@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f55bf9a6_2dfe0959",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-05T20:45:25Z",
+      "side": 1,
+      "message": "You\u0027ll need to check whether the operation is done since you can\u0027t double close channels.",
+      "revId": "2f86dbf2a4ece37f095e6045f8fbe619f075a492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "032cd23b_2aebc763",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-05T20:45:25Z",
+      "side": 1,
+      "message": "The channel should already be closed since we\u0027re only expiring already finished operations here.",
+      "revId": "2f86dbf2a4ece37f095e6045f8fbe619f075a492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52459596_8693cf24",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-05T20:45:25Z",
+      "side": 1,
+      "message": "Use status.Errorf instead of fmt.Sprintf",
+      "range": {
+        "startLine": 177,
+        "startChar": 21,
+        "endLine": 177,
+        "endChar": 26
+      },
+      "revId": "2f86dbf2a4ece37f095e6045f8fbe619f075a492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a85a44_afdc5233",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-05T20:45:25Z",
+      "side": 1,
+      "message": "Prefer having a top level method with a name, as the name serves as documentation for what\u0027s going on here (getting the done channel for an operation)",
+      "revId": "2f86dbf2a4ece37f095e6045f8fbe619f075a492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5243ace_9f21ca27",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-05T20:45:25Z",
+      "side": 1,
+      "message": "extra unlock",
+      "revId": "2f86dbf2a4ece37f095e6045f8fbe619f075a492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
