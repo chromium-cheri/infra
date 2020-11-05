@@ -46,6 +46,30 @@
       },
       "revId": "41fdf14894810d575ad8148930de074559536ac6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29c9be90_e905b45d",
+        "filename": "3pp/gsutil/fetch.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-05T03:21:55Z",
+      "side": 1,
+      "message": "Fair enough, I think it\u0027s fine the way you have it.",
+      "parentUuid": "2501db5f_1937aa03",
+      "range": {
+        "startLine": 32,
+        "startChar": 19,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "41fdf14894810d575ad8148930de074559536ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
