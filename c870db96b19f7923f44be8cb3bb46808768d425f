@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf2d400_8b73796b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-11-05T02:51:34Z",
+      "side": 1,
+      "message": "lgtm though copy.deepcopy of proto messages is a bit scary. A more correct approach is cloning it via protobuf library (maybe constructing an empty message and using CopyFrom? not sure). But it was used already for other stuff, so whatever.",
+      "revId": "c870db96b19f7923f44be8cb3bb46808768d425f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
