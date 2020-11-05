@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "075a507f_ed0002f2",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Alex, do you anticipate any major firestorm from this?",
       "revId": "5e5d86f3eca4941a3b1bdeee8e046bdf0a5e9ecd",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "9438a5d5_932ccbab",
         "filename": "/PATCHSET_LEVEL",
@@ -31,10 +32,10 @@
       "side": 1,
       "message": "Need to go check that the client_trampoline control file is part of SSP packages, or else the ghost of christmas past will pay me a visit: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d883403#c48\n\n(don\u0027t read through that bug if you care for your sanity)",
       "revId": "5e5d86f3eca4941a3b1bdeee8e046bdf0a5e9ecd",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "d54cf102_8724a965",
         "filename": "/PATCHSET_LEVEL",
@@ -48,10 +49,10 @@
       "side": 1,
       "message": "Verified that client_trampoline does exist in the SSP package.\n\nI actually think that if we enable SSP for client tests, we\u0027ll no longer need client_trampoline at all. It was only useful for private tests, that weren\u0027t available in the drone checkout of autotest.\n",
       "revId": "5e5d86f3eca4941a3b1bdeee8e046bdf0a5e9ecd",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "811b8fd2_e22f92ab",
         "filename": "/PATCHSET_LEVEL",
@@ -65,10 +66,10 @@
       "side": 1,
       "message": "Friendly ping, is there anything more that needs to happen to get this through?",
       "revId": "5e5d86f3eca4941a3b1bdeee8e046bdf0a5e9ecd",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "59d12529_f2d37c8e",
         "filename": "/PATCHSET_LEVEL",
@@ -82,8 +83,24 @@
       "side": 1,
       "message": "Will have to wait for next week.\n\nI\u0027m oncall and fighting at least one extremely pesky P0.",
       "revId": "5e5d86f3eca4941a3b1bdeee8e046bdf0a5e9ecd",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "329df4f5_64abbfe8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-11-05T18:30:16Z",
+      "side": 1,
+      "message": "As discussed today, we probably want a hacky step first to roll this out to just one build target.",
+      "revId": "5e5d86f3eca4941a3b1bdeee8e046bdf0a5e9ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
