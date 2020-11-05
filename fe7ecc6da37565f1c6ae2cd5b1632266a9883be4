@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc886bb8_b3a131ff",
+        "filename": "chromeperf/src/chromeperf/pinpoint/comparison.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-11-05T08:08:11Z",
+      "side": 1,
+      "message": "Sure.  Done.",
+      "parentUuid": "6829da9d_90794abe",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "fe7ecc6da37565f1c6ae2cd5b1632266a9883be4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c576290e_c72de727",
@@ -54,6 +78,24 @@
       "writtenOn": "2020-11-05T07:45:54Z",
       "side": 1,
       "message": "Please reflow docstrings and comments.",
+      "revId": "fe7ecc6da37565f1c6ae2cd5b1632266a9883be4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5070a44_5a7bb3be",
+        "filename": "chromeperf/src/chromeperf/pinpoint/models/compare/compare.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-11-05T08:08:11Z",
+      "side": 1,
+      "message": "Done.  I knew I\u0027d end up missing something, thanks :)",
+      "parentUuid": "c576290e_c72de727",
       "revId": "fe7ecc6da37565f1c6ae2cd5b1632266a9883be4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
