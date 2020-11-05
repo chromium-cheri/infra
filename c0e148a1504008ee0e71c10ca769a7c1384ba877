@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c1049b_6042294a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-11-05T00:57:24Z",
+      "side": 1,
+      "message": "Fails with\n\nname: \"builder\"\ndimensions: \"pool:luci.proj.bucket\"\nresultdb {\n  enable: true\n  bq_exports {\n    project: \"proj\"\n    dataset: \"dataset\"\n    table: \"table\"\n  }\n  bq_exports {\n    project: \"proj\"\n    dataset: \"dataset\"\n    table: \"table\"\n  }\n}\nexperiments {\n  key: \"luci.buildbucket.canary_software\"\n  value: 10\n}\nexperiments {\n  key: \"luci.non_production\"\n}\n !\u003d name: \"builder\"\ndimensions: \"pool:luci.proj.bucket\"\nresultdb {\n  enable: true\n  bq_exports {\n    project: \"proj\"\n    dataset: \"dataset\"\n    table: \"table\"\n  }\n}\nexperiments {\n  key: \"luci.buildbucket.canary_software\"\n  value: 10\n}\nexperiments {\n  key: \"luci.non_production\"\n}",
+      "revId": "c0e148a1504008ee0e71c10ca769a7c1384ba877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
