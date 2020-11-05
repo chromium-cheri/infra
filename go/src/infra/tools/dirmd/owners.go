@@ -22,18 +22,18 @@ import (
 
 var ownerKeyValuePairRe = regexp.MustCompile(`#\s*([\w\-]+)\s*:\s*(\S+)`)
 
-// readOwners reads metadata from legacy OWNERS of the given directory.
-// Returns (nil, nil) if OWNERS file does not exist.
-func readOwners(dir string) (*dirmdpb.Metadata, error) {
+// ReadOwners reads metadata from legacy OWNERS of the given directory.
+// Returns (nil, "", nil) if OWNERS file does not exist.
+func ReadOwners(dir string) (*dirmdpb.Metadata, string, error) {
 	// Note: this function is case-sensitive wrt the filename,
 	// because there are no OWNERS file in src.git that use different casing.
 
 	f, err := os.Open(filepath.Join(dir, "OWNERS"))
 	switch {
 	case os.IsNotExist(err):
-		return nil, nil
+		return nil, "", nil
 	case err != nil:
-		return nil, err
+		return nil, "", err
 	}
 	defer f.Close()
 
@@ -41,45 +41,51 @@ func readOwners(dir string) (*dirmdpb.Metadata, error) {
 }
 
 // parseOwners extracts metadata from a content of an OWNERS file.
-func parseOwners(r io.Reader) (*dirmdpb.Metadata, error) {
-	ret := &dirmdpb.Metadata{}
+func parseOwners(r io.Reader) (*dirmdpb.Metadata, string, error) {
+  var filtered []string
+	md := &dirmdpb.Metadata{}
 
 	scan := bufio.NewScanner(r)
 	for scan.Scan() {
 		line := scan.Text()
-		if m := ownerKeyValuePairRe.FindStringSubmatch(line); len(m) > 0 {
+		if m := ownerKeyValuePairRe.FindStringSubmatch(line); len(m) == 0 {
+      filtered = append(filtered, line)
+    } else {
 			key, value := m[1], m[2]
 			switch key {
 
 			case "TEAM":
-				ret.TeamEmail = value
+				md.TeamEmail = value
 
 			case "COMPONENT":
-				ret.Monorail = &dirmdpb.Monorail{
+				md.Monorail = &dirmdpb.Monorail{
 					Project:   "chromium",
 					Component: value,
 				}
 
 			case "OS":
 				var err error
-				if ret.Os, err = parseOSFromOwners(value); err != nil {
-					return nil, err
+				if md.Os, err = parseOSFromOwners(value); err != nil {
+					return nil, "", err
 				}
 
 			case "WPT-NOTIFY":
 				switch strings.ToLower(value) {
 				case "true":
-					ret.Wpt = &dirmdpb.WPT{Notify: dirmdpb.Trinary_YES}
+					md.Wpt = &dirmdpb.WPT{Notify: dirmdpb.Trinary_YES}
 				case "false":
-					ret.Wpt = &dirmdpb.WPT{Notify: dirmdpb.Trinary_NO}
+					md.Wpt = &dirmdpb.WPT{Notify: dirmdpb.Trinary_NO}
 				default:
-					return nil, errors.Reason("WPT-NOTIFY: expected true or false, got %q", value).Err()
+					return nil, "", errors.Reason("WPT-NOTIFY: expected true or false, got %q", value).Err()
 				}
+
+      default:
+        filtered = append(filtered, line)
 			}
 		}
 	}
 
-	return ret, nil
+	return md, strings.Join(filtered, "\n"), nil
 }
 
 // parseOSFromOwners parses a value of "OS" key in an OWNERS file

@@ -19,7 +19,7 @@ func TestParseOwners(t *testing.T) {
 
 	Convey(`ParseOwners`, t, func() {
 		Convey(`Works`, func() {
-			actual, err := parseOwners(strings.NewReader(`
+			actual, filtered, err := parseOwners(strings.NewReader(`
 someone@example.com
 
 # Some comments
@@ -30,6 +30,12 @@ someone@example.com
 # WPT-NOTIFY: true
 			`))
 			So(err, ShouldBeNil)
+			So(filtered, ShouldResemble, `
+someone@example.com
+
+# Some comments
+
+			`)
 			So(actual, ShouldResembleProto, &dirmdpb.Metadata{
 				TeamEmail: "team-email@chromium.org",
 				Os:        dirmdpb.OS_IOS,
@@ -42,8 +48,9 @@ someone@example.com
 		})
 
 		Convey(`ChromeOS`, func() {
-			actual, err := parseOwners(strings.NewReader(`# OS: ChromeOS`))
+			actual, filtered, err := parseOwners(strings.NewReader(`# OS: ChromeOS`))
 			So(err, ShouldBeNil)
+      So(filtered, ShouldEqual, ``)
 			So(actual.Os, ShouldEqual, dirmdpb.OS_CHROME_OS)
 		})
 
