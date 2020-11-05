@@ -16,6 +16,23 @@
       "message": "one line change within user_objects.proto",
       "revId": "a280151e9d2216df05be40f824df37a4f28d8621",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25abd674_684a9681",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-11-05T00:58:01Z",
+      "side": 1,
+      "message": "LGTM - random question for curiosity - do you know where this convention comes from? ie: why not 0 for deleted users? ",
+      "revId": "a280151e9d2216df05be40f824df37a4f28d8621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
