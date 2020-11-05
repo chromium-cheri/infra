@@ -16,6 +16,46 @@
       "message": "Updated to json.",
       "revId": "34296559a390293750a346aad128660723d96619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32133767_77aae4aa",
+        "filename": "3pp/gcloud/fetch.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-11-05T05:35:48Z",
+      "side": 1,
+      "message": "nit: what about \n```\n  ext \u003d \u0027.zip\u0027 if targ_os \u003d\u003d \u0027windows\u0027 else \u0027.tar.gz\u0027\n  download_url \u003d (\n    BASE_URL + \u0027/downloads/google-cloud-sdk-%(version)s-%(os)s-%(arch)s%(ext)s\u0027\n    % {\n      \u0027version\u0027: version,\n      \u0027os\u0027: {\u0027mac\u0027: \u0027darwin\u0027}.get(targ_os, targ_os),\n      \u0027arch\u0027: {\n        \u0027386\u0027:   \u0027x86\u0027,\n        \u0027amd64\u0027: \u0027x86_64\u0027,\n      }[targ_arch],\n      \u0027ext\u0027: ext\n    })\n  partial_manifest \u003d {\n    \u0027url\u0027: download_url,\n    \u0027ext\u0027: ext,\n  }\n```",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "34296559a390293750a346aad128660723d96619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "867752e3_1bb7d952",
+        "filename": "3pp/gcloud/fetch.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-11-05T05:35:48Z",
+      "side": 1,
+      "message": "nit: Use python2 syntax for consistency. i.e. print json.dumps(partial_manifest)",
+      "revId": "34296559a390293750a346aad128660723d96619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
