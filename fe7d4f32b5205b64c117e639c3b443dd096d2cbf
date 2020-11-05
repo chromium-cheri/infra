@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06cae236_0f71f1e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-05T03:12:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "13be7ff9_6939de64",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "fe7d4f32b5205b64c117e639c3b443dd096d2cbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a7c6204_66caed8d",
@@ -37,6 +61,24 @@
       "writtenOn": "2020-11-04T17:55:16Z",
       "side": 1,
       "message": "Should this be `args \u003d [\u0027get_url\u0027]` only? Is there any additional command line you will need to get the download url?",
+      "revId": "fe7d4f32b5205b64c117e639c3b443dd096d2cbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a95f4d84_14584b56",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-05T03:12:19Z",
+      "side": 1,
+      "message": "Agreed, but this is for consistency. \n\nAlthough for this one spec only has one name field, there are packages where we need to do fetch.py prebuilt get_url as well.\n\nother fields in name are used to determine download url as well as extensions.",
+      "parentUuid": "3a7c6204_66caed8d",
       "revId": "fe7d4f32b5205b64c117e639c3b443dd096d2cbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

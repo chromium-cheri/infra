@@ -22,6 +22,30 @@
       },
       "revId": "41fdf14894810d575ad8148930de074559536ac6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2501db5f_1937aa03",
+        "filename": "3pp/gsutil/fetch.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-05T03:12:19Z",
+      "side": 1,
+      "message": "The thing is, looking at multiple specs, there are packages that add suffix instead.\n\nIdea here is, source.py module will put sources into raw_sources + \u003cwhatever suffix\u003e, now dot needs to be set here, because these suffixes are determined here in fetch.py scripts.\n\nWe can also do the handling later, but I avoided it for two reasons:\n  * Duplicate logic between fetch.py and source.py (fetch.py will need to have it to determine download url)\n  * Makes it a bit hard to understand looking at source.py, if we decide to randomly add logic around it there.",
+      "parentUuid": "0045cc4a_64a3b600",
+      "range": {
+        "startLine": 32,
+        "startChar": 19,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "41fdf14894810d575ad8148930de074559536ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
