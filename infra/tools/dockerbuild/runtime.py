@@ -184,7 +184,7 @@ class System(object):
       kwargs['env'].update(env)
 
     stdout_lines = []
-    proc = subprocess.Popen(args, **kwargs)
+    proc = subprocess.Popen(args, shell=True, **kwargs)
 
     if kwargs['stdout'] is subprocess.PIPE:
       for stdout_line in iter(proc.stdout.readline, ""):
