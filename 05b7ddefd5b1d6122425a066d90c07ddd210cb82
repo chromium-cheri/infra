@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff6e5bf1_b446cd84",
+        "filename": "chromeperf/src/chromeperf/pinpoint/models/exploration.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-11-05T08:36:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e81e6240_50f98d63",
+      "revId": "05b7ddefd5b1d6122425a066d90c07ddd210cb82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12607675_4add6444",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-11-05T05:14:25Z",
       "side": 1,
       "message": "Please rename speculate either by just lower-casing and snake-casing.",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 13
+      },
+      "revId": "05b7ddefd5b1d6122425a066d90c07ddd210cb82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94df6ba4_007ec3c6",
+        "filename": "chromeperf/src/chromeperf/pinpoint/models/exploration.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-11-05T08:36:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12607675_4add6444",
       "range": {
         "startLine": 52,
         "startChar": 4,
