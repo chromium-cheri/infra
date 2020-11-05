@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0000f561_6ae4c1e2",
+        "filename": "3pp/gcloud/fetch.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-05T14:31:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32133767_77aae4aa",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "34296559a390293750a346aad128660723d96619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "867752e3_1bb7d952",
@@ -54,6 +78,24 @@
       "writtenOn": "2020-11-05T05:35:48Z",
       "side": 1,
       "message": "nit: Use python2 syntax for consistency. i.e. print json.dumps(partial_manifest)",
+      "revId": "34296559a390293750a346aad128660723d96619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad7d00ec_435c76f7",
+        "filename": "3pp/gcloud/fetch.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-05T14:31:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "867752e3_1bb7d952",
       "revId": "34296559a390293750a346aad128660723d96619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
