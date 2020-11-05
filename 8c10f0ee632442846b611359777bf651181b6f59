@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a32e9625_8574d472",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/cmd/save.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-11-05T18:12:45Z",
+      "side": 1,
+      "message": "Don\u0027t modify arguments. If an argument is modified, return it so that the intent is obvious at callsite.\n\n  req, err :\u003d ensureNoProtectedStateOverwrite(req, loader)\n\nis clearer than\n\n  err :\u003d ensureNoProtectedStateOverwrite(req, loader) // changes req",
+      "range": {
+        "startLine": 169,
+        "startChar": 37,
+        "endLine": 169,
+        "endChar": 80
+      },
+      "revId": "8c10f0ee632442846b611359777bf651181b6f59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "889df37c_d96ee756",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/cmd/save.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-11-05T18:12:45Z",
+      "side": 1,
+      "message": "Use a map\n\nprotectedDUTStates \u003d map[dutstate.State]bool {\n  dutstate.NeedsDeploy: true,\n  dutstate.NeedsReplacement: true,\n}\n\n...\n\nif protectedDUTStates[currentDUTState.State] {\n}",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 52
+      },
+      "revId": "8c10f0ee632442846b611359777bf651181b6f59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d48e74d_612e371d",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/cmd/save.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-11-05T18:12:45Z",
+      "side": 1,
+      "message": "Use luci library for logging.\n\n logging.Warningf(ctx, ...)",
+      "range": {
+        "startLine": 177,
+        "startChar": 7,
+        "endLine": 177,
+        "endChar": 13
+      },
+      "revId": "8c10f0ee632442846b611359777bf651181b6f59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
