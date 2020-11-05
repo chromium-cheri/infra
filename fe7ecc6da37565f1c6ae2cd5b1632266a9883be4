@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "509ebfed_924a6f81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-11-05T07:45:54Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "fe7ecc6da37565f1c6ae2cd5b1632266a9883be4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6829da9d_90794abe",
+        "filename": "chromeperf/src/chromeperf/pinpoint/comparison.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-11-05T07:45:54Z",
+      "side": 1,
+      "message": "COMPARE_RESULT_UNSPECIFIED instead?",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "fe7ecc6da37565f1c6ae2cd5b1632266a9883be4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c576290e_c72de727",
+        "filename": "chromeperf/src/chromeperf/pinpoint/models/compare/compare.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-11-05T07:45:54Z",
+      "side": 1,
+      "message": "Please reflow docstrings and comments.",
+      "revId": "fe7ecc6da37565f1c6ae2cd5b1632266a9883be4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de2153a_1789d75b",
+        "filename": "chromeperf/src/chromeperf/pinpoint/models/compare/kolmogorov_smirnov.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-11-05T07:45:54Z",
+      "side": 1,
+      "message": "It\u0027s not that important right now, but this is really a `kolmogorov_smirnov_test`.\n\nIt might even be more readable as `ks_test`, but something to think about.",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "fe7ecc6da37565f1c6ae2cd5b1632266a9883be4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
