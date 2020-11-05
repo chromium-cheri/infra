@@ -184,7 +184,9 @@ class System(object):
       kwargs['env'].update(env)
 
     stdout_lines = []
-    proc = subprocess.Popen(args, **kwargs)
+    # shell=True is necessary on Windows for expanding PATHEXT. For example, to
+    # execute 'python' which in depot_tools on Windows is actually 'python.bat'.
+    proc = subprocess.Popen(args, shell=True, **kwargs)
 
     if kwargs['stdout'] is subprocess.PIPE:
       for stdout_line in iter(proc.stdout.readline, ""):
