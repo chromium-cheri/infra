@@ -16,6 +16,24 @@
       "message": "It should be a single CL, otherwise the deployment will break until both land. Please add this change to https://chromium-review.googlesource.com/c/infra/infra/+/2520119.",
       "revId": "1da00f200e90a6f8ddc9695e325de829ad4e12c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ead69d_3e3f4a63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-05T19:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4121671c_d53efd44",
+      "revId": "1da00f200e90a6f8ddc9695e325de829ad4e12c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
