@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e4322f_f1df0199",
+        "filename": "infra/tools/dockerbuild/runtime.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-05T02:26:18Z",
+      "side": 1,
+      "message": "Could any of the args contain characters that need to be escaped using shlex.quote() ?",
+      "range": {
+        "startLine": 189,
+        "startChar": 40,
+        "endLine": 189,
+        "endChar": 44
+      },
+      "revId": "3e677660ef78af50aaff3d30623d8253832bab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
