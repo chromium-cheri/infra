@@ -3,7 +3,7 @@
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
 
-"""Tests for issue tracker bizobj functions."""
+"""Tests for issue  bizobj functions."""
 from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
@@ -1669,6 +1669,27 @@ class BizobjTest(unittest.TestCase):
     with self.assertRaises(ValueError):
       tracker_bizobj.ApplyIssueDelta(self.cnxn, self.services.issue, issue,
           delta, self.config)
+
+  def testApplyIssueDelta_RemoveMergedInto(self):
+    self.services.issue.TestAddIssue(fake.MakeTestIssue(
+        1, 2, 'Summary', 'New', 111, issue_id=6789))
+    issue = tracker_pb2.Issue(status='New', owner_id=111, merged_into=6789)
+    delta = tracker_pb2.IssueDelta(merged_into=0)
+    amendments, impacted_iids = tracker_bizobj.ApplyIssueDelta(
+        self.cnxn, self.services.issue, issue, delta, self.config)
+    self.assertEqual(1, len(amendments))
+    logging.info(amendments)
+    self.assertEqual(1, 2)
+
+  def testApplyIssueDelta_RemoveExternalMergedInto(self):
+    issue = tracker_pb2.Issue(status='New', owner_id=111, merged_into=6789)
+    delta = tracker_pb2.IssueDelta(merged_into=0)
+    amendments, impacted_iids = tracker_bizobj.ApplyIssueDelta(
+        self.cnxn, self.services.issue, issue, delta, self.config)
+    self.assertEqual(1, len(amendments))
+    logging.info(amendments)
+    self.assertEqual(1, 2)
+
 
   def testApplyIssueBlockRelationChanges(self):
     """We can apply blocking and blocked_on relation changes to an issue."""
