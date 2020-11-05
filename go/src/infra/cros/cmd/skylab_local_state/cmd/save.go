@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 	"io/ioutil"
+	"log"
 	"os"
 	"path/filepath"
 	"strings"
@@ -26,6 +27,14 @@ import (
 	"infra/cros/cmd/skylab_local_state/ufs"
 	"infra/libs/cros/dutstate"
 )
+
+// DUT states that should never be overwritten.
+var protectedDUTStates = []dutstate.State{
+	dutstate.NeedsDeploy,
+	dutstate.NeedsReplacement,
+}
+
+type stateLoader func(autotestDir string, dutID string) (*lab_platform.DutState, error)
 
 // Save subcommand: Update the bot state json file.
 func Save(authOpts auth.Options) *subcommands.Command {
@@ -89,6 +98,10 @@ func (c *saveRun) innerRun(a subcommands.Application, args []string, env subcomm
 		return err
 	}
 
+	if err := ensureNoProtectedStateOverwrite(&request, GetDutState); err != nil {
+		return err
+	}
+
 	i, err := getHostInfo(request.ResultsDir, request.DutName)
 
 	if err != nil {
@@ -145,6 +158,26 @@ func validateSaveRequest(request *skylab_local_state.SaveRequest) error {
 
 	if len(missingArgs) > 0 {
 		return fmt.Errorf("no %s provided", strings.Join(missingArgs, ", "))
+	}
+
+	return nil
+}
+
+// ensureNoProtectedStateOverwrite checks if the current DUT state is in the
+// list of states we should not overwrite, and modifies the request to leave
+// the state untouched if so.
+func ensureNoProtectedStateOverwrite(saveRequest *skylab_local_state.SaveRequest, getDutState stateLoader) error {
+	currentDUTState, err := getDutState(saveRequest.Config.AutotestDir, saveRequest.DutId)
+	if err != nil {
+		return err
+	}
+
+	for _, protectedState := range protectedDUTStates {
+		if currentDUTState.State == protectedState.String() {
+			log.Printf("Not saving requested DUT state %s, since current DUT state is %s, which should never be overwritten", saveRequest.DutState, currentDUTState.State)
+			saveRequest.DutState = currentDUTState.State
+			break
+		}
 	}
 
 	return nil
