@@ -81,6 +81,24 @@
       "parentUuid": "f348c5dd_aa2b9783",
       "revId": "0150de6936228275dd60a251df03a1c377801daa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "577b5998_c60f8064",
+        "filename": "3pp/gcloud/fetch.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-05T04:48:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8caef7d_f611611f",
+      "revId": "0150de6936228275dd60a251df03a1c377801daa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
