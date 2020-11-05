@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0045cc4a_64a3b600",
+        "filename": "3pp/gsutil/fetch.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-05T02:44:26Z",
+      "side": 1,
+      "message": "We\u0027ll always output some extension, right, depending on the file type?\n\nIf so, it seems like perhaps it should not be prefixed with a dot in the individual fetch.py scripts, and instead that should be handed in source.py.",
+      "range": {
+        "startLine": 32,
+        "startChar": 19,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "41fdf14894810d575ad8148930de074559536ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
