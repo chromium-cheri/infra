@@ -21,7 +21,11 @@ vars = {
 deps = {
   "luci":
      "{chromium_git}/infra/luci/luci-py@" +
+<<<<<<< PATCH SET (cb974e /changes/*~*/message)
+     "231a6fb761b7e91242efe43d43b6ffc5c754741f",
+=======
      "aa0d58bda3ffa170692181fe426d71a8dc09d94b",
+>>>>>>> BASE      (ee3c2c Roll luci-go from 23e3ce715975 to 0dfb7071da8c (1 revision))
 
   "go/src/go.chromium.org/luci":
      "{chromium_git}/infra/luci/luci-go@" +
