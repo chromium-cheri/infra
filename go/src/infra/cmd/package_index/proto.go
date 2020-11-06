@@ -249,7 +249,9 @@ func protoTargetProcessor(ctx context.Context, rootPath, outDir, corpus, buildCo
 
 // IsProtoTarget returns true if t is a proto target.
 func (t *gnTarget) IsProtoTarget() bool {
-	return strings.HasSuffix(t.targetInfo.Script, "/protoc_wrapper.py")
+	return strings.HasSuffix(t.targetInfo.Script, "/protoc_wrapper.py") ||
+		(strings.HasSuffix(t.targetInfo.Script, "/python2_action.py") &&
+			strings.HasSuffix(t.targetInfo.Args[0], "/protoc_wrapper.py"))
 }
 
 // normpath is a helper function that returns a clean path of argPath relative to the protoTarget.
