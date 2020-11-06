@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac3a18b_5454254c",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-06T19:50:30Z",
+      "side": 1,
+      "message": "can you rm -rf it then?",
+      "revId": "7a6b8213f107fdcc32c726727b89f492a80b76f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab585ef_448d7ce3",
+        "filename": "go/src/infra/tricium/docs/contribute.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-06T19:50:30Z",
+      "side": 1,
+      "message": "keep this as impl detail. Instruct instead users to use api.tricium.emit_results.",
+      "range": {
+        "startLine": 11,
+        "startChar": 49,
+        "endLine": 12,
+        "endChar": 11
+      },
+      "revId": "7a6b8213f107fdcc32c726727b89f492a80b76f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
