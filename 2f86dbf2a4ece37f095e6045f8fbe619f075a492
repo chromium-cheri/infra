@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f92ca9b_69f7f51c",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-11-06T17:18:05Z",
+      "side": 1,
+      "message": "Isn\u0027t there no need to do that because on the next line, the operation is deleted from the map itself?",
+      "parentUuid": "f55bf9a6_2dfe0959",
+      "revId": "2f86dbf2a4ece37f095e6045f8fbe619f075a492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "032cd23b_2aebc763",
         "filename": "go/src/infra/libs/lro/manager.go",
         "patchSetId": 9
@@ -31,6 +49,24 @@
       "writtenOn": "2020-11-05T20:45:25Z",
       "side": 1,
       "message": "The channel should already be closed since we\u0027re only expiring already finished operations here.",
+      "revId": "2f86dbf2a4ece37f095e6045f8fbe619f075a492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f0fd8d6_89e93591",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-11-06T17:18:05Z",
+      "side": 1,
+      "message": "Will fix, guess it was right the first time",
+      "parentUuid": "032cd23b_2aebc763",
       "revId": "2f86dbf2a4ece37f095e6045f8fbe619f075a492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
