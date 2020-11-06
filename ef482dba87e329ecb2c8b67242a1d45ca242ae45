@@ -46,6 +46,30 @@
       },
       "revId": "ef482dba87e329ecb2c8b67242a1d45ca242ae45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fa89ed5_babbf0c4",
+        "filename": "3pp/git/fetch_win.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-06T05:46:17Z",
+      "side": 1,
+      "message": "Oh, interesting. I had been thinking of \u0027ext\u0027 as being specifically for a file extension.\n\nI now see why you\u0027re doing this, but I think it\u0027s difficult to follow - someone reading this script has to understand exactly how source.py will be constructing the filename later. I think it would be clearer if there was a json field called something like \"filename\" that contains just asset_name, and then let all of the naming logic be handled in one place in source.py.\n\nI\u0027d be happy to have a chat next week about this to make sure we\u0027re on the same page.",
+      "parentUuid": "8d75b56f_9b729494",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 74,
+        "endChar": 13
+      },
+      "revId": "ef482dba87e329ecb2c8b67242a1d45ca242ae45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
