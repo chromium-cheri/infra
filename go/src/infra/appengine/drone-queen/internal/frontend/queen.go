@@ -15,6 +15,7 @@
 package frontend
 
 import (
+	"strings"
 	"time"
 
 	"github.com/golang/protobuf/ptypes"
@@ -83,7 +84,7 @@ func (q *DroneQueenImpl) ReportDrone(ctx context.Context, req *api.ReportDroneRe
 	// Assign new DUTs.
 	var duts []*entities.DUT
 	f = func(ctx context.Context) error {
-		duts, err = queries.AssignNewDUTs(ctx, id, req.GetLoadIndicators())
+		duts, err = queries.AssignNewDUTs(ctx, id, req.GetLoadIndicators(), strings.HasPrefix(req.GetDroneDescription(), "satlab"))
 		return err
 	}
 	if err = datastore.RunInTransaction(ctx, f, nil); err != nil {
@@ -190,7 +191,7 @@ func (q *DroneQueenImpl) DeclareDuts(ctx context.Context, req *api.DeclareDutsRe
 		// Add newly declared DUTs.
 		k := entities.DUTGroupKey(ctx)
 		for _, dut := range newDUTs {
-			if err := datastore.Put(ctx, &entities.DUT{ID: dut, Group: k}); err != nil {
+			if err := datastore.Put(ctx, &entities.DUT{ID: dut, Group: k, Satlab: strings.HasPrefix(string(dut), "satlab")}); err != nil {
 				return errors.Annotate(err, "add DUT %s", dut).Err()
 			}
 		}
