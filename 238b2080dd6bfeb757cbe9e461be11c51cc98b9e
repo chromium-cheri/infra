@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a533c19_58fc230d",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2020-11-06T22:07:16Z",
+      "side": 1,
+      "message": "Is the the drone name or the chromebox hostname?",
+      "range": {
+        "startLine": 87,
+        "startChar": 116,
+        "endLine": 87,
+        "endChar": 122
+      },
+      "revId": "238b2080dd6bfeb757cbe9e461be11c51cc98b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c05fb2e0_4b01ef40",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2020-11-06T22:07:16Z",
+      "side": 1,
+      "message": "I\u0027m planning to add DUTs for satlab as satlab-chromeos*-row*-rack*-host*, is it possible to change this to check prefix.",
+      "range": {
+        "startLine": 194,
+        "startChar": 81,
+        "endLine": 194,
+        "endChar": 90
+      },
+      "revId": "238b2080dd6bfeb757cbe9e461be11c51cc98b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c12877b_ed7c70ae",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/queries.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2020-11-06T22:07:16Z",
+      "side": 1,
+      "message": "Is it possible to set the default value as false?",
+      "range": {
+        "startLine": 109,
+        "startChar": 105,
+        "endLine": 109,
+        "endChar": 109
+      },
+      "revId": "238b2080dd6bfeb757cbe9e461be11c51cc98b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
