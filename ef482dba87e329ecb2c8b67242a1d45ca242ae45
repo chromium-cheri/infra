@@ -22,6 +22,30 @@
       },
       "revId": "ef482dba87e329ecb2c8b67242a1d45ca242ae45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d75b56f_9b729494",
+        "filename": "3pp/git/fetch_win.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-06T05:31:34Z",
+      "side": 1,
+      "message": "Checking out the download URL asset_name is like git-v-x.y.z.tar.gz.\n\nFor source package we have raw_source + ext, hence instead of having it as `raw_sourcegit-v-x.y.z.tar.gz`, I added hyphen for it to be: raw_sources-git-v-x.y.z.tar.gz.",
+      "parentUuid": "e7ec5049_c02820a7",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 74,
+        "endChar": 13
+      },
+      "revId": "ef482dba87e329ecb2c8b67242a1d45ca242ae45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
