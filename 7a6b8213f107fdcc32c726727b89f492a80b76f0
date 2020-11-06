@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8706db2_cff4756e",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-11-06T19:53:05Z",
+      "side": 1,
+      "message": "I actually started to do this, but a bunch of tests in Tricium use it, so it took longer than I wanted to spend to get all the tests to pass again. Given that it\u0027s been unused for years (along with multi-platform functionality of Tricium), I think it\u0027s OK to just leave it here until we delete Tricium, nobody will use it before then.",
+      "parentUuid": "6ac3a18b_5454254c",
+      "revId": "7a6b8213f107fdcc32c726727b89f492a80b76f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ab585ef_448d7ce3",
