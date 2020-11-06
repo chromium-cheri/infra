@@ -22,6 +22,30 @@
       },
       "revId": "62edaf3a710d95b3b5d443eb79c420f2af1fcfb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff1dba95_81c04db0",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-11-06T06:26:49Z",
+      "side": 1,
+      "message": "Ack. Will implement in new CL.",
+      "parentUuid": "b226657d_4265117e",
+      "range": {
+        "startLine": 863,
+        "startChar": 31,
+        "endLine": 863,
+        "endChar": 54
+      },
+      "revId": "62edaf3a710d95b3b5d443eb79c420f2af1fcfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
