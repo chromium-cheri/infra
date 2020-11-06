@@ -2051,8 +2051,13 @@ class WorkEnv(object):
       # ie: when an issue is marked as blockedOn another or similar.
       imp_amendments = changes.imp_amendments_by_iid.get(iid)
       if imp_amendments:
+        content = ''
+        for am in imp_amendments:
+          if am.field is tracker_pb2.FieldID.MERGEDINTO:
+            content = ('Some issues have been merged into'
+            ' or un-merged from this one.')
         impacted_comments_by_iid[iid] = self.services.issue.CreateIssueComment(
-            self.mc.cnxn, issue, self.mc.auth.user_id, '',
+            self.mc.cnxn, issue, self.mc.auth.user_id, content,
             amendments=imp_amendments, commit=False)
     issues_to_reindex = set(
         comments_by_iid.keys() + impacted_comments_by_iid.keys())
