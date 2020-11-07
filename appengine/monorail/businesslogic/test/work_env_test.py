@@ -3174,21 +3174,31 @@ class WorkEnvTest(unittest.TestCase):
 
     # We expect all issues to have a description comment and the comment(s)
     # added from the ModifyIssues() changes.
-    def CheckComment(issue_id, exp_amendments, exp_amendments_imp):
+    def CheckComment(
+        issue_id, exp_amendments, exp_amendments_imp, imp_comment_content=''):
       (_desc, comment, comment_imp
       ) = self.services.issue.comments_by_iid[issue_id]
       self.assertEqual(comment.amendments, exp_amendments)
       self.assertEqual(comment.content, content)
       self.assertEqual(comment_imp.amendments, exp_amendments_imp)
-      self.assertEqual(comment_imp.content, '')
+      self.assertEqual(comment_imp.content, imp_comment_content)
       return comment, comment_imp
 
     # Merge changes result in the same Amendment shape for merging into and
-    # from.
+    # from. Merged from Comments
+    # (e.g. 'Another issue was merged into the target issue')
+    # get additional comment content to clarify the merge direction.
     comment_merge_a, comment_merge_a_imp = CheckComment(
-        issue_merge_a.issue_id, exp_amendments_merge_a, exp_amendments_merge_a)
+        issue_merge_a.issue_id,
+        exp_amendments_merge_a,
+        exp_amendments_merge_a,
+        imp_comment_content=work_env._MERGED_INTO_COMMENT)
     comment_merge_b, comment_merge_b_imp = CheckComment(
-        issue_merge_b.issue_id, exp_amendments_merge_b, exp_amendments_merge_b)
+        issue_merge_b.issue_id,
+        exp_amendments_merge_b,
+        exp_amendments_merge_b,
+        imp_comment_content=work_env._MERGED_INTO_COMMENT)
+
     comment_block_a, comment_block_a_imp = CheckComment(
         issue_block_a.issue_id, exp_amendments_block_a,
         exp_amendments_block_a_imp)
@@ -3447,7 +3457,7 @@ class WorkEnvTest(unittest.TestCase):
     (_desc, imp_comment
     ) = self.services.issue.comments_by_iid[imp_issue.issue_id]
     self.assertEqual(imp_comment.amendments, exp_amendments_imp)
-    self.assertEqual(imp_comment.content, '')
+    self.assertEqual(imp_comment.content, work_env._MERGED_INTO_COMMENT)
 
     # Check stars correct.
     self.assertEqual(
