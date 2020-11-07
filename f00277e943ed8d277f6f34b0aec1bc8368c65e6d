@@ -224,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "892e39e9_b964d2f7",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-11-07T02:51:30Z",
+      "side": 1,
+      "message": "A demo run sounds not so concrete. I checked where they\u0027re generated in |CalculateAbsolutePercentages| and | CalculateIncrementalPercentages|. |path|s in incremental_percentages should be a subset of |path|s in absolute_percentages for the same data, so there won\u0027t be missing paths.\n\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/findit/services/code_coverage/code_coverage_util.py;drc\u003da8581f38675e40353058128e34611ccd9f0b698b;l\u003d391",
+      "parentUuid": "91dcadcf_12271fd4",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 38
+      },
+      "revId": "f00277e943ed8d277f6f34b0aec1bc8368c65e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d1d4eca_a8c08376",

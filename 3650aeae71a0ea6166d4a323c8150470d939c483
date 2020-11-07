@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8273238_50952554",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-11-07T02:51:30Z",
+      "side": 1,
+      "message": "More than is is changed in this CL. (e.g. time_delta: 7 -\u003e 2 days)\n\nCould you add more info in main body of commit message?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "3650aeae71a0ea6166d4a323c8150470d939c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f400272e_34b9354b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-11-07T02:51:30Z",
+      "side": 1,
+      "message": "LGTM with some nit in formatting and commit message.",
+      "revId": "3650aeae71a0ea6166d4a323c8150470d939c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa2bb0a6_a443d329",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-11-07T02:51:30Z",
+      "side": 1,
+      "message": "remove 2 spaces to make it consistent with the function below?",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 4
+      },
+      "revId": "3650aeae71a0ea6166d4a323c8150470d939c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f443a85f_aec067e4",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-11-07T02:51:30Z",
+      "side": 1,
+      "message": "remove 2 spaces?",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 4
+      },
+      "revId": "3650aeae71a0ea6166d4a323c8150470d939c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df28da14_279f56c9",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-11-07T02:51:30Z",
+      "side": 1,
+      "message": "Indent before each argument?",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 15
+      },
+      "revId": "3650aeae71a0ea6166d4a323c8150470d939c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
