@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3549fe16_e61b65f0",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2020-11-09T17:35:58Z",
+      "side": 1,
+      "message": "Are you going to change drone agent to send this information?",
+      "range": {
+        "startLine": 87,
+        "startChar": 116,
+        "endLine": 87,
+        "endChar": 122
+      },
+      "revId": "bbdded9b04385bd962c712e20654c41461bbad72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
