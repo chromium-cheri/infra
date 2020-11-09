@@ -16,6 +16,24 @@
       "message": "lgtm. Please also let git core team know if you haven\u0027t already. I\u0027m mostly worried about:\n\n\n\"fetch-pack: expected keep then TAB at start of http-fetch output\"\n\"fetch-pack: expected hash then LF at end of http-fetch output\"\n\"fetch-pack: pack downloaded from %s does not match expected hash %.*s\"",
       "revId": "b33ae07460c8e55d8036cc211560dff2f6f9f6d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a949d418_b9816b14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1312822
+      },
+      "writtenOn": "2020-11-09T18:21:19Z",
+      "side": 1,
+      "message": "I confirmed the list with Jonathan (CC\u0027d) over chat to make sure it was reasonable. We actually saw transient \"fetch-pack: expected keep then TAB at start of http-fetch output\" already.",
+      "parentUuid": "f75d4c06_9ccf3644",
+      "revId": "b33ae07460c8e55d8036cc211560dff2f6f9f6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
