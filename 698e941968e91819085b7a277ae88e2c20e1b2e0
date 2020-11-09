@@ -16,6 +16,29 @@
       "message": "Hi Dean,\nCould you please do a python readability review.\n\nThanks!",
       "revId": "698e941968e91819085b7a277ae88e2c20e1b2e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e16b156_2b502f5a",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-11-09T17:26:46Z",
+      "side": 1,
+      "message": "formatting seems to be off.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 7
+      },
+      "revId": "698e941968e91819085b7a277ae88e2c20e1b2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

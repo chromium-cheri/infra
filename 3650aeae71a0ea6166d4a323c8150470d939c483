@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a4d25ee_7e056d14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-11-09T17:26:46Z",
+      "side": 1,
+      "message": "Good point! Should it be moved to a separate CL?",
+      "parentUuid": "f8273238_50952554",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "3650aeae71a0ea6166d4a323c8150470d939c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f400272e_34b9354b",
@@ -37,6 +61,52 @@
       "writtenOn": "2020-11-07T02:51:30Z",
       "side": 1,
       "message": "LGTM with some nit in formatting and commit message.",
+      "revId": "3650aeae71a0ea6166d4a323c8150470d939c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15453cc7_0d351b80",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 15
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-11-09T17:26:46Z",
+      "side": 1,
+      "message": "What\u0027s the reason of this change? Can it be documented?",
+      "range": {
+        "startLine": 70,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 26
+      },
+      "revId": "3650aeae71a0ea6166d4a323c8150470d939c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b296a71_2df5f61a",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-11-09T17:26:46Z",
+      "side": 1,
+      "message": "Same here? What is the rationale of this change?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 20
+      },
       "revId": "3650aeae71a0ea6166d4a323c8150470d939c483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
