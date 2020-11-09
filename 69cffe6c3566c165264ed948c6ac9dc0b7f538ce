@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5533b433_ef09ea0e",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 3188,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-11-09T16:57:41Z",
+      "side": 1,
+      "message": "It looks like we merged issue_merge_a and issue_merge_b. Should we also test that an unmerge leaves the same comment?",
+      "range": {
+        "startLine": 3188,
+        "startChar": 12,
+        "endLine": 3188,
+        "endChar": 32
+      },
+      "revId": "69cffe6c3566c165264ed948c6ac9dc0b7f538ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
