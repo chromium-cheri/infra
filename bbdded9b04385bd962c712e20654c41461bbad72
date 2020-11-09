@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff3fedb9_2ab5a90d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-09T18:44:46Z",
+      "side": 1,
+      "message": "Weren\u0027t you going to hard code a list of DUTs and the satlab drone?  This looks much too close to a permanent hacky solution.",
+      "revId": "bbdded9b04385bd962c712e20654c41461bbad72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3549fe16_e61b65f0",
