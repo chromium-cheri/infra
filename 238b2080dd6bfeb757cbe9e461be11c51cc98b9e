@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbbaafad_172f4577",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-11-09T18:14:23Z",
+      "side": 1,
+      "message": "it is the name of the drone container",
+      "parentUuid": "8a533c19_58fc230d",
+      "range": {
+        "startLine": 87,
+        "startChar": 116,
+        "endLine": 87,
+        "endChar": 122
+      },
+      "revId": "238b2080dd6bfeb757cbe9e461be11c51cc98b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c05fb2e0_4b01ef40",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e6abde3_2c20961a",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-11-09T18:14:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c05fb2e0_4b01ef40",
+      "range": {
+        "startLine": 194,
+        "startChar": 81,
+        "endLine": 194,
+        "endChar": 90
+      },
+      "revId": "238b2080dd6bfeb757cbe9e461be11c51cc98b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c12877b_ed7c70ae",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-11-06T22:07:16Z",
       "side": 1,
       "message": "Is it possible to set the default value as false?",
+      "range": {
+        "startLine": 109,
+        "startChar": 105,
+        "endLine": 109,
+        "endChar": 109
+      },
+      "revId": "238b2080dd6bfeb757cbe9e461be11c51cc98b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e61d1090_4d235b9b",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/queries.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-11-09T18:14:23Z",
+      "side": 1,
+      "message": "No, Go does not support default argument",
+      "parentUuid": "3c12877b_ed7c70ae",
       "range": {
         "startLine": 109,
         "startChar": 105,
