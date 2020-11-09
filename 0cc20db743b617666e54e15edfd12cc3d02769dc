@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a34df753_fef40dc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-11-09T20:57:12Z",
+      "side": 1,
+      "message": "PTAL, fixing a filter rule bug where the rules weren\u0027t showing up when users type comments since this is important ChromeOS platform\u0027s migration. ",
+      "revId": "0cc20db743b617666e54e15edfd12cc3d02769dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
