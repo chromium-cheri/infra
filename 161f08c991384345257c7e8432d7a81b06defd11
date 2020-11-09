@@ -16,6 +16,24 @@
       "message": "Nit: should this be \"retrieves updated config\"?",
       "revId": "161f08c991384345257c7e8432d7a81b06defd11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ffea8c_56e8b7cd",
+        "filename": "go/src/infra/appengine/rubber-stamper/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-09T20:49:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95ee5a06_0c33013f",
+      "revId": "161f08c991384345257c7e8432d7a81b06defd11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
