@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3555c0b_f1e8c675",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-11-09T19:44:47Z",
+      "side": 1,
+      "message": "We will have multiple DUTs and possible multiple satlab drones. It would be too much to hardcode by the name, also the datastore does not really support not equal or wildcard. We also don\u0027t want to get the satlab DUTs to normal drones and extra logic to drain them out and assign them to the satlab drones. I figure this is a better solution that would not effect current production. It would not be a permanent solution since it cannot differentiate between satlab drones and DUTs. In the full solution of the satlab, the assignment of satlab drone to certain DUT must be exact.",
+      "parentUuid": "ff3fedb9_2ab5a90d",
+      "revId": "bbdded9b04385bd962c712e20654c41461bbad72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3549fe16_e61b65f0",
