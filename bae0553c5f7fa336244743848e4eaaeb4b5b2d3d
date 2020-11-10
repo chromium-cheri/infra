@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f943043_868c9ddb",
+        "filename": "3pp/lessmsi/fetch_win.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-10T05:47:59Z",
+      "side": 1,
+      "message": "Looks like no need to declare asset_name here anymore.",
+      "range": {
+        "startLine": 51,
+        "startChar": 14,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "bae0553c5f7fa336244743848e4eaaeb4b5b2d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
