@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d082f0c_edb13e34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-11-10T00:57:35Z",
+      "side": 1,
+      "message": "PTAL, fixing a user-reported accessibility bug. \n\nDemo here: https://36182-4ff7bdc-tainted-zhangtiff-chops-button-dot-monorail-dev.appspot.com/\n\nKnown regressions from this change: \n- It\u0027s no longer possible to directly set the padding on a \u003cchops-button\u003e by applying padding to a chops-button {} declaration. You have to set --chops-button-padding instead - otherwise the padding will not be applied to the right element, and you will get a button where the padded area is un-clickable. (Having a clean CSS styling API for \u003cchops-button\u003e is the reason why a \u003cbutton\u003e element wasn\u0027t used in the first place, but I don\u0027t think this is worth losing accessibility over.)\n- Text centering has been changed as a result of the changed CSS + DOM structure. Wasn\u0027t able to find out why this is the case, but left it for now. \n\nConsiderations for the future: \n- Given that \u003cchops-button\u003e is essentially reduced to only a bit of styling for buttons, we could probably convert \u003cchops-button\u003e into just a shared style for the \u003cbutton\u003e element, including with a general recommendation that Chops apps use shared styles for this purpose, rather than custom elements. This is in line with the pattern used for styling buttons in pwa-starter-kit. ",
+      "revId": "55e92e6eb24571201aadd8c2b4d485eb1e08cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
