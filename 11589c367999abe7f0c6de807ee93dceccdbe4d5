@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ce07f3_c8571981",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-10T21:40:27Z",
+      "side": 1,
+      "message": "You don\u0027t need to use Sprintf with Errorf as Errorf does formatting.\n\nYou also don\u0027t need the error annotation `\"FetchCrashes %s: %s\", req.Dut`  Normally when returning errors in Go you do want such annotation to add context, but this is implementing a gRPC method, so the error goes to the client rather than local Go code.  The client should attach the gRPC call context to the error when reporting or logging to suit the client\u0027s needs.",
+      "range": {
+        "startLine": 214,
+        "startChar": 53,
+        "endLine": 214,
+        "endChar": 60
+      },
+      "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "826d3153_d55e878a",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-10T21:40:27Z",
+      "side": 1,
+      "message": "stdoutReaderErr is very verbose, prefer err (doesn\u0027t look like there\u0027s a reason to store this error specially).",
+      "range": {
+        "startLine": 223,
+        "startChar": 15,
+        "endLine": 223,
+        "endChar": 30
+      },
+      "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e61daedc_9425274e",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-10T21:40:27Z",
+      "side": 1,
+      "message": "You can make this an array if this is fixed size, [8]byte.  It will be possible to stack allocate instead (making a slice is always on the heap).  You can make the slice header with sizeBytes[:]",
+      "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "605c022f_25bf20e7",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-10T21:40:27Z",
+      "side": 1,
+      "message": "s/8/len(sizeBytes)/ avoiding duplicated magic numbers.",
+      "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a9fa7d9_193bddb8",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-10T21:40:27Z",
+      "side": 1,
+      "message": "Suggest moving the reading of the size header to a helper function.",
+      "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c11b8aa5_9eaa4924",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-10T21:40:27Z",
+      "side": 1,
+      "message": "these var names are too verbose given the small scope, `n, err :\u003d` is sufficient.",
+      "range": {
+        "startLine": 249,
+        "startChar": 3,
+        "endLine": 249,
+        "endChar": 28
+      },
+      "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a62648ff_ccc51c25",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-10T21:40:27Z",
+      "side": 1,
+      "message": "Forgive my math/networking, but why use a 64 bit header if we\u0027re capping it to 32 bit int?",
+      "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11059260_4747cfde",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-10T21:40:27Z",
+      "side": 1,
+      "message": "https://pkg.go.dev/io#ReadFull",
+      "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64a0cb74_adda4ef0",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-10T21:40:27Z",
+      "side": 1,
+      "message": "Recommend https://pkg.go.dev/log\n\nIn any case you should print to stderr\n\nRecommend not printing fancy headers/footers.  Keep each log message self-contained to a single line.  It makes things much more manageable if the stderr needs to be mixed with other streams.\n\nhttps://www.jstorimer.com/blogs/workingwithcode/7766119-when-to-use-stderr-instead-of-stdout",
+      "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
