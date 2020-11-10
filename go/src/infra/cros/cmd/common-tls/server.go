@@ -18,7 +18,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"infra/cros/cmd/common-tls/internal/sshpool"
+	"infra/libs/ssh/sshpool"
 )
 
 type server struct {
@@ -26,7 +26,7 @@ type server struct {
 	grpcServ *grpc.Server
 	// wiringConn is a connection to the wiring service.
 	wiringConn *grpc.ClientConn
-	clientPool *sshpool.Pool
+	clientPool *sshpool.SSHPool
 	sshConfig  *ssh.ClientConfig
 	lroMgr     *lroManager
 }
