@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd969b8a_0c4b793d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-11-10T23:53:50Z",
+      "side": 1,
+      "message": "Commit messages shouldn\u0027t be longer than 72 chars, please see: https://chromium.googlesource.com/chromium/src/+/refs/heads/master/docs/contributing.md#uploading-a-change-for-review",
+      "range": {
+        "startLine": 9,
+        "startChar": 72,
+        "endLine": 9,
+        "endChar": 128
+      },
+      "revId": "86eb12b4f574ad5c400191a480867f46a16d98ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
