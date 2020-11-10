@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69ba3a81_bb29b99a",
+        "filename": "chromeperf/src/chromeperf/pinpoint/service/__init__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-11-10T22:57:53Z",
+      "side": 1,
+      "message": "What is stopping us from doing this from the environment variable or from a flag now? I much prefer that we set this as an input early instead of hard-coding this project name in the code.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 13
+      },
+      "revId": "41adaa0809a778f88ec92b8325924ecd122196c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed3b1ad4_b09ad83b",
+        "filename": "chromeperf/src/chromeperf/pinpoint/service/__init__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-11-10T22:57:53Z",
+      "side": 1,
+      "message": "\u003e \"enviroment\" is a possible misspelling of \"environment\".\n\nPlease fix.",
+      "parentUuid": "b1a606c2_d4e0b61a",
+      "range": {
+        "startLine": 115,
+        "startChar": 32,
+        "endLine": 115,
+        "endChar": 42
+      },
+      "revId": "41adaa0809a778f88ec92b8325924ecd122196c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
