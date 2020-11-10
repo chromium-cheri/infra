@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ebb3e16_e5045fec",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/sshpool/sshpool.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-10T21:21:59Z",
+      "side": 1,
+      "message": "Done in crrev.com/c/2530474",
+      "parentUuid": "5bc52451_a26a2386",
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99b4b948_68c9accd",
@@ -132,6 +150,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0bd738c_56114a8a",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-10T21:21:59Z",
+      "side": 1,
+      "message": "Done in crrev.com/c/2530479",
+      "parentUuid": "ea41d24b_f0c9a196",
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c866459_9699039b",
@@ -155,6 +191,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46788322_463c7edd",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-10T21:21:59Z",
+      "side": 1,
+      "message": "Done in crrev.com/c/2530479",
+      "parentUuid": "9c866459_9699039b",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13cbdcc8_8cb746ef",
@@ -168,6 +228,30 @@
       "writtenOn": "2020-11-04T00:51:25Z",
       "side": 1,
       "message": "method receiver names are usually short, e.g., (e *ConnEndpoint)",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9265aca_2b66a6f5",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-10T21:21:59Z",
+      "side": 1,
+      "message": "Done in crrev.com/c/2530479",
+      "parentUuid": "13cbdcc8_8cb746ef",
       "range": {
         "startLine": 25,
         "startChar": 6,
