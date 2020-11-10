@@ -112,7 +112,9 @@ def _task_context_to_dict(context):
     return d
 
 
-def create_app(client: datastore.Client = datastore.Client()):
+# TODO(fancl): Set project from enviroment or config
+def create_app(client: datastore.Client = datastore.Client(
+    project='chromeperf-firestore-dev')):
     app = flask.Flask(__name__)
 
     @app.route("/debug/jobs/<job_id>", methods=['GET', 'POST', 'PATCH'])
