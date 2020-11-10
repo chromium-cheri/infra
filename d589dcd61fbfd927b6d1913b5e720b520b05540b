@@ -16,6 +16,23 @@
       "message": "Do we need to include the package-lock.json with this review?",
       "revId": "d589dcd61fbfd927b6d1913b5e720b520b05540b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd1fe77_d24469ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-11-10T19:36:41Z",
+      "side": 1,
+      "message": "Thank you for taking on this #a11y issue, Tiffany!\n\nI have not done a thorough review, but I\u0027m excited to see that this PR has more lines removed than added!\n\nIf one of the other reviewers can\u0027t review this by tomorrow afternoon, I will take a closer look then.",
+      "revId": "d589dcd61fbfd927b6d1913b5e720b520b05540b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
