@@ -53,10 +53,18 @@ class NormalizedTask:
     state: str
     dependencies: typing.List[str]
 
+    # Access to the vertices used by evaluate_graph.  This is dangerous because
+    # it's possible an evaluator to mutate the graph via this, breaking the
+    # assumption of evaluate_graph that that does not happen.  Use with great
+    # caution.  (A dict of task.id -> _AdjacencyPair)
+    unsafe_graph_vertices: typing.Optional[object]
+
 
 class _ReconstitutedTaskGraph(
         collections.namedtuple('_ReconstitutedTaskGraph',
                                ('terminal_tasks', 'tasks'))):
+    # terminal_tasks: str
+    # tasks: typing.Dict[str, _AdjacencyPair]
     __slots__ = ()
 
 
@@ -72,7 +80,7 @@ class MalformedGraphError(Error):
     pass
 
 
-def _preprocess_graph(graph):
+def _preprocess_graph(graph: TaskGraph) -> _ReconstitutedTaskGraph:
     if not graph.vertices:
         raise MalformedGraphError('No vertices in graph.')
     vertices = {
@@ -178,10 +186,11 @@ def evaluate_graph(event: event_module.Event, evaluator: Evaluator,
                 # We provide a deep copy of the task, to ensure that the evaluator
                 # cannot modify the graph we're working with directly.
                 result_actions = evaluator(
-                    NormalizedTask(copy.copy(task.id),
-                                   copy.copy(task.vertex_type),
+                    NormalizedTask(task.id,
+                                   task.vertex_type,
                                    copy.deepcopy(task.payload),
-                                   copy.copy(task.state), copy.deepcopy(deps)),
+                                   task.state, copy.deepcopy(deps),
+                                   unsafe_graph_vertices=graph.tasks),
                     event, context)
                 if result_actions:
                     collected_actions.extend(result_actions)
