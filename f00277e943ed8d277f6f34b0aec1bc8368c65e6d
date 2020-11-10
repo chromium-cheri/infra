@@ -248,6 +248,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aabd1c2_c997aee8",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-11-10T17:43:43Z",
+      "side": 1,
+      "message": "\u003e Should be a subset\nI believe they would be same, as same entity data is used to generate these.\n\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/findit/handlers/code_coverage.py;l\u003d830?q\u003dCalculateIncrementalPercentages\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Ffindit%2F",
+      "parentUuid": "892e39e9_b964d2f7",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 38
+      },
+      "revId": "f00277e943ed8d277f6f34b0aec1bc8368c65e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d1d4eca_a8c08376",

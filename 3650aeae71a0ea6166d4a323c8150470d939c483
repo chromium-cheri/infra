@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "87e8f8e8_586928b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-11-10T17:43:43Z",
+      "side": 1,
+      "message": "Took it out of this cl",
+      "parentUuid": "0a4d25ee_7e056d14",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "3650aeae71a0ea6166d4a323c8150470d939c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f400272e_34b9354b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 15
@@ -88,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04d8f999_b7f999ff",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 15
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-11-10T17:43:43Z",
+      "side": 1,
+      "message": "Moved to separate CL",
+      "parentUuid": "15453cc7_0d351b80",
+      "range": {
+        "startLine": 70,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 26
+      },
+      "revId": "3650aeae71a0ea6166d4a323c8150470d939c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b296a71_2df5f61a",
@@ -101,6 +149,30 @@
       "writtenOn": "2020-11-09T17:26:46Z",
       "side": 1,
       "message": "Same here? What is the rationale of this change?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "3650aeae71a0ea6166d4a323c8150470d939c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0771b80_db077c6f",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-11-10T17:43:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b296a71_2df5f61a",
       "range": {
         "startLine": 18,
         "startChar": 0,
@@ -134,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7f4b0d6_d2d8b193",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-11-10T17:43:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa2bb0a6_a443d329",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 4
+      },
+      "revId": "3650aeae71a0ea6166d4a323c8150470d939c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f443a85f_aec067e4",
@@ -157,6 +253,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f64e38_885b2f31",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-11-10T17:43:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f443a85f_aec067e4",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 4
+      },
+      "revId": "3650aeae71a0ea6166d4a323c8150470d939c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df28da14_279f56c9",
@@ -170,6 +290,30 @@
       "writtenOn": "2020-11-07T02:51:30Z",
       "side": 1,
       "message": "Indent before each argument?",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 15
+      },
+      "revId": "3650aeae71a0ea6166d4a323c8150470d939c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ef58101_1a26241b",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-11-10T17:43:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df28da14_279f56c9",
       "range": {
         "startLine": 54,
         "startChar": 2,

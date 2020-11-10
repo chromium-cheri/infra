@@ -39,6 +39,30 @@
       },
       "revId": "698e941968e91819085b7a277ae88e2c20e1b2e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4658deb_e018d546",
+        "filename": "appengine/findit/services/code_coverage/per_cl_metrics.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2020-11-10T17:43:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e16b156_2b502f5a",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 7
+      },
+      "revId": "698e941968e91819085b7a277ae88e2c20e1b2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
