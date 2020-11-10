@@ -22,6 +22,30 @@
       },
       "revId": "8bf4f3e035dd2d4e570a0528e6871277afade0e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f4747d0_eb1d694f",
+        "filename": "3pp/git/fetch_win.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-10T15:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff3422b3_2e4a7de8",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 19
+      },
+      "revId": "8bf4f3e035dd2d4e570a0528e6871277afade0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
