@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0276c140_7ec39d2d",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-10T22:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15ce07f3_c8571981",
+      "range": {
+        "startLine": 214,
+        "startChar": 53,
+        "endLine": 214,
+        "endChar": 60
+      },
+      "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "826d3153_d55e878a",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-10T21:40:27Z",
       "side": 1,
       "message": "stdoutReaderErr is very verbose, prefer err (doesn\u0027t look like there\u0027s a reason to store this error specially).",
+      "range": {
+        "startLine": 223,
+        "startChar": 15,
+        "endLine": 223,
+        "endChar": 30
+      },
+      "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7bf0583_efb43b20",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-10T22:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "826d3153_d55e878a",
       "range": {
         "startLine": 223,
         "startChar": 15,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17a18277_6e7a46c5",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-10T22:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e61daedc_9425274e",
+      "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "605c022f_25bf20e7",
@@ -77,6 +143,24 @@
       "writtenOn": "2020-11-10T21:40:27Z",
       "side": 1,
       "message": "s/8/len(sizeBytes)/ avoiding duplicated magic numbers.",
+      "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39deb79e_004de8e0",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-10T22:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "605c022f_25bf20e7",
       "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +205,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a63485b_2898111a",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-10T22:20:15Z",
+      "side": 1,
+      "message": "Simplified this a lot by using io.ReadFull instead; I think this is now short enough to leave here.",
+      "parentUuid": "5a9fa7d9_193bddb8",
+      "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4adb961e_41f8e319",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-10T22:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c11b8aa5_9eaa4924",
+      "range": {
+        "startLine": 249,
+        "startChar": 3,
+        "endLine": 249,
+        "endChar": 28
+      },
+      "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a62648ff_ccc51c25",
@@ -134,6 +260,24 @@
       "writtenOn": "2020-11-10T21:40:27Z",
       "side": 1,
       "message": "Forgive my math/networking, but why use a 64 bit header if we\u0027re capping it to 32 bit int?",
+      "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d26f380a_251098aa",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-10T22:20:15Z",
+      "side": 1,
+      "message": "because len returns an int (which can be 32-bit) and I was trying to reduce the amount of ugly casting. i agree that this is an unnecessary limitation, though. using casting instead.",
+      "parentUuid": "a62648ff_ccc51c25",
       "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -157,6 +301,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c72852b2_10c1c5be",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-10T22:20:15Z",
+      "side": 1,
+      "message": "Nice! this is a great simplification. Do you think I should read all _size_ bytes at once (up to a megabyte plus a bit of overhead), or keep chunking it by at most messageSize (256KiB)?",
+      "parentUuid": "11059260_4747cfde",
+      "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64a0cb74_adda4ef0",
         "filename": "go/src/infra/cros/cmd/common-tls/server.go",
         "patchSetId": 4
@@ -168,6 +330,24 @@
       "writtenOn": "2020-11-10T21:40:27Z",
       "side": 1,
       "message": "Recommend https://pkg.go.dev/log\n\nIn any case you should print to stderr\n\nRecommend not printing fancy headers/footers.  Keep each log message self-contained to a single line.  It makes things much more manageable if the stderr needs to be mixed with other streams.\n\nhttps://www.jstorimer.com/blogs/workingwithcode/7766119-when-to-use-stderr-instead-of-stdout",
+      "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ccdaf9f_2036b97d",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-10T22:20:15Z",
+      "side": 1,
+      "message": "Done. OK to use the standard logger?",
+      "parentUuid": "64a0cb74_adda4ef0",
       "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
