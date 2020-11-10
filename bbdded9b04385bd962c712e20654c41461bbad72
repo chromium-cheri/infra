@@ -78,6 +78,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d30f0b7_99e9ca37",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-10T21:03:04Z",
+      "side": 1,
+      "message": "Add TODO comments at the temporary code.\n\nBreak out the predicates into separate functions, e.g. isSatlabDrone()",
+      "revId": "bbdded9b04385bd962c712e20654c41461bbad72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7833910_45343ce8",
         "filename": "go/src/infra/appengine/drone-queen/internal/queries/queries.go",
         "patchSetId": 2
