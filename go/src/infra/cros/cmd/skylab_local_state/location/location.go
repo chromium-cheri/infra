@@ -17,27 +17,29 @@ import (
 // The corresponding runs will have IDs ending in "1", "2", etc., e.g.
 // "123456789abcdef1".
 // All runs are nested under the same subdir.
-func ResultsDir(autotestDir string, runID string) string {
-	return filepath.Join(autotestDir, "results", resultsSubDir(runID), runID[len(runID)-1:])
+func ResultsDir(autotestDir string, runID string, testID string) string {
+	return filepath.Join(autotestDir, "results", resultsSubDir(runID), testID, runID[len(runID)-1:])
 }
 
 const gsBucket = "chromeos-autotest-results"
 
 // GSURL constructs the Google Storage URL of the task results archive.
-func GSURL(runID string) string {
+func GSURL(runID string, testID string) string {
 	return fmt.Sprintf(
-		"gs://%s/%s/",
+		"gs://%s/%s/%s/",
 		gsBucket,
 		resultsSubDir(runID),
+		testID,
 	)
 }
 
 // LogsURL constructs a URL to a human-friendly view of the task logs.
-func LogsURL(runID string) string {
+func LogsURL(runID string, testID string) string {
 	return fmt.Sprintf(
-		"https://stainless.corp.google.com/browse/%s/%s/",
+		"https://stainless.corp.google.com/browse/%s/%s/%s/",
 		gsBucket,
 		resultsSubDir(runID),
+		testID,
 	)
 }
 

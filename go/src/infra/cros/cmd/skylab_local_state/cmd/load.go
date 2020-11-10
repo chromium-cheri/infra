@@ -121,7 +121,7 @@ func (c *loadRun) innerRun(a subcommands.Application, args []string, env subcomm
 
 	hostInfo := getFullHostInfo(dut, dutState)
 
-	resultsDir := location.ResultsDir(request.Config.AutotestDir, request.RunId)
+	resultsDir := location.ResultsDir(request.Config.AutotestDir, request.RunId, request.TestId)
 
 	if err := writeHostInfo(resultsDir, request.DutName, hostInfo); err != nil {
 		return err
@@ -131,8 +131,8 @@ func (c *loadRun) innerRun(a subcommands.Application, args []string, env subcomm
 		ProvisionableLabels: dutState.ProvisionableLabels,
 		ResultsDir:          resultsDir,
 		AsyncResults: &skylab_test_runner.AsyncResults{
-			GsUrl:   location.GSURL(request.RunId),
-			LogsUrl: location.LogsURL(request.RunId),
+			GsUrl:   location.GSURL(request.RunId, request.TestId),
+			LogsUrl: location.LogsURL(request.RunId, request.TestId),
 		},
 	}
 

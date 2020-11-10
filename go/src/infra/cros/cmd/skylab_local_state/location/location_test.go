@@ -13,7 +13,15 @@ import (
 )
 
 func TestResultsDir(t *testing.T) {
-	got := location.ResultsDir("/autotest", "fooRunID1")
+	got := location.ResultsDir("/autotest", "fooRunID1", "testID1")
+	want := "/autotest/results/swarming-fooRunID0/testID1/1"
+	if got != want {
+		t.Fatalf("ResultsDir = %s; want = %s", got, want)
+	}
+}
+
+func TestResultsDirWithoutTestId(t *testing.T) {
+	got := location.ResultsDir("/autotest", "fooRunID1", "")
 	want := "/autotest/results/swarming-fooRunID0/1"
 	if got != want {
 		t.Fatalf("ResultsDir = %s; want = %s", got, want)
@@ -21,16 +29,16 @@ func TestResultsDir(t *testing.T) {
 }
 
 func TestGSURL(t *testing.T) {
-	got := location.GSURL("fooRunID1")
-	want := "gs://chromeos-autotest-results/swarming-fooRunID0/"
+	got := location.GSURL("fooRunID1", "testID1")
+	want := "gs://chromeos-autotest-results/swarming-fooRunID0/testID1/"
 	if got != want {
 		t.Fatalf("GsURL = %s; want = %s", got, want)
 	}
 }
 
 func TestLogsURL(t *testing.T) {
-	got := location.LogsURL("fooRunID1")
-	want := "https://stainless.corp.google.com/browse/chromeos-autotest-results/swarming-fooRunID0/"
+	got := location.LogsURL("fooRunID1", "testID1")
+	want := "https://stainless.corp.google.com/browse/chromeos-autotest-results/swarming-fooRunID0/testID1/"
 	if got != want {
 		t.Fatalf("LogsURL = %s; want = %s", got, want)
 	}
