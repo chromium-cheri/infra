@@ -512,6 +512,11 @@ indexes:
     direction: desc
 
 # For Findit v2
+- kind: CompileFailureAnalysis
+  properties:
+  - name: create_time
+  - name: luci_project
+  
 - kind: CompileRerunBuild
   ancestor: yes
   properties:
