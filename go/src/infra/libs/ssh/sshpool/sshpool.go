@@ -11,7 +11,7 @@ import (
 	"golang.org/x/crypto/ssh"
 )
 
-// Pool is a pool of SSH clients to reuse.
+// SSHPool is a pool of SSH clients to reuse.
 //
 // Clients are pooled by the hostname they are connected to.
 //
@@ -24,27 +24,27 @@ import (
 // The user should not close the Client as Pool will close it if bad.
 //
 // The user should Close the pool after use, to free any SSH Clients in the pool.
-type Pool struct {
-	mu     sync.Mutex
-	pool   map[string][]*ssh.Client
-	config *ssh.ClientConfig
+type SSHPool struct {
+	mu      sync.Mutex
+	sshPool map[string][]*ssh.Client
+	config  *ssh.ClientConfig
 }
 
-// New returns a new Pool.
-func New(c *ssh.ClientConfig) *Pool {
-	return &Pool{
-		pool:   make(map[string][]*ssh.Client),
-		config: c,
+// New returns a new SSHPool.
+func New(c *ssh.ClientConfig) *SSHPool {
+	return &SSHPool{
+		sshPool: make(map[string][]*ssh.Client),
+		config:  c,
 	}
 }
 
-// Get returns a good SSH client
-func (p *Pool) Get(host string) (*ssh.Client, error) {
+// Get returns a good SSH client.
+func (p *SSHPool) Get(host string) (*ssh.Client, error) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	for n := len(p.pool[host]) - 1; n >= 0; n-- {
-		c := p.pool[host][n]
-		p.pool[host] = p.pool[host][:n]
+	for n := len(p.sshPool[host]) - 1; n >= 0; n-- {
+		c := p.sshPool[host][n]
+		p.sshPool[host] = p.sshPool[host][:n]
 		s, err := c.NewSession()
 		if err != nil {
 			// This SSH client is probably bad, so close and stop using it.
@@ -60,7 +60,7 @@ func (p *Pool) Get(host string) (*ssh.Client, error) {
 
 // Put puts the client back in the pool if it is good.
 // Otherwise, the Client is closed.
-func (p *Pool) Put(host string, c *ssh.Client) {
+func (p *SSHPool) Put(host string, c *ssh.Client) {
 	if c == nil {
 		return
 	}
@@ -73,18 +73,18 @@ func (p *Pool) Put(host string, c *ssh.Client) {
 		return
 	}
 	s.Close()
-	p.pool[host] = append(p.pool[host], c)
+	p.sshPool[host] = append(p.sshPool[host], c)
 }
 
 // Close closes all SSH clients in the Pool.
-func (p *Pool) Close() error {
+func (p *SSHPool) Close() error {
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	for hostname, cs := range p.pool {
+	for hostname, cs := range p.sshPool {
 		for _, c := range cs {
 			go c.Close()
 		}
-		delete(p.pool, hostname)
+		delete(p.sshPool, hostname)
 	}
 	return nil
 }
