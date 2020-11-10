@@ -38,6 +38,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7691faa_497ca5a8",
+        "filename": "go/src/infra/appengine/drone-queen/internal/entities/entities.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-10T21:02:22Z",
+      "side": 1,
+      "message": "Explain what this field is.\n\nAdding something to the datastore entity is hard to reverse, so it\u0027s better to get it right initially than add a temporary field.\n\nWe\u0027ll likely want some sort of realm or partition string, can be named hive after the bee theme.",
+      "revId": "bbdded9b04385bd962c712e20654c41461bbad72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3549fe16_e61b65f0",
         "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
         "patchSetId": 2
@@ -54,6 +71,29 @@
         "startChar": 116,
         "endLine": 87,
         "endChar": 122
+      },
+      "revId": "bbdded9b04385bd962c712e20654c41461bbad72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7833910_45343ce8",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/queries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-10T21:02:22Z",
+      "side": 1,
+      "message": "Don\u0027t just shove boolean flags into functions\n\nhttps://engdoc.corp.google.com/eng/doc/devguide/java/practices/boolean-parameters.md",
+      "range": {
+        "startLine": 109,
+        "startChar": 103,
+        "endLine": 109,
+        "endChar": 109
       },
       "revId": "bbdded9b04385bd962c712e20654c41461bbad72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
