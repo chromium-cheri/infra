@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a9909b_81a3289e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-11T21:37:38Z",
+      "side": 1,
+      "message": "LGTM % suggestions",
+      "revId": "91b14b9b1bf9a2ca39277756a91089e94c7b6b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f20bb09_2455bed9",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/autotest/autotest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-11T21:37:38Z",
+      "side": 1,
+      "message": "This helper isn\u0027t providing a lot of value.  It\u0027s not likely to be reused elsewhere and the calling function command() is very short so it\u0027s not making command() a lot more readable either.",
+      "revId": "91b14b9b1bf9a2ca39277756a91089e94c7b6b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8f090cd_1361c349",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/autotest/autotest_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-11T21:37:38Z",
+      "side": 1,
+      "message": "This test isn\u0027t providing a lot of value because the code it is testing is very simple and without any particular edge cases.\n\nIt\u0027s important to consider why do things like write tests and not just always write tests because it\u0027s a rule.  Tests help catch regressions if it\u0027s likely someone will touch the code and unintentionally change the behavior, or catch edge case bugs because you forgot a +1 somewhere for example.  Writing test code and maintaining it has a cost, so the test needs to provide more value than it is costing.",
+      "revId": "91b14b9b1bf9a2ca39277756a91089e94c7b6b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
