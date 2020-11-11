@@ -30,10 +30,13 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
 	"google.golang.org/genproto/protobuf/field_mask"
+	structbuilder "google.golang.org/protobuf/types/known/structpb"
 
 	"infra/cmd/skylab/internal/logutils"
 	"infra/cmd/skylab/internal/site"
 )
+
+const dutLeaseTaskPriority = 15
 
 // NewClient returns a new client to interact with buildbucket builds from the given builder.
 func NewClient(ctx context.Context, builderInfo site.BuildbucketBuilderInfo, authFlags authcli.Flags) (*Client, error) {
@@ -91,20 +94,41 @@ func (c *Client) ScheduleCTPBuild(ctx context.Context, requests map[string]*test
 			"requests": rs,
 		},
 	}
-	return c.scheduleBuildRaw(ctx, props, tags)
+	return c.scheduleBuildRaw(ctx, props, tags, nil, 0)
+}
+
+// ScheduleDUTLeaserBuild schedules a new cros_test_platform build.
+//
+// ScheduleDUTLeaserBuild returns the buildbucket build ID for the scheduled build on
+// success.
+// ScheduleDUTLeaserBuild does not wait for the scheduled build to start.
+func (c *Client) ScheduleDUTLeaserBuild(ctx context.Context, dims map[string]string, tags []string, length int32) (int64, error) {
+	propsMap := map[string]interface{}{
+		"lease_length_minutes": length,
+	}
+	props, err := structbuilder.NewStruct(propsMap)
+	if err != nil {
+		return -1, err
+	}
+
+	return c.scheduleBuildRaw(ctx, props, tags, dims, dutLeaseTaskPriority)
 }
 
 // scheduleBuildRaw schedules a new cros_test_platform build for the given properties struct.
-func (c *Client) scheduleBuildRaw(ctx context.Context, props *structpb.Struct, tags []string) (int64, error) {
+func (c *Client) scheduleBuildRaw(ctx context.Context, props *structpb.Struct, tags []string, dims map[string]string, priority int32) (int64, error) {
 	tagPairs, err := splitTagPairs(tags)
 	if err != nil {
 		return -1, err
 	}
 
+	bbDims := bbDimensions(dims)
+
 	bbReq := &buildbucket_pb.ScheduleBuildRequest{
 		Builder:    c.builderID,
 		Properties: props,
 		Tags:       tagPairs,
+		Dimensions: bbDims,
+		Priority:   priority,
 	}
 
 	build, err := c.client.ScheduleBuild(ctx, bbReq)
@@ -260,6 +284,19 @@ func splitTagPairs(tags []string) ([]*buildbucket_pb.StringPair, error) {
 		})
 	}
 	return ret, nil
+}
+
+// bbDimensions converts a map of dimensions to a slice of
+// *buildbucket_pb.RequestedDimension.
+func bbDimensions(dims map[string]string) []*buildbucket_pb.RequestedDimension {
+	ret := make([]*buildbucket_pb.RequestedDimension, 0, len(dims))
+	for key, value := range dims {
+		ret = append(ret, &buildbucket_pb.RequestedDimension{
+			Key:   strings.Trim(key, " "),
+			Value: strings.Trim(value, " "),
+		})
+	}
+	return ret
 }
 
 // getBuildFields is the list of buildbucket fields that are needed.
