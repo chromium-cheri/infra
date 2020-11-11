@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9658b98_574a154f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-11-11T23:53:27Z",
+      "side": 1,
+      "message": "Added one last change: Rewrite waitForBuildStart function to ping Buildbucket instead of Swarming.\n\nManually tested leases by model and hostname to confirm they work as expected. The only difference is the lease URL that is output is now a Buildbucket URL as opposed to a Swarming one.",
+      "revId": "bbf3cf9e1944054fc5fa33e0bd13b68ca3cc21f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
