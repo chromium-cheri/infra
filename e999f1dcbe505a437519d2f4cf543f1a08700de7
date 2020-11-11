@@ -16,6 +16,103 @@
       "message": "Hi Andrii and Jason,\n\nDo you mind taking a look at my CL about setting up Gerrit Clients? I mostly followed the designs in CV, but I\u0027m not sure whether I\u0027ve put these files under correct folders \u0026 not sure whether I\u0027m correctly using lrucache to store the clients.\n\nThank you!",
       "revId": "e999f1dcbe505a437519d2f4cf543f1a08700de7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e7e6bd9_ff00807d",
+        "filename": "go/src/infra/appengine/rubber-stamper/appengine/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-11T10:47:27Z",
+      "side": 1,
+      "message": "what\u0027s the point of sticking it into middleware?\nmiddlewhere\u0027s chain gets evaluated on every *request*, which I thought you wanted to avoid.\nRight now, you\u0027ll effectively cache gerrit clients from across requests, but somehow create auth.Transport on every request.\n\nI think the best way is:\n * to get rid of auth and config **middleware** entirely.\n * get rid of auth set/get http transport in context\n * set config client into context at process start (ie here)\n * keep coded LRU cache of gerrit clients inside factory,\n * but create factory once at process start (ie here) and set it into the context\n    (yes, this will result in 1 auth.GetRPCTransport per host, but it\u0027s not worth optimizing away)",
+      "revId": "e999f1dcbe505a437519d2f4cf543f1a08700de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1707c8a_ddce694f",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/auth/http_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-11T10:47:27Z",
+      "side": 1,
+      "message": "an",
+      "range": {
+        "startLine": 24,
+        "startChar": 25,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "e999f1dcbe505a437519d2f4cf543f1a08700de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3602901a_73de2d99",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/auth/http_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-11T10:47:27Z",
+      "side": 1,
+      "message": "iiuc, your app will have just service-side config, which you\u0027ll carefully curate to ensure malicious changes to config won\u0027t happen. This is important because your app will effectively have LGTM rights in LOTS of gerrit repositories.",
+      "range": {
+        "startLine": 31,
+        "startChar": 44,
+        "endLine": 31,
+        "endChar": 56
+      },
+      "revId": "e999f1dcbe505a437519d2f4cf543f1a08700de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c72ad822_7db1d27d",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/gerrit/factory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-11T10:47:27Z",
+      "side": 1,
+      "message": "and will?\n\nif you start supporting 21-22 hosts, there will be continuous turnover of clients, but you won\u0027t immediately notice this.\nSo, I\u0027d make it 100 or even 1000, since clients are cheap (RAM-wise).",
+      "revId": "e999f1dcbe505a437519d2f4cf543f1a08700de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3901d5e2_4e90adab",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/gerrit/factory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-11T10:47:27Z",
+      "side": 1,
+      "message": "there is noting inside that can \"expire\", so you can put infinite lifetime.",
+      "revId": "e999f1dcbe505a437519d2f4cf543f1a08700de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
