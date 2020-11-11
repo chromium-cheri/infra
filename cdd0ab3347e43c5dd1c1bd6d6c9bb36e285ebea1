@@ -16,6 +16,24 @@
       "message": "This is to start the conversation. I have seen some discrepency between different docs, let\u0027s work to finalize what provenance might look like finally 😊",
       "revId": "cdd0ab3347e43c5dd1c1bd6d6c9bb36e285ebea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b71e4b_2beba1cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128380
+      },
+      "writtenOn": "2020-11-11T14:18:12Z",
+      "side": 1,
+      "message": "Could you add links to provenance documentation in a comment in the code \u0026 in the CL description?\n\nAlso, can you be specific about what discrepancies you\u0027ve found? If our docs are out of sync, we need to fix them in the documentation, not just in the CL. It might actually be better to have this discussion the in docs first to that end.",
+      "parentUuid": "2dc67040_5e515d12",
+      "revId": "cdd0ab3347e43c5dd1c1bd6d6c9bb36e285ebea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
