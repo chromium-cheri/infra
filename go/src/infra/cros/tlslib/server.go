@@ -2,7 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package main
+// Package tlslib provide implementation of common TLS server.
+package tlslib
 
 import (
 	"context"
@@ -18,10 +19,11 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"infra/cros/cmd/common-tls/internal/sshpool"
+	"infra/cros/tlslib/internal/sshpool"
 )
 
-type server struct {
+// Server defines a TLS server.
+type Server struct {
 	tls.UnimplementedCommonServer
 	grpcServ *grpc.Server
 	// wiringConn is a connection to the wiring service.
@@ -31,15 +33,17 @@ type server struct {
 	lroMgr     *lroManager
 }
 
-func newServer(c *grpc.ClientConn, sshConfig *ssh.ClientConfig) server {
-	return server{
+// NewServer creates a new common TLS server.
+func NewServer(c *grpc.ClientConn, sshConfig *ssh.ClientConfig) Server {
+	return Server{
 		grpcServ:   grpc.NewServer(),
 		wiringConn: c,
 		sshConfig:  sshConfig,
 	}
 }
 
-func (s *server) Serve(l net.Listener) error {
+// Serve serves TLS client requests.
+func (s *Server) Serve(l net.Listener) error {
 	s.clientPool = sshpool.New(s.sshConfig)
 	defer s.clientPool.Close()
 	s.lroMgr = newLROManager()
@@ -50,18 +54,21 @@ func (s *server) Serve(l net.Listener) error {
 	return s.grpcServ.Serve(l)
 }
 
-func (s *server) GracefulStop() {
+// GracefulStop stops TLS server gracefully.
+func (s *Server) GracefulStop() {
 	s.grpcServ.GracefulStop()
 }
 
-func (s *server) Provision(ctx context.Context, req *tls.ProvisionRequest) (*longrunning.Operation, error) {
+// Provision implements TLS provision API.
+func (s *Server) Provision(ctx context.Context, req *tls.ProvisionRequest) (*longrunning.Operation, error) {
 	op := s.lroMgr.new()
 	go s.provision(req, op)
 
 	return op, status.Error(codes.OK, "Provisioning started")
 }
 
-func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Common_ExecDutCommandServer) error {
+// ExecDutCommand implements TLS ExecDutCommand API.
+func (s *Server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Common_ExecDutCommandServer) error {
 	// Batch size of stdout, stderr.
 	const messageSize = 5000
 
@@ -176,7 +183,7 @@ func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 }
 
 // getSSHAddr returns the SSH address to use for the DUT, through the wiring service.
-func (s *server) getSSHAddr(ctx context.Context, name string) (string, error) {
+func (s *Server) getSSHAddr(ctx context.Context, name string) (string, error) {
 	c := tls.NewWiringClient(s.wiringConn)
 	resp, err := c.OpenDutPort(ctx, &tls.OpenDutPortRequest{
 		Name: name,

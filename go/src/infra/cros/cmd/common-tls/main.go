@@ -17,6 +17,8 @@ import (
 
 	"golang.org/x/crypto/ssh"
 	"google.golang.org/grpc"
+
+	"infra/cros/tlslib"
 )
 
 var (
@@ -73,7 +75,7 @@ func innerMain() error {
 		return err
 	}
 	log.Printf("CommonServer listening at address %v", l.Addr())
-	s := newServer(conn, sshConfig)
+	s := tlslib.NewServer(conn, sshConfig)
 	go func() {
 		if serverTimeout.Nanoseconds() <= 0 {
 			return

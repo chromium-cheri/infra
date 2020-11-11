@@ -2,7 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package main
+// Package tlslib provide implementation of common TLS server.
+package tlslib
 
 import (
 	"context"
@@ -570,7 +571,7 @@ func parseTargetBuilderPath(imagePath string) (string, error) {
 	return path.Join(path.Base(d), version), nil
 }
 
-func (s *server) provision(req *tls.ProvisionRequest, op *longrunning.Operation) {
+func (s *Server) provision(req *tls.ProvisionRequest, op *longrunning.Operation) {
 	log.Printf("Provisioning: Started Operation=%v", op)
 
 	// Set a timeout for provisioning.
