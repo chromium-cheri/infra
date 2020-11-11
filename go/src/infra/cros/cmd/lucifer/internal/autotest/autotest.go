@@ -256,14 +256,24 @@ func AuditTaskCommand(c Config, cmd *AuditTaskArgs) *exec.Cmd {
 // Config describes where the Autotest directory is.
 type Config struct {
 	AutotestDir string
+	LabpackDir  string
 }
 
 // command creates an exec.Cmd for running an executable file in the
 // Autotest directory.
 func command(c Config, relpath string, args ...string) *exec.Cmd {
-	path := filepath.Join(c.AutotestDir, relpath)
+	path := combineExecPath(c, relpath)
 	log.Printf("Running Autotest command %s %s", path, args)
 	return exec.Command(path, args...)
+}
+
+// Create path to executing file.
+func combineExecPath(c Config, relpath string) string {
+	// TODO(otabek) always use remove when fully migrated to the
+	if c.LabpackDir != "" {
+		return filepath.Join(c.LabpackDir, relpath)
+	}
+	return filepath.Join(c.AutotestDir, relpath)
 }
 
 // WriteKeyvals writes a map of keyvals in the format Autotest expects.
