@@ -42,6 +42,21 @@ Adds an asset by specifying several attributes directly
 shivas add asset -name {asset name} -lab {lab name} -aisle {aisle} -row {row number}-rack {rack name} -type {asset type} -position {asset position}
 Alternate location specification for finer details.`
 
+	// AddDUTLongDesc log description for AddDUTCmd
+	AddDUTLongDesc string = `Add and deploy a DUT.
+Examples:
+shivas add dut -name {hostname} -machine {asset tag} -servo {servo host}:{servo port} -pool {swarming pool}
+Adds a DUT and triggers a swarming job to deploy the DUT.
+
+shivas add dut -name {hostname} -machine {asset tag} -servo {servo host}:{servo port} -deploy=false
+Adds a DUT and triggers a swarming job to deploy the DUT.
+
+shivas add dut -name {hostname} -machine {asset tag} -pool {swarming pool} -inventory=false
+Triggers a swarming job to deploy the DUT. Avoids updating the inventory.
+
+shivas add dut -name {hostname} -machine {asset tag} -pool {swarming pool} -inventory=false -deploy-dims "taggedJob:1234" -deploy-actions "stage-usb, update-label"
+Triggers a swarming job to deploy the DUT with optional dimensions and actions. Avoids updating the inventory.`
+
 	// UpdateSwitchLongDesc long description for UpdateSwitchCmd
 	UpdateSwitchLongDesc string = `Update a switch by name.
 
