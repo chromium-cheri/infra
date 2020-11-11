@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16638904_b1478721",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-11T03:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99b4b948_68c9accd",
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efc45f3b_f557113c",
@@ -66,6 +84,24 @@
       "writtenOn": "2020-11-04T00:51:25Z",
       "side": 1,
       "message": "You don\u0027t need this?  This is the wiring service.",
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f135da0_d16b8bfd",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-11T03:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efc45f3b_f557113c",
       "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -93,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4daf568e_8ac4359a",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-11T03:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43f9e3ab_89a0b44c",
+      "range": {
+        "startLine": 62,
+        "startChar": 55,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4f2c23b_6c9bacde",
@@ -110,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3831100_4b6e9f28",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-11T03:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4f2c23b_6c9bacde",
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00a05752_757f9e65",
@@ -123,6 +201,30 @@
       "writtenOn": "2020-11-04T03:05:28Z",
       "side": 1,
       "message": "Here we suppose the caller and TLW run on same server. This may not true if they are run in different containers. We\u0027d get the IP of the caller. See https://godoc.org/google.golang.org/grpc/peer",
+      "range": {
+        "startLine": 77,
+        "startChar": 10,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9daf2cf0_cd160baf",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-11T03:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00a05752_757f9e65",
       "range": {
         "startLine": 77,
         "startChar": 10,
