@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0b16b19_e855ee3b",
+        "filename": "go/src/infra/tools/provenance/generate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-11T20:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08af1caa_2f02616c",
+      "revId": "cdd0ab3347e43c5dd1c1bd6d6c9bb36e285ebea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c4d7d62_0f086349",
@@ -94,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec71ce05_2429e6b4",
+        "filename": "go/src/infra/tools/provenance/provenance.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-11T20:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c4d7d62_0f086349",
+      "range": {
+        "startLine": 11,
+        "startChar": 18,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "cdd0ab3347e43c5dd1c1bd6d6c9bb36e285ebea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13a3ceba_8ba8b766",
@@ -107,6 +149,30 @@
       "writtenOn": "2020-11-11T17:26:49Z",
       "side": 1,
       "message": "I\u0027m not sure how do you want to structure your code but you might want to put the proto in a sub-package instead of directly in the main package. So that it can be easily accessed from external packages. You can refer to how led structure its code: https://chromium.googlesource.com/infra/luci/luci-go/+/HEAD/led/main.go",
+      "range": {
+        "startLine": 12,
+        "startChar": 44,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "cdd0ab3347e43c5dd1c1bd6d6c9bb36e285ebea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40099299_4e1f6221",
+        "filename": "go/src/infra/tools/provenance/provenance.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-11T20:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13a3ceba_8ba8b766",
       "range": {
         "startLine": 12,
         "startChar": 44,
