@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ce0c289_b0aa12b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-11T09:05:07Z",
+      "side": 1,
+      "message": "Hi Andrii and Jason,\n\nDo you mind taking a look at my CL about setting up Gerrit Clients? I mostly followed the designs in CV, but I\u0027m not sure whether I\u0027ve put these files under correct folders \u0026 not sure whether I\u0027m correctly using lrucache to store the clients.\n\nThank you!",
+      "revId": "e999f1dcbe505a437519d2f4cf543f1a08700de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
