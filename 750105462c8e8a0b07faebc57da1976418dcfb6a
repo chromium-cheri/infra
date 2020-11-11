@@ -22,6 +22,30 @@
       },
       "revId": "750105462c8e8a0b07faebc57da1976418dcfb6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4df1cc4_dd2f6586",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-11T18:42:15Z",
+      "side": 1,
+      "message": "Ack. Yes, they are part of both chromeos-inventory-setup-label-write-access \u0026 chromeos-inventory-privileged-access. Will change the CL.",
+      "parentUuid": "1212ee5d_7e06842c",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 203
+      },
+      "revId": "750105462c8e8a0b07faebc57da1976418dcfb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
