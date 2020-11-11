@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3110dca4_ecc6dd3c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-11-11T22:13:08Z",
+      "side": 0,
+      "message": "The role of c.needUpdateDUTState is to avoid updating certain protected DUT states; this functionality has been moved to the skylab_local_state.save command itself (see http://crrev.com/c/2519596).",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 55
+      },
+      "revId": "1548a32ece3dceeab0e599f1994d9146a90425a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
