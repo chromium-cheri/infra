@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6ce687b_37b93cab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-11T04:11:14Z",
+      "side": 1,
+      "message": "One thing I am not sure is, this assumes to have the raw_source.exe in path. Previously from fetch script we had access to checkout_dir, I am not sure if this is going to work or we\u0027d need to cd to checkout_dir somehow?",
+      "revId": "40c12278a3189aafd73c738dfe0c5d286fd7144a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

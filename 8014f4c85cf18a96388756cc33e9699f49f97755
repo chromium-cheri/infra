@@ -87,6 +87,78 @@
       },
       "revId": "8014f4c85cf18a96388756cc33e9699f49f97755",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9bb07b0_c8c12ee6",
+        "filename": "3pp/cpython3/install_win.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-11T04:11:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "478d1014_af655bbf",
+      "range": {
+        "startLine": 13,
+        "startChar": 23,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "8014f4c85cf18a96388756cc33e9699f49f97755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49850433_bddbdba6",
+        "filename": "3pp/cpython3/install_win.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-11T04:11:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd4fc79f_aff939f7",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "8014f4c85cf18a96388756cc33e9699f49f97755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14212811_506962e7",
+        "filename": "3pp/cpython3/install_win.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-11T04:11:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da0fc5a0_8342b293",
+      "range": {
+        "startLine": 13,
+        "startChar": 23,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "8014f4c85cf18a96388756cc33e9699f49f97755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
