@@ -16,6 +16,24 @@
       "message": "One thing I am not sure is, this assumes to have the raw_source.exe in path. Previously from fetch script we had access to checkout_dir, I am not sure if this is going to work or we\u0027d need to cd to checkout_dir somehow?",
       "revId": "40c12278a3189aafd73c738dfe0c5d286fd7144a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa53875_576fd3aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-11T04:21:53Z",
+      "side": 1,
+      "message": "Good question -- is there a way you can test this before submitting?\n\nPoking around at some of the other install scripts, they seem to possibly assume the source package is in the current directory... in that case you might want to explicitly execute this with \"./raw_source.exe\".",
+      "parentUuid": "e6ce687b_37b93cab",
+      "revId": "40c12278a3189aafd73c738dfe0c5d286fd7144a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
