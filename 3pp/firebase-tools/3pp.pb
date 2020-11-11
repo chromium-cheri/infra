@@ -6,7 +6,10 @@ create {
   platform_re: ".*-amd64"
 
   source {
-    script { name: "fetch.py" }
+    git {
+      repo: "https://github.com/firebase/firebase-tools"
+      tag_pattern: "v%s"
+    }
   }
   build {
     tool: "nodejs"
