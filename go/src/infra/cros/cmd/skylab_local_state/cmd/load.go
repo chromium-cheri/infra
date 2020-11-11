@@ -252,6 +252,7 @@ func hostInfoFromDutInfo(dut *inventory.DeviceUnderTest) *skylab_local_state.Aut
 
 // GetDutState reads the local bot state from the cache file.
 func GetDutState(autotestDir string, dutID string) (*lab_platform.DutState, error) {
+
 	p := location.CacheFilePath(autotestDir, dutID)
 	s := lab_platform.DutState{}
 
