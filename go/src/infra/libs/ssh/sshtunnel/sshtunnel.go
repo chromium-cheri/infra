@@ -58,6 +58,7 @@ func (s *SSHTunnel) SetupDirectTunnel(clientPool *sshpool.SSHPool) (string, int3
 	// Connect to the DUT.
 	dutConn, err := clientPool.Get(s.GetRemoteDeviceAddr())
 	if err != nil {
+		fmt.Println(err)
 		return "", 0, status.Errorf(codes.FailedPrecondition, fmt.Sprintf("SSH address for DUT %s unreachable", s.GetRemoteDeviceAddr()))
 	}
 	clientPool.Put(s.GetRemoteDeviceAddr(), dutConn)
