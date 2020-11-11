@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb3577e1_7a91e24f",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-11-11T22:46:01Z",
+      "side": 1,
+      "message": "only the first sentence (\"ScheduleDUTLeaserBuild schedules ...\") needs to/should start with the function name",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 73
+      },
+      "revId": "15fea1e24e7bfff063d594174863d82972fbc7f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dffc59a_f6859bac",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-11-11T22:46:01Z",
+      "side": 1,
+      "message": "just a style recommendation: if you set the initial length of the slice (as you do with len(dims) above), then you don\u0027t need to use append. append is for when the capacity may be exceeded by a new entry, but that\u0027s not possible here\n\ne.g.\nhttp://cs/chromeos_public/src/platform/tast/src/chromiumos/tast/internal/runner/runner.go?l\u003d120-123\u0026rcl\u003dea34b76546fe6531a750ca3dd4ca5f7483ef8632",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 2
+      },
+      "revId": "15fea1e24e7bfff063d594174863d82972fbc7f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
