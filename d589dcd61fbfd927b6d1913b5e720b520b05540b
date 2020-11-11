@@ -33,6 +33,24 @@
       "message": "Thank you for taking on this #a11y issue, Tiffany!\n\nI have not done a thorough review, but I\u0027m excited to see that this PR has more lines removed than added!\n\nIf one of the other reviewers can\u0027t review this by tomorrow afternoon, I will take a closer look then.",
       "revId": "d589dcd61fbfd927b6d1913b5e720b520b05540b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af543b8f_5b0c818e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-11-11T01:22:46Z",
+      "side": 1,
+      "message": "Removed from CL.",
+      "parentUuid": "ca885667_2e790ccb",
+      "revId": "d589dcd61fbfd927b6d1913b5e720b520b05540b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
