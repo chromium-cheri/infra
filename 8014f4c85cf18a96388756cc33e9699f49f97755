@@ -16,6 +16,77 @@
       "message": "I am not sure how to access checkout_dir for this one. Needs a little bit of work.",
       "revId": "8014f4c85cf18a96388756cc33e9699f49f97755",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd4fc79f_aff939f7",
+        "filename": "3pp/cpython3/install_win.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-11T02:55:01Z",
+      "side": 1,
+      "message": "Is this supposed to be \"/quiet\" (misspelling)",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "8014f4c85cf18a96388756cc33e9699f49f97755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da0fc5a0_8342b293",
+        "filename": "3pp/cpython3/install_win.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-11T02:55:01Z",
+      "side": 1,
+      "message": "\u003e info: Double quote to prevent globbing and word splitting.\n\u003e \n\u003e https://github.com/koalaman/shellcheck/wiki/SC2086\n\nPlease fix.",
+      "parentUuid": "3ab5a4bd_a07dfb19",
+      "range": {
+        "startLine": 13,
+        "startChar": 23,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "8014f4c85cf18a96388756cc33e9699f49f97755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "478d1014_af655bbf",
+        "filename": "3pp/cpython3/install_win.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-11T02:55:01Z",
+      "side": 1,
+      "message": "\u003e warning: pwd is referenced but not assigned (for output from commands, use \"$(pwd ...)\" ).\n\u003e \n\u003e https://github.com/koalaman/shellcheck/wiki/SC2154\n\nPlease fix. (change to $(pwd))",
+      "parentUuid": "4677b959_74938f46",
+      "range": {
+        "startLine": 13,
+        "startChar": 23,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "8014f4c85cf18a96388756cc33e9699f49f97755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
