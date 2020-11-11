@@ -1,0 +1,115 @@
+// Copyright 2020 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// This file describes provenance format for BCID for Software packages. It
+// will be used to generate and attach provenance to LUCI built packages.
+
+syntax = "proto3";
+
+package provenance;
+
+option go_package = "infra/tools/provenance;main";
+
+// A core provenance specification by BCID for Software.
+
+message ProvenanceInfo {
+    // Header of the provenance.
+    message Header {
+        // Type of the provenance, e.g. "JWT".
+        string typ = 1;
+        // Algorithm used to generate the signature for this token.
+        string alg = 2;
+        // Key ID of the key used for signing.
+        string kid = 3;
+    }
+
+    // Body of the provenance that contains information specific to the build.
+    message Body {
+        // Audience for this provenance attestation. Used by BCID for versioning
+        // provenance metadata on artifacts.
+        // e.g. "//binaryauthorization.googleapis.com/Attestation/v1".
+        string aud = 1;
+        // "Issued At". Refer to RFC7519.
+        int32 iat = 2;
+        // "Expiration Time". Refer to RFC7519.
+        int32 exp = 3;
+        // "Not-before time". Refer to RFC7519.
+        int32 nbf = 4;
+        // Attested claim portion of the payload.
+        AttestedClaim attestedClaim = 5;
+    }
+}
+
+message AttestedClaim {
+    // Describes type of the provenance.
+    string type = 1;
+    // Protected artifact information.
+    // The hash of the artifact that the provenance is about.
+    // Cryptographic hash of the contents of the file. The type of the
+    // hash here must overlap with the type of the hash found in
+    // the attestations. If one wants to call BCID with an
+    // attestation set that applies to more than one binary, the
+    // binaries should be compressed into a single zip file artifact.
+    string sha256 = 2;
+    // Info about current build goes into payload of attestation.
+    Payload payload = 3;
+}
+
+message Payload {
+    // The identity of the builder that produced this artifact.
+    // The key that signed this attestation must be permitted to sign things
+    // for this builder.
+    string builder = 1;
+    // Identifies the source location that was used to initiate the build that
+    // produced this artifact.
+    TopLevelSource topLevelSource = 2;
+    // Identifies how the builder was started (e.g. Blaze build target, LUCI
+    // recipe).
+    BuildEntryPoint buildEntryPoint = 3;
+    bool sourceComplete = 4;
+    // A list of all source repositories in the build. This includes traditional
+    // source code and any repositories used to pull build tools (compilers,
+    // VMs, etc…).  This list will be used to check the BCID Source Control
+    // level (TBD) of the referenced repositories. This must list both the
+    // location of the source control system (e.g. git-on-borg, CIPD) as well as
+    // the specificversion (e.g. git commit or artifact hash).
+    repeated Source source = 5;
+}
+
+// Identifies the source location that was used to initiate the build that
+// produced this artifact.
+message TopLevelSource {
+    // The URI of the git repo that the artifact is built from.
+    string uri = 1;
+    // The branch of the above git repo that the artifact is built from.
+    string branch = 2;
+    // The hash of the commit at head in the identified repo+branch.
+    string commitHash = 3;
+}
+
+// Identifies how the builder was started (e.g. Blaze build target, LUCI
+// recipe).
+message BuildEntryPoint {
+    string type = 1;
+    // The recipe used to build the artifact.
+    string value = 2;
+}
+
+message Source {
+    oneof source {
+        GitRepo git = 1;
+        CIPD cipd = 2;
+    }
+}
+
+message GitRepo {
+    string uri = 1;
+    string branch = 2;
+    string commit = 3;
+}
+
+message CIPD {
+    string uri = 1;
+    string instance_id = 2;
+}
