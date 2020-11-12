@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0966eda2_e12f5d87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123009
+      },
+      "writtenOn": "2020-11-12T20:13:41Z",
+      "side": 1,
+      "message": "Quinten, PTAL\n\nThis is my first real code in go, and I realize that there are probably a lot of things wrong in my CL. I did not do “End-to-End” Testing for this analyzer yet, because I\u0027m not sure if I should deploy binary with unreviewed code to CIPD.\n",
+      "revId": "fa0e014c24b247abfec936151a731dbd2c47b00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a714343f_57cf56b9",
