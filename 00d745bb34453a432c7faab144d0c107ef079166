@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "782bd146_c763d69d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-11-12T04:24:33Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84ad0db6_ccbb0457",
+        "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-11-12T04:24:33Z",
+      "side": 1,
+      "message": "nit: I think generally in chromium, we use 2 space as indent instead of 4?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 4
+      },
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
