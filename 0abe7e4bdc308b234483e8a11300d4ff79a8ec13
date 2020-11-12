@@ -70,6 +70,23 @@
       "parentUuid": "9d440ab0_a953f23f",
       "revId": "0abe7e4bdc308b234483e8a11300d4ff79a8ec13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a47947e_50152dea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-11-12T18:36:25Z",
+      "side": 1,
+      "message": "Will merge after drone push to check it til next CTP push.",
+      "revId": "0abe7e4bdc308b234483e8a11300d4ff79a8ec13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
