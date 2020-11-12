@@ -59,6 +59,9 @@ class TestGit(unittest.TestCase):
 
   def setUp(self):
     self.workdir = tempfile.mkdtemp(dir=self.tdir)
+    # Set `$HOME` env to temp test directory to force git cmd to make anonymous
+    # calls to Git-on-borg test repo.
+    os.environ['HOME'] = self.workdir
 
   def test_version_from_relpath(self):
     # in python 2.7, `cwd` doesn't change the lookup of executables, so we have
