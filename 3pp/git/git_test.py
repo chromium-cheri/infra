@@ -47,6 +47,10 @@ class TestGit(unittest.TestCase):
     if os.path.exists(centos_cafile):
       os.putenv('GIT_SSL_CAINFO', centos_cafile)
 
+    # Set the $HOME env to Git wrapper home to force it to pick up right config.
+    os.putenv('HOME', os.getenv('INFRA_GIT_WRAPPER_HOME'))
+
+
   @classmethod
   def tearDownClass(cls):
     if cls._old_GIT_SSL_CAINFO is not None:
@@ -56,6 +60,7 @@ class TestGit(unittest.TestCase):
     # If we fail to delete, that's fine since we're within the workdir, which
     # gets purged with each build.
     shutil.rmtree(cls.tdir, ignore_errors=True)
+    os.putenv('HOME', '/Users/chrome-bot')
 
   def setUp(self):
     self.workdir = tempfile.mkdtemp(dir=self.tdir)
