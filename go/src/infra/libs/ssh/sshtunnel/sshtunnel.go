@@ -56,8 +56,8 @@ func (s *SSHTunnel) GetRemoteServiceAddr() string {
 }
 
 // CreateReverseTunnel sets up SSH port forwarding between host and remote
-// (remoteDevice) so that commands sent to the remote service (remoteService)
-// on the remote are forwarded to the local service (localService) running on
+// (RemoteDevice) so that commands sent to the remote service (RemoteService)
+// on the remote are forwarded to the local service (LocalService) running on
 // the host.
 //
 // It returns the address and port of the service running on the remote device.

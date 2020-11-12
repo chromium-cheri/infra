@@ -8,22 +8,63 @@ package main
 import (
 	"flag"
 	"fmt"
+	"io/ioutil"
 	"log"
 	"net"
+	"os"
+	"path"
+	"time"
+
+	"golang.org/x/crypto/ssh"
 )
 
 var (
-	port = flag.Int("port", 0, "Port to listen to")
+	port       = flag.Int("port", 0, "Port to listen to")
+	cwd, _     = os.Getwd()
+	sshKeyPath = "fleet-tlw/internal/secrets/testing_rsa"
 )
 
 func main() {
+	if err := innerMain(); err != nil {
+		log.Fatalf("fleet-tlw: %s", err)
+	}
+}
+
+func innerMain() error {
 	flag.Parse()
+	sshConfig := &ssh.ClientConfig{
+		User: "root",
+		// We don't care about the host key for DUTs.
+		// Attackers intercepting our connections to DUTs is not part
+		// of our attack profile.
+		HostKeyCallback: ssh.InsecureIgnoreHostKey(),
+		Timeout:         5 * time.Second,
+	}
+	sshKey := path.Join(cwd, sshKeyPath)
+	m, err := authMethodWithKey(sshKey)
+	if err != nil {
+		return err
+	}
+	sshConfig.Auth = []ssh.AuthMethod{m}
 	l, err := net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", *port))
 	if err != nil {
-		log.Fatalf("fleet-tlw: %s", err)
+		return err
 	}
-	s := server{}
+	s := newServer(sshConfig)
 	if err := s.Serve(l); err != nil {
-		log.Fatalf("fleet-tlw: %s", err)
+		return err
 	}
+	return nil
+}
+
+func authMethodWithKey(keyfile string) (ssh.AuthMethod, error) {
+	key, err := ioutil.ReadFile(keyfile)
+	if err != nil {
+		return nil, fmt.Errorf("read ssh key: %s", err)
+	}
+	signer, err := ssh.ParsePrivateKey(key)
+	if err != nil {
+		return nil, fmt.Errorf("read ssh key %s: %s", keyfile, err)
+	}
+	return ssh.PublicKeys(signer), nil
 }
