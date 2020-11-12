@@ -6,68 +6,78 @@ package config
 
 import (
 	"context"
-	"net/http"
 
-	"go.chromium.org/luci/common/logging"
+	protov1 "github.com/golang/protobuf/proto"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/config"
+	"go.chromium.org/luci/config/cfgclient"
+	cfgmem "go.chromium.org/luci/config/impl/memory"
 	"go.chromium.org/luci/config/server/cfgcache"
 	"go.chromium.org/luci/config/validation"
-	"go.chromium.org/luci/server/router"
+	"go.chromium.org/luci/server/caching"
 	"google.golang.org/protobuf/proto"
 )
 
-// A string with unique address used to store and retrieve config from context.
-var ctxKeyConfig = "rubber-stamper.config"
+var clientCtxKey = "infra/appengine/rubber-stamper/config.client"
 
-// contextState is stored in the context under &ctxKeyConfig.
-type contextState struct {
-	config   *Config
-	revision string
+// Setup puts a cfgcache entry into the context.
+func Setup(ctx context.Context) context.Context {
+	cachedCfg := cfgcache.Register(&cfgcache.Entry{
+		Path: "config.cfg",
+		Type: (*Config)(nil),
+		Validator: func(ctx *validation.Context, msg proto.Message) error {
+			validateConfig(ctx, msg.(*Config))
+			return nil
+		},
+	})
+	return context.WithValue(ctx, &clientCtxKey, cachedCfg)
 }
 
-// Cached service config.
-var cachedCfg = cfgcache.Register(&cfgcache.Entry{
-	Path: "config.cfg",
-	Type: (*Config)(nil),
-	Validator: func(ctx *validation.Context, msg proto.Message) error {
-		validateConfig(ctx, msg.(*Config))
-		return nil
-	},
-})
+// Get returns the config fetched using config client.
+func Get(ctx context.Context) (*Config, error) {
+	cachedCfg, err := getClient(ctx)
+	if err != nil {
+		return nil, err
+	}
+	cfg, err := cachedCfg.Get(ctx, nil)
+	if err != nil {
+		return nil, err
+	}
+	return cfg.(*Config), nil
+}
 
-// Update fetches the config and puts it into the datastore.
-func Update(c context.Context) error {
-	_, err := cachedCfg.Update(c, nil)
+// Update fetches the config from LUCI-config and puts it into the datastore.
+func Update(ctx context.Context) error {
+	cachedCfg, err := getClient(ctx)
+	if err != nil {
+		return err
+	}
+	_, err = cachedCfg.Update(ctx, nil)
 	return err
 }
 
-// Middleware loads the service config and installs it into the context.
-func Middleware(c *router.Context, next router.Handler) {
-	var meta config.Meta
-	cfg, err := cachedCfg.Get(c.Context, &meta)
-	if err != nil {
-		logging.WithError(err).Errorf(c.Context, "could not load application config")
-		http.Error(c.Writer, "Internal server error", http.StatusInternalServerError)
-		return
+// WithTestingContext transforms a given config string to a Config and put it
+// in the testing context.
+func WithTestingContext(ctx context.Context, cfgStr string) context.Context {
+	var sampleCfg Config
+	protov1.UnmarshalText(cfgStr, &sampleCfg)
+
+	ctx = Setup(ctx)
+	cachedCfg, _ := getClient(ctx)
+	ctx = caching.WithEmptyProcessCache(ctx)
+	ctx = cfgclient.Use(ctx, cfgmem.New(map[config.Set]cfgmem.Files{
+		"services/${appid}": {
+			cachedCfg.Path: sampleCfg.String(),
+		},
+	}))
+	return ctx
+}
+
+// getClient returns the cfgcache entry saved in the context.
+func getClient(ctx context.Context) (*cfgcache.Entry, error) {
+	cachedCfg, _ := ctx.Value(&clientCtxKey).(*cfgcache.Entry)
+	if cachedCfg == nil {
+		return nil, errors.New("not a valid Config context, no cachedCfg available")
 	}
-	c.Context = setConfig(c.Context, cfg.(*Config), meta.Revision)
-	next(c)
-}
-
-// Get returns the config stored in the context.
-func Get(c context.Context) *Config {
-	return c.Value(&ctxKeyConfig).(*contextState).config
-}
-
-// GetConfigRevision returns the revision of the current config.
-func GetConfigRevision(c context.Context) string {
-	return c.Value(&ctxKeyConfig).(*contextState).revision
-}
-
-// setConfig installs cfg into c.
-func setConfig(c context.Context, cfg *Config, rev string) context.Context {
-	return context.WithValue(c, &ctxKeyConfig, &contextState{
-		config:   cfg,
-		revision: rev,
-	})
+	return cachedCfg, nil
 }
