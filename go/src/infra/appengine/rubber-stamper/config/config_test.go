@@ -13,9 +13,9 @@ import (
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/cfgclient"
 	cfgmem "go.chromium.org/luci/config/impl/memory"
+	"go.chromium.org/luci/config/server/cfgcache"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/server/caching"
-	"go.chromium.org/luci/server/router"
 )
 
 var sampleValidCfg = `
@@ -25,23 +25,25 @@ var sampleValidCfg = `
 	}
 `
 
-func TestMiddleware(t *testing.T) {
+func TestConfig(t *testing.T) {
 	Convey("loads config and updates context", t, func() {
-		var cfg Config
-		proto.UnmarshalText(sampleValidCfg, &cfg)
+		var sampleCfg Config
+		proto.UnmarshalText(sampleValidCfg, &sampleCfg)
 
-		c := memory.Use(context.Background())
-		c = caching.WithEmptyProcessCache(c)
-		c = cfgclient.Use(c, cfgmem.New(map[config.Set]cfgmem.Files{
+		ctx := memory.Use(context.Background())
+		ctx = Setup(ctx)
+
+		cachedCfg, _ := ctx.Value(&clientCtxKey).(*cfgcache.Entry)
+		ctx = caching.WithEmptyProcessCache(ctx)
+		ctx = cfgclient.Use(ctx, cfgmem.New(map[config.Set]cfgmem.Files{
 			"services/${appid}": {
-				cachedCfg.Path: cfg.String(),
+				cachedCfg.Path: sampleCfg.String(),
 			},
 		}))
 
-		Middleware(&router.Context{Context: c}, func(c *router.Context) {
-			hostConfigs := Get(c.Context).HostConfigs
-			_, ok := hostConfigs["test-host"]
-			So(ok, ShouldEqual, true)
-		})
+		cfg, err := Get(ctx)
+		So(err, ShouldBeNil)
+		_, ok := cfg.HostConfigs["test-host"]
+		So(ok, ShouldEqual, true)
 	})
 }
