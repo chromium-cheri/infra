@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3cd1fbb_08d58614",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-11-12T19:56:48Z",
+      "side": 1,
+      "message": "Looks great!\n\nFYI, for configuration of this analyzer: We\u0027ve just dropped support for Tricium directly triggering Swarming tasks, and now analyzers are all run inside a recipe. Adding your analyzer will be a matter of editing the chromium analyzer recipe (https://source.chromium.org/chromium/chromium/tools/build/+/master:recipes/recipes/tricium_simple.py) and optionally adding it to the tricium recipe module https://source.chromium.org/chromium/infra/infra/+/master:recipes-py/recipe_modules/tricium/legacy_analyzers.py (but only if it can be used across different projects besides chromium).",
+      "revId": "fa0e014c24b247abfec936151a731dbd2c47b00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a714343f_57cf56b9",
+        "filename": "go/src/infra/tricium/functions/objective-c-style/get-prefix/get_prefix.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-11-12T19:56:48Z",
+      "side": 1,
+      "message": "Maybe ObjectiveCStyle",
+      "range": {
+        "startLine": 21,
+        "startChar": 13,
+        "endLine": 21,
+        "endChar": 22
+      },
+      "revId": "fa0e014c24b247abfec936151a731dbd2c47b00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad4a74ed_8a86d1af",
+        "filename": "go/src/infra/tricium/functions/objective-c-style/get-prefix/get_prefix.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-11-12T19:56:48Z",
+      "side": 1,
+      "message": "Category is usually a short string with no spaces, with slashes delimiting subcategories, e.g. ObjectiveCStyle/Get.\n\nThe purpose of this is for metrics, e.g. for seeing which types of comments tend to be more useful or less noisy.",
+      "revId": "fa0e014c24b247abfec936151a731dbd2c47b00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da34c512_3d2d1c57",
+        "filename": "go/src/infra/tricium/functions/objective-c-style/get-prefix/get_prefix.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-11-12T19:56:48Z",
+      "side": 1,
+      "message": "If you specify end char you should also specify start char (on start line). If it\u0027s always zero, then I recommend adding `StartChar: 0  // always zero` just for clarity.",
+      "revId": "fa0e014c24b247abfec936151a731dbd2c47b00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
