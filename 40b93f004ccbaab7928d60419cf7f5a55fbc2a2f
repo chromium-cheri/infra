@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21b2be24_1ea0d612",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-11-12T01:31:24Z",
+      "side": 1,
+      "message": "For v3 ModifyIssues, I had both merged_into and \"an issue has been merged into this issue\" changes represented with comment Amendments. I originally added \"_MERGED_INTO_COMMENT\" so that we could tell the difference. But realized this change is probably better and would not break existing user expectations (e.g. in case they\u0027re parsing these strings).",
+      "revId": "40b93f004ccbaab7928d60419cf7f5a55fbc2a2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
