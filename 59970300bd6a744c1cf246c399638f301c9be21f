@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d5ca95a_66005191",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-11-12T03:28:04Z",
+      "side": 1,
+      "message": "`defer res.Body.Close()` instead?",
+      "revId": "59970300bd6a744c1cf246c399638f301c9be21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a624d6a8_52989b7e",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-11-12T03:28:04Z",
+      "side": 1,
+      "message": "Using `json.NewDecoder(res.Body)` can avoid reading response into memory.",
+      "revId": "59970300bd6a744c1cf246c399638f301c9be21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
