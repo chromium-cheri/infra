@@ -5,6 +5,8 @@
 package main
 
 import (
+	"context"
+
 	"go.chromium.org/luci/appengine/gaemiddleware"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config/server/cfgmodule"
@@ -12,7 +14,9 @@ import (
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
 
+	"infra/appengine/rubber-stamper/config"
 	"infra/appengine/rubber-stamper/cron"
+	"infra/appengine/rubber-stamper/internal/gerrit"
 )
 
 func main() {
@@ -21,8 +25,9 @@ func main() {
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {
-		basemw := router.NewMiddlewareChain()
+		srv.Context = setup(srv.Context)
 
+		basemw := router.NewMiddlewareChain()
 		srv.Routes.GET("/hello-world", router.MiddlewareChain{}, func(c *router.Context) {
 			logging.Debugf(c.Context, "Hello world")
 			c.Writer.Write([]byte("Hello, world. This is Rubber-Stamper."))
@@ -38,4 +43,10 @@ func main() {
 
 		return nil
 	})
+}
+
+func setup(ctx context.Context) context.Context {
+	ctx = config.Setup(ctx)
+	ctx = gerrit.Setup(ctx)
+	return ctx
 }
