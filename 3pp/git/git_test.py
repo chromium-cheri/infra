@@ -47,6 +47,7 @@ class TestGit(unittest.TestCase):
     if os.path.exists(centos_cafile):
       os.putenv('GIT_SSL_CAINFO', centos_cafile)
 
+
   @classmethod
   def tearDownClass(cls):
     if cls._old_GIT_SSL_CAINFO is not None:
@@ -59,6 +60,7 @@ class TestGit(unittest.TestCase):
 
   def setUp(self):
     self.workdir = tempfile.mkdtemp(dir=self.tdir)
+    os.environ['HOME'] = self.workdir
 
   def test_version_from_relpath(self):
     # in python 2.7, `cwd` doesn't change the lookup of executables, so we have
