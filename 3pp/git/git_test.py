@@ -22,8 +22,6 @@ class TestGit(unittest.TestCase):
 
   @classmethod
   def setUpClass(cls):
-    os.environ.pop('GIT_CONFIG_NOSYSTEM', None)
-
     cls._exe_suffix = '.exe' if os.name == 'nt' else ''
 
     cls.tdir = os.path.abspath(
@@ -46,6 +44,7 @@ class TestGit(unittest.TestCase):
     cls._old_GIT_SSL_CAINFO = os.getenv('GIT_SSL_CAINFO')
     if os.path.exists(centos_cafile):
       os.putenv('GIT_SSL_CAINFO', centos_cafile)
+
 
   @classmethod
   def tearDownClass(cls):
