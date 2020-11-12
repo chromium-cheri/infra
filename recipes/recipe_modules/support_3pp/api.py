@@ -303,6 +303,7 @@ import re
 from google.protobuf import json_format as jsonpb
 from google.protobuf import text_format as textpb
 
+from recipe_engine import config_types
 from recipe_engine import recipe_api
 
 from .resolved_spec import ResolvedSpec, parse_name_version, tool_platform
@@ -401,13 +402,17 @@ class Support3ppApi(recipe_api.RecipeApi):
     # (required) The package prefix to use for built packages (not for package
     # sources).
     #
-    # NOTE: If `runtime.is_experimental`, then this is prepended with
-    # 'experimental/'.
+    # NOTE: If `runtime.is_experimental` or `self._experimental`, then this is
+    # prepended with 'experimental/'.
     self._package_prefix = ''
+
+    # If running in experimental mode
+    self._experimental = False
 
   def initialize(self):
     self._cipd_spec_pool = cipd_spec.CIPDSpecPool(self.m)
     self._infra_3pp_hash.update(self._self_hash())
+    self._experimental = self.m.runtime.is_experimental
 
   def package_prefix(self, experimental=False):
     """Returns the CIPD package name prefix (str), if any is set.
@@ -416,8 +421,8 @@ class Support3ppApi(recipe_api.RecipeApi):
       * The recipe is running in experimental mode; OR
       * You pass experimental=True
     """
-    assert self._package_prefix, 'A non-empty package prefix is required.'
-    experimental = experimental or self.m.runtime.is_experimental
+    #assert self._package_prefix, 'A non-empty package prefix is required.'
+    experimental = experimental or self._experimental
     return (
       ('experimental/' if experimental else '')
       + self._package_prefix + '/'
@@ -431,6 +436,9 @@ class Support3ppApi(recipe_api.RecipeApi):
     """
     assert isinstance(prefix, str)
     self._package_prefix = prefix.strip('/')
+
+  def set_experimental(self, experimental):
+    self._experimental = experimental
 
   BadParse = BadParse
   DuplicatePackage = DuplicatePackage
@@ -516,7 +524,7 @@ class Support3ppApi(recipe_api.RecipeApi):
     self._resolved_packages[key] = ret
     return ret
 
-  def _build_resolved_spec(self, spec, version, force_build):
+  def _build_resolved_spec(self, spec, version, force_build, force_upload):
     """Builds the resolved spec. All dependencies for this spec must already be
     built.
 
@@ -527,9 +535,10 @@ class Support3ppApi(recipe_api.RecipeApi):
 
     Returns CIPDSpec for the built package.
     """
-    return create.build_resolved_spec(
-      self.m, self._resolve_for, self._built_packages, force_build,
-      spec, version, self._infra_3pp_hash.hexdigest())
+    return create.build_resolved_spec(self.m, self._resolve_for,
+                                      self._built_packages, force_build, spec,
+                                      version, self._infra_3pp_hash.hexdigest(),
+                                      force_upload)
 
   def load_packages_from_path(self, path):
     """Loads all package definitions from the given path.
@@ -557,19 +566,19 @@ class Support3ppApi(recipe_api.RecipeApi):
     load a package which was registered under one of the earlier calls.
     """
     known_package_specs = self.m.file.glob_paths(
-      'find package specs', path,
-      self.m.path.join('*', '3pp.pb'))
+        'find package specs', path, self.m.path.join('**', '3pp.pb'))
 
     discovered = set()
 
     with self.m.step.nest('load package specs'):
       # Add package hash each time recipe loads a package from path
-      self._infra_3pp_hash.update(self.m.file.compute_hash(
-                                            'Compute package hash',
-                                            [path], self.m.path['start_dir'],
-                                            'deadbeef'))
+      #self._infra_3pp_hash.update(self.m.file.compute_hash(
+      #                                      'Compute package hash',
+      #                                      [path], self.m.path['start_dir'],
+      #                                      'deadbeef'))
       for spec in known_package_specs:
         pkg = spec.pieces[-2]  # ../../<name>/3pp.pb
+        pkg_base_path = config_types.Path(spec.base, *spec.pieces[:-2])
         if pkg in self._loaded_specs:
           raise DuplicatePackage(pkg)
 
@@ -579,9 +588,37 @@ class Support3ppApi(recipe_api.RecipeApi):
           raise self.m.step.StepFailure('Bad spec PB for %r' % pkg)
 
         try:
-          self._loaded_specs[pkg] = (path, textpb.Merge(data, Spec()))
+          self._loaded_specs[pkg] = (pkg_base_path, textpb.Merge(data, Spec()))
         except Exception as ex:
           raise BadParse('While adding %r: %r' % (pkg, str(ex)))
+        discovered.add(pkg)
+
+    return discovered
+
+  def find_packages_from_relative_path(self, base_path, path, load=False):
+    discovered = set()
+
+    known_package_specs = self.m.file.glob_paths('find package specs',
+                                                 base_path, path)
+    # TODO
+    with self.m.step.nest('%s package specs' % 'Load' if load else 'Find'):
+      for spec in known_package_specs:
+        pkg = spec.pieces[-2]  # ../../<name>/3pp.pb
+        pkg_base_path = config_types.Path(spec.base, *spec.pieces[:-2])
+        if load:
+          if pkg in self._loaded_specs:
+            raise DuplicatePackage(pkg)
+
+          data = self.m.file.read_text('read %r' % pkg, spec)
+          if not data:
+            self.m.step.active_result.presentation.status = self.m.step.FAILURE
+            raise self.m.step.StepFailure('Bad spec PB for %r' % pkg)
+
+          try:
+            self._loaded_specs[pkg] = (pkg_base_path,
+                                       textpb.Merge(data, Spec()))
+          except Exception as ex:
+            raise BadParse('While adding %r: %r' % (pkg, str(ex)))
         discovered.add(pkg)
 
     return discovered
@@ -620,7 +657,11 @@ class Support3ppApi(recipe_api.RecipeApi):
                                     base_path=base_path,
                                     test_data='deadbeef')
 
-  def ensure_uploaded(self, packages=(), platform='', force_build=False):
+  def ensure_uploaded(self,
+                      packages=(),
+                      platform='',
+                      force_build=False,
+                      force_upload=False):
     """Executes entire {fetch,build,package,verify,upload} pipeline for all the
     packages listed, targeting the given platform.
 
@@ -660,5 +701,6 @@ class Support3ppApi(recipe_api.RecipeApi):
     ret = []
     with self.m.step.defer_results():
       for spec, version in sorted(expanded_build_plan):
-        ret.append(self._build_resolved_spec(spec, version, force_build))
+        ret.append(
+            self._build_resolved_spec(spec, version, force_build, force_upload))
     return ret, unsupported

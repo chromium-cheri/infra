@@ -19,7 +19,7 @@ from PB.recipe_modules.infra.support_3pp.spec import Spec
 
 
 def build_resolved_spec(api, spec_lookup, cache, force_build, spec, version,
-                        ecosystem_hash):
+                        ecosystem_hash, force_upload):
   """Builds a resolved spec at a specific version, then uploads it.
 
   Args:
@@ -79,20 +79,19 @@ def build_resolved_spec(api, spec_lookup, cache, force_build, spec, version,
 
       cipd_spec = spec.cipd_spec(version)
       # See if the specific version is uploaded
-      if force_build or not cipd_spec.check():
+      if force_build or force_upload or not cipd_spec.check():
         # Otherwise, build it
-        _build_impl(
-          api, cipd_spec, is_latest, spec_lookup, force_build,
-          (lambda spec, version: build_resolved_spec(
-            api, spec_lookup, cache, force_build, spec, version,
-            ecosystem_hash)),
-          spec, version, git_hash, ecosystem_hash)
+        _build_impl(api, cipd_spec, is_latest, spec_lookup, force_build,
+                    (lambda spec, version: build_resolved_spec(
+                        api, spec_lookup, cache, force_build, spec, version,
+                        ecosystem_hash, force_upload)), spec, version, git_hash,
+                    ecosystem_hash, force_upload)
 
       return set_cache(cipd_spec)
 
 
 def _build_impl(api, cipd_spec, is_latest, spec_lookup, force_build, recurse_fn,
-                spec, version, git_hash, ecosystem_hash):
+                spec, version, git_hash, ecosystem_hash, force_upload):
   workdir = Workdir(api, spec, version)
   with api.context(env={'_3PP_VERSION': version}):
     api.file.ensure_directory('mkdir -p [workdir]', workdir.base)
@@ -118,9 +117,22 @@ def _build_impl(api, cipd_spec, is_latest, spec_lookup, force_build, recurse_fn,
       with api.step.nest('run test'):
         verify.run_test(api, workdir, spec, cipd_spec)
 
-    if not force_build:
-      with api.step.nest('do upload'):
+    if not force_build or force_upload:
+      with api.step.nest('do upload') as upload_presentation:
         extra_tags = {'3pp_ecosystem_hash': ecosystem_hash}
         if spec.create_pb.package.alter_version_re:
           extra_tags['real_version'] = version
-        cipd_spec.ensure_uploaded(is_latest, extra_tags)
+        cipd_spec.ensure_uploaded(is_latest, extra_tags, force_upload)
+
+        # the active_result could be from cipd.describe or cipd.register
+        upload_step_result = api.step.active_result
+        if upload_step_result.json.output:
+          pin_result = upload_step_result.json.output['result']
+          # When from cipd.describe, 'instance_id' and 'package' will be
+          # under the key 'pin'
+          if 'pin' in pin_result:
+            pin_result = pin_result['pin']
+          if 'instance_id' in pin_result and 'package' in pin_result:
+            upload_presentation.links[pin_result['instance_id']] = (
+                'https://chrome-infra-packages.appspot.com' +
+                '/p/%(package)s/+/%(instance_id)s' % pin_result)
