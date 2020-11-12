@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaebf6ae_c5ab9a1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2020-11-12T23:45:15Z",
+      "side": 1,
+      "message": "FYI: I think go team has some strong opinion not using any test framework...\n\nhttps://g3doc.corp.google.com/go/g3doc/style/best-practices.md?cl\u003dhead#tests\nhttps://g3doc.corp.google.com/go/g3doc/style/decisions.md?cl\u003dhead#use-package-testing\n\nBut as far as I know it\u0027s common to use a (maybe hand made) test framework. So I\u0027m fine with both.",
+      "revId": "dd51e39fe56f860e0cd03c05b2acd12e317d9340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
