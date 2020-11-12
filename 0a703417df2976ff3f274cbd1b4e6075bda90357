@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f6fa542_dbcbcab3",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-11-12T00:02:03Z",
+      "side": 1,
+      "message": "this means that fullDims will point to the same backing map object as c.dims, so changes to either will affect the other. Presumably that\u0027s OK in this case?",
+      "range": {
+        "startLine": 248,
+        "startChar": 2,
+        "endLine": 248,
+        "endChar": 19
+      },
+      "revId": "0a703417df2976ff3f274cbd1b4e6075bda90357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
