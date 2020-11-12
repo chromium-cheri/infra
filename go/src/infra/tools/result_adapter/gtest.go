@@ -337,17 +337,14 @@ func (r *GTestResults) convertTestResult(ctx context.Context, testID, name strin
 	}
 	stackTrace := r.buf.String()
 
-	if tr.Expected && len(stackTrace) <= maxSummaryLength {
-		// Expected results usually have a short snippet, so just keep it in summaryHtml.
-		tr.SummaryHtml = stackTrace
-	} else if len(stackTrace) > 0 {
+	if len(stackTrace) == 0 {
+		tr.SummaryHtml = ""
+	} else {
 		a := &sinkpb.Artifact{
 			Body:        &sinkpb.Artifact_Contents{Contents: []byte(stackTrace)},
 			ContentType: "text/plain",
 		}
-
-		// TODO(crbug.com/1099606): Remove this summaryHtml when artifact embedding is done.
-		tr.SummaryHtml = "Please check stack_trace artifact for details."
+		tr.SummaryHtml = "<text-artifact artifact-id=\"stack_trace\">"
 		tr.Artifacts = map[string]*sinkpb.Artifact{"stack_trace": a}
 	}
 

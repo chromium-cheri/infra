@@ -183,15 +183,6 @@ func TestGTestConversions(t *testing.T) {
 		})
 
 		Convey("snippet", func() {
-			Convey("valid", func() {
-				tr := convert(&GTestRunResult{
-					Status:              "SUCCESS",
-					LosslessSnippet:     true,
-					OutputSnippetBase64: "WyBSVU4gICAgICBdIEZvb1Rlc3QuVGVzdERvQmFyCigxMCBtcyk=",
-				})
-				So(tr.SummaryHtml, ShouldEqual, "<div><pre>[ RUN      ] FooTest.TestDoBar\n(10 ms)</pre></div>")
-			})
-
 			Convey("invalid does not cause a fatal error", func() {
 				tr := convert(&GTestRunResult{
 					Status:              "SUCCESS",
@@ -207,7 +198,7 @@ func TestGTestConversions(t *testing.T) {
 					LosslessSnippet:     true,
 					OutputSnippetBase64: "WyBSVU4gICAgICBdIEZvb1Rlc3QuVGVzdERvQmFyCigxMCBtcyk=",
 				})
-				So(tr.SummaryHtml, ShouldEqual, "Please check stack_trace artifact for details.")
+				So(tr.SummaryHtml, ShouldEqual, "<text-artifact artifact-id=\"stack_trace\">")
 				So(tr.Artifacts, ShouldHaveLength, 1)
 				So(tr.Artifacts["stack_trace"].ContentType, ShouldEqual, "text/plain")
 				So(tr.Artifacts["stack_trace"].GetContents(), ShouldResemble, []byte("<div><pre>[ RUN      ] FooTest.TestDoBar\n(10 ms)</pre></div>"))
@@ -270,7 +261,7 @@ func TestGTestConversions(t *testing.T) {
 					"logcat": json.RawMessage(`{"content": "https://luci-logdog.appspot.com/v/?s=logcat"}`),
 				},
 			})
-			So(tr.SummaryHtml, ShouldContainSubstring,
+			So(string(tr.Artifacts["stack_trace"].GetContents()), ShouldContainSubstring,
 				`<a href="https://luci-logdog.appspot.com/v/?s=logcat">logcat</a>`)
 		})
 	})
