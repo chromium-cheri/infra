@@ -79,7 +79,8 @@ class TestGit(unittest.TestCase):
     try:
       os.chdir(self.tdir)
       dst = os.path.join(self.workdir, 'repo')
-      rv = subprocess.call([git, 'clone', self.HTTPS_REPO_URL, dst])
+      rv = subprocess.call([git, 'clone', self.HTTPS_REPO_URL, dst],
+           env=os.environ)
     finally:
       os.chdir(cwd)
 
@@ -89,7 +90,7 @@ class TestGit(unittest.TestCase):
     git = os.path.join(self.bin_dir, 'git' + self._exe_suffix)
     dst = os.path.join(self.workdir, 'repo')
     rv = subprocess.call([git, 'clone', self.HTTPS_REPO_URL, dst],
-        cwd=self.tdir)
+        cwd=self.tdir, env=os.environ)
     self.assertEqual(rv, 0)
 
   def test_clone_from_indirect_path(self):
@@ -100,7 +101,7 @@ class TestGit(unittest.TestCase):
       os.environ['PATH'] = self.bin_dir
       rv = subprocess.call(
         ['git' + self._exe_suffix, 'clone', self.HTTPS_REPO_URL, dst],
-        cwd=self.tdir)
+        cwd=self.tdir, env=os.environ)
       self.assertEqual(rv, 0)
     finally:
       os.environ['PATH'] = ogPATH
