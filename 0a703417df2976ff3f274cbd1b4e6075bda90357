@@ -22,6 +22,30 @@
       },
       "revId": "0a703417df2976ff3f274cbd1b4e6075bda90357",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a35de192_4a801c5f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-11-12T00:20:34Z",
+      "side": 1,
+      "message": "I think that\u0027s ok in this case but it seems brittle change c.dims to me. I always forget that Go does that.\n\nI changed to just merging in the extra dims from c.dims at the end to avoid this.",
+      "parentUuid": "0f6fa542_dbcbcab3",
+      "range": {
+        "startLine": 248,
+        "startChar": 2,
+        "endLine": 248,
+        "endChar": 19
+      },
+      "revId": "0a703417df2976ff3f274cbd1b4e6075bda90357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
