@@ -253,7 +253,7 @@ def register(metric):
   """
   # If someone is registering the same metric object twice, that's okay, but
   # registering two different metric objects with the same metric name is not.
-  for m in state.metrics.values():
+  for m in list(state.metrics.values()):
     if metric == m:
       state.metrics[metric.name] = metric
       return
