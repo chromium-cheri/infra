@@ -415,6 +415,24 @@
       "parentUuid": "8cc09492_3418374b",
       "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d9d87d5_c9ef5f7f",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-12T19:12:19Z",
+      "side": 1,
+      "message": "Done in http://crrev.com/c/2533638",
+      "parentUuid": "17ed6835_227c3914",
+      "revId": "bce3dccf082b0322a0335a8c27b281f4d57bdc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
