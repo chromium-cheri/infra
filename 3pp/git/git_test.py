@@ -47,6 +47,10 @@ class TestGit(unittest.TestCase):
     if os.path.exists(centos_cafile):
       os.putenv('GIT_SSL_CAINFO', centos_cafile)
 
+    # Set the $HOME env to Git wrapper home to force it to pick up right config.
+    os.environ['HOME'] = os.getenv('INFRA_GIT_WRAPPER_HOME')
+
+
   @classmethod
   def tearDownClass(cls):
     if cls._old_GIT_SSL_CAINFO is not None:
@@ -56,9 +60,12 @@ class TestGit(unittest.TestCase):
     # If we fail to delete, that's fine since we're within the workdir, which
     # gets purged with each build.
     shutil.rmtree(cls.tdir, ignore_errors=True)
+    os.putenv('HOME', '/Users/chrome-bot')
 
   def setUp(self):
     self.workdir = tempfile.mkdtemp(dir=self.tdir)
+    # Set the $HOME env to Git wrapper home to force it to pick up right config.
+    os.environ['HOME'] = os.getenv('INFRA_GIT_WRAPPER_HOME')
 
   def test_version_from_relpath(self):
     # in python 2.7, `cwd` doesn't change the lookup of executables, so we have
@@ -73,13 +80,15 @@ class TestGit(unittest.TestCase):
     self.assertIn(os.environ['_3PP_VERSION'], out)
 
   def test_clone_from_relpath(self):
+    my_env = os.environ.copy()
+    my_env['HOME'] = os.getenv('INFRA_GIT_WRAPPER_HOME')
     git = os.path.join('install', 'bin', 'git' + self._exe_suffix)
     # See test_version_from_relpath.
     cwd = os.getcwd()
     try:
       os.chdir(self.tdir)
       dst = os.path.join(self.workdir, 'repo')
-      rv = subprocess.call([git, 'clone', self.HTTPS_REPO_URL, dst])
+      rv = subprocess.call([git, 'clone', self.HTTPS_REPO_URL, dst], env=my_env)
     finally:
       os.chdir(cwd)
 
@@ -93,6 +102,8 @@ class TestGit(unittest.TestCase):
     self.assertEqual(rv, 0)
 
   def test_clone_from_indirect_path(self):
+    my_env = os.environ.copy()
+    my_env['HOME'] = os.getenv('INFRA_GIT_WRAPPER_HOME')
     dst = os.path.join(self.workdir, 'repo')
 
     ogPATH = os.environ['PATH']
@@ -100,7 +111,7 @@ class TestGit(unittest.TestCase):
       os.environ['PATH'] = self.bin_dir
       rv = subprocess.call(
         ['git' + self._exe_suffix, 'clone', self.HTTPS_REPO_URL, dst],
-        cwd=self.tdir)
+        cwd=self.tdir, env=my_env)
       self.assertEqual(rv, 0)
     finally:
       os.environ['PATH'] = ogPATH
