@@ -1,0 +1,259 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d0c1d1a_b5abf5d3",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-12T18:43:46Z",
+      "side": 1,
+      "message": "-deploy\u003dfalse and triggers a swarming job?",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "431bfc6d_8f3c84c3",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-12T18:43:46Z",
+      "side": 1,
+      "message": "-inventory is UFS right?",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35891e07_dab6d9aa",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-12T18:43:46Z",
+      "side": 1,
+      "message": "change inventory to inventory/UFS maybe? I was confused initially when i read inventory.",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3b629b7_044419a1",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-12T18:43:46Z",
+      "side": 1,
+      "message": "inventory \u003d UFS?",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a163a49_b4bbbabb",
+        "filename": "go/src/infra/cmd/shivas/site/site.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-12T18:43:46Z",
+      "side": 1,
+      "message": "Same for dev?",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e80cf05_9f2ce7bb",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-12T18:43:46Z",
+      "side": 1,
+      "message": "Add a json file example here. How do you want to take the deploy actions and dimensions in json format and csv format?",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20a3f176_6c48d860",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-12T18:43:46Z",
+      "side": 1,
+      "message": "Use something like this for []string -\u003e https://source.corp.google.com/chromium_infra/go/src/infra/cmd/shivas/ufs/subcmds/vlan/add_vlan.go;l\u003d39?q\u003dadd_vlan.go.\n\nBut you are using this string in validate. Take whichever way works good.",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1147c567_deb1d986",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-12T18:43:46Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20425e57_9f352a41",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-12T18:43:46Z",
+      "side": 1,
+      "message": "helper func? You may need it for update-dut and other cmds?",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "628fb7ce_b59ddbb4",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-12T18:43:46Z",
+      "side": 1,
+      "message": "This is not needed as UFS ignores machineLSERequest.MachineLSE.Name and reads only machineLSERequest.MachineLSEId. Correct me if im wrong.",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bcb9329_4c1bde1d",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-12T18:43:46Z",
+      "side": 1,
+      "message": "res.Name \u003d ufsUtil.RemovePrefix(res.Name)",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee4182ff_ea1d300d",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-12T18:43:46Z",
+      "side": 1,
+      "message": "Successfully added DUT to UFS",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dff94246_e95d9cdc",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-12T18:43:46Z",
+      "side": 1,
+      "message": "Some more info to the user-\n\nTriggered Deploy task for DUT. Follow the deploy job at %stask?id\u003d%s",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6421eb04_e30d100c",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-12T18:43:46Z",
+      "side": 1,
+      "message": "Do you want to take them as separate variables/flags?",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbfe5115_0712f209",
+        "filename": "go/src/infra/cmd/shivas/utils/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-12T18:43:46Z",
+      "side": 1,
+      "message": "\"skylab:fleet_admin\" - What is this for?",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
