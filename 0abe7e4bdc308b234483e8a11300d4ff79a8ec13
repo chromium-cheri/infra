@@ -16,6 +16,24 @@
       "message": "The test_runner and dut_leaser recipes both call skylab_local_state.save in order to set the DUT state to \"needs_repair\". This change stops that change from being saved; do we no longer need to do that? If not, we should do a bigger refactor since functions like ensureNoProtectedStateOverwrite() become completely useless.",
       "revId": "0abe7e4bdc308b234483e8a11300d4ff79a8ec13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57d01522_1fb8cbd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-11-12T18:35:04Z",
+      "side": 1,
+      "message": "Resolved via GVC; we still save the state to UFS, just not to the local state file.",
+      "parentUuid": "4aaf7341_6f956a39",
+      "revId": "0abe7e4bdc308b234483e8a11300d4ff79a8ec13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
