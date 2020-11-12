@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b78424_072c8000",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-12T02:44:56Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this implementation of putting a config \"client\" in the context?",
+      "revId": "0f356a221f715edac129cd3538a446605a5f8371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

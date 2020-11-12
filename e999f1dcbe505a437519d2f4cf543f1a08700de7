@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11617af3_7bbe2004",
+        "filename": "go/src/infra/appengine/rubber-stamper/appengine/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-12T02:44:56Z",
+      "side": 1,
+      "message": "I\u0027ve removed all the middlewares and have config client \u0026 factory setup at process start (ie here).",
+      "parentUuid": "8e7e6bd9_ff00807d",
+      "revId": "e999f1dcbe505a437519d2f4cf543f1a08700de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1707c8a_ddce694f",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-11-11T10:47:27Z",
       "side": 1,
       "message": "an",
+      "range": {
+        "startLine": 24,
+        "startChar": 25,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "e999f1dcbe505a437519d2f4cf543f1a08700de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9282f7de_975d80c9",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/auth/http_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-12T02:44:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b1707c8a_ddce694f",
       "range": {
         "startLine": 24,
         "startChar": 25,
@@ -83,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52e7a805_8456808d",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/auth/http_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-12T02:44:56Z",
+      "side": 1,
+      "message": "I see. This auth method is now moving to factory.go. Was there an action here, or was it a reminder?",
+      "parentUuid": "3602901a_73de2d99",
+      "range": {
+        "startLine": 31,
+        "startChar": 44,
+        "endLine": 31,
+        "endChar": 56
+      },
+      "revId": "e999f1dcbe505a437519d2f4cf543f1a08700de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c72ad822_7db1d27d",
         "filename": "go/src/infra/appengine/rubber-stamper/internal/gerrit/factory.go",
         "patchSetId": 2
@@ -94,6 +160,24 @@
       "writtenOn": "2020-11-11T10:47:27Z",
       "side": 1,
       "message": "and will?\n\nif you start supporting 21-22 hosts, there will be continuous turnover of clients, but you won\u0027t immediately notice this.\nSo, I\u0027d make it 100 or even 1000, since clients are cheap (RAM-wise).",
+      "revId": "e999f1dcbe505a437519d2f4cf543f1a08700de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7ba9aef_b5db9573",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/gerrit/factory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-12T02:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c72ad822_7db1d27d",
       "revId": "e999f1dcbe505a437519d2f4cf543f1a08700de7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -111,6 +195,24 @@
       "writtenOn": "2020-11-11T10:47:27Z",
       "side": 1,
       "message": "there is noting inside that can \"expire\", so you can put infinite lifetime.",
+      "revId": "e999f1dcbe505a437519d2f4cf543f1a08700de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be6e0567_85e358d9",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/gerrit/factory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-12T02:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3901d5e2_4e90adab",
       "revId": "e999f1dcbe505a437519d2f4cf543f1a08700de7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
