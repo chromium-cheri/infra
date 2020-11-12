@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80c8c16d_07ff1ca8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-12T21:27:10Z",
+      "side": 1,
+      "message": "yes, this is what I meant, but you can still significantly simplify config code.",
+      "revId": "34a50f83e06c20652bf21ca117e4ceab679e51c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5865bd9f_9f9ab90c",
+        "filename": "go/src/infra/appengine/rubber-stamper/appengine/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-12T21:27:10Z",
+      "side": 1,
+      "message": "^ this should install luci config into srv.Context.",
+      "revId": "34a50f83e06c20652bf21ca117e4ceab679e51c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a337a9d_62977255",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-12T21:27:10Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to put anything into context for config.\n* server CfgModule already installs client for you.\n* cachedCfg is already context aware, thus it\u0027s fine to keep it as global var:\n  * Update is already good as is.\n  * If you need revision and config, then make Get(ctx) return your contextState.\n  * For testing, use just keep WithTestingContext(ctx) calling directly cachedCfg.Set.\n    Also, it doesn\u0027t need to return new context -- it just modifies state of the existing one.\n\nToday, I actually wrote something very similar: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/2535097/2/cv/internal/servicecfg/config.go",
+      "revId": "34a50f83e06c20652bf21ca117e4ceab679e51c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "458a06dd_3fbe9d5d",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-12T21:27:10Z",
+      "side": 1,
+      "message": "1. why not modern proto?\n2. handle error -- help future test modifiers who accidentally pass invalid text string:\nif err !\u003d nil {panic(err)}",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 8
+      },
+      "revId": "34a50f83e06c20652bf21ca117e4ceab679e51c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c30dc3b7_e2c1e053",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/gerrit/factory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-12T21:27:10Z",
+      "side": 1,
+      "message": "if cache is hit, this will be redundant. Move inside GetorCreate",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "34a50f83e06c20652bf21ca117e4ceab679e51c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cfae052_bfc1942b",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/gerrit/factory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-12T21:27:10Z",
+      "side": 1,
+      "message": "(suggestion)\n1. nothing uses factory here, can be standalone.\n2. why even have func?",
+      "revId": "34a50f83e06c20652bf21ca117e4ceab679e51c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

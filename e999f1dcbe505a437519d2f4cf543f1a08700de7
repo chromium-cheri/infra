@@ -147,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c65e98_3ca02514",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/auth/http_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-12T21:27:10Z",
+      "side": 1,
+      "message": "it was food thought. If you are fine with this, then no AI.",
+      "parentUuid": "52e7a805_8456808d",
+      "range": {
+        "startLine": 31,
+        "startChar": 44,
+        "endLine": 31,
+        "endChar": 56
+      },
+      "revId": "e999f1dcbe505a437519d2f4cf543f1a08700de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c72ad822_7db1d27d",
