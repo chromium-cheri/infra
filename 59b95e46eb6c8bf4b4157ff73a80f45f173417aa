@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c96561_92cef427",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-11-12T01:01:55Z",
+      "side": 1,
+      "message": "I believe `infra_libs` is part of the core Python libraries that are now unowned. The last 3 CLs in this directory were made by Swarming/Goma team for Py3 compat and reviewed only within their team, so it seems reasonable that we can just review within our team too.",
+      "revId": "59b95e46eb6c8bf4b4157ff73a80f45f173417aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
