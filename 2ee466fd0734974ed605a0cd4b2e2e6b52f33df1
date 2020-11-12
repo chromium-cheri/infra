@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbfa54aa_dc41f536",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-12T00:01:55Z",
+      "side": 1,
+      "message": "Why Unavailable here?  Seems to me like an immediate retry of FetchCrashes wouldn\u0027t solve the problem (likely due to missing crash_serializer, wrong permissions, etc.)",
+      "range": {
+        "startLine": 239,
+        "startChar": 29,
+        "endLine": 239,
+        "endChar": 40
+      },
+      "revId": "2ee466fd0734974ed605a0cd4b2e2e6b52f33df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da511449_af3b85b9",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-12T00:01:55Z",
+      "side": 1,
+      "message": "Does this need to be 8 bytes?  If we send the size as a uint32, we\u0027d use 4 bytes with a max size of ~2 GB per protobuf which seems pretty future proof to me.  That would also address your concerns about int being int32 IIUC.",
+      "range": {
+        "startLine": 242,
+        "startChar": 15,
+        "endLine": 242,
+        "endChar": 22
+      },
+      "revId": "2ee466fd0734974ed605a0cd4b2e2e6b52f33df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f28d877d_659b219a",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-12T00:01:55Z",
+      "side": 1,
+      "message": "You need to check for err \u003d\u003d EOF and n \u003d\u003d 0 for the end.  There can be n \u003d\u003d 0 and an error that is not EOF (broken pipe or whatever).",
+      "revId": "2ee466fd0734974ed605a0cd4b2e2e6b52f33df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecf80ee1_eb1b8aef",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-12T00:01:55Z",
+      "side": 1,
+      "message": "This looks overly complicated.  Is this just for reusing the bytes buffer?\n\nSuggest using:\nhttps://pkg.go.dev/bytes#Buffer\nhttps://pkg.go.dev/io#CopyN",
+      "revId": "2ee466fd0734974ed605a0cd4b2e2e6b52f33df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
