@@ -16,6 +16,24 @@
       "message": "or cause misleading errors.",
       "revId": "5e2c8eec722d529ad0f3087838e2e690750df5a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa496093_738427af",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/update-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-11-12T23:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6b984c7_9be054bf",
+      "revId": "5e2c8eec722d529ad0f3087838e2e690750df5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
