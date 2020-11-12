@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "261c506e_707762ab",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-11-12T01:40:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edcaac18_adc6b455",
+      "range": {
+        "startLine": 5,
+        "startChar": 26,
+        "endLine": 5,
+        "endChar": 41
+      },
+      "revId": "3baf1af36160208e5d63609ee1d70ada3b3f7978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c319914e_db36951f",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-12T00:09:51Z",
       "side": 1,
       "message": "A Server is an implementation of a common TLS server.",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 31
+      },
+      "revId": "3baf1af36160208e5d63609ee1d70ada3b3f7978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5d9209_47176912",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-11-12T01:40:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c319914e_db36951f",
       "range": {
         "startLine": 25,
         "startChar": 3,
@@ -101,6 +149,30 @@
       "side": 1,
       "message": "You can actually hard code the ssh.ClientConfig here.  The DUT SSH private key is public knowledge and there isn\u0027t much that a user of this lib should actually need to config.\n\nYou should still add a functional option variadic parameter so that this is extensible in the future without breaking the function signature.",
       "parentUuid": "7581df26_d735c17e",
+      "range": {
+        "startLine": 37,
+        "startChar": 15,
+        "endLine": 37,
+        "endChar": 62
+      },
+      "revId": "3baf1af36160208e5d63609ee1d70ada3b3f7978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f23021_d7a48b35",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-11-12T01:40:21Z",
+      "side": 1,
+      "message": "I am fine with the suggestion, but think it should be done in a following CL.",
+      "parentUuid": "a145285b_5ef06819",
       "range": {
         "startLine": 37,
         "startChar": 15,
