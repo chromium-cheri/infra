@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "643303fc_bbf5fa65",
+        "filename": "go/src/infra/appengine/rubber-stamper/tasks/taskspb/tasks.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-11-12T23:38:56Z",
+      "side": 1,
+      "message": "\"seen_revision\" or \"analysed_revision\" or just \"revision\"? we won\u0027t know if it\u0027s current: all we get is a snapshot in time.",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "605ff902482a764b9df654a88b5b4e66834d31f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
