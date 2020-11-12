@@ -18,6 +18,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ad5675_23a8f44b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128380
+      },
+      "writtenOn": "2020-11-12T19:09:38Z",
+      "side": 1,
+      "message": "I don\u0027t know go at all and didn\u0027t review \"provenance.pb.go\", but left a few comments on provenance.proto.",
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6090b5d_e2c19c57",
+        "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1128380
+      },
+      "writtenOn": "2020-11-12T19:09:38Z",
+      "side": 1,
+      "message": "Can you use \"generic provenance\"? There are other kinds of provenance that BCID for Software uses, and we want to make the distinction clear.",
+      "range": {
+        "startLine": 5,
+        "startChar": 23,
+        "endLine": 5,
+        "endChar": 33
+      },
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1321602c_dd69bd9e",
+        "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1128380
+      },
+      "writtenOn": "2020-11-12T19:09:38Z",
+      "side": 1,
+      "message": "nit: This is actually the generic software attestation, which includes a core provenance.\n\nCould you also include a reference \"go/generic-attestation-format\" in the comment, possibly the Chrome bluedoc as well?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 56
+      },
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84ad0db6_ccbb0457",
@@ -36,6 +99,121 @@
         "startChar": 0,
         "endLine": 17,
         "endChar": 4
+      },
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4081f2a_cbb321f4",
+        "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1128380
+      },
+      "writtenOn": "2020-11-12T19:09:38Z",
+      "side": 1,
+      "message": "This could be confusing because this part of a JWT is universally referred to as the payload. I know AttestedClaim has a \"payload\" field as well. How about calling that the ClaimPayload instead?",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb800dd4_e79a6916",
+        "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1128380
+      },
+      "writtenOn": "2020-11-12T19:09:38Z",
+      "side": 1,
+      "message": "This should be a field called \"subject\", which contains one or more subject types. sha256 is just one of the possible subject types. It\u0027s okay if sha256 is the only once you include, but it just needs to be structured differently.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 22
+      },
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c2a4d8_69957d58",
+        "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1128380
+      },
+      "writtenOn": "2020-11-12T19:09:38Z",
+      "side": 1,
+      "message": "This is also a field, \"builder\", that contains an \"id\" field.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26d9c6f2_bb512a92",
+        "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1128380
+      },
+      "writtenOn": "2020-11-12T19:09:38Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 26
+      },
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4193a22_fb899e2f",
+        "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1128380
+      },
+      "writtenOn": "2020-11-12T19:09:38Z",
+      "side": 1,
+      "message": "This can all be replaced by the GitRepo struct.",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 22
       },
       "revId": "00d745bb34453a432c7faab144d0c107ef079166",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
