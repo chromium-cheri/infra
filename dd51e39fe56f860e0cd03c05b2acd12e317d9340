@@ -16,6 +16,24 @@
       "message": "FYI: I think go team has some strong opinion not using any test framework...\n\nhttps://g3doc.corp.google.com/go/g3doc/style/best-practices.md?cl\u003dhead#tests\nhttps://g3doc.corp.google.com/go/g3doc/style/decisions.md?cl\u003dhead#use-package-testing\n\nBut as far as I know it\u0027s common to use a (maybe hand made) test framework. So I\u0027m fine with both.",
       "revId": "dd51e39fe56f860e0cd03c05b2acd12e317d9340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c2bc6eb_f5be8809",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-11-13T06:35:00Z",
+      "side": 1,
+      "message": "Thanks -- though next time let\u0027s avoid referring to internal documentation in public CLs?",
+      "parentUuid": "eaebf6ae_c5ab9a1f",
+      "revId": "dd51e39fe56f860e0cd03c05b2acd12e317d9340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
