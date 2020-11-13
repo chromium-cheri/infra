@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa2c5c1_15db6155",
+        "filename": "3pp/git/git_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-13T00:27:00Z",
+      "side": 1,
+      "message": "Suggest rephrasing this slightly: \"Set HOME to temp test directory to avoid picking up ~/.gitconfig settings that force authentication.\"",
+      "revId": "ab411037d33c276b26e1785f7438145574186031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
