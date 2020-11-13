@@ -225,6 +225,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c369119_c8c1a2e9",
+        "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1128380
+      },
+      "writtenOn": "2020-11-13T03:55:56Z",
+      "side": 1,
+      "message": "That\u0027s my fault, I was unclear. I meant to say have Body be Payload, and the Payload in the AttestedClaim be ClaimPayload.",
+      "parentUuid": "07704963_71bc715a",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb800dd4_e79a6916",
         "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
         "patchSetId": 3
@@ -260,6 +284,30 @@
       "side": 1,
       "message": "Would you mind taking another look? I have updated the structure.",
       "parentUuid": "bb800dd4_e79a6916",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 22
+      },
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2910cfe_6b9bff56",
+        "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1128380
+      },
+      "writtenOn": "2020-11-13T03:55:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4e492ea_ef192fb9",
       "range": {
         "startLine": 57,
         "startChar": 0,
@@ -307,6 +355,30 @@
       "side": 1,
       "message": "PTAL.",
       "parentUuid": "65c2a4d8_69957d58",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47533c0_a815fb9c",
+        "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1128380
+      },
+      "writtenOn": "2020-11-13T03:55:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e39adf40_affbccf7",
       "range": {
         "startLine": 66,
         "startChar": 0,
