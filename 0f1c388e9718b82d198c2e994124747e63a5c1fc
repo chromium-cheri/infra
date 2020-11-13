@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc84d102_7c051130",
+        "filename": "go/src/infra/libs/ssh/sshpool/sshpool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-11-13T22:02:14Z",
+      "side": 1,
+      "message": "Can it be libs/ssh/pool.go? So users can do ssh.Pool instead of ssh.SSHPool?\n\nor does that break naming convention?",
+      "parentUuid": "d01693f0_2c02c929",
+      "revId": "0f1c388e9718b82d198c2e994124747e63a5c1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "513fd623_c831d6f9",
         "filename": "go/src/infra/libs/ssh/sshpool/sshpool.go",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2020-11-13T00:36:14Z",
       "side": 1,
       "message": "Better to leave it as Pool.  When imported, the name sshpool.SSHPool adds unnecessary redundancy.",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 10
+      },
+      "revId": "0f1c388e9718b82d198c2e994124747e63a5c1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b03c1c0_81ffa2c5",
+        "filename": "go/src/infra/libs/ssh/sshpool/sshpool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-11-13T22:02:14Z",
+      "side": 1,
+      "message": "ssh/pool.go?",
+      "parentUuid": "513fd623_c831d6f9",
       "range": {
         "startLine": 14,
         "startChar": 3,
