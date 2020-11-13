@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cfef6c2_16ba908b",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-13T01:26:38Z",
+      "side": 1,
+      "message": "nit #1: label isn\u0027t needed for the break\nnit #2: more suitable to use a starting lowercase since in Go uppercase \u003d\u003d exported/public and lowercase \u003d\u003d private.  Labels are always private.",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 10
+      },
+      "revId": "35ac75a5b3dfaf43002e7fc163237c70296e8114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6748d5a5_122cbe63",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-13T01:26:38Z",
+      "side": 1,
+      "message": "You probably want to reuse the buffer rather than allocating a new array on the heap each loop.",
+      "revId": "35ac75a5b3dfaf43002e7fc163237c70296e8114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e34c50ae_8eab18c7",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-13T01:26:38Z",
+      "side": 1,
+      "message": "You probably want to use a bufio.Scanner since otherwise you double the memory usage of stderr output.\n\nIt would also be better to print the logs simultaneously than batching it until the end, e.g. for local debugging once we get a local dev TLE.",
+      "revId": "35ac75a5b3dfaf43002e7fc163237c70296e8114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
