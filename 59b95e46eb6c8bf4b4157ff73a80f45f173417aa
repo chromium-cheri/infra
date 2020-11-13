@@ -16,6 +16,261 @@
       "message": "I believe `infra_libs` is part of the core Python libraries that are now unowned. The last 3 CLs in this directory were made by Swarming/Goma team for Py3 compat and reviewed only within their team, so it seems reasonable that we can just review within our team too.",
       "revId": "59b95e46eb6c8bf4b4157ff73a80f45f173417aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09442df8_de2d8f8e",
+        "filename": "appengine_module/gae_ts_mon/test/config_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-11-13T02:46:18Z",
+      "side": 1,
+      "message": "All of the plural asserts are deprecated in Python 3.2. `assertEqual` is available in Python 2.7, so it\u0027s 2/3 compatible.\nhttps://docs.python.org/3/library/unittest.html#deprecated-aliases",
+      "revId": "59b95e46eb6c8bf4b4157ff73a80f45f173417aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7517dd3d_eec45a78",
+        "filename": "packages/infra_libs/infra_libs/_command_line_linux.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-11-13T02:46:18Z",
+      "side": 1,
+      "message": "In Python 2, `range` returns a list and `xrange` returns an iterator. In Python 3, `range` returns an iterator and `xrange` doesn\u0027t exist. So we replace `xrange` with `range` in any scenario which is agnostic to whether it\u0027s a list or iterator, and wrap it in `list()` if we need a list.\n\nhttp://python-future.org/compatible_idioms.html#lists-versus-iterators",
+      "revId": "59b95e46eb6c8bf4b4157ff73a80f45f173417aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bcd56ff_b710b527",
+        "filename": "packages/infra_libs/infra_libs/experiments.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-11-13T02:46:18Z",
+      "side": 1,
+      "message": "Similar to range/xrange. In Python 2, items()/keys()/values() return lists, and iteritems()/iterkeys()/itervalues() return iterators. In Python 3, items()/keys()/values() return iterators, and iteritems()/iterkeys()/itervalues() don\u0027t exist. In most cases, the former works fine as it doesn\u0027t matter whether it\u0027s a list or an iterator.\n\nhttp://python-future.org/compatible_idioms.html#iterating-through-dict-keys-values-items",
+      "revId": "59b95e46eb6c8bf4b4157ff73a80f45f173417aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2b50d91_8297e41b",
+        "filename": "packages/infra_libs/infra_libs/httplib2_utils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-11-13T02:46:18Z",
+      "side": 1,
+      "message": "In Python 2, `str` is an ASCII string and `unicode` is a Unicode string. `basestring` encompasses both. Python 3 merges these two types: `str` is always Unicode, and `unicode` and `basestring` don\u0027t exist. six.string_types refers to `basestring` in Py2 and `str` in Py3.\n\nhttps://six.readthedocs.io/#six.string_types",
+      "revId": "59b95e46eb6c8bf4b4157ff73a80f45f173417aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2adaa50a_60eedd8f",
+        "filename": "packages/infra_libs/infra_libs/httplib2_utils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-11-13T02:46:18Z",
+      "side": 1,
+      "message": "`urllib` exists in both 2 and 3, but things got moved around within the module. six.moves.urllib mimics the structure of the Python 3 urllib package, so we can use it in Py2.\n\nhttps://six.readthedocs.io/#module-six.moves",
+      "revId": "59b95e46eb6c8bf4b4157ff73a80f45f173417aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6375fa63_c67ace90",
+        "filename": "packages/infra_libs/infra_libs/infra_types/infra_types.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-11-13T02:46:18Z",
+      "side": 1,
+      "message": "In Python 3, `reduce()` is no longer a built-in function, but rather in the `functools` module.\n\nhttp://python-future.org/compatible_idioms.html#reduce",
+      "revId": "59b95e46eb6c8bf4b4157ff73a80f45f173417aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f7dc920_7fa16e22",
+        "filename": "packages/infra_libs/infra_libs/infra_types/infra_types.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-11-13T02:46:18Z",
+      "side": 1,
+      "message": "This is a case where we can\u0027t accept an iterator, so we explicit cast to list().",
+      "revId": "59b95e46eb6c8bf4b4157ff73a80f45f173417aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5136ebe1_b84a1070",
+        "filename": "packages/infra_libs/infra_libs/memoize.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-11-13T02:46:18Z",
+      "side": 1,
+      "message": "`im_self` and `im_class` are an obscure Py2 feature that I don\u0027t really understand. But the Py2 doc says: \"Changed in version 2.6: For Python 3 forward-compatibility, im_func is also available as __func__, and im_self as __self__.\"\n\nThere\u0027s no corresponding comment for `im_class`, so I left it as a TODO. I don\u0027t know how to convert this code.\n\nhttps://docs.python.org/2/reference/datamodel.html#the-standard-type-hierarchy",
+      "revId": "59b95e46eb6c8bf4b4157ff73a80f45f173417aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d13a64fa_98e1f349",
+        "filename": "packages/infra_libs/infra_libs/test/bqh_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-11-13T02:46:18Z",
+      "side": 1,
+      "message": "In Python 3, there\u0027s no longer any separate \u0027long integer\u0027 type. There\u0027s only `int`. Thankfully, these numbers are small enough to fit in a normal int.\n\nhttp://python-future.org/compatible_idioms.html#long-integers",
+      "revId": "59b95e46eb6c8bf4b4157ff73a80f45f173417aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c54f3c1e_07df7945",
+        "filename": "packages/infra_libs/infra_libs/test/httplib2_utils_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-11-13T02:46:18Z",
+      "side": 1,
+      "message": "httplib is moved to http.client in Python 3. six.moves.http_client mimics the new structure in Python 2 code.\n\nhttp://python-future.org/compatible_idioms.html#http-module\nhttps://six.readthedocs.io/#module-six.moves",
+      "revId": "59b95e46eb6c8bf4b4157ff73a80f45f173417aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a633ed_d1c29a69",
+        "filename": "packages/infra_libs/infra_libs/time_functions/test/zulu_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-11-13T02:46:18Z",
+      "side": 1,
+      "message": "In Python 2, 06 is an octal (base 8) integer literal. In Python 3, this is invalid syntax, presumably to avoid mistakes. Octal would be 0o8.",
+      "revId": "59b95e46eb6c8bf4b4157ff73a80f45f173417aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d1ac5e_3576e9e8",
+        "filename": "packages/infra_libs/infra_libs/time_functions/testing.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-11-13T02:46:18Z",
+      "side": 1,
+      "message": "In unit tests, the original code gave me an error: \"metaclass conflict: the metaclass of a derived class must be a (non-strict) subclass of the metaclasses of all its bases\". Just calling `type()` is a more robust way of getting the base metaclass.",
+      "revId": "59b95e46eb6c8bf4b4157ff73a80f45f173417aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d321175_1d7b38ce",
+        "filename": "packages/infra_libs/infra_libs/time_functions/testing.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-11-13T02:46:18Z",
+      "side": 1,
+      "message": "The syntax for metaclasses changes in Python 3. six papers over the difference.\n\nhttp://python-future.org/compatible_idioms.html#metaclasses\nhttps://six.readthedocs.io/#six.with_metaclass",
+      "revId": "59b95e46eb6c8bf4b4157ff73a80f45f173417aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "832ea178_d96005a4",
+        "filename": "packages/infra_libs/infra_libs/utils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-11-13T02:46:18Z",
+      "side": 1,
+      "message": "six.text_type is `unicode` in Python 2 and `str` in Python 3. Actually, I\u0027m not sure this entire function should exist at all in Python 3, since there aren\u0027t separate `str` and `unicode` types.\n\nhttps://six.readthedocs.io/#six.text_type",
+      "revId": "59b95e46eb6c8bf4b4157ff73a80f45f173417aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b718d9_e43021a6",
+        "filename": "packages/infra_libs/infra_libs/utils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-11-13T02:46:18Z",
+      "side": 1,
+      "message": "In Python 2, `print` is a statement, and in Python 3, it\u0027s a function. Using the __future__ import allows us to use it as a function in Py2 code.",
+      "revId": "59b95e46eb6c8bf4b4157ff73a80f45f173417aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
