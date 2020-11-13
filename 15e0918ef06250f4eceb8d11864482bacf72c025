@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5146e79f_4e937848",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-13T10:24:45Z",
+      "side": 1,
+      "message": "I guess I\u0027m not a huge fan of the implicit contract between install.sh and the fetch script in terms of the filename order. But I don\u0027t have a better suggestion at the moment.\n",
+      "revId": "15e0918ef06250f4eceb8d11864482bacf72c025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
