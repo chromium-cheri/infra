@@ -22,6 +22,30 @@
       },
       "revId": "f110bc991f56f3efe1bcc4505a0daf3c89a531ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38169b52_a0c3bc4e",
+        "filename": "go/src/infra/appengine/rubber-stamper/appengine/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-13T19:35:45Z",
+      "side": 1,
+      "message": "I see. I removed the setup func and put the gerrit setup inside server.Main() now.",
+      "parentUuid": "1b1ce83a_962948f7",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 6
+      },
+      "revId": "f110bc991f56f3efe1bcc4505a0daf3c89a531ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
