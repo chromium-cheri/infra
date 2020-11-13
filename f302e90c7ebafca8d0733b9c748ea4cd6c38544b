@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "888706d4_f5c994f2",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-13T02:36:52Z",
+      "side": 1,
+      "message": "now that we present snippet in the progammatically-accessible place (artifact), i think we must pass the content verbatim, without alterations like this, so that the artifact API user can fetch the original snippet.\nSo I think we should not do this transformation, and we don\u0027t have to convert bytes to string in L312, and then to bytes again in L334",
+      "range": {
+        "startLine": 331,
+        "startChar": 19,
+        "endLine": 331,
+        "endChar": 30
+      },
+      "revId": "f302e90c7ebafca8d0733b9c748ea4cd6c38544b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d97bcab6_c01beab4",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-13T02:36:52Z",
+      "side": 1,
+      "message": "nit: inline?",
+      "range": {
+        "startLine": 333,
+        "startChar": 2,
+        "endLine": 333,
+        "endChar": 3
+      },
+      "revId": "f302e90c7ebafca8d0733b9c748ea4cd6c38544b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6308240_c1b85f98",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-13T02:36:52Z",
+      "side": 1,
+      "message": "can this be deduped? the only diff is that we pass or not pass \"artifact\" key.\ncan this be \n\n  if len(snippet) \u003e 0 {\n     ....\n     summaryInput[\"artifact\"] \u003d \"snippet\"\n  }",
+      "range": {
+        "startLine": 347,
+        "startChar": 2,
+        "endLine": 352,
+        "endChar": 3
+      },
+      "revId": "f302e90c7ebafca8d0733b9c748ea4cd6c38544b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
