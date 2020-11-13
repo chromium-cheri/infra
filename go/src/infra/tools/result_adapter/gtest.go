@@ -312,7 +312,6 @@ func (r *GTestResults) convertTestResult(ctx context.Context, testID, name strin
 			snippet = string(outputBytes)
 		}
 	}
-	r.buf.Reset()
 	links := make(map[string]string, len(result.Links))
 	l := new(Link)
 	s := new(string)
@@ -328,28 +327,31 @@ func (r *GTestResults) convertTestResult(ctx context.Context, testID, name strin
 		}
 	}
 
-	err = summaryTmpl.ExecuteTemplate(r.buf, "gtest", map[string]interface{}{
-		"snippet": strings.ToValidUTF8(snippet, string(unicode.ReplacementChar)),
-		"links":   links,
-	})
-	if err != nil {
-		return nil, err
-	}
-	stackTrace := r.buf.String()
-
-	if tr.Expected && len(stackTrace) <= maxSummaryLength {
-		// Expected results usually have a short snippet, so just keep it in summaryHtml.
-		tr.SummaryHtml = stackTrace
-	} else if len(stackTrace) > 0 {
+	r.buf.Reset()
+	snippet = strings.ToValidUTF8(snippet, string(unicode.ReplacementChar))
+	if len(snippet) > 0 {
 		a := &sinkpb.Artifact{
-			Body:        &sinkpb.Artifact_Contents{Contents: []byte(stackTrace)},
+			Body:        &sinkpb.Artifact_Contents{Contents: []byte(snippet)},
 			ContentType: "text/plain",
 		}
+		tr.Artifacts = map[string]*sinkpb.Artifact{"snippet": a}
 
-		// TODO(crbug.com/1099606): Remove this summaryHtml when artifact embedding is done.
-		tr.SummaryHtml = "Please check stack_trace artifact for details."
-		tr.Artifacts = map[string]*sinkpb.Artifact{"stack_trace": a}
+		err = summaryTmpl.ExecuteTemplate(r.buf, "gtest", map[string]interface{}{
+			"links":    links,
+			"artifact": "snippet",
+		})
+		if err != nil {
+			return nil, err
+		}
+	} else {
+		err = summaryTmpl.ExecuteTemplate(r.buf, "gtest", map[string]interface{}{
+			"links": links,
+		})
+		if err != nil {
+			return nil, err
+		}
 	}
+	tr.SummaryHtml = r.buf.String()
 
 	// Store the test code location.
 	if loc, ok := r.TestLocations[name]; ok {
