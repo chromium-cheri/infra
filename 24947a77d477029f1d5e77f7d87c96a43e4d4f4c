@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b2dfe9_642c12f7",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-11-13T02:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fe199be_39ad3d76",
+      "range": {
+        "startLine": 331,
+        "startChar": 7,
+        "endLine": 331,
+        "endChar": 18
+      },
+      "revId": "24947a77d477029f1d5e77f7d87c96a43e4d4f4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08d9034b_a7157790",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-11-12T20:31:19Z",
       "side": 1,
       "message": "hmm, this not a stack trace. This is Markdown that includes links.",
+      "range": {
+        "startLine": 338,
+        "startChar": 1,
+        "endLine": 338,
+        "endChar": 11
+      },
+      "revId": "24947a77d477029f1d5e77f7d87c96a43e4d4f4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e562508_1b7b9150",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-11-13T02:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08d9034b_a7157790",
       "range": {
         "startLine": 338,
         "startChar": 1,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bcbbf93_ad52b4b2",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-11-13T02:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2859a43d_4602004b",
+      "range": {
+        "startLine": 340,
+        "startChar": 4,
+        "endLine": 340,
+        "endChar": 24
+      },
+      "revId": "24947a77d477029f1d5e77f7d87c96a43e4d4f4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1856b836_72cc240a",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f84da6ef_10577a84",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-11-13T02:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1856b836_72cc240a",
+      "range": {
+        "startLine": 341,
+        "startChar": 2,
+        "endLine": 341,
+        "endChar": 21
+      },
+      "revId": "24947a77d477029f1d5e77f7d87c96a43e4d4f4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7998730c_758b6433",
@@ -140,6 +236,24 @@
       "writtenOn": "2020-11-12T20:31:19Z",
       "side": 1,
       "message": "below I propose to put the snippet here. In such case, we don\u0027t need all the transformations from above. We can simply put the bytes from the snippet right here. It doesn\u0027t need to go through html/template either",
+      "revId": "24947a77d477029f1d5e77f7d87c96a43e4d4f4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d52c613e_6f5688ce",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-11-13T02:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7998730c_758b6433",
       "revId": "24947a77d477029f1d5e77f7d87c96a43e4d4f4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -184,6 +298,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2011900_f713e959",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-11-13T02:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b247d8b_2810e780",
+      "range": {
+        "startLine": 347,
+        "startChar": 47,
+        "endLine": 347,
+        "endChar": 49
+      },
+      "revId": "24947a77d477029f1d5e77f7d87c96a43e4d4f4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c75d217e_c80bb0c5",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-11-13T02:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2f303c3_b90f7255",
+      "revId": "24947a77d477029f1d5e77f7d87c96a43e4d4f4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e74cefb_8ca03f56",
@@ -197,6 +353,30 @@
       "writtenOn": "2020-11-12T20:31:19Z",
       "side": 1,
       "message": "it is not necessarily stack trace. All we know if that it is some snippet (typically stack trace, but could be anything). We should probably call it \"snippet\"",
+      "range": {
+        "startLine": 348,
+        "startChar": 46,
+        "endLine": 348,
+        "endChar": 57
+      },
+      "revId": "24947a77d477029f1d5e77f7d87c96a43e4d4f4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f9cb3d_4c7e8a0a",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-11-13T02:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e74cefb_8ca03f56",
       "range": {
         "startLine": 348,
         "startChar": 46,
