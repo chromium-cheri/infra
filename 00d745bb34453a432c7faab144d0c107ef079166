@@ -247,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b548bc30_a8cff125",
+        "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-13T04:26:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c369119_c8c1a2e9",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb800dd4_e79a6916",
