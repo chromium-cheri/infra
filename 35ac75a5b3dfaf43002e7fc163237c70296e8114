@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1d1028_062e027b",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-13T01:54:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cfef6c2_16ba908b",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 10
+      },
+      "revId": "35ac75a5b3dfaf43002e7fc163237c70296e8114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6748d5a5_122cbe63",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2c80c3d_735edc62",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-13T01:54:29Z",
+      "side": 1,
+      "message": "The trouble is the buffer could be slightly larger than protoChunkSize, based on how crash_serializer is implemented right now. (for example, serialization overhead or small meta fields could push it to be a small number of bytes larger than protoChunkSize).\n\nI\u0027ve edited this to allocate a single buffer and then reallocate it to be larger on demand, which should significantly cut down the number of allocations we make.",
+      "parentUuid": "6748d5a5_122cbe63",
+      "revId": "35ac75a5b3dfaf43002e7fc163237c70296e8114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e34c50ae_8eab18c7",
@@ -54,6 +96,24 @@
       "writtenOn": "2020-11-13T01:26:38Z",
       "side": 1,
       "message": "You probably want to use a bufio.Scanner since otherwise you double the memory usage of stderr output.\n\nIt would also be better to print the logs simultaneously than batching it until the end, e.g. for local debugging once we get a local dev TLE.",
+      "revId": "35ac75a5b3dfaf43002e7fc163237c70296e8114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70ad6a57_5671e411",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-13T01:54:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e34c50ae_8eab18c7",
       "revId": "35ac75a5b3dfaf43002e7fc163237c70296e8114",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
