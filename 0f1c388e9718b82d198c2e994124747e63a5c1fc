@@ -39,6 +39,23 @@
       },
       "revId": "0f1c388e9718b82d198c2e994124747e63a5c1fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02cb19ee_2956e70c",
+        "filename": "go/src/infra/libs/ssh/sshpool/sshpool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-13T00:37:52Z",
+      "side": 1,
+      "message": "I think we would be more disciplined about how we\u0027re managing goroutines and set up a wait group to wait for them to finish closing in p.Close()",
+      "revId": "0f1c388e9718b82d198c2e994124747e63a5c1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
