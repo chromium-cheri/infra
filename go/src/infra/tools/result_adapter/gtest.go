@@ -14,7 +14,6 @@ import (
 	"sort"
 	"strconv"
 	"strings"
-	"unicode"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -301,7 +300,7 @@ func (r *GTestResults) convertTestResult(ctx context.Context, testID, name strin
 	}
 
 	// Write the summary.
-	var snippet string
+	var snippet []byte
 	if result.OutputSnippetBase64 != "" {
 		outputBytes, err := base64.StdEncoding.DecodeString(result.OutputSnippetBase64)
 		if err != nil {
@@ -309,10 +308,9 @@ func (r *GTestResults) convertTestResult(ctx context.Context, testID, name strin
 			// convert a summary.
 			logging.Warningf(ctx, "Failed to convert OutputSnippetBase64 %q", result.OutputSnippetBase64)
 		} else {
-			snippet = string(outputBytes)
+			snippet = outputBytes
 		}
 	}
-	r.buf.Reset()
 	links := make(map[string]string, len(result.Links))
 	l := new(Link)
 	s := new(string)
@@ -328,28 +326,24 @@ func (r *GTestResults) convertTestResult(ctx context.Context, testID, name strin
 		}
 	}
 
-	err = summaryTmpl.ExecuteTemplate(r.buf, "gtest", map[string]interface{}{
-		"snippet": strings.ToValidUTF8(snippet, string(unicode.ReplacementChar)),
-		"links":   links,
-	})
+	r.buf.Reset()
+	summaryInput := map[string]interface{}{
+		"links": links,
+	}
+	if len(snippet) > 0 {
+		tr.Artifacts = map[string]*sinkpb.Artifact{
+			"snippet": &sinkpb.Artifact{
+				Body:        &sinkpb.Artifact_Contents{Contents: snippet},
+				ContentType: "text/plain",
+			}}
+
+		summaryInput["artifact"] = "snippet"
+	}
+	err = summaryTmpl.ExecuteTemplate(r.buf, "gtest", summaryInput)
 	if err != nil {
 		return nil, err
 	}
-	stackTrace := r.buf.String()
-
-	if tr.Expected && len(stackTrace) <= maxSummaryLength {
-		// Expected results usually have a short snippet, so just keep it in summaryHtml.
-		tr.SummaryHtml = stackTrace
-	} else if len(stackTrace) > 0 {
-		a := &sinkpb.Artifact{
-			Body:        &sinkpb.Artifact_Contents{Contents: []byte(stackTrace)},
-			ContentType: "text/plain",
-		}
-
-		// TODO(crbug.com/1099606): Remove this summaryHtml when artifact embedding is done.
-		tr.SummaryHtml = "Please check stack_trace artifact for details."
-		tr.Artifacts = map[string]*sinkpb.Artifact{"stack_trace": a}
-	}
+	tr.SummaryHtml = r.buf.String()
 
 	// Store the test code location.
 	if loc, ok := r.TestLocations[name]; ok {
