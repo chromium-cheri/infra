@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d14dd9e_8325aedf",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-11-13T07:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61555e87_cb5af306",
+      "range": {
+        "startLine": 305,
+        "startChar": 2,
+        "endLine": 305,
+        "endChar": 21
+      },
+      "revId": "5766a021b6718b5e2265ab0134a38da1259edd57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6cf4c40_8dd28c62",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f53331b2_ea7c1cc7",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-11-13T07:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6cf4c40_8dd28c62",
+      "range": {
+        "startLine": 335,
+        "startChar": 14,
+        "endLine": 335,
+        "endChar": 30
+      },
+      "revId": "5766a021b6718b5e2265ab0134a38da1259edd57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a06dd22_30461a89",
@@ -77,6 +125,30 @@
       "writtenOn": "2020-11-13T05:42:32Z",
       "side": 1,
       "message": "nit: combine?\n\n  if err :\u003d ... ; err !\u003d nil {",
+      "range": {
+        "startLine": 342,
+        "startChar": 2,
+        "endLine": 343,
+        "endChar": 4
+      },
+      "revId": "5766a021b6718b5e2265ab0134a38da1259edd57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f691f6c1_d4ba698b",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-11-13T07:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a06dd22_30461a89",
       "range": {
         "startLine": 342,
         "startChar": 2,
