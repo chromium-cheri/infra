@@ -16,6 +16,75 @@
       "message": "newest demo: https://ci.chromium.org/ui/inv/u-chanli-2020-11-13-03-13-00-1d2dece388b061f0/test-results?expected\u003dtrue\u0026exonerated\u003dtrue\u0026flaky\u003dtrue",
       "revId": "5766a021b6718b5e2265ab0134a38da1259edd57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61555e87_cb5af306",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-13T05:42:32Z",
+      "side": 1,
+      "message": "if snippet, err \u003d ...; err !\u003d nil\n\nno need for L310-312 or the extra variable\n\ncould drop L304 too since \"\" would be converted to an empty slice",
+      "range": {
+        "startLine": 305,
+        "startChar": 2,
+        "endLine": 305,
+        "endChar": 21
+      },
+      "revId": "5766a021b6718b5e2265ab0134a38da1259edd57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6cf4c40_8dd28c62",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-13T05:42:32Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 335,
+        "startChar": 14,
+        "endLine": 335,
+        "endChar": 30
+      },
+      "revId": "5766a021b6718b5e2265ab0134a38da1259edd57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a06dd22_30461a89",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-13T05:42:32Z",
+      "side": 1,
+      "message": "nit: combine?\n\n  if err :\u003d ... ; err !\u003d nil {",
+      "range": {
+        "startLine": 342,
+        "startChar": 2,
+        "endLine": 343,
+        "endChar": 4
+      },
+      "revId": "5766a021b6718b5e2265ab0134a38da1259edd57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
