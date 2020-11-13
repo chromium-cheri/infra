@@ -1,7 +1,7 @@
 import os
 import sys
 
-# Append paths so that dependencies would work.
+# Apdepend paths so that dependencies would work.
 _FINDIT_DIR = os.path.join(
     os.path.dirname(__file__), os.path.pardir, os.path.pardir)
 _THIRD_PARTY_DIR = os.path.join(
