@@ -5,12 +5,17 @@
 package main
 
 import (
+	"bufio"
 	"context"
+	"encoding/binary"
 	"fmt"
+	"io"
+	"log"
 	"net"
 	"strings"
 	"sync"
 
+	"github.com/golang/protobuf/proto"
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 	"go.chromium.org/chromiumos/config/go/api/test/tls/dependencies/longrunning"
 	"golang.org/x/crypto/ssh"
@@ -186,4 +191,102 @@ func (s *server) getSSHAddr(ctx context.Context, name string) (string, error) {
 		return "", err
 	}
 	return fmt.Sprintf("%s:%d", resp.GetAddress(), resp.GetPort()), nil
+}
+
+func (s *server) FetchCrashes(req *tls.FetchCrashesRequest, stream tls.Common_FetchCrashesServer) error {
+	const (
+		// Largest size of blob or coredumps to include in an individual response.
+		// Note that, due to serialization overhead or small metadata fields, protos returned
+		// might be slightly larger than this.
+		protoChunkSize = 1024 * 1024
+		// Location of the serializer binary on disk.
+		serializerPath = "/usr/local/sbin/crash_serializer"
+	)
+
+	ctx := stream.Context()
+
+	addr, err := s.getSSHAddr(ctx, req.Dut)
+	if err != nil {
+		return status.Errorf(codes.FailedPrecondition, "couldn't get address of %s: %s", req.Dut, err)
+	}
+
+	c, err := s.clientPool.Get(addr)
+	if err != nil {
+		return status.Errorf(codes.FailedPrecondition, "couldn't get client pool for %s: %s", req.Dut, err)
+	}
+	defer s.clientPool.Put(addr, c)
+	session, err := c.NewSession()
+	if err != nil {
+		return status.Errorf(codes.FailedPrecondition, "couldn't start ssh session for %s: %s", req.Dut, err)
+	}
+
+	stdoutReader, err := session.StdoutPipe()
+	if err != nil {
+		return status.Errorf(codes.FailedPrecondition, "couldn't get stdout: %s", err)
+	}
+
+	stderrReader, err := session.StderrPipe()
+	if err != nil {
+		return status.Errorf(codes.FailedPrecondition, "couldn't get stderr: %s", err)
+	}
+	stderrScanner := bufio.NewScanner(stderrReader)
+
+	args := []string{fmt.Sprintf("--chunk_size=%d", protoChunkSize)}
+	if req.FetchCore {
+		args = append(args, "--fetch_coredumps")
+	}
+
+	err = session.Start(serializerPath + " " + strings.Join(args, " "))
+	if err != nil {
+		return status.Errorf(codes.Internal, "Failed to run serializer: %s", err.Error())
+	}
+
+	var sizeBytes [8]byte
+	crashResp := &tls.FetchCrashesResponse{}
+
+	protoBytes := make([]byte, protoChunkSize)
+
+	for {
+		// First, read the size of the proto.
+		n, err := io.ReadFull(stdoutReader, sizeBytes[:])
+		if err != nil {
+			if n == 0 && err == io.EOF {
+				// We've come to the end of the stream -- expected condition.
+				break
+			}
+			// Read only a partial int. Abort.
+			return status.Errorf(codes.Unavailable, "Failed to read a size: %s", err.Error())
+		}
+		size := binary.BigEndian.Uint64(sizeBytes[:])
+
+		// Next, read the actual proto and parse it.
+		if uint64(len(protoBytes)) < size {
+			// size might be slightly larger than protoChunkSize.
+			// If it is, resize the array appropriately.
+			protoBytes = make([]byte, size)
+		}
+		n, err = io.ReadFull(stdoutReader, protoBytes[:size])
+		if err != nil {
+			return status.Errorf(codes.Unavailable, "failed to read complete proto. Read %d bytes but wanted %d. err: %s", n, size, err)
+		}
+		// ReadFull guarantees that n == len(protoByes) == size now.
+
+		if err := proto.Unmarshal(protoBytes[:size], crashResp); err != nil {
+			return status.Errorf(codes.Internal, "Failed to unmarshal proto: %s; %v", err.Error(), protoBytes[:size])
+		}
+		_ = stream.Send(crashResp)
+		// Log stderr from reading this proto
+		for stderrScanner.Scan() {
+			log.Println(stderrScanner.Text())
+		}
+		if err := stderrScanner.Err(); err != nil {
+			log.Printf("Failed to get stderr: %s\n", err)
+		}
+	}
+
+	if err := session.Wait(); err != nil {
+		return status.Errorf(codes.Internal, "crash_serializer failed: %s", err.Error())
+	}
+
+	return nil
 }
