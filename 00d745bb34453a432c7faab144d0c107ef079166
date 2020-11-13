@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d977b66d_b5913b44",
+        "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-13T00:37:22Z",
+      "side": 1,
+      "message": "Great. Updated.",
+      "parentUuid": "e6090b5d_e2c19c57",
+      "range": {
+        "startLine": 5,
+        "startChar": 23,
+        "endLine": 5,
+        "endChar": 33
+      },
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1321602c_dd69bd9e",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-11-12T19:09:38Z",
       "side": 1,
       "message": "nit: This is actually the generic software attestation, which includes a core provenance.\n\nCould you also include a reference \"go/generic-attestation-format\" in the comment, possibly the Chrome bluedoc as well?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 56
+      },
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a57afc43_19f74b75",
+        "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-13T00:37:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1321602c_dd69bd9e",
       "range": {
         "startLine": 14,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bc94b16_b0491ac2",
+        "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-13T00:37:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84ad0db6_ccbb0457",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 4
+      },
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4081f2a_cbb321f4",
@@ -117,6 +189,30 @@
       "writtenOn": "2020-11-12T19:09:38Z",
       "side": 1,
       "message": "This could be confusing because this part of a JWT is universally referred to as the payload. I know AttestedClaim has a \"payload\" field as well. How about calling that the ClaimPayload instead?",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07704963_71bc715a",
+        "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-13T00:37:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4081f2a_cbb321f4",
       "range": {
         "startLine": 28,
         "startChar": 12,
@@ -152,6 +248,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4e492ea_ef192fb9",
+        "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-13T00:37:22Z",
+      "side": 1,
+      "message": "Would you mind taking another look? I have updated the structure.",
+      "parentUuid": "bb800dd4_e79a6916",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 22
+      },
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65c2a4d8_69957d58",
         "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
         "patchSetId": 3
@@ -163,6 +283,30 @@
       "writtenOn": "2020-11-12T19:09:38Z",
       "side": 1,
       "message": "This is also a field, \"builder\", that contains an \"id\" field.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e39adf40_affbccf7",
+        "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-13T00:37:22Z",
+      "side": 1,
+      "message": "PTAL.",
+      "parentUuid": "65c2a4d8_69957d58",
       "range": {
         "startLine": 66,
         "startChar": 0,
@@ -196,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd190332_5f15fdd6",
+        "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-13T00:37:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26d9c6f2_bb512a92",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 26
+      },
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4193a22_fb899e2f",
@@ -209,6 +377,30 @@
       "writtenOn": "2020-11-12T19:09:38Z",
       "side": 1,
       "message": "This can all be replaced by the GitRepo struct.",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 22
+      },
+      "revId": "00d745bb34453a432c7faab144d0c107ef079166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "880b322c_efd4fe1e",
+        "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-13T00:37:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4193a22_fb899e2f",
       "range": {
         "startLine": 91,
         "startChar": 4,
