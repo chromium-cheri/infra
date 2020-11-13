@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cfc9256_473e13f7",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-13T03:22:42Z",
+      "side": 1,
+      "message": "More specifically, I think this should say that source_uri is an iterable of str.",
+      "revId": "fab296472fb595570e9178a32f43006f20e45c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b44a5caa_7764fd31",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-13T03:22:42Z",
+      "side": 1,
+      "message": "Going with the above suggestion of only requiring source_uri to be an iterable, change to\n\nfor i, uri in enumerate(download_manifest.source_uri):\n      artifact \u003d \u0027raw_source_\u0027 + str(i) + download_manifest.ext\n      api.url.get_file(uri, api.path.join(download_manifest.path, artifact))",
+      "revId": "fab296472fb595570e9178a32f43006f20e45c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
