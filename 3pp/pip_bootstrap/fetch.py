@@ -74,13 +74,15 @@ def get_download_url(version):
     'setuptools': m.group(2),
     'wheel': m.group(3),
   }
-  download_urls = []
+  download_urls, names = [], []
   for pkgname, vers in versions.iteritems():
-    url, _ = _get_wheel_url(pkgname, vers)
+    url, name = _get_wheel_url(pkgname, vers)
     download_urls.append(url)
+    names.append(name)
   partial_manifest = {
-    'url': download_urls,
-    'ext': '.whl',
+      'url': download_urls,
+      'names': names,
+      'ext': '.whl',
   }
   print(json.dumps(partial_manifest))
 
