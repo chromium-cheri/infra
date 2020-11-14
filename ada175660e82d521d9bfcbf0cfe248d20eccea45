@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20834c99_927f3054",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-14T00:23:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "244a0aa0_9f40ceb8",
+      "range": {
+        "startLine": 223,
+        "startChar": 1,
+        "endLine": 223,
+        "endChar": 13
+      },
+      "revId": "ada175660e82d521d9bfcbf0cfe248d20eccea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38485f91_6ab15d18",
@@ -47,6 +71,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b64dc1_77ad17bb",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-14T00:23:29Z",
+      "side": 1,
+      "message": "I\u0027m going to push back a bit on this; the read could well fail because of a transient network issue. I\u0027ll change some of the Internals to FailedPrecondition, though.\n \nSee https://godoc.org/google.golang.org/grpc/codes",
+      "parentUuid": "38485f91_6ab15d18",
+      "range": {
+        "startLine": 270,
+        "startChar": 30,
+        "endLine": 270,
+        "endChar": 41
+      },
+      "revId": "ada175660e82d521d9bfcbf0cfe248d20eccea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8da83522_0af86cb4",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-14T00:23:29Z",
+      "side": 1,
+      "message": "I think this one should definitely be Internal; it indicates that the crash_serializer binary is broken and reported an incorrect number of bytes -- an invariant violation.\n\nEither it crashed or it calculated the size incorrectly; either way is a serious bug (and not something fixable by changing state on the DUT).",
+      "range": {
+        "startLine": 275,
+        "startChar": 30,
+        "endLine": 275,
+        "endChar": 38
+      },
+      "revId": "ada175660e82d521d9bfcbf0cfe248d20eccea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fba2b5af_420ffa44",
@@ -60,6 +131,47 @@
       "writtenOn": "2020-11-13T20:54:27Z",
       "side": 1,
       "message": "Put this in a goroutine before the loop.  I think this will hang actually, since Scan() will try to blocking read until EOF.\n\nYou\u0027ll need a sync.WaitGroup to wait for the goroutine to finish.",
+      "revId": "ada175660e82d521d9bfcbf0cfe248d20eccea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a609664_fce3cb23",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-14T00:23:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fba2b5af_420ffa44",
+      "revId": "ada175660e82d521d9bfcbf0cfe248d20eccea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea44db4a_01c24965",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-14T00:23:29Z",
+      "side": 1,
+      "message": "Likewise, I think an abnormal exit from crash_serializer should probably count as Internal -- I think this could only happen if it crashes or trips an assertion.",
+      "range": {
+        "startLine": 288,
+        "startChar": 29,
+        "endLine": 288,
+        "endChar": 37
+      },
       "revId": "ada175660e82d521d9bfcbf0cfe248d20eccea45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
