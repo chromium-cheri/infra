@@ -16,6 +16,23 @@
       "message": "Tried an experiemntal run to build this, but somehow this gets stuck when we are running the exe. I am no windows expert but do we need to fork a separate process? Please advise.",
       "revId": "7cb63605dc23f85a58f59f698663c1188f3e1df6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf905bf_6ff43d6a",
+        "filename": "3pp/cpython3/install_win.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-15T23:54:45Z",
+      "side": 1,
+      "message": "What is \"start /B\" doing here? It doesn\u0027t look like that was used previously.",
+      "revId": "7cb63605dc23f85a58f59f698663c1188f3e1df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
