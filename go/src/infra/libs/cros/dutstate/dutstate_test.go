@@ -13,6 +13,9 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+
 	ufsProto "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 )
@@ -26,9 +29,16 @@ type FakeUFSClient struct {
 
 func (c *FakeUFSClient) GetState(ctx context.Context, req *ufsAPI.GetStateRequest, opts ...grpc.CallOption) (*ufsProto.StateRecord, error) {
 	if c.getStateErr == nil {
+		if req.GetResourceName() == "hosts/fail" {
+			return nil, status.Error(codes.Unknown, "Somthing else")
+		}
+		state, ok := c.getStateMap[req.GetResourceName()]
+		if !ok {
+			return nil, status.Error(codes.NotFound, "Not Found")
+		}
 		return &ufsProto.StateRecord{
 			ResourceName: req.GetResourceName(),
-			State:        c.getStateMap[req.GetResourceName()],
+			State:        state,
 			UpdateTime:   timestamppb.Now(),
 		}, nil
 	}
@@ -66,8 +76,12 @@ func TestReadState(t *testing.T) {
 		So(r.Time, ShouldNotEqual, 0)
 
 		r = Read(ctx, c, "host3")
-		So(r.State, ShouldEqual, "needs_deploy")
-		So(r.Time, ShouldNotEqual, 0)
+		So(r.State, ShouldEqual, "undefined")
+		So(r.Time, ShouldEqual, 0)
+
+		r = Read(ctx, c, "fail")
+		So(r.State, ShouldEqual, "undefined")
+		So(r.Time, ShouldEqual, 0)
 	})
 }
 
@@ -149,7 +163,7 @@ func TestConvertFromUFSState(t *testing.T) {
 		},
 		{
 			ufsProto.State_STATE_UNSPECIFIED,
-			State("needs_deploy"),
+			State("undefined"),
 		},
 	}
 	for _, tc := range testcases {
