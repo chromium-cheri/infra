@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd14602f_474c1e0c",
+        "filename": "go/src/infra/appengine/drone-queen/internal/entities/entities.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-11-16T20:11:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7691faa_497ca5a8",
+      "revId": "bbdded9b04385bd962c712e20654c41461bbad72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3549fe16_e61b65f0",
@@ -93,6 +111,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0f9de4f_e74be693",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-11-16T20:11:10Z",
+      "side": 1,
+      "message": "No, the drone agent will request the exact DUT name.",
+      "parentUuid": "3549fe16_e61b65f0",
+      "range": {
+        "startLine": 87,
+        "startChar": 116,
+        "endLine": 87,
+        "endChar": 122
+      },
+      "revId": "bbdded9b04385bd962c712e20654c41461bbad72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2eda8f1_503d33bb",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-11-16T20:11:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1d30f0b7_99e9ca37",
+      "revId": "bbdded9b04385bd962c712e20654c41461bbad72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7833910_45343ce8",
@@ -106,6 +166,30 @@
       "writtenOn": "2020-11-10T21:02:22Z",
       "side": 1,
       "message": "Don\u0027t just shove boolean flags into functions\n\nhttps://engdoc.corp.google.com/eng/doc/devguide/java/practices/boolean-parameters.md",
+      "range": {
+        "startLine": 109,
+        "startChar": 103,
+        "endLine": 109,
+        "endChar": 109
+      },
+      "revId": "bbdded9b04385bd962c712e20654c41461bbad72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1216c813_d80c20b7",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/queries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-11-16T20:11:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7833910_45343ce8",
       "range": {
         "startLine": 109,
         "startChar": 103,
