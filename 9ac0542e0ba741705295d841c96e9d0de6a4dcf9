@@ -1,6 +1,80 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a5b6d23_ccfb2d23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-16T19:27:33Z",
+      "side": 1,
+      "message": "lgtm to start, but I think you\u0027ll have to make it concurrent, for which a follow up CL is also fine.",
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4bed8cb_78699e23",
+        "filename": "go/src/infra/appengine/rubber-stamper/appengine/queue.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-16T19:27:33Z",
+      "side": 1,
+      "message": "Do you intend to bump it later or is this the maximum throughput you are actually expecting?\nAlso, just in case you don\u0027t know: for non-trivial QPS to Gerrit, you need to allocate non-default quota for your app.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 12
+      },
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c7af80_e28379f3",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/gerrit/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-16T19:27:33Z",
+      "side": 1,
+      "message": "fyi: you don\u0027t have to copy all of my interfaces 😄",
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76fb905a_00044630",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-16T19:27:33Z",
+      "side": 1,
+      "message": "what\u0027s the use case for unknown?\nie why support auth.GetSigner() \u003d\u003d nil case?",
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f49c210d_4d9b2203",
@@ -20,6 +94,70 @@
         "endLine": 26,
         "endChar": 13
       },
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c682071_adb718a4",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-16T19:27:33Z",
+      "side": 1,
+      "message": "for errors returned by LUCI libraries, it\u0027s not strictly necessary -- stack has already been captured in those libraries. It\u0027s only useful if you want a short error.String() to contain more details.",
+      "parentUuid": "f49c210d_4d9b2203",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd5eb3e4_b0a15ef0",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-16T19:27:33Z",
+      "side": 1,
+      "message": "i think you\u0027ll want to handle these concurrently AND independently (error in 1 host shouldn\u0027t affect other hosts) per host.",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9e36045_943cf386",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-16T19:27:33Z",
+      "side": 1,
+      "message": "same here, you may have LOTS of CLs, better to process concurrently.\n\nIdeally, you should limit # of concurrent queries \u0026\u0026 task creation.\n\nFor this, I\u0027d recommend to construct pipeline with Q\u003dlen(hosts) and T\u003d~32 (to start).\n\n stage 1: query GoB host  [Q workers]\n   \u003cchannel of (host, CL)s\u003e\n stage 2: enqueue task per CL [T workers]\n   Each RPC here is likely ~50ms, so your throughput is ~20*T tasks/second.",
       "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -55,6 +193,41 @@
       "side": 1,
       "message": "There will only be one Rubber Stamper scanning at any time, right? So, will we enqueue duplicates if this fails?",
       "parentUuid": "2468a200_f2055bd8",
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93a4e04c_dc908e65",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-16T19:27:33Z",
+      "side": 1,
+      "message": "Xinyu: that\u0027s a good question. The way you currently do you Gerrit queries, you\u0027ll keep seeing the same CL many time.\nThus, ignoring this error and continuing is fine, since during next cron iteration the CL will have another chance.\n\nIf cronjobs are infrequent (say only every 10 minutes) and you don\u0027t want CL to wait till next loop, then wrap task.Add in retrier (we have one in luci-go repo already).\n\nJason: prior CL coded task de-duplication based on CL revision, so it\u0027s fine to enqueue the same task many times.",
+      "parentUuid": "b7aff3a6_244652bd",
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "918b427f_d458131a",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/scheduler/scheduler_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-16T19:27:33Z",
+      "side": 1,
+      "message": "this fine test, but if you implement concurrent pipeline as I suggested, please ensure you have \u003e1 host.",
       "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
