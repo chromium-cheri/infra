@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "186336e7_80d0d424",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-11-16T22:08:08Z",
+      "side": 0,
+      "message": "Originally, this artifact was uploaded only if\n- tr.Expected was False OR\n- len(stackTrace) \u003e maxSummaryLength\n\nI believe that # of test results with Expected hasn\u0027t changed much. However, the new change results in this artifact added whether len(stackTrace) \u003e maxSummary or not. Was this an intended change?",
+      "range": {
+        "startLine": 351,
+        "startChar": 2,
+        "endLine": 351,
+        "endChar": 62
+      },
+      "revId": "91c2e057c8aa7da93a85d7a33321f00c07d8844c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
