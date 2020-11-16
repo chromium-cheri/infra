@@ -333,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ddc048_4ba7d1fe",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-16T23:52:30Z",
+      "side": 1,
+      "message": "Ack. I somehow thought you are getting email id here.",
+      "parentUuid": "db06b80a_4cc1355a",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "628fb7ce_b59ddbb4",
@@ -508,6 +526,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a379bc6_7b99d5b8",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-16T23:52:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "001411c7_28f45e4e",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbfe5115_0712f209",
@@ -539,6 +575,24 @@
       "side": 1,
       "message": "Don\u0027t know. Will check if it affects anything and remove it.",
       "parentUuid": "bbfe5115_0712f209",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13494448_5f5aeee3",
+        "filename": "go/src/infra/cmd/shivas/utils/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-16T23:52:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1d5812ad_c7065f75",
       "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5197b80d_dfae70a7",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-16T23:52:30Z",
+      "side": 1,
+      "message": "nit: Adds a DUT to UFS",
+      "revId": "6ab33c68c0731326cb9d94f86b71e9ab7e4ab120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6baa4d0_815ab7e6",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-16T23:52:30Z",
+      "side": 1,
+      "message": "one egs for \"shivas add dut -f file.json {-ufs} {-deploy} {-deploy-dims}\"",
+      "revId": "6ab33c68c0731326cb9d94f86b71e9ab7e4ab120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38411e16_e33242dc",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-16T23:52:30Z",
+      "side": 1,
+      "message": "rack and zone are output only fields. You can remove them here.",
+      "revId": "6ab33c68c0731326cb9d94f86b71e9ab7e4ab120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ac8503a_4042ca86",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-16T23:52:30Z",
+      "side": 1,
+      "message": "nit: ufs database",
+      "revId": "6ab33c68c0731326cb9d94f86b71e9ab7e4ab120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f770da_5b908b4f",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-16T23:52:30Z",
+      "side": 1,
+      "message": "For Create APIs, server side ignores MachineLSE.Name. It doesnt validate the \"MachineLSE/XXX\".\nYou can skip this.\n\nRefer add_host.go command.",
+      "revId": "6ab33c68c0731326cb9d94f86b71e9ab7e4ab120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
