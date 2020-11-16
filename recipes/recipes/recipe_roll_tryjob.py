@@ -5,6 +5,8 @@
 from recipe_engine import post_process
 from recipe_engine.recipe_api import Property
 
+from PB.go.chromium.org.luci.buildbucket.proto.build import Build
+from PB.go.chromium.org.luci.buildbucket.proto.common import GerritChange
 
 DEPS = [
   'recipe_engine/buildbucket',
@@ -192,6 +194,7 @@ class RecipesRepo(object):
         '%s checkout' % self._name, self._workdir)
 
     gclient_config = self._api.gclient.make_config()
+    gerrit_changes = self._api.buildbucket.build.input.gerrit_changes
     gclient_config.got_revision_reverse_mapping['got_revision'] = self._name
     soln = gclient_config.solutions.add()
     soln.name = self._name
@@ -200,6 +203,7 @@ class RecipesRepo(object):
     with self._api.context(cwd=self._workdir):
       ret = self._api.bot_update.ensure_checkout(
           gclient_config=gclient_config,
+          accept_buildbucket_input=(len(gerrit_changes) == 1),
           # Only try to checkout the CL if this repo is the one that triggered
           # the current build.
           patch=is_triggering_repo)
@@ -276,6 +280,15 @@ def _find_footer(api, repo_id):
     )
 
   return found_set.pop() if found_set else None, False
+
+
+def _get_upstream_change(api, upstream_url):
+  gs_suffix = '-review.googlesource.com'
+  for cl in api.buildbucket.build.input.gerrit_changes:
+    if cl.host.endswith(gs_suffix):
+      git_host = '%s.googlesource.com' % cl.host[:-len(gs_suffix)]
+    if upstream_url == 'https://%s/%s' % (git_host, cl.project):
+      return cl
 
 
 def _get_expected_footer(api, upstream_repo, downstream_repo):
@@ -377,6 +390,9 @@ def RunSteps(api, upstream_id, upstream_url, downstream_id, downstream_url):
   downstream_repo = RecipesRepo(
     api, workdir_base, downstream_id, downstream_url)
 
+  if len(api.buildbucket.build.input.gerrit_changes) > 1:
+    api.tryserver.set_change(_get_upstream_change(api, upstream_url))
+
   # First, check to see if the user has bypassed this tryjob's analysis
   # entirely.
   actual_footer, bypass = _find_footer(api, downstream_id)
@@ -423,39 +439,41 @@ def RunSteps(api, upstream_id, upstream_url, downstream_id, downstream_url):
 
 
 def GenTests(api):
+  REPO_URLS = {
+      'build':
+          'https://chromium.googlesource.com/chromium/tools/build',
+      'depot_tools':
+          'https://chromium.googlesource.com/chromium/tools/depot_tools',
+      'recipe_engine':
+          'https://chromium.googlesource.com/infra/luci/recipes-py',
+  }
+
   def test(name, *footers):
     upstream_id = 'recipe_engine'
     downstream_id = 'depot_tools'
-    repo_urls = {
-      'build':
-      'https://chromium.googlesource.com/chromium/tools/build',
-      'depot_tools':
-      'https://chromium.googlesource.com/chromium/tools/depot_tools',
-      'recipe_engine':
-      'https://chromium.googlesource.com/infra/luci/recipes-py',
-    }
-    return (
-      api.test(name)
-      + api.properties(
-          upstream_id=upstream_id,
-          upstream_url=repo_urls[upstream_id],
-          downstream_id=downstream_id,
-          downstream_url=repo_urls[downstream_id])
-      + api.buildbucket.try_build(
-          git_repo=repo_urls[upstream_id],
-          change_number=456789,
-          patch_set=12)
-      + api.override_step_data('gerrit changes', api.json.output([{
-        'revisions': {
-          'deadbeef': {'_number': 12, 'commit': {'message': ''}},
-        }
-      }]))
-      + api.step_data(
-          'parse description', api.json.output({
-            k: ['Reasons' if k == BYPASS_FOOTER else downstream_id]
-            for k in footers
-          }))
-    )
+    return (api.test(name) + api.properties(
+        upstream_id=upstream_id,
+        upstream_url=REPO_URLS[upstream_id],
+        downstream_id=downstream_id,
+        downstream_url=REPO_URLS[downstream_id]) + api.buildbucket.try_build(
+            git_repo=REPO_URLS[upstream_id], change_number=456789, patch_set=12)
+            + api.override_step_data(
+                'gerrit changes',
+                api.json.output([{
+                    'revisions': {
+                        'deadbeef': {
+                            '_number': 12,
+                            'commit': {
+                                'message': ''
+                            }
+                        },
+                    }
+                }])) + api.step_data(
+                    'parse description',
+                    api.json.output({
+                        k: ['Reasons' if k == BYPASS_FOOTER else downstream_id]
+                        for k in footers
+                    })))
 
   yield (
     test('find_trivial_roll')
@@ -552,3 +570,27 @@ def GenTests(api):
         retcode=1)
     + api.post_process(post_process.StatusException)
   )
+
+  yield (api.test('multiple patchsets') + api.buildbucket.build(
+      Build(
+          id=1234567,
+          input=Build.Input(gerrit_changes=[
+              GerritChange(
+                  host='chromium-review.googlesource.com',
+                  project='chromium/src',
+                  change=1234567,
+                  patchset=1,
+              ),
+              GerritChange(
+                  host='chromium-review.googlesource.com',
+                  project='infra/luci/recipes-py',
+                  change=1234567,
+                  patchset=1,
+              ),
+          ]))) + api.properties(
+              upstream_id='recipe_engine',
+              upstream_url=REPO_URLS['recipe_engine'],
+              downstream_id='depot_tools',
+              downstream_url=REPO_URLS['depot_tools'],
+          ) + api.step_data('parse description',
+                            api.json.output({BYPASS_FOOTER: ['Reasons']})))
