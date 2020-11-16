@@ -5,6 +5,8 @@
 from recipe_engine import post_process
 from recipe_engine.recipe_api import Property
 
+from PB.go.chromium.org.luci.buildbucket.proto.build import Build
+from PB.go.chromium.org.luci.buildbucket.proto.common import GerritChange
 
 DEPS = [
   'recipe_engine/buildbucket',
@@ -192,6 +194,7 @@ class RecipesRepo(object):
         '%s checkout' % self._name, self._workdir)
 
     gclient_config = self._api.gclient.make_config()
+    gerrit_changes = self._api.buildbucket.build.input.gerrit_changes
     gclient_config.got_revision_reverse_mapping['got_revision'] = self._name
     soln = gclient_config.solutions.add()
     soln.name = self._name
@@ -200,6 +203,7 @@ class RecipesRepo(object):
     with self._api.context(cwd=self._workdir):
       ret = self._api.bot_update.ensure_checkout(
           gclient_config=gclient_config,
+          accept_buildbucket_input=(len(gerrit_changes) == 1),
           # Only try to checkout the CL if this repo is the one that triggered
           # the current build.
           patch=is_triggering_repo)
@@ -276,6 +280,13 @@ def _find_footer(api, repo_id):
     )
 
   return found_set.pop() if found_set else None, False
+
+
+def _get_upstream_change(api, upstream_url):
+  for cl in api.buildbucket.build.input.gerrit_changes:
+    if upstream_url == 'https://' + cl.host.replace('-review',
+                                                    '') + '/' + cl.project:
+      return cl
 
 
 def _get_expected_footer(api, upstream_repo, downstream_repo):
@@ -377,6 +388,9 @@ def RunSteps(api, upstream_id, upstream_url, downstream_id, downstream_url):
   downstream_repo = RecipesRepo(
     api, workdir_base, downstream_id, downstream_url)
 
+  if len(api.buildbucket.build.input.gerrit_changes) > 1:
+    api.tryserver.set_change(_get_upstream_change(api, upstream_url))
+
   # First, check to see if the user has bypassed this tryjob's analysis
   # entirely.
   actual_footer, bypass = _find_footer(api, downstream_id)
@@ -423,6 +437,23 @@ def RunSteps(api, upstream_id, upstream_url, downstream_id, downstream_url):
 
 
 def GenTests(api):
+
+  def _gen_changes():
+    return [
+        GerritChange(
+            host='chromium-review.googlesource.com',
+            project='chromium/src',
+            change=1234567,
+            patchset=1,
+        ),
+        GerritChange(
+            host='chromium-review.googlesource.com',
+            project='infra/luci/recipes-py',
+            change=1234567,
+            patchset=1,
+        ),
+    ]
+
   def test(name, *footers):
     upstream_id = 'recipe_engine'
     downstream_id = 'depot_tools'
@@ -552,3 +583,13 @@ def GenTests(api):
         retcode=1)
     + api.post_process(post_process.StatusException)
   )
+
+  yield (api.test('multiple patchsets') + api.buildbucket.build(
+      Build(id=1234567, input=Build.Input(gerrit_changes=_gen_changes()))
+  ) + api.properties(
+      upstream_id='recipe_engine',
+      upstream_url='https://chromium.googlesource.com/infra/luci/recipes-py',
+      downstream_id='depot_tools',
+      downstream_url='https://chromium.googlesource.com/chromium/tools/depot_tools'
+  ) + api.step_data('parse description',
+                    api.json.output({BYPASS_FOOTER: ['Reasons']})))
