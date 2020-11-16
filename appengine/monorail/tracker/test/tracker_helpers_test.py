@@ -2013,7 +2013,8 @@ class ModifyIssuesHelpersTest(unittest.TestCase):
 
     issue_1 = _Issue('chicken', 1)
     self.services.issue.TestAddIssue(issue_1)
-    delta_1 = tracker_pb2.IssueDelta(merged_into=impacted_issue.issue_id)
+    delta_1 = tracker_pb2.IssueDelta(
+        merged_into=impacted_issue.issue_id, status='Duplicate')
     exp_d1 = copy.deepcopy(delta_1)
 
     issue_2 = _Issue('chicken', 2)
@@ -2128,6 +2129,8 @@ class ModifyIssuesHelpersTest(unittest.TestCase):
     issue_delta_pairs.append((issue_1, delta_1))
     expected_err_msgs.extend(
         [
+            ('%s: MERGED type statuses must accompany mergedInto values.') %
+            issue_1_ref,
             '%s: Cannot merge an issue into itself.' % issue_1_ref,
             '%s: Cannot block an issue on itself.' % issue_1_ref,
             'users/9876: User does not exist.',
@@ -2142,6 +2145,7 @@ class ModifyIssuesHelpersTest(unittest.TestCase):
     fv = tracker_bizobj.MakeFieldValue(
         self.int_fd.field_id, 1000, None, None, None, None, False)
     delta_2 = tracker_pb2.IssueDelta(
+        status='Duplicate',
         blocking_add=[issue_2.issue_id],
         summary='s' * (tracker_constants.MAX_SUMMARY_CHARS + 1),
         owner_id=self.no_project_user.user_id,
@@ -2150,6 +2154,8 @@ class ModifyIssuesHelpersTest(unittest.TestCase):
 
     expected_err_msgs.extend(
         [
+            ('%s: MERGED type statuses must accompany mergedInto values.') %
+            issue_2_ref,
             '%s: Cannot block an issue on itself.' % issue_2_ref,
             '%s: Issue owner must be a project member.' % issue_2_ref,
             '%s: Summary is too long.' % issue_2_ref,
