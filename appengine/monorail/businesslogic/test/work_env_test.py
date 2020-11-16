@@ -3099,21 +3099,33 @@ class WorkEnvTest(unittest.TestCase):
     issue_merge_b = _Issue(789, 2)
 
     delta_merge_a = tracker_pb2.IssueDelta(
-        merged_into=issue_merge_b.issue_id)
+        merged_into=issue_merge_b.issue_id, status='Duplicate')
     delta_merge_b = tracker_pb2.IssueDelta(
-        merged_into=issue_merge_a.issue_id)
+        merged_into=issue_merge_a.issue_id, status='Duplicate')
 
     exp_merge_a = copy.deepcopy(issue_merge_a)
     exp_merge_a.merged_into = issue_merge_b.issue_id
-    exp_amendments_merge_a = [tracker_bizobj.MakeMergedIntoAmendment(
-        [(issue_merge_b.project_name, issue_merge_b.local_id)], [],
-        default_project_name=issue_merge_a.project_name)]
+    exp_merge_a.status = 'Duplicate'
+    exp_merge_a.status_modified_timestamp = self.PAST_TIME
+    exp_amendments_merge_a = [
+        tracker_bizobj.MakeStatusAmendment('Duplicate', ''),
+        tracker_bizobj.MakeMergedIntoAmendment(
+            [(issue_merge_b.project_name, issue_merge_b.local_id)], [],
+            default_project_name=issue_merge_a.project_name)
+    ]
+
     exp_merge_a_imp_content = work_env.MERGE_COMMENT % issue_merge_b.local_id
     exp_merge_b = copy.deepcopy(issue_merge_b)
     exp_merge_b.merged_into = exp_merge_a.issue_id
-    exp_amendments_merge_b = [tracker_bizobj.MakeMergedIntoAmendment(
-        [(issue_merge_a.project_name, issue_merge_a.local_id)], [],
-        default_project_name=issue_merge_b.project_name)]
+    exp_merge_b.status = 'Duplicate'
+    exp_merge_b.status_modified_timestamp = self.PAST_TIME
+    exp_amendments_merge_b = [
+        tracker_bizobj.MakeStatusAmendment('Duplicate', ''),
+        tracker_bizobj.MakeMergedIntoAmendment(
+            [(issue_merge_a.project_name, issue_merge_a.local_id)], [],
+            default_project_name=issue_merge_b.project_name)
+    ]
+
     exp_merge_b_imp_content = work_env.MERGE_COMMENT % issue_merge_a.local_id
 
     # Issues that block each other.
@@ -3370,16 +3382,21 @@ class WorkEnvTest(unittest.TestCase):
     # A main issue with a unique delta and impact on imp_issue_{a|b}.
     issue_unique = _Issue(789, 5)
     issue_unique.merged_into = imp_issue_b.issue_id
-    delta_unique = tracker_pb2.IssueDelta(merged_into=imp_issue_a.issue_id)
+    delta_unique = tracker_pb2.IssueDelta(
+        merged_into=imp_issue_a.issue_id, status='Duplicate')
 
     exp_issue_unique = copy.deepcopy(issue_unique)
     exp_issue_unique.merged_into = imp_issue_a.issue_id
+    exp_issue_unique.status = 'Duplicate'
+    exp_issue_unique.status_modified_timestamp = self.PAST_TIME
     exp_amendments_unique = [
+        tracker_bizobj.MakeStatusAmendment('Duplicate', ''),
         tracker_bizobj.MakeMergedIntoAmendment(
             [(imp_issue_a.project_name, imp_issue_a.local_id)],
             [(imp_issue_b.project_name, imp_issue_b.local_id)],
             default_project_name=issue_unique.project_name)
     ]
+
     # We star issue_5 and expect this star to be merged into imp_issue.
     exp_imp_starrer = 444
     self.services.issue_star.SetStar(
