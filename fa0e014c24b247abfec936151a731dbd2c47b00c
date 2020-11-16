@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "488c53d5_0048dd02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123009
+      },
+      "writtenOn": "2020-11-16T18:23:37Z",
+      "side": 1,
+      "message": "I did not realize that you reviewed even before I asked for review 😊\n\nI do want to add more checks in the future. I thought that I will create a separate analyzer for each style check inside objective-c-style directory, but it seems like you prefer to have all objective-c style checks in the single file, so I did that.\n\nI could not do `go build` after my changes as I see this error:\n\n# go.chromium.org/luci/server/auth\n../../../../go.chromium.org/luci/server/auth/client.go:374:42: cannot use ctx (type context.Context) as type credentials.AuthInfo in argument to credentials.CheckSecurityLevel:\n\tcontext.Context does not implement credentials.AuthInfo (missing AuthType method)\n\n\nDo you you by any chance why that happens?",
+      "parentUuid": "f41ee19f_57bd098b",
+      "revId": "fa0e014c24b247abfec936151a731dbd2c47b00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a714343f_57cf56b9",
@@ -65,6 +83,30 @@
       "writtenOn": "2020-11-12T19:56:48Z",
       "side": 1,
       "message": "Maybe ObjectiveCStyle",
+      "range": {
+        "startLine": 21,
+        "startChar": 13,
+        "endLine": 21,
+        "endChar": 22
+      },
+      "revId": "fa0e014c24b247abfec936151a731dbd2c47b00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd34be3_d436b570",
+        "filename": "go/src/infra/tricium/functions/objective-c-style/get-prefix/get_prefix.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1123009
+      },
+      "writtenOn": "2020-11-16T18:23:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a714343f_57cf56b9",
       "range": {
         "startLine": 21,
         "startChar": 13,
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc1669cb_df4da6c0",
+        "filename": "go/src/infra/tricium/functions/objective-c-style/get-prefix/get_prefix.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1123009
+      },
+      "writtenOn": "2020-11-16T18:23:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad4a74ed_8a86d1af",
+      "revId": "fa0e014c24b247abfec936151a731dbd2c47b00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da34c512_3d2d1c57",
@@ -105,6 +165,24 @@
       "writtenOn": "2020-11-12T19:56:48Z",
       "side": 1,
       "message": "If you specify end char you should also specify start char (on start line). If it\u0027s always zero, then I recommend adding `StartChar: 0  // always zero` just for clarity.",
+      "revId": "fa0e014c24b247abfec936151a731dbd2c47b00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "485eab88_14471b5a",
+        "filename": "go/src/infra/tricium/functions/objective-c-style/get-prefix/get_prefix.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1123009
+      },
+      "writtenOn": "2020-11-16T18:23:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da34c512_3d2d1c57",
       "revId": "fa0e014c24b247abfec936151a731dbd2c47b00c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
