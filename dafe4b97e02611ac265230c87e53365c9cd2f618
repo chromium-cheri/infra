@@ -22,6 +22,30 @@
       },
       "revId": "dafe4b97e02611ac265230c87e53365c9cd2f618",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b0cea5e_8a86529b",
+        "filename": "infra/config/recipes.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-11-16T18:42:00Z",
+      "side": 1,
+      "message": "Awesome. Thanks!",
+      "parentUuid": "bcbf8933_d9923c9f",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 61
+      },
+      "revId": "dafe4b97e02611ac265230c87e53365c9cd2f618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
