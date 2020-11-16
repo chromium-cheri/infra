@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52f5704a_4cb3e74c",
+        "filename": "go/src/infra/libs/ssh/sshpool/sshpool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-16T23:54:29Z",
+      "side": 1,
+      "message": "Had a short discussion with ayatane: Renaming the file to libs/ssh/pool.go will clash with the existing ssh package. We will have to alias this new package when importing it which can get annoying in the long run.\n\nayatane\u0027s initial comment has been adressed.",
+      "parentUuid": "eb9611c9_92f17415",
+      "revId": "0f1c388e9718b82d198c2e994124747e63a5c1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "513fd623_c831d6f9",
@@ -115,6 +133,30 @@
       "side": 1,
       "message": "See comment above.",
       "parentUuid": "3b03c1c0_81ffa2c5",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 10
+      },
+      "revId": "0f1c388e9718b82d198c2e994124747e63a5c1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4963c933_250baefd",
+        "filename": "go/src/infra/libs/ssh/sshpool/sshpool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-16T23:54:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10a78399_0db83bf3",
       "range": {
         "startLine": 14,
         "startChar": 3,
