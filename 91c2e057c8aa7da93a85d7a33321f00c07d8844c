@@ -22,6 +22,30 @@
       },
       "revId": "91c2e057c8aa7da93a85d7a33321f00c07d8844c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92b360bb_35dd286e",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-16T22:10:38Z",
+      "side": 0,
+      "message": "this was an intended change.\none outcome is that developers now have API to load raw stack trace (without parsing HTML)",
+      "parentUuid": "186336e7_80d0d424",
+      "range": {
+        "startLine": 351,
+        "startChar": 2,
+        "endLine": 351,
+        "endChar": 62
+      },
+      "revId": "91c2e057c8aa7da93a85d7a33321f00c07d8844c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
