@@ -39,6 +39,24 @@
       "message": "I\u0027m not sure about what should i do when rubber-stamper failed to create review tasks for a few CLs? Should I continue schedule for other CLs or return error directly? What should I return for cron job in this case?",
       "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7aff3a6_244652bd",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-11-16T18:45:12Z",
+      "side": 1,
+      "message": "There will only be one Rubber Stamper scanning at any time, right? So, will we enqueue duplicates if this fails?",
+      "parentUuid": "2468a200_f2055bd8",
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
