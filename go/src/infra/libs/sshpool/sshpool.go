@@ -78,13 +78,19 @@ func (p *Pool) Put(host string, c *ssh.Client) {
 
 // Close closes all SSH clients in the Pool.
 func (p *Pool) Close() error {
+	var waitGroup sync.WaitGroup
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	for hostname, cs := range p.pool {
-		for _, c := range cs {
-			go c.Close()
+		for _, client := range cs {
+			waitGroup.Add(1)
+			go func(wg *sync.WaitGroup, c *ssh.Client) {
+				defer wg.Done()
+				c.Close()
+			}(&waitGroup, client)
 		}
 		delete(p.pool, hostname)
 	}
+	waitGroup.Wait()
 	return nil
 }
