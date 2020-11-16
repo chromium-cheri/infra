@@ -33,6 +33,24 @@
       "message": "What is \"start /B\" doing here? It doesn\u0027t look like that was used previously.",
       "revId": "7cb63605dc23f85a58f59f698663c1188f3e1df6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb2e02b5_a4aaea06",
+        "filename": "3pp/cpython3/install_win.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-16T04:33:23Z",
+      "side": 1,
+      "message": "I was trying `./raw_source_0.exe /layout \"$(pwd)\" /quiet` which was taking forever (or causing the term to freeze?), so tried with start /B which is supposed to run it in a parent terminal.\n\nBut did not help. python subprocess call (current way) is working, but from install bash script it is not 😞",
+      "parentUuid": "bbf905bf_6ff43d6a",
+      "revId": "7cb63605dc23f85a58f59f698663c1188f3e1df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
