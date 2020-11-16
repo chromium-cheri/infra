@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb9611c9_92f17415",
+        "filename": "go/src/infra/libs/ssh/sshpool/sshpool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-16T21:27:04Z",
+      "side": 1,
+      "message": "I am ok with renaming the file to pool.go but I am not sure if that breaks the naming convention. ayatane@ to comment.",
+      "parentUuid": "dc84d102_7c051130",
+      "revId": "0f1c388e9718b82d198c2e994124747e63a5c1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "513fd623_c831d6f9",
         "filename": "go/src/infra/libs/ssh/sshpool/sshpool.go",
         "patchSetId": 1
@@ -85,6 +103,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10a78399_0db83bf3",
+        "filename": "go/src/infra/libs/ssh/sshpool/sshpool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-16T21:27:04Z",
+      "side": 1,
+      "message": "See comment above.",
+      "parentUuid": "3b03c1c0_81ffa2c5",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 10
+      },
+      "revId": "0f1c388e9718b82d198c2e994124747e63a5c1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02cb19ee_2956e70c",
         "filename": "go/src/infra/libs/ssh/sshpool/sshpool.go",
         "patchSetId": 1
@@ -96,6 +138,24 @@
       "writtenOn": "2020-11-13T00:37:52Z",
       "side": 1,
       "message": "I think we would be more disciplined about how we\u0027re managing goroutines and set up a wait group to wait for them to finish closing in p.Close()",
+      "revId": "0f1c388e9718b82d198c2e994124747e63a5c1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b5777c_8ea758c8",
+        "filename": "go/src/infra/libs/ssh/sshpool/sshpool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-16T21:27:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02cb19ee_2956e70c",
       "revId": "0f1c388e9718b82d198c2e994124747e63a5c1fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
