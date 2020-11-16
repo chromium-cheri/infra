@@ -16,6 +16,24 @@
       "message": "what do we do with the DUTs in \"undefined\" state?",
       "revId": "efcd0e4e5901fa5b9b4d25573e0b30867fcb6b35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a28a85_29d3effa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-11-16T21:20:32Z",
+      "side": 1,
+      "message": "We will do just monitoring of this state. and if will appear then we have issue in the lab.\nTo make difference from DUT which new/replacement we can set state needs_deploy at the beginning of the task.",
+      "parentUuid": "8a8892df_2f86dd36",
+      "revId": "efcd0e4e5901fa5b9b4d25573e0b30867fcb6b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
