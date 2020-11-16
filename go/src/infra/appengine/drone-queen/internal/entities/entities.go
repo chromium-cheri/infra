@@ -28,6 +28,8 @@ const (
 	AssignedDroneField = "AssignedDrone"
 	// DrainingField is a field name for queries.
 	DrainingField = "Draining"
+	// HiveField is a field name for queries. The value is true when the DUT is a Satlab DUT.
+	HiveField = "Hive"
 )
 
 // DUTGroupKey returns a key to be used for all DUT entities.  This is
@@ -43,6 +45,7 @@ type DUT struct {
 	Group         *datastore.Key `gae:"$parent"`
 	AssignedDrone DroneID
 	Draining      bool
+	Hive          bool
 }
 
 // Equal implements equality.

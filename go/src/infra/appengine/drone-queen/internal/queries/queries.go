@@ -19,6 +19,18 @@ import (
 	"infra/appengine/drone-queen/internal/entities"
 )
 
+// TODO (anhdle): Remove this during full Satlab implementation.
+
+// DUTType indicate DUT is normal DUT type or Satlab DUT
+type DUTType string
+
+const (
+	// Managed is DUT in managed lab.
+	Managed DUTType = " managed"
+	// Satlab is DUT in Satlab architechure.
+	Satlab DUTType = "satlab"
+)
+
 // CreateNewDrone creates a new Drone datastore entity with a unique ID.
 // This function cannot be called in a transaction.
 func CreateNewDrone(ctx context.Context, now time.Time) (entities.DroneID, error) {
@@ -84,13 +96,20 @@ func getDroneDUTs(ctx context.Context, d entities.DroneID) ([]*entities.DUT, err
 // DUTs.  Draining DUTs are ignored.  This does not have to be run in
 // a transaction, but caveat emptor.  If n is less than zero, return
 // no DUTs.
-func getUnassignedDUTs(ctx context.Context, n int32) ([]*entities.DUT, error) {
+func getUnassignedDUTs(ctx context.Context, n int32, t DUTType) ([]*entities.DUT, error) {
 	if n < 0 {
 		return nil, nil
 	}
 	q := datastore.NewQuery(entities.DUTKind)
 	q = q.Eq(entities.AssignedDroneField, "")
 	q = q.Eq(entities.DrainingField, false)
+
+	// TODO (anhdle): Update this during full Satlab implementation.
+	if t == Satlab {
+		q = q.Eq(entities.HiveField, true)
+	} else {
+		q = q.Eq(entities.HiveField, false)
+	}
 	q = q.Ancestor(entities.DUTGroupKey(ctx))
 	q = q.Limit(n)
 	var duts []*entities.DUT
@@ -105,13 +124,15 @@ func getUnassignedDUTs(ctx context.Context, n int32) ([]*entities.DUT, error) {
 // to the drone.
 //
 // This function needs to be run within a datastore transaction.
-func AssignNewDUTs(ctx context.Context, d entities.DroneID, li *api.ReportDroneRequest_LoadIndicators) ([]*entities.DUT, error) {
+func AssignNewDUTs(ctx context.Context, d entities.DroneID, li *api.ReportDroneRequest_LoadIndicators, t DUTType) ([]*entities.DUT, error) {
 	currentDUTs, err := getDroneDUTs(ctx, d)
 	if err != nil {
 		return nil, errors.Annotate(err, "assign new DUTs to %v", d).Err()
 	}
 	dutsNeeded := uint32ToInt(li.GetDutCapacity()) - len(currentDUTs)
-	newDUTs, err := getUnassignedDUTs(ctx, int32(dutsNeeded))
+
+	// TODO (anhdle): Update this during full Satlab implementation.
+	newDUTs, err := getUnassignedDUTs(ctx, int32(dutsNeeded), t)
 	if err != nil {
 		return nil, errors.Annotate(err, "assign new DUTs to %v", d).Err()
 	}
