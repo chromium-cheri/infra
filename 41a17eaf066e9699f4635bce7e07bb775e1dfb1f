@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c009a6f5_f71d0c0b",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-16T21:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d0c1d1a_b5abf5d3",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "431bfc6d_8f3c84c3",
@@ -48,6 +66,24 @@
       "writtenOn": "2020-11-12T18:43:46Z",
       "side": 1,
       "message": "-inventory is UFS right?",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "886003fc_939ccda0",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-16T21:11:42Z",
+      "side": 1,
+      "message": "Changed to UFS",
+      "parentUuid": "431bfc6d_8f3c84c3",
       "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aec23027_d029427d",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-16T21:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35891e07_dab6d9aa",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3b629b7_044419a1",
@@ -82,6 +136,24 @@
       "writtenOn": "2020-11-12T18:43:46Z",
       "side": 1,
       "message": "inventory \u003d UFS?",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f9d482_d073adc2",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-16T21:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3b629b7_044419a1",
       "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad396076_b2dd4834",
+        "filename": "go/src/infra/cmd/shivas/site/site.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-16T21:11:42Z",
+      "side": 1,
+      "message": "Changed to luci-logdog-dev.appspot.com, Didn\u0027t test if this log server works though. The dev version of swarming doesn\u0027t really contain any chromeos DUTs to test [https://chromium-swarm-dev.appspot.com/botlist?c\u003did\u0026c\u003dtask\u0026c\u003dos\u0026c\u003dstatus\u0026d\u003dasc\u0026f\u003dlabel-os_type%3AOS_TYPE_CROS\u0026k\u003dlabel-os_type\u0026s\u003did] and as such testing anything before deploying requires editing this file to get working alternatives.",
+      "parentUuid": "0a163a49_b4bbbabb",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e80cf05_9f2ce7bb",
@@ -116,6 +206,24 @@
       "writtenOn": "2020-11-12T18:43:46Z",
       "side": 1,
       "message": "Add a json file example here. How do you want to take the deploy actions and dimensions in json format and csv format?",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5522c4_c8932242",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-16T21:11:42Z",
+      "side": 1,
+      "message": "Added one for json format. Will add CSV when the support is eventually added",
+      "parentUuid": "4e80cf05_9f2ce7bb",
       "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c2689fd_e388a7e9",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-16T21:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20a3f176_6c48d860",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1147c567_deb1d986",
@@ -150,6 +276,24 @@
       "writtenOn": "2020-11-12T18:43:46Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dbdee06_0d4c016c",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-16T21:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1147c567_deb1d986",
       "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +317,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db06b80a_4cc1355a",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-16T21:11:42Z",
+      "side": 1,
+      "message": "Not really sure if it\u0027s adding any value to create helper function for this use case. `cmdlib.NewAuthenticator` is itself a helper function (https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/cmdsupport/cmdlib/cmdlib.go;l\u003d55?q\u003dNewAuthenticator\u0026ss\u003dchromium)",
+      "parentUuid": "20425e57_9f352a41",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "628fb7ce_b59ddbb4",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
         "patchSetId": 2
@@ -184,6 +346,24 @@
       "writtenOn": "2020-11-12T18:43:46Z",
       "side": 1,
       "message": "This is not needed as UFS ignores machineLSERequest.MachineLSE.Name and reads only machineLSERequest.MachineLSEId. Correct me if im wrong.",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b746a689_421180fd",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-16T21:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "628fb7ce_b59ddbb4",
       "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -205,6 +385,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "610cdc35_361f5a53",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-16T21:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bcb9329_4c1bde1d",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee4182ff_ea1d300d",
@@ -222,6 +420,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79017c37_3a3ab510",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-16T21:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee4182ff_ea1d300d",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dff94246_e95d9cdc",
@@ -235,6 +451,24 @@
       "writtenOn": "2020-11-12T18:43:46Z",
       "side": 1,
       "message": "Some more info to the user-\n\nTriggered Deploy task for DUT. Follow the deploy job at %stask?id\u003d%s",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4062293_3061ac77",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-16T21:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dff94246_e95d9cdc",
       "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -258,6 +492,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "001411c7_28f45e4e",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-16T21:11:42Z",
+      "side": 1,
+      "message": "I\u0027d say that having them in host:port format makes it easier for input. But, if there are any issues with such a format, we can always separate them.",
+      "parentUuid": "6421eb04_e30d100c",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbfe5115_0712f209",
         "filename": "go/src/infra/cmd/shivas/utils/swarming.go",
         "patchSetId": 2
@@ -269,6 +521,24 @@
       "writtenOn": "2020-11-12T18:43:46Z",
       "side": 1,
       "message": "\"skylab:fleet_admin\" - What is this for?",
+      "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d5812ad_c7065f75",
+        "filename": "go/src/infra/cmd/shivas/utils/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-16T21:11:42Z",
+      "side": 1,
+      "message": "Don\u0027t know. Will check if it affects anything and remove it.",
+      "parentUuid": "bbfe5115_0712f209",
       "revId": "41a17eaf066e9699f4635bce7e07bb775e1dfb1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
