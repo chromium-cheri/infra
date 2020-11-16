@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a5336fa_7308b105",
+        "filename": "3pp/pip_bootstrap/fetch.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-16T04:44:12Z",
+      "side": 1,
+      "message": "Suggest \u0027filename\u0027 rather than \u0027pkg_name\u0027 (matching _get_wheel_url)",
+      "range": {
+        "startLine": 79,
+        "startChar": 9,
+        "endLine": 79,
+        "endChar": 17
+      },
+      "revId": "aff27796740a56180ea13d048193dc0261845df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
