@@ -1948,6 +1948,8 @@ class WorkEnv(object):
     # PHASE 1: Assert these changes can be made.
     self._AssertUserCanModifyIssues(
         issue_delta_pairs, is_description, comment_content=comment_content)
+    tracker_helpers.UpdateDeltaMergedIssues(
+        self.mc.cnxn, issue_delta_pairs, self.services)
     tracker_helpers.AssertIssueChangesValid(
         self.mc.cnxn, issue_delta_pairs, self.services,
         comment_content=comment_content)
