@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f49c210d_4d9b2203",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-11-16T18:44:18Z",
+      "side": 1,
+      "message": "annotate return? here and below?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2468a200_f2055bd8",
         "filename": "go/src/infra/appengine/rubber-stamper/internal/scheduler/scheduler.go",
         "patchSetId": 1
