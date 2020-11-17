@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b54c37e_d5cca0c2",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-17T06:30:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "788ae063_0a035d8b",
+      "revId": "3cc5fdf230278abd6b42f9ef82eff6767d866d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c267f91d_2fba3cf9",
@@ -67,6 +85,30 @@
       "writtenOn": "2020-11-17T05:48:02Z",
       "side": 1,
       "message": "It is hard to parse the expectation file to see what is going on if we set default url the same for all requests. Can we instead change make url and name relevant to the package requested? (e.g. `\u0027https://some.internet.example.com/%s\u0027 % (spec.name,) `",
+      "range": {
+        "startLine": 323,
+        "startChar": 20,
+        "endLine": 323,
+        "endChar": 55
+      },
+      "revId": "3cc5fdf230278abd6b42f9ef82eff6767d866d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb673603_8a1d1b88",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-17T06:30:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c267f91d_2fba3cf9",
       "range": {
         "startLine": 323,
         "startChar": 20,
@@ -100,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd8dd792_e8ff6067",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-17T06:30:17Z",
+      "side": 1,
+      "message": "Ideally we don\u0027t want to download multiple sources in a build, this behavior should be discouraged, however `pip_bootstrap` needs to download 3 python wheels (in the same package, name of the wheels are important), hence this was extended.\n\nOverall I do agree, this can be beautified, added a todo for rearranging this at a later CL.",
+      "parentUuid": "1b7a8ec6_ecb61f42",
+      "range": {
+        "startLine": 322,
+        "startChar": 63,
+        "endLine": 326,
+        "endChar": 9
+      },
+      "revId": "3cc5fdf230278abd6b42f9ef82eff6767d866d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adfe5f90_c0d6bfee",
@@ -123,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb4677e9_5351b87a",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-17T06:30:17Z",
+      "side": 1,
+      "message": "For cipd method, source_upload should not be called as package is already in cipd.",
+      "parentUuid": "adfe5f90_c0d6bfee",
+      "range": {
+        "startLine": 386,
+        "startChar": 27,
+        "endLine": 386,
+        "endChar": 47
+      },
+      "revId": "3cc5fdf230278abd6b42f9ef82eff6767d866d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9475747_e9a4f66f",
@@ -136,6 +226,24 @@
       "writtenOn": "2020-11-17T05:48:02Z",
       "side": 1,
       "message": "Is there anything still calling this function? should we delete this entirely?",
+      "revId": "3cc5fdf230278abd6b42f9ef82eff6767d866d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e9bed3e_28188726",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-17T06:30:17Z",
+      "side": 1,
+      "message": "Nothing is calling this. I kept it with a todo to remove to make roll back easier if needed.",
+      "parentUuid": "e9475747_e9a4f66f",
       "revId": "3cc5fdf230278abd6b42f9ef82eff6767d866d97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
