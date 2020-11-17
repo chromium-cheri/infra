@@ -34,6 +34,40 @@
       "parentUuid": "8a8892df_2f86dd36",
       "revId": "efcd0e4e5901fa5b9b4d25573e0b30867fcb6b35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27ea71cf_8eb6a670",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-17T18:59:18Z",
+      "side": 1,
+      "message": "Prefer naming unknown rather than undefined.",
+      "revId": "efcd0e4e5901fa5b9b4d25573e0b30867fcb6b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "334e167f_11cace8d",
+        "filename": "go/src/infra/libs/cros/dutstate/dutstate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-17T18:59:18Z",
+      "side": 1,
+      "message": "Would be better to refactor later to return an error.",
+      "revId": "efcd0e4e5901fa5b9b4d25573e0b30867fcb6b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
