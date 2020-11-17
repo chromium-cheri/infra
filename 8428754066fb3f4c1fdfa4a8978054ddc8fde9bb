@@ -16,6 +16,155 @@
       "message": "+Yiwei for recipes.",
       "revId": "8428754066fb3f4c1fdfa4a8978054ddc8fde9bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e52c2dc3_fff33c26",
+        "filename": "recipes/recipes/recipe_roll_tryjob.expected/multiple patchsets.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-17T04:17:55Z",
+      "side": 1,
+      "message": "how does this file demonstrate that your code works? TBH, I fail to grasp it 😞",
+      "revId": "8428754066fb3f4c1fdfa4a8978054ddc8fde9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe8cc16a_3c177ca4",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-17T04:17:55Z",
+      "side": 1,
+      "message": "and what happens otherwise? No patch is applied at all?",
+      "range": {
+        "startLine": 206,
+        "startChar": 10,
+        "endLine": 206,
+        "endChar": 62
+      },
+      "revId": "8428754066fb3f4c1fdfa4a8978054ddc8fde9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b175cfe_55250d93",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-17T04:17:55Z",
+      "side": 1,
+      "message": "this may be undefined.",
+      "range": {
+        "startLine": 290,
+        "startChar": 42,
+        "endLine": 290,
+        "endChar": 50
+      },
+      "revId": "8428754066fb3f4c1fdfa4a8978054ddc8fde9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d155078_d6645bbf",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-17T04:17:55Z",
+      "side": 1,
+      "message": "please add explicit \"return None\" at the end",
+      "revId": "8428754066fb3f4c1fdfa4a8978054ddc8fde9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80fd681_cca4138f",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-17T04:17:55Z",
+      "side": 1,
+      "message": "What about _get_upstream_change returning None?",
+      "range": {
+        "startLine": 394,
+        "startChar": 29,
+        "endLine": 394,
+        "endChar": 49
+      },
+      "revId": "8428754066fb3f4c1fdfa4a8978054ddc8fde9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2342319f_e069cf1c",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-17T04:17:55Z",
+      "side": 1,
+      "message": "What does it affect? Can this line be moved closer to whatever it affects?",
+      "range": {
+        "startLine": 394,
+        "startChar": 4,
+        "endLine": 394,
+        "endChar": 28
+      },
+      "revId": "8428754066fb3f4c1fdfa4a8978054ddc8fde9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58869fed_a9194dcf",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-17T04:17:55Z",
+      "side": 1,
+      "message": "same as above. Please use diff  `change` and `pachset` so expectations are meaningful.",
+      "range": {
+        "startLine": 587,
+        "startChar": 16,
+        "endLine": 587,
+        "endChar": 33
+      },
+      "revId": "8428754066fb3f4c1fdfa4a8978054ddc8fde9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
