@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed6df704_2c2b99ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-11-17T00:00:32Z",
+      "side": 1,
+      "message": "Yep, it\u0027s simpler to keep it all in one executable -- although you could of course organize the code however you\u0027d like, in different files etc.\n\nUnfortunately, I don\u0027t know why that happened :-/ I don\u0027t suppose it would go away after re-syncing code / running gclient sync?\n\nIf this doesn\u0027t resolve I\u0027ll help you look into this, you can\u0027t deploy it until you can build :-P",
+      "parentUuid": "488c53d5_0048dd02",
+      "revId": "fa0e014c24b247abfec936151a731dbd2c47b00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a714343f_57cf56b9",
