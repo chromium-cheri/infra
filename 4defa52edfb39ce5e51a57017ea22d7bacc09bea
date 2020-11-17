@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb8c6026_66802814",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-17T23:13:08Z",
+      "side": 1,
+      "message": "nits are go/look-for#style",
+      "revId": "4defa52edfb39ce5e51a57017ea22d7bacc09bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f12514_40fbb566",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-17T23:13:08Z",
+      "side": 1,
+      "message": "Should add a prefix to identify the context, e.g. \"crash_serializer: %s\"  Since this log output will be shared by all of the TLS.",
+      "revId": "4defa52edfb39ce5e51a57017ea22d7bacc09bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0033324_7398ee3e",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-17T23:13:08Z",
+      "side": 1,
+      "message": "nit: you can add serializerPath to the front of args",
+      "range": {
+        "startLine": 255,
+        "startChar": 21,
+        "endLine": 255,
+        "endChar": 35
+      },
+      "revId": "4defa52edfb39ce5e51a57017ea22d7bacc09bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25fc0c87_bbe1fafd",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-17T23:13:08Z",
+      "side": 1,
+      "message": "nit: I would still push against tracking and resizing the buffer ourselves.  Do you have a concern about using bytes.Buffer here?",
+      "revId": "4defa52edfb39ce5e51a57017ea22d7bacc09bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "751e6ea7_694b8ada",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-17T23:13:08Z",
+      "side": 1,
+      "message": "Be consistent with capitalization of the error strings.  Also be consistent with \"failed to\" vs \"couldn\u0027t\".",
+      "range": {
+        "startLine": 286,
+        "startChar": 44,
+        "endLine": 286,
+        "endChar": 51
+      },
+      "revId": "4defa52edfb39ce5e51a57017ea22d7bacc09bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -386,6 +386,24 @@
       "parentUuid": "7ccdaf9f_2036b97d",
       "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "882c6a19_c0699ae2",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-17T23:13:08Z",
+      "side": 1,
+      "message": "\u003e OK to use the standard logger?\n\nyes",
+      "parentUuid": "ec6e4c20_002a011b",
+      "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
