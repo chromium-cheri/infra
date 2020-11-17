@@ -20,6 +20,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f41ffd1e_f5b10e85",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1953,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-11-17T19:46:03Z",
+      "side": 1,
+      "message": "Consider making the \u0027Assert\u0027 step into \u0027Prepare\u0027 step, which would include both asserting valid values and cleaning semi-valid values.\n\n- We don\u0027t need the extra special case for merged issues at this high level\n- Allows us to make UpdateDeltaMergedIssues method private\n- It makes the dependence of UpdateDeltaMergedIssues on AssertIssueChangesValid more easy to understand",
+      "range": {
+        "startLine": 1951,
+        "startChar": 3,
+        "endLine": 1953,
+        "endChar": 43
+      },
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc3ca34_da7b9c02",
+        "filename": "appengine/monorail/tracker/test/tracker_helpers_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 2301,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-11-17T19:46:03Z",
+      "side": 1,
+      "message": "Might be worth noting that these are weird states -- the issue had an uncleared merged_into even thought it was not in a merged status.",
+      "range": {
+        "startLine": 2301,
+        "startChar": 0,
+        "endLine": 2301,
+        "endChar": 16
+      },
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7060ac7b_bb1c9a0a",
+        "filename": "appengine/monorail/tracker/test/tracker_helpers_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 2331,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-11-17T19:46:03Z",
+      "side": 1,
+      "message": "For these it might be worth noting in these two comments that there are no updates because the error is caught elsewhere",
+      "range": {
+        "startLine": 2331,
+        "startChar": 0,
+        "endLine": 2331,
+        "endChar": 16
+      },
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "631f0104_1f0518f6",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-11-17T19:46:03Z",
+      "side": 1,
+      "message": "I think this may work\n\n`any([delta.merged_into, delta.merged_into_external, issue.merged_into, issue.merged_into_external])`",
+      "range": {
+        "startLine": 1508,
+        "startChar": 26,
+        "endLine": 1509,
+        "endChar": 75
+      },
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f932528_9dec0034",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-11-17T19:46:03Z",
+      "side": 1,
+      "message": "maybe parens around this whole expression so we can get nicer wrapping?",
+      "range": {
+        "startLine": 1515,
+        "startChar": 11,
+        "endLine": 1516,
+        "endChar": 74
+      },
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85dd09c2_f912cd23",
         "filename": "appengine/monorail/tracker/tracker_helpers.py",
         "patchSetId": 6
