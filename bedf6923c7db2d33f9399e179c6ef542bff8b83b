@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61a31ffe_69776f29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-11-17T19:26:06Z",
+      "side": 1,
+      "message": "Good catch!\n\n- First few comments, haven\u0027t yet reviewed tests.\n- The issue linked doesn\u0027t seem to be related.",
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85dd09c2_f912cd23",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-11-17T19:26:06Z",
+      "side": 1,
+      "message": "I had a hard time understanding this name\n\nMaybe something like\nPrepareUnmergeDeltas or \u0027EnforceNonMergeStatusDeltas\u0027",
+      "range": {
+        "startLine": 1639,
+        "startChar": 3,
+        "endLine": 1639,
+        "endChar": 27
+      },
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae238c5_aa414353",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-11-17T19:26:06Z",
+      "side": 1,
+      "message": "Triple quotes.",
+      "range": {
+        "startLine": 1641,
+        "startChar": 3,
+        "endLine": 1641,
+        "endChar": 9
+      },
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea67458_d5dd9094",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-11-17T19:26:06Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 1653,
+        "startChar": 6,
+        "endLine": 1653,
+        "endChar": 18
+      },
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb6b4f8c_3ef033e5",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1655,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-11-17T19:26:06Z",
+      "side": 1,
+      "message": "nit/optional: \u0027change\u0027 might read more smoothly?",
+      "range": {
+        "startLine": 1655,
+        "startChar": 51,
+        "endLine": 1655,
+        "endChar": 63
+      },
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "532309a0_4a2b4d86",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1655,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-11-17T19:26:06Z",
+      "side": 1,
+      "message": "nit: In this case the precision here makes it harder to read. I\u0027d recommend just saying \u0027merged_into values\u0027 because the code makes it clear both are handled.",
+      "range": {
+        "startLine": 1655,
+        "startChar": 17,
+        "endLine": 1655,
+        "endChar": 28
+      },
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
