@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f23f1989_88922943",
+        "filename": "recipes/recipes/recipe_roll_tryjob.expected/multiple patchsets.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-11-17T22:33:00Z",
+      "side": 1,
+      "message": "Per the \"cmd\", it shows we will cherry pick \"change\u003d456789\", which is the right CL matching with the upstream repo. Is that ok?",
+      "parentUuid": "e52c2dc3_fff33c26",
+      "revId": "8428754066fb3f4c1fdfa4a8978054ddc8fde9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe8cc16a_3c177ca4",
