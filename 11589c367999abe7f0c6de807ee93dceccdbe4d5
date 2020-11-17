@@ -317,6 +317,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f63cf7c_1aecfd85",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-17T01:49:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c72852b2_10c1c5be",
+      "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64a0cb74_adda4ef0",
@@ -348,6 +366,24 @@
       "side": 1,
       "message": "Done. OK to use the standard logger?",
       "parentUuid": "64a0cb74_adda4ef0",
+      "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec6e4c20_002a011b",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-17T01:49:03Z",
+      "side": 1,
+      "message": "ping on this question :)",
+      "parentUuid": "7ccdaf9f_2036b97d",
       "revId": "11589c367999abe7f0c6de807ee93dceccdbe4d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
