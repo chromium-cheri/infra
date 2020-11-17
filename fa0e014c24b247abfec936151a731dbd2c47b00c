@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89cd30d8_4a850001",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123009
+      },
+      "writtenOn": "2020-11-17T17:58:11Z",
+      "side": 1,
+      "message": "Thanks. I still can\u0027t build after running `gclient sync` (I see same error). I can\u0027t run `git rebase-update` (I see \"Skipping \u003cbranch-name\u003e: No upstream specified\" error). I can\u0027t run `git new-branch \u003cbranch-name\u003e` (I see \"fatal: \u0027origin/master\u0027 is not a commit\" error\"). Do you think I should recreate the repository?",
+      "parentUuid": "ed6df704_2c2b99ac",
+      "revId": "fa0e014c24b247abfec936151a731dbd2c47b00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a714343f_57cf56b9",
         "filename": "go/src/infra/tricium/functions/objective-c-style/get-prefix/get_prefix.go",
         "patchSetId": 6
