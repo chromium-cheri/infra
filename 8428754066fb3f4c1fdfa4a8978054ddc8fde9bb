@@ -100,6 +100,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e80fd168_e258ee26",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-11-17T05:08:20Z",
+      "side": 1,
+      "message": "Maybe change it to `if not api.tryserver.gerrit_change_repo_url` so that we don\u0027t make assumption on how tryserver module is initialized here?",
+      "range": {
+        "startLine": 393,
+        "startChar": 1,
+        "endLine": 393,
+        "endChar": 56
+      },
+      "revId": "8428754066fb3f4c1fdfa4a8978054ddc8fde9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c80fd681_cca4138f",
         "filename": "recipes/recipes/recipe_roll_tryjob.py",
         "patchSetId": 7
@@ -139,6 +162,29 @@
         "startChar": 4,
         "endLine": 394,
         "endChar": 28
+      },
+      "revId": "8428754066fb3f4c1fdfa4a8978054ddc8fde9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "899b870f_04042977",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-11-17T05:08:20Z",
+      "side": 1,
+      "message": "Does this get auto-formatted? It\u0027s a bit hard to parse.",
+      "range": {
+        "startLine": 454,
+        "startChar": 0,
+        "endLine": 477,
+        "endChar": 0
       },
       "revId": "8428754066fb3f4c1fdfa4a8978054ddc8fde9bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
