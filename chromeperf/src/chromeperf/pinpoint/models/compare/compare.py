@@ -12,10 +12,10 @@ from chromeperf.pinpoint.models.compare import kolmogorov_smirnov
 from chromeperf.pinpoint.models.compare import mann_whitney_u
 from chromeperf.pinpoint.models.compare import thresholds
 
-DIFFERENT = 'different'
-PENDING = 'pending'
-SAME = 'same'
-UNKNOWN = 'unknown'
+DIFFERENT = 'DIFFERENT'
+PENDING = 'PENDING'     # TODO: not in the proto
+SAME = 'SAME'
+UNKNOWN = 'UNKNOWN'     # TODO: is COMPARE_RESULT_UNSPECIFIED in proto
 
 
 @dataclasses.dataclass
