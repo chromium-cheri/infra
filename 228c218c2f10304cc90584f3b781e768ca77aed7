@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee9528d7_88d1b2f0",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-17T22:06:11Z",
+      "side": 1,
+      "message": "Modified to allow for updates without specifying the servo port. Will handle in UFS to assign a port if available or return err",
+      "parentUuid": "748c7a3a_620ff6ad",
+      "range": {
+        "startLine": 215,
+        "startChar": 1,
+        "endLine": 215,
+        "endChar": 49
+      },
+      "revId": "228c218c2f10304cc90584f3b781e768ca77aed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b678d94_73a74274",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-17T19:13:30Z",
       "side": 1,
       "message": "It\u0027s duplicated a little bit from \"infra/libs/cros/swarming\"?\n\ne.g. https://source.corp.google.com/chromium_infra/go/src/infra/cmd/shivas/swarming/cmds/reserve_duts.go;l\u003d57?, swarming-related commands are using that common lib.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "228c218c2f10304cc90584f3b781e768ca77aed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae6d77e_438be953",
+        "filename": "go/src/infra/cmd/shivas/utils/swarming.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-17T22:06:11Z",
+      "side": 1,
+      "message": "Yes, but with reason. TaskCreator APIs cannot be directly used here without modification as most of it was written for reserve dut operation. The only similarity that can be leveraged from TaskCreator API is client creation and even that would need modification, as our use case needs user email address. I think having this as a separate utility in shivas makes more sense.",
+      "parentUuid": "5b678d94_73a74274",
       "range": {
         "startLine": 1,
         "startChar": 0,
