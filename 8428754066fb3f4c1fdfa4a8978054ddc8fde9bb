@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2ebb736_b18f4b87",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-11-17T22:28:24Z",
+      "side": 1,
+      "message": "Otherwise, say len(gerrit_changes)\u003e1, accept_buildbucket_input is false.\nWe will pass the patch via api.tryserver.set_change at L394.",
+      "parentUuid": "fe8cc16a_3c177ca4",
+      "range": {
+        "startLine": 206,
+        "startChar": 10,
+        "endLine": 206,
+        "endChar": 62
+      },
+      "revId": "8428754066fb3f4c1fdfa4a8978054ddc8fde9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b175cfe_55250d93",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-11-17T04:17:55Z",
       "side": 1,
       "message": "this may be undefined.",
+      "range": {
+        "startLine": 290,
+        "startChar": 42,
+        "endLine": 290,
+        "endChar": 50
+      },
+      "revId": "8428754066fb3f4c1fdfa4a8978054ddc8fde9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff585573_e01e60eb",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-11-17T22:28:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b175cfe_55250d93",
       "range": {
         "startLine": 290,
         "startChar": 42,
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee164a20_ee467bb4",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-11-17T22:28:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d155078_d6645bbf",
+      "revId": "8428754066fb3f4c1fdfa4a8978054ddc8fde9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e80fd168_e258ee26",
@@ -111,6 +177,30 @@
       "writtenOn": "2020-11-17T05:08:20Z",
       "side": 1,
       "message": "Maybe change it to `if not api.tryserver.gerrit_change_repo_url` so that we don\u0027t make assumption on how tryserver module is initialized here?",
+      "range": {
+        "startLine": 393,
+        "startChar": 1,
+        "endLine": 393,
+        "endChar": 56
+      },
+      "revId": "8428754066fb3f4c1fdfa4a8978054ddc8fde9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab8701c_e1c61362",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-11-17T22:28:24Z",
+      "side": 1,
+      "message": "Thanks. Done.",
+      "parentUuid": "e80fd168_e258ee26",
       "range": {
         "startLine": 393,
         "startChar": 1,
@@ -167,6 +257,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08147215_31e6415c",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-11-17T22:28:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c80fd681_cca4138f",
+      "range": {
+        "startLine": 394,
+        "startChar": 29,
+        "endLine": 394,
+        "endChar": 49
+      },
+      "revId": "8428754066fb3f4c1fdfa4a8978054ddc8fde9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09916a3a_a06e8ff4",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-11-17T22:28:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2342319f_e069cf1c",
+      "range": {
+        "startLine": 394,
+        "startChar": 4,
+        "endLine": 394,
+        "endChar": 28
+      },
+      "revId": "8428754066fb3f4c1fdfa4a8978054ddc8fde9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "899b870f_04042977",
@@ -192,6 +330,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c0005b3_0416a589",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-11-17T22:28:24Z",
+      "side": 1,
+      "message": "Yes. Suggested by presubmit, `git cl format`. Is there another formatter?\nAlso tried depot_tool/yaps(http://shortn/_MWAeJFtPaD), but seems same. What is the formatter for this recipe?",
+      "parentUuid": "899b870f_04042977",
+      "range": {
+        "startLine": 454,
+        "startChar": 0,
+        "endLine": 477,
+        "endChar": 0
+      },
+      "revId": "8428754066fb3f4c1fdfa4a8978054ddc8fde9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58869fed_a9194dcf",
         "filename": "recipes/recipes/recipe_roll_tryjob.py",
         "patchSetId": 7
@@ -203,6 +365,30 @@
       "writtenOn": "2020-11-17T04:17:55Z",
       "side": 1,
       "message": "same as above. Please use diff  `change` and `pachset` so expectations are meaningful.",
+      "range": {
+        "startLine": 587,
+        "startChar": 16,
+        "endLine": 587,
+        "endChar": 33
+      },
+      "revId": "8428754066fb3f4c1fdfa4a8978054ddc8fde9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e774dbea_adbe74c1",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-11-17T22:28:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58869fed_a9194dcf",
       "range": {
         "startLine": 587,
         "startChar": 16,
