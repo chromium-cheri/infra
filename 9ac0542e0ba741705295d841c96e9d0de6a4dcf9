@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64b34cee_61c6eb5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-17T09:52:58Z",
+      "side": 1,
+      "message": "Okay! I\u0027ll solve the problems in the follow up CL.",
+      "parentUuid": "9a5b6d23_ccfb2d23",
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4bed8cb_78699e23",
@@ -31,6 +49,30 @@
       "writtenOn": "2020-11-16T19:27:33Z",
       "side": 1,
       "message": "Do you intend to bump it later or is this the maximum throughput you are actually expecting?\nAlso, just in case you don\u0027t know: for non-trivial QPS to Gerrit, you need to allocate non-default quota for your app.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 12
+      },
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e06fe1_f019f0ef",
+        "filename": "go/src/infra/appengine/rubber-stamper/appengine/queue.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-17T09:52:58Z",
+      "side": 1,
+      "message": "I think for existing CL data (~4400 CLs in 6 months), this is the maximum throughput I\u0027m expecting.\n\nThank you for reminding me! I\u0027m gonna contact Gerrit team and asking for the quota of authenticated API calls issue today.",
+      "parentUuid": "c4bed8cb_78699e23",
       "range": {
         "startLine": 5,
         "startChar": 8,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf4c2c58_313ba4f7",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/gerrit/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-17T09:52:58Z",
+      "side": 1,
+      "message": "😄",
+      "parentUuid": "a7c7af80_e28379f3",
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76fb905a_00044630",
@@ -71,6 +131,24 @@
       "writtenOn": "2020-11-16T19:27:33Z",
       "side": 1,
       "message": "what\u0027s the use case for unknown?\nie why support auth.GetSigner() \u003d\u003d nil case?",
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c5309f7_99e64f79",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-17T09:52:58Z",
+      "side": 1,
+      "message": "I see. Fixed!",
+      "parentUuid": "76fb905a_00044630",
       "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83108068_0d5d8571",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-17T09:52:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6c682071_adb718a4",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd5eb3e4_b0a15ef0",
@@ -145,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3781aadf_790db6eb",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-17T09:52:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fd5eb3e4_b0a15ef0",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9e36045_943cf386",
@@ -158,6 +284,24 @@
       "writtenOn": "2020-11-16T19:27:33Z",
       "side": 1,
       "message": "same here, you may have LOTS of CLs, better to process concurrently.\n\nIdeally, you should limit # of concurrent queries \u0026\u0026 task creation.\n\nFor this, I\u0027d recommend to construct pipeline with Q\u003dlen(hosts) and T\u003d~32 (to start).\n\n stage 1: query GoB host  [Q workers]\n   \u003cchannel of (host, CL)s\u003e\n stage 2: enqueue task per CL [T workers]\n   Each RPC here is likely ~50ms, so your throughput is ~20*T tasks/second.",
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8167fa84_6cdb9e92",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-17T09:52:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e9e36045_943cf386",
       "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -217,6 +361,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a54760d5_4bd62deb",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-17T09:52:58Z",
+      "side": 1,
+      "message": "Okay! I think the ignoring error \u0026 continuing will work. Is there a way for me to know when a CL failed many times?",
+      "parentUuid": "93a4e04c_dc908e65",
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "918b427f_d458131a",
         "filename": "go/src/infra/appengine/rubber-stamper/internal/scheduler/scheduler_test.go",
         "patchSetId": 1
@@ -228,6 +390,24 @@
       "writtenOn": "2020-11-16T19:27:33Z",
       "side": 1,
       "message": "this fine test, but if you implement concurrent pipeline as I suggested, please ensure you have \u003e1 host.",
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83b0be76_59ee97f7",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/scheduler/scheduler_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-17T09:52:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "918b427f_d458131a",
       "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
