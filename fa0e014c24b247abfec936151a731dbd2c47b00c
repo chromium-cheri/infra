@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1829a3a7_4797ca59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123009
+      },
+      "writtenOn": "2020-11-17T18:27:04Z",
+      "side": 1,
+      "message": "I refetched repo and was able to run `go build` and `go test`",
+      "parentUuid": "89cd30d8_4a850001",
+      "revId": "fa0e014c24b247abfec936151a731dbd2c47b00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a714343f_57cf56b9",
         "filename": "go/src/infra/tricium/functions/objective-c-style/get-prefix/get_prefix.go",
         "patchSetId": 6
