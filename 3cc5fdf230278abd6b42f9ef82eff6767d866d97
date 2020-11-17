@@ -52,6 +52,92 @@
       "parentUuid": "eea6ee13_63cc0af0",
       "revId": "3cc5fdf230278abd6b42f9ef82eff6767d866d97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c267f91d_2fba3cf9",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-11-17T05:48:02Z",
+      "side": 1,
+      "message": "It is hard to parse the expectation file to see what is going on if we set default url the same for all requests. Can we instead change make url and name relevant to the package requested? (e.g. `\u0027https://some.internet.example.com/%s\u0027 % (spec.name,) `",
+      "range": {
+        "startLine": 323,
+        "startChar": 20,
+        "endLine": 323,
+        "endChar": 55
+      },
+      "revId": "3cc5fdf230278abd6b42f9ef82eff6767d866d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b7a8ec6_ecb61f42",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-11-17T05:48:02Z",
+      "side": 1,
+      "message": "I\u0027m not aware of this change. If a script can output multiple urls, why can\u0027t we make output a json array of json object. i.e.\n\n```\n{\n  \"result\": [\n      {\n        \u0027url\u0027: \"url_1\",\n        \u0027ext\u0027: \"ext_1\",\n        \u0027name\u0027: \"name_1\",\n      },\n      {\n        \u0027url\u0027: \"url_2\",\n        \u0027ext\u0027: \"ext_2\",\n        \u0027name\u0027: \"name_2\",\n      }\n  ]\n}\n```\n\nthat way, you don\u0027t need to make additional assertions on len(names) \u003d\u003d len(url). Also, one can customize ext for each downloaded artifact instead of forced to have one that applies to all.\n\nnit: I would also make manifest only represent a single url to avoid potential complication in the future (e.g. if we want to add one more field that is only applicable to some url, do we create a list that is of the same length with source_uri and fill with None?). One manifest with one url will make things simple.\n\nnit nit: You might also want to change the subcommand name to `get-urls` instead of `get-url` since it is possible to return multiple urls.",
+      "range": {
+        "startLine": 322,
+        "startChar": 63,
+        "endLine": 326,
+        "endChar": 9
+      },
+      "revId": "3cc5fdf230278abd6b42f9ef82eff6767d866d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adfe5f90_c0d6bfee",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-11-17T05:48:02Z",
+      "side": 1,
+      "message": "why? isn\u0027t there cipd source in the test?",
+      "range": {
+        "startLine": 386,
+        "startChar": 27,
+        "endLine": 386,
+        "endChar": 47
+      },
+      "revId": "3cc5fdf230278abd6b42f9ef82eff6767d866d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9475747_e9a4f66f",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-11-17T05:48:02Z",
+      "side": 1,
+      "message": "Is there anything still calling this function? should we delete this entirely?",
+      "revId": "3cc5fdf230278abd6b42f9ef82eff6767d866d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
