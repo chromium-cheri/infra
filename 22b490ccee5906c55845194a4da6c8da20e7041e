@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "007bcec8_8aee62bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-17T00:34:29Z",
+      "side": 1,
+      "message": "I think to get rid of npm, which is super messy, we can use the standard distributed (prebuilt) binary is a better path forward.\n\nWDYT?",
+      "revId": "22b490ccee5906c55845194a4da6c8da20e7041e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
