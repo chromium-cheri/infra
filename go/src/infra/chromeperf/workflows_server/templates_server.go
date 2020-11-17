@@ -3,8 +3,10 @@ package main
 import (
 	"context"
 	"flag"
+	"fmt"
 	"infra/chromeperf/workflows"
 	"log"
+	"strings"
 
 	"google.golang.org/protobuf/encoding/prototext"
 
@@ -53,6 +55,27 @@ func (s *workflowTemplatesServer) ListWorkflowTemplates(ctx context.Context, req
 		resp.WorkflowTemplates = append(resp.WorkflowTemplates, t)
 	}
 	return resp, nil
+}
+
+func (s *workflowTemplatesServer) GetWorkflowTemplate(ctx context.Context, req *workflows.GetWorkflowTemplateRequest) (*workflows.WorkflowTemplate, error) {
+	// TODO(dberris): Use a Redis cache ofr getting configurations?
+	// Get the list of templates.
+	configs, err := s.luciConfigClient.GetConfig(ctx, configSetName, workflowTemplatesFile, false)
+	if err != nil {
+		return nil, err
+	}
+	c := WorkflowTemplatesConfig{}
+	if err := prototext.Unmarshal([]byte(configs.Content), &c); err != nil {
+		log.Printf("Failed unmarshaling input; error: %v", err)
+		return nil, err
+	}
+	for _, t := range c.Templates {
+		qualName := "/workflow-template/" + t.Name
+		if strings.Compare(qualName, req.Name) == 0 {
+			return t, nil
+		}
+	}
+	return nil, fmt.Errorf("Template not found: %s", req.Name)
 }
 
 var luciConfigService = flag.String("luci-config-service", "https://luci-config.appspot.com/_ah/api", "luci-config service base URL")

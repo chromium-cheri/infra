@@ -181,10 +181,17 @@ func TestValidConfigurations(t *testing.T) {
 		})
 
 		Convey("When we get the template by name", func() {
+			wt, err := client.GetWorkflowTemplate(ctx, &workflows.GetWorkflowTemplateRequest{
+				Name: "/workflow-template/chromium-telemetry-bisect-v1",
+			})
 
-			Convey("Then we get a non-error response", nil)
+			Convey("Then we get a non-error response", func() {
+				So(err, ShouldBeNil)
+			})
 
-			Convey("And we find that the defined template is retrieved", nil)
+			Convey("And we find that the defined template is retrieved", func() {
+				So(wt.Name, ShouldEqual, "chromium-telemetry-bisect-v1")
+			})
 
 		})
 
