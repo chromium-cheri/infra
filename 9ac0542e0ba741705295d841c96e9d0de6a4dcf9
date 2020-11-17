@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fbf1d07_25c81f66",
+        "filename": "go/src/infra/appengine/rubber-stamper/appengine/queue.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-17T13:44:14Z",
+      "side": 1,
+      "message": "Oh,then you don\u0027t really need concurrent enqueing either, and I\u0027d procrastinate with concurrent polling of gob hosts until it\u0027s really necessary.",
+      "parentUuid": "d4e06fe1_f019f0ef",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 12
+      },
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7c7af80_e28379f3",
@@ -373,6 +397,24 @@
       "side": 1,
       "message": "Okay! I think the ignoring error \u0026 continuing will work. Is there a way for me to know when a CL failed many times?",
       "parentUuid": "93a4e04c_dc908e65",
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22669ff7_36f04c39",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-17T13:44:14Z",
+      "side": 1,
+      "message": "\u003e Is there a way for me to know when a CL failed many times?\n\nrecord \u0026 check it youself, say in Redis 😊\n\nBut, I wouldn\u0027t bother: it\u0027s highly unlikely that a specific CL consistently fails to be enqueued while other CLs are not affected. If you care about reliability, then consider alerting iff not a single cron job suceeded in 1 hour.\n\nI still recommend that you count number of failed task enqueues in code, and then return non-nil err L57 iff there is \u003e0 failed task enqueues.",
+      "parentUuid": "a54760d5_4bd62deb",
       "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
