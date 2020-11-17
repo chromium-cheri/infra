@@ -236,10 +236,8 @@ def fetch_source(api, workdir, spec, version, source_hash, spec_lookup,
         step_hash.presentation.step_text = (
           'external source verification successful.')
 
-  if api.properties.get('use_new_checkout'):
-    _source_checkout(api, workdir, spec, version, source_cipd_spec, source_hash)
-  else:
-    _do_checkout(api, workdir, spec, version, source_hash, source_cipd_spec)
+  _source_checkout(api, workdir, spec, version,
+                   source_cipd_spec, source_hash=source_hash)
 
   # Iff we are going to do the 'build' operation, copy all the package
   # definition scripts into the checkout. If no build message is provided,
@@ -253,7 +251,8 @@ def fetch_source(api, workdir, spec, version, source_hash, spec_lookup,
       workdir.script_dir_base)
 
 
-class Manifest(object):  # pragma: no cover
+# TODO(akashmukherjee): Reconstruct the manifest object to beautify.
+class Manifest(object):
   """Implements a manifest object used for downloading remote source.
 
   Attributes:
@@ -313,17 +312,28 @@ def _generate_download_manifest(api, spec, checkout_dir,
 
   # TODO(akashmukherjee): To enable coverage for source script, fetch.py custom
   # scripts will need to be migrated, so that they print download url instead.
-  elif method_name == 'script':  # pragma: no cover
+  elif method_name == 'script':
     # version is already in env as $_3PP_VERSION
     script = spec.host_dir.join(source_method_pb.name[0])
     args = map(str, source_method_pb.name[1:]) + ['get_url']
-    result = run_script(api, script, *args, stdout=api.json.output())
+    result = run_script(
+        api,
+        script,
+        *args,
+        stdout=api.json.output(),
+        step_test_data=lambda: api.json.test_api.output_stream({
+            'url': ['https://some.internet.example.com/%s' % (spec.name,)],
+            'ext': '.test',
+            'name': ['test_source']
+        }))
     source_uri, ext = result.stdout['url'], result.stdout['ext']
-    artifact_names = result.stdout['name']
-    # Verify source_uri and artifact_names are equal length.
-    assert len(source_uri) == len(
-        artifact_names
-    ), 'Number of download URLs should be equal to number of artifacts.'
+    # Setting source artifact name is optional, used by `pip_bootstrap`.
+    artifact_names = result.stdout.get('name')
+    # Verify source_uri and artifact_names are equal length, if present.
+    if artifact_names:
+      assert len(source_uri) == len(
+          artifact_names
+      ), 'Number of download URLs should be equal to number of artifacts.'
     return Manifest(
         'url', source_uri, checkout_dir, ext=ext, artifact_names=artifact_names)
 
@@ -375,7 +385,7 @@ def _source_upload(api, checkout_dir,
     * source_cipd_spec (spec) - CIPDSpec obj for source.
     * external_hash - Tag the output package with this hash.
   """
-  if method_name == 'cipd':
+  if method_name == 'cipd':  # pragma: no cover
     return
 
   with api.step.nest('upload source to cipd') as upload_step:
@@ -496,8 +506,13 @@ def _source_checkout(api,
       api.git('apply', '-v', *patches)
 
 
-def _do_checkout(api, workdir, spec, version, source_hash='',
-                 source_cipd_spec=None):
+# TODO(akashmukherjee): Remove.
+def _do_checkout(api,
+                 workdir,
+                 spec,
+                 version,
+                 source_hash='',
+                 source_cipd_spec=None):  # pragma: no cover
   method_name, source_method_pb = spec.source_method
   source_pb = spec.create_pb.source
 
