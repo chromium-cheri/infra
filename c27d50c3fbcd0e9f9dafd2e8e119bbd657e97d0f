@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a14d64_45714cf4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-11-18T18:52:55Z",
+      "side": 1,
+      "message": "indent?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 42
+      },
+      "revId": "c27d50c3fbcd0e9f9dafd2e8e119bbd657e97d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d1ed95_1da97daf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-11-18T18:52:55Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "c27d50c3fbcd0e9f9dafd2e8e119bbd657e97d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe96c171_9e0649aa",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-11-18T18:52:55Z",
+      "side": 1,
+      "message": "tags cannot be added without in json mode?",
+      "range": {
+        "startLine": 1083,
+        "startChar": 4,
+        "endLine": 1083,
+        "endChar": 27
+      },
+      "revId": "c27d50c3fbcd0e9f9dafd2e8e119bbd657e97d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257a4b9a_e1429687",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-11-18T18:52:55Z",
+      "side": 1,
+      "message": "will tags be printed out?",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 9
+      },
+      "revId": "c27d50c3fbcd0e9f9dafd2e8e119bbd657e97d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
