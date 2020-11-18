@@ -16,6 +16,23 @@
       "message": "I think to get rid of npm, which is super messy, we can use the standard distributed (prebuilt) binary is a better path forward.\n\nWDYT?",
       "revId": "22b490ccee5906c55845194a4da6c8da20e7041e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a65afd7_abee429d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-18T03:19:08Z",
+      "side": 1,
+      "message": "I\u0027m not sure I follow why this also makes the package non-universal?\n",
+      "revId": "22b490ccee5906c55845194a4da6c8da20e7041e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
