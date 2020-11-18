@@ -227,6 +227,14 @@ class Bugdroid(object):
           datadir=self.datadir,
           with_paths=not config.skip_paths)
     elif t == 'gerrit':
+      # Delete this after debugging
+      git_projects_to_ignore = git_projects
+      if config.test_mode and config.repo_name == 'gerrit_gerrit_debug':
+        logging.info('Test mode %s', config.repo_name)
+        # Copy git_projects
+        git_projects_to_ignore = git_projects[:]
+        if 'gerrit' in git_projects_to_ignore:
+          git_projects_to_ignore.remove('gerrit')
       poller = gerrit_poller.GerritPoller(
           config.repo_url,
           name,
@@ -234,7 +242,7 @@ class Bugdroid(object):
           logger=logger,
           run_once=self.run_once,
           datadir=self.datadir,
-          git_projects=git_projects)
+          git_projects=git_projects_to_ignore)
     else:
       raise ConfigsException('Unknown poller type: %s' % t)
 
