@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f59ef1a_7a54911f",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-18T00:12:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19f12514_40fbb566",
+      "revId": "4defa52edfb39ce5e51a57017ea22d7bacc09bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0033324_7398ee3e",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-11-17T23:13:08Z",
       "side": 1,
       "message": "nit: you can add serializerPath to the front of args",
+      "range": {
+        "startLine": 255,
+        "startChar": 21,
+        "endLine": 255,
+        "endChar": 35
+      },
+      "revId": "4defa52edfb39ce5e51a57017ea22d7bacc09bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb8b7e3_7068736a",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-18T00:12:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0033324_7398ee3e",
       "range": {
         "startLine": 255,
         "startChar": 21,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6640872_03513437",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-18T00:12:25Z",
+      "side": 1,
+      "message": "I didn\u0027t realize bytes.Buffer would handle the resizing for us; changed to use that.",
+      "parentUuid": "25fc0c87_bbe1fafd",
+      "revId": "4defa52edfb39ce5e51a57017ea22d7bacc09bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "751e6ea7_694b8ada",
@@ -88,6 +148,30 @@
       "writtenOn": "2020-11-17T23:13:08Z",
       "side": 1,
       "message": "Be consistent with capitalization of the error strings.  Also be consistent with \"failed to\" vs \"couldn\u0027t\".",
+      "range": {
+        "startLine": 286,
+        "startChar": 44,
+        "endLine": 286,
+        "endChar": 51
+      },
+      "revId": "4defa52edfb39ce5e51a57017ea22d7bacc09bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c8d80e7_734d37d7",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-11-18T00:12:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "751e6ea7_694b8ada",
       "range": {
         "startLine": 286,
         "startChar": 44,
