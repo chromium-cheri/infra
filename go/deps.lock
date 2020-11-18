@@ -1,8 +1,8 @@
 hash: 55f05a966e9a3c43ae52ad2ff815aa91115e210f1e1a3a09a2366f5cd503e99f
-updated: 2020-11-10T14:10:29.654171586+09:00
+updated: 2020-11-18T12:14:15.08743658+09:00
 imports:
 - name: cloud.google.com/go
-  version: b4d5e15a4a5b713dcaf028ad777a216a6a02a55e
+  version: 5c440192105fe3e9b5dd1b584118b309113935e3
   repo: https://code.googlesource.com/gocloud.git
   subpackages:
   - bigtable
@@ -32,10 +32,10 @@ imports:
   version: f0f162f0456b11085fcf71b20ec2d838940e4214
   repo: https://chromium.googlesource.com/external/github.com/bazelbuild/buildtools.git
 - name: github.com/bazelbuild/remote-apis
-  version: aa8e718768c2973274c2a23e9dcc27b42afea794
+  version: 1e9ccef3705c2c41a447aee0ddbe6810ccb7949d
   repo: https://chromium.googlesource.com/external/github.com/bazelbuild/remote-apis.git
 - name: github.com/bazelbuild/remote-apis-sdks
-  version: e776219c9bb7c6ad5f91d883e5e3081df6ceb99c
+  version: b51fd5301a01dd9620a599ec405ab17129714786
   repo: https://chromium.googlesource.com/external/github.com/bazelbuild/remote-apis-sdks.git
 - name: github.com/beorn7/perks
   version: 37c8de3658fcb183f997c4e13e8337516ab753e6
@@ -108,7 +108,7 @@ imports:
   version: 14974a1cf6477f616180232977d8ab4791ea8820
   repo: https://chromium.googlesource.com/external/github.com/go-ole/go-ole.git
 - name: github.com/go-sql-driver/mysql
-  version: 84241ad3f47266ef3ee7cdbc13975c48ce66fa83
+  version: cf72fd249522a0cc5e1ce727dfa15189dcb6411f
   repo: https://chromium.googlesource.com/external/github.com/go-sql-driver/mysql.git
 - name: github.com/golang/glog
   version: 23def4e6c14b4da8ac2ed8007337bc5eb5007998
@@ -137,7 +137,7 @@ imports:
   - proto
   - protoc-gen-go
 - name: github.com/gomodule/redigo
-  version: bd964e5f79dd0d2349b505caabfbd2a4483f48dd
+  version: 0b0ad3d61a939c7a5dc5ed56fa10668d4032304c
   repo: https://chromium.googlesource.com/external/github.com/gomodule/redigo.git
   subpackages:
   - redis
@@ -145,7 +145,7 @@ imports:
   version: 385dcdcbc4865cb64aa953c12d7549615cb5fd03
   repo: https://chromium.googlesource.com/external/github.com/google/cel-go.git
 - name: github.com/google/go-cmp
-  version: d2fcc899bdc2d134b7c00e36137260db963e193c
+  version: 0a3ecd384c2ae80de757e4b62138949ab721f02e
   repo: https://chromium.googlesource.com/external/github.com/google/go-cmp.git
 - name: github.com/google/go-querystring
   version: 55faf79c297ffe9e26d034acafd0c9f614ad9da9
@@ -153,7 +153,7 @@ imports:
   subpackages:
   - query
 - name: github.com/google/pprof
-  version: 20978b51388db0648809a2c5cc88b494c7945ec1
+  version: ae444373da1930279a05f306241dbc990a4f8798
   repo: https://chromium.googlesource.com/external/github.com/google/pprof.git
   subpackages:
   - profile
@@ -231,7 +231,7 @@ imports:
   version: 80517062f582ea3340cd4baf70e86d539ae7d84d
   repo: https://chromium.googlesource.com/external/github.com/kisielk/gotool.git
 - name: github.com/klauspost/compress
-  version: 3d6de88355cc60dc9fe70582315d724ab385f965
+  version: ff4a4acf3be7ac7b0b1c3381000e0216eb9e956f
   repo: https://chromium.googlesource.com/external/github.com/klauspost/compress.git
   subpackages:
   - zlib
@@ -316,13 +316,13 @@ imports:
   version: 5b6091a6a160ee5ce12917b21ab96acec2a4fdc0
   repo: https://chromium.googlesource.com/external/github.com/pborman/uuid.git
 - name: github.com/pelletier/go-buffruneio
-  version: 25c428535bd3f55a16f149a9daebd3fa4c5a562b
+  version: fc38418f1eaed754d59c16ab585450d8f8aa33ff
   repo: https://chromium.googlesource.com/external/github.com/pelletier/go-buffruneio.git
 - name: github.com/pkg/errors
   version: 614d223910a179a466c1767a985424175c39b465
   repo: https://chromium.googlesource.com/external/github.com/pkg/errors.git
 - name: github.com/pkg/sftp
-  version: 4bca1e2f41ac0bcb01a53802b38b5e60b7fc70dd
+  version: c30c93e44eb28f829ef115fcdbfa4f23c9fc98a5
   repo: https://chromium.googlesource.com/external/github.com/pkg/sftp.git
 - name: github.com/pmezard/go-difflib
   version: 5d4384ee4fb2527b0a1256a821ebfc92f91efefc
@@ -424,15 +424,15 @@ imports:
   subpackages:
   - gold-client/cmd/goldctl
 - name: go.starlark.net
-  version: dff0ae5b48201537496c261571cf1f08725ec804
+  version: e292e66a28cd2a152317d4cb315ae6f6643d38b6
   repo: https://chromium.googlesource.com/external/github.com/google/starlark-go.git
 - name: golang.org/x/build
-  version: d72655cc593dc4b811316994879e9eb4542da2a1
+  version: 07fdb09614b7efbb9c1e733f5bf5e880cbac53d2
   repo: https://go.googlesource.com/build.git
   subpackages:
   - gerrit
 - name: golang.org/x/crypto
-  version: 9e8e0b390897c84cad53ebe9ed2d1d331a5394d9
+  version: c1f2f97bffc9c53fc40a1a28a5b460094c0050d9
   repo: https://go.googlesource.com/crypto.git
   subpackages:
   - ssh/terminal
@@ -451,7 +451,7 @@ imports:
   subpackages:
   - cmd/gomobile
 - name: golang.org/x/mod
-  version: ce943fd02449f621243c9ea6e64098e84752b92b
+  version: 3bfbaada29be620417d472f349d55056286b2119
   repo: https://go.googlesource.com/mod.git
 - name: golang.org/x/net
   version: 69a78807bb2bb6d1599c68698c6b009505012083
@@ -471,19 +471,19 @@ imports:
   subpackages:
   - errgroup
 - name: golang.org/x/sys
-  version: 215b40eba54ce306708a8f09b19779f5c69bb13f
+  version: ba5294a509c715d7fea0f9022a3d0ca21f64942a
   repo: https://go.googlesource.com/sys.git
   subpackages:
   - unix
   - windows
 - name: golang.org/x/text
-  version: 22f1617af38ed4cd65b3b96e02bab267e560155c
+  version: 4482a914f52311356f6f4b7a695d4075ca22c0c6
   repo: https://go.googlesource.com/text.git
 - name: golang.org/x/time
   version: 3af7569d3a1e776fc2a3c1cec133b43105ea9c2e
   repo: https://go.googlesource.com/time.git
 - name: golang.org/x/tools
-  version: 169ad6d6ecb228fea640e4aadaa45093069211af
+  version: 598b068a910218bc1de6b0ec0c61ff245d140a54
   repo: https://go.googlesource.com/tools.git
   subpackages:
   - cmd/callgraph
@@ -529,13 +529,13 @@ imports:
   - urlfetch
   - user
 - name: google.golang.org/genproto
-  version: 2640f1f9cdfb8e7a886fe761e88c011c5969a029
+  version: 62d171c70ae133bd47722027b62f8820407cf744
   repo: https://chromium.googlesource.com/external/github.com/googleapis/go-genproto.git
   subpackages:
   - googleapis/...
   - protobuf/...
 - name: google.golang.org/grpc
-  version: aeb04798c5560596fc5548e7b0641fe3f43535a0
+  version: c5cf5144d7ad7471a3fae6fb7b2c6d3ae9d3b42d
   repo: https://chromium.googlesource.com/external/github.com/grpc/grpc-go.git
   subpackages:
   - codes
@@ -562,7 +562,7 @@ imports:
   version: 27b9fabbdaf131d2169ec3ff7db8ffc4d839635e
   repo: https://chromium.googlesource.com/external/github.com/go-warnings/warnings.git
 - name: gopkg.in/yaml.v2
-  version: b893565b90ca5ebaabd27e535c0e56f97856e5ff
+  version: 7649d4548cb53a614db133b2a8ac1f31859dda8c
   repo: https://chromium.googlesource.com/external/github.com/go-yaml/yaml.git
 - name: howett.net/plist
   version: 2d98b15cd319e41e074d07e78b8f5d43d9e6e19f
