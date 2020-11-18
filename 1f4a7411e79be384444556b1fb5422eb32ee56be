@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7133681_4b2b6e38",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-11-18T17:50:26Z",
+      "side": 1,
+      "message": "Yes. Just want to avoid a long line.",
+      "parentUuid": "89f7b9f7_6045f442",
+      "revId": "1f4a7411e79be384444556b1fb5422eb32ee56be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "170bc3e0_dfa424f7",
@@ -195,6 +213,30 @@
       "writtenOn": "2020-11-18T17:39:18Z",
       "side": 1,
       "message": "\u003e Why?\n\nbecause it is less conditional, and thus less complex, and thus less likely to be buggy",
+      "parentUuid": "e1adbddb_6b92ed08",
+      "range": {
+        "startLine": 388,
+        "startChar": 2,
+        "endLine": 390,
+        "endChar": 46
+      },
+      "revId": "1f4a7411e79be384444556b1fb5422eb32ee56be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c265510_7947715a",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-11-18T17:50:26Z",
+      "side": 1,
+      "message": "Sorry did not catch Nodir\u0027s comment before I replied. Setting change twice is totally OK. I just had some performance concern. But trybots is not that sensitive to its running time, so I am +1 too.\nWill do.",
       "parentUuid": "e1adbddb_6b92ed08",
       "range": {
         "startLine": 388,
