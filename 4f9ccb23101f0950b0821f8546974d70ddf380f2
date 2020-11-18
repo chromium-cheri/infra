@@ -39,6 +39,30 @@
       },
       "revId": "4f9ccb23101f0950b0821f8546974d70ddf380f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc109c5_9d65a9f7",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/cmd/save.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-11-18T18:57:11Z",
+      "side": 1,
+      "message": "oh, forgot this is innerRun() and not Run(). Removed.",
+      "parentUuid": "59b5fedc_0d5e8003",
+      "range": {
+        "startLine": 89,
+        "startChar": 54,
+        "endLine": 89,
+        "endChar": 64
+      },
+      "revId": "4f9ccb23101f0950b0821f8546974d70ddf380f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
