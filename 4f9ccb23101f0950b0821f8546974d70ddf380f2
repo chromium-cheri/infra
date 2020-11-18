@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a98467_6059e998",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-11-18T18:49:10Z",
+      "side": 1,
+      "message": "% comment",
+      "revId": "4f9ccb23101f0950b0821f8546974d70ddf380f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b5fedc_0d5e8003",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/cmd/save.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-11-18T18:49:10Z",
+      "side": 1,
+      "message": "nit: do we need to pass it?",
+      "range": {
+        "startLine": 89,
+        "startChar": 54,
+        "endLine": 89,
+        "endChar": 64
+      },
+      "revId": "4f9ccb23101f0950b0821f8546974d70ddf380f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
