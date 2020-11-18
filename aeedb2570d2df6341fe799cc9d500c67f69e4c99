@@ -16,6 +16,23 @@
       "message": "After pinning x/crypto, some tests still failed. I will just roll remote-apis(-sdks) for crbug.com/1143567.",
       "revId": "aeedb2570d2df6341fe799cc9d500c67f69e4c99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a08bc0b_23e2fa4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-11-18T05:47:55Z",
+      "side": 1,
+      "message": "still lgtm",
+      "revId": "aeedb2570d2df6341fe799cc9d500c67f69e4c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
