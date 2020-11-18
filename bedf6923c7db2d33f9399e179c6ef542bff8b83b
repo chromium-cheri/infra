@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a3329e2_94418bac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-11-18T01:18:49Z",
+      "side": 1,
+      "message": "fixed linked bug",
+      "parentUuid": "61a31ffe_69776f29",
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f41ffd1e_f5b10e85",
@@ -31,6 +49,30 @@
       "writtenOn": "2020-11-17T19:46:03Z",
       "side": 1,
       "message": "Consider making the \u0027Assert\u0027 step into \u0027Prepare\u0027 step, which would include both asserting valid values and cleaning semi-valid values.\n\n- We don\u0027t need the extra special case for merged issues at this high level\n- Allows us to make UpdateDeltaMergedIssues method private\n- It makes the dependence of UpdateDeltaMergedIssues on AssertIssueChangesValid more easy to understand",
+      "range": {
+        "startLine": 1951,
+        "startChar": 3,
+        "endLine": 1953,
+        "endChar": 43
+      },
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3f7e30b_1cef333f",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1953,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-11-18T01:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f41ffd1e_f5b10e85",
       "range": {
         "startLine": 1951,
         "startChar": 3,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "455fb2f2_ffac01e9",
+        "filename": "appengine/monorail/tracker/test/tracker_helpers_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 2301,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-11-18T01:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cc3ca34_da7b9c02",
+      "range": {
+        "startLine": 2301,
+        "startChar": 0,
+        "endLine": 2301,
+        "endChar": 16
+      },
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7060ac7b_bb1c9a0a",
@@ -77,6 +143,30 @@
       "writtenOn": "2020-11-17T19:46:03Z",
       "side": 1,
       "message": "For these it might be worth noting in these two comments that there are no updates because the error is caught elsewhere",
+      "range": {
+        "startLine": 2331,
+        "startChar": 0,
+        "endLine": 2331,
+        "endChar": 16
+      },
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91bf757b_9c4b61ed",
+        "filename": "appengine/monorail/tracker/test/tracker_helpers_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 2331,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-11-18T01:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7060ac7b_bb1c9a0a",
       "range": {
         "startLine": 2331,
         "startChar": 0,
@@ -112,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d900d63a_f342b944",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-11-18T01:18:49Z",
+      "side": 1,
+      "message": "I think this would result in \nend_merged_into \u003d True \nfor `delta.merged_into \u003d 0` and `issue.merged_into \u003d 78901`\n\nwhich means if the user wants to \n1) remove the existing merged_into value by having delta.merged_into \u003d 0\n2) and set status from Duplicate -\u003e Available\n\nwe would be incorrectly raising the exception below because end_merged_into is truthy",
+      "parentUuid": "631f0104_1f0518f6",
+      "range": {
+        "startLine": 1508,
+        "startChar": 26,
+        "endLine": 1509,
+        "endChar": 75
+      },
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f932528_9dec0034",
         "filename": "appengine/monorail/tracker/tracker_helpers.py",
         "patchSetId": 6
@@ -123,6 +237,30 @@
       "writtenOn": "2020-11-17T19:46:03Z",
       "side": 1,
       "message": "maybe parens around this whole expression so we can get nicer wrapping?",
+      "range": {
+        "startLine": 1515,
+        "startChar": 11,
+        "endLine": 1516,
+        "endChar": 74
+      },
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "881c36cc_a8195cf6",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-11-18T01:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f932528_9dec0034",
       "range": {
         "startLine": 1515,
         "startChar": 11,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2622244_d199a8b4",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-11-18T01:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85dd09c2_f912cd23",
+      "range": {
+        "startLine": 1639,
+        "startChar": 3,
+        "endLine": 1639,
+        "endChar": 27
+      },
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ae238c5_aa414353",
@@ -179,6 +341,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c4ed74_c32b7abb",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-11-18T01:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ae238c5_aa414353",
+      "range": {
+        "startLine": 1641,
+        "startChar": 3,
+        "endLine": 1641,
+        "endChar": 9
+      },
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ea67458_d5dd9094",
@@ -192,6 +378,30 @@
       "writtenOn": "2020-11-17T19:26:06Z",
       "side": 1,
       "message": "Remove",
+      "range": {
+        "startLine": 1653,
+        "startChar": 6,
+        "endLine": 1653,
+        "endChar": 18
+      },
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ca061a4_7d725da7",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-11-18T01:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ea67458_d5dd9094",
       "range": {
         "startLine": 1653,
         "startChar": 6,
@@ -238,6 +448,54 @@
       "writtenOn": "2020-11-17T19:26:06Z",
       "side": 1,
       "message": "nit: In this case the precision here makes it harder to read. I\u0027d recommend just saying \u0027merged_into values\u0027 because the code makes it clear both are handled.",
+      "range": {
+        "startLine": 1655,
+        "startChar": 17,
+        "endLine": 1655,
+        "endChar": 28
+      },
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6c133ed_684b6588",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1655,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-11-18T01:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb6b4f8c_3ef033e5",
+      "range": {
+        "startLine": 1655,
+        "startChar": 51,
+        "endLine": 1655,
+        "endChar": 63
+      },
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afbf9730_f722b9ef",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1655,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-11-18T01:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "532309a0_4a2b4d86",
       "range": {
         "startLine": 1655,
         "startChar": 17,
