@@ -33,6 +33,24 @@
       "message": "I\u0027m not sure I follow why this also makes the package non-universal?\n",
       "revId": "22b490ccee5906c55845194a4da6c8da20e7041e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a80d27e5_5e885975",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-18T17:21:47Z",
+      "side": 1,
+      "message": "Now we have three different binaries for platforms. I am not sure how universal package was working if they have different binaries for linux/mac/windows.\n\nMay be it was used only with linux?",
+      "parentUuid": "2a65afd7_abee429d",
+      "revId": "22b490ccee5906c55845194a4da6c8da20e7041e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
