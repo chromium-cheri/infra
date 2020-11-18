@@ -16,6 +16,46 @@
       "message": "Please take a look.",
       "revId": "b99a943badd94235a4828945cc178fab60f1180f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d10e018_f305d637",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2020-11-18T21:12:31Z",
+      "side": 1,
+      "message": "Thanks, Weilun! Could you also add test coverage, e.g. that there is no crash and no findings reported for a \u003cvariants\u003e tag with exactly one owner?\n\nAlso, could you file a bug to remind us to add Tricium coverage for owners in \u003cvariants\u003e tags?",
+      "revId": "b99a943badd94235a4828945cc178fab60f1180f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "559c3055_acaf2e9b",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2020-11-18T21:12:31Z",
+      "side": 1,
+      "message": "nit: Should this say \"\u003chistograms\u003e\"?",
+      "range": {
+        "startLine": 203,
+        "startChar": 44,
+        "endLine": 203,
+        "endChar": 53
+      },
+      "revId": "b99a943badd94235a4828945cc178fab60f1180f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
