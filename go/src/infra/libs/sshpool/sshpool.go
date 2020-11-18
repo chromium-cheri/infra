@@ -6,6 +6,7 @@
 package sshpool
 
 import (
+	"log"
 	"sync"
 
 	"golang.org/x/crypto/ssh"
@@ -28,6 +29,7 @@ type Pool struct {
 	mu     sync.Mutex
 	pool   map[string][]*ssh.Client
 	config *ssh.ClientConfig
+	wg     sync.WaitGroup
 }
 
 // New returns a new Pool.
@@ -48,7 +50,7 @@ func (p *Pool) Get(host string) (*ssh.Client, error) {
 		s, err := c.NewSession()
 		if err != nil {
 			// This SSH client is probably bad, so close and stop using it.
-			go c.Close()
+			go p.closeClient(c)
 			continue
 		}
 		s.Close()
@@ -69,7 +71,7 @@ func (p *Pool) Put(host string, c *ssh.Client) {
 	s, err := c.NewSession()
 	if err != nil {
 		// This SSH client is probably bad, so close and don't put into the pool.
-		go c.Close()
+		go p.closeClient(c)
 		return
 	}
 	s.Close()
@@ -82,9 +84,18 @@ func (p *Pool) Close() error {
 	defer p.mu.Unlock()
 	for hostname, cs := range p.pool {
 		for _, c := range cs {
-			go c.Close()
+			go p.closeClient(c)
 		}
 		delete(p.pool, hostname)
 	}
+	p.wg.Wait()
 	return nil
+}
+
+func (p *Pool) closeClient(c *ssh.Client) {
+	p.wg.Add(1)
+	defer p.wg.Done()
+	if err := c.Close(); err != nil {
+		log.Printf("sshpool: Error occurred while closing ssh.Client: %s", err)
+	}
 }
