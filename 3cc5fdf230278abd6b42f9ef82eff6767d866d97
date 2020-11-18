@@ -166,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6cc6670_3389cd7a",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-11-18T04:59:08Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "fd8dd792_e8ff6067",
+      "range": {
+        "startLine": 322,
+        "startChar": 63,
+        "endLine": 326,
+        "endChar": 9
+      },
+      "revId": "3cc5fdf230278abd6b42f9ef82eff6767d866d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adfe5f90_c0d6bfee",
@@ -213,6 +237,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "170689cd_97839d1b",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-11-18T04:59:08Z",
+      "side": 1,
+      "message": "oh sure! Should we raise ValueError in the if block instead of return to make this behavior explicit?",
+      "parentUuid": "cb4677e9_5351b87a",
+      "range": {
+        "startLine": 386,
+        "startChar": 27,
+        "endLine": 386,
+        "endChar": 47
+      },
+      "revId": "3cc5fdf230278abd6b42f9ef82eff6767d866d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9475747_e9a4f66f",
@@ -244,6 +292,24 @@
       "side": 1,
       "message": "Nothing is calling this. I kept it with a todo to remove to make roll back easier if needed.",
       "parentUuid": "e9475747_e9a4f66f",
+      "revId": "3cc5fdf230278abd6b42f9ef82eff6767d866d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f69307c5_604234fe",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-11-18T04:59:08Z",
+      "side": 1,
+      "message": "If we need to roll back this change, it\u0027s simply done by clicking that revert button (which is basically `git revert` I believe). So it\u0027s the same amount of work for rolling back regardless of keeping or removing this function. Therefore, I would rather keep the code clean by removing this function.",
+      "parentUuid": "6e9bed3e_28188726",
       "revId": "3cc5fdf230278abd6b42f9ef82eff6767d866d97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
