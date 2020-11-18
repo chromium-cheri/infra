@@ -16,6 +16,24 @@
       "message": "Looks like you\u0027ll have to add golang.org/x/term as a new dependency, since golang.org/x/crypto now depends on it. Sorry 😞\n\nIf you prefer not to do it, pin golang.org/x/crypto at https://go.googlesource.com/crypto.git/+/0c6587e931a935f573efb6988c8470cd8c0a58de (just before the CL that adds dependency on x/term).\n\nThe diff also has some scary starlark.git and go-yaml.git changes. They may break tests in luci-go.",
       "revId": "0ae7a8d5ff306da06dcabf9471cc289c6a5f7368",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "556c0131_b520cdfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375000
+      },
+      "writtenOn": "2020-11-18T05:19:15Z",
+      "side": 1,
+      "message": "Ah yeah, thanks for pointing this out!",
+      "parentUuid": "4bc29d47_062b21f8",
+      "revId": "0ae7a8d5ff306da06dcabf9471cc289c6a5f7368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
