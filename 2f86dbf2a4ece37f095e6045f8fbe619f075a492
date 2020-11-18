@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e9551d_537d325b",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-11-18T20:10:05Z",
+      "side": 1,
+      "message": "I misunderstood, fixed now",
+      "parentUuid": "97b6d3de_79d0faaf",
+      "revId": "2f86dbf2a4ece37f095e6045f8fbe619f075a492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "032cd23b_2aebc763",
@@ -89,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca3a9bad_681b781b",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-11-18T20:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f0fd8d6_89e93591",
+      "revId": "2f86dbf2a4ece37f095e6045f8fbe619f075a492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52459596_8693cf24",
@@ -102,6 +138,30 @@
       "writtenOn": "2020-11-05T20:45:25Z",
       "side": 1,
       "message": "Use status.Errorf instead of fmt.Sprintf",
+      "range": {
+        "startLine": 177,
+        "startChar": 21,
+        "endLine": 177,
+        "endChar": 26
+      },
+      "revId": "2f86dbf2a4ece37f095e6045f8fbe619f075a492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30a2adc9_14075690",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-11-18T20:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52459596_8693cf24",
       "range": {
         "startLine": 177,
         "startChar": 21,
@@ -129,6 +189,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e0189a_2c26e3c0",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-11-18T20:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1a85a44_afdc5233",
+      "revId": "2f86dbf2a4ece37f095e6045f8fbe619f075a492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5243ace_9f21ca27",
@@ -142,6 +220,24 @@
       "writtenOn": "2020-11-05T20:45:25Z",
       "side": 1,
       "message": "extra unlock",
+      "revId": "2f86dbf2a4ece37f095e6045f8fbe619f075a492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79a84d64_13157ad5",
+        "filename": "go/src/infra/libs/lro/manager.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-11-18T20:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5243ace_9f21ca27",
       "revId": "2f86dbf2a4ece37f095e6045f8fbe619f075a492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
