@@ -93,6 +93,30 @@
       },
       "revId": "228c218c2f10304cc90584f3b781e768ca77aed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7566a410_980ce298",
+        "filename": "go/src/infra/cmd/shivas/utils/swarming.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-11-18T01:19:09Z",
+      "side": 1,
+      "message": "Not quite agree with that. We should centralize the swarming operations together, e.g. call creator.DeployDUT().\n\n1) user can definitely be sth that gets passed to DeployDUT().\n2) No need to maintain two separate copies of swarming task configs for shivas.\n3) Make it easier to be called by other potential callers, e.g. later some automation workflows.",
+      "parentUuid": "dae6d77e_438be953",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "228c218c2f10304cc90584f3b781e768ca77aed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
