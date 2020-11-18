@@ -261,6 +261,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c6b7ae_b08fe9c2",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-18T17:17:27Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "170689cd_97839d1b",
+      "range": {
+        "startLine": 386,
+        "startChar": 27,
+        "endLine": 386,
+        "endChar": 47
+      },
+      "revId": "3cc5fdf230278abd6b42f9ef82eff6767d866d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9475747_e9a4f66f",
@@ -310,6 +334,24 @@
       "side": 1,
       "message": "If we need to roll back this change, it\u0027s simply done by clicking that revert button (which is basically `git revert` I believe). So it\u0027s the same amount of work for rolling back regardless of keeping or removing this function. Therefore, I would rather keep the code clean by removing this function.",
       "parentUuid": "6e9bed3e_28188726",
+      "revId": "3cc5fdf230278abd6b42f9ef82eff6767d866d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f1e17b_5ac8494a",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-18T17:17:27Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "f69307c5_604234fe",
       "revId": "3cc5fdf230278abd6b42f9ef82eff6767d866d97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
