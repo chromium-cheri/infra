@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25044763_5cfe1097",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-11-18T01:26:28Z",
+      "side": 1,
+      "message": "is this used in this CL? I don\u0027t see any related unittest",
+      "range": {
+        "startLine": 1226,
+        "startChar": 0,
+        "endLine": 1226,
+        "endChar": 9
+      },
+      "revId": "7cc8729aca4b3c7c0ed03871c3fb9bf95160acb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85556bd_96556c2f",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-11-18T01:26:28Z",
+      "side": 1,
+      "message": "indent?",
+      "range": {
+        "startLine": 1226,
+        "startChar": 0,
+        "endLine": 1226,
+        "endChar": 4
+      },
+      "revId": "7cc8729aca4b3c7c0ed03871c3fb9bf95160acb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
