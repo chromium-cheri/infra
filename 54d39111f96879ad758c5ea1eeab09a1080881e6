@@ -45,6 +45,30 @@
       },
       "revId": "54d39111f96879ad758c5ea1eeab09a1080881e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b39d806_e5c9827d",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/rpm/update_rpm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-18T22:00:16Z",
+      "side": 1,
+      "message": "RPM has a mac address and will be supported. They can login into RPM and power cycle hardware.",
+      "parentUuid": "a808e048_4b8013dd",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 4
+      },
+      "revId": "54d39111f96879ad758c5ea1eeab09a1080881e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
