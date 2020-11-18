@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bddb9807_95a1d2dc",
+        "filename": "recipes/recipes/recipe_roll_tryjob.expected/crash_for_no_upstream_patchset.json",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-18T17:08:52Z",
+      "side": 1,
+      "message": "excellent!",
+      "revId": "1f4a7411e79be384444556b1fb5422eb32ee56be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64e611b3_adc3854b",
@@ -31,6 +48,52 @@
       "writtenOn": "2020-11-18T04:37:55Z",
       "side": 1,
       "message": "nit: why not inline it in the next line as it is not used anywhere else",
+      "revId": "1f4a7411e79be384444556b1fb5422eb32ee56be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170bc3e0_dfa424f7",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-18T17:08:52Z",
+      "side": 1,
+      "message": "Let\u0027s remove this entirely and always do api.tryserver.set_change(change).",
+      "range": {
+        "startLine": 388,
+        "startChar": 2,
+        "endLine": 390,
+        "endChar": 46
+      },
+      "revId": "1f4a7411e79be384444556b1fb5422eb32ee56be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed7c4773_5d52312f",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-18T17:08:52Z",
+      "side": 1,
+      "message": "this is fine, but better readability iff you name individual CLs above and then assemble them here:\n\nCL_TANGENTIAL \u003d ...chromium/src\nCL_CHANGE_ACTUAL \u003d ...recipes-py...\nCL_UNSUPPORTED \u003d ...\n\ndef test(...):\n  return test_with_changes(name, \u0027recipe_engine\u0027, \u0027depot_tools\u0027, [CL_TANGENTIAL, CL_CHANGE_ACTUAL])",
+      "range": {
+        "startLine": 513,
+        "startChar": 66,
+        "endLine": 513,
+        "endChar": 79
+      },
       "revId": "1f4a7411e79be384444556b1fb5422eb32ee56be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
