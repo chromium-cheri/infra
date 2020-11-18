@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9f7ff4b_5b0b0182",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-11-18T22:13:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f9b7945_14843e5f",
+      "revId": "1f4a7411e79be384444556b1fb5422eb32ee56be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64e611b3_adc3854b",
@@ -248,6 +266,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5adca53_cde0a005",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-11-18T22:13:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c265510_7947715a",
+      "range": {
+        "startLine": 388,
+        "startChar": 2,
+        "endLine": 390,
+        "endChar": 46
+      },
+      "revId": "1f4a7411e79be384444556b1fb5422eb32ee56be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed7c4773_5d52312f",
@@ -261,6 +303,30 @@
       "writtenOn": "2020-11-18T17:08:52Z",
       "side": 1,
       "message": "this is fine, but better readability iff you name individual CLs above and then assemble them here:\n\nCL_TANGENTIAL \u003d ...chromium/src\nCL_CHANGE_ACTUAL \u003d ...recipes-py...\nCL_UNSUPPORTED \u003d ...\n\ndef test(...):\n  return test_with_changes(name, \u0027recipe_engine\u0027, \u0027depot_tools\u0027, [CL_TANGENTIAL, CL_CHANGE_ACTUAL])",
+      "range": {
+        "startLine": 513,
+        "startChar": 66,
+        "endLine": 513,
+        "endChar": 79
+      },
+      "revId": "1f4a7411e79be384444556b1fb5422eb32ee56be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3495f978_c1f2114a",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-11-18T22:13:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed7c4773_5d52312f",
       "range": {
         "startLine": 513,
         "startChar": 66,
