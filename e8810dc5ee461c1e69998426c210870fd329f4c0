@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a55bb91_6ef5aa36",
+        "filename": "go/src/infra/appengine/drone-queen/internal/entities/entities.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-11-18T21:12:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1440f881_67a772ec",
+      "range": {
+        "startLine": 31,
+        "startChar": 43,
+        "endLine": 31,
+        "endChar": 90
+      },
+      "revId": "e8810dc5ee461c1e69998426c210870fd329f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e95eab22_3d24e96f",
@@ -89,6 +113,30 @@
       "writtenOn": "2020-11-17T23:46:36Z",
       "side": 1,
       "message": "Make this a string",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 19
+      },
+      "revId": "e8810dc5ee461c1e69998426c210870fd329f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c5aa99c_edbd9d7f",
+        "filename": "go/src/infra/appengine/drone-queen/internal/entities/entities.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-11-18T21:12:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e95eab22_3d24e96f",
       "range": {
         "startLine": 48,
         "startChar": 15,
@@ -122,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed19428d_b53f1a69",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/queries.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-11-18T21:12:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef1cc2d4_ad757450",
+      "range": {
+        "startLine": 29,
+        "startChar": 20,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "e8810dc5ee461c1e69998426c210870fd329f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fd7fd41_7047d581",
@@ -145,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6540c5cc_bd0ab666",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/queries.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-11-18T21:12:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fd7fd41_7047d581",
+      "range": {
+        "startLine": 99,
+        "startChar": 53,
+        "endLine": 99,
+        "endChar": 62
+      },
+      "revId": "e8810dc5ee461c1e69998426c210870fd329f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1444b2e7_6fe5927f",
@@ -158,6 +254,24 @@
       "writtenOn": "2020-11-18T19:59:38Z",
       "side": 1,
       "message": "Do we want to support multiple Satlab in this CL? According to the option 1 of your proposal, we should only assign DUTs \"satlab-MMMM-hostN\" to drone \"MMMM\", but I cannot find the logic in this CL.",
+      "revId": "e8810dc5ee461c1e69998426c210870fd329f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d0c2e9f_828d1315",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/queries.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-11-18T21:12:53Z",
+      "side": 1,
+      "message": "we are not supporting multiple satlab at this prototype stage. Right now, we just want to have DUT that are set for satlab testing to be assigned to satlab drone",
+      "parentUuid": "1444b2e7_6fe5927f",
       "revId": "e8810dc5ee461c1e69998426c210870fd329f4c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
