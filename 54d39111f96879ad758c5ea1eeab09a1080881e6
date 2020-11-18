@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19f3d073_9902c71b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-11-18T18:55:10Z",
+      "side": 1,
+      "message": "one line between TEST\u003d \u0026 Change-Id",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "54d39111f96879ad758c5ea1eeab09a1080881e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a808e048_4b8013dd",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/rpm/update_rpm.go",
         "patchSetId": 2
