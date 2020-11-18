@@ -370,6 +370,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc7ff14f_e35260d6",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-11-18T04:37:55Z",
+      "side": 1,
+      "message": "I don\u0027t believe there\u0027s a specific formatter for recipe. I think we can leave it. I\u0027ll just blame on auto-formatter :)",
+      "parentUuid": "8c0005b3_0416a589",
+      "range": {
+        "startLine": 454,
+        "startChar": 0,
+        "endLine": 477,
+        "endChar": 0
+      },
+      "revId": "8428754066fb3f4c1fdfa4a8978054ddc8fde9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58869fed_a9194dcf",

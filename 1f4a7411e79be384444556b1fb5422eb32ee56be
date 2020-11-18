@@ -16,6 +16,23 @@
       "message": "Ready to review.",
       "revId": "1f4a7411e79be384444556b1fb5422eb32ee56be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e611b3_adc3854b",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-11-18T04:37:55Z",
+      "side": 1,
+      "message": "nit: why not inline it in the next line as it is not used anywhere else",
+      "revId": "1f4a7411e79be384444556b1fb5422eb32ee56be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
