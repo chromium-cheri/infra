@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6863ba53_227f6ff4",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-18T00:08:37Z",
+      "side": 1,
+      "message": "Here too",
+      "revId": "9e905434f031e01a2d201b7fde4915f422a3ef05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5dce9f8_cc8a45ba",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-18T00:08:37Z",
+      "side": 1,
+      "message": "Should also add these to the waitgroup.  The put() doesn\u0027t need to wait for the wg, Close() can do it, since the client should always call close() at the end.",
+      "revId": "9e905434f031e01a2d201b7fde4915f422a3ef05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c605af_3e518646",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-18T00:08:37Z",
+      "side": 1,
+      "message": "Normal to use wg for WaitGroup variable name\n\nYou\u0027ll need to move the waitgroup to the Pool",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 14
+      },
+      "revId": "9e905434f031e01a2d201b7fde4915f422a3ef05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01de7abd_24068833",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-18T00:08:37Z",
+      "side": 1,
+      "message": "Best to log these errors\n\n if err :\u003d c.Close(); err !\u003d nil {\n  log.Printf(\"sshpool: %s\", err)\n }",
+      "revId": "9e905434f031e01a2d201b7fde4915f422a3ef05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
