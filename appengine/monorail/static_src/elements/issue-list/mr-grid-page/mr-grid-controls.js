@@ -97,10 +97,7 @@ export class MrGridControls extends connectStore(LitElement) {
           <div class="issue-count">
             ${this.issueCount}
             of
-            ${this.totalIssues}
-            ${this.totalIssues === 1 ? html`
-              issue `: html`
-              issues `} shown
+            ${this.totalIssuesDisplay}
           </div>
         `}
         <mr-mode-selector
@@ -165,6 +162,19 @@ export class MrGridControls extends connectStore(LitElement) {
     const options = [...availableFields].sort();
     options.unshift('None');
     return options;
+  }
+
+  /**
+   * @return {string} Display text of total issue number.
+   */
+  get totalIssuesDisplay() {
+    if (this.issueCount === 1) {
+      return `${this.issueCount} issue shown`;
+    } else if (this.issueCount === 100000) {
+      // Server has hard limit up to 100,000 list results
+      return `> 100,000 issues shown`;
+    }
+    return `${this.issueCount} issues shown`;
   }
 
   /**
