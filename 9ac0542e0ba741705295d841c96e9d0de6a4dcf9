@@ -419,6 +419,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe008a7_728dac6e",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-18T18:54:44Z",
+      "side": 1,
+      "message": "I see! okay, i\u0027ll fix in the next CL.",
+      "parentUuid": "22669ff7_36f04c39",
+      "revId": "9ac0542e0ba741705295d841c96e9d0de6a4dcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "918b427f_d458131a",
