@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47975371_4a999155",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375000
+      },
+      "writtenOn": "2020-11-18T05:46:21Z",
+      "side": 1,
+      "message": "After pinning x/crypto, some tests still failed. I will just roll remote-apis(-sdks) for crbug.com/1143567.",
+      "revId": "aeedb2570d2df6341fe799cc9d500c67f69e4c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
