@@ -45,6 +45,54 @@
       },
       "revId": "7cc8729aca4b3c7c0ed03871c3fb9bf95160acb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b044ed90_b95ce5cf",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-18T21:51:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c85556bd_96556c2f",
+      "range": {
+        "startLine": 1226,
+        "startChar": 0,
+        "endLine": 1226,
+        "endChar": 4
+      },
+      "revId": "7cc8729aca4b3c7c0ed03871c3fb9bf95160acb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d82f85f_688dd92e",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-18T21:51:24Z",
+      "side": 1,
+      "message": "Added unit tests",
+      "parentUuid": "25044763_5cfe1097",
+      "range": {
+        "startLine": 1226,
+        "startChar": 0,
+        "endLine": 1226,
+        "endChar": 9
+      },
+      "revId": "7cc8729aca4b3c7c0ed03871c3fb9bf95160acb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
