@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b2768f1_7f2dea41",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/cmd/save.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-11-18T19:07:38Z",
+      "side": 1,
+      "message": "nit: I find it easier to read if early returns are abnormal exits (e.g., error return or skip update) and the normal path is the one that does the real work.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 11
+      },
+      "revId": "accffa81f37069f9acb47834c687dfdff3acacfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
