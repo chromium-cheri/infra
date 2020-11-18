@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49dbe601_107e1f9a",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-18T22:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a6dd973_dc3a7392",
+      "revId": "ef6877cfe46afcefbf35ab4d89d96969f145793c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c680131b_765aebf5",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-11-18T21:57:29Z",
       "side": 1,
       "message": "missing period",
+      "range": {
+        "startLine": 43,
+        "startChar": 31,
+        "endLine": 43,
+        "endChar": 32
+      },
+      "revId": "ef6877cfe46afcefbf35ab4d89d96969f145793c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b5870a_eadf1e9b",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-18T22:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c680131b_765aebf5",
       "range": {
         "startLine": 43,
         "startChar": 31,
