@@ -184,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c82a3b3b_e1e26b9f",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-18T17:39:18Z",
+      "side": 1,
+      "message": "\u003e Why?\n\nbecause it is less conditional, and thus less complex, and thus less likely to be buggy",
+      "parentUuid": "e1adbddb_6b92ed08",
+      "range": {
+        "startLine": 388,
+        "startChar": 2,
+        "endLine": 390,
+        "endChar": 46
+      },
+      "revId": "1f4a7411e79be384444556b1fb5422eb32ee56be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed7c4773_5d52312f",
         "filename": "recipes/recipes/recipe_roll_tryjob.py",
         "patchSetId": 10
