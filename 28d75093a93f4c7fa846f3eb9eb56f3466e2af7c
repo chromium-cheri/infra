@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21977321_dfb42c4b",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-18T23:43:53Z",
+      "side": 1,
+      "message": "Ack. Adding more help text.",
+      "parentUuid": "7b197438_b4a11779",
+      "range": {
+        "startLine": 1107,
+        "startChar": 0,
+        "endLine": 1107,
+        "endChar": 32
+      },
+      "revId": "28d75093a93f4c7fa846f3eb9eb56f3466e2af7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc920f59_43975d2f",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "857a3424_0189bfb1",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/rpm/add_rpm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-18T23:43:53Z",
+      "side": 1,
+      "message": "We can depend on .csv file extension format. Ill add help text for -f option as .json or .csv",
+      "parentUuid": "cc920f59_43975d2f",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 36
+      },
+      "revId": "28d75093a93f4c7fa846f3eb9eb56f3466e2af7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9b59231_33802bc5",
         "filename": "go/src/infra/cmd/shivas/utils/csv_input.go",
         "patchSetId": 3
@@ -60,6 +108,30 @@
       "writtenOn": "2020-11-18T18:59:55Z",
       "side": 1,
       "message": "implies all following csv file header (not only for rpm) start with \"name\"?\n\nThought that we need to pass in a pre-defined header to check?",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 41
+      },
+      "revId": "28d75093a93f4c7fa846f3eb9eb56f3466e2af7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df3f18ff_c3defd1d",
+        "filename": "go/src/infra/cmd/shivas/utils/csv_input.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-18T23:43:53Z",
+      "side": 1,
+      "message": "All entities have the first field as Name in UFS datastore. So we can assume that the first parameter in header will be \"name\".\n\nValidateSameStringArray will validate predefined header.",
+      "parentUuid": "e9b59231_33802bc5",
       "range": {
         "startLine": 42,
         "startChar": 1,
