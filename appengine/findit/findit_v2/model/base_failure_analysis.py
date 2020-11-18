@@ -27,7 +27,7 @@ class BaseFailureAnalysis(ndb.Model):
   first_failed_commit = ndb.StructuredProperty(GitilesCommit, indexed=False)
 
   # Time when the analysis is created.
-  create_time = ndb.DateTimeProperty(indexed=False, auto_now_add=True)
+  create_time = ndb.DateTimeProperty(indexed=True, auto_now_add=True)
   # Time when the analysis starts to run.
   start_time = ndb.DateTimeProperty(indexed=False)
   # Time when the analysis runs to the end.
