@@ -224,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "898bd453_6102eb63",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-11-18T16:17:05Z",
+      "side": 1,
+      "message": "totally right, sorry about that 😊",
+      "parentUuid": "d900d63a_f342b944",
+      "range": {
+        "startLine": 1508,
+        "startChar": 26,
+        "endLine": 1509,
+        "endChar": 75
+      },
+      "revId": "bedf6923c7db2d33f9399e179c6ef542bff8b83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f932528_9dec0034",
