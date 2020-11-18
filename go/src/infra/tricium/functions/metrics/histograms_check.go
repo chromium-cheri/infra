@@ -199,40 +199,45 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 			currHistogram = newBytes
 			meta = newMetadata(lineNum)
 			histogramChanged = false
-		} else if strings.HasPrefix(line, histogramEndTag) {
-			// Analyze entire histogram after histogram end tag is encountered.
-			hist := bytesToHistogram(currHistogram, meta)
-			namespace := strings.SplitN(hist.Name, ".", 2)[0]
-			namespaces.Add(namespace)
-			allHistograms.Add(hist.Name)
-			if namespaceLineNums[namespace] == 0 {
-				namespaceLineNums[namespace] = histogramStart
+		}
+		// Only analyze lines if it's inside the <histogram> block. e.g. we don't need to
+		// check <variants> (for now), top level comments, etc.
+		if currHistogram != nil {
+			if strings.HasPrefix(line, histogramEndTag) {
+				// Analyze entire histogram after histogram end tag is encountered.
+				hist := bytesToHistogram(currHistogram, meta)
+				namespace := strings.SplitN(hist.Name, ".", 2)[0]
+				namespaces.Add(namespace)
+				allHistograms.Add(hist.Name)
+				if namespaceLineNums[namespace] == 0 {
+					namespaceLineNums[namespace] = histogramStart
+				}
+				if histogramChanged {
+					// Only check new (added) histograms are correct.
+					if mode == ADDED {
+						comments = append(comments, checkHistogram(path, hist, meta, singletonEnums)...)
+					}
+				}
+				currHistogram = nil
+			} else if strings.HasPrefix(line, ownerStartTag) && meta.OwnerStartLineNum == histogramStart {
+				meta.OwnerStartLineNum = lineNum
+			} else if neverExpiryCommentPattern.MatchString(line) {
+				meta.HasNeverExpiryComment = true
 			}
-			if histogramChanged {
-				// Only check new (added) histograms are correct.
-				if mode == ADDED {
-					comments = append(comments, checkHistogram(path, hist, meta, singletonEnums)...)
+			if changedIndex < len(linesChanged) && lineNum == linesChanged[changedIndex] {
+				histogramChanged = true
+				changedIndex++
+			}
+			for _, tag := range tags {
+				if strings.Contains(line, tag) {
+					meta.tagMap[tag] = lineNum
 				}
 			}
-			currHistogram = nil
-		} else if strings.HasPrefix(line, ownerStartTag) && meta.OwnerStartLineNum == histogramStart {
-			meta.OwnerStartLineNum = lineNum
-		} else if neverExpiryCommentPattern.MatchString(line) {
-			meta.HasNeverExpiryComment = true
-		}
-		if changedIndex < len(linesChanged) && lineNum == linesChanged[changedIndex] {
-			histogramChanged = true
-			changedIndex++
-		}
-		for _, tag := range tags {
-			if strings.Contains(line, tag) {
-				meta.tagMap[tag] = lineNum
-			}
-		}
-		for _, attribute := range attributes {
-			indices := attribute.FindIndex([]byte(scanner.Text()))
-			if indices != nil {
-				meta.attributeMap[attribute] = &lineColumnNum{lineNum, indices[0], indices[1]}
+			for _, attribute := range attributes {
+				indices := attribute.FindIndex([]byte(scanner.Text()))
+				if indices != nil {
+					meta.attributeMap[attribute] = &lineColumnNum{lineNum, indices[0], indices[1]}
+				}
 			}
 		}
 		lineNum++
