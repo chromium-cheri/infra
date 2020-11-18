@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f9b7945_14843e5f",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-18T17:28:31Z",
+      "side": 1,
+      "message": "might as well just pass False.\nthe effect would be the same, but code would be simpler / less conditional",
+      "revId": "1f4a7411e79be384444556b1fb5422eb32ee56be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64e611b3_adc3854b",
         "filename": "recipes/recipes/recipe_roll_tryjob.py",
         "patchSetId": 10
@@ -54,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89f7b9f7_6045f442",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-18T17:28:31Z",
+      "side": 1,
+      "message": "i think for readability. the next line would be pretty long and would have to be broken into multiple lines anyway",
+      "parentUuid": "64e611b3_adc3854b",
+      "revId": "1f4a7411e79be384444556b1fb5422eb32ee56be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "170bc3e0_dfa424f7",
         "filename": "recipes/recipes/recipe_roll_tryjob.py",
         "patchSetId": 10
@@ -65,6 +100,30 @@
       "writtenOn": "2020-11-18T17:08:52Z",
       "side": 1,
       "message": "Let\u0027s remove this entirely and always do api.tryserver.set_change(change).",
+      "range": {
+        "startLine": 388,
+        "startChar": 2,
+        "endLine": 390,
+        "endChar": 46
+      },
+      "revId": "1f4a7411e79be384444556b1fb5422eb32ee56be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e83b532_42591f92",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-18T17:28:31Z",
+      "side": 1,
+      "message": "+1\n\nless conditional code",
+      "parentUuid": "170bc3e0_dfa424f7",
       "range": {
         "startLine": 388,
         "startChar": 2,
