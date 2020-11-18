@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc543f68_1ca5a7bb",
+        "filename": "go/src/infra/tools/provenance/provenance_generator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-18T22:09:56Z",
+      "side": 1,
+      "message": "Nope, it\u0027s not.",
+      "parentUuid": "fbf62cf2_535a9ff5",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 12
+      },
+      "revId": "dd40d0270d96ed812e1075427b1ec3ac7ae531cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8de85426_abf0b04c",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e883189a_d031df78",
+        "filename": "go/src/infra/tools/provenance/provenance_generator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-18T22:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8de85426_abf0b04c",
+      "range": {
+        "startLine": 34,
+        "startChar": 48,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "dd40d0270d96ed812e1075427b1ec3ac7ae531cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79ebf140_f99372b1",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-11-18T20:59:56Z",
       "side": 1,
       "message": "This worries me; isn\u0027t the \u003d part of the base64 defintion?",
+      "range": {
+        "startLine": 78,
+        "startChar": 66,
+        "endLine": 78,
+        "endChar": 69
+      },
+      "revId": "dd40d0270d96ed812e1075427b1ec3ac7ae531cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55252fa2_fed4010c",
+        "filename": "go/src/infra/tools/provenance/provenance_generator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-18T22:09:56Z",
+      "side": 1,
+      "message": "It is, but jwt specs have them trimmed.\n\nwhen they decode, they have method to add padding.",
+      "parentUuid": "79ebf140_f99372b1",
       "range": {
         "startLine": 78,
         "startChar": 66,
