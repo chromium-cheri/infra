@@ -142,6 +142,30 @@
       },
       "revId": "53f4f1aa00b6636e873aa24dc711f0a1388dd22d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ea13159_f4072111",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-11-19T20:39:58Z",
+      "side": 1,
+      "message": "I think you answered it the first time 😊\n\nAlso why is p.wg.Add(1) inside p.closeClient()?\nShouldn\u0027t it have been outside of the goroutine, before calling p.closeClient?\n\nOtherwise, if all goroutines aren\u0027t started and the p.wg.Wait() line is hit first, it will continue before the goroutines have even started.\n\nIsn\u0027t the pattern:\n```\nwg.Add(1)\ngo worker(i, \u0026wg)\n```",
+      "parentUuid": "c335e595_fce8f46e",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 10
+      },
+      "revId": "53f4f1aa00b6636e873aa24dc711f0a1388dd22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
