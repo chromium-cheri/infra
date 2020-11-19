@@ -21,7 +21,7 @@
   {
     "cmd": [
       "echo",
-      "3pp/"
+      "3pp"
     ],
     "env": {
       "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1"
