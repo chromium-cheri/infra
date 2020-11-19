@@ -86,14 +86,29 @@ def update_task(datastore_client,
         datastore_client.put(task)
 
 
+class UpdateTaskAction:
+    def __init__(self, datastore_client, job, task_id, new_state=None,
+                 payload=None):
+        self._datastore_client = datastore_client
+        self._job = job
+        self._task_id = task_id
+        self._new_state = new_state
+        self._payload = payload
+
+    def __call__(self, context):
+        del context
+        update_task(self._datastore_client, self._job, self._task_id,
+                    new_state=self._new_state, payload=self._payload)
+
+
 def extend_task_graph(client, job, vertices, dependencies):
     """Add new vertices and dependency links to the graph.
 
-  Args:
-    job: a dashboard.pinpoint.model.job.Job instance.
-    vertices: an iterable of TaskVertex instances.
-    dependencies: an iterable of Dependency instances.
-  """
+    Args:
+      job: a dashboard.pinpoint.model.job.Job instance.
+      vertices: an iterable of TaskVertex instances.
+      dependencies: an iterable of Dependency instances.
+    """
     if job is None:
         raise ValueError('job must not be None.')
     if not vertices and not dependencies:
@@ -110,7 +125,8 @@ def extend_task_graph(client, job, vertices, dependencies):
 
     with client.transaction():
         # Ensure that the keys we're adding are not in the graph yet.
-        current_tasks = client.query(kind='Task', ancestor=job_key).fetch()
+        current_tasks = list(
+            client.query(kind='Task', ancestor=job_key).fetch())
         current_task_keys = set(t.key for t in current_tasks)
         new_task_keys = set(t.key for t in amendment_task_graph.values())
         overlap = new_task_keys & current_task_keys
@@ -119,7 +135,7 @@ def extend_task_graph(client, job, vertices, dependencies):
                                    (overlap, ))
 
         # Then we add the dependencies.
-        current_task_graph = {t.key.id(): t for t in current_tasks}
+        current_task_graph = {t.key.id_or_name: t for t in current_tasks}
         handled_dependencies = set()
         update_filter = set(amendment_task_graph)
         for dependency in dependencies:
@@ -132,7 +148,7 @@ def extend_task_graph(client, job, vertices, dependencies):
                         'dependency `from` (%s) not in amended graph.' %
                         (dependency.from_, ))
                 if current_task:
-                    current_task_graph[dependency.from_].dependencies.append(
+                    current_task_graph[dependency.from_]['dependencies'].append(
                         dependency_key)
                 if amendment_task:
                     amendment_task_graph[dependency.from_].dependencies.append(
@@ -140,10 +156,10 @@ def extend_task_graph(client, job, vertices, dependencies):
                 handled_dependencies.add(dependency)
                 update_filter.add(dependency.from_)
 
-        client.put_multi(itertools.chain(amendment_task_graph.values(), [
-            t for id_, t in current_task_graph.items() if id_ in update_filter
-        ]),
-                         use_cache=True)
+        client.put_multi(itertools.chain(
+            (t.ToEntity() for t in amendment_task_graph.values()),
+            (t for id_, t in current_task_graph.items()
+             if id_ in update_filter)))
 
 
 def log_transition_failures(wrapped_action):
