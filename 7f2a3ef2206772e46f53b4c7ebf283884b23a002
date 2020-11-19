@@ -105,6 +105,24 @@
       "parentUuid": "32862273_96dcefc1",
       "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b65e19b_e945fdad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-11-19T22:33:55Z",
+      "side": 1,
+      "message": "\u003e with caveat on 3 that we also compute hash of the support_3pp module, 3pp.py and dockerbuild dir, which I think is already there\nThis would stay the same, for sure.\n\nThe proposal 2 is to resolve this issue that with the proposal 1, the pkg_name will be \"3pp\" for all the packages. \nThe package name can still default to the dirname when \"pkg_name\" is unspecified.",
+      "parentUuid": "bba40741_b4f8f807",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
