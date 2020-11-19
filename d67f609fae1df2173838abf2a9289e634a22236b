@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62193452_cf104070",
+        "filename": "go/src/infra/libs/ssh/sshtunnel/sshtunnel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-19T02:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa0384ae_73991bab",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "d67f609fae1df2173838abf2a9289e634a22236b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d70b293_77b43cc3",
@@ -37,6 +61,24 @@
       "writtenOn": "2020-11-13T00:59:45Z",
       "side": 1,
       "message": "This is a constructor so it be a function not a method.",
+      "revId": "d67f609fae1df2173838abf2a9289e634a22236b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c6da0c_64705e28",
+        "filename": "go/src/infra/libs/ssh/sshtunnel/sshtunnel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-19T02:20:55Z",
+      "side": 1,
+      "message": "Created a dedicated constructor for better code organization.",
+      "parentUuid": "5d70b293_77b43cc3",
       "revId": "d67f609fae1df2173838abf2a9289e634a22236b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "abf3711a_338a2719",
+        "filename": "go/src/infra/libs/ssh/sshtunnel/sshtunnel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-19T02:20:55Z",
+      "side": 1,
+      "message": "I have removed the coupling wrt creating the SSH connections. But it\u0027s ok to use sshppol right? Or are you also recommending against using that library?",
+      "parentUuid": "591b7829_b0281a24",
+      "range": {
+        "startLine": 67,
+        "startChar": 28,
+        "endLine": 67,
+        "endChar": 41
+      },
+      "revId": "d67f609fae1df2173838abf2a9289e634a22236b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af7b3e91_796b9f31",
         "filename": "go/src/infra/libs/ssh/sshtunnel/sshtunnel.go",
         "patchSetId": 3
@@ -77,6 +143,30 @@
       "writtenOn": "2020-11-13T00:59:45Z",
       "side": 1,
       "message": "gRPC errors shouldn\u0027t be used here.",
+      "range": {
+        "startLine": 69,
+        "startChar": 23,
+        "endLine": 69,
+        "endChar": 29
+      },
+      "revId": "d67f609fae1df2173838abf2a9289e634a22236b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff19e2a0_e4f69829",
+        "filename": "go/src/infra/libs/ssh/sshtunnel/sshtunnel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-19T02:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af7b3e91_796b9f31",
       "range": {
         "startLine": 69,
         "startChar": 23,
@@ -112,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "055b0197_1d1e58b9",
+        "filename": "go/src/infra/libs/ssh/sshtunnel/sshtunnel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-19T02:20:55Z",
+      "side": 1,
+      "message": "I\u0027ll still need some way to manage the listener so that I can close it later. So should I just track the listener information (without a pool) and close it when needed?",
+      "parentUuid": "84494465_a685f4a9",
+      "range": {
+        "startLine": 73,
+        "startChar": 20,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "d67f609fae1df2173838abf2a9289e634a22236b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d0d4390_7afbd673",
         "filename": "go/src/infra/libs/ssh/sshtunnel/sshtunnel.go",
         "patchSetId": 3
@@ -123,6 +237,24 @@
       "writtenOn": "2020-11-13T00:59:45Z",
       "side": 1,
       "message": "There needs to be a way to wait for the goroutine to finish normally, as well as to interrupt it to close the tunnel.",
+      "revId": "d67f609fae1df2173838abf2a9289e634a22236b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c8f708_9b6007f9",
+        "filename": "go/src/infra/libs/ssh/sshtunnel/sshtunnel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-19T02:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d0d4390_7afbd673",
       "revId": "d67f609fae1df2173838abf2a9289e634a22236b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +272,24 @@
       "writtenOn": "2020-11-13T00:59:45Z",
       "side": 1,
       "message": "Accepting connections needs to be in a loop and the connections handled in a goroutine because there could be multiple connections on the tunnel.",
+      "revId": "d67f609fae1df2173838abf2a9289e634a22236b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a2837af_017a043e",
+        "filename": "go/src/infra/libs/ssh/sshtunnel/sshtunnel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-19T02:20:55Z",
+      "side": 1,
+      "message": "listener.Accept() is already inside a for block. Do we need yet another for loop inside? Also, the connection is being handled by a goroutine; albeit there are two of them.",
+      "parentUuid": "cb2cacdb_954c0da6",
       "revId": "d67f609fae1df2173838abf2a9289e634a22236b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
