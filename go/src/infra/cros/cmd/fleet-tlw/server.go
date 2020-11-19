@@ -6,21 +6,36 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"net"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
+	"golang.org/x/crypto/ssh"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/peer"
 	"google.golang.org/grpc/status"
+
+	"infra/libs/sshtunnel"
 )
 
 type server struct {
 	tls.UnimplementedWiringServer
+	tunnel    *sshtunnel.SSHTunnel
+	sshConfig *ssh.ClientConfig
+}
+
+func newServer(sshConfig *ssh.ClientConfig) server {
+	return server{
+		sshConfig: sshConfig,
+	}
 }
 
 func (s server) Serve(l net.Listener) error {
 	server := grpc.NewServer()
 	tls.RegisterWiringServer(server, &s)
+	s.tunnel = sshtunnel.NewSSHTunnel(s.sshConfig)
+	defer s.tunnel.Close()
 	return server.Serve(l)
 }
 
@@ -36,4 +51,45 @@ func (s server) OpenDutPort(ctx context.Context, req *tls.OpenDutPortRequest) (*
 		Address: addrs[0],
 		Port:    req.GetPort(),
 	}, nil
+}
+
+func (s server) ExposePortToDut(ctx context.Context, req *tls.ExposePortToDutRequest) (*tls.ExposePortToDutResponse, error) {
+	localServicePort := req.GetLocalPort()
+	dutName := req.GetDutName()
+	if dutName == "" {
+		return nil, status.Errorf(codes.InvalidArgument, "ExposePortToDut: unsupported DutName %s in request", dutName)
+	}
+
+	resp, err := s.OpenDutPort(ctx, &tls.OpenDutPortRequest{
+		Name: dutName,
+		Port: 22,
+	})
+	if err != nil {
+		return nil, status.Errorf(codes.FailedPrecondition, "ExposePortToDut: SSH address for DUT %s unattainable", dutName)
+	}
+
+	// Get the IP of the caller of this RPC.
+	p, ok := peer.FromContext(ctx)
+	if !ok {
+		return nil, status.Errorf(codes.Aborted, "ExposePortToDut: could not determine IP address of the local service")
+	}
+	callerAddr, _, err := net.SplitHostPort(p.Addr.String())
+	if err != nil {
+		return nil, status.Errorf(codes.Aborted, "ExposePortToDut: could not determine IP address of the local service: %s", err)
+	}
+
+	localService := fmt.Sprintf("%s:%d", callerAddr, localServicePort)
+	remoteDevice := fmt.Sprintf("%s:%d", resp.GetAddress(), resp.GetPort())
+	remoteService := fmt.Sprintf("%s:%d", "127.0.0.1", 0)
+
+	listenAddress, listenPort, err := s.tunnel.CreateReverseTunnel(localService, remoteService, remoteDevice)
+	if err != nil {
+		return nil, status.Errorf(codes.Aborted, "ExposePortToDut: Could not set up SSH tunnel due to '%s'", err)
+	}
+
+	response := &tls.ExposePortToDutResponse{
+		ExposedAddress: listenAddress,
+		ExposedPort:    listenPort,
+	}
+	return response, status.Error(codes.OK, "ExposePortToDut Operation Complete.")
 }
