@@ -50,6 +50,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1334e37_f60980f6",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-19T03:48:24Z",
+      "side": 1,
+      "message": "One example to include text with comma. For example valid description field (desc) can contain a comma and it should not be read as a separator. I think the `encoding/csv` package handles this when you enclose the field in double quotes (\").",
+      "range": {
+        "startLine": 1108,
+        "startChar": 0,
+        "endLine": 1108,
+        "endChar": 55
+      },
+      "revId": "28d75093a93f4c7fa846f3eb9eb56f3466e2af7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc920f59_43975d2f",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/rpm/add_rpm.go",
         "patchSetId": 3
