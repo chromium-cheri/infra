@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1701b555_f7e4fb70",
+        "filename": "go/src/infra/appengine/chromefleetanalytics/cmd/eventdumper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-11-19T22:23:44Z",
+      "side": 1,
+      "message": "The status.log file is an odd type of TSV, I use a regexp in the `extractTimestamp` function.\n\nThe main reason I am splitting the line here is to determine the indentation level.",
+      "parentUuid": "33ecf91e_629acf74",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 39
+      },
+      "revId": "5bf13e469687dcb4140c540d4d27b5bd6610a787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "374de1b8_d19fdc86",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a15412_0595274c",
+        "filename": "go/src/infra/appengine/chromefleetanalytics/cmd/eventdumper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-11-19T22:23:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "374de1b8_d19fdc86",
+      "range": {
+        "startLine": 99,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 18
+      },
+      "revId": "5bf13e469687dcb4140c540d4d27b5bd6610a787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0292d8ce_93647ec0",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-11-19T00:21:39Z",
       "side": 1,
       "message": "I think we need more example how we print in other cases and what we expect as result",
+      "range": {
+        "startLine": 127,
+        "startChar": 5,
+        "endLine": 127,
+        "endChar": 19
+      },
+      "revId": "5bf13e469687dcb4140c540d4d27b5bd6610a787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d921c97_82f5de43",
+        "filename": "go/src/infra/appengine/chromefleetanalytics/cmd/eventdumper_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-11-19T22:23:44Z",
+      "side": 1,
+      "message": "Done. Nice catch, this caught an error.",
+      "parentUuid": "0292d8ce_93647ec0",
       "range": {
         "startLine": 127,
         "startChar": 5,
