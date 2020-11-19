@@ -45,6 +45,29 @@
       },
       "revId": "5bf13e469687dcb4140c540d4d27b5bd6610a787",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0292d8ce_93647ec0",
+        "filename": "go/src/infra/appengine/chromefleetanalytics/cmd/eventdumper_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-11-19T00:21:39Z",
+      "side": 1,
+      "message": "I think we need more example how we print in other cases and what we expect as result",
+      "range": {
+        "startLine": 127,
+        "startChar": 5,
+        "endLine": 127,
+        "endChar": 19
+      },
+      "revId": "5bf13e469687dcb4140c540d4d27b5bd6610a787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
