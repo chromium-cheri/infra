@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecca919f_b105ff06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-19T19:42:54Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "9071ba04dba2b46fbae8100617146a1c4de0705f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2150670a_d5655e4e",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 1946,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-19T19:42:54Z",
+      "side": 1,
+      "message": "-\u003e is usually a description of a function map. Listing them in a comma separated sequence would be better IMO",
+      "range": {
+        "startLine": 1946,
+        "startChar": 3,
+        "endLine": 1946,
+        "endChar": 80
+      },
+      "revId": "9071ba04dba2b46fbae8100617146a1c4de0705f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
