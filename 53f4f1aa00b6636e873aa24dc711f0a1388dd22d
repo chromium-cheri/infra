@@ -22,6 +22,30 @@
       },
       "revId": "53f4f1aa00b6636e873aa24dc711f0a1388dd22d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93443096_debd19e3",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-11-19T18:26:57Z",
+      "side": 1,
+      "message": "Oh nvm, it\u0027s on |s| not |p|, my mistake\n\nDo you need to |p.wg.Wait()| here as well?",
+      "parentUuid": "46caa2ad_f78d1c2c",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 10
+      },
+      "revId": "53f4f1aa00b6636e873aa24dc711f0a1388dd22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
