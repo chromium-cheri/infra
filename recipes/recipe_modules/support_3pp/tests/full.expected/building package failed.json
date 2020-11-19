@@ -21,7 +21,7 @@
   {
     "cmd": [
       "echo",
-      "3pp/"
+      "3pp"
     ],
     "env": {
       "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1"
@@ -680,7 +680,7 @@
       "--json-output",
       "/path/to/tmp/json",
       "copytree",
-      "[CACHE]/builder/package_repo",
+      "[CACHE]/builder/package_repo/[CACHE]/builder/package_repo",
       "[START_DIR]/3pp/wd/dep/linux-amd64/1.5.0-rc1/checkout/.3pp"
     ],
     "env": {
@@ -1459,7 +1459,7 @@
       "--json-output",
       "/path/to/tmp/json",
       "copytree",
-      "[CACHE]/builder/package_repo",
+      "[CACHE]/builder/package_repo/[CACHE]/builder/package_repo",
       "[START_DIR]/3pp/wd/tool/linux-amd64/1.5.0-rc1/checkout/.3pp"
     ],
     "env": {
@@ -1668,7 +1668,8 @@
     "cmd": [],
     "name": "building tool.do upload",
     "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@"
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LINK@40-chars-fake-of-the-package-instance_id@https://chrome-infra-packages.appspot.com/p/3pp/pkg/tool/linux-amd64/+/40-chars-fake-of-the-package-instance_id@@@"
     ]
   },
   {
@@ -2278,7 +2279,7 @@
       "--json-output",
       "/path/to/tmp/json",
       "copytree",
-      "[CACHE]/builder/package_repo",
+      "[CACHE]/builder/package_repo/[CACHE]/builder/package_repo",
       "[START_DIR]/3pp/wd/tool/linux-amd64/v1.4.1/checkout/.3pp"
     ],
     "env": {
@@ -2487,7 +2488,8 @@
     "cmd": [],
     "name": "building tool (2).do upload",
     "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@"
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LINK@40-chars-fake-of-the-package-instance_id@https://chrome-infra-packages.appspot.com/p/3pp/pkg/tool/linux-amd64/+/40-chars-fake-of-the-package-instance_id@@@"
     ]
   },
   {
