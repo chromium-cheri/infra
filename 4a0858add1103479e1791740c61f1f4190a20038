@@ -16,6 +16,24 @@
       "message": "would directory mean everything directly in it, or would it be expanded recursively?",
       "revId": "4a0858add1103479e1791740c61f1f4190a20038",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cfd8acc_994afff0",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-19T21:00:56Z",
+      "side": 1,
+      "message": "I think it should be expanded recursively. I altered the description a bit. does it make sense now?",
+      "parentUuid": "243b49dd_6a53bd5a",
+      "revId": "4a0858add1103479e1791740c61f1f4190a20038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
