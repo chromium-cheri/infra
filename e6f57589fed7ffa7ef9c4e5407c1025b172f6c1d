@@ -16,6 +16,24 @@
       "message": "Nice find!\n\nSearching around a bit ( https://source.chromium.org/search?q\u003dfile:py$%20execv ) seems to suggest this is something we\u0027re working around in a few places. It would be awesome if there was a common helper for it -- I won\u0027t hold you up insisting on that, but I do wonder if this should do some of the signal-forwarding you see at some of the other call sites.\n",
       "revId": "e6f57589fed7ffa7ef9c4e5407c1025b172f6c1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f38d87c7_f63eb5e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-11-19T01:53:03Z",
+      "side": 1,
+      "message": "I think we want to keep run_helper.py as standalone as we can. But I\u0027ve added the signal stuff.",
+      "parentUuid": "b010c952_8136eb1f",
+      "revId": "e6f57589fed7ffa7ef9c4e5407c1025b172f6c1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
