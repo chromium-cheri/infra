@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c23838_a3f65d11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2020-11-19T19:27:24Z",
+      "side": 1,
+      "message": "Done\n\nFiled crbug/1150981",
+      "parentUuid": "8d10e018_f305d637",
+      "revId": "b99a943badd94235a4828945cc178fab60f1180f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "559c3055_acaf2e9b",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-11-18T21:12:31Z",
       "side": 1,
       "message": "nit: Should this say \"\u003chistograms\u003e\"?",
+      "range": {
+        "startLine": 203,
+        "startChar": 44,
+        "endLine": 203,
+        "endChar": 53
+      },
+      "revId": "b99a943badd94235a4828945cc178fab60f1180f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9eff1c5_919a0219",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2020-11-19T19:27:24Z",
+      "side": 1,
+      "message": "No, this should be \u003chistogram\u003e. \u003cvariants\u003es are also inside \u003chistograms\u003e but they should be skipped. This function is currently only tuned for checking \u003chistogram\u003e tag.",
+      "parentUuid": "559c3055_acaf2e9b",
       "range": {
         "startLine": 203,
         "startChar": 44,
