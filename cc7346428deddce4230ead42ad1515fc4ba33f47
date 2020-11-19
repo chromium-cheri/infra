@@ -16,6 +16,24 @@
       "message": "Don\u0027t you need to initialize ext to None at the start of the function? Otherwise it would be undefined on mac/linux?",
       "revId": "cc7346428deddce4230ead42ad1515fc4ba33f47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c62c968_6d7bdd03",
+        "filename": "3pp/firebase-tools/fetch.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-19T16:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49be0461_e7566a2b",
+      "revId": "cc7346428deddce4230ead42ad1515fc4ba33f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
