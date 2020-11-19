@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ece0851_d326d73c",
+        "filename": "go/src/infra/appengine/chromefleetanalytics/cmd/eventdumper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-11-19T23:33:45Z",
+      "side": 1,
+      "message": "you still can use intent to count how many tabs you have but use regex for other parts.",
+      "parentUuid": "1701b555_f7e4fb70",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 39
+      },
+      "revId": "5bf13e469687dcb4140c540d4d27b5bd6610a787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "374de1b8_d19fdc86",
