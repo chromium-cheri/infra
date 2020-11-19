@@ -16,6 +16,24 @@
       "message": "Xinan, the expectation changes here look bad to me -- it\u0027s as if tryjobs for infra/infra will no longer apply CLs 😞",
       "revId": "76cfdeeb4d0e7a20e36e76186d57bce922d641f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce3468b1_04856743",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-11-19T01:19:47Z",
+      "side": 1,
+      "message": "Ack. Firstly, revert go/crrv/c/2544000.",
+      "parentUuid": "f2663804_3657c797",
+      "revId": "76cfdeeb4d0e7a20e36e76186d57bce922d641f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
