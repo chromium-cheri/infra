@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33ecf91e_629acf74",
+        "filename": "go/src/infra/appengine/chromefleetanalytics/cmd/eventdumper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-11-19T00:19:34Z",
+      "side": 1,
+      "message": "i think you can make regex? for example \n\n[\\s]{0,}(START|GOOD|END GOOD|END|FAIL)[\\s](----)[\\s]([a-zA-Z.]+)([\\s\\w\\W]{0,})(timestamp\u003d)([0-9]+)\n\nThis will give you group data you need.",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 39
+      },
+      "revId": "5bf13e469687dcb4140c540d4d27b5bd6610a787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "374de1b8_d19fdc86",
+        "filename": "go/src/infra/appengine/chromefleetanalytics/cmd/eventdumper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-11-19T00:19:34Z",
+      "side": 1,
+      "message": "add check that name is present, not empty?",
+      "range": {
+        "startLine": 99,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 18
+      },
+      "revId": "5bf13e469687dcb4140c540d4d27b5bd6610a787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
