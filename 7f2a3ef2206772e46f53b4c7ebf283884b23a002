@@ -87,6 +87,24 @@
       "parentUuid": "91c78f89_977d110f",
       "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bba40741_b4f8f807",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-19T22:18:43Z",
+      "side": 1,
+      "message": "Proposal 1, 3 sounds good to me (with caveat on 3 that we also compute hash of the support_3pp module, 3pp.py and dockerbuild dir, which I think is already there).\n\nFor the spec change, I will hand it off to Brian, IMO this pkg_name determined from the path is getting used in a lot of places before we get to upload.",
+      "parentUuid": "32862273_96dcefc1",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
