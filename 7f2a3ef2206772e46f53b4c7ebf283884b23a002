@@ -51,6 +51,24 @@
       "parentUuid": "473c7ae2_d5ce5b88",
       "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91c78f89_977d110f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-19T21:49:55Z",
+      "side": 1,
+      "message": "Currently we are storing:\n      * The hash of this file (3pp.py)\n      * The hash of the support_3pp recipe module\n      * The hash of the dockerbuild script directory\nand updating the hash with hash of each package path. I am not sure for chromium/src how large is the the 3pp directory.\n\nEssentially we are doing what you mentioned, hash related files to capture state of the ecosystem.\n\nWhat do you have in mind?",
+      "parentUuid": "1f2194b5_e97ea254",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
