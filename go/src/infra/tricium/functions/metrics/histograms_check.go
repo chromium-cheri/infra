@@ -199,7 +199,14 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 			currHistogram = newBytes
 			meta = newMetadata(lineNum)
 			histogramChanged = false
-		} else if strings.HasPrefix(line, histogramEndTag) {
+		}
+		// Only analyze lines if it's inside the <histogram> block. e.g. we don't need to
+		// check <variants> (for now), top level comments, etc.
+		if currHistogram == nil {
+			lineNum++
+			continue
+		}
+		if strings.HasPrefix(line, histogramEndTag) {
 			// Analyze entire histogram after histogram end tag is encountered.
 			hist := bytesToHistogram(currHistogram, meta)
 			namespace := strings.SplitN(hist.Name, ".", 2)[0]
