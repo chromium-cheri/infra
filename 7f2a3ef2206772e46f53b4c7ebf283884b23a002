@@ -69,6 +69,24 @@
       "parentUuid": "1f2194b5_e97ea254",
       "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32862273_96dcefc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-11-19T22:12:33Z",
+      "side": 1,
+      "message": "For chromium/src, 3pp.pb can spread in different directories, and due to the limitation that support_3pp use the dirname as the package name, currently the 3pp related files have to sit with other unrelated files, like README or binaries files.\n\nI think a clean solution could be:\n* In chromium/src, 3pp.pb related files will be in a separate dir. For example \"third_party/guara/3pp/{3pp.pb, install.sh}\". This will make the structure cleaner and easier to maintain.\n* Add a new property \"pkg_name\" in spec.proto, under message \"Update\". So that we can explicitly set the package names.\n* Change the hash update for package so that it is based on all the files in the dir where 3pp.pb stays.\n\nWDYT?",
+      "parentUuid": "91c78f89_977d110f",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
