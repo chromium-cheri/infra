@@ -640,6 +640,9 @@ If the recipe is run with `force_build` it will always build all packages
 indicated (and their dependencies), and will not upload any of them to the
 central server.
 
+When it is run with `force_upload`, it will do what `force_build` does, plus
+uploading the packages to the central server, regardless of their existance.
+
 The recipe must always be run with a package_prefix (by assigning to the
 .package_prefix property on the Support3ppApi). If the recipe is run in
 experimental mode, 'experimental/' will be prepended to this. Additionally, you
@@ -661,9 +664,9 @@ This module uses the following named caches:
   * `osx_sdk` - Cache for `depot_tools/osx_sdk`. Only on Mac.
   * `windows_sdk` - Cache for `depot_tools/windows_sdk`. Only on Windows.
 
-#### **class [Support3ppApi](/recipes/recipe_modules/support_3pp/api.py#383)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
+#### **class [Support3ppApi](/recipes/recipe_modules/support_3pp/api.py#387)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
 
-&mdash; **def [ensure\_uploaded](/recipes/recipe_modules/support_3pp/api.py#623)(self, packages=(), platform='', force_build=False):**
+&mdash; **def [ensure\_uploaded](/recipes/recipe_modules/support_3pp/api.py#647)(self, packages=(), platform='', force_build=False, force_upload=False):**
 
 Executes entire {fetch,build,package,verify,upload} pipeline for all the
 packages listed, targeting the given platform.
@@ -679,9 +682,9 @@ Args:
 Returns (list[(cipd_pkg, cipd_version)], set[str]) of built CIPD packages
 and their tagged versions, as well as a list of unsupported packages.
 
-&mdash; **def [initialize](/recipes/recipe_modules/support_3pp/api.py#408)(self):**
+&mdash; **def [initialize](/recipes/recipe_modules/support_3pp/api.py#415)(self):**
 
-&mdash; **def [load\_packages\_from\_path](/recipes/recipe_modules/support_3pp/api.py#534)(self, path):**
+&mdash; **def [load\_packages\_from\_path](/recipes/recipe_modules/support_3pp/api.py#546)(self, base_path, glob_path=None, skip_hash=False, skip_load=False):**
 
 Loads all package definitions from the given path.
 
@@ -707,7 +710,7 @@ whose name is already registered. This could occur if you call
 load_packages_from_path multiple times, and one of the later calls tries to
 load a package which was registered under one of the earlier calls.
 
-&mdash; **def [package\_prefix](/recipes/recipe_modules/support_3pp/api.py#412)(self, experimental=False):**
+&mdash; **def [package\_prefix](/recipes/recipe_modules/support_3pp/api.py#420)(self, experimental=False):**
 
 Returns the CIPD package name prefix (str), if any is set.
 
@@ -715,7 +718,9 @@ This will prepend 'experimental/' to the currently set prefix if:
   * The recipe is running in experimental mode; OR
   * You pass experimental=True
 
-&mdash; **def [set\_package\_prefix](/recipes/recipe_modules/support_3pp/api.py#426)(self, prefix):**
+&mdash; **def [set\_experimental](/recipes/recipe_modules/support_3pp/api.py#443)(self, experimental):**
+
+&mdash; **def [set\_package\_prefix](/recipes/recipe_modules/support_3pp/api.py#434)(self, prefix):**
 
 Set the CIPD package name prefix (str).
 

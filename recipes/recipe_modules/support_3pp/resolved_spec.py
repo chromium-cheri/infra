@@ -61,7 +61,7 @@ class ResolvedSpec(object):
   def __init__(self, api, cipd_spec_pool, package_prefix, name, platform,
                base_path, spec, deps, unpinned_tools):
     self._api = api
-    self._package_prefix = package_prefix
+    self._package_prefix = package_prefix.strip('/')
     self._cipd_spec_pool = cipd_spec_pool
 
     self._name = name                     # Name of the package
@@ -94,7 +94,6 @@ class ResolvedSpec(object):
     dependent. e.g. infra/3pp/sources/git/repo_url or
     infra/3pp/sources/script/pkg/platform.
     """
-    pkg_prefix = self._package_prefix.strip('/')
     method, source_method_pb = self.source_method
     if method == 'git':
       repo_url = source_method_pb.repo
@@ -104,11 +103,11 @@ class ResolvedSpec(object):
         repo_url = repo_url[len('https://'):]
       elif repo_url.startswith('http://'):  # pragma: no cover
         repo_url = repo_url[len('http://'):]
-      _source_cache = '%s/sources/%s/%s' % (pkg_prefix, method,
+      _source_cache = '%s/sources/%s/%s' % (self._package_prefix, method,
                                             repo_url.lower())
     elif method == 'script' or method == 'url':
-      _source_cache = '%s/sources/%s/%s/%s' % (pkg_prefix, method, self._name,
-                                               self._platform)
+      _source_cache = '%s/sources/%s/%s/%s' % (self._package_prefix, method,
+                                               self._name, self._platform)
     else:
       _source_cache = None
     return _source_cache
@@ -224,8 +223,8 @@ class ResolvedSpec(object):
     Args:
       * version (str) - The symver of this package to get the CIPDSpec for.
     """
-    pkg_name = '%s%s/%s' % (self._package_prefix, self.upload_pb.pkg_prefix,
-                            self.name)
+    pkg_name = '%s/%s/%s' % (self._package_prefix, self.upload_pb.pkg_prefix,
+                             self.name)
     if not self._spec_pb.upload.universal:
       pkg_name = '/'.join([pkg_name, self.platform])
     patch_ver = self.create_pb.source.patch_version
