@@ -118,6 +118,30 @@
       },
       "revId": "53f4f1aa00b6636e873aa24dc711f0a1388dd22d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c335e595_fce8f46e",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-19T20:31:20Z",
+      "side": 1,
+      "message": "Oh I see. Did you mean that I should call closeClient() \"normally\" but call the c.Close() inside closeClient() as a goroutine?",
+      "parentUuid": "ee03c388_981aacdf",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 10
+      },
+      "revId": "53f4f1aa00b6636e873aa24dc711f0a1388dd22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
