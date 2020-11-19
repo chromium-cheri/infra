@@ -50,6 +50,24 @@
       "message": "Nit: you could do a continue here to avoid more nesting, WDYT?\n\n  if currHistogram \u003d\u003d nil {\n    continue\n  }",
       "revId": "4f6d5ecb57bf286c787070d2bf87b659048195e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83674d85_a23f9e9b",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2020-11-19T22:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cbf550d_2fa18f10",
+      "revId": "4f6d5ecb57bf286c787070d2bf87b659048195e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
