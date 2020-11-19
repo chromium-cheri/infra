@@ -33,6 +33,24 @@
       "message": "\u003e Make hash updating optional since updating hash from large repos\n     like chromium/src is slow and errors out often.\nLet\u0027s discuss this one as this has downstream impact. Making this optional subverts the idea of making builds for 3pp that goes into Chrome Browser reproducible. We intend to tag each produced 3pp with a hash that represents the state of 3pp ecosystem when the package was built.\n\nSince repos like chromium/src is large that is causing an issue to compute hash, we have to come up with an alternative w/o bypassing the security measure in place.",
       "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f2194b5_e97ea254",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-11-19T21:40:29Z",
+      "side": 1,
+      "message": "Is it OK to generate the hash from 3pp related files only, like 3pp.pb, install.sh, etc. ?\nIf so, how about adding a new method which lists all the related files for a 3pp package and then compute their hash and update the infra_3pp_hash?",
+      "parentUuid": "473c7ae2_d5ce5b88",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
