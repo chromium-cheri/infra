@@ -16,6 +16,40 @@
       "message": "Thanks for the review.",
       "revId": "4f6d5ecb57bf286c787070d2bf87b659048195e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6934e4a7_21960d02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-11-19T21:39:15Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "4f6d5ecb57bf286c787070d2bf87b659048195e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cbf550d_2fa18f10",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-11-19T21:39:15Z",
+      "side": 1,
+      "message": "Nit: you could do a continue here to avoid more nesting, WDYT?\n\n  if currHistogram \u003d\u003d nil {\n    continue\n  }",
+      "revId": "4f6d5ecb57bf286c787070d2bf87b659048195e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
