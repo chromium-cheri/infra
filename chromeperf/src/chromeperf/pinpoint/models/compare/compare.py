@@ -12,10 +12,10 @@ from chromeperf.pinpoint.models.compare import kolmogorov_smirnov
 from chromeperf.pinpoint.models.compare import mann_whitney_u
 from chromeperf.pinpoint.models.compare import thresholds
 
-DIFFERENT = 'different'
-PENDING = 'pending'
-SAME = 'same'
-UNKNOWN = 'unknown'
+DIFFERENT = 'DIFFERENT'
+SAME = 'SAME'
+UNKNOWN = 'UNKNOWN'
+PENDING = 'PENDING'
 
 
 @dataclasses.dataclass
