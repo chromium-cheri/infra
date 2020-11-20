@@ -123,6 +123,24 @@
       "parentUuid": "bba40741_b4f8f807",
       "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5250afd_ba50a503",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-11-20T17:23:58Z",
+      "side": 1,
+      "message": "Another approach in my mind is to add a function in support_3pp to analyze a 3pp.pb and return a list of the related files.\nThen based on that, update the infra_3pp_hash.\n\nThis will achieve similar goal with the previous proposal, but with less change. WDYT?",
+      "parentUuid": "7b65e19b_e945fdad",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
