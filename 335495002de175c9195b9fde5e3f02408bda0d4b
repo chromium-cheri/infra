@@ -16,6 +16,46 @@
       "message": "Quinten, PTAL",
       "revId": "335495002de175c9195b9fde5e3f02408bda0d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "919631a1_708b1ad0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-11-20T17:43:30Z",
+      "side": 1,
+      "message": "LGTM\n\n(Note, the reason why Tricium comment lines are one-based is because that\u0027s how it is in the Gerrit API, where line 0 represents a file-level comment, and line numbers starting with 1 are displayed next to actual lines.)\n\nAfter submitting this, could you try deploying (with ./update.sh objective-c-style)?",
+      "revId": "335495002de175c9195b9fde5e3f02408bda0d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60750303_0b7f97b3",
+        "filename": "go/src/infra/tricium/functions/objective-c-style/objective_c_style.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-11-20T17:43:30Z",
+      "side": 1,
+      "message": "Optionally add comment: line numbers for Tricium comments are 1-based.",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 30
+      },
+      "revId": "335495002de175c9195b9fde5e3f02408bda0d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
