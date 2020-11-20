@@ -117,6 +117,30 @@
       },
       "revId": "228c218c2f10304cc90584f3b781e768ca77aed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fd93835_ad6d7df4",
+        "filename": "go/src/infra/cmd/shivas/utils/swarming.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-20T20:36:17Z",
+      "side": 1,
+      "message": "I\u0027ve moved the swarming logic to libs/cros/swarming. TaskCreator now supports DeployDUT tasks. It still needs cleaning up for ReserveDUT and will do that in a separate CL in future.\n\nTODO: Refactor ReserveDUT to use the new members of the TaskCreator struct and remove dependencies of TaskCreator on libs/skylab/swarming (minor change)",
+      "parentUuid": "7566a410_980ce298",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "228c218c2f10304cc90584f3b781e768ca77aed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
