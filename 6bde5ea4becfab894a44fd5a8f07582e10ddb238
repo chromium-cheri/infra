@@ -16,6 +16,24 @@
       "message": "LGTM, but also wondering if it is time to integrate with go/resultdb which would give you UI: \nhttps://ci.chromium.org/ui/p/chromium/builders/try/linux-rel/549835/test-results?expected\u003dfalse\u0026exonerated\u003dtrue\u0026flaky\u003dtrue\nand bigquery exports (go/resultdb-bq)",
       "revId": "6bde5ea4becfab894a44fd5a8f07582e10ddb238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee7f2c2d_8c543347",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178490
+      },
+      "writtenOn": "2020-11-20T18:25:26Z",
+      "side": 1,
+      "message": "Yes, thanks for mentioning it!\n\nI will follow up.",
+      "parentUuid": "4318fede_d131c5ea",
+      "revId": "6bde5ea4becfab894a44fd5a8f07582e10ddb238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
