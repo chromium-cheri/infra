@@ -141,6 +141,24 @@
       "parentUuid": "7b65e19b_e945fdad",
       "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "767d44dc_e038fbd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-20T17:36:19Z",
+      "side": 1,
+      "message": "I think initially we sought for something similar, but the deps traversing was not straightforward and decided to take in larger scope.\n\nBut definitely something we can look back again.",
+      "parentUuid": "b5250afd_ba50a503",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
