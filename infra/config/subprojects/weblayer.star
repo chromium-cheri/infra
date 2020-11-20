@@ -6,7 +6,7 @@
 
 load("//lib/infra.star", "infra")
 
-def cron(name, recipe, execution_timeout = None):
+def cron(name, recipe, schedule, execution_timeout = None):
     luci.builder(
         name = name,
         bucket = "cron",
@@ -24,7 +24,7 @@ def cron(name, recipe, execution_timeout = None):
         },
         service_account = "chrome-weblayer-builder@chops-service-accounts.iam.gserviceaccount.com",
         execution_timeout = execution_timeout or time.hour,
-        schedule = "with 600s interval",
+        schedule = schedule,
     )
     luci.list_view_entry(
         builder = name,
@@ -32,7 +32,15 @@ def cron(name, recipe, execution_timeout = None):
     )
 
 cron(
+    name = "refresh-weblayer-skew-tests",
+    recipe = "refresh_weblayer_skew_tests",
+    schedule = "triggered",
+    execution_timeout = 6 * time.hour,
+)
+
+cron(
     name = "create-weblayer-skew-tests",
     recipe = "build_weblayer_version_tests_apk_cipd_pkg",
+    schedule = "with 600s interval",
     execution_timeout = 6 * time.hour,
 )
