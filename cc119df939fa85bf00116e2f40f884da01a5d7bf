@@ -68,6 +68,24 @@
       "parentUuid": "5bafc51d_b3d6a739",
       "revId": "cc119df939fa85bf00116e2f40f884da01a5d7bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b2fe382_c56d5e4d",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1103654
+      },
+      "writtenOn": "2020-11-20T20:13:56Z",
+      "side": 1,
+      "message": "Follow-up SGTM. Maybe mention in CL description.",
+      "parentUuid": "c9ec493c_71be37d7",
+      "revId": "cc119df939fa85bf00116e2f40f884da01a5d7bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
