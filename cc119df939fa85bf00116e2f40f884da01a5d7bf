@@ -50,6 +50,24 @@
       "message": "I thought another issue was that this regex was not matching some histogram starts?\nHere\u0027s a playground w/ the example from the CL where the error was hit: https://goplay.googleplex.com/p/c8EQ8EZnYjx",
       "revId": "cc119df939fa85bf00116e2f40f884da01a5d7bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ec493c_71be37d7",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2020-11-20T19:43:55Z",
+      "side": 1,
+      "message": "wdyt if I do that in a follow up cl? I think this change can at least prevent that case from crashing the Tricium but I agree we should fix that as well.",
+      "parentUuid": "5bafc51d_b3d6a739",
+      "revId": "cc119df939fa85bf00116e2f40f884da01a5d7bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
