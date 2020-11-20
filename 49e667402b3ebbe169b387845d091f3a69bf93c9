@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52219095_0014be11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-11-20T20:06:02Z",
+      "side": 1,
+      "message": "note: could the failing on windows be related to https://golang.org/pkg/os/ os.Pathseparator being used in the filepath Match code?",
+      "revId": "49e667402b3ebbe169b387845d091f3a69bf93c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3303b759_a454da11",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-11-20T20:06:02Z",
+      "side": 1,
+      "message": "nit: trailing whitespace",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 5
+      },
+      "revId": "49e667402b3ebbe169b387845d091f3a69bf93c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f2bf40_72707d19",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/reviewer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-11-20T20:06:02Z",
+      "side": 1,
+      "message": "Also Owners-Override +1",
+      "revId": "49e667402b3ebbe169b387845d091f3a69bf93c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
