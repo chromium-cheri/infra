@@ -16,6 +16,24 @@
       "message": "The setup with .ssh/config can differ from person to person. So the original .cros hostname might work for some while the updated hostname in this CL might work for others. Recommend that we swap it out for the devserver IP instead for uniformity. I *think* having the IP in a public repository should be ok? ",
       "revId": "97a3ef5510715239274f1031d78874ca08714d57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "567bbe8b_9ad405f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-11-20T19:30:53Z",
+      "side": 1,
+      "message": "Yeah I think IP should be fine, but this also work for everyone\n\nOn a lab test DUT, if you try this out:\n```\nlocalhost ~ # curl http://chromeos6-devserver2.cros:8888/download/\ncurl: (6) Couldn\u0027t resolve host \u0027chromeos6-devserver2.cros\u0027\nlocalhost ~ # curl http://chromeos6-devserver2:8888/download/\n\u003c!DOCTYPE html PUBLIC ...\n```",
+      "parentUuid": "4c271d85_f221825b",
+      "revId": "97a3ef5510715239274f1031d78874ca08714d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
