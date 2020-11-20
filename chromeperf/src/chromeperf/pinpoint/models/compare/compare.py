@@ -12,10 +12,10 @@ from chromeperf.pinpoint.models.compare import kolmogorov_smirnov
 from chromeperf.pinpoint.models.compare import mann_whitney_u
 from chromeperf.pinpoint.models.compare import thresholds
 
-DIFFERENT = 'different'
-PENDING = 'pending'
-SAME = 'same'
-UNKNOWN = 'unknown'
+DIFFERENT = 'DIFFERENT'
+SAME = 'SAME'
+UNKNOWN = 'UNKNOWN'
+PENDING = 'PENDING'
 
 
 @dataclasses.dataclass
@@ -34,6 +34,11 @@ class ComparisonResult:
 
     @classmethod
     def from_proto(cls, proto: comparison_pb2.Comparison):
+        if proto is None: return None
+        if (proto.result == comparison_pb2.Comparison.CompareResult.COMPARE_RESULT_UNSPECIFIED
+                and proto.p_value == 0.0 and proto.low_threshold == 0.0
+                and proto.high_threshold == 0.0):
+            return None
         return cls(
             result=comparison_pb2.Comparison.CompareResult.Name(proto.result),
             p_value=proto.p_value,
