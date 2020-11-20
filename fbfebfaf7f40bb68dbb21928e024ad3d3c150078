@@ -39,6 +39,30 @@
       },
       "revId": "fbfebfaf7f40bb68dbb21928e024ad3d3c150078",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbb61d49_e82fe752",
+        "filename": "infra/config/subprojects/weblayer.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-11-20T22:48:54Z",
+      "side": 1,
+      "message": "I see. I will work on implementing a new bucket in this CL, thank you.",
+      "parentUuid": "59120aae_9a20ddda",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "fbfebfaf7f40bb68dbb21928e024ad3d3c150078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
