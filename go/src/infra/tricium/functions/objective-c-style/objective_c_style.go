@@ -135,15 +135,15 @@ func newCharIndexToLineConverter(content string) CharIndexToLineConverter {
 }
 
 func (converter charIndexToLineConverter) getStartLine(startIndex int) int {
-	return sort.SearchInts(getLookupTable(converter), startIndex) + 1
+	return sort.SearchInts(getLookupTable(converter), startIndex) + 2
 }
 
 func (converter charIndexToLineConverter) getEndLine(endIndex int) int {
-	return sort.SearchInts(getLookupTable(converter), endIndex)
+	return sort.SearchInts(getLookupTable(converter), endIndex) + 1
 }
 
 func (converter charIndexToLineConverter) getEndChar(startLine int) int {
-	return len(getLines(converter)[startLine])
+	return len(getLines(converter)[startLine-1])
 }
 
 type charIndexToLineConverter struct {
