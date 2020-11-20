@@ -16,6 +16,23 @@
       "message": "Added tests after some fussing over differences in mock 2.7 and mock 3.6. I plan to submit this sometime next week at the earliest.",
       "revId": "8dc0165be4854ab48cc641ab441228dfb3efb2a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6e1d069_ec075dff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-11-20T22:29:21Z",
+      "side": 1,
+      "message": "LGTM, thanks for writing a test for this!",
+      "revId": "8dc0165be4854ab48cc641ab441228dfb3efb2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
