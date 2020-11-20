@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "727555c8_8ffd2660",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123009
+      },
+      "writtenOn": "2020-11-20T18:27:12Z",
+      "side": 1,
+      "message": "Thank you for the explanation. I will add this explanation to code comment.\n\nI will try deploying with `./update.sh objective-c-style`.",
+      "parentUuid": "919631a1_708b1ad0",
+      "revId": "335495002de175c9195b9fde5e3f02408bda0d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "60750303_0b7f97b3",
         "filename": "go/src/infra/tricium/functions/objective-c-style/objective_c_style.go",
         "patchSetId": 1
@@ -48,6 +66,30 @@
       "writtenOn": "2020-11-20T17:43:30Z",
       "side": 1,
       "message": "Optionally add comment: line numbers for Tricium comments are 1-based.",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 30
+      },
+      "revId": "335495002de175c9195b9fde5e3f02408bda0d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd711a7e_d11ba84e",
+        "filename": "go/src/infra/tricium/functions/objective-c-style/objective_c_style.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1123009
+      },
+      "writtenOn": "2020-11-20T18:27:12Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "60750303_0b7f97b3",
       "range": {
         "startLine": 124,
         "startChar": 0,
