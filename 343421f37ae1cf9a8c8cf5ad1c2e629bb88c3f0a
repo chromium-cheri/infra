@@ -34,6 +34,24 @@
       "parentUuid": "510113bd_55964d5e",
       "revId": "343421f37ae1cf9a8c8cf5ad1c2e629bb88c3f0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e23d3b2e_78ffe701",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123009
+      },
+      "writtenOn": "2020-11-20T20:03:21Z",
+      "side": 1,
+      "message": "I redeployed the analyzer and tricium is now failing:\nhttps://ci.chromium.org/p/chromium/builders/try/tricium-simple/6828?\n\nI can\u0027t really tell why the exception is thrown and I would appreciate any pointers.",
+      "parentUuid": "32e03b40_2aa60354",
+      "revId": "343421f37ae1cf9a8c8cf5ad1c2e629bb88c3f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
