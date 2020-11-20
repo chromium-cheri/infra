@@ -52,6 +52,24 @@
       "parentUuid": "32e03b40_2aa60354",
       "revId": "343421f37ae1cf9a8c8cf5ad1c2e629bb88c3f0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adea8273_4100a32e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-11-20T22:16:35Z",
+      "side": 1,
+      "message": "Looking at that failure it looks like the executable file was there but an error occurred when trying to run it.\n\nOne possible pointer: It\u0027s assumed (but not strictly enforced) that all the analyzer binaries are compiled for 64-bit linux.\n\nIf you\u0027re using another OS yourself, then you can force compilation for Linux by running `GOOS\u003dlinux GOARCH\u003damd64 go build`; we should probably change the Makefiles to include that so that `make` does the right thing.",
+      "parentUuid": "e23d3b2e_78ffe701",
+      "revId": "343421f37ae1cf9a8c8cf5ad1c2e629bb88c3f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
