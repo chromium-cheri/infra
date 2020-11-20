@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1178b33_0cb0f28c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-11-20T23:37:52Z",
+      "side": 1,
+      "message": "This check would allow *any* non-authenticated request to pass, regardless of where it came from.",
+      "revId": "3a21d96b316e1ca2794bd4ce09dd3b3e2d648dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
