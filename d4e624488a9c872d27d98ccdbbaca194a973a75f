@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5acf377_2472602f",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/config.pb.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-11-20T23:05:25Z",
+      "side": 1,
+      "message": "Is this still true?",
+      "range": {
+        "startLine": 189,
+        "startChar": 31,
+        "endLine": 189,
+        "endChar": 32
+      },
+      "revId": "d4e624488a9c872d27d98ccdbbaca194a973a75f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6765f250_ba132c4f",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-11-20T23:05:25Z",
+      "side": 1,
+      "message": "nit: trailing space",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 5
+      },
+      "revId": "d4e624488a9c872d27d98ccdbbaca194a973a75f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
