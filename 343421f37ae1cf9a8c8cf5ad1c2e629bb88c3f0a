@@ -70,6 +70,24 @@
       "parentUuid": "e23d3b2e_78ffe701",
       "revId": "343421f37ae1cf9a8c8cf5ad1c2e629bb88c3f0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b2dd00a_b127511c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123009
+      },
+      "writtenOn": "2020-11-20T22:51:58Z",
+      "side": 1,
+      "message": "Thank you Quinten! You were right about the platform. I updated make file here:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2552696\n\nAnalyzer is now green and seem to have correct output. But I don\u0027t see any annotations in Gerrit for my test CL:\nhttps://chromium-review.googlesource.com/c/chromium/src/+/2551679\n\nSorry, for asking so many questions. All future contributions from Chrome for iOS team should go more smoothly.",
+      "parentUuid": "adea8273_4100a32e",
+      "revId": "343421f37ae1cf9a8c8cf5ad1c2e629bb88c3f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
