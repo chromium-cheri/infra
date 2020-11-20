@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ed208f3_419eb172",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-11-20T22:06:25Z",
+      "side": 1,
+      "message": "Turns out we already have some spam verdict monitoring. \nIt currently gives us\n(~verdicts per day)\ncomment spam actions: http://shortn/_iJI7yAhr9v\nissue spam actions: http://shortn/_ZxANxvhsPu\n\nI\u0027m adding some other fields that we care about (based on the manual weekly SQL queries)\nso we\u0027ll be able to group by them\n\nI think this could be an adequate replacement for the manual SQL queries, might not be perfect yet but I think it\u0027s really easy to adjust as we go\n\n",
+      "revId": "1c335c17b804fa9fc4e1136cf5ae59c822643d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
