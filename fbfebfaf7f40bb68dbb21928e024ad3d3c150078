@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb6b9cfc_c15177bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-11-20T20:08:02Z",
+      "side": 1,
+      "message": "Hi Michael\n\nThis CL sets up the refresh_weblayer_skew_tests recipe so that it is a triggered builder. It will be triggered by chrome-release whenever it runs for the Android platform.\n\nPTAL\nRegards\nRakib Hasan",
+      "revId": "fbfebfaf7f40bb68dbb21928e024ad3d3c150078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
