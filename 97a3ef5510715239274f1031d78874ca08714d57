@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c271d85_f221825b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-20T19:24:31Z",
+      "side": 1,
+      "message": "The setup with .ssh/config can differ from person to person. So the original .cros hostname might work for some while the updated hostname in this CL might work for others. Recommend that we swap it out for the devserver IP instead for uniformity. I *think* having the IP in a public repository should be ok? ",
+      "revId": "97a3ef5510715239274f1031d78874ca08714d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
