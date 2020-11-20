@@ -65,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd6c41d0_74faccdb",
+        "filename": "chromeperf/src/chromeperf/engine/quest_payloads_pb2.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-11-20T05:29:30Z",
+      "side": 1,
+      "message": "Oops, it isn\u0027t :)  Cruft from an old branch.  I\u0027ll delete this.",
+      "parentUuid": "02450bf8_54d47a9c",
+      "revId": "8169d04236fbb2974f41acf9a5fad3a41131bfc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86af8c1b_c532ccbf",
@@ -176,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e00783_8378dc59",
+        "filename": "chromeperf/src/chromeperf/pinpoint/math_utils.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-11-20T05:29:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6abd9641_a09c7691",
+      "revId": "8169d04236fbb2974f41acf9a5fad3a41131bfc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc700776_3cd0a88f",
@@ -189,6 +225,24 @@
       "writtenOn": "2020-11-19T23:34:02Z",
       "side": 1,
       "message": "I suspect thresholds would be something we\u0027d simplify relative to sample size using some power-law function. The p-value upper bound for \"unsure\" could just start from some arbitrary threshold (say, .3 for sample size 10, scaling down to 0.05 for sample size 100 -- we can generate the power-law sequence or geometric progression from 0.3 down to 0.05 with a mapping from min..max sample sizes).\n\nThis way we can remove the hand-writtenn U-test and KS-test implementations and use scipy right away.",
+      "revId": "8169d04236fbb2974f41acf9a5fad3a41131bfc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb0940c7_bba1eb68",
+        "filename": "chromeperf/src/chromeperf/pinpoint/models/compare/compare.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-11-20T05:29:30Z",
+      "side": 1,
+      "message": "Replaced the MWU and KS tests with scipy.  As discussed we\u0027ll tackle removing the thresholds tables later.",
+      "parentUuid": "cc700776_3cd0a88f",
       "revId": "8169d04236fbb2974f41acf9a5fad3a41131bfc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
