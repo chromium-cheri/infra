@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4d3af38_487343bf",
+        "filename": "chromeperf/src/chromeperf/engine/evaluator.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-11-20T03:19:06Z",
+      "side": 1,
+      "message": "No particular reason, this was just a quick and dirty way to diagnose a broken test.  Changed to a default option.",
+      "parentUuid": "18fcf3f8_2dc749ca",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "8169d04236fbb2974f41acf9a5fad3a41131bfc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02450bf8_54d47a9c",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d957aca3_5855be15",
+        "filename": "chromeperf/src/chromeperf/pinpoint/actions/updates.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-11-20T03:19:06Z",
+      "side": 1,
+      "message": "Its a google.cloud.datastore.Entity (which subclasses dict).\n\nWe could call Task.FromEntity first?  But we only need the key and the dependency property. (Hmm perhaps we should specify a projection in the query to avoid fetching the payloads here entirely, which would make using Task.FromEntity more dubious).",
+      "parentUuid": "86af8c1b_c532ccbf",
+      "range": {
+        "startLine": 151,
+        "startChar": 56,
+        "endLine": 151,
+        "endChar": 72
+      },
+      "revId": "8169d04236fbb2974f41acf9a5fad3a41131bfc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f9f78a5_32204e3a",
@@ -77,6 +125,30 @@
       "writtenOn": "2020-11-19T23:34:02Z",
       "side": 1,
       "message": "Does this need to be a dict key lookup too?",
+      "range": {
+        "startLine": 154,
+        "startChar": 58,
+        "endLine": 154,
+        "endChar": 72
+      },
+      "revId": "8169d04236fbb2974f41acf9a5fad3a41131bfc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9157b625_4629253a",
+        "filename": "chromeperf/src/chromeperf/pinpoint/actions/updates.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-11-20T03:19:06Z",
+      "side": 1,
+      "message": "No, this one is a chromeperf.pinpoint.models.Task object.",
+      "parentUuid": "8f9f78a5_32204e3a",
       "range": {
         "startLine": 154,
         "startChar": 58,
@@ -134,6 +206,24 @@
       "writtenOn": "2020-11-19T23:34:02Z",
       "side": 1,
       "message": "I have a quibble about the organisation -- most of what is in this file is an evaluator implementation, so should still be in the evaluators module.\n\nTo follow the convention we already have with the current evaluators, this would be named a \"bisector\" or \"culprit_finder\" (I have a preference for culprit_finder). Also following convention, all the actions defined in this module ought to be in the `actions` module, potentially in its own submodule relating to graph operations.\n\nThe part where we start talking about workflows would be at the interface boundary for the execution engine. There\u0027s a translation function between a provided \"workflow\" by a user which produces an initial task graph -- note the template expansion doesn\u0027t have to e done by the engine, we\u0027re working on a separate service for that. The missing bit here (that I don\u0027t expect to see in this CL) is that translation from a workflow into options that can be used by the graph creation function. In some math-like notation:\n\nstart_workflow(workflow, evaluator) {\n  g(create_graph(workflow), evaluator) -\u003e [actions]\n}\n\nI\u0027m not expecting any of this wiring yet in this CL, so it\u0027s only going to be more confusing if we name this evaluator (suggested name is culprit_finder.Evaluator) a workflow at this point. Where that is in the catapult repo is in the translation of \u0027arguments\u0027 to task options when creating a job which will change into translating a Workflow protobuf into the task options the create_graph function takes.\n\nhttps://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/chromeperf/workflows/workflows.proto",
+      "revId": "8169d04236fbb2974f41acf9a5fad3a41131bfc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0398736e_9fca3f2d",
+        "filename": "chromeperf/src/chromeperf/pinpoint/workflows/bisection.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-11-20T03:19:06Z",
+      "side": 1,
+      "message": "Yep, strongly agree, and intended to move this before formally soliciting a review :).  I like \"culprit_finder\".\n\n(And I\u0027m glad the distinction between evaluators and workflows and workflow templates is coming into sharper focus for me at last.)",
+      "parentUuid": "86bdf5eb_0921ec4b",
       "revId": "8169d04236fbb2974f41acf9a5fad3a41131bfc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
