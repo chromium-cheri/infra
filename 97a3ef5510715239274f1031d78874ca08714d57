@@ -34,6 +34,24 @@
       "parentUuid": "4c271d85_f221825b",
       "revId": "97a3ef5510715239274f1031d78874ca08714d57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d927eb8_e046f98a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-20T19:48:08Z",
+      "side": 1,
+      "message": "Oh I see. DUTs\u0027 /etc/resolv.conf is configured in a way to resolve for devserver hostname without the cros. So removing the cros will work. In the real CacheForDut, IP of the devservers will be returned, so we won\u0027t face this issue then.",
+      "parentUuid": "567bbe8b_9ad405f4",
+      "revId": "97a3ef5510715239274f1031d78874ca08714d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
