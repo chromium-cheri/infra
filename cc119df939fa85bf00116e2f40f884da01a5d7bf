@@ -33,6 +33,23 @@
       "message": "LGTM, thanks Weilun!",
       "revId": "cc119df939fa85bf00116e2f40f884da01a5d7bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bafc51d_b3d6a739",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1103654
+      },
+      "writtenOn": "2020-11-20T19:13:13Z",
+      "side": 1,
+      "message": "I thought another issue was that this regex was not matching some histogram starts?\nHere\u0027s a playground w/ the example from the CL where the error was hit: https://goplay.googleplex.com/p/c8EQ8EZnYjx",
+      "revId": "cc119df939fa85bf00116e2f40f884da01a5d7bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
