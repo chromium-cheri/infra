@@ -16,6 +16,29 @@
       "message": "Hi Michael\n\nThis CL sets up the refresh_weblayer_skew_tests recipe so that it is a triggered builder. It will be triggered by chrome-release whenever it runs for the Android platform.\n\nPTAL\nRegards\nRakib Hasan",
       "revId": "fbfebfaf7f40bb68dbb21928e024ad3d3c150078",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59120aae_9a20ddda",
+        "filename": "infra/config/subprojects/weblayer.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2020-11-20T20:29:58Z",
+      "side": 1,
+      "message": "At some point this should probably not be under the \"cron\", since it\u0027s no longer going to be triggered on a cron, but this is probably OK for now, since it\u0027s not actually being triggered yet.\n\nAlso, I\u0027m not sure, but you might need to explicitly allow this builder to be triggered by the chrome-release builder, similar to the settings in:\nhttps://chromium.googlesource.com/infra/infra/+/refs/changes/88/2552688/1/infra/config/subprojects/codesearch.star#11 (which might also imply setting up a dedicated bucket, so all the more reason to stop using \"cron\").",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "fbfebfaf7f40bb68dbb21928e024ad3d3c150078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
