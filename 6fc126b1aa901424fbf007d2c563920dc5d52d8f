@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f157978d_7b726040",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-11-20T22:08:22Z",
+      "side": 1,
+      "message": "How do you plan to deploy the key to here? It may work in your working dir since you have all source. But in production, we only have binaries.\n\nSince we will hard code the key, why not use it as a string and load/parse it directly?",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 11
+      },
+      "revId": "6fc126b1aa901424fbf007d2c563920dc5d52d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
