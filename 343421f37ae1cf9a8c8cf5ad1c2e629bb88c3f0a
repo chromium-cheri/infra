@@ -16,6 +16,24 @@
       "message": "Hi Quinten,\n\nBy any chance, do you know why my tricium job fails here?\nhttps://ci.chromium.org/p/chromium/builders/try/tricium-simple/6191?\n\nI was trying to test new analyzer in this CL: https://chromium-review.googlesource.com/c/chromium/src/+/2551679",
       "revId": "343421f37ae1cf9a8c8cf5ad1c2e629bb88c3f0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e03b40_2aa60354",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-11-20T02:30:20Z",
+      "side": 1,
+      "message": "Oh, hey, it looks like according to the error that the CIPD package isn\u0027t uploaded there yet:   failed to resolve infra/tricium/function/objective-c-style@live (line 1): no such package: infra/tricium/function/objective-c-style\n\nMore info about uploading the CIPD package is here:\nhttps://chromium.googlesource.com/infra/infra/+/master/go/src/infra/tricium/docs/contribute.md#deploying-with-cipd\n\nSo basically, after making a change to an analyzer before it actually goes into effect it has to be uploaded, and the the process for analyzers there now is that after making a change, you can run `./update.sh objective-c-style` from the tricium/functions directory. But in order to upload you need to first be added to a \"tricium-contributors\" group for permissions.\n\nI deployed it once now and added you to the group so you can deploy after making any future changes.",
+      "parentUuid": "510113bd_55964d5e",
+      "revId": "343421f37ae1cf9a8c8cf5ad1c2e629bb88c3f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
