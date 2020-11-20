@@ -52,6 +52,7 @@ def do_latest(platform):
   print highest
 
 
+# TODO(akashmukherjee): Remove.
 def do_checkout(version, platform, checkout_path):
   # e.g. 3.8.0a4 -> 3.8.0
   short = version
@@ -71,6 +72,30 @@ def do_checkout(version, platform, checkout_path):
   subprocess.check_call([outfile, '/layout', checkout_path, '/quiet'])
 
 
+def get_download_url(version, platform):
+  # e.g. 3.8.0a4 -> 3.8.0
+  short = version
+  short_re = re.compile(r'(\d+\.\d+\.\d+)')
+  m = short_re.match(version)
+  if m:
+    short = m.group(0)
+  download_url = (
+    'https://www.python.org/ftp/python/%(short)s/python-%(ver)s%(suf)s'
+    % {'short': short, 'ver': version, 'suf': get_webinstaller_suffix(platform)}
+  )
+  partial_manifest = {
+    'url': [download_url],
+    'ext': '.exe',
+  }
+  print(json.dumps(partial_manifest))
+  print >>sys.stderr, 'fetching %r' % (download_url,)
+  outfile = os.path.join(checkout_path, 'install.exe')
+  urllib.urlretrieve(download_url, outfile)
+
+  # downloads all the *.msi files locally.
+  subprocess.check_call([outfile, '/layout', checkout_path, '/quiet'])
+
+
 def main():
   ap = argparse.ArgumentParser()
   sub = ap.add_subparsers()
@@ -78,12 +103,18 @@ def main():
   latest = sub.add_parser("latest")
   latest.set_defaults(func=lambda _opts: do_latest(os.environ['_3PP_PLATFORM']))
 
+  # TODO(akashmukherjee): Remove.
   checkout = sub.add_parser("checkout")
   checkout.add_argument("checkout_path")
   checkout.set_defaults(
     func=lambda opts: do_checkout(
       os.environ['_3PP_VERSION'], os.environ['_3PP_PLATFORM'],
       opts.checkout_path))
+
+  download = sub.add_parser("get_url")
+  download.set_defaults(
+    func=lambda opts: get_download_url(
+      os.environ['_3PP_VERSION'], os.environ['_3PP_PLATFORM']))
 
   opts = ap.parse_args()
   return opts.func(opts)
