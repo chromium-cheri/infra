@@ -16,6 +16,24 @@
       "message": "This check would allow *any* non-authenticated request to pass, regardless of where it came from.",
       "revId": "3a21d96b316e1ca2794bd4ce09dd3b3e2d648dd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71d5b5d1_31cf57d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-21T00:29:38Z",
+      "side": 1,
+      "message": "This check will only bypass realms check. We still have RPC permission check for non-authenticated users.\n\nAfter further discussion offline with Vadim, sending this CL - https://chromium-review.googlesource.com/c/infra/infra/+/2553166",
+      "parentUuid": "e1178b33_0cb0f28c",
+      "revId": "3a21d96b316e1ca2794bd4ce09dd3b3e2d648dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
