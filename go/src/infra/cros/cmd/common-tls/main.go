@@ -24,7 +24,7 @@ import (
 var (
 	port          = flag.Int("port", 0, "Port to listen to")
 	wiringPort    = flag.Int("wiring-port", 0, "Port for the TLS wiring service")
-	sshKey        = flag.String("ssh-key", "", "Path to SSH key for DUTs (no auth if unset)")
+	sshKey        = flag.String("ssh-key", "", "Path to SSH key for DUTs (use well known testing RSA key if unset)")
 	serverTimeout = flag.Duration("server-timeout", 0, "Maximum duration for which to allow the server to run (<=0 to run indefinitely)")
 )
 
@@ -63,6 +63,8 @@ func innerMain() error {
 	serverOptions := []tlslib.Option{tlslib.SSHUser("root"), tlslib.SSHTimeout(5 * time.Second)}
 	if *sshKey != "" {
 		serverOptions = append(serverOptions, tlslib.SSHAuthWithKeyFile(*sshKey))
+	} else {
+		serverOptions = append(serverOptions, tlslib.SSHAuthWithWellknownKey)
 	}
 	s, err := tlslib.NewServer(conn, serverOptions...)
 	if err != nil {

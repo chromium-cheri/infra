@@ -91,6 +91,12 @@ func SSHAuthWithKeyFile(keyfile string) Option {
 	}
 }
 
+// SSHAuthWithWellknownKey configures SSH auth with wellknown testing RSA key.
+func SSHAuthWithWellknownKey(s *Server) error {
+	s.sshConfig.Auth = []ssh.AuthMethod{ssh.PublicKeys(wellknowRsaKeySigner)}
+	return nil
+}
+
 // Serve starts the TLS server and serves client requests.
 func (s *Server) Serve(l net.Listener) error {
 	s.clientPool = sshpool.New(s.sshConfig)
