@@ -49,21 +49,6 @@ func innerMain() error {
 		os.Exit(1)
 	}()
 
-	sshConfig := &ssh.ClientConfig{
-		User: "root",
-		// We don't care about the host key for DUTs.
-		// Attackers intercepting our connections to DUTs is not part
-		// of our attack profile.
-		HostKeyCallback: ssh.InsecureIgnoreHostKey(),
-		Timeout:         5 * time.Second,
-	}
-	if *sshKey != "" {
-		m, err := authMethodWithKey(*sshKey)
-		if err != nil {
-			return err
-		}
-		sshConfig.Auth = []ssh.AuthMethod{m}
-	}
 	// TODO(ayatane): Handle if the wiring service connection drops.
 	conn, err := grpc.Dial(fmt.Sprintf("127.0.0.1:%d", *wiringPort), grpc.WithInsecure())
 	if err != nil {
@@ -75,7 +60,15 @@ func innerMain() error {
 		return err
 	}
 	log.Printf("CommonServer listening at address %v", l.Addr())
-	s := tlslib.NewServer(conn, sshConfig)
+	serverOptions := []tlslib.Option{tlslib.SSHUser("root"), tlslib.SSHTimeout(5 * time.Second)}
+	if *sshKey != "" {
+		serverOptions = append(serverOptions, tlslib.SSHAuthWithKeyFile(*sshKey))
+	}
+	s, err := tlslib.NewServer(conn, serverOptions...)
+	if err != nil {
+		return err
+	}
+
 	go func() {
 		if serverTimeout.Nanoseconds() <= 0 {
 			return

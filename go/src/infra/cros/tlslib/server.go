@@ -8,9 +8,11 @@ package tlslib
 import (
 	"context"
 	"fmt"
+	"io/ioutil"
 	"net"
 	"strings"
 	"sync"
+	"time"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 	"go.chromium.org/chromiumos/config/go/api/test/tls/dependencies/longrunning"
@@ -33,12 +35,59 @@ type Server struct {
 	lroMgr     *lroManager
 }
 
+// Option to use to create a new TLS server.
+type Option func(*Server) error
+
 // NewServer creates a new instance of common TLS server.
-func NewServer(c *grpc.ClientConn, sshConfig *ssh.ClientConfig) Server {
-	return Server{
+func NewServer(c *grpc.ClientConn, options ...Option) (*Server, error) {
+	s := Server{
 		grpcServ:   grpc.NewServer(),
 		wiringConn: c,
-		sshConfig:  sshConfig,
+		sshConfig: &ssh.ClientConfig{
+			// We don't care about the host key for DUTs.
+			// Attackers intercepting our connections to DUTs is not part
+			// of our attack profile.
+			HostKeyCallback: ssh.InsecureIgnoreHostKey(),
+		},
+	}
+
+	for _, option := range options {
+		if err := option(&s); err != nil {
+			return nil, err
+		}
+	}
+	return &s, nil
+}
+
+// SSHUser is the user used to SSH to a DUT.
+func SSHUser(name string) Option {
+	return func(s *Server) error {
+		s.sshConfig.User = name
+		return nil
+	}
+}
+
+// SSHTimeout is the timeout when SSH to a DUT.
+func SSHTimeout(d time.Duration) Option {
+	return func(s *Server) error {
+		s.sshConfig.Timeout = d
+		return nil
+	}
+}
+
+// SSHAuthWithKeyFile configures SSH auth with the specified key file.
+func SSHAuthWithKeyFile(keyfile string) Option {
+	return func(s *Server) error {
+		key, err := ioutil.ReadFile(keyfile)
+		if err != nil {
+			return fmt.Errorf("read ssh key: %s", err)
+		}
+		signer, err := ssh.ParsePrivateKey(key)
+		if err != nil {
+			return fmt.Errorf("read ssh key %s: %s", keyfile, err)
+		}
+		s.sshConfig.Auth = []ssh.AuthMethod{ssh.PublicKeys(signer)}
+		return nil
 	}
 }
 
