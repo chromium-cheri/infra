@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b080d7_2cc4d17f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-21T05:58:31Z",
+      "side": 1,
+      "message": "I have verified on windows cli as well as with running from a script from windows bash, current PS should work.\n\nI think there might be some issue with how we use git.exe to run bash on windows?",
+      "revId": "68a94e51650de14046993cb5c2e6b6c8b999abe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
