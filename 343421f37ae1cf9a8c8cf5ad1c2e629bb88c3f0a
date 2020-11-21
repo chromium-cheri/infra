@@ -88,6 +88,47 @@
       "parentUuid": "adea8273_4100a32e",
       "revId": "343421f37ae1cf9a8c8cf5ad1c2e629bb88c3f0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e03996_0e1358cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-11-21T02:01:48Z",
+      "side": 1,
+      "message": "Oh! The problem is now that the paths in the comments are absolute paths, whereas they should be relative paths from the repo root: e.g. see:\n\nhttps://logs.chromium.org/logs/chromium/buildbucket/cr-buildbucket.appspot.com/8863072931364479088/+/steps/ObjectiveCStyle/0/logs/result/0",
+      "parentUuid": "6b2dd00a_b127511c",
+      "revId": "343421f37ae1cf9a8c8cf5ad1c2e629bb88c3f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "227be683_187cc3ff",
+        "filename": "go/src/infra/tricium/functions/objective-c-style/objective_c_style.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-11-21T02:01:48Z",
+      "side": 1,
+      "message": "Note, absolute paths shouldn\u0027t be used in the Path field of comments.\n\nI think you might need to pass inputDir and path separately so that you can have the path to read, but use only the relative path for the results.",
+      "range": {
+        "startLine": 57,
+        "startChar": 32,
+        "endLine": 57,
+        "endChar": 67
+      },
+      "revId": "343421f37ae1cf9a8c8cf5ad1c2e629bb88c3f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
