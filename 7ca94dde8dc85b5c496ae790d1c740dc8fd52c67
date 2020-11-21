@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60851c72_f0faa623",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-11-21T02:22:14Z",
+      "side": 1,
+      "message": "Hi Michael\n\nThis CL creates a new bucket called luci.infra.tasks and puts the skew test refresher recipe inside it. It also gives the chrome-release builder\u0027s service account triggerer permission. \n\nPTAL\nRegards\nRakib Hasan",
+      "revId": "7ca94dde8dc85b5c496ae790d1c740dc8fd52c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
