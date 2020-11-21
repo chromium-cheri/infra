@@ -36,6 +36,12 @@ recipes.led_recipes_tester(
     repo_name = "build",
 )
 
+recipes.led_recipes_tester(
+    name = "Warmer",
+    cq_group = "build",
+    repo_name = "build",
+)
+
 # Recipes ecosystem.
 recipes.simulation_tester(
     name = "build-recipes-tests",

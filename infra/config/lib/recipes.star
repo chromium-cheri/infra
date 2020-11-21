@@ -125,8 +125,28 @@ def led_recipes_tester(name, cq_group, repo_name):
         cq_group = cq_group,
     )
 
+def warmer(name, cq_group, repo_name):
+    luci.builder(
+        name = name,
+        bucket = "try",
+        executable = build.recipe("linux_chromium_compile_dbg_ng_warmer"),
+        properties = {"repo_name": repo_name},
+        dimensions = {
+            "os": "Ubuntu-16.04",
+            "cpu": "x86-64",
+            "pool": "luci.flex.try",
+        },
+        service_account = "infra-try-recipes-tester@chops-service-accounts.iam.gserviceaccount.com",
+        execution_timeout = 3 * time.hour,
+    )
+    luci.cq_tryjob_verifier(
+        builder = name,
+        cq_group = cq_group,
+    )
+
 recipes = struct(
     simulation_tester = simulation_tester,
     roll_trybots = roll_trybots,
     led_recipes_tester = led_recipes_tester,
+    warmer = warmer,
 )
