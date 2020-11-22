@@ -13,6 +13,11 @@ handlers:
   secure: always
   login: admin
 
+- url: /_cron/query_bb_builders
+  script: auto
+  secure: always
+  login: admin
+
 - url: /_ah/queue/.*
   script: auto
   secure: always

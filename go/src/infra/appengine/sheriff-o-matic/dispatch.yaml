@@ -5,6 +5,9 @@ dispatch:
   - url: "*/_cron/bq_query/*"
     service: analyzer
 
+  - url: "*/_cron/query_bb_builders"
+    service: analyzer
+
   - url: "*/_ah/queue/*"
     service: analyzer
 

@@ -84,3 +84,8 @@ cron:
   url: /_cron/bq_query/chrome
   schedule: every 24 hours
   target: analyzer
+
+- description: Query Buildbucket builders
+  url: /_cron/query_bb_builders
+  schedule: every 24 hours
+  target: analyzer

@@ -45,6 +45,7 @@ func init() {
 
 	r.GET("/_cron/analyze/:tree", basemw, handler.GetAnalyzeHandler)
 	r.GET("/_cron/bq_query/:project", basemw, handler.GetBQQueryHandler)
+	r.GET("/_cron/query_bb_builders", basemw, handler.QueryBBBuildersHandler)
 	r.GET("/_ah/queue/addannotationtrees", basemw, handler.AnnotationTreeWorker)
 
 	http.DefaultServeMux.Handle("/", r)
