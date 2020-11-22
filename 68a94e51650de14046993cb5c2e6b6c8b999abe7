@@ -16,6 +16,23 @@
       "message": "I have verified on windows cli as well as with running from a script from windows bash, current PS should work.\n\nI think there might be some issue with how we use git.exe to run bash on windows?",
       "revId": "68a94e51650de14046993cb5c2e6b6c8b999abe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13819647_0a90f478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-22T23:31:12Z",
+      "side": 1,
+      "message": "Based on our conversation, I\u0027m surprised this didn\u0027t require \"cygpath -w\" as in https://source.chromium.org/chromium/infra/infra/+/master:3pp/cpython/install_win.sh;l\u003d16;drc\u003db8dbde6c72f95854f5f54bdef720b7598ba840b5\n\nBut if you\u0027ve tested it, LGTM\n",
+      "revId": "68a94e51650de14046993cb5c2e6b6c8b999abe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
