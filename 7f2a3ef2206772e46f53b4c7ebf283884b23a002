@@ -177,6 +177,23 @@
       "parentUuid": "767d44dc_e038fbd2",
       "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "482691bf_709e71a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-22T23:49:56Z",
+      "side": 1,
+      "message": "Sorry for the delay, I\u0027m just starting to look this over.\n\nWhat\u0027s the use case for force_upload? Typically a given package version in CIPD is supposed to be immutable, so if we needed to force creation of a new package we\u0027d increment the patch version.\n",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
