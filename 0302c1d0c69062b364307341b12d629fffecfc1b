@@ -34,6 +34,24 @@
       "parentUuid": "7fcadc9c_0d7dc9d7",
       "revId": "0302c1d0c69062b364307341b12d629fffecfc1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1319ef7f_f6a2eef3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-23T22:07:52Z",
+      "side": 1,
+      "message": "In this case it\u0027s harder to review with separate CLs since I need to review them together.",
+      "parentUuid": "640a8c71_e3919c9f",
+      "revId": "0302c1d0c69062b364307341b12d629fffecfc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
