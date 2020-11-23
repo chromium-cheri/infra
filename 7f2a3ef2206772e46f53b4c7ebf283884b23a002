@@ -306,6 +306,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27f80e6c_798d5ef6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-11-23T23:19:08Z",
+      "side": 1,
+      "message": "Wow, looks like we are not alone :)\n\nThe main goal to have the trybot uploading the package is to help developer verify the package locally before the submition and avoid reverting and relanding CLs. \n\nAnd as far as I know, most of the CIPD packages in chromium/src are pre-built artifacts and do not need to compile. In this case, if the package structure does not change, they will likely produce the same instance id and thus end up with the same package in CIPD.",
+      "parentUuid": "74e8bc8b_8ec9238c",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dbc6b06_27ce59f5",
         "filename": "recipes/recipe_modules/support_3pp/create.py",
         "patchSetId": 10
