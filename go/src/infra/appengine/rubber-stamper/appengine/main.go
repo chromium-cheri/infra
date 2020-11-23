@@ -44,4 +44,6 @@ func main() {
 
 		return nil
 	})
+
+	// Test comment
 }
