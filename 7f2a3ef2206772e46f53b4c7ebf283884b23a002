@@ -324,6 +324,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12dd5464_97ea031f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-23T23:33:52Z",
+      "side": 1,
+      "message": "\u003e Wow, looks like we are not alone\nDefinitely not. I feel it\u0027s not a good idea to let automation roll third party deps into production anyway, so our practice is definitely good to have a set of eyes verify.\n\n\u003e The main goal to have the trybot uploading the package is to help developer verify the package locally before the submition and avoid reverting and relanding CLs.\nIIUC, it feels a bit of premature optimization that let\u0027s trybots upload packages to cipd to verify packages before submitting CLs.\n\n\u003e And as far as I know, most of the CIPD packages in chromium/src are pre-built artifacts and do not need to compile. In this case, if the package structure does not change, they will likely produce the same instance id and thus end up with the same package in CIPD.\nThis solves the problem, if packages are prebuilt, I don\u0027t know what can go wrong and why would a package won\u0027t work. Instance id for a CIPD package is some kind of hash that represents the package. Same iid, means the two artifacts are exactly same byte to byte. Which also means, if there\u0027s a problem detected at PS1 by trybot upload, to fix it, output package will have to change somehow? That would imply a new iid.",
+      "parentUuid": "27f80e6c_798d5ef6",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dbc6b06_27ce59f5",
         "filename": "recipes/recipe_modules/support_3pp/create.py",
         "patchSetId": 10
