@@ -253,6 +253,30 @@
       },
       "revId": "3baf1af36160208e5d63609ee1d70ada3b3f7978",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2098b5ee_b4118b2c",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-11-23T20:39:19Z",
+      "side": 1,
+      "message": "It\u0027s fine if the boundary is unstable. The test platform side of this is Go code located in the same code repository, so we can change that boundary very easily as needs progress",
+      "parentUuid": "3bfeadda_9d20558e",
+      "range": {
+        "startLine": 37,
+        "startChar": 15,
+        "endLine": 37,
+        "endChar": 62
+      },
+      "revId": "3baf1af36160208e5d63609ee1d70ada3b3f7978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
