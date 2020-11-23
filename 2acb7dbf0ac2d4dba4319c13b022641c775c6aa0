@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7460b3ad_fc623cce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-11-23T05:08:30Z",
+      "side": 1,
+      "message": "LGTM. We should rethink this approach in future, cron jobs might end up writing to the wrong realm by mistake and cleaning it up would be a mess.",
+      "revId": "2acb7dbf0ac2d4dba4319c13b022641c775c6aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
