@@ -229,6 +229,30 @@
       },
       "revId": "3baf1af36160208e5d63609ee1d70ada3b3f7978",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bfeadda_9d20558e",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-23T20:36:24Z",
+      "side": 1,
+      "message": "I want to push back against landing a public API in an incomplete or unstable state, although it is acceptable if sean understands that between these CLs landing the API is unstable.\n\nI don\u0027t see the \"CL should only have one concern\" as a problem, because I see this change as adding a new library with a new API and not separate rename and fix operations.  If we were to break it into two CLs, it should be \"add new library\" and \"make tls command use new library\", not \"rename to new library\" and \"change/break public API\".\n\nIf sean okays, I can LGTM to avoid excessive bikeshedding.",
+      "parentUuid": "ce1001da_bb737768",
+      "range": {
+        "startLine": 37,
+        "startChar": 15,
+        "endLine": 37,
+        "endChar": 62
+      },
+      "revId": "3baf1af36160208e5d63609ee1d70ada3b3f7978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
