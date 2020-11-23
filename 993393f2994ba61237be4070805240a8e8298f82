@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e31912_d6f202b9",
+        "filename": "go/src/infra/cros/cmd/common-tls/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-23T20:45:48Z",
+      "side": 1,
+      "message": "Recommend hard coding these and not exposing options as there is currently no use case for configuring these.",
+      "range": {
+        "startLine": 63,
+        "startChar": 34,
+        "endLine": 63,
+        "endChar": 92
+      },
+      "revId": "993393f2994ba61237be4070805240a8e8298f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b14b796e_2a8157be",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-23T20:45:48Z",
+      "side": 1,
+      "message": "Recommend merging the next CL with this one and getting rid of configuring the key file.  There is no use case for this AFAIK so we shouldn\u0027t prematurely add the option.  If there is a use case later, then we can add the option.  We can deprecate the --ssh-key flag on the tls command and make it a no-op.",
+      "range": {
+        "startLine": 87,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 23
+      },
+      "revId": "993393f2994ba61237be4070805240a8e8298f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
