@@ -288,6 +288,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74e8bc8b_8ec9238c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-23T20:44:14Z",
+      "side": 1,
+      "message": "I see, blessing a built artifact into production is something practiced in infra as well.\n\nOne thing to note here, if something goes wrong in the built package and an engineer catches it, they fix the problem and rebuild (this should be very rare). Unless you are planning to auto roll third party built packages into production, is there a reason you\u0027d still want CQ+1 to build packages every time?\n\nAlso, each time we build a package, there\u0027s no idea of overwriting, but if there\u0027s any difference in the code, most likely newer PS will create a brand new package with a new instance id, thus making a new package (name may be same/most likely will). What that also means is, if dry runs build packages, we will end up with a lot of bad packages sitting in CIPD.",
+      "parentUuid": "61494569_f35eba97",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dbc6b06_27ce59f5",
         "filename": "recipes/recipe_modules/support_3pp/create.py",
         "patchSetId": 10
