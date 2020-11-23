@@ -33,6 +33,24 @@
       "message": "The operation is not guaranteed to be done after WaitOperation returns.  You need to call it in a loop and check for done.\n\nYou likely want a helper function for that.",
       "revId": "3b9246e3680f47b5f9e183d486be5f9af3df2940",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f462bda_c680665f",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-11-23T21:23:01Z",
+      "side": 1,
+      "message": "If it\u0027s not done, maybe return an error since it might mean that it timed out?\n\nBecause no timeout was passed into the |WaitOperationRequest|",
+      "parentUuid": "789ec0f4_303b8818",
+      "revId": "3b9246e3680f47b5f9e183d486be5f9af3df2940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
