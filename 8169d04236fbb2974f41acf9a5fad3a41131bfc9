@@ -247,6 +247,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe489cab_dda6bd76",
+        "filename": "chromeperf/src/chromeperf/pinpoint/models/compare/compare.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-11-23T04:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb0940c7_bba1eb68",
+      "revId": "8169d04236fbb2974f41acf9a5fad3a41131bfc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86bdf5eb_0921ec4b",
@@ -282,6 +300,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e73582f_695de1d0",
+        "filename": "chromeperf/src/chromeperf/pinpoint/workflows/bisection.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-11-23T04:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0398736e_9fca3f2d",
+      "revId": "8169d04236fbb2974f41acf9a5fad3a41131bfc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba5aaba2_8777f036",
+        "filename": "chromeperf/src/chromeperf/pinpoint/workflows/bisection.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-11-23T04:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0398736e_9fca3f2d",
+      "revId": "8169d04236fbb2974f41acf9a5fad3a41131bfc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3911b15b_1f050e0c",
@@ -295,6 +349,30 @@
       "writtenOn": "2020-11-19T23:34:02Z",
       "side": 1,
       "message": "We already have a common place where we put these fakes:\n\nhttps://source.chromium.org/chromium/infra/infra/+/master:chromeperf/tests/test_utils.py",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 29
+      },
+      "revId": "8169d04236fbb2974f41acf9a5fad3a41131bfc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dacbbbfc_b19c89af",
+        "filename": "chromeperf/tests/bisection_test.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-11-23T04:30:55Z",
+      "side": 1,
+      "message": "Ack.\n\nAs this is used via a fixture (so that it has automatic access to the datastore_client), would it need to be in conftest.py instead?\n\nAs there\u0027s currently no demand for this fake outside this module, I think I\u0027ll submit it without moving these, and if/when we want to re-use this fake in another test module we can move it out then.",
+      "parentUuid": "3911b15b_1f050e0c",
       "range": {
         "startLine": 200,
         "startChar": 0,
