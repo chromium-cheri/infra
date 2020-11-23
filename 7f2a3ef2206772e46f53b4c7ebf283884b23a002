@@ -270,6 +270,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61494569_f35eba97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-11-23T20:28:27Z",
+      "side": 1,
+      "message": "I am thinking to actually upload the package to CIPD when CQ+1, so that developers could verify the package before landing the change, but the recipe will run in experimental mode.\n\nAlso, we can create a separate service account for trybot and grant it writer permission to a fixed directory in CIPD, which should make the flow more secure.\n\n(A scarier fact is that currently we are relying on developers to upload the artifacts for chromium/src)",
+      "parentUuid": "34c589b2_7f5180f3",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dbc6b06_27ce59f5",
         "filename": "recipes/recipe_modules/support_3pp/create.py",
         "patchSetId": 10
