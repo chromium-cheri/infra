@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c277ac91_9e95fea2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-11-23T20:10:35Z",
+      "side": 1,
+      "message": "PTAL. I think the hang is in Buildbucket tests. I was not able to reproduce it locally. I suspect it is caused by some unmocked dependency in tests that use ndb. It has tendency to hang there.",
+      "revId": "5bfcfd271105f640e9bf869ab64ad56b736f9a82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
