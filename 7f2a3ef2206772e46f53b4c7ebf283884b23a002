@@ -212,6 +212,58 @@
       "parentUuid": "482691bf_709e71a5",
       "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be3f553_de13f5ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-23T04:05:54Z",
+      "side": 1,
+      "message": "This idea could work, but I\u0027d love to not have to set the package name in the spec proto if we can avoid it.\n\nA couple of other options:\n1) Put the 3pp definitions under third_party/3pp/\u003cpackagename\u003e/ , then it would work the same as infra/3pp.\n2) Support this specific naming scheme, so if the directory name is \"3pp\" it will assume the parent directory name is actually the package name.\n\nThoughts?",
+      "parentUuid": "08971277_034c1d4e",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbc6b06_27ce59f5",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-23T04:05:54Z",
+      "side": 1,
+      "message": "CIPD",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35fba1d6_d03b01d0",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-23T04:05:54Z",
+      "side": 1,
+      "message": "Specify the argument name for optional parameters (e.g. force_upload\u003dforce_upload)",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
