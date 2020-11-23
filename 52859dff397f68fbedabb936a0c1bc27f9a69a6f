@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07018567_b671b1e2",
+        "filename": "go/src/infra/tools/provenance/provenance_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-11-23T17:27:49Z",
+      "side": 1,
+      "message": "Consider using time.Duration to make it more readable. i.e. this becomes (DefaultExp \u003d 6 * time.Month)\n\nSee: https://pkg.go.dev/time#Duration",
+      "revId": "52859dff397f68fbedabb936a0c1bc27f9a69a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
