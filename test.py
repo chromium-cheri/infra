@@ -149,6 +149,7 @@ for module in modules:
   if not any(flag.startswith('--html-report-subdir') for flag in module_flags):
     module_flags.append('--html-report-subdir=%s' % module_path)
   cmd = [python_bin, expect_tests_path, command, module] + module_flags
+  print('!!!!!', cmd)
   module_exit_code = subprocess.call(cmd)
   exit_code = module_exit_code or exit_code
   if module_exit_code:
