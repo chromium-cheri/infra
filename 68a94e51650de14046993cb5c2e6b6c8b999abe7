@@ -33,6 +33,24 @@
       "message": "Based on our conversation, I\u0027m surprised this didn\u0027t require \"cygpath -w\" as in https://source.chromium.org/chromium/infra/infra/+/master:3pp/cpython/install_win.sh;l\u003d16;drc\u003db8dbde6c72f95854f5f54bdef720b7598ba840b5\n\nBut if you\u0027ve tested it, LGTM\n",
       "revId": "68a94e51650de14046993cb5c2e6b6c8b999abe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2f655fb_57b86210",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-23T07:35:04Z",
+      "side": 1,
+      "message": "Sorry about the confusion. I meant current(at the time) PS (22) should work, as well as with cygpath (PS23) is also working if I execute the same shell command from the bot.\n\nSomehow it is not working from recipe. My suspicion is how git_bash does non-interactive cli.\n\nThat is the only difference I can spot, because previously it used python which seems to have no problem.\n\nI am not sure how to proceed.",
+      "parentUuid": "13819647_0a90f478",
+      "revId": "68a94e51650de14046993cb5c2e6b6c8b999abe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
