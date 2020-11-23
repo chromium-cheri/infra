@@ -234,6 +234,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab8d7b36_202dc066",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-11-23T18:19:25Z",
+      "side": 1,
+      "message": "I will vote for #2, and make the change accordingly.\n\nIn chromium/src, there are at least 6 of packages that sit outside of third_party(https://source.chromium.org/search?q\u003dfile:cipd.yaml%20-file:third_party\u0026sq\u003d\u0026ss\u003dchromium%2Fchromium%2Fsrc), #1 does not work well for them.",
+      "parentUuid": "8be3f553_de13f5ea",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dbc6b06_27ce59f5",
         "filename": "recipes/recipe_modules/support_3pp/create.py",
         "patchSetId": 10
@@ -245,6 +263,24 @@
       "writtenOn": "2020-11-23T04:05:54Z",
       "side": 1,
       "message": "CIPD",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9625bea_4a6eda1e",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-11-23T18:19:25Z",
+      "side": 1,
+      "message": "Acked. Will update it in the next patchset",
+      "parentUuid": "8dbc6b06_27ce59f5",
       "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -262,6 +298,24 @@
       "writtenOn": "2020-11-23T04:05:54Z",
       "side": 1,
       "message": "Specify the argument name for optional parameters (e.g. force_upload\u003dforce_upload)",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "525deab6_5ceb6d89",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-11-23T18:19:25Z",
+      "side": 1,
+      "message": "According to https://source.chromium.org/search?q\u003densure_uploaded%20file:cipd_spec.py, \"latest\" and \"extra_tags\" are also optional.\nI would either add names for all of them, or just keep as it is.\nSuggestions?",
+      "parentUuid": "35fba1d6_d03b01d0",
       "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
