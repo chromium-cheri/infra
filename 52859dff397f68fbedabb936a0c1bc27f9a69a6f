@@ -16,6 +16,24 @@
       "message": "Consider using time.Duration to make it more readable. i.e. this becomes (DefaultExp \u003d 6 * time.Month)\n\nSee: https://pkg.go.dev/time#Duration",
       "revId": "52859dff397f68fbedabb936a0c1bc27f9a69a6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e02d02_f987d80d",
+        "filename": "go/src/infra/tools/provenance/provenance_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-11-23T18:17:12Z",
+      "side": 1,
+      "message": "Since usage of numeric comp is pretty limited (just once) and precision of time.Duration is nano seconds (int64), whereas we have int32 and only require secs precision, after discussing offline, we decided to skip it 😊",
+      "parentUuid": "07018567_b671b1e2",
+      "revId": "52859dff397f68fbedabb936a0c1bc27f9a69a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
