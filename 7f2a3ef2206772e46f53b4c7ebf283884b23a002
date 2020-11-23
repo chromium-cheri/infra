@@ -194,6 +194,24 @@
       "message": "Sorry for the delay, I\u0027m just starting to look this over.\n\nWhat\u0027s the use case for force_upload? Typically a given package version in CIPD is supposed to be immutable, so if we needed to force creation of a new package we\u0027d increment the patch version.\n",
       "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e692f3b6_a32dea1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-11-23T02:30:34Z",
+      "side": 1,
+      "message": "Hi Brain,\n|force_upload| is added to support the trybot usage, where 3pp runs under experimental mode. Developers may CQ+1 their CL multiple times or upload multiple patchsets. It will be an issue if the package cannot be overwritten by the newer patchset.\n\nNote that |force_upload| will be False when used for CI bot.",
+      "parentUuid": "482691bf_709e71a5",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
