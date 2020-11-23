@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3206e4_14ec76df",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-23T22:21:23Z",
+      "side": 1,
+      "message": "Recommend Tunnel as sshtunnel.SSHTunnel is especially redundant.",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 14
+      },
+      "revId": "fa18a2d1fd8941584efd4bd484e894d7bd869145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4578dd48_6ecd629a",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-23T22:21:23Z",
+      "side": 1,
+      "message": "This can be a ssh.Client.",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 42
+      },
+      "revId": "fa18a2d1fd8941584efd4bd484e894d7bd869145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09427261_3721a13f",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-23T22:21:23Z",
+      "side": 1,
+      "message": "It looks like this should be a part of the constructor NewSSHTunnel().",
+      "revId": "fa18a2d1fd8941584efd4bd484e894d7bd869145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e67c2544_d02d125a",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-23T22:21:23Z",
+      "side": 1,
+      "message": "Why do you need a pool for this?  You will only have one listener per tunnel.",
+      "range": {
+        "startLine": 58,
+        "startChar": 19,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "fa18a2d1fd8941584efd4bd484e894d7bd869145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c293dddb_9140d5af",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-23T22:21:23Z",
+      "side": 1,
+      "message": "These errors should be handled rather than crashing.  These panics will crash the entire program (which is currently the single TLW service used for all of the DUTs on a drone).",
+      "revId": "fa18a2d1fd8941584efd4bd484e894d7bd869145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eab2f9b_0d9a71af",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-23T22:21:23Z",
+      "side": 1,
+      "message": "This is blocking and does not run at the same time as \u003c-s.interrupt.  So if we try to interrupt and this function is accepting a connection, it will block forever waiting for a connection.  You need to wait for interrupts in parallel and call listener.Close() to stop it.",
+      "revId": "fa18a2d1fd8941584efd4bd484e894d7bd869145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
