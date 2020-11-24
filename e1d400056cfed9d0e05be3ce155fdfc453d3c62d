@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ed83e2_3fdf129b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-11-24T05:18:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f8b3dac_4aa9160b",
+      "range": {
+        "startLine": 714,
+        "startChar": 5,
+        "endLine": 714,
+        "endChar": 18
+      },
+      "revId": "e1d400056cfed9d0e05be3ce155fdfc453d3c62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21fad830_bf8859a9",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-24T05:00:19Z",
       "side": 1,
       "message": "maybe something like \u0027seen\u0027 would be more descriptive?",
+      "range": {
+        "startLine": 715,
+        "startChar": 1,
+        "endLine": 715,
+        "endChar": 2
+      },
+      "revId": "e1d400056cfed9d0e05be3ce155fdfc453d3c62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "563eddcb_c8a0abbc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-11-24T05:18:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21fad830_bf8859a9",
       "range": {
         "startLine": 715,
         "startChar": 1,
