@@ -342,6 +342,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "859553bb_481d243e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-24T01:44:42Z",
+      "side": 1,
+      "message": "Totally understand wanting to have a mechanism to test changes to the 3pp packages before they are submitted.\n\nHistorically, we\u0027ve done this by having devs run the recipe locally, using https://source.chromium.org/chromium/infra/infra/+/master:3pp/run_locally.sh , which uploads to the experimental/\u003cusername\u003e prefix. It does require you to have a machine of the same OS/platform that you want to test. There is also run_remotely.sh in that directory which is intended to do the same thing but on Swarming, it\u0027s currently broken ( https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1082598 ).\n\nI do think it would be an improvement for testing, if these packages could be built automatically by the trybots. It does risk accumulating a large number of bad packages in CIPD, as Akash said, and we\u0027d want to make sure the packages are restricted to experimental. I think it might make sense to hold off on that part of the change for now so it\u0027s not blocking your other work, while we figure out a good design.\n\nAnyone know if CIPD exposes GCS\u0027s object TTL features ( https://cloud.google.com/storage/docs/lifecycle ) ?",
+      "parentUuid": "12dd5464_97ea031f",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dbc6b06_27ce59f5",
         "filename": "recipes/recipe_modules/support_3pp/create.py",
         "patchSetId": 10
@@ -406,6 +424,24 @@
       "side": 1,
       "message": "According to https://source.chromium.org/search?q\u003densure_uploaded%20file:cipd_spec.py, \"latest\" and \"extra_tags\" are also optional.\nI would either add names for all of them, or just keep as it is.\nSuggestions?",
       "parentUuid": "35fba1d6_d03b01d0",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a9afe4d_56ae929d",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-24T01:44:42Z",
+      "side": 1,
+      "message": "Well, it turns out this isn\u0027t part of any Python style guide (I thought it was), so it\u0027s just a personal preference. I will leave it up to you whether to leave it as-is or add the name for both.",
+      "parentUuid": "525deab6_5ceb6d89",
       "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
