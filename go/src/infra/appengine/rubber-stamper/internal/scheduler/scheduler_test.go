@@ -22,6 +22,7 @@ import (
 
 	"infra/appengine/rubber-stamper/config"
 	rsgerrit "infra/appengine/rubber-stamper/internal/gerrit"
+	"infra/appengine/rubber-stamper/internal/util"
 	"infra/appengine/rubber-stamper/tasks/taskspb"
 )
 
@@ -42,6 +43,7 @@ func TestScheduleReviews(t *testing.T) {
 			})
 			return cfg
 		})
+		ctx, _ = util.SetupServiceAccountName(ctx)
 
 		ctl := gomock.NewController(t)
 		defer ctl.Finish()

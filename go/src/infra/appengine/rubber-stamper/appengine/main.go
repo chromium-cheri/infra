@@ -16,6 +16,7 @@ import (
 
 	"infra/appengine/rubber-stamper/cron"
 	"infra/appengine/rubber-stamper/internal/gerrit"
+	"infra/appengine/rubber-stamper/internal/util"
 )
 
 func main() {
@@ -26,7 +27,12 @@ func main() {
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {
-		srv.Context = gerrit.Setup(srv.Context)
+		ctx := gerrit.Setup(srv.Context)
+		ctx, err := util.SetupServiceAccountName(ctx)
+		if err != nil {
+			return err
+		}
+		srv.Context = ctx
 
 		basemw := router.NewMiddlewareChain()
 		srv.Routes.GET("/hello-world", router.MiddlewareChain{}, func(c *router.Context) {
