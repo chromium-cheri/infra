@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23977c8d_1898942f",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/reviewer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-24T21:00:04Z",
+      "side": 1,
+      "message": "I see! Done",
+      "parentUuid": "5bb0b3de_d8c5e13a",
+      "range": {
+        "startLine": 41,
+        "startChar": 10,
+        "endLine": 41,
+        "endChar": 68
+      },
+      "revId": "b0727da1d51c659b2e30316d1e2012a318b08faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e2b1790_97511be5",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62515be9_21e9504a",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/reviewer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-24T21:00:04Z",
+      "side": 1,
+      "message": "I see! Fixed",
+      "parentUuid": "1e2b1790_97511be5",
+      "range": {
+        "startLine": 50,
+        "startChar": 125,
+        "endLine": 50,
+        "endChar": 126
+      },
+      "revId": "b0727da1d51c659b2e30316d1e2012a318b08faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e65ec14_d78e8109",
@@ -77,6 +125,30 @@
       "writtenOn": "2020-11-24T17:19:08Z",
       "side": 1,
       "message": "should there be a more explicit log message here?",
+      "range": {
+        "startLine": 62,
+        "startChar": 16,
+        "endLine": 62,
+        "endChar": 17
+      },
+      "revId": "b0727da1d51c659b2e30316d1e2012a318b08faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "138d1b75_6fae7212",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/reviewer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-24T21:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e65ec14_d78e8109",
       "range": {
         "startLine": 62,
         "startChar": 16,
