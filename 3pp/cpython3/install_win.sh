@@ -9,6 +9,9 @@ set -o pipefail
 
 PREFIX="$1"
 
+# Extracts all the *.msi files locally.
+./raw_source_0.exe /layout "$(cygpath -w "$(pwd)")""\\" /quite InstallAllUsers=0 Include_launcher=0 Include_test=0 SimpleInstall=1
+
 # Remove all .msi bits we don't want.
 rm -vrf -- *_d.msi *_pdb.msi test.msi tcl*.msi doc.msi dev.msi launcher.msi \
   path.msi pip.msi tools.msi
