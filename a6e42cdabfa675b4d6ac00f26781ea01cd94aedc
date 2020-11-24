@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89dee747_1ef9396b",
+        "filename": "go/src/infra/cros/cmd/common-tls/wellknown_ssh_key.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-24T21:51:39Z",
+      "side": 1,
+      "message": "nit: the variable names here are very verbose considering there are no other keys that they need to be differentiated from.  Just as clear to use sshKeyContent and sshSigner",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 26
+      },
+      "revId": "a6e42cdabfa675b4d6ac00f26781ea01cd94aedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
