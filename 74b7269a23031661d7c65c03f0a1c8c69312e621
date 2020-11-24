@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50dd9f79_f7532ff4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-11-24T10:42:49Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "74b7269a23031661d7c65c03f0a1c8c69312e621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80971dd3_5af14ec5",
+        "filename": "chromeperf/src/chromeperf/pinpoint/service/__init__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-11-24T10:42:49Z",
+      "side": 1,
+      "message": "This recursion looks serious and tricky (and I just noticed it now). 😊",
+      "range": {
+        "startLine": 90,
+        "startChar": 20,
+        "endLine": 91,
+        "endChar": 34
+      },
+      "revId": "74b7269a23031661d7c65c03f0a1c8c69312e621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
