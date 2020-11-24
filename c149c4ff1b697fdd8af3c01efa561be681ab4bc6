@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe1d0c9_c7abe278",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-11-24T19:25:25Z",
+      "side": 1,
+      "message": "+toolchain folks: Your automation already adds a dummy arg to the `skylab create-test` command to workaround this bug. I don\u0027t expect this change to break that workflow, but just in case.\n\nAlso, once this lands, it should be possible to remove the workaround from your script(s).",
+      "revId": "c149c4ff1b697fdd8af3c01efa561be681ab4bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b38f3c69_90f743f6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/recipe/recipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-11-24T19:25:25Z",
+      "side": 1,
+      "message": "Only do this if there are non-trivial autotest args?\n\nIt\u0027d be weird to always include this dummy.",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 56
+      },
+      "revId": "c149c4ff1b697fdd8af3c01efa561be681ab4bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
