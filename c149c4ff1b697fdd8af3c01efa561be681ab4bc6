@@ -39,6 +39,30 @@
       },
       "revId": "c149c4ff1b697fdd8af3c01efa561be681ab4bc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d61fa536_c31568ea",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/recipe/recipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-11-24T19:43:55Z",
+      "side": 1,
+      "message": "Makes sense. Added condition and tests.",
+      "parentUuid": "b38f3c69_90f743f6",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 56
+      },
+      "revId": "c149c4ff1b697fdd8af3c01efa561be681ab4bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
