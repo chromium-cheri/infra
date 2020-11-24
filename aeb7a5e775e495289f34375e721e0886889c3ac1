@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17056ef8_72085b9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-11-24T23:24:40Z",
+      "side": 1,
+      "message": "Please add a test message to the commit showing how you tested this.",
+      "revId": "aeb7a5e775e495289f34375e721e0886889c3ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7abe9383_def5d6d9",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-11-24T23:24:40Z",
+      "side": 1,
+      "message": "NIT: I think extraTags should be on its own line, unless gofmt disagrees.",
+      "revId": "aeb7a5e775e495289f34375e721e0886889c3ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
