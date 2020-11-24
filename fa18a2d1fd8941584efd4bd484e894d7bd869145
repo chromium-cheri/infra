@@ -119,6 +119,46 @@
       "message": "This is blocking and does not run at the same time as \u003c-s.interrupt.  So if we try to interrupt and this function is accepting a connection, it will block forever waiting for a connection.  You need to wait for interrupts in parallel and call listener.Close() to stop it.",
       "revId": "fa18a2d1fd8941584efd4bd484e894d7bd869145",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4261d2f_1b13ccd4",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-11-24T03:33:41Z",
+      "side": 1,
+      "message": "Make this a simple helper function.",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "fa18a2d1fd8941584efd4bd484e894d7bd869145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39ad7dca_611f9d4b",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-11-24T03:33:41Z",
+      "side": 1,
+      "message": "Do we really need this since we are using waiting group?",
+      "revId": "fa18a2d1fd8941584efd4bd484e894d7bd869145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
