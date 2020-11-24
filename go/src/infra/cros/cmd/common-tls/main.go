@@ -15,6 +15,8 @@ import (
 	"time"
 
 	"google.golang.org/grpc"
+
+	"infra/cros/tlslib"
 )
 
 var (
@@ -56,7 +58,7 @@ func innerMain() error {
 		return err
 	}
 	log.Printf("CommonServer listening at address %v", l.Addr())
-	s, err := newServer(conn, SSHAuthDefault)
+	s, err := tlslib.NewServer(conn, tlslib.SSHAuthDefault)
 	if err != nil {
 		return err
 	}
