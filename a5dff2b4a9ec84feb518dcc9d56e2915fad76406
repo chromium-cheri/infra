@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b8a1206_763318d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-11-24T04:42:58Z",
+      "side": 1,
+      "message": "Actually I am not attempting to switch SoM to use RPC instead of bigquery for analyzers, since this will require a really big change, and the benefit it bring is just reducing cost (which we already reduce ~70% in the last quarter). So I think it\u0027s not worth it to do that.\n\nWhat I\u0027m trying to do here is our Q4 KR \"Make SoM not showing builds from deleted builders\", since it is a very frequently complained bugs in SoM, especially with branch sheriffs.\n\nTo do that, for the list of alerts SoM generates, I grouped them by bucket, and query BuildBucket for the latest list of builders for those bucket, and use it as a filter.\n\nHappy to chat more about it.",
+      "parentUuid": "95a72905_93271b64",
+      "revId": "a5dff2b4a9ec84feb518dcc9d56e2915fad76406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "093428fc_eee07e9f",
