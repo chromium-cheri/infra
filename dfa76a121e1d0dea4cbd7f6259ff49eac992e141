@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a5ae0c6_a5b33748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-11-24T19:19:39Z",
+      "side": 1,
+      "message": "Test run showing addition of dummy arg:\n\n$ ./skylab create-test -board hatch -pool DUT_POOL_QUOTA -qs-account legacypool-suites -image hatch-release/R89-13609.0.0 -test-args \"tast_expr\u003dvideo.PlaybackPerf\" tast.generic\nCreated request at https://ci.chromium.org/p/chromeos/builders/testplatform/cros_test_platform/b8862723647164921792\n",
+      "revId": "dfa76a121e1d0dea4cbd7f6259ff49eac992e141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
