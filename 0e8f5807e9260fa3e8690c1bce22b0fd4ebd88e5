@@ -34,6 +34,24 @@
       "parentUuid": "ca3f6198_49d803dc",
       "revId": "0e8f5807e9260fa3e8690c1bce22b0fd4ebd88e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e3e8a3_065ea172",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/util/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-11-24T21:21:49Z",
+      "side": 1,
+      "message": "Beware of premature optimization.\n\nBut if you are into optimization, then check how context.Context.WithValue is implemented by default -- traversing linked list isn\u0027t really cheap. So, if you really want to save cycles, then pass the serviceAccount value explicitly.",
+      "parentUuid": "f63f5294_1d0747f8",
+      "revId": "0e8f5807e9260fa3e8690c1bce22b0fd4ebd88e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
