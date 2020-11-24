@@ -6,9 +6,14 @@ package reviewer
 
 import (
 	"context"
+	"strings"
+
+	"go.chromium.org/luci/common/logging"
+	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 
 	"infra/appengine/rubber-stamper/config"
 	"infra/appengine/rubber-stamper/internal/gerrit"
+	"infra/appengine/rubber-stamper/internal/util"
 	"infra/appengine/rubber-stamper/tasks/taskspb"
 )
 
@@ -33,8 +38,31 @@ func ReviewChange(ctx context.Context, t *taskspb.ChangeReviewTask) error {
 	}
 	if len(invalidFiles) > 0 {
 		// Invalid BenignFileChange.
-		// TODO: leave comments in Gerrit
-		// TODO: remove reviewer in Gerrit.
+		msg := "The change does not follow the pattern of BenignFileChange. The following files are invalid: "
+		msg = msg + strings.Join(invalidFiles[:], ", ")
+		setReviewReq := &gerritpb.SetReviewRequest{
+			Number:     t.Number,
+			RevisionId: t.Revision,
+			Message:    msg,
+		}
+		_, err := gc.SetReview(ctx, setReviewReq)
+		if err != nil {
+			logging.WithError(err).Errorf(ctx, "failed to leave comment for host %s, cl %d, revision %s", t.Host, t.Number, t.Revision)
+		}
+
+		sa, err := util.GetServiceAccountName(ctx)
+		if err != nil {
+			return err
+		}
+		deleteReviewerReq := &gerritpb.DeleteReviewerRequest{
+			Number:    t.Number,
+			AccountId: sa,
+		}
+		_, err = gc.DeleteReviewer(ctx, deleteReviewerReq)
+		if err != nil {
+			return err
+		}
+
 		return nil
 	}
 
