@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42db45d7_08f89741",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-11-24T17:13:42Z",
+      "side": 1,
+      "message": "LGTM with wording nits",
+      "revId": "b0727da1d51c659b2e30316d1e2012a318b08faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bb0b3de_d8c5e13a",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/reviewer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-11-24T17:13:42Z",
+      "side": 1,
+      "message": "This isn\u0027t a super clear message to users. What about:\n\n\"The change cannot be auto-reviewed. The following files do not match the benign file configuration.\"\n\nAlso, I\u0027d leave a TODO for a learn more go link, either a README or a google doc or something where users can learn what the config looks like, what classes of CLs are safe, and how to send a CL to update the config to add a fileset",
+      "range": {
+        "startLine": 41,
+        "startChar": 10,
+        "endLine": 41,
+        "endChar": 68
+      },
+      "revId": "b0727da1d51c659b2e30316d1e2012a318b08faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
