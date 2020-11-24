@@ -360,6 +360,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9970a1c_591b77d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-11-24T02:11:44Z",
+      "side": 1,
+      "message": "Thanks Brain. I agree to hold off on the |force_upload| part, as it brings risk and might also be premature optimization.\n\nAkash and I had an offline chat and here are the changes we think are needed:\n* Support the specific naming scheme, so if the directory name is \"3pp\" it will assume the parent directory name is actually the package name.\n* Support same CIPD package name with different CIPD package path (Probably just use the full CIPD package path as the key in |load_packages_from_path|). Given CIPD is a tree structure, it should be common to have same CIPD package names. So we think 3pp should also support this. And we do have such use case in https://source.chromium.org/search?q\u003dfile:cipd.yaml%20captured_sites\n\nThese might require some large scope of change, but it will make support_3pp more scalable and flexible.\n\nDo these sound good to you?",
+      "parentUuid": "859553bb_481d243e",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dbc6b06_27ce59f5",
         "filename": "recipes/recipe_modules/support_3pp/create.py",
         "patchSetId": 10
@@ -442,6 +460,24 @@
       "side": 1,
       "message": "Well, it turns out this isn\u0027t part of any Python style guide (I thought it was), so it\u0027s just a personal preference. I will leave it up to you whether to leave it as-is or add the name for both.",
       "parentUuid": "525deab6_5ceb6d89",
+      "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6417872_252db72d",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-11-24T02:11:44Z",
+      "side": 1,
+      "message": "Acked. Thanks!",
+      "parentUuid": "6a9afe4d_56ae929d",
       "revId": "7f2a3ef2206772e46f53b4c7ebf283884b23a002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
