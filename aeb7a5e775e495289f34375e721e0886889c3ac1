@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df8079ad_9a640d02",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/inventory-common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-11-24T23:33:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1e77d33_89639ece",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "aeb7a5e775e495289f34375e721e0886889c3ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7abe9383_def5d6d9",
@@ -54,6 +78,24 @@
       "writtenOn": "2020-11-24T23:24:40Z",
       "side": 1,
       "message": "NIT: I think extraTags should be on its own line, unless gofmt disagrees.",
+      "revId": "aeb7a5e775e495289f34375e721e0886889c3ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d7ead4_881a4058",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-11-24T23:33:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7abe9383_def5d6d9",
       "revId": "aeb7a5e775e495289f34375e721e0886889c3ac1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +136,30 @@
       "writtenOn": "2020-11-24T23:32:39Z",
       "side": 1,
       "message": "I think that\u0027s my fault. I did `\u003c 1` originally because the non-negativeness is not enforced by the type system. I think using `\u003d\u003d 0` is idiomatic when the LHS of the comparison is headed by `len`.",
+      "parentUuid": "5ea29a29_93a8ff40",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 32
+      },
+      "revId": "aeb7a5e775e495289f34375e721e0886889c3ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f930c16_50ce4ae4",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/release-duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-11-24T23:33:35Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "5ea29a29_93a8ff40",
       "range": {
         "startLine": 119,
