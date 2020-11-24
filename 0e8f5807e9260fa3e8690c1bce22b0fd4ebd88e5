@@ -16,6 +16,24 @@
       "message": "why do you want to stick into context, if it\u0027s already obtainable from context?\n\nie why shouldn\u0027t this do:\n\n        signer :\u003d auth.GetSigner(ctx)\n\tif signer \u003d\u003d nil {\n\t\treturn ctx, errors.New(\"failed to get the Signer instance representing the service\")\n\t}\n\tinfo, err :\u003d signer.ServiceInfo(ctx)\n\tif err !\u003d nil {\n\t\treturn ctx, err\n\t}\n\treturn info.ServiceAccountName\n\n?",
       "revId": "0e8f5807e9260fa3e8690c1bce22b0fd4ebd88e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f63f5294_1d0747f8",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/util/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-11-24T20:41:34Z",
+      "side": 1,
+      "message": "I see. Just fixed. I was just thinking it could save some time to put it in the context?",
+      "parentUuid": "ca3f6198_49d803dc",
+      "revId": "0e8f5807e9260fa3e8690c1bce22b0fd4ebd88e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
