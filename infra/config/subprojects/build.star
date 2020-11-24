@@ -36,6 +36,14 @@ recipes.led_recipes_tester(
     repo_name = "build",
 )
 
+# crbug.com/1149606: Experimental pre-warmer
+recipes.led_tot_warmer(
+    name = "led-tot-warmer",
+    builder_to_warm = "linux_chromium_compile_dbg_ng_prewarmed",
+    cq_group = "build",
+    repo_name = "build",
+)
+
 # Recipes ecosystem.
 recipes.simulation_tester(
     name = "build-recipes-tests",
