@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a56344_dab8c074",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-11-25T05:28:10Z",
+      "side": 1,
+      "message": "@ayatane This is a first draft to get some feedback as I\u0027m new to this part of the infra stack.\n\nQuestions:\n- From my perspective, this is mostly writing a command-line wrapper around the TLS Provision API, so it can be invoked from the CI recipe. A bit like grpc_cli, but for a particular API. Do I need this at all or is there a more generic tool that can be used?\n\nAssuming the answer is \u0027yes, we need this\u0027:\n- Should the tool remain its current name (which is specific to my recipe) or be made a bit more generic e.g. \u0027tls_cli\u0027?\n- I notice for phosphorus, protobufs have been defined for all requests/responses. Is the same worth repeating here and if so what would be the correct namespace for those protobufs? This isn\u0027t test platform.\n\nContext: go/parallels-uprev-qanda, go/parallels-uprev-design.\n\nThanks.\n",
+      "revId": "16c72dd75d0daaad808d569d7bde53df65dbd406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
