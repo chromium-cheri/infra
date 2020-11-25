@@ -16,6 +16,24 @@
       "message": "I meant\n\n func SSHAuthDefault() Option{\n   return (s *server) error {\n \ts.sshConfig.Auth \u003d []ssh.AuthMethod{ssh.PublicKeys(wellknowRsaKeySigner)}\n \treturn nil\n   }\n }\n\nso that it\u0027s used as\n\n NewServer(c, SSHAuthDefault(), SomeOtherOption(blah))",
       "revId": "d761ff1f8af65a2f075984ca7e0e020e76766af2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e31d19_4f0c8304",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-11-25T02:29:46Z",
+      "side": 1,
+      "message": "Here are two things:\n1. Regarding naming, I\u0027d like something like\n  func SSHAuthFoo()...\n  func SSHAuthBar()...\n\n  var SSHAuthDefault :\u003d SSHAuthFoo  // Just change this line to switch the default option.\n\n2. Regarding make it a function or not, I don\u0027t want to make it a function because this option is a \"constant\". From the link of https://dave.cheney.net/2014/10/17/functional-options-for-friendly-apis, we can also find an example option of \"RawMode\". I think using a function only make sense when the option needs some paramters, e.g. SSHAuth(\"default\").",
+      "parentUuid": "623bdcdc_6821d5de",
+      "revId": "d761ff1f8af65a2f075984ca7e0e020e76766af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
