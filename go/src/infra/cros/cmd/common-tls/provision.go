@@ -637,9 +637,17 @@ func (s *server) provision(req *tls.ProvisionDutRequest, opName string) {
 
 		// Try to reconnect for a least 300 seconds.
 		// TODO(kimjae): Make this connection verification into a function.
-		for i := 0; i < 300; i++ {
+		for i := 0; ; i++ {
 			c, err = s.clientPool.Get(addr)
 			if err != nil {
+				if i == 300 {
+					setError(newOperationError(
+						codes.Aborted,
+						"provision: failed to connect to DUT after numerous attempts",
+						tls.ProvisionDutResponse_REASON_PROVISIONING_FAILED))
+					return
+
+				}
 				// Try to reconnect again after a delay.
 				time.Sleep(time.Second)
 				continue
