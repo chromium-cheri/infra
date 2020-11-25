@@ -6,15 +6,23 @@ package controller
 
 import (
 	"context"
+	"fmt"
+	"net/http"
 	"regexp"
 
 	"github.com/golang/protobuf/proto"
+	"go.chromium.org/chromiumos/infra/proto/go/device"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/gae/service/info"
+	"go.chromium.org/luci/grpc/prpc"
+	"go.chromium.org/luci/server/auth"
 
+	iv2api "infra/appengine/cros/lab_inventory/api/v1"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufslab "infra/unifiedfleet/api/v1/models/chromeos/lab"
+	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
 )
@@ -39,6 +47,11 @@ func createDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 		// Validate input
 		if err := validateCreateMachineLSE(ctx, machinelse, nil, machine); err != nil {
 			return errors.Annotate(err, "Validation error - Failed to Create ChromeOSMachineLSEDUT").Err()
+		}
+
+		// Validate device config
+		if err := validateDeviceConfig(ctx, machine); err != nil {
+			return errors.Annotate(err, "Validation error - Failed to create DUT").Err()
 		}
 
 		oldMachine := proto.Clone(machine).(*ufspb.Machine)
@@ -212,4 +225,47 @@ func assignServoPort(labstation *ufspb.MachineLSE, newServo *ufslab.Servo) {
 		}
 	}
 	return
+}
+
+// validateDeviceConfig checks if the corresponding device config exists in IV2
+//
+// Checks if the device configuration is known by querying IV2. Returns error if the device config doesn't exist.
+func validateDeviceConfig(ctx context.Context, dut *ufspb.Machine) error {
+	host := config.Get(ctx).CrosInventoryHost
+	t, err := auth.GetRPCTransport(ctx, auth.AsCredentialsForwarder)
+	if err != nil {
+		return errors.Annotate(err, "failed to get RPC transport to inventory service").Err()
+	}
+	ic := iv2api.NewInventoryPRPCClient(&prpc.Client{
+		C:    &http.Client{Transport: t},
+		Host: host,
+		Options: &prpc.Options{
+			UserAgent: fmt.Sprintf("%s/%s", info.AppID(ctx), info.VersionID(ctx)),
+		},
+	})
+
+	crosMachine := dut.GetChromeosMachine()
+	if crosMachine == nil {
+		return errors.Reason("Invalid machine type. Not a chrome OS machine").Err()
+	}
+
+	deviceConfig := &device.ConfigId{
+		PlatformId: &device.PlatformId{
+			Value: crosMachine.GetBuildTarget(),
+		},
+		ModelId: &device.ModelId{
+			Value: crosMachine.GetModel(),
+		},
+	}
+
+	resp, err := ic.DeviceConfigsExists(ctx, &iv2api.DeviceConfigsExistsRequest{
+		ConfigIds: []*device.ConfigId{deviceConfig},
+	})
+	if err != nil {
+		return errors.Annotate(err, "Device config validation failed").Err()
+	}
+	if !resp.GetExists()[0] {
+		return errors.Reason("Device config doesn't exist").Err()
+	}
+	return nil
 }
