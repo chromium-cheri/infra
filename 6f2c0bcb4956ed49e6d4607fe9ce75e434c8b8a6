@@ -16,6 +16,29 @@
       "message": "Now this is working and building the package. PTAL",
       "revId": "6f2c0bcb4956ed49e6d4607fe9ce75e434c8b8a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2512f06_54642e4c",
+        "filename": "3pp/cpython3/fetch.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-25T22:47:11Z",
+      "side": 1,
+      "message": "I\u0027d much prefer if we could discover all the filenames dynamically. Could you add a TODO for this if you agree?\n\nAlso, were you able to confirm that this is the same set of files that are fetched by running the installer with /layout ?",
+      "range": {
+        "startLine": 18,
+        "startChar": 18,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "6f2c0bcb4956ed49e6d4607fe9ce75e434c8b8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
