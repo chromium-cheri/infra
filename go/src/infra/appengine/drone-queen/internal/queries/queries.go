@@ -19,6 +19,14 @@ import (
 	"infra/appengine/drone-queen/internal/entities"
 )
 
+// TODO (anhdle): Remove this during full Satlab implementation.
+const (
+	// Managed is DUT in managed lab zone/hive.
+	Managed = ""
+	// Satlab is DUT in Satlab architechure zone/hive.
+	Satlab = "satlab"
+)
+
 // CreateNewDrone creates a new Drone datastore entity with a unique ID.
 // This function cannot be called in a transaction.
 func CreateNewDrone(ctx context.Context, now time.Time) (entities.DroneID, error) {
@@ -83,14 +91,17 @@ func getDroneDUTs(ctx context.Context, d entities.DroneID) ([]*entities.DUT, err
 // getUnassignedDUTs gets at most the specified number of unassigned
 // DUTs.  Draining DUTs are ignored.  This does not have to be run in
 // a transaction, but caveat emptor.  If n is less than zero, return
-// no DUTs.
-func getUnassignedDUTs(ctx context.Context, n int32) ([]*entities.DUT, error) {
+// no DUTs. z is the zone/hive the DUT/Drone belongs to.
+// TODO (anhdle): Update this during full Satlab implementation.
+func getUnassignedDUTs(ctx context.Context, n int32, z string) ([]*entities.DUT, error) {
 	if n < 0 {
 		return nil, nil
 	}
 	q := datastore.NewQuery(entities.DUTKind)
 	q = q.Eq(entities.AssignedDroneField, "")
 	q = q.Eq(entities.DrainingField, false)
+	// TODO (anhdle): Update this during full Satlab implementation.
+	q = q.Eq(entities.HiveField, z)
 	q = q.Ancestor(entities.DUTGroupKey(ctx))
 	q = q.Limit(n)
 	var duts []*entities.DUT
@@ -102,16 +113,18 @@ func getUnassignedDUTs(ctx context.Context, n int32) ([]*entities.DUT, error) {
 
 // AssignNewDUTs assigns new DUTs to the drone according to its load
 // indicators and current DUTs.  Returns the list of all DUTs assigned
-// to the drone.
+// to the drone. z is the zone/hive the DUT/Drone belongs to.
 //
 // This function needs to be run within a datastore transaction.
-func AssignNewDUTs(ctx context.Context, d entities.DroneID, li *api.ReportDroneRequest_LoadIndicators) ([]*entities.DUT, error) {
+func AssignNewDUTs(ctx context.Context, d entities.DroneID, li *api.ReportDroneRequest_LoadIndicators, z string) ([]*entities.DUT, error) {
 	currentDUTs, err := getDroneDUTs(ctx, d)
 	if err != nil {
 		return nil, errors.Annotate(err, "assign new DUTs to %v", d).Err()
 	}
 	dutsNeeded := uint32ToInt(li.GetDutCapacity()) - len(currentDUTs)
-	newDUTs, err := getUnassignedDUTs(ctx, int32(dutsNeeded))
+
+	// TODO (anhdle): Update this during full Satlab implementation.
+	newDUTs, err := getUnassignedDUTs(ctx, int32(dutsNeeded), z)
 	if err != nil {
 		return nil, errors.Annotate(err, "assign new DUTs to %v", d).Err()
 	}
