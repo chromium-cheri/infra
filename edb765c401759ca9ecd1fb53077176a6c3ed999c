@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aafbca26_b35f6044",
+        "filename": "go/src/infra/appengine/drone-queen/internal/entities/entities.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-11-25T18:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d44f293f_17693fd8",
+      "revId": "edb765c401759ca9ecd1fb53077176a6c3ed999c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5248af92_4e628e40",
@@ -65,6 +83,24 @@
       "writtenOn": "2020-11-23T20:14:47Z",
       "side": 1,
       "message": "Comments should be wrapped at around 80 chars",
+      "revId": "edb765c401759ca9ecd1fb53077176a6c3ed999c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56978a9b_3595a5ac",
+        "filename": "go/src/infra/appengine/drone-queen/internal/entities/entities.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-11-25T18:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5248af92_4e628e40",
       "revId": "edb765c401759ca9ecd1fb53077176a6c3ed999c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cffff7e_d356798e",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-11-25T18:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ccb11b8_99fb1a46",
+      "range": {
+        "startLine": 39,
+        "startChar": 11,
+        "endLine": 39,
+        "endChar": 15
+      },
+      "revId": "edb765c401759ca9ecd1fb53077176a6c3ed999c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca862ae8_de399278",
@@ -105,6 +165,24 @@
       "writtenOn": "2020-11-23T20:14:47Z",
       "side": 1,
       "message": "Needs todo here",
+      "revId": "edb765c401759ca9ecd1fb53077176a6c3ed999c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2869ac1e_ddcfe068",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-11-25T18:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca862ae8_de399278",
       "revId": "edb765c401759ca9ecd1fb53077176a6c3ed999c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +210,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12991952_07cc0eba",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/queries.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-11-25T18:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "681bf18b_f82b211b",
+      "range": {
+        "startLine": 24,
+        "startChar": 34,
+        "endLine": 24,
+        "endChar": 38
+      },
+      "revId": "edb765c401759ca9ecd1fb53077176a6c3ed999c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb90ea1c_344cdd84",
@@ -149,6 +251,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f214c7f8_4115c1e6",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/queries.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-11-25T18:43:10Z",
+      "side": 1,
+      "message": "Done. You are right, the current DUT would have empty string as hive, which won\u0027t effect the current assignment.",
+      "parentUuid": "eb90ea1c_344cdd84",
+      "revId": "edb765c401759ca9ecd1fb53077176a6c3ed999c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74d537dd_bf49b858",
@@ -162,6 +282,30 @@
       "writtenOn": "2020-11-23T20:14:47Z",
       "side": 1,
       "message": "needs better parameter name.  z is not useful for a new reader.  Parameters should be documented in the doc comment.",
+      "range": {
+        "startLine": 95,
+        "startChar": 53,
+        "endLine": 95,
+        "endChar": 54
+      },
+      "revId": "edb765c401759ca9ecd1fb53077176a6c3ed999c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64243b74_04e9fbf1",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/queries.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-11-25T18:43:10Z",
+      "side": 1,
+      "message": "Ack. I add to the comment, but the parameter z should be removed when full implementation.",
+      "parentUuid": "74d537dd_bf49b858",
       "range": {
         "startLine": 95,
         "startChar": 53,
