@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "222c70d3_6a972fb6",
+        "filename": "go/src/infra/appengine/rietveld-static/gen-static-tasks/background.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-11-25T00:31:18Z",
+      "side": 1,
+      "message": "Let me know if we should store more data to make static-gen easier. I suppose those two should be sufficient, but I can add more data if needed. Keep in mind, json would look like:\n\n  {Path: \"foo\", Private: false/true}",
+      "revId": "cbb9bfed4cf716aae582338900ab00987b5976a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
