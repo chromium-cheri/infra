@@ -16,6 +16,172 @@
       "message": "PTAL",
       "revId": "3b13a4d4a8067e4128fd97a1555f67ab05f85564",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8bedd3d_760b76ac",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-25T20:42:55Z",
+      "side": 1,
+      "message": "mix of spaces and tabs",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 5
+      },
+      "revId": "3b13a4d4a8067e4128fd97a1555f67ab05f85564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b5766d7_f5566e8b",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-25T20:42:55Z",
+      "side": 1,
+      "message": "these are totally parallelizable too and represent the bulk of the error.\nconsider\n\n  workC \u003c- func() error {\n    return dirmd.MigrateMetadata(dir)\n  }",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 38
+      },
+      "revId": "3b13a4d4a8067e4128fd97a1555f67ab05f85564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04af1d1f_b5f81c87",
+        "filename": "go/src/infra/tools/dirmd/migrate.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-25T20:42:55Z",
+      "side": 1,
+      "message": "not entirely correct, since we still need it in the root, but I assume we will keep it there",
+      "range": {
+        "startLine": 42,
+        "startChar": 34,
+        "endLine": 43,
+        "endChar": 23
+      },
+      "revId": "3b13a4d4a8067e4128fd97a1555f67ab05f85564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d92cb46e_f454f7d6",
+        "filename": "go/src/infra/tools/dirmd/migrate.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-25T20:42:55Z",
+      "side": 1,
+      "message": "note that if project is the only populated field, then it will result in an empty Monorail message.\nconsider adding\n\n  if proto.Equal(md.Monorail, emptyMonorail) { \n    md.Monorail \u003d nil\n  }",
+      "revId": "3b13a4d4a8067e4128fd97a1555f67ab05f85564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd973f9e_0be9139f",
+        "filename": "go/src/infra/tools/dirmd/migrate.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-25T20:42:55Z",
+      "side": 1,
+      "message": "prellocate filtered:\n\n  filtered \u003d make([]string, 0, len(lines))",
+      "revId": "3b13a4d4a8067e4128fd97a1555f67ab05f85564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ade934cd_41e19a74",
+        "filename": "go/src/infra/tools/dirmd/migrate.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-25T20:42:55Z",
+      "side": 1,
+      "message": "In Go, normally slices are never compared to nil because []string{} is also an empty slice.\ninstead len(filtered) !\u003d 0 is used",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 19
+      },
+      "revId": "3b13a4d4a8067e4128fd97a1555f67ab05f85564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f016bec_ea5366d4",
+        "filename": "go/src/infra/tools/dirmd/migrate.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-25T20:42:55Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 77,
+        "startChar": 5,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "3b13a4d4a8067e4128fd97a1555f67ab05f85564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd8e7e4f_538457a2",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-25T20:42:55Z",
+      "side": 1,
+      "message": "nit: if you add continue here\nthen all the code below can be unindented \u003d\u003e more readable",
+      "revId": "3b13a4d4a8067e4128fd97a1555f67ab05f85564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

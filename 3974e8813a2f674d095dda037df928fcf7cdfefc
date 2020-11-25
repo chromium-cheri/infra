@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdd36148_46b8437b",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-25T20:42:55Z",
+      "side": 1,
+      "message": "still, it would be used only in a short period of time, right? once we migrated all the files, we don\u0027t need it anymore.\nIf you prefer not to mark it as advanced, do you plan to remove it later? I\u0027d like to avoid this subcommand appearing forever in dirmd despite it being useful only in the past\n\n--\n\ni see another file has a comment to delete migration code, so SGTM",
+      "parentUuid": "5227fd04_edd4deed",
+      "revId": "3974e8813a2f674d095dda037df928fcf7cdfefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bc776ec_fc5a37ac",
