@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fd9df8c_f52f9a8e",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-25T20:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5631a783_d4de3115",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "3974e8813a2f674d095dda037df928fcf7cdfefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b3b7a1c_94d322b4",
@@ -60,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5227fd04_edd4deed",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-25T20:24:03Z",
+      "side": 1,
+      "message": "Part of my idea of adding this command is that we could ask developers to run it on directories they own, to help with the migration.",
+      "parentUuid": "8b3b7a1c_94d322b4",
+      "revId": "3974e8813a2f674d095dda037df928fcf7cdfefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6bc776ec_fc5a37ac",
         "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
         "patchSetId": 7
@@ -71,6 +113,30 @@
       "writtenOn": "2020-11-05T22:58:12Z",
       "side": 1,
       "message": "seems like a perfect candidate to process owners in parallel,\nsince there is a lot of IO\nhttps://pkg.go.dev/github.com/luci/luci-go/common/sync/parallel#WorkPool",
+      "range": {
+        "startLine": 47,
+        "startChar": 28,
+        "endLine": 47,
+        "endChar": 39
+      },
+      "revId": "3974e8813a2f674d095dda037df928fcf7cdfefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c794e35_98123369",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-25T20:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bc776ec_fc5a37ac",
       "range": {
         "startLine": 47,
         "startChar": 28,
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "042a9e4f_18b48790",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-25T20:24:03Z",
+      "side": 1,
+      "message": "Changed it to accept directories and recurse into subdirs",
+      "parentUuid": "9c64532f_8b4e2da6",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "3974e8813a2f674d095dda037df928fcf7cdfefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66b2a10e_ff36acd8",
@@ -117,6 +207,30 @@
       "writtenOn": "2020-11-05T22:58:12Z",
       "side": 1,
       "message": "maybe create it just once?",
+      "range": {
+        "startLine": 53,
+        "startChar": 21,
+        "endLine": 53,
+        "endChar": 40
+      },
+      "revId": "3974e8813a2f674d095dda037df928fcf7cdfefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b540f23_f6b0a66f",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-25T20:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66b2a10e_ff36acd8",
       "range": {
         "startLine": 53,
         "startChar": 21,
@@ -150,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d69cd425_8327a0dd",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-25T20:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b81a2ba5_ad8a9e53",
+      "range": {
+        "startLine": 26,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 13
+      },
+      "revId": "3974e8813a2f674d095dda037df928fcf7cdfefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff2d8960_e5d6c553",
@@ -163,6 +301,30 @@
       "writtenOn": "2020-11-05T22:58:12Z",
       "side": 1,
       "message": "neither comment nor the function signature explains what is this string.\nplease give this return variable a name. With comments below:\n\n  func ReadOwners(dir string) (md *dirmdpb.Metadata, ignored []string, err error) {\n\nsame below",
+      "range": {
+        "startLine": 29,
+        "startChar": 48,
+        "endLine": 29,
+        "endChar": 54
+      },
+      "revId": "3974e8813a2f674d095dda037df928fcf7cdfefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e387b6e_059d4faa",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-25T20:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff2d8960_e5d6c553",
       "range": {
         "startLine": 29,
         "startChar": 48,
@@ -196,6 +358,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec3c33ff_234a6f57",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-25T20:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53511532_8f69b70b",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "revId": "3974e8813a2f674d095dda037df928fcf7cdfefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0173ca69_31f8ef16",
@@ -209,6 +395,30 @@
       "writtenOn": "2020-11-05T22:58:12Z",
       "side": 1,
       "message": "this logic seems specific to the call-site, i.e. this function seems to be doing more than it its purpose.\nwhy not return []string? if the caller really needs to join lines, they can do so",
+      "range": {
+        "startLine": 103,
+        "startChar": 12,
+        "endLine": 103,
+        "endChar": 40
+      },
+      "revId": "3974e8813a2f674d095dda037df928fcf7cdfefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25e9e420_eae09e22",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-25T20:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0173ca69_31f8ef16",
       "range": {
         "startLine": 103,
         "startChar": 12,
