@@ -16,6 +16,24 @@
       "message": "Is this intended?",
       "revId": "d4a3764e50406f3e479c3e8473d5a04d105aa50b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2713dfa0_72bb21e7",
+        "filename": "go/src/infra/appengine/rietveld-static/gen-static-tasks/gen-static-tasks",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-11-25T00:20:06Z",
+      "side": 0,
+      "message": "nope, removed",
+      "parentUuid": "8e964d95_e4146aa1",
+      "revId": "d4a3764e50406f3e479c3e8473d5a04d105aa50b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

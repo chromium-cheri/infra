@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f74a19c0_077edeab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-11-25T00:20:06Z",
+      "side": 1,
+      "message": "I had to change how we store payload in cloud task. PTAL",
+      "parentUuid": "a7c7e3b0_fed93c33",
+      "revId": "29e15ab06e4d8949a3f3a718aaad8cea491e9c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "089c56d2_0a7e4bdf",
@@ -32,6 +50,30 @@
       "side": 1,
       "message": "\u003e \"presisted\" is a possible misspelling of \"persisted\".\n\nPlease fix.",
       "parentUuid": "f5bc8354_5ba0c9dc",
+      "range": {
+        "startLine": 22,
+        "startChar": 40,
+        "endLine": 22,
+        "endChar": 49
+      },
+      "revId": "29e15ab06e4d8949a3f3a718aaad8cea491e9c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ba108b5_2415ec9e",
+        "filename": "go/src/infra/appengine/rietveld-static/gen-static-tasks/cursor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-11-25T00:20:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "089c56d2_0a7e4bdf",
       "range": {
         "startLine": 22,
         "startChar": 40,
