@@ -16,6 +16,23 @@
       "message": "Minor/non-urgent CL",
       "revId": "4dcef5d8264caae57e8e6945adf6d5748cb03552",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "281218d4_b3cf27ae",
+        "filename": "recipes/recipe_modules/cloudkms/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-11-25T21:33:18Z",
+      "side": 1,
+      "message": "nit: This line is pretty short. Maybe move one or two word from the line below up to this line?",
+      "revId": "4dcef5d8264caae57e8e6945adf6d5748cb03552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
