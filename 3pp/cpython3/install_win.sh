@@ -13,6 +13,8 @@ PREFIX="$1"
 rm -vrf -- *_d.msi *_pdb.msi test.msi tcl*.msi doc.msi dev.msi launcher.msi \
   path.msi pip.msi tools.msi
 
+ls
+
 # Extract the rest of the msi's to the current directory.
 for x in *.msi; do
   lessmsi x "$x" "$(cygpath -w "$(pwd)")\\"
