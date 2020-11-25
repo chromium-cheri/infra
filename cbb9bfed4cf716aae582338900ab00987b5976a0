@@ -16,6 +16,41 @@
       "message": "Let me know if we should store more data to make static-gen easier. I suppose those two should be sufficient, but I can add more data if needed. Keep in mind, json would look like:\n\n  {Path: \"foo\", Private: false/true}",
       "revId": "cbb9bfed4cf716aae582338900ab00987b5976a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5000a1d6_160591c8",
+        "filename": "go/src/infra/appengine/rietveld-static/gen-static-tasks/background.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-25T17:44:36Z",
+      "side": 1,
+      "message": "EntityKind would make things a bit easier, though we can deduce it from the Path. Or we could make requests to different endpoints depending on kind (we process different kinds of pages differently)",
+      "parentUuid": "222c70d3_6a972fb6",
+      "revId": "cbb9bfed4cf716aae582338900ab00987b5976a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d37d31b_4e6eb3cd",
+        "filename": "go/src/infra/appengine/rietveld-static/gen-static-tasks/issue_private_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-25T17:44:36Z",
+      "side": 1,
+      "message": "What would you think of making a single query for kind Issue, private \u003d True?\nThere is not that many of them, so it wouldn\u0027t be that slow, and we\u0027d make a lot less network requests.",
+      "revId": "cbb9bfed4cf716aae582338900ab00987b5976a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
