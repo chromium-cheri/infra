@@ -87,20 +87,6 @@ func getBuilderPath(c *ssh.Client) (string, error) {
 	return match[1], nil
 }
 
-// getGsCacheURL returns the http URL of GS Cache server appended with imagePath as the path.
-func getGsCacheURL(imagePath string) (string, error) {
-	gsURL, err := url.Parse("http://chromeos6-devserver4:8888/download")
-	if err != nil {
-		return "", fmt.Errorf("get GS Cache URL: %s", err)
-	}
-	u, err := url.Parse(imagePath)
-	if err != nil {
-		return "", fmt.Errorf("get GS Cache URL: %s", err)
-	}
-	gsURL.Path = path.Join(gsURL.Path, u.Host, u.Path)
-	return gsURL.String(), nil
-}
-
 // rootDev holds root device related information.
 type rootDev struct {
 	disk      string
@@ -219,25 +205,21 @@ const (
 )
 
 // installKernel updates kernelPartition on disk.
-func installKernel(c *ssh.Client, imagePath, kernPartition string) error {
-	// TODO(crbug.com/1077056): Use CacheForDut from TLW server for images that
-	// need to be fetched. (e.g. kernel, root, stateful, DLCs, etc)
-	pathPrefix, err := getGsCacheURL(imagePath)
+func (s *server) installKernel(ctx context.Context, c *ssh.Client, dutName, imagePath, kernPartition string) error {
+	url, err := s.getCacheURL(ctx, path.Join(imagePath, "full_dev_part_KERN.bin.gz"), dutName)
 	if err != nil {
 		return fmt.Errorf("install kernel: failed to get GS Cache URL, %s", err)
 	}
-	return runCmd(c, fmt.Sprintf(fetchUngzipConvertCmd, path.Join(pathPrefix, "full_dev_part_KERN.bin.gz"), kernPartition))
+	return runCmd(c, fmt.Sprintf(fetchUngzipConvertCmd, url, kernPartition))
 }
 
 // installRoot updates rootPartition on disk.
-func installRoot(c *ssh.Client, imagePath, rootPartition string) error {
-	// TODO(crbug.com/1077056): Use CacheForDut from TLW server for images that
-	// need to be fetched. (e.g. kernel, root, stateful, DLCs, etc)
-	pathPrefix, err := getGsCacheURL(imagePath)
+func (s *server) installRoot(ctx context.Context, c *ssh.Client, dutName, imagePath, rootPartition string) error {
+	url, err := s.getCacheURL(ctx, path.Join(imagePath, "full_dev_part_ROOT.bin.gz"), dutName)
 	if err != nil {
 		return fmt.Errorf("install root: failed to get GS Cache URL, %s", err)
 	}
-	return runCmd(c, fmt.Sprintf(fetchUngzipConvertCmd, path.Join(pathPrefix, "full_dev_part_ROOT.bin.gz"), rootPartition))
+	return runCmd(c, fmt.Sprintf(fetchUngzipConvertCmd, url, rootPartition))
 }
 
 const (
@@ -246,16 +228,14 @@ const (
 )
 
 // installStateful updates the stateful partition on disk (finalized after a reboot).
-func installStateful(c *ssh.Client, imagePath string) error {
-	// TODO(crbug.com/1077056): Use CacheForDut from TLW server for images that
-	// need to be fetched. (e.g. kernel, root, stateful, DLCs, etc)
-	pathPrefix, err := getGsCacheURL(imagePath)
+func (s *server) installStateful(ctx context.Context, c *ssh.Client, dutName, imagePath string) error {
+	url, err := s.getCacheURL(ctx, path.Join(imagePath, "stateful.tgz"), dutName)
 	if err != nil {
 		return fmt.Errorf("install stateful: failed to get GS Cache URL, %s", err)
 	}
 	return runCmd(c, strings.Join([]string{
 		fmt.Sprintf("rm -rf %[1]s %[2]s/var_new %[2]s/dev_image_new", updateStatefulFilePath, statefulPath),
-		fmt.Sprintf("curl %s | tar --ignore-command-error --overwrite --directory=%s -xzf -", path.Join(pathPrefix, "stateful.tgz"), statefulPath),
+		fmt.Sprintf("curl %s | tar --ignore-command-error --overwrite --directory=%s -xzf -", url, statefulPath),
 		fmt.Sprintf("echo -n clobber > %s", updateStatefulFilePath),
 	}, " && "))
 }
@@ -271,18 +251,18 @@ func revertStatefulInstall(c *ssh.Client) {
 	}
 }
 
-func installPartitions(c *ssh.Client, imagePath string, partitions partitionInfo) []error {
+func (s *server) installPartitions(ctx context.Context, c *ssh.Client, dutName, imagePath string, partitions partitionInfo) []error {
 	kernelErr := make(chan error)
 	rootErr := make(chan error)
 	statefulErr := make(chan error)
 	go func() {
-		kernelErr <- installKernel(c, imagePath, partitions.inactiveKernel)
+		kernelErr <- s.installKernel(ctx, c, dutName, imagePath, partitions.inactiveKernel)
 	}()
 	go func() {
-		rootErr <- installRoot(c, imagePath, partitions.inactiveRoot)
+		rootErr <- s.installRoot(ctx, c, dutName, imagePath, partitions.inactiveRoot)
 	}()
 	go func() {
-		statefulErr <- installStateful(c, imagePath)
+		statefulErr <- s.installStateful(ctx, c, dutName, imagePath)
 	}()
 
 	var provisionErrs []error
@@ -341,7 +321,7 @@ func revertProvisionOS(c *ssh.Client, partitions partitionInfo) {
 
 // provisionOS will provision the OS, but on failure it will set op.Result to longrunning.Operation_Error
 // and return the same error message
-func provisionOS(c *ssh.Client, imagePath string, r rootDev) error {
+func (s *server) provisionOS(ctx context.Context, c *ssh.Client, dutName, imagePath string, r rootDev) error {
 	stopSystemDaemons(c)
 
 	// Only clear the inactive verified DLC marks if the DLCs exist.
@@ -356,7 +336,7 @@ func provisionOS(c *ssh.Client, imagePath string, r rootDev) error {
 	}
 
 	partitions := getPartitions(r)
-	if errs := installPartitions(c, imagePath, partitions); len(errs) > 0 {
+	if errs := s.installPartitions(ctx, c, dutName, imagePath, partitions); len(errs) > 0 {
 		return fmt.Errorf("provisionOS: failed to provision the OS, %s", errs)
 	}
 	if err := postInstall(c, partitions); err != nil {
@@ -442,7 +422,7 @@ func isDLCVerified(c *ssh.Client, spec *tls.ProvisionDutRequest_DLCSpec, slot dl
 	return verified, nil
 }
 
-func installDLC(c *ssh.Client, spec *tls.ProvisionDutRequest_DLCSpec, imagePath, dlcOutputDir string, slot dlcSlot) error {
+func (s *server) installDLC(ctx context.Context, c *ssh.Client, spec *tls.ProvisionDutRequest_DLCSpec, dutName, imagePath, dlcOutputDir string, slot dlcSlot) error {
 	verified, err := isDLCVerified(c, spec, slot)
 	if err != nil {
 		return fmt.Errorf("install DLC: failed is DLC verified check, %s", err)
@@ -455,24 +435,21 @@ func installDLC(c *ssh.Client, spec *tls.ProvisionDutRequest_DLCSpec, imagePath,
 		return nil
 	}
 
-	// TODO(crbug.com/1077056): Use CacheForDut from TLW server for images that
-	// need to be fetched. (e.g. kernel, root, stateful, DLCs, etc)
-	pathPrefix, err := getGsCacheURL(imagePath)
+	url, err := s.getCacheURL(ctx, path.Join(imagePath, "dlc", dlcID, dlcPackage, dlcImage), dutName)
 	if err != nil {
 		return fmt.Errorf("install DLC: failed to get GS Cache server, %s", err)
 	}
 
 	dlcOutputSlotDir := path.Join(dlcOutputDir, string(slot))
 	dlcOutputImage := path.Join(dlcOutputSlotDir, dlcImage)
-	dlcArtifactURL := path.Join(pathPrefix, "dlc", dlcID, dlcPackage, dlcImage)
-	err = runCmd(c, fmt.Sprintf("mkdir -p %s && curl --output %s %s", dlcOutputSlotDir, dlcOutputImage, dlcArtifactURL))
+	err = runCmd(c, fmt.Sprintf("mkdir -p %s && curl --output %s %s", dlcOutputSlotDir, dlcOutputImage, url))
 	if err != nil {
 		return fmt.Errorf("provision DLC: failed to provision DLC %s, %s", dlcID, err)
 	}
 	return nil
 }
 
-func provisionDLCs(c *ssh.Client, imagePath string, r rootDev, specs []*tls.ProvisionDutRequest_DLCSpec) error {
+func (s *server) provisionDLCs(ctx context.Context, c *ssh.Client, dutName, imagePath string, r rootDev, specs []*tls.ProvisionDutRequest_DLCSpec) error {
 	if len(specs) == 0 {
 		return nil
 	}
@@ -492,7 +469,7 @@ func provisionDLCs(c *ssh.Client, imagePath string, r rootDev, specs []*tls.Prov
 	for _, spec := range specs {
 		go func(spec *tls.ProvisionDutRequest_DLCSpec) {
 			dlcID := spec.GetId()
-			if err := installDLC(c, spec, imagePath, path.Join(dlcCacheDir, dlcID, dlcPackage), activeSlot); err != nil {
+			if err := s.installDLC(ctx, c, spec, dutName, imagePath, path.Join(dlcCacheDir, dlcID, dlcPackage), activeSlot); err != nil {
 				errMsg := fmt.Sprintf("failed to install DLC %s, %s", dlcID, err)
 				errCh <- errors.New(errMsg)
 				return
@@ -626,7 +603,7 @@ func (s *server) provision(req *tls.ProvisionDutRequest, opName string) {
 	}
 	// Only provision the OS if the DUT is not on the requested OS.
 	if builderPath != targetBuilderPath {
-		if err := provisionOS(c, imagePath, r); err != nil {
+		if err := s.provisionOS(ctx, c, req.GetName(), imagePath, r); err != nil {
 			setError(newOperationError(
 				codes.Aborted,
 				fmt.Sprintf("provision: failed to provision OS, %s", err),
@@ -637,9 +614,17 @@ func (s *server) provision(req *tls.ProvisionDutRequest, opName string) {
 
 		// Try to reconnect for a least 300 seconds.
 		// TODO(kimjae): Make this connection verification into a function.
-		for i := 0; i < 300; i++ {
+		for i := 0; ; i++ {
 			c, err = s.clientPool.Get(addr)
 			if err != nil {
+				if i == 300 {
+					setError(newOperationError(
+						codes.Aborted,
+						"provision: failed to connect to DUT after numerous attempts",
+						tls.ProvisionDutResponse_REASON_PROVISIONING_FAILED))
+					return
+
+				}
 				// Try to reconnect again after a delay.
 				time.Sleep(time.Second)
 				continue
@@ -677,7 +662,7 @@ func (s *server) provision(req *tls.ProvisionDutRequest, opName string) {
 		return
 	default:
 	}
-	if err := provisionDLCs(c, imagePath, r, req.GetDlcSpecs()); err != nil {
+	if err := s.provisionDLCs(ctx, c, req.GetName(), imagePath, r, req.GetDlcSpecs()); err != nil {
 		setError(newOperationError(
 			codes.Aborted,
 			fmt.Sprintf("provision: failed to provision DLCs, %s", err),
