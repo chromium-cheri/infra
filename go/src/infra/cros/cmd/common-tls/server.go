@@ -15,6 +15,7 @@ import (
 	"net"
 	"strings"
 	"sync"
+	"time"
 
 	"infra/libs/lro"
 
@@ -39,13 +40,38 @@ type server struct {
 	lroMgr     *lro.Manager
 }
 
-func newServer(c *grpc.ClientConn, sshConfig *ssh.ClientConfig) server {
-	return server{
+// Option to use to create a new TLS server.
+type Option func(*server) error
+
+func newServer(c *grpc.ClientConn, options ...Option) (*server, error) {
+	s := server{
 		grpcServ:   grpc.NewServer(),
 		wiringConn: c,
-		sshConfig:  sshConfig,
+		sshConfig: &ssh.ClientConfig{
+			User: "root",
+			// We don't care about the host key for DUTs.
+			// Attackers intercepting our connections to DUTs is not part
+			// of our attack profile.
+			HostKeyCallback: ssh.InsecureIgnoreHostKey(),
+			Timeout:         5 * time.Second,
+		},
 	}
+	for _, option := range options {
+		if err := option(&s); err != nil {
+			return nil, err
+		}
+	}
+	return &s, nil
 }
+
+// SSHAuthWithWellknownKey configures SSH auth with well known testing RSA key.
+func SSHAuthWithWellknownKey(s *server) error {
+	s.sshConfig.Auth = []ssh.AuthMethod{ssh.PublicKeys(sshSigner)}
+	return nil
+}
+
+// SSHAuthDefault is the default SSH Auth method.
+var SSHAuthDefault Option = SSHAuthWithWellknownKey
 
 func (s *server) Serve(l net.Listener) error {
 	s.clientPool = sshpool.New(s.sshConfig)
