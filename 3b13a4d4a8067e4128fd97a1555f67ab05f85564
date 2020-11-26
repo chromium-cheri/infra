@@ -114,6 +114,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "38e8436a_719157da",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-11-26T01:07:29Z",
+      "side": 1,
+      "message": "yeah, that\u0027s the downside of parallel package.\nin my code, i stopped using it and using errgroup instead.\nit is less opinionated",
+      "parentUuid": "33d7ab82_bf8c58f2",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 38
+      },
+      "revId": "3b13a4d4a8067e4128fd97a1555f67ab05f85564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "04af1d1f_b5f81c87",
         "filename": "go/src/infra/tools/dirmd/migrate.go",
         "patchSetId": 14
