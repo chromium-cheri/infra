@@ -19,7 +19,8 @@ message Spec {
   // All scripts are invoked with the following environment variables (unless
   // noted otherwise):
   //
-  //   * $_3PP_PACKAGE_NAME - the name of the package currently building
+  //   * $_3PP_PACKAGE_PATH - the CIPD package path curently building, without
+  //     the packge prefix or platform suffix
   //     (if any patch version was set).
   //   * $_3PP_PATCH_VERSION - the `patch_version` set for this create block
   //   * $_3PP_PLATFORM - the platform we're targeting
