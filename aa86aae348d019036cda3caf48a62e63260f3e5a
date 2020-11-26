@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "414ea5be_b1018daa",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-11-26T07:23:16Z",
+      "side": 1,
+      "message": "validate servo port if its not in the range 9980 to 9999?\n\nSame for update dut.",
+      "revId": "aa86aae348d019036cda3caf48a62e63260f3e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
