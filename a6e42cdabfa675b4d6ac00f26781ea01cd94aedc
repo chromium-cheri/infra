@@ -22,6 +22,30 @@
       },
       "revId": "a6e42cdabfa675b4d6ac00f26781ea01cd94aedc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dfc9206_70153fb9",
+        "filename": "go/src/infra/cros/cmd/common-tls/wellknown_ssh_key.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-11-26T00:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89dee747_1ef9396b",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 26
+      },
+      "revId": "a6e42cdabfa675b4d6ac00f26781ea01cd94aedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
