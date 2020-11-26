@@ -63,6 +63,30 @@
       },
       "revId": "6f2c0bcb4956ed49e6d4607fe9ce75e434c8b8a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e4ea19_93931472",
+        "filename": "3pp/cpython3/fetch.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-11-26T00:35:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7958b1aa_5076e317",
+      "range": {
+        "startLine": 18,
+        "startChar": 18,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "6f2c0bcb4956ed49e6d4607fe9ce75e434c8b8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
