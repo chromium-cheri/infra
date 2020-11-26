@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2112836_66271388",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-26T00:48:10Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "ced5fab0d3f2b87b53fb05ff41cd630f24082570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1e3e589_a8ea9624",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-26T00:48:10Z",
+      "side": 1,
+      "message": "This is a bit awkward, but there doesn\u0027t seem to be another way to return the error from within the generator function.",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 5
+      },
+      "revId": "ced5fab0d3f2b87b53fb05ff41cd630f24082570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eb1d526_ee9098ff",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-26T00:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8bedd3d_760b76ac",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 5
+      },
+      "revId": "3b13a4d4a8067e4128fd97a1555f67ab05f85564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b5766d7_f5566e8b",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-25T20:42:55Z",
       "side": 1,
       "message": "these are totally parallelizable too and represent the bulk of the error.\nconsider\n\n  workC \u003c- func() error {\n    return dirmd.MigrateMetadata(dir)\n  }",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 38
+      },
+      "revId": "3b13a4d4a8067e4128fd97a1555f67ab05f85564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33d7ab82_bf8c58f2",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_migrate.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-26T00:48:10Z",
+      "side": 1,
+      "message": "Done.\nI tried something like\n\n  workC \u003c- func() error {\n    return filepath.Walk(dir, ... {\n      ...\n      workC \u003c- func() {\n        return dirmd.MigrateMetadata(dir)\n      }\n    }\n  }\n\nbut it fails because the generator function would finish executing and close workC before filepath.Walk has finished.\nSo I\u0027m only parallelizing dirmd.MigrateMetadata(dir)",
+      "parentUuid": "9b5766d7_f5566e8b",
       "range": {
         "startLine": 64,
         "startChar": 5,
@@ -104,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d71556fb_853be789",
+        "filename": "go/src/infra/tools/dirmd/migrate.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-26T00:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d92cb46e_f454f7d6",
+      "revId": "3b13a4d4a8067e4128fd97a1555f67ab05f85564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd973f9e_0be9139f",
@@ -121,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d022b90_22b87ca6",
+        "filename": "go/src/infra/tools/dirmd/migrate.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-26T00:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd973f9e_0be9139f",
+      "revId": "3b13a4d4a8067e4128fd97a1555f67ab05f85564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ade934cd_41e19a74",
@@ -134,6 +218,30 @@
       "writtenOn": "2020-11-25T20:42:55Z",
       "side": 1,
       "message": "In Go, normally slices are never compared to nil because []string{} is also an empty slice.\ninstead len(filtered) !\u003d 0 is used",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 19
+      },
+      "revId": "3b13a4d4a8067e4128fd97a1555f67ab05f85564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4932c32d_25b9aed1",
+        "filename": "go/src/infra/tools/dirmd/migrate.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-26T00:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ade934cd_41e19a74",
       "range": {
         "startLine": 66,
         "startChar": 4,
@@ -167,6 +275,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ebadfd_62180bae",
+        "filename": "go/src/infra/tools/dirmd/migrate.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-26T00:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f016bec_ea5366d4",
+      "range": {
+        "startLine": 77,
+        "startChar": 5,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "3b13a4d4a8067e4128fd97a1555f67ab05f85564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd8e7e4f_538457a2",
@@ -180,6 +312,24 @@
       "writtenOn": "2020-11-25T20:42:55Z",
       "side": 1,
       "message": "nit: if you add continue here\nthen all the code below can be unindented \u003d\u003e more readable",
+      "revId": "3b13a4d4a8067e4128fd97a1555f67ab05f85564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6e2cd8_eb7bf2eb",
+        "filename": "go/src/infra/tools/dirmd/owners.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-11-26T00:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd8e7e4f_538457a2",
       "revId": "3b13a4d4a8067e4128fd97a1555f67ab05f85564",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
