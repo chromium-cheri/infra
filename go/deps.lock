@@ -1,5 +1,5 @@
-hash: 02d60bdb89719c77e5f4dc2d7e0cf7a14f5b2ece566e0af9b2904c43d32c4198
-updated: 2020-11-25T13:42:35.550503333+09:00
+hash: 56f7384d885943e9d7ed467bfc756eacd5b9bd271996074fa7edc3379d26bd1a
+updated: 2020-11-26T18:39:31.744882744+11:00
 imports:
 - name: cloud.google.com/go
   version: f37f118c87d4d0a77a554515a430ae06e5852294
@@ -35,7 +35,7 @@ imports:
   version: 1e9ccef3705c2c41a447aee0ddbe6810ccb7949d
   repo: https://chromium.googlesource.com/external/github.com/bazelbuild/remote-apis.git
 - name: github.com/bazelbuild/remote-apis-sdks
-  version: 5c8d4d2215b864d422de5c7d768a567387c329d4
+  version: 442528d4784434364f9627eaf890203a91b69fc3
   repo: https://chromium.googlesource.com/external/github.com/bazelbuild/remote-apis-sdks.git
 - name: github.com/beorn7/perks
   version: 37c8de3658fcb183f997c4e13e8337516ab753e6
@@ -65,6 +65,11 @@ imports:
 - name: github.com/chzyer/readline
   version: 2972be24d48e78746da79ba8e24e8b488c9880de
   repo: https://chromium.googlesource.com/external/github.com/chzyer/readline.git
+- name: github.com/coreos/go-oidc
+  version: 3bc5a7eb4df0b0cb7f6e9f1f082ee815c60f77df
+  repo: https://chromium.googlesource.com/external/github.com/coreos/go-oidc.git
+  subpackages:
+  - oidc
 - name: github.com/danjacques/gofslock
   version: 5d0bd0fa6ef0e949010e7ca238554e42f20dad93
   repo: https://chromium.googlesource.com/external/github.com/danjacques/gofslock.git
@@ -79,7 +84,7 @@ imports:
   subpackages:
   - spew
 - name: github.com/disintegration/imaging
-  version: 9edfa1ec221bcb4262e7b5628780d43d293a0c18
+  version: 9821411d12d967e5657ebb13620d285db73fcafb
   repo: https://chromium.googlesource.com/external/github.com/disintegration/imaging.git
 - name: github.com/docker/docker
   version: 49bf474f9ed7ce7143a59d1964ff7b7fd9b52178
@@ -108,7 +113,7 @@ imports:
   version: d467d8080fc335b4c8a7b31dd6a66483985d531b
   repo: https://chromium.googlesource.com/external/github.com/go-ole/go-ole.git
 - name: github.com/go-sql-driver/mysql
-  version: cf72fd249522a0cc5e1ce727dfa15189dcb6411f
+  version: aae55f736d467f81dced6ab1d37d4128209f0962
   repo: https://chromium.googlesource.com/external/github.com/go-sql-driver/mysql.git
 - name: github.com/golang/glog
   version: 23def4e6c14b4da8ac2ed8007337bc5eb5007998
@@ -416,7 +421,7 @@ imports:
   version: cf5003e89e5a68181295c9383cd3329ef85549ac
   repo: https://chromium.googlesource.com/external/github.com/zeebo/bencode.git
 - name: go.opencensus.io
-  version: 380f4078db9f3ee20e26a08105ceecccddf872b8
+  version: 4ee1fc64985bdb8f3f74775544b885455f469bbc
   repo: https://chromium.googlesource.com/external/github.com/census-instrumentation/opencensus-go.git
 - name: go.skia.org/infra
   version: 04e3ae0e16f42ae4afce20e71148312f0d23e564
@@ -480,13 +485,13 @@ imports:
   version: f5c789dd3221ff39d752ac54467d762de7cfbec6
   repo: https://go.googlesource.com/term.git
 - name: golang.org/x/text
-  version: 967b8f6126b019daebc17c221889cb59560fa8d1
+  version: c27b9fd57aec08b1104313fb190f0ecc6d23095f
   repo: https://go.googlesource.com/text.git
 - name: golang.org/x/time
   version: 3af7569d3a1e776fc2a3c1cec133b43105ea9c2e
   repo: https://go.googlesource.com/time.git
 - name: golang.org/x/tools
-  version: 299f270db45902e93469b1152fafed034bb3f033
+  version: b5590deeca9b708498816ae0bf4482b97f46295f
   repo: https://go.googlesource.com/tools.git
   subpackages:
   - cmd/callgraph
@@ -555,6 +560,9 @@ imports:
 - name: gopkg.in/russross/blackfriday.v2
   version: 4c9bf9512682b995722660a4196c0013228e2049
   repo: https://chromium.googlesource.com/external/github.com/russross/blackfriday.git
+- name: gopkg.in/square/go-jose.v2
+  version: 3a5ee095dcb5030a9de84fb92c222ac652fff176
+  repo: https://gopkg.in/square/go-jose.v2
 - name: gopkg.in/src-d/go-billy.v4
   version: 9d2901ab9862e374bbb166109600f6efc6ef7c4a
   repo: https://chromium.googlesource.com/external/github.com/src-d/go-billy.git
