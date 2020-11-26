@@ -92,11 +92,6 @@ done
 set -x
 # pick a super-vanilla builder
 led get-builder -canary 'luci.infra-internal.try:infra-internal-presubmit' | \
-  # Remove the first task slice; we don't want its named cache entry for the
-  # builder, and swarming prevents us from triggering a task with two identical
-  # task slices (which, if we remove the named cache, the two slices will be the
-  # same).
-  python $SCRIPT_DIR/run_remotely_tweak_task.py | \
   # Tweak dimensions
   led edit -d builder= -d caches= -d os=$TARG_OS | \
   # Remove LUCI global properties
