@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44baa300_83df3fe6",
+        "filename": "appengine/findit/util_scripts/remote_queries/compare_v1_v2_compile_analysis_time.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-11-26T23:50:04Z",
+      "side": 1,
+      "message": "I think this should be analysis.failure_type !\u003d failure_type.COMPILE.\n\nBut I will take over the script 😊",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 56
+      },
+      "revId": "793e88594959a2d837fcd757fa2faeb72297adcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
