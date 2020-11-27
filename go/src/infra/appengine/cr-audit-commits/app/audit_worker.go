@@ -5,6 +5,7 @@
 package main
 
 import (
+	"fmt"
 	"time"
 
 	"context"
@@ -162,10 +163,12 @@ func runRules(ctx context.Context, rc *rules.RelevantCommit, ap rules.AuditParam
 		if hasExpired {
 			return
 		}
+		// TODO(xinyuoffline): Only retry transient errors.
+		// TODO(xinyuoffline): Alert on permanent errors.
+		// TODO(xinyuoffline): https://cloud.google.com/error-reporting/docs/formatting-error-messages ?
 		if err != nil {
 			rc.Retries++
-			logging.Errorf(ctx,
-				"Some rule had an error while auditing %s with message: %s", rc.CommitHash, err)
+			logging.WithError(err).Errorf(ctx, "audit failed\n%s %s%s %q", ap.RepoCfg.BaseRepoURL, rc.CommitHash, rc.AuthorAccount, rc.CommitMessage)
 			logging.Warningf(ctx, "Discarding incomplete results: %s", rc.Result)
 			rc.Result = []rules.RuleResult{}
 			if rc.Retries > rules.MaxRetriesPerCommit {
@@ -212,7 +215,7 @@ func runAccountRules(ctx context.Context, rs rules.AccountRules, rc *rules.Relev
 				if previousResult == nil || previousResult.RuleResultStatus == rules.RulePending {
 					pCurrentRuleResult, err := r.Run(ctx, &ap, rc, wp.clients)
 					if err != nil {
-						return false, err
+						return false, fmt.Errorf("%s: %w", r.GetName(), err)
 					}
 
 					currentRuleResult := *pCurrentRuleResult
