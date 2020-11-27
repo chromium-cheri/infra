@@ -1,14 +1,13 @@
 package rules
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"regexp"
 	"strconv"
 	"strings"
-
-	"context"
 
 	"go.chromium.org/luci/common/proto/git"
 )
