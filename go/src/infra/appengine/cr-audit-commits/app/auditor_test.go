@@ -5,6 +5,7 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -12,10 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"context"
-
-	"google.golang.org/grpc"
-	"google.golang.org/grpc/codes"
+	"infra/appengine/cr-audit-commits/app/config"
+	"infra/appengine/cr-audit-commits/app/rules"
+	"infra/monorail"
 
 	"github.com/golang/mock/gomock"
 	. "github.com/smartystreets/goconvey/convey"
@@ -26,10 +26,8 @@ import (
 	"go.chromium.org/luci/gae/impl/memory"
 	ds "go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/router"
-
-	"infra/appengine/cr-audit-commits/app/config"
-	"infra/appengine/cr-audit-commits/app/rules"
-	"infra/monorail"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
 )
 
 type errorRule struct{}
