@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c010e6_00c4090e",
+        "filename": "appengine/findit/findit_v2/model/base_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-11-29T22:48:11Z",
+      "side": 1,
+      "message": "Should we also index the first failed commit? It might be helpful for correlating analyses between v1 and v2.",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "063599e09abc61822b0b2ad1d70324050fb7e0c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
