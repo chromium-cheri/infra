@@ -225,7 +225,7 @@ def ListSwarmingTasksDataByTags(http_client,
   return swarming_util.ListTasks(SwarmingHost(), tag_filters, http_client)
 
 
-def GetNeededIsolatedDataFromTaskResults(task_results, only_failure):
+def _GetNeededIsolatedDataFromTaskResults(task_results, only_failure):
   needed_isolated_data = defaultdict(list)
   for item in task_results:
     swarming_step_name = item.tags.get(
@@ -266,7 +266,8 @@ def GetIsolatedDataForStep(builder_name,
   if not items:
     return step_isolated_data
 
-  step_isolated_data = GetNeededIsolatedDataFromTaskResults(items, only_failure)
+  step_isolated_data = _GetNeededIsolatedDataFromTaskResults(
+      items, only_failure)
   return step_isolated_data[step_name]
 
 
@@ -287,7 +288,7 @@ def GetIsolatedDataForFailedStepsInABuild(builder_name, build_number,
   if not items:
     return {}
 
-  isolated_data = GetNeededIsolatedDataFromTaskResults(items, True)
+  isolated_data = _GetNeededIsolatedDataFromTaskResults(items, True)
   build_isolated_data = {}
   for step, data in isolated_data.iteritems():
     if step in failed_steps:
