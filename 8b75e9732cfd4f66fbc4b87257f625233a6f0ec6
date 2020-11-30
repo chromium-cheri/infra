@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55ab15c6_230b1ab8",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-30T23:22:10Z",
+      "side": 1,
+      "message": "Adding this can be a separate CL.",
+      "revId": "8b75e9732cfd4f66fbc4b87257f625233a6f0ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "883e5e98_99507ef5",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-30T23:22:10Z",
+      "side": 1,
+      "message": "Needs to support multiple tunnels and also handle closing.\n\nYou may want to add a TunnelPool in a separate CL or in the sshtunnel CL.  Note that this is not the same as the ConnPool you have currently.",
+      "revId": "8b75e9732cfd4f66fbc4b87257f625233a6f0ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
