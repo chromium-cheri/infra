@@ -52,6 +52,24 @@
       "parentUuid": "0c5d7d05_ef384918",
       "revId": "c753db21c08dcd109b69e10c8d36b99b2eb67f41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b5ee940_f9b2faa0",
+        "filename": "go/src/infra/libs/sshtunnel/connpool.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-11-30T20:28:29Z",
+      "side": 1,
+      "message": "Added inline comments in this file in http://crrev.com/c/2530479,",
+      "parentUuid": "aab3e537_19b8a8cf",
+      "revId": "c753db21c08dcd109b69e10c8d36b99b2eb67f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
