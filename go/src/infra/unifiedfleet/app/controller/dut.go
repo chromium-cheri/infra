@@ -6,6 +6,7 @@ package controller
 
 import (
 	"context"
+	"regexp"
 
 	"github.com/golang/protobuf/proto"
 	"go.chromium.org/luci/common/errors"
@@ -13,9 +14,19 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
+	ufslab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
 )
+
+const (
+	// Servo port ranges from 9980 to 9999
+	// https://chromium.googlesource.com/chromiumos/third_party/hdctools/+/refs/heads/master/servo/servod.py#50
+	servoPortMax = 9999
+	servoPortMin = 9980
+)
+
+var servoV3HostnameRegex = regexp.MustCompile(`.*-servo`)
 
 // createDUT creates ChromeOSMachineLSE entities for a DUT.
 //
@@ -49,6 +60,13 @@ func createDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 			labstationMachinelse, err := getLabstationMachineLSE(ctx, newServo.GetServoHostname())
 			if err != nil {
 				return err
+			}
+			// Check if a servo port is assigned. Assign one if its not
+			if newServo.GetServoPort() == 0 {
+				assignServoPort(labstationMachinelse, newServo)
+			}
+			if port := newServo.GetServoPort(); port > servoPortMax || port < servoPortMin {
+				return errors.Reason("Servo port %v is invalid", port).Err()
 			}
 			// Check if the ServoHostName and ServoPort are already in use
 			_, err = validateServoInfoForDUT(ctx, newServo, machinelse.GetName())
@@ -180,4 +198,26 @@ func updateDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 		return nil, err
 	}
 	return machinelse, nil
+}
+
+func assignServoPort(labstation *ufspb.MachineLSE, newServo *ufslab.Servo) {
+	// If servo is  a servo v3 host then assign port 9999
+	// TODO(anushruth): Avoid hostname regex by querying machine.
+	if servoV3HostnameRegex.MatchString(newServo.GetServoHostname()) {
+		newServo.ServoPort = int32(servoPortMax)
+		return
+	}
+	ports := make(map[int32]struct{}) // set of ports
+	servos := labstation.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
+	for _, servo := range servos {
+		ports[servo.GetServoPort()] = struct{}{} // Assign an empty struct. Note: Empty structs don't take memory
+	}
+	for idx := int32(servoPortMax); idx >= int32(servoPortMin); idx-- {
+		// Assign the highest port available to the servo
+		if _, ok := ports[idx]; !ok {
+			newServo.ServoPort = int32(idx)
+			break
+		}
+	}
+	return
 }
