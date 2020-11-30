@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "538fcb9a_7e36e4df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-11-30T18:40:04Z",
+      "side": 1,
+      "message": "lgtm, with some nits",
+      "revId": "f1ed0dee4dde43187a730dc76d389d1e30151954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04820514_46e2faa6",
+        "filename": "go/src/infra/cmd/package_index/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-11-30T18:40:04Z",
+      "side": 1,
+      "message": "Maybe use kythe.io (publicly available)?",
+      "range": {
+        "startLine": 2,
+        "startChar": 8,
+        "endLine": 2,
+        "endChar": 80
+      },
+      "revId": "f1ed0dee4dde43187a730dc76d389d1e30151954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f39549fe_5f7e25cb",
+        "filename": "go/src/infra/cmd/package_index/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-11-30T18:40:04Z",
+      "side": 1,
+      "message": "Start with Googlers:",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 3
+      },
+      "revId": "f1ed0dee4dde43187a730dc76d389d1e30151954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
