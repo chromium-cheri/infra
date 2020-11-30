@@ -29,12 +29,6 @@ import (
 	"infra/chromeperf/pinpoint"
 )
 
-type pinpointServer struct {
-	pinpoint.UnimplementedPinpointServer
-	// Provide an HTTP Client to be used by the server, to the Pinpoint Legacy API.
-	LegacyClient *http.Client
-}
-
 const (
 	port = ":60800"
 )

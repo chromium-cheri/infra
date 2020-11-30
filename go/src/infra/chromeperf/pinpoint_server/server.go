@@ -23,11 +23,19 @@ import (
 	"infra/chromeperf/pinpoint"
 	"infra/chromeperf/pinpoint_server/conversion"
 	"log"
+	"net/http"
+	"net/url"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 )
+
+type pinpointServer struct {
+	pinpoint.UnimplementedPinpointServer
+	// Provide an HTTP Client to be used by the server, to the Pinpoint Legacy API.
+	LegacyClient *http.Client
+}
 
 const endpointsHeader = "x-endpoint-api-userinfo"
 
@@ -122,8 +130,40 @@ func (s *pinpointServer) ScheduleJob(ctx context.Context, r *pinpoint.ScheduleJo
 }
 
 func (s *pinpointServer) GetJob(ctx context.Context, r *pinpoint.GetJobRequest) (*pinpoint.Job, error) {
-	// TODO(dberris): Implement this!
-	return nil, nil
+	// This API does not require that the user be signed in, so we'll not need to check the credentials.
+	// TODO(dberris): In the future, support ACL-limiting Pinpoint job results.
+	if s.LegacyClient == nil {
+		return nil, status.Error(codes.Internal, "misconfigured service, please try again later")
+	}
+
+	// Make a request to the legacy API.
+	u, err := url.Parse(fmt.Sprintf("%s/api/job/%s?o=STATE", *legacyPinpointService, r.Id))
+	if err != nil {
+		log.Printf("Invalid URL: %s", err)
+		return nil, status.Errorf(codes.Internal, "failed to form a valid legacy request")
+	}
+	log.Printf("GET %s", u.String())
+	res, err := s.LegacyClient.Get(u.String())
+	if err != nil {
+		log.Printf("HTTP Request Error: %s", err)
+		return nil, status.Errorf(codes.Internal, "failed retrieving job data from legacy service")
+	}
+	switch res.StatusCode {
+	case 404:
+		return nil, status.Errorf(codes.NotFound, "job not found")
+	case 200:
+		break
+	default:
+		return nil, status.Errorf(codes.Internal, "failed request: %s", res.Status)
+	}
+
+	// Now attempt to parse the retrieved data.
+	j := &pinpoint.Job{
+		Id: r.Id,
+	}
+
+	// FIXME(dberris): Map the JSON response to the proto structure.
+	return j, nil
 }
 
 func (s *pinpointServer) ListJobs(ctx context.Context, r *pinpoint.ListJobsRequest) (*pinpoint.ListJobsResponse, error) {
