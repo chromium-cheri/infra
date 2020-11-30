@@ -34,6 +34,24 @@
       "parentUuid": "623bdcdc_6821d5de",
       "revId": "d761ff1f8af65a2f075984ca7e0e020e76766af2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4158019f_63afe243",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-30T23:53:08Z",
+      "side": 1,
+      "message": "Since this is the default, can we make it... the default?  As in, you don\u0027t have to pass in an option for it.\n\n-1 to having a global config variable",
+      "parentUuid": "29e31d19_4f0c8304",
+      "revId": "d761ff1f8af65a2f075984ca7e0e020e76766af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
