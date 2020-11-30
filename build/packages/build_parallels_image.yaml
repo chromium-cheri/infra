@@ -1,0 +1,10 @@
+package: chromiumos/infra/build_parallels_image/${platform}
+description: Tool to assist building Parallels VM images for testing.
+platforms:
+  - linux-amd64
+go_packages:
+  - infra/cros/cmd/build_parallels_image
+root: ../../go/bin
+data:
+  - file: build_parallels_image${exe_suffix}
+  - version_file: .versions/build_parallels_image${exe_suffix}.cipd_version
