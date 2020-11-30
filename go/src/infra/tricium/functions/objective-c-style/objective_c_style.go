@@ -54,7 +54,7 @@ func main() {
 			log.Printf("Skipping file: %q.", file.Path)
 			continue
 		}
-		if comments := checkGetPrefix(filepath.Join(*inputDir, file.Path)); comments != nil {
+		if comments := checkGetPrefix(*inputDir, file.Path); comments != nil {
 			for _, comment := range comments {
 				log.Printf("%s: %s", file.Path, comment.Category)
 				output.Comments = append(output.Comments, comment)
@@ -79,8 +79,8 @@ func isAllowed(path string) bool {
 	return false
 }
 
-func checkGetPrefix(path string) []*tricium.Data_Comment {
-	content, err := ioutil.ReadFile(path)
+func checkGetPrefix(dirPath string, filePath string) []*tricium.Data_Comment {
+	content, err := ioutil.ReadFile(filepath.Join(dirPath, filePath))
 	if err != nil {
 		log.Panicf("Failed to read file: %v", err)
 	}
@@ -98,7 +98,7 @@ func checkGetPrefix(path string) []*tricium.Data_Comment {
 
 		if returnType != "void" || !strings.Contains(selector, ":") {
 			functionStartLine := converter.getStartLine(functionStartIndex)
-			comment := foundGetPrefix(path,
+			comment := foundGetPrefix(filePath,
 				functionStartLine,
 				converter.getEndLine(functionEndIndex),
 				converter.getEndChar(functionStartLine))
