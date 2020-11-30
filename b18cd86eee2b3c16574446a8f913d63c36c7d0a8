@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06445497_d7609b55",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-11-30T19:54:37Z",
+      "side": 1,
+      "message": "This CL makes the iteration less readable.\n\nPlease fix the TODO on line 639 - extract the check into a function that returns true/false to indicate if the connection was successfully made within timeout. call setError() if the connection wasn\u0027t made.\n\nAlso, I\u0027d strongly recommend a follow up CL that replaces the hand-rolled loop with https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/common/retry/ preferably with exponential backoff.\n\n- retries without backoff create spam / further destabilize a system without much benefit.\n- iteration 300 times _does not_ guarantee that this waits for 300 seconds. Imagine a case where clientPool.Get() tries to create a new SSH connection, which takes ~3 minutes each time (due to some major problem on the DUT). In that case, this loop will take 300 * (3*60 + 1) \u003d 54300 seconds (~15 hours) instead of 300 seconds.",
+      "range": {
+        "startLine": 640,
+        "startChar": 2,
+        "endLine": 640,
+        "endChar": 21
+      },
+      "revId": "b18cd86eee2b3c16574446a8f913d63c36c7d0a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
