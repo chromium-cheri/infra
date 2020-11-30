@@ -129,6 +129,30 @@
       },
       "revId": "343421f37ae1cf9a8c8cf5ad1c2e629bb88c3f0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "038c8382_c7c8d3c9",
+        "filename": "go/src/infra/tricium/functions/objective-c-style/objective_c_style.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1123009
+      },
+      "writtenOn": "2020-11-30T23:24:02Z",
+      "side": 1,
+      "message": "Thanks. Fixed here: https://chromium-review.googlesource.com/c/infra/infra/+/2566611",
+      "parentUuid": "227be683_187cc3ff",
+      "range": {
+        "startLine": 57,
+        "startChar": 32,
+        "endLine": 57,
+        "endChar": 67
+      },
+      "revId": "343421f37ae1cf9a8c8cf5ad1c2e629bb88c3f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
