@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec5e25f3_7d52c4d2",
+        "filename": "go/src/infra/cmd/package_index/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-11-30T18:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc551131_ee73be89",
+      "revId": "b5ba542fb72dfd4ac7a0c0de47091fb2ac210ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "692eaa27_a3a98483",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-11-30T17:22:11Z",
       "side": 1,
       "message": "Do we have external version of this? If not, let\u0027s move useful information that link here.",
+      "revId": "b5ba542fb72dfd4ac7a0c0de47091fb2ac210ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a5eb620_1e4eb8ba",
+        "filename": "go/src/infra/cmd/package_index/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-11-30T18:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "692eaa27_a3a98483",
       "revId": "b5ba542fb72dfd4ac7a0c0de47091fb2ac210ce5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
