@@ -1,0 +1,365 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72c5315b_485a7a6f",
+        "filename": "go/src/infra/libs/sshtunnel/connpool.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-30T23:14:58Z",
+      "side": 1,
+      "message": "Should be private\n\nI think connPool should be simplified and merged into Tunnel.  connPool has an identity crisis.  Pools are used to recycle resources, e.g. active SSH connections; however, connPool is not used for recycling connections (in fact, this is a bug in the current iteration; if there are multiple connections to the tunnel, we\u0027ll start pulling connections in the pool and mixing the data from separate sessions).  The main purpose \"connPool\" would serve is keeping track of active connections to shut down when closing the Tunnel, and that can be done with just a slice field and mutex added to Tunnel",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 13
+      },
+      "revId": "55ba9b402f10cff60545adac50e2844ebe96c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7624e830_666bd8b1",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-30T23:14:58Z",
+      "side": 1,
+      "message": "Name unnecessarily long.\n\nThe \"device\" is unnecessary and wrong for general users (someone using the library for not DUTs).\n\nremote is also not too important since there is no local client.\n\nCan just be client.",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "55ba9b402f10cff60545adac50e2844ebe96c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d81fda76_60156a0b",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-30T23:14:58Z",
+      "side": 1,
+      "message": "remote is unneeded since there is no local listener to differentiate from",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "55ba9b402f10cff60545adac50e2844ebe96c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d1d6622_26f17584",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-30T23:14:58Z",
+      "side": 1,
+      "message": "You never use the string value so it\u0027s better to be chan struct{}",
+      "range": {
+        "startLine": 23,
+        "startChar": 20,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "55ba9b402f10cff60545adac50e2844ebe96c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19eb2296_5b1d2596",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-30T23:14:58Z",
+      "side": 1,
+      "message": "name remoteDeviceClient too verbose, can just be c\n\nSuggest moving the ssh client parameter to the front as it\u0027s a stateful object.",
+      "range": {
+        "startLine": 33,
+        "startChar": 68,
+        "endLine": 33,
+        "endChar": 86
+      },
+      "revId": "55ba9b402f10cff60545adac50e2844ebe96c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "019f6580_d0cb10a0",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-30T23:14:58Z",
+      "side": 1,
+      "message": "s/Create/New/\n\nYou can remove the Reverse.\n\nReverse doesn\u0027t make sense since there is no clear forward direction for the tunnel.  There are Local forwarding tunnels and Remote forwarding tunnels; this is a remote forward.  See man ssh -R -L",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 18
+      },
+      "revId": "55ba9b402f10cff60545adac50e2844ebe96c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "796487ed_087d32df",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-30T23:14:58Z",
+      "side": 1,
+      "message": "Recommend localAddr and remoteAddr.  service is not quite right.",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 33,
+        "endChar": 37
+      },
+      "revId": "55ba9b402f10cff60545adac50e2844ebe96c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2772b18_d1ddd974",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-30T23:14:58Z",
+      "side": 1,
+      "message": "Recommend using t everywhere for Tunnel.",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 2
+      },
+      "revId": "55ba9b402f10cff60545adac50e2844ebe96c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3406c5d7_f41895d0",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-30T23:14:58Z",
+      "side": 1,
+      "message": "Recommend keeping the wg.Add and wg.Done together, e.g.\n\n s.wg.Add(1)\n go func() {\n  defer s.wg.Done()\n  s.forward(...)\n }()\n\nOtherwise it\u0027s a pain to track whether the wg is uesd properly.",
+      "revId": "55ba9b402f10cff60545adac50e2844ebe96c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1702504a_e4b82f49",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-30T23:14:58Z",
+      "side": 1,
+      "message": "Recommend returning a net.Addr.  It\u0027s preferable not to degrade/destructure data for callers when there is already a good structured data format.",
+      "range": {
+        "startLine": 56,
+        "startChar": 41,
+        "endLine": 56,
+        "endChar": 56
+      },
+      "revId": "55ba9b402f10cff60545adac50e2844ebe96c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adcce7d2_35ee919c",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-30T23:14:58Z",
+      "side": 1,
+      "message": "Recommend name RemoteAddr.\n\nSee go/go-style/decisions#getters about getters",
+      "range": {
+        "startLine": 56,
+        "startChar": 17,
+        "endLine": 56,
+        "endChar": 40
+      },
+      "revId": "55ba9b402f10cff60545adac50e2844ebe96c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "672d316d_5b41fc3e",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-30T23:14:58Z",
+      "side": 1,
+      "message": "You shouldn\u0027t document the implementation (as that may change and in any case isn\u0027t relevant to the caller), only the behavior.",
+      "range": {
+        "startLine": 61,
+        "startChar": 28,
+        "endLine": 61,
+        "endChar": 76
+      },
+      "revId": "55ba9b402f10cff60545adac50e2844ebe96c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f89059c_7b90073b",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-30T23:14:58Z",
+      "side": 1,
+      "message": "Too verbose\n\nThere was a problem closing the listener on the remote device\n\n-\u003e\n\nError closing remote listener.\n\nYou probably want to include more details, e.g. what remote address",
+      "range": {
+        "startLine": 70,
+        "startChar": 25,
+        "endLine": 70,
+        "endChar": 85
+      },
+      "revId": "55ba9b402f10cff60545adac50e2844ebe96c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d38852b8_d323ae9e",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-30T23:14:58Z",
+      "side": 1,
+      "message": "Should not close the ssh client, let the caller do that since the caller passed in the ssh client.\n\n c \u003d newSSHClient()\n defer c.Close()  // caller already responsible for closing\n t \u003d newTunnel(c, ...)\n defer t.Close()  // no need for us to close ssh client",
+      "revId": "55ba9b402f10cff60545adac50e2844ebe96c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64f2378a_0b4cd077",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-30T23:14:58Z",
+      "side": 1,
+      "message": "You should accept first before connecting to local.  You\u0027ll also need to start a new local connection for each accept.",
+      "revId": "55ba9b402f10cff60545adac50e2844ebe96c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da493577_368198d8",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-30T23:14:58Z",
+      "side": 1,
+      "message": "Since the inside of this loop is a goroutine, it will loop at the speed of the CPU kicking of new goroutines and probably either freeze the computer or crash due to OOM.\n\n wg.Add(1)\n go func() {\n  defer wg.Done()\n  select {\n  case \u003c-s.interrupt:\n   lock mutex\n   for connection in closeList, close\n  }\n }()\n\nYou should then add remoteConn and localConn to closeList, and remove them if they finish naturally.",
+      "revId": "55ba9b402f10cff60545adac50e2844ebe96c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80380aed_08f2a3b3",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-11-30T23:14:58Z",
+      "side": 1,
+      "message": "You should wait for the copies to finish and close the connections after.  You can make a new wg",
+      "revId": "55ba9b402f10cff60545adac50e2844ebe96c95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
