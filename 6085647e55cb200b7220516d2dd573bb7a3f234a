@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ee8ee04_892b1de3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-11-30T01:24:22Z",
+      "side": 1,
+      "message": "It\u0027s not interpreted as a crbug for some reason.\nMaybe other matter? Bug: 1091252, b/171672371 may work.",
+      "range": {
+        "startLine": 24,
+        "startChar": 18,
+        "endLine": 24,
+        "endChar": 25
+      },
+      "revId": "6085647e55cb200b7220516d2dd573bb7a3f234a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
