@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c11fdb_c65cae8d",
+        "filename": "go/src/infra/cmd/package_index/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-11-30T18:58:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04820514_46e2faa6",
+      "range": {
+        "startLine": 2,
+        "startChar": 8,
+        "endLine": 2,
+        "endChar": 80
+      },
+      "revId": "f1ed0dee4dde43187a730dc76d389d1e30151954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f39549fe_5f7e25cb",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-30T18:40:04Z",
       "side": 1,
       "message": "Start with Googlers:",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 3
+      },
+      "revId": "f1ed0dee4dde43187a730dc76d389d1e30151954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5705df5b_2e8b776e",
+        "filename": "go/src/infra/cmd/package_index/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-11-30T18:58:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f39549fe_5f7e25cb",
       "range": {
         "startLine": 5,
         "startChar": 0,
