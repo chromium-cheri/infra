@@ -33,6 +33,24 @@
       "message": "I think it\u0027s not an error, but Audit App doesn\u0027t know what to do in this case because it cannot leave a comment in the bug. Do you think should Audit App file a new bug in this case?",
       "revId": "fe362f037256d91fb0564b8cb85560ef96d4413a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1061504_014014b4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/merge_ack_rules.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-12-01T15:34:47Z",
+      "side": 1,
+      "message": "I agree. I updated the comment.\nI don\u0027t want to change the behavior in this CL so just kept it as a comment.",
+      "parentUuid": "721157fd_41860686",
+      "revId": "fe362f037256d91fb0564b8cb85560ef96d4413a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
