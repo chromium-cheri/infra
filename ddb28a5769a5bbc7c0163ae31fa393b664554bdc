@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b371c49e_aaeb825e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-12-01T19:19:52Z",
+      "side": 1,
+      "message": "List view: https://screenshot.googleplex.com/3AD7aroctvVnVs6\nGrid view: https://screenshot.googleplex.com/AjzxoNuY67UxQwu\n\nThis is a hard-coded solution matching 100,000 exactly which means if there are actually 100,000 results we are technically displaying a bug, but the probability of that is significantly lower than the current problem.\n\nNot demo-ed in dev because dev does not have \u003e100,000 issues in any project.",
+      "revId": "ddb28a5769a5bbc7c0163ae31fa393b664554bdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
