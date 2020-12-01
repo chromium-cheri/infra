@@ -1,0 +1,9 @@
+indexes:
+  - kind: DeviceManualRepairRecord
+    properties:
+    - name: user_ldap
+    - name: repair_state
+    - name: hostname
+    - name: asset_tag
+    - name: update_time
+      direction: desc
