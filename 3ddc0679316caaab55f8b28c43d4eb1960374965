@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a60b536_c8127192",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-01T19:08:06Z",
+      "side": 1,
+      "message": "Input flags for these fields for ATL DUT?\n\nServo Serial(string)\nServo Type(string)\nRPM PowerunitName(string)\nRPM PowerunitOutlet(string)\nPools(repeated string)\n\nInput flags for these fields for ACS DUT?\n\nChameleon Peripherals(repeated enum) \nAudio Board(bool)\nCameras(repeated enum)\nAudio Box(bool)\nAtrus(bool)\nWificell(bool)\nAntennaConnection(enum)\nRouter(enum)\nTouch Mimo(bool)\nCarrier(string)\nCamerabox(bool)\nChaos(bool)\nCable(repeated enum)\nCamerabox Info(enum)",
+      "revId": "3ddc0679316caaab55f8b28c43d4eb1960374965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
