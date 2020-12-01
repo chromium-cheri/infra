@@ -96,7 +96,7 @@ led get-builder -canary 'luci.infra-internal.try:infra-internal-presubmit' | \
   # builder, and swarming prevents us from triggering a task with two identical
   # task slices (which, if we remove the named cache, the two slices will be the
   # same).
-  python $SCRIPT_DIR/run_remotely_tweak_task.py | \
+  #python $SCRIPT_DIR/run_remotely_tweak_task.py | \
   # Tweak dimensions
   led edit -d builder= -d caches= -d os=$TARG_OS | \
   # Remove LUCI global properties
@@ -125,7 +125,8 @@ set +x
 # then extract these back. It's gross.
 RAW_TMP=$TMPFILE.raw
 led edit-crl-cl $CL_URL < $TMPFILE | led launch -dump > $RAW_TMP 2> /dev/null
-REPO=$(python ./run_remotely_extract_repo_ref.py repo < $RAW_TMP)
+#REPO=$(python ./run_remotely_extract_repo_ref.py repo < $RAW_TMP)
+REPO='https://chromium.googlesource.com/infra/infra'
 REF=$(python ./run_remotely_extract_repo_ref.py ref < $RAW_TMP)
 rm $RAW_TMP
 
