@@ -90,4 +90,21 @@ describe('mr-grid-controls', () => {
         url: '/p/chromium/issues/list?q=hello-world&cells=counts'},
     ]);
   });
+
+  describe('displays appropriate messaging for issue count', () => {
+    it('for one issue', () => {
+      element.issueCount = 1;
+      assert.equal(element.totalIssuesDisplay, '1 issue shown');
+    });
+
+    it('for less than 100,000 issues', () => {
+      element.issueCount = 50;
+      assert.equal(element.totalIssuesDisplay, '50 issues shown');
+    });
+
+    it('for 100,000 issues or more', () => {
+      element.issueCount = 100000;
+      assert.equal(element.totalIssuesDisplay, '100,000+ issues shown');
+    });
+  });
 });

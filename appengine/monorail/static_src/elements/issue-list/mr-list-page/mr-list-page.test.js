@@ -360,6 +360,11 @@ describe('mr-list-page', () => {
       assert.equal(count.textContent.trim(), '1 - 33 of 33');
     });
 
+    it('total issue count shows backend limit of 100,000', () => {
+      element.totalIssues = 100000;
+      assert.equal(element.totalIssuesDisplay, '100,000+');
+    });
+
     it('next and prev hidden on single page', async () => {
       element._queryParams = {num: 500, start: 0};
       element.totalIssues = 10;

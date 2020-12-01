@@ -212,7 +212,7 @@ export class MrListPage extends connectStore(LitElement) {
             </a>
           ` : ''}
           <div class="issue-count" ?hidden=${!this.totalIssues}>
-            ${startIndex + 1} - ${end} of ${this.totalIssues}
+            ${startIndex + 1} - ${end} of ${this.totalIssuesDisplay}
           </div>
           ${hasNext ? html`
             <a
@@ -445,6 +445,19 @@ export class MrListPage extends connectStore(LitElement) {
     this._extractFieldValues = projectV0.extractFieldValuesFromIssue(state);
     this._presentationConfigLoaded =
       projectV0.viewedPresentationConfigLoaded(state);
+  }
+
+  /**
+   * @return {string} Display text of total issue number.
+   */
+  get totalIssuesDisplay() {
+    if (this.totalIssues === 1) {
+      return `${this.totalIssues}`;
+    } else if (this.totalIssues === 100000) {
+      // Server has hard limit up to 100,000 list results
+      return `100,000+`;
+    }
+    return `${this.totalIssues}`;
   }
 
   /**
