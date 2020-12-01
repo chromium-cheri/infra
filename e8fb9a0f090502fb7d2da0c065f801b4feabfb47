@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77abc63f_11bd02b5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/create-common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-12-01T16:44:23Z",
+      "side": 1,
+      "message": "just luciflag?",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 10
+      },
+      "revId": "e8fb9a0f090502fb7d2da0c065f801b4feabfb47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "286d0167_b7ab4b3b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/create-common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-12-01T16:44:23Z",
+      "side": 1,
+      "message": "just skyflag?",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "e8fb9a0f090502fb7d2da0c065f801b4feabfb47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ef9d42_1316df61",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/create-common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-12-01T16:44:23Z",
+      "side": 1,
+      "message": "nit: would be slightly simpler as the below. I know I\u0027m more of an \"append\" person while Prathmesh is more of a preallocated slice length person\n\nvar s []string\nfor key, val :\u003d range keyvals {\n\ts \u003d append(s, fmt.Sprintf(\"%s:%s\", key, val))\n}\nreturn s",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 2
+      },
+      "revId": "e8fb9a0f090502fb7d2da0c065f801b4feabfb47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
