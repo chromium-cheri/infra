@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f7aaeb2_6aaeb366",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-01T23:55:15Z",
+      "side": 1,
+      "message": "Should use a context rather than duration.  Context is the canonical way of controlling deadlines in Go.",
+      "revId": "5997f8ca56dd533e865184b03b125d1e0aa5fc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0348dff_c78682ef",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-01T23:55:15Z",
+      "side": 1,
+      "message": "The timeout variable is redundant?  You could inline the time.After.",
+      "revId": "5997f8ca56dd533e865184b03b125d1e0aa5fc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
