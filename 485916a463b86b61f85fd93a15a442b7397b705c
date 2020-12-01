@@ -50,6 +50,24 @@
       "message": "Optional: You could add a function-level comment describing the function and its arguments here.\n\nThe convention in Go is to always add comments for public functions (which start with capitals) and optionally add comments for private methods, but IMO this function is long enough to have a short comment.\n\n\t// checkGetPrefix looks for instances of methods starting with \"get\"\n\t// in the given file.\n\t//\n\t// dirPath is the path to the repo directory base path, and filePath\n\t// is the relative path from the base to the file.\n\nOptionally you could also use shorter arg names like `base` and `path`, but its also of course fine as is.",
       "revId": "485916a463b86b61f85fd93a15a442b7397b705c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7ffef6_a40815d1",
+        "filename": "go/src/infra/tricium/functions/objective-c-style/objective_c_style.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1123009
+      },
+      "writtenOn": "2020-12-01T20:12:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff5003d0_38b641b7",
+      "revId": "485916a463b86b61f85fd93a15a442b7397b705c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
