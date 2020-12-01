@@ -33,6 +33,24 @@
       "message": "LGTM but waiting for previous CLs to land to glance over again",
       "revId": "612f49ec7d77565f8549bd7af07b3563928c42ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc9fe79b_3b64d8be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-12-01T23:55:55Z",
+      "side": 1,
+      "message": "All previous CLs have been merged. Please review this CL again.",
+      "parentUuid": "e9028348_e9de0e07",
+      "revId": "612f49ec7d77565f8549bd7af07b3563928c42ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
