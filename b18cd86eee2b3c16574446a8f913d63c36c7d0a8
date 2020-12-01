@@ -22,6 +22,30 @@
       },
       "revId": "b18cd86eee2b3c16574446a8f913d63c36c7d0a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79d54c4_8236cd20",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-01T18:50:35Z",
+      "side": 1,
+      "message": "All valid points!\n\nWent ahead and implemented a function in sshpool called |GetWithTimeout()| to handle this situation.\nSo the timeout is more strictly considered.",
+      "parentUuid": "06445497_d7609b55",
+      "range": {
+        "startLine": 640,
+        "startChar": 2,
+        "endLine": 640,
+        "endChar": 21
+      },
+      "revId": "b18cd86eee2b3c16574446a8f913d63c36c7d0a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
