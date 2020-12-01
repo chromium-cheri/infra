@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0850ad81_6ab11123",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-01T01:41:34Z",
+      "side": 1,
+      "message": "Hello, \"xz\" format is not supported in python until version 3.3 (https://docs.python.org/3.5/library/tarfile.html)\n\nI found this issue when running LED on vanilla recipe 3pp.py at https://luci-milo.appspot.com/swarming/task/5034ab5c0c622e10?server\u003dchrome-swarming.appspot.com\n\nI would consider reverting this CL.\nAlso it kinda supports my idea to add \"force_upload\" for the trybot to test the 3pp changes :)",
+      "revId": "c6b1ed15bac7aaf2781e2badfd46243448feb12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
