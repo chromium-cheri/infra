@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "019652d7_64607c3a",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-01T02:45:09Z",
+      "side": 1,
+      "message": "Doesn\u0027t that push passing the same number of arguments to a helper instead?\nOr maybe create a struct that holds onto these fields? WDYT?",
+      "parentUuid": "9f5476ee_c800c46f",
+      "range": {
+        "startLine": 208,
+        "startChar": 67,
+        "endLine": 208,
+        "endChar": 107
+      },
+      "revId": "c07d5433a124065f2a004e24d82a31316b8c7403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd3a3d82_24f53f85",
         "filename": "go/src/infra/cros/cmd/common-tls/server.go",
         "patchSetId": 5
@@ -71,6 +95,30 @@
       "writtenOn": "2020-12-01T01:57:55Z",
       "side": 1,
       "message": "nit: cLro name is weird.\n\nSuggestions:\n\nwc for WiringClient, oc for OperationsClient, or\n\nopC\nopClient\n\nPrefer not using lro acronym since my brain corrects that to lru when I read it.",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 5
+      },
+      "revId": "c07d5433a124065f2a004e24d82a31316b8c7403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3a3be09_b5507bfd",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-01T02:45:09Z",
+      "side": 1,
+      "message": "Will change it to \"oc\"\n\n\"Prefer not using lro acronym since my brain corrects that to lru when I read it.\" \nhaha SG :)",
+      "parentUuid": "dd3a3d82_24f53f85",
       "range": {
         "startLine": 77,
         "startChar": 1,
