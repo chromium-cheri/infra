@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "574bb11a_8bc689b5",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/reviewer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-01T17:26:07Z",
+      "side": 1,
+      "message": "Owners-Override isn\u0027t necessary - I think needing it was a bug in my initial config.",
+      "revId": "788c25f844158e62abc01212d0289ae673df8a23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
