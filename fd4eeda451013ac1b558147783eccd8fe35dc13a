@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42e84680_a789ad1d",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-01T19:31:15Z",
+      "side": 1,
+      "message": "Does the test have a test case to test order?",
+      "range": {
+        "startLine": 1634,
+        "startChar": 5,
+        "endLine": 1634,
+        "endChar": 32
+      },
+      "revId": "fd4eeda451013ac1b558147783eccd8fe35dc13a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
