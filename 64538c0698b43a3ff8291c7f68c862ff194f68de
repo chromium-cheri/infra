@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d58b15_b9d67e3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-12-01T20:58:43Z",
+      "side": 1,
+      "message": "LGTM, pending ES Lint errors. Thanks for adding tests!",
+      "revId": "64538c0698b43a3ff8291c7f68c862ff194f68de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b11b2f0e_f0110fcb",
+        "filename": "appengine/monorail/static_src/shared/constants.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-12-01T20:58:43Z",
+      "side": 1,
+      "message": "\u003e Newline required at end of file but not found.\n\u003e To disable, add: // eslint-disable-line eol-last\n\nPlease fix.",
+      "parentUuid": "f74a2042_6f1cf340",
+      "revId": "64538c0698b43a3ff8291c7f68c862ff194f68de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
