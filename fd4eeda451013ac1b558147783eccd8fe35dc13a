@@ -22,6 +22,64 @@
       },
       "revId": "fd4eeda451013ac1b558147783eccd8fe35dc13a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c86ea7e_f1beeb65",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-12-01T19:39:21Z",
+      "side": 1,
+      "message": "Ack. See below.",
+      "parentUuid": "42e84680_a789ad1d",
+      "range": {
+        "startLine": 1634,
+        "startChar": 5,
+        "endLine": 1634,
+        "endChar": 32
+      },
+      "revId": "fd4eeda451013ac1b558147783eccd8fe35dc13a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b04b44_1fac70df",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-12-01T19:39:21Z",
+      "side": 1,
+      "message": "These lines changed because there is order now. I can add comment to mention it in the test case.",
+      "revId": "fd4eeda451013ac1b558147783eccd8fe35dc13a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03974d0a_edbedf69",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1700,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-12-01T19:39:21Z",
+      "side": 1,
+      "message": "Same with this one. Order changed which record is returned.",
+      "revId": "fd4eeda451013ac1b558147783eccd8fe35dc13a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
