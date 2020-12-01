@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d13eea2b_d787ec1f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-01T21:17:13Z",
+      "side": 1,
+      "message": "we should use use UFS\u0027s credentials (AsSelf) to check device config. UFS already has permission check to ensure that users are valid.",
+      "range": {
+        "startLine": 235,
+        "startChar": 42,
+        "endLine": 235,
+        "endChar": 64
+      },
+      "revId": "a8423330d678f96786a7ed6637698c3b90c5f68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb6cf3f_3135cfe5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-01T21:17:13Z",
+      "side": 1,
+      "message": "This should be a helper function, and get merged with the existing code https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/frontend/fleet.go;l\u003d95?q\u003dnewCrosInventoryInterfaceFactory\u0026ss\u003dpiper%2FGoogle%2Fchromium_infra:go%2Fsrc%2Finfra%2Funifiedfleet%2F.",
+      "range": {
+        "startLine": 235,
+        "startChar": 1,
+        "endLine": 245,
+        "endChar": 3
+      },
+      "revId": "a8423330d678f96786a7ed6637698c3b90c5f68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f882b08_52a616a2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-01T21:17:13Z",
+      "side": 1,
+      "message": "this should be placed at the beginning of this function?",
+      "range": {
+        "startLine": 247,
+        "startChar": 1,
+        "endLine": 250,
+        "endChar": 2
+      },
+      "revId": "a8423330d678f96786a7ed6637698c3b90c5f68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b745031_859eed1f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-01T21:17:13Z",
+      "side": 1,
+      "message": "need a helper function to extract device.ConfigID from a crosMachine. Also forcing to convert them to lower case is better, so that we can avoid some edge cases.",
+      "range": {
+        "startLine": 252,
+        "startChar": 1,
+        "endLine": 259,
+        "endChar": 2
+      },
+      "revId": "a8423330d678f96786a7ed6637698c3b90c5f68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
