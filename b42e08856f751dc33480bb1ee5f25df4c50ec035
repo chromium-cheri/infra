@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db581c1c_6ecfc8e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-01T19:21:46Z",
+      "side": 1,
+      "message": "Will look into adding the exponential backoff in a followup, thanks for referencing it!",
+      "parentUuid": "da374b2c_116da88a",
+      "revId": "b42e08856f751dc33480bb1ee5f25df4c50ec035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87d0bb6e_c03ac021",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-12-01T18:59:59Z",
       "side": 1,
       "message": "Is it OK to retry without any delay in between?\n\nI\u0027m a bit wary of this.\nIs this a valid concern? - OS boot can be a bit finicky. Hammering the DUT with SSH requests while it\u0027s booting can interfere with the boot.\n\nSomeone for platform would have better insight than I.",
+      "range": {
+        "startLine": 74,
+        "startChar": 3,
+        "endLine": 74,
+        "endChar": 41
+      },
+      "revId": "b42e08856f751dc33480bb1ee5f25df4c50ec035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce26164e_301b8a93",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-01T19:21:46Z",
+      "side": 1,
+      "message": "Let\u0027s add a slight delay, a few ms between retries instead of hammering, probably a safe bet to make.",
+      "parentUuid": "87d0bb6e_c03ac021",
       "range": {
         "startLine": 74,
         "startChar": 3,
