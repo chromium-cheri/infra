@@ -65,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a48e817_97268f20",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-01T19:58:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f6b04b44_1fac70df",
+      "revId": "fd4eeda451013ac1b558147783eccd8fe35dc13a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03974d0a_edbedf69",
@@ -78,6 +96,24 @@
       "writtenOn": "2020-12-01T19:39:21Z",
       "side": 1,
       "message": "Same with this one. Order changed which record is returned.",
+      "revId": "fd4eeda451013ac1b558147783eccd8fe35dc13a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48a4d69d_6d81ddef",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1700,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-01T19:58:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "03974d0a_edbedf69",
       "revId": "fd4eeda451013ac1b558147783eccd8fe35dc13a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
