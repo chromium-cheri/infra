@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c525ef70_9464bb4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-12-01T03:11:52Z",
+      "side": 1,
+      "message": "At any point after this is merged we can:\n- reach out to the appropriate teams and add them to the monorail-display-names-perm group\n- reland https://chromium-review.googlesource.com/c/infra/infra/+/2432244",
+      "revId": "cef77a5c19749367789501fced82e0698ce3fe61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
