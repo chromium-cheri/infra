@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99664894_e104b786",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-12-01T20:38:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e36ab7a7_bdeb2b3c",
+      "revId": "ddb28a5769a5bbc7c0163ae31fa393b664554bdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6eab6067_711cb3db",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-12-01T19:33:46Z",
       "side": 1,
       "message": "Nit: Should we consider creating a shared constant for this limit?",
+      "range": {
+        "startLine": 173,
+        "startChar": 35,
+        "endLine": 173,
+        "endChar": 41
+      },
+      "revId": "ddb28a5769a5bbc7c0163ae31fa393b664554bdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aad667b_0dba7fa2",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-12-01T20:38:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eab6067_711cb3db",
       "range": {
         "startLine": 173,
         "startChar": 35,
