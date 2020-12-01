@@ -33,6 +33,69 @@
       "message": "Friendly ping~",
       "revId": "c07d5433a124065f2a004e24d82a31316b8c7403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f5476ee_c800c46f",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-01T01:57:55Z",
+      "side": 1,
+      "message": "You have too many string params in a row here, and generally too many params.  Also, the line is long.\n\nFirst fix, rename kernPartition -\u003e kernPart\n\nOther potential fixes are more nuanced.  One approach is to create a helper type that stores the various data shared between many of the methods here (ssh Client, dutName, imagePath, partitionInfo).\n\n func (s *server) provision(...) {\n   h \u003d newProvisionHelper(s, ...)\n   h.someMethod()\n   h.otherMethod()\n }",
+      "range": {
+        "startLine": 208,
+        "startChar": 67,
+        "endLine": 208,
+        "endChar": 107
+      },
+      "revId": "c07d5433a124065f2a004e24d82a31316b8c7403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd3a3d82_24f53f85",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-01T01:57:55Z",
+      "side": 1,
+      "message": "nit: cLro name is weird.\n\nSuggestions:\n\nwc for WiringClient, oc for OperationsClient, or\n\nopC\nopClient\n\nPrefer not using lro acronym since my brain corrects that to lru when I read it.",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 5
+      },
+      "revId": "c07d5433a124065f2a004e24d82a31316b8c7403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db5e8008_7a798377",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-01T01:57:55Z",
+      "side": 1,
+      "message": "should retry if the error is UNAVAILABLE, RESOURCE_EXHAUSTED, DEADLINE_EXCEEDED, CANCELLED",
+      "revId": "c07d5433a124065f2a004e24d82a31316b8c7403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
