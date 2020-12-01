@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "074f9339_89cc1fa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-12-01T19:25:17Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e3a9dc59bb84f8d13a8cd37ea8447382a884ec88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e2ab6a4_edbb5ddf",
+        "filename": "appengine/rietveld_staticgen/lib/pages.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-12-01T19:25:17Z",
+      "side": 1,
+      "message": "nit: use env variables (https://cloud.google.com/appengine/docs/standard/python/config/appref)",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 43
+      },
+      "revId": "e3a9dc59bb84f8d13a8cd37ea8447382a884ec88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
