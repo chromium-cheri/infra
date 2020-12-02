@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e8dd0df_1310446f",
+        "filename": "go/src/infra/cros/cmd/build-parallels-image/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T23:30:11Z",
+      "side": 1,
+      "message": "You shouldn\u0027t borrow the authoptions from another package for this",
+      "revId": "640d209a7ce8949abb77e6bfa8307203056ee0c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
