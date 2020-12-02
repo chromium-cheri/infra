@@ -102,7 +102,7 @@ func (c *getVM) innerRun(a subcommands.Application, args []string, env subcomman
 	if len(args) > 0 {
 		res = utils.ConcurrentGet(ctx, ic, args, c.getSingle)
 	} else {
-		res, err = utils.BatchList(ctx, ic, listVMs, c.formatFilters(), c.pageSize, c.keysOnly)
+		res, err = utils.BatchList(ctx, ic, listVMs, c.formatFilters(), c.pageSize, c.keysOnly, false)
 	}
 	if err != nil {
 		return err
@@ -130,7 +130,7 @@ func (c *getVM) getSingle(ctx context.Context, ic ufsAPI.FleetClient, name strin
 	})
 }
 
-func listVMs(ctx context.Context, ic ufsAPI.FleetClient, pageSize int32, pageToken, filter string, keysOnly bool) ([]proto.Message, string, error) {
+func listVMs(ctx context.Context, ic ufsAPI.FleetClient, pageSize int32, pageToken, filter string, keysOnly, full bool) ([]proto.Message, string, error) {
 	req := &ufsAPI.ListVMsRequest{
 		PageSize:  pageSize,
 		PageToken: pageToken,
