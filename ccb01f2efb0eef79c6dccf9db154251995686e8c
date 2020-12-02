@@ -16,6 +16,74 @@
       "message": "Ready for review",
       "revId": "ccb01f2efb0eef79c6dccf9db154251995686e8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fc4fe22_b77906d9",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T22:06:10Z",
+      "side": 1,
+      "message": "You should still pass the context around\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#contexts",
+      "revId": "ccb01f2efb0eef79c6dccf9db154251995686e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48948b9d_02ce75f2",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T22:06:10Z",
+      "side": 1,
+      "message": "This isn\u0027t used?",
+      "revId": "ccb01f2efb0eef79c6dccf9db154251995686e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6422edc2_4808d374",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T22:06:10Z",
+      "side": 1,
+      "message": "These set* methods should go into a constructor newProvisionState().  Having initialization methods on an object should be avoided.",
+      "revId": "ccb01f2efb0eef79c6dccf9db154251995686e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "215e3487_f0180824",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T22:06:10Z",
+      "side": 1,
+      "message": "There are two errors here.  err is the error from WaitOperation, op has the error from the CacheForDut.  My comment was about the WaitOperation err as it\u0027s more of a polling type call.  I have no particular comment on retrying the CacheForDut currently.",
+      "revId": "ccb01f2efb0eef79c6dccf9db154251995686e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
