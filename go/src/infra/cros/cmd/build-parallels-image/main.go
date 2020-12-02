@@ -17,11 +17,12 @@ import (
 	"go.chromium.org/luci/common/logging/gologger"
 
 	"infra/cmd/shivas/site"
+	"infra/cros/cmd/build-parallels-image/internal/cmd"
 )
 
 func getApplication() *cli.Application {
 	return &cli.Application{
-		Name:  "build-parallels-image",
+		Name:  "build_parallels_image",
 		Title: "Binary steps implementations for build_parallels_image recipe.",
 		Context: func(ctx context.Context) context.Context {
 			return gologger.StdConfig.Use(ctx)
@@ -35,6 +36,7 @@ func getApplication() *cli.Application {
 			authcli.SubcommandInfo(site.DefaultAuthOptions, "whoami", false),
 
 			subcommands.Section("Steps"),
+			cmd.Provision,
 		},
 	}
 }
