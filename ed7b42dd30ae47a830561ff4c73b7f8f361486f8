@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc37617_81bfc2bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T01:26:50Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "ed7b42dd30ae47a830561ff4c73b7f8f361486f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc2df8ae_235896c6",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T01:26:50Z",
+      "side": 1,
+      "message": "Suggest naming this GetContext after what the standard library did\n\nhttps://pkg.go.dev/database/sql#DB.ExecContext",
+      "revId": "ed7b42dd30ae47a830561ff4c73b7f8f361486f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
