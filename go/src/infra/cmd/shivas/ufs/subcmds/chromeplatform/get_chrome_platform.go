@@ -98,12 +98,11 @@ func (c *getChromePlatform) innerRun(a subcommands.Application, args []string, e
 		Host:    e.UnifiedFleetService,
 		Options: site.DefaultPRPCOptions,
 	})
-
 	var res []proto.Message
 	if len(args) > 0 {
 		res = utils.ConcurrentGet(ctx, ic, args, c.getSingle)
 	} else {
-		res, err = utils.BatchList(ctx, ic, listChromePlatforms, c.formatFilters(), c.pageSize, c.keysOnly)
+		res, err = utils.BatchList(ctx, ic, listChromePlatforms, c.formatFilters(), c.pageSize, c.keysOnly, false)
 	}
 	if err != nil {
 		return err
@@ -127,7 +126,7 @@ func (c *getChromePlatform) getSingle(ctx context.Context, ic ufsAPI.FleetClient
 	})
 }
 
-func listChromePlatforms(ctx context.Context, ic ufsAPI.FleetClient, pageSize int32, pageToken, filter string, keysOnly bool) ([]proto.Message, string, error) {
+func listChromePlatforms(ctx context.Context, ic ufsAPI.FleetClient, pageSize int32, pageToken, filter string, keysOnly, full bool) ([]proto.Message, string, error) {
 	req := &ufsAPI.ListChromePlatformsRequest{
 		PageSize:  pageSize,
 		PageToken: pageToken,
