@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3635ac55_c7552eb3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-02T22:56:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d13eea2b_d787ec1f",
+      "range": {
+        "startLine": 235,
+        "startChar": 42,
+        "endLine": 235,
+        "endChar": 64
+      },
+      "revId": "a8423330d678f96786a7ed6637698c3b90c5f68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bb6cf3f_3135cfe5",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-01T21:17:13Z",
       "side": 1,
       "message": "This should be a helper function, and get merged with the existing code https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/frontend/fleet.go;l\u003d95?q\u003dnewCrosInventoryInterfaceFactory\u0026ss\u003dpiper%2FGoogle%2Fchromium_infra:go%2Fsrc%2Finfra%2Funifiedfleet%2F.",
+      "range": {
+        "startLine": 235,
+        "startChar": 1,
+        "endLine": 245,
+        "endChar": 3
+      },
+      "revId": "a8423330d678f96786a7ed6637698c3b90c5f68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46796acf_5695e474",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-02T22:56:41Z",
+      "side": 1,
+      "message": "Moved RPC client creation to utils",
+      "parentUuid": "4bb6cf3f_3135cfe5",
       "range": {
         "startLine": 235,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "943d3ae2_8229e9e2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-02T22:56:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f882b08_52a616a2",
+      "range": {
+        "startLine": 247,
+        "startChar": 1,
+        "endLine": 250,
+        "endChar": 2
+      },
+      "revId": "a8423330d678f96786a7ed6637698c3b90c5f68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b745031_859eed1f",
@@ -83,6 +155,30 @@
       "writtenOn": "2020-12-01T21:17:13Z",
       "side": 1,
       "message": "need a helper function to extract device.ConfigID from a crosMachine. Also forcing to convert them to lower case is better, so that we can avoid some edge cases.",
+      "range": {
+        "startLine": 252,
+        "startChar": 1,
+        "endLine": 259,
+        "endChar": 2
+      },
+      "revId": "a8423330d678f96786a7ed6637698c3b90c5f68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf879b7_82897d03",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-02T22:56:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b745031_859eed1f",
       "range": {
         "startLine": 252,
         "startChar": 1,
