@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32a65265_cb25616a",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-02T02:59:46Z",
+      "side": 1,
+      "message": "Validate the rpm and rpm-outlet on the server side if they are already being used.",
+      "revId": "cb4ca3c288d58f1048d67c27feeff2b583cdc91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

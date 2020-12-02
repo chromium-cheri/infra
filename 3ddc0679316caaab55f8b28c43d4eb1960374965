@@ -34,6 +34,24 @@
       "parentUuid": "3a60b536_c8127192",
       "revId": "3ddc0679316caaab55f8b28c43d4eb1960374965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "430a783e_b4134191",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-02T02:59:46Z",
+      "side": 1,
+      "message": "Ack.\nPut these in the doc as limitations/similar to skylab when we deliver the beta release. create a beta release doc. \n1. for ACS DUT they have to give json file.\n2. Update command with json needs complete json object.",
+      "parentUuid": "1d5f1ef4_136c9d90",
+      "revId": "3ddc0679316caaab55f8b28c43d4eb1960374965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
