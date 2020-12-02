@@ -17,6 +17,7 @@ import (
 	"go.chromium.org/luci/common/logging/gologger"
 
 	"infra/cmd/shivas/site"
+	"infra/cros/cmd/build-parallels-image/internal/cmd"
 )
 
 func getApplication() *cli.Application {
@@ -35,6 +36,7 @@ func getApplication() *cli.Application {
 			authcli.SubcommandInfo(site.DefaultAuthOptions, "whoami", false),
 
 			subcommands.Section("Steps"),
+			cmd.Provision,
 		},
 	}
 }
