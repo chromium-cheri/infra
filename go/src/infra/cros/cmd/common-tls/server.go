@@ -19,6 +19,7 @@ import (
 	"infra/libs/lro"
 
 	"github.com/golang/protobuf/proto"
+	"github.com/golang/protobuf/ptypes"
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 	"go.chromium.org/chromiumos/config/go/api/test/tls/dependencies/longrunning"
 	"golang.org/x/crypto/ssh"
@@ -60,6 +61,63 @@ func (s *server) Serve(l net.Listener) error {
 
 func (s *server) GracefulStop() {
 	s.grpcServ.GracefulStop()
+}
+
+// shouldRetry checks to see if the operation should be retried based on result.
+func shouldRetry(op *longrunning.Operation) bool {
+	if op == nil || op.Done {
+		return false
+	}
+	s := op.GetError()
+	if s == nil {
+		return false
+	}
+	switch codes.Code(s.Code) {
+	case codes.Canceled, codes.DeadlineExceeded, codes.ResourceExhausted, codes.Unavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// getCacheURL returns the URL to use for the DUT, through the wiring service.
+func (s *server) getCacheURL(ctx context.Context, url, name string) (string, error) {
+	c := tls.NewWiringClient(s.wiringConn)
+	op, err := c.CacheForDut(ctx, &tls.CacheForDutRequest{
+		Url:     url,
+		DutName: name,
+	})
+	if err != nil {
+		return "", err
+	}
+
+	retry := true
+	co := longrunning.NewOperationsClient(s.wiringConn)
+waitop:
+	for {
+		op, err = co.WaitOperation(ctx, &longrunning.WaitOperationRequest{
+			Name: op.Name,
+		})
+		if err != nil {
+			if retry && shouldRetry(op) {
+				retry = false
+				goto waitop
+			}
+			return "", err
+		}
+		if !op.Done {
+			continue
+		}
+		a := op.GetResponse()
+		if a == nil {
+			return "", fmt.Errorf("getCacheURL: failed to get CacheForDut response for URL=%s and Name=%s", url, name)
+		}
+		resp := &tls.CacheForDutResponse{}
+		if err := ptypes.UnmarshalAny(a, resp); err != nil {
+			return "", fmt.Errorf("getCacheURL: unexpected response from CacheForDut, %v", a)
+		}
+		return resp.GetUrl(), nil
+	}
 }
 
 func (s *server) ProvisionDut(ctx context.Context, req *tls.ProvisionDutRequest) (*longrunning.Operation, error) {
