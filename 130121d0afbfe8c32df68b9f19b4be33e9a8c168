@@ -81,6 +81,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf58c977_c704199b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-02T06:06:10Z",
+      "side": 1,
+      "message": "Done. Thanks for the thorough first review with links.\nI also split out the work to extract waitForOp, so that I don\u0027t hold up @kimjae.",
+      "parentUuid": "6b5ef264_1e871bf7",
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccb80890_aba1e65b",
@@ -94,6 +112,30 @@
       "writtenOn": "2020-12-02T01:08:50Z",
       "side": 1,
       "message": "Headers shouldn\u0027t end in period\n\nI think this is a single implementation so it should be singular?",
+      "range": {
+        "startLine": 1,
+        "startChar": 39,
+        "endLine": 1,
+        "endChar": 40
+      },
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17ebc9f_98939316",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-02T06:06:10Z",
+      "side": 1,
+      "message": "Done. Renamed to \u0027utility\u0027",
+      "parentUuid": "ccb80890_aba1e65b",
       "range": {
         "startLine": 1,
         "startChar": 39,
@@ -121,6 +163,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da9848d4_9556f1b9",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-02T06:06:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74c514a4_550da8d4",
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2722b1a_7313f56c",
@@ -134,6 +194,30 @@
       "writtenOn": "2020-12-02T01:08:50Z",
       "side": 1,
       "message": "https://github.com/golang/go/wiki/CodeReviewComments#initialisms",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf50e85_3856eb3b",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-02T06:06:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2722b1a_7313f56c",
       "range": {
         "startLine": 23,
         "startChar": 10,
@@ -167,6 +251,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "062f6969_774b2801",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-02T06:06:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2115635e_74a09bb5",
+      "range": {
+        "startLine": 35,
+        "startChar": 36,
+        "endLine": 35,
+        "endChar": 37
+      },
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be89dcfb_0cd2f99c",
@@ -180,6 +288,30 @@
       "writtenOn": "2020-12-02T01:08:50Z",
       "side": 1,
       "message": "https://github.com/golang/go/wiki/CodeReviewComments#initialisms",
+      "range": {
+        "startLine": 36,
+        "startChar": 28,
+        "endLine": 36,
+        "endChar": 30
+      },
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cc37002_70034910",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-02T06:06:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be89dcfb_0cd2f99c",
       "range": {
         "startLine": 36,
         "startChar": 28,
@@ -213,6 +345,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a67992_ad00273e",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-02T06:06:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "488a49e7_f6e27bef",
+      "range": {
+        "startLine": 37,
+        "startChar": 84,
+        "endLine": 37,
+        "endChar": 99
+      },
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c780b0ad_a80822e8",
@@ -236,6 +392,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f19db43e_583aa71a",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-02T06:06:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c780b0ad_a80822e8",
+      "range": {
+        "startLine": 59,
+        "startChar": 14,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e57072c7_de310e36",
@@ -249,6 +429,30 @@
       "writtenOn": "2020-12-02T01:08:50Z",
       "side": 1,
       "message": "https://pkg.go.dev/context#WithTimeout",
+      "range": {
+        "startLine": 73,
+        "startChar": 34,
+        "endLine": 73,
+        "endChar": 45
+      },
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab252560_5c2bbea0",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-02T06:06:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e57072c7_de310e36",
       "range": {
         "startLine": 73,
         "startChar": 34,
@@ -294,6 +498,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a3f903f_00111d2f",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-02T06:06:10Z",
+      "side": 1,
+      "message": "See below. Function deleted.",
+      "parentUuid": "c2b28b56_c8a863ed",
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fc5a40e_21e26f55",
@@ -307,6 +529,30 @@
       "writtenOn": "2020-12-02T01:08:50Z",
       "side": 1,
       "message": "This seems... wrong, although I can\u0027t speak for the source you copied.  luci logging libs already provide control over how logging happens.  If the top level caller wants another stream, they should set up a logger that produces such a stream.",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 38
+      },
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f399c0f1_61c87316",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-02T06:06:10Z",
+      "side": 1,
+      "message": "This was something I took from phosphorus. Since it sounds not useful, I\u0027m just going to delete the whole thing.",
+      "parentUuid": "0fc5a40e_21e26f55",
       "range": {
         "startLine": 89,
         "startChar": 4,
@@ -334,6 +580,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a60ed3da_06826093",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-02T06:06:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10adac48_7be93d25",
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe583fe9_89ddb7d3",
@@ -347,6 +611,24 @@
       "writtenOn": "2020-12-02T01:08:50Z",
       "side": 1,
       "message": "Better to have a comment explaining WHY this is done",
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c664d0_1e62352c",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-02T06:06:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe583fe9_89ddb7d3",
       "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -397,6 +679,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ccda12_dfcdbaf1",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-02T06:06:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a66c0ef_f6c6578e",
+      "range": {
+        "startLine": 127,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 3
+      },
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa141930_e152130c",
@@ -428,6 +734,24 @@
       "side": 1,
       "message": "We can add to infra/libs/lro\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2552699/5/go/src/infra/cros/cmd/common-tls/server.go#78",
       "parentUuid": "aa141930_e152130c",
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97e120a6_f87a851f",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-02T06:06:10Z",
+      "side": 1,
+      "message": "I\u0027ve split this off into a precursor CL so that this can be landed separately / without delaying @kimjae\u0027s CL\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2569072/1",
+      "parentUuid": "8ffc45ef_2645318e",
       "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
