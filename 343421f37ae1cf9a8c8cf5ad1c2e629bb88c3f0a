@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "186448b9_dc7ad442",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123009
+      },
+      "writtenOn": "2020-12-02T00:25:47Z",
+      "side": 1,
+      "message": "Sorry for bugging you again. The paths are now relative, but there are still no annotations on the CL:\n\nhttps://chromium-review.googlesource.com/c/chromium/src/+/2568539",
+      "parentUuid": "c2e03996_0e1358cb",
+      "revId": "343421f37ae1cf9a8c8cf5ad1c2e629bb88c3f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "227be683_187cc3ff",
         "filename": "go/src/infra/tricium/functions/objective-c-style/objective_c_style.go",
         "patchSetId": 10
