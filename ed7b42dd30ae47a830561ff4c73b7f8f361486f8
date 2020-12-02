@@ -33,6 +33,24 @@
       "message": "Suggest naming this GetContext after what the standard library did\n\nhttps://pkg.go.dev/database/sql#DB.ExecContext",
       "revId": "ed7b42dd30ae47a830561ff4c73b7f8f361486f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b89a587_d0c450cb",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-02T01:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc2df8ae_235896c6",
+      "revId": "ed7b42dd30ae47a830561ff4c73b7f8f361486f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
