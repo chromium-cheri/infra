@@ -316,6 +316,19 @@ class BouncedEmail(BounceNotificationHandler):
     email_addr = bounce_message.original.get('to')
     logging.info('Bounce was sent to: %r', email_addr)
 
+    # Explicitly disable bounce detection for some Intel accounts to aovid issue
+    # reassignments. Yang Gu (yang.gu@intel.com) is maintaining this list.
+    intel_emails = [
+        'bryan.bernhart',
+        'jiawei.shao',
+        'raphael.kubo.da.costa',
+        'shaobo.yan',
+        'yang.gu',
+    ]
+    for intel_email in intel_emails:
+      if '%s@intel.com' % intel_email in email_addr:
+        return
+
     # TODO(crbug.com/monorail/8727): Remove this work-around after issue is
     # fully resolved.
     # Disable bounce detection for @intel.com.  Some of their emails
