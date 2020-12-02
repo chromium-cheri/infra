@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b5d505_5003bfa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T23:46:50Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "c8b8f5c2fd6ea43743ce55da4d9c44248c3ff37a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a95ca51f_53be969e",
+        "filename": "go/src/infra/cros/cmd/build-parallels-image/internal/cmd/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T23:46:50Z",
+      "side": 1,
+      "message": "Fix these underscores",
+      "range": {
+        "startLine": 32,
+        "startChar": 46,
+        "endLine": 32,
+        "endChar": 54
+      },
+      "revId": "c8b8f5c2fd6ea43743ce55da4d9c44248c3ff37a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f225b44_6ce705ca",
+        "filename": "go/src/infra/cros/cmd/build-parallels-image/internal/cmd/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T23:46:50Z",
+      "side": 1,
+      "message": "Fix these underscores",
+      "range": {
+        "startLine": 62,
+        "startChar": 24,
+        "endLine": 62,
+        "endChar": 27
+      },
+      "revId": "c8b8f5c2fd6ea43743ce55da4d9c44248c3ff37a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
