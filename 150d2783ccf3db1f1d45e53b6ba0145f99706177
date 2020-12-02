@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "630702e4_d647dc5a",
+        "filename": "go/src/infra/libs/cros/lab_inventory/protos/device_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-02T07:04:21Z",
+      "side": 1,
+      "message": "\u003e \"constitue\" is a possible misspelling of \"constitute\".\n\nPlease fix.",
+      "parentUuid": "e2a9eb21_ea43b7ba",
+      "range": {
+        "startLine": 11,
+        "startChar": 57,
+        "endLine": 11,
+        "endChar": 66
+      },
+      "revId": "150d2783ccf3db1f1d45e53b6ba0145f99706177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
