@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1ce3e47_cdf10af9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T01:08:50Z",
+      "side": 1,
+      "message": "delete extra space",
+      "range": {
+        "startLine": 7,
+        "startChar": 46,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71791a93_bd96ba6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T01:08:50Z",
+      "side": 1,
+      "message": "No period at end (external Git style) (although the consistency is not so good if you look through git log)",
+      "range": {
+        "startLine": 7,
+        "startChar": 52,
+        "endLine": 7,
+        "endChar": 53
+      },
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "71c2076c_99b1ce02",
@@ -14,6 +60,184 @@
       "writtenOn": "2020-12-01T00:31:11Z",
       "side": 1,
       "message": "Inviting @mwarton to also review, to matched the proposed OWNERS for this package.",
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb80890_aba1e65b",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T01:08:50Z",
+      "side": 1,
+      "message": "Headers shouldn\u0027t end in period\n\nI think this is a single implementation so it should be singular?",
+      "range": {
+        "startLine": 1,
+        "startChar": 39,
+        "endLine": 1,
+        "endChar": 40
+      },
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c514a4_550da8d4",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T01:08:50Z",
+      "side": 1,
+      "message": "Empty line after heading",
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2722b1a_7313f56c",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T01:08:50Z",
+      "side": 1,
+      "message": "https://github.com/golang/go/wiki/CodeReviewComments#initialisms",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2115635e_74a09bb5",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T01:08:50Z",
+      "side": 1,
+      "message": "nit: use dash separators not underscore for general consistency.  Rule of thumb: only use underscore to be consistent or if dashes are disallowed (e.g. variable names in most languages).  Neither applies here.  There\u0027s no formal style policy so this is a nit.",
+      "range": {
+        "startLine": 35,
+        "startChar": 36,
+        "endLine": 35,
+        "endChar": 37
+      },
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be89dcfb_0cd2f99c",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T01:08:50Z",
+      "side": 1,
+      "message": "https://github.com/golang/go/wiki/CodeReviewComments#initialisms",
+      "range": {
+        "startLine": 36,
+        "startChar": 28,
+        "endLine": 36,
+        "endChar": 30
+      },
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "488a49e7_f6e27bef",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T01:08:50Z",
+      "side": 1,
+      "message": "I believe the default value is already included, you can test it.\n\nhttps://pkg.go.dev/flag#PrintDefaults",
+      "range": {
+        "startLine": 37,
+        "startChar": 84,
+        "endLine": 37,
+        "endChar": 99
+      },
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c780b0ad_a80822e8",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T01:08:50Z",
+      "side": 1,
+      "message": "nit: I think \u003c 1 is easier to understand",
+      "range": {
+        "startLine": 59,
+        "startChar": 14,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e57072c7_de310e36",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T01:08:50Z",
+      "side": 1,
+      "message": "https://pkg.go.dev/context#WithTimeout",
+      "range": {
+        "startLine": 73,
+        "startChar": 34,
+        "endLine": 73,
+        "endChar": 45
+      },
       "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -37,6 +261,127 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2b28b56_c8a863ed",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T01:08:50Z",
+      "side": 1,
+      "message": "I would go further, logErr",
+      "parentUuid": "cbf0212b_9a6a0491",
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc5a40e_21e26f55",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T01:08:50Z",
+      "side": 1,
+      "message": "This seems... wrong, although I can\u0027t speak for the source you copied.  luci logging libs already provide control over how logging happens.  If the top level caller wants another stream, they should set up a logger that produces such a stream.",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 38
+      },
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10adac48_7be93d25",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T01:08:50Z",
+      "side": 1,
+      "message": "Why is a copy needed?  Leave a comment",
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe583fe9_89ddb7d3",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T01:08:50Z",
+      "side": 1,
+      "message": "Better to have a comment explaining WHY this is done",
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8fbd577_10c59ac7",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T01:08:50Z",
+      "side": 1,
+      "message": "The expectation when you call a function Open(\"foo\"), you get an error \"open foo: no such file or directory\".  That is, the error already includes the function that was called and any significant arguments.\n\nAlthough, the grpc packages don\u0027t do a great job of this so adding \"redundant\" annotations could be helpful.",
+      "range": {
+        "startLine": 104,
+        "startChar": 25,
+        "endLine": 104,
+        "endChar": 39
+      },
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a66c0ef_f6c6578e",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T01:08:50Z",
+      "side": 1,
+      "message": "recommend cc and oc to disambiguate CommonClient, OperationsClient",
+      "range": {
+        "startLine": 127,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 3
+      },
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa141930_e152130c",
         "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
         "patchSetId": 5
@@ -48,6 +393,24 @@
       "writtenOn": "2020-12-01T02:08:07Z",
       "side": 1,
       "message": "This looks very generic, is this the appropriate place for it?",
+      "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ffc45ef_2645318e",
+        "filename": "go/src/infra/cros/cmd/build_parallels_image/internal/cmd/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-02T01:08:50Z",
+      "side": 1,
+      "message": "We can add to infra/libs/lro\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2552699/5/go/src/infra/cros/cmd/common-tls/server.go#78",
+      "parentUuid": "aa141930_e152130c",
       "revId": "130121d0afbfe8c32df68b9f19b4be33e9a8c168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
