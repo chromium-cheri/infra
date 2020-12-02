@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91cfbe76_f118e648",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-02T19:06:08Z",
+      "side": 1,
+      "message": "I would set up configuration for your patterns \u0026 having rubber stamper review your CLs as separate sections, and also add some words explaining what happens that review isn\u0027t sticky, and how to re-add rubber stamper for review if you fix your CL and then want another review\n\n\nalso provide a bug component in case folks file bugs?",
+      "revId": "28cdf5eed90f2051d7f107b8fb3c064a20c6d2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
