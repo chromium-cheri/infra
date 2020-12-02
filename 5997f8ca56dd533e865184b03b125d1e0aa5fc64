@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e006c6_2b8875ce",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-02T00:43:56Z",
+      "side": 1,
+      "message": "Will use context. crrev.com/c/2568467",
+      "parentUuid": "4f7aaeb2_6aaeb366",
+      "revId": "5997f8ca56dd533e865184b03b125d1e0aa5fc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0348dff_c78682ef",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-01T23:55:15Z",
       "side": 1,
       "message": "The timeout variable is redundant?  You could inline the time.After.",
+      "revId": "5997f8ca56dd533e865184b03b125d1e0aa5fc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf5597ae_647e870d",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-02T00:43:56Z",
+      "side": 1,
+      "message": "It\u0027s in a loop, so I think it wouldn\u0027t work within it as it\u0027ll keep resetting?",
+      "parentUuid": "d0348dff_c78682ef",
       "revId": "5997f8ca56dd533e865184b03b125d1e0aa5fc64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
