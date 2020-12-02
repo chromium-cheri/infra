@@ -1,0 +1,350 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdfe8846_74144d0e",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-02T23:14:30Z",
+      "side": 1,
+      "message": "maybe also have a go/rubber-stamper-user-guide that links here?",
+      "range": {
+        "startLine": 5,
+        "startChar": 5,
+        "endLine": 5,
+        "endChar": 7
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd55a51_b2d01bbf",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-02T23:14:30Z",
+      "side": 1,
+      "message": "also: add a few sentences here that give a bit more of an overview.\n\nhere are the patterns that exist. describe a bit of what benign means. if you need to add one, go to the first section below. if a pattern is already configured, need to user rubber stamper as a reviewer, go to the second section",
+      "range": {
+        "startLine": 9,
+        "startChar": 27,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32ef1d33_a4305802",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-02T23:14:30Z",
+      "side": 1,
+      "message": "Rubber Stamper User Guide",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e6de004_657314ff",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-02T23:14:30Z",
+      "side": 1,
+      "message": "Configure your patterns",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd4efe16_564a7f70",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-02T23:14:30Z",
+      "side": 1,
+      "message": "Configure benign file patterns",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 39
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f855c6e_b5aa1de5",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-02T23:14:30Z",
+      "side": 1,
+      "message": "I would explain the config patterns a bit here, and also give two examples: when should someone modify an existing pattern (when the suffix already exists) and when should someone add a new one? What would examples look like?",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2541813_2a02c738",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-02T23:14:30Z",
+      "side": 1,
+      "message": "Config definitions",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 22
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d10e598_6bbf45cc",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-02T23:14:30Z",
+      "side": 1,
+      "message": "end the sentence here",
+      "range": {
+        "startLine": 20,
+        "startChar": 66,
+        "endLine": 20,
+        "endChar": 68
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0804589f_46add91c",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-02T23:14:30Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 20,
+        "startChar": 35,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36379a7c_0cee042d",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-02T23:14:30Z",
+      "side": 1,
+      "message": "It will either",
+      "range": {
+        "startLine": 20,
+        "startChar": 68,
+        "endLine": 20,
+        "endChar": 74
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70acc124_d2d8a35b",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-02T23:14:30Z",
+      "side": 1,
+      "message": "does not meet the configured rules",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "563ae1ec_b16da133",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-02T23:14:30Z",
+      "side": 1,
+      "message": "additional patchsets will need to be reviewed.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 54
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db84c9ac_38bc9dbe",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-02T23:14:30Z",
+      "side": 1,
+      "message": "\u003e Found trailing space\n\nPlease fix.",
+      "parentUuid": "544afa01_8dfc9f90",
+      "range": {
+        "startLine": 23,
+        "startChar": 55,
+        "endLine": 23,
+        "endChar": 55
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "390949d6_d1567b9f",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-02T23:14:30Z",
+      "side": 1,
+      "message": "If a CL does not pass, you can upload a new patchset that addresses the comments and re-add...",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 52
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "352d8e39_148a49ed",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-02T23:14:30Z",
+      "side": 1,
+      "message": "s/!/?",
+      "range": {
+        "startLine": 28,
+        "startChar": 14,
+        "endLine": 28,
+        "endChar": 15
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
