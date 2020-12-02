@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6d23655_3c38d42f",
+        "filename": "go/src/infra/cros/cmd/common-tls/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-02T01:56:42Z",
+      "side": 1,
+      "message": "Misread your comment, done\n\nAlign the pattern you mentioned",
+      "parentUuid": "019652d7_64607c3a",
+      "range": {
+        "startLine": 208,
+        "startChar": 67,
+        "endLine": 208,
+        "endChar": 107
+      },
+      "revId": "c07d5433a124065f2a004e24d82a31316b8c7403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd3a3d82_24f53f85",
@@ -129,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78b73504_1121b09f",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-02T01:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3a3be09_b5507bfd",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 5
+      },
+      "revId": "c07d5433a124065f2a004e24d82a31316b8c7403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d887212_d4d7d57f",
@@ -159,6 +207,24 @@
       "writtenOn": "2020-12-01T01:57:55Z",
       "side": 1,
       "message": "should retry if the error is UNAVAILABLE, RESOURCE_EXHAUSTED, DEADLINE_EXCEEDED, CANCELLED",
+      "revId": "c07d5433a124065f2a004e24d82a31316b8c7403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fcd57b0_49528252",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-02T01:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db5e8008_7a798377",
       "revId": "c07d5433a124065f2a004e24d82a31316b8c7403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
