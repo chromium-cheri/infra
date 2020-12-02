@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9703bd3e_56972758",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1171626
+      },
+      "writtenOn": "2020-12-02T06:20:41Z",
+      "side": 1,
+      "message": "\u003e \"aovid\" is a possible misspelling of \"avoid\".\n\nThanks for pointing this out. Fixed.",
+      "parentUuid": "93f37cc8_88819d4f",
+      "range": {
+        "startLine": 319,
+        "startChar": 69,
+        "endLine": 319,
+        "endChar": 74
+      },
+      "revId": "09f098cb1a848d7917966c578fdc50341eeefd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
