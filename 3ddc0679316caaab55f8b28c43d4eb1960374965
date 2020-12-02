@@ -16,6 +16,24 @@
       "message": "Input flags for these fields for ATL DUT?\n\nServo Serial(string)\nServo Type(string)\nRPM PowerunitName(string)\nRPM PowerunitOutlet(string)\nPools(repeated string)\n\nInput flags for these fields for ACS DUT?\n\nChameleon Peripherals(repeated enum) \nAudio Board(bool)\nCameras(repeated enum)\nAudio Box(bool)\nAtrus(bool)\nWificell(bool)\nAntennaConnection(enum)\nRouter(enum)\nTouch Mimo(bool)\nCarrier(string)\nCamerabox(bool)\nChaos(bool)\nCable(repeated enum)\nCamerabox Info(enum)",
       "revId": "3ddc0679316caaab55f8b28c43d4eb1960374965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d5f1ef4_136c9d90",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-02T01:48:36Z",
+      "side": 1,
+      "message": "Added servo serial and RPM support {Servo type not required, deploy task updates that}. Changed pools to a comma separated list {Using the first pool as a swarming dimension by default}. Rest of the peripherals will be added using JSON for now.\n\nLemme know if you have any other concerns",
+      "parentUuid": "3a60b536_c8127192",
+      "revId": "3ddc0679316caaab55f8b28c43d4eb1960374965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
