@@ -52,6 +52,24 @@
       "parentUuid": "26bffbb3_b4e56345",
       "revId": "ef9323a9cf786cffabded5348a1d2c0bc4c4cb6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d383a78_7b5f7f47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-12-03T22:25:24Z",
+      "side": 1,
+      "message": "If multiple from diff LUCI projects, then we won\u0027t choose any. We can still choose to respond via a comment on CL that CQ is miconfigured.\n\nNote that is rare enough, that we\u0027ll probably just issue a trooper alert via a ticket and expect project owners to fix their config.\n\nIf multiple config groups of the same project, then we\u0027ll only respond on the CL that CQ is misconfigured. But i expect us to revisit by re-ordering CQ groups AND killing fallback.",
+      "parentUuid": "a280c22f_4a28d8b4",
+      "revId": "ef9323a9cf786cffabded5348a1d2c0bc4c4cb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
