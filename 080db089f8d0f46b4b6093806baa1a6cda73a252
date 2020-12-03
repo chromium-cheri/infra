@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceec6836_a324efd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-12-03T18:42:37Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "080db089f8d0f46b4b6093806baa1a6cda73a252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66d9bfd6_86e183a0",
+        "filename": "appengine/rietveld_staticgen/lib/pages.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-12-03T18:42:37Z",
+      "side": 1,
+      "message": "not related to this, but can we skip this if issue is not private?",
+      "range": {
+        "startLine": 56,
+        "startChar": 14,
+        "endLine": 56,
+        "endChar": 33
+      },
+      "revId": "080db089f8d0f46b4b6093806baa1a6cda73a252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d24d085_32306b76",
+        "filename": "appengine/rietveld_staticgen/lib/process_content.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-12-03T18:42:37Z",
+      "side": 1,
+      "message": "Didn\u0027t we have unit tests for this?",
+      "revId": "080db089f8d0f46b4b6093806baa1a6cda73a252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
