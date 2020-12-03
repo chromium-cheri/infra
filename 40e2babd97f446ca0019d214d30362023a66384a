@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c885766f_df73c13c",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/validate_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T01:35:43Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "e2051a52_f29adfe9",
+      "range": {
+        "startLine": 64,
+        "startChar": 51,
+        "endLine": 64,
+        "endChar": 61
+      },
+      "revId": "40e2babd97f446ca0019d214d30362023a66384a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
