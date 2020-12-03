@@ -34,6 +34,24 @@
       "parentUuid": "f951a109_95c81bd8",
       "revId": "19233aeb87429871258bbcf1f9d46dadd8a96810",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d120d58_a7b1eeff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-03T06:28:08Z",
+      "side": 1,
+      "message": "[1] https://chromium-review.googlesource.com/c/chromiumos/infra/recipes/+/2570786",
+      "parentUuid": "9218bf85_4fdcf829",
+      "revId": "19233aeb87429871258bbcf1f9d46dadd8a96810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
