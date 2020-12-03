@@ -224,6 +224,24 @@
       "parentUuid": "3442b3e8_54bc6001",
       "revId": "fe4ae8d817dfbf68ea06d802cbb8d18f5cebc154",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57146a19_d364270f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-03T19:28:19Z",
+      "side": 1,
+      "message": "Will unthrottle the autoroll once https://chromium-review.googlesource.com/c/infra/infra/+/2572022 lands.",
+      "parentUuid": "525f08a5_c24c7f67",
+      "revId": "fe4ae8d817dfbf68ea06d802cbb8d18f5cebc154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
