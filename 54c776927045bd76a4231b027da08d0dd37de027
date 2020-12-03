@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f54c06_357ac2a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-03T05:47:55Z",
+      "side": 1,
+      "message": "The intent is to drop apparent the use of autotest_status_parser from skylab_swarming_worker, so that autotest_status_parser can be merged into the phosphorus binary, simplifying test_runner.",
+      "revId": "54c776927045bd76a4231b027da08d0dd37de027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
