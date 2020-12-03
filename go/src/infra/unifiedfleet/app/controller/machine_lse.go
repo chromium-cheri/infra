@@ -391,7 +391,9 @@ func GetMachineLSE(ctx context.Context, id string) (*ufspb.MachineLSE, error) {
 	if err != nil {
 		return nil, err
 	}
-	setMachineLSE(ctx, lse)
+	if lse.GetChromeBrowserMachineLse() != nil {
+		setMachineLSE(ctx, lse)
+	}
 	return lse, nil
 }
 
