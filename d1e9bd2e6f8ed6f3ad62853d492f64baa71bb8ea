@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed85633_46fde3a5",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-12-03T02:37:46Z",
+      "side": 1,
+      "message": "Left over debug?",
+      "range": {
+        "startLine": 35,
+        "startChar": 28,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "d1e9bd2e6f8ed6f3ad62853d492f64baa71bb8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
