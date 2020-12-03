@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae1f6e7_e2ab5a47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-03T01:53:12Z",
+      "side": 1,
+      "message": "Printing does not support tsv yet.\nNumber of fields printed is similar to skylab. We can add more once we get feedback in beta release.",
+      "revId": "7986176357fa2949c05d79e87f9cfde66183d25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
