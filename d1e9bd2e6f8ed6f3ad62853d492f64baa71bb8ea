@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7a571d3_a762b0aa",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-03T20:48:57Z",
+      "side": 1,
+      "message": "which invalid paths would pass this check (that are not just typos)?\n\nI think if you\u0027re trying to assert that Match will not return an error, this is a reasonable way to do it, but maybe leave a descriptive comment?",
+      "parentUuid": "690d649f_4bf44a78",
+      "range": {
+        "startLine": 35,
+        "startChar": 28,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "d1e9bd2e6f8ed6f3ad62853d492f64baa71bb8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9a11b87_918bf586",
         "filename": "go/src/infra/appengine/rubber-stamper/config/validate.go",
         "patchSetId": 2
