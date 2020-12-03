@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e408d24_b24f12f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-03T00:04:20Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "00576e64801489f5f5f9422f0366b3731a74a49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3447ae76_2bce9fb4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-03T00:04:20Z",
+      "side": 1,
+      "message": "devConfigID",
+      "range": {
+        "startLine": 249,
+        "startChar": 1,
+        "endLine": 249,
+        "endChar": 10
+      },
+      "revId": "00576e64801489f5f5f9422f0366b3731a74a49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc13ff9f_3ffa042e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-03T00:04:20Z",
+      "side": 1,
+      "message": "extractDeviceConfigID",
+      "range": {
+        "startLine": 271,
+        "startChar": 5,
+        "endLine": 271,
+        "endChar": 20
+      },
+      "revId": "00576e64801489f5f5f9422f0366b3731a74a49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
