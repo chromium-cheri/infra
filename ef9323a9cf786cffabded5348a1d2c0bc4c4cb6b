@@ -16,6 +16,24 @@
       "message": "(Also, is this an issue for other LUCI services? chromium-m* projects\nall have older versions of all configs, right?)",
       "revId": "ef9323a9cf786cffabded5348a1d2c0bc4c4cb6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26bffbb3_b4e56345",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-12-03T21:47:34Z",
+      "side": 1,
+      "message": "Only CQ/Tricium has this problem, because neither *owns* Gerrit projects.\n\nBB, Scheduler and others effectively scope LUCI project resources to LUCI project namespace (e.g. \u003cproject\u003e/\u003cbucket\u003e not just \u003cbucket\u003e in BB).\n\nSwarming would have a problem with bots iff we had moved bots definition to project side, and this is why we haven\u0027t yet.",
+      "parentUuid": "e1465ee2_73f428e6",
+      "revId": "ef9323a9cf786cffabded5348a1d2c0bc4c4cb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
