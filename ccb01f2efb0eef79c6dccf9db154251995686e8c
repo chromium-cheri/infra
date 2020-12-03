@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d8ebc93_c20b2c24",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-03T01:24:01Z",
+      "side": 1,
+      "message": "SG, thanks for ref",
+      "parentUuid": "2fc4fe22_b77906d9",
+      "revId": "ccb01f2efb0eef79c6dccf9db154251995686e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48948b9d_02ce75f2",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c3b057_796ab1e9",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-03T01:24:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48948b9d_02ce75f2",
+      "revId": "ccb01f2efb0eef79c6dccf9db154251995686e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6422edc2_4808d374",
@@ -65,6 +101,24 @@
       "writtenOn": "2020-12-02T22:06:10Z",
       "side": 1,
       "message": "These set* methods should go into a constructor newProvisionState().  Having initialization methods on an object should be avoided.",
+      "revId": "ccb01f2efb0eef79c6dccf9db154251995686e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a46bd2_799bf494",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-03T01:24:01Z",
+      "side": 1,
+      "message": "SG, let me only keep fields in ProvisionState that don\u0027t change during the lifetime of a provision.",
+      "parentUuid": "6422edc2_4808d374",
       "revId": "ccb01f2efb0eef79c6dccf9db154251995686e8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
