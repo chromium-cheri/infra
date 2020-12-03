@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1465ee2_73f428e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-12-03T21:29:26Z",
+      "side": 1,
+      "message": "(Also, is this an issue for other LUCI services? chromium-m* projects\nall have older versions of all configs, right?)",
+      "revId": "ef9323a9cf786cffabded5348a1d2c0bc4c4cb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
