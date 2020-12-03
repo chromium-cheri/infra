@@ -79,6 +79,12 @@ func createDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 			if err != nil {
 				return err
 			}
+			// Check if the servo port and servo serial are already in use
+			if err := validateServoForLabstation(newServo, labstationMachinelse); err != nil {
+				return err
+			}
+			// Clean servo type and servo topology as that will be updated from SSW.
+			cleanPreDeployFields(newServo)
 			// Update the Labstation MachineLSE with new Servo information.
 			// Append the new Servo entry to the Labstation
 			appendServoEntryToLabstation(newServo, labstationMachinelse)
@@ -268,6 +274,23 @@ func validateDeviceConfig(ctx context.Context, dut *ufspb.Machine) error {
 	return nil
 }
 
+// validateServoForLabstation validates if the servo info is assigned elsewhere on the labstation.
+func validateServoForLabstation(servo *ufslab.Servo, labstation *ufspb.MachineLSE) error {
+	servos := labstation.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
+	port := servo.GetServoPort()
+	serial := servo.GetServoSerial()
+	host := servo.GetServoHostname()
+	for _, s := range servos {
+		if s.GetServoPort() == port {
+			return errors.Reason("Port %v is already taken on %v", port, host).Err()
+		}
+		if s.GetServoSerial() == serial {
+			return errors.Reason("Servo %v is already in use on %v", serial, host).Err()
+		}
+	}
+	return nil
+}
+
 func getDeviceConfig(dut *ufspb.Machine) (*device.ConfigId, error) {
 	crosMachine := dut.GetChromeosMachine()
 	if crosMachine == nil {
@@ -286,4 +309,9 @@ func getDeviceConfig(dut *ufspb.Machine) (*device.ConfigId, error) {
 		},
 	}, nil
 
+}
+
+func cleanPreDeployFields(servo *ufslab.Servo) {
+	servo.ServoType = ""
+	servo.ServoTopology = nil
 }
