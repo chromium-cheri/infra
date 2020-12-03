@@ -33,6 +33,24 @@
       "message": "nit: DHCP",
       "revId": "83870cbeff648c1cfd4c67dcc3353f19838fe587",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e3b01ae_3e9d4314",
+        "filename": "go/src/infra/unifiedfleet/app/model/state/dut_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-03T00:36:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cd962c2_9ebecef1",
+      "revId": "83870cbeff648c1cfd4c67dcc3353f19838fe587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
