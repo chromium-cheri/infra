@@ -16,6 +16,24 @@
       "message": "I guess there would be a problem:\n1. We are in a for loop and it will go with the \u0027default\u0027 branch when nothing read from the \u0027interrupt\u0027 channel.\n2. in the \u0027default\u0027 branch, we create a goroutine and continue to the next loop.\n\nSo we will repeatedly create goroutines until system resource exhausted?",
       "revId": "2379a1b16e11bbb920530b5dfe982ebf199c9a97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f8083a7_c61a0891",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-03T20:22:50Z",
+      "side": 1,
+      "message": "Hmm, yes, that will happen. I can remove the Accept()/handleConn() block from the goroutine. But that means, the loop is stuck on Accept until it receives a connection. I guess that works as long as the the interrupt runs in a separate goroutine? The interrupt can then close the listener that *should* throw io.EOF error which can be handled.",
+      "parentUuid": "eeec9428_6b4064a7",
+      "revId": "2379a1b16e11bbb920530b5dfe982ebf199c9a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
