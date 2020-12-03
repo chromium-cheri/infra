@@ -12,14 +12,14 @@ create {
   }}
 
   build {
-    tool: "autoconf"
-    tool: "sed"
-    tool: "gettext"
+    tool: "tools/autoconf"
+    tool: "tools/sed"
+    tool: "tools/gettext"
 
-    dep: "zlib"
-    dep: "curl"
-    dep: "pcre2"
-    dep: "libexpat"
+    dep: "static_libs/zlib"
+    dep: "static_libs/curl"
+    dep: "static_libs/pcre2"
+    dep: "static_libs/libexpat"
   }
 }
 
