@@ -23,6 +23,7 @@ import (
 
 	invV2Api "infra/appengine/cros/lab_inventory/api/v1"
 	ufspb "infra/unifiedfleet/api/v1/models"
+	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/model/configuration"
 	fleetds "infra/unifiedfleet/app/model/datastore"
@@ -65,27 +66,42 @@ func compareInventoryV2(ctx context.Context, crosInventoryHost string) error {
 	if hostRes == nil {
 		return errors.New("OS host entity corrupted")
 	}
-	if err := compareDuts(ctx, writer, resp.GetLabConfigs(), hostRes); err != nil {
+	dutStateRes, err := state.GetAllDutStates(ctx)
+	if dutStateRes == nil {
+		return errors.New("OS DUT state entity corrupted")
+	}
+	if err := compareDuts(ctx, writer, resp.GetLabConfigs(), hostRes, dutStateRes); err != nil {
 		return err
 	}
 	return nil
 }
 
-func compareDuts(ctx context.Context, writer *storage.Writer, oldHosts []*invV2Api.ListCrosDevicesLabConfigResponse_LabConfig, newHosts *fleetds.OpResults) error {
+func compareDuts(ctx context.Context, writer *storage.Writer, oldHosts []*invV2Api.ListCrosDevicesLabConfigResponse_LabConfig, newHosts *fleetds.OpResults, newDutStates *fleetds.OpResults) error {
 	onlyShowNum := 10
 	logs := []string{fmt.Sprintf("\n\n######## OS DUTs diff (Only show the first %d) ############", onlyShowNum)}
 	inv2LSEs := util.ToOSMachineLSEs(oldHosts)
+	inv2States := util.ToOSDutStates(oldHosts)
 	inv2Hosts := make(map[string]*ufspb.MachineLSE)
+	inv2DutStates := make(map[string]*chromeosLab.DutState)
 	for _, lse := range inv2LSEs {
 		inv2Hosts[lse.GetName()] = lse
 	}
+	for _, s := range inv2States {
+		inv2DutStates[s.GetId().GetValue()] = s
+	}
+
 	ufsHosts := make(map[string]*ufspb.MachineLSE)
+	ufsDutStates := make(map[string]*chromeosLab.DutState)
 	for _, r := range newHosts.Passed() {
 		m := r.Data.(*ufspb.MachineLSE)
 		if m.GetChromeBrowserMachineLse() != nil {
 			logs = append(logs, fmt.Sprintf("\nWrong browser host in OS namespace: %s", m.GetName()))
 		}
 		ufsHosts[m.GetName()] = m
+	}
+	for _, r := range newDutStates.Passed() {
+		m := r.Data.(*chromeosLab.DutState)
+		ufsDutStates[m.GetId().GetValue()] = m
 	}
 
 	logs = append(logs, "Resources in inventory V2 but not in UFS:")
