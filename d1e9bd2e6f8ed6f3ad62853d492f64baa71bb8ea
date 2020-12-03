@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93c67a68_8ace4a67",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T20:10:49Z",
+      "side": 1,
+      "message": "I\u0027m trying to find path that: 1. Will cause the `path.Match` function to return an error. I try to check this in L35, but it seems to have a problem which I mentioned below. 2. Does not have a same extension with the key of the map.",
+      "parentUuid": "6ef8d5b4_5b0a208d",
+      "range": {
+        "startLine": 34,
+        "startChar": 20,
+        "endLine": 34,
+        "endChar": 25
+      },
+      "revId": "d1e9bd2e6f8ed6f3ad62853d492f64baa71bb8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ed85633_46fde3a5",
         "filename": "go/src/infra/appengine/rubber-stamper/config/validate.go",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-03T02:37:46Z",
       "side": 1,
       "message": "Left over debug?",
+      "range": {
+        "startLine": 35,
+        "startChar": 28,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "d1e9bd2e6f8ed6f3ad62853d492f64baa71bb8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "690d649f_4bf44a78",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T20:10:49Z",
+      "side": 1,
+      "message": "I\u0027m trying to test whether the path `p` can be recognized by `path.Match` as a valid pattern. This function will return an error when `p` is invalid (https://golang.org/pkg/path/#Match). This function decide whether the first params\\ is valid by checking it together with the second params\\ so the second param cannot be an empty string (otherwise the function will never return an error even with invalid `p`). That\u0027s why I randomly pick a string \"test\" here.\n\nHowever, there could be a problem that maybe some invalid paths still find a way to pass this check (I\u0027m not sure how to provide the second param). If they pass, the impact would be some errors logging when rubber-stamper is using the path to review some CLs. They will not block the review process. Is this acceptable?",
+      "parentUuid": "6ed85633_46fde3a5",
       "range": {
         "startLine": 35,
         "startChar": 28,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12b5edcf_9c3702fc",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T20:10:49Z",
+      "side": 1,
+      "message": "Yeah that makes sense. Fixed",
+      "parentUuid": "a9a11b87_918bf586",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 5
+      },
+      "revId": "d1e9bd2e6f8ed6f3ad62853d492f64baa71bb8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a856de1_04fee7b4",
@@ -83,6 +155,30 @@
       "writtenOn": "2020-12-03T02:59:51Z",
       "side": 1,
       "message": "the error isn\u0027t super clear:\n\nThe extension of path %s does not match the extension %s",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "d1e9bd2e6f8ed6f3ad62853d492f64baa71bb8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa52cb5c_adc70b2f",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T20:10:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a856de1_04fee7b4",
       "range": {
         "startLine": 42,
         "startChar": 14,
