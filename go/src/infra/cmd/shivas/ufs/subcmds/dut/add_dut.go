@@ -194,6 +194,20 @@ func (c addDUT) validateArgs() error {
 		if len(c.pools) == 0 {
 			return cmdlib.NewQuietUsageError(c.Flags, "Need at least one pool to deploy the DUT.")
 		}
+		// Check if the action is allowed. Default actions are all the allowed actions.
+		// Copy of action list in https://chromium.googlesource.com/infra/infra/+/8408301748c22e660a123e851f8134f7c40b9cef/go/src/infra/cros/cmd/lucifer/internal/autotest/dutprep/action.go#86
+		allowedActions := make(map[string]struct{}) // Set of allowed actions
+		for _, action := range defaultDeployTaskActions {
+			allowedActions[action] = struct{}{}
+		}
+		for _, action := range c.deployActions {
+			if action == "setup-labstation" {
+				return cmdlib.NewQuietUsageError(c.Flags, "Cannot run setup-labstation from add dut. [Did you mean to add labstation?]")
+			}
+			if _, ok := allowedActions[action]; !ok {
+				return cmdlib.NewQuietUsageError(c.Flags, "Invalid action %s.", action)
+			}
+		}
 	}
 	return nil
 }
