@@ -206,6 +206,24 @@
       "message": "The proto to infra roll is indeed stuck: https://autoroll.skia.org/r/cros-proto-infra-autoroll?tab\u003dstatus\n\nI deleted an \"unused\" field in https://chromium-review.googlesource.com/c/chromiumos/infra/proto/+/2567049\n\nbut looks like something is reading that field (even though we haven\u0027t set the field for a while.. so this uncovered a bug): https://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket.appspot.com/8862072279295681504/+/u/cipd_-_build_packages/stdout\n\nI _could_ revert the proto deletion CL, but that\u0027ll lead to some complicated auto-rolling to multiple repos of the revert, and the eventual reland.\nIs it OK if I fix this forward in the next ~15 minutes?",
       "revId": "fe4ae8d817dfbf68ea06d802cbb8d18f5cebc154",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "525f08a5_c24c7f67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-12-03T18:54:25Z",
+      "side": 1,
+      "message": "Sure, fine by me. It\u0027s also okay if it takes longer than 15 minutes 😜\n\nThanks, Prathmesh!",
+      "parentUuid": "3442b3e8_54bc6001",
+      "revId": "fe4ae8d817dfbf68ea06d802cbb8d18f5cebc154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
