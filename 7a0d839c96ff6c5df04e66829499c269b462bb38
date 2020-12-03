@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10a4956b_ce5060b1",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/queries.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-12-03T00:52:40Z",
+      "side": 1,
+      "message": "Done. It is used in queen.go, but we can remove this for now.",
+      "parentUuid": "dd4608bb_a0704dc8",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 7
+      },
+      "revId": "7a0d839c96ff6c5df04e66829499c269b462bb38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d348db52_127439ff",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9a80a17_aec7bb28",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/queries.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-12-03T00:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d348db52_127439ff",
+      "range": {
+        "startLine": 96,
+        "startChar": 53,
+        "endLine": 96,
+        "endChar": 54
+      },
+      "revId": "7a0d839c96ff6c5df04e66829499c269b462bb38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7fdf4e3_ccded3c0",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-11-30T23:46:24Z",
       "side": 1,
       "message": "better to use empty string literal here.",
+      "range": {
+        "startLine": 214,
+        "startChar": 41,
+        "endLine": 214,
+        "endChar": 48
+      },
+      "revId": "7a0d839c96ff6c5df04e66829499c269b462bb38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b0a331_6692e0a0",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/queries_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-12-03T00:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7fdf4e3_ccded3c0",
       "range": {
         "startLine": 214,
         "startChar": 41,
