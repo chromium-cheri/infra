@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3de1c792_d789b499",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/drac/get_drac.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-03T02:08:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60d88b4b_f2cda94c",
+      "range": {
+        "startLine": 35,
+        "startChar": 31,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "49c24f69cd466577f5b022b0dc50ca8af7baa4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea492686_db048633",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-03T01:06:22Z",
       "side": 1,
       "message": "should you use c.outputFlags.Full()? same for others",
+      "range": {
+        "startLine": 105,
+        "startChar": 90,
+        "endLine": 105,
+        "endChar": 95
+      },
+      "revId": "49c24f69cd466577f5b022b0dc50ca8af7baa4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bb50294_80e883f8",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/vm/get_vm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-03T02:08:55Z",
+      "side": 1,
+      "message": "Done.\nYeah i can add it. Can be used in the future if full field is added to other List grpc requests. But rightnow it wont make any difference.",
+      "parentUuid": "ea492686_db048633",
       "range": {
         "startLine": 105,
         "startChar": 90,
