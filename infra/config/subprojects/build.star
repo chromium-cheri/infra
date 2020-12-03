@@ -36,6 +36,13 @@ recipes.led_recipes_tester(
     repo_name = "build",
 )
 
+# crbug.com/1149606: Experimental pre-warmer
+recipes.mini_orch(
+    name = "mini-orchestrator",
+    cq_group = "build",
+    repo_name = "build",
+)
+
 # Recipes ecosystem.
 recipes.simulation_tester(
     name = "build-recipes-tests",
