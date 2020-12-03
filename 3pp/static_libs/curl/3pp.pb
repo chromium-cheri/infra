@@ -11,8 +11,8 @@ create {
   }
 
   build {
-    dep: "zlib"
-    dep: "libidn2"
+    dep: "static_libs/zlib"
+    dep: "tools/libidn2"
   }
 }
 
@@ -20,9 +20,9 @@ create {
   platform_re: "linux-.*"
 
   build {
-    dep: "zlib"
-    dep: "libidn2"
-    dep: "openssl"
+    dep: "static_libs/zlib"
+    dep: "static_libs/openssl"
+    dep: "tools/libidn2"
   }
 }
 
