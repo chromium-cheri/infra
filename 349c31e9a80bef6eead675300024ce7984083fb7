@@ -52,6 +52,24 @@
       "parentUuid": "991d7ee2_95d1c8f6",
       "revId": "349c31e9a80bef6eead675300024ce7984083fb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34921c85_003cc619",
+        "filename": "go/src/infra/libs/cros/swarming/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-03T19:00:53Z",
+      "side": 0,
+      "message": "It will be the repo\u0027s top level OWNERS since it is owned by ChOps overall.",
+      "parentUuid": "08a13398_77d344c5",
+      "revId": "349c31e9a80bef6eead675300024ce7984083fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
