@@ -16,6 +16,24 @@
       "message": "No time consuming concerns?",
       "revId": "b822c3aec55636ff224fb43e5d1cc7d9aa281834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ded325f_e7caa1f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-03T01:55:50Z",
+      "side": 1,
+      "message": "Had a chat with pittman. He was ok with extra latency when -full is given in shivas. Added an extra message in help for -full option that latency will be high.",
+      "parentUuid": "34c7106b_e54b9c2b",
+      "revId": "b822c3aec55636ff224fb43e5d1cc7d9aa281834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
