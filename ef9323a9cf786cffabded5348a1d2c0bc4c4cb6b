@@ -34,6 +34,24 @@
       "parentUuid": "e1465ee2_73f428e6",
       "revId": "ef9323a9cf786cffabded5348a1d2c0bc4c4cb6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a280c22f_4a28d8b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-12-03T21:55:05Z",
+      "side": 1,
+      "message": "That\u0027s what I thought.\n\nSo how shall we handle this for CV? gobmap will return multiple ApplicableConfigs in this case since there are multiple projects which all have config groups that match the same host/repo/ref. In general when there are multiple applicable configs, will we always want to somehow choose one? Will we have to do an ignorelist for CV as well?",
+      "parentUuid": "26bffbb3_b4e56345",
+      "revId": "ef9323a9cf786cffabded5348a1d2c0bc4c4cb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
