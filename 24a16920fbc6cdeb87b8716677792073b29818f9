@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5742fbd2_fdea0c9e",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T01:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdfe8846_74144d0e",
+      "range": {
+        "startLine": 5,
+        "startChar": 5,
+        "endLine": 5,
+        "endChar": 7
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abd55a51_b2d01bbf",
@@ -63,6 +87,54 @@
       "range": {
         "startLine": 9,
         "startChar": 3,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd1bdd2e_f107e673",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T01:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32ef1d33_a4305802",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "419a7c29_f437f046",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T01:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abd55a51_b2d01bbf",
+      "range": {
+        "startLine": 9,
+        "startChar": 27,
         "endLine": 9,
         "endChar": 29
       },
@@ -116,6 +188,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ec05052_814a676f",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T01:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd4efe16_564a7f70",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 39
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb9685d2_8e66d25d",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T01:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e6de004_657314ff",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f855c6e_b5aa1de5",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "362880d8_87b07b94",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T01:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f855c6e_b5aa1de5",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2541813_2a02c738",
@@ -152,6 +296,30 @@
       "writtenOn": "2020-12-02T23:14:30Z",
       "side": 1,
       "message": "Config definitions",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 22
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6264bd57_781ddb7f",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T01:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2541813_2a02c738",
       "range": {
         "startLine": 14,
         "startChar": 0,
@@ -231,6 +399,78 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4496aa4_c4dc9ce0",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T01:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d10e598_6bbf45cc",
+      "range": {
+        "startLine": 20,
+        "startChar": 66,
+        "endLine": 20,
+        "endChar": 68
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dc6cdd7_9d530d4c",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T01:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36379a7c_0cee042d",
+      "range": {
+        "startLine": 20,
+        "startChar": 68,
+        "endLine": 20,
+        "endChar": 74
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6536db1b_e4ab01c6",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T01:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0804589f_46add91c",
+      "range": {
+        "startLine": 20,
+        "startChar": 35,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70acc124_d2d8a35b",
@@ -244,6 +484,30 @@
       "writtenOn": "2020-12-02T23:14:30Z",
       "side": 1,
       "message": "does not meet the configured rules",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4299d09_48865687",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T01:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70acc124_d2d8a35b",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -301,6 +565,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb89445a_53ef2528",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T01:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "563ae1ec_b16da133",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 54
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59a8c095_0999d7cd",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T01:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db84c9ac_38bc9dbe",
+      "range": {
+        "startLine": 23,
+        "startChar": 55,
+        "endLine": 23,
+        "endChar": 55
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "390949d6_d1567b9f",
@@ -324,6 +636,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff262fe_1181e27c",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T01:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "390949d6_d1567b9f",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 52
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "352d8e39_148a49ed",
@@ -337,6 +673,30 @@
       "writtenOn": "2020-12-02T23:14:30Z",
       "side": 1,
       "message": "s/!/?",
+      "range": {
+        "startLine": 28,
+        "startChar": 14,
+        "endLine": 28,
+        "endChar": 15
+      },
+      "revId": "24a16920fbc6cdeb87b8716677792073b29818f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "923f9dd1_b5d7914f",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T01:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "352d8e39_148a49ed",
       "range": {
         "startLine": 28,
         "startChar": 14,
