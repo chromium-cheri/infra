@@ -172,6 +172,23 @@
       "message": "Guess I need to wait for the proto change to bake a bit more / dependencies to be rolled.",
       "revId": "fe4ae8d817dfbf68ea06d802cbb8d18f5cebc154",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409e2572_412652b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-12-03T18:40:27Z",
+      "side": 1,
+      "message": "Still seeing the same \"    vet: go/src/infra/cros/cmd/phosphorus/internal/cmd/fetch-crashes.go:108:47: FetchCrashesRequest not declared by package phosphorus\"\n\nI\u0027m not quite sure what the deal is, since the dependent change introducing the proto (https://crrev.com/c/2552966) was submitted, along with two automated \u0027roll recipe dependencies\" CLs (https://crrev.com/c/2569929, https://crrev.com/c/2570161). Is there anything else I need to do to get the proto changes picked up?",
+      "revId": "fe4ae8d817dfbf68ea06d802cbb8d18f5cebc154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
