@@ -189,6 +189,23 @@
       "message": "Still seeing the same \"    vet: go/src/infra/cros/cmd/phosphorus/internal/cmd/fetch-crashes.go:108:47: FetchCrashesRequest not declared by package phosphorus\"\n\nI\u0027m not quite sure what the deal is, since the dependent change introducing the proto (https://crrev.com/c/2552966) was submitted, along with two automated \u0027roll recipe dependencies\" CLs (https://crrev.com/c/2569929, https://crrev.com/c/2570161). Is there anything else I need to do to get the proto changes picked up?",
       "revId": "fe4ae8d817dfbf68ea06d802cbb8d18f5cebc154",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3442b3e8_54bc6001",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-03T18:52:12Z",
+      "side": 1,
+      "message": "The proto to infra roll is indeed stuck: https://autoroll.skia.org/r/cros-proto-infra-autoroll?tab\u003dstatus\n\nI deleted an \"unused\" field in https://chromium-review.googlesource.com/c/chromiumos/infra/proto/+/2567049\n\nbut looks like something is reading that field (even though we haven\u0027t set the field for a while.. so this uncovered a bug): https://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket.appspot.com/8862072279295681504/+/u/cipd_-_build_packages/stdout\n\nI _could_ revert the proto deletion CL, but that\u0027ll lead to some complicated auto-rolling to multiple repos of the revert, and the eventual reland.\nIs it OK if I fix this forward in the next ~15 minutes?",
+      "revId": "fe4ae8d817dfbf68ea06d802cbb8d18f5cebc154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
