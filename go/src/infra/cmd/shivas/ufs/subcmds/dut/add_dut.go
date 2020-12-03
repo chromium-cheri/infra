@@ -194,6 +194,11 @@ func (c addDUT) validateArgs() error {
 		if len(c.pools) == 0 {
 			return cmdlib.NewQuietUsageError(c.Flags, "Need at least one pool to deploy the DUT.")
 		}
+		for _, action := range c.deployActions {
+			if action == "setup-labstation" {
+				return cmdlib.NewQuietUsageError(c.Flags, "Cannot run setup-labstation from add dut. [Did you mean to add labstation?]")
+			}
+		}
 	}
 	return nil
 }
