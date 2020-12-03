@@ -16,6 +16,24 @@
       "message": "Can\u0027t land until all of these are done:\n\n[1] test_runner (prod) has started using the parse sub-command from phosphorus\n[2] skylab_swarming_worker is rolled out to prod including crosreview.com/2570783\n[3] drone image creation no longer attempts to fetch the autotest_status_parser CIPD package.",
       "revId": "19233aeb87429871258bbcf1f9d46dadd8a96810",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9218bf85_4fdcf829",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-03T06:00:13Z",
+      "side": 1,
+      "message": "[3] is non blocking. The `latest` version of the package will still be available once this lands. It will simply get stale.\n\nI\u0027ll land this (and friends) first, and cleanup [3] later.",
+      "parentUuid": "f951a109_95c81bd8",
+      "revId": "19233aeb87429871258bbcf1f9d46dadd8a96810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
