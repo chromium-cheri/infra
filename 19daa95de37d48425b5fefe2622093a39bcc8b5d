@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "177cfcc7_2af0aef3",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T02:05:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f9e5a70_f60bcd2a",
+      "revId": "19daa95de37d48425b5fefe2622093a39bcc8b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8caf721_6482ed60",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-12-03T01:56:59Z",
       "side": 1,
       "message": "also will remove itself as reviewer",
+      "range": {
+        "startLine": 99,
+        "startChar": 27,
+        "endLine": 99,
+        "endChar": 31
+      },
+      "revId": "19daa95de37d48425b5fefe2622093a39bcc8b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e0d5115_5f845e75",
+        "filename": "go/src/infra/appengine/rubber-stamper/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-03T02:05:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8caf721_6482ed60",
       "range": {
         "startLine": 99,
         "startChar": 27,
