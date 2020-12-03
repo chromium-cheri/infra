@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d766561b_9b1a179f",
+        "filename": "go/src/infra/cros/cmd/build-parallels-image/internal/cmd/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-03T00:42:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a95ca51f_53be969e",
+      "range": {
+        "startLine": 32,
+        "startChar": 46,
+        "endLine": 32,
+        "endChar": 54
+      },
+      "revId": "c8b8f5c2fd6ea43743ce55da4d9c44248c3ff37a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f225b44_6ce705ca",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-12-02T23:46:50Z",
       "side": 1,
       "message": "Fix these underscores",
+      "range": {
+        "startLine": 62,
+        "startChar": 24,
+        "endLine": 62,
+        "endChar": 27
+      },
+      "revId": "c8b8f5c2fd6ea43743ce55da4d9c44248c3ff37a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a1ca417_f2a45924",
+        "filename": "go/src/infra/cros/cmd/build-parallels-image/internal/cmd/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-03T00:42:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f225b44_6ce705ca",
       "range": {
         "startLine": 62,
         "startChar": 24,
