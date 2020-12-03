@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a0ea0d4_948551f3",
+        "filename": "go/src/infra/libs/lro/wait.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-03T00:21:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b61185bd_b2e83be6",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "553ee800867242914ed757cd83bb693be2375f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64d550e9_84f1a584",
@@ -60,6 +84,24 @@
       "writtenOn": "2020-12-02T23:03:20Z",
       "side": 1,
       "message": "Should probably check for retry-able errors here, e.g. UNAVAILABLE\n\nhttps://github.com/grpc/grpc/blob/master/doc/statuscodes.md\n\nShould have some kind of backoff, especially if RESOURCE_EXHAUSTED is returned\n\nThere are errors that can happen here that are not context timeout, unlike what the comment claims.\n\nYou can defer on these, but add TODO comments.",
+      "revId": "553ee800867242914ed757cd83bb693be2375f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6004c8d_80f52110",
+        "filename": "go/src/infra/libs/lro/wait.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-03T00:21:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64d550e9_84f1a584",
       "revId": "553ee800867242914ed757cd83bb693be2375f91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
