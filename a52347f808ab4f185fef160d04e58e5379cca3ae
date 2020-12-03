@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff718c3_e675924f",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-03T00:16:36Z",
+      "side": 1,
+      "message": "\u003e \"sucessful\" is a possible misspelling of \"successful\".\n\nPlease fix.",
+      "parentUuid": "616323a4_f18f7f93",
+      "range": {
+        "startLine": 283,
+        "startChar": 12,
+        "endLine": 283,
+        "endChar": 21
+      },
+      "revId": "a52347f808ab4f185fef160d04e58e5379cca3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
