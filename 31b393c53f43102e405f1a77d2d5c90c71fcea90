@@ -52,6 +52,24 @@
       "parentUuid": "75e2bb89_d34e3653",
       "revId": "31b393c53f43102e405f1a77d2d5c90c71fcea90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9879d20d_8e442780",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-03T21:28:34Z",
+      "side": 1,
+      "message": "Didn\u0027t include validation here. Included in https://chromium-review.googlesource.com/c/infra/infra/+/2571085. This CL was only for description text",
+      "parentUuid": "b01a411b_85fb6383",
+      "revId": "31b393c53f43102e405f1a77d2d5c90c71fcea90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
