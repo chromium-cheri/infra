@@ -55,6 +55,11 @@ PROPERTIES = {
       help=(
         'Forces building packages, even if they\'re available on the CIPD '
         'server already. Doing this disables uploads.')),
+  'force_upload': Property(
+      kind=bool, default=False,
+      help=(
+        'Forces building and uploading packages, even if they\'re available on'
+        'the CIPD server already.')),
   'package_prefix': Property(
       kind=str,
       help=(
@@ -67,7 +72,7 @@ PROPERTIES = {
 
 
 def RunSteps(api, package_locations, to_build, platform, force_build,
-             package_prefix):
+             force_upload, package_prefix):
   # NOTE: We essentially ignore the on-machine CIPD cache here. We do this in
   # order to make sure this builder always operates with the current set of tags
   # on the server... Practically speaking, when messing with these builders it's
@@ -119,7 +124,7 @@ def RunSteps(api, package_locations, to_build, platform, force_build,
                         package_repos.join(hash_name))
 
     _, unsupported = api.support_3pp.ensure_uploaded(
-      to_build, platform, force_build)
+      to_build, platform, force_build, force_upload)
 
     if unsupported:
       api.python.succeeding_step(
