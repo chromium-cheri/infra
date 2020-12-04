@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "e670afa59f0dccb1b2cc245cd0ea271fd1454915",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "646773c6_73978b96",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/validate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-04T18:14:22Z",
+      "side": 1,
+      "message": "Nit: leave a comment about the two match statements validating that it\u0027s a valid-enough path not to error when trying to match on it?",
+      "revId": "e670afa59f0dccb1b2cc245cd0ea271fd1454915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
