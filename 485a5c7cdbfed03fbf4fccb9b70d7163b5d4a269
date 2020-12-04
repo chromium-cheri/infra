@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92376db2_ac768c1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-12-04T08:23:22Z",
+      "side": 1,
+      "message": "This is now ready for a look, but not quite ready to land.\n\nWe\u0027re missing:\n\n- Tests for the smaller components.\n- Tests at the command-level for validation of inputs.\n- Tests that interact with a locally-hosted service.\n\nShort version is, while this works and can be demo\u0027ed, it\u0027s not production quality yet due to the lack of unit/integration test coverage.",
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
