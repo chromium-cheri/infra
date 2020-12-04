@@ -16,6 +16,24 @@
       "message": "@xixuan - Should we follow the same approach as skylab and give these options\n \n  -skip-image-download\n    \tSome DUT preparation steps require downloading OS image onto an external drive\n    \tconnected to the DUT. This flag disables the download, instead using whatever\n    \timage is already downloaded onto the external drive.\n  -skip-install-firmware\n    \tDo not install a stable firmware on the DUT.\n  -skip-install-os\n    \tDo not install a stable OS image on the DUT.\n    \tThis installation is designed for initial deployment, so the DUT need to be\n    \tin dev mode and with dev_boot_usb enabled. Please also make sure that\n    \tdev_mode_short_delay gbb flag is not set.\n  -skip-servo-port-assign\n\n\nOr go with -deploy-actions and help message?",
       "revId": "1daf174e53974d264996d039586db593ac65adf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5831b8f_37e68579",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-04T22:15:20Z",
+      "side": 1,
+      "message": "-deploy-actions sounds better to me. +otabek, +xianuowang for opinion",
+      "parentUuid": "cb6edf3f_e09733ed",
+      "revId": "1daf174e53974d264996d039586db593ac65adf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
