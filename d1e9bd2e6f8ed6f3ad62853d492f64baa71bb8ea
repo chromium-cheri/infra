@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc7e89b7_08104819",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-04T00:07:16Z",
+      "side": 1,
+      "message": "An example is `path.Match(\"test[\", \"test\")` would return (false, nil), while `fmt.Println(path.Match(\"tes[\", \"test\"))` would return (false, ErrBadPattern). However both of \"test[\" and \"tes[\" are invalid because of non-closed brackets.\n\nShould I keep this Match check here? It\u0027s better than no check, but it cannot 100% ensure the validity of the pattern.",
+      "parentUuid": "f7a571d3_a762b0aa",
+      "range": {
+        "startLine": 35,
+        "startChar": 28,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "d1e9bd2e6f8ed6f3ad62853d492f64baa71bb8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9a11b87_918bf586",
         "filename": "go/src/infra/appengine/rubber-stamper/config/validate.go",
         "patchSetId": 2
