@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "300bb3e0_c2462890",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-04T00:48:45Z",
+      "side": 1,
+      "message": "missed one comments",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b7ce4c8_ee59d499",
@@ -168,6 +185,23 @@
       "writtenOn": "2020-12-04T00:44:28Z",
       "side": 1,
       "message": "This doesn\u0027t seem common? Maybe put it into a new cmd_generate.go file?",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fe5ff80_0f86534d",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-04T00:48:45Z",
+      "side": 1,
+      "message": "I think this is not needed? You can directly call generateProvenance func.",
       "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
