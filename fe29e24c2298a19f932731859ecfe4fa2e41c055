@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49aa5a55_303cb541",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-04T20:03:00Z",
+      "side": 1,
+      "message": "separate CL for inv2 changes.",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a111c50f_943bff06",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-04T20:03:00Z",
+      "side": 1,
+      "message": "We can log this in line 103?\n\nhc is initialized with dut info. You need to initialize a new hc with labstation info.\nRefer DeleteMachineLSE.",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4926287b_67ea2472",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-04T20:03:00Z",
+      "side": 1,
+      "message": "This is for logging only, then hc should be initialized with their own machinelse.",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0c6c8c1_22f71a1a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-04T20:03:00Z",
+      "side": 1,
+      "message": "Will this wipe out the existing servo fields even when dut is using the same servo?",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7875ee32_862dbe86",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-04T20:03:00Z",
+      "side": 1,
+      "message": "hc initialization?\n\nIts easier if you log them in their own code block. This code is very difficult to read.",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2173c2e_c84907de",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-04T20:03:00Z",
+      "side": 1,
+      "message": "case where dut is reusing the same servo, this will return error.",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a1f7b5_ac471bff",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-04T20:03:00Z",
+      "side": 1,
+      "message": "Why are the existing test cases commented out?",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7480823b_c257d6fb",
+        "filename": "go/src/infra/unifiedfleet/app/util/fake/inventory_v2.mock.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-04T20:03:00Z",
+      "side": 1,
+      "message": "Should be a separate CL.",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
