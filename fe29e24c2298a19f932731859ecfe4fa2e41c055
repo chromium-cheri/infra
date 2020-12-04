@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "507948a9_24673c4f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-04T22:13:58Z",
+      "side": 1,
+      "message": "After some thought, inventoryV2Client should not be created in controller layer. \n\nIt should be created in frontend layer at least, or better, higher, when the service is started, the client should be created and bundled into ctx, like:\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/cmd/dumper/main.go;l\u003d45\n\n\nIt will\n1) unify the referenced v2 client\n2) simplify the code to not pass in client or create client whenever needed\n3) largely simplify the unittest mock stuff. You could just bundle a very simple version of client interface to ctx, or attach the mockClient to ctx.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 50
+      },
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49aa5a55_303cb541",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
         "patchSetId": 6
@@ -105,6 +128,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca9656b5_2f7101c5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-04T22:13:58Z",
+      "side": 1,
+      "message": "we have some similar mock in https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/frontend/fake/cros_inventory.go;l\u003d1?q\u003dcros_inventory.go\n\nShould merge all mocks/fakes for inventory v2 client together.",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8871aebe_3e7ff9a3",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
         "patchSetId": 6
@@ -184,6 +224,23 @@
       "writtenOn": "2020-12-04T20:03:00Z",
       "side": 1,
       "message": "Should be a separate CL.",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86f84bd3_e9d15f15",
+        "filename": "go/src/infra/unifiedfleet/fake/inventory_v2.mock.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-04T22:13:58Z",
+      "side": 1,
+      "message": "you miss some gen.go change in this CL. Plus why there\u0027re 2 inventory_v2.mock.go file?",
       "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
