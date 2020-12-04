@@ -67,6 +67,7 @@ def parallel_flush(time_now):
   Yields:
     The flush thread instance, if a thread was created. None, otherwise.
   """
+  logging.debug('parallel_flush')
   flush_thread = None
   if need_to_flush_metrics(time_now):
     flush_thread = threading.Thread(target=_flush_metrics, args=(time_now,))
@@ -80,6 +81,7 @@ def parallel_flush(time_now):
 
 def _flush_metrics(time_now):
   """Return True if metrics were actually sent."""
+  logging.debug('_flush_metrics')
   if interface.state.target is None:
     # ts_mon is not configured.
     return False
@@ -99,7 +101,13 @@ def _flush_metrics(time_now):
   interface.state.target.task_num = entity.task_num
 
   entity.last_updated = datetime_now
-  entity_deferred = entity.put_async()
+  # TODO(kweng) put_async() must be inside execution context
+  logging.debug('_flush_metrics about to update entity')
+  if shared.client:
+    with shared.client.context():
+      entity_deferred = entity.put_async()
+  else:
+    entity_deferred = entity.put_async()
 
   interface.flush()
 

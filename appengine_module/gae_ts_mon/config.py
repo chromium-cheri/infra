@@ -30,7 +30,12 @@ else:
 from google.appengine.api import modules
 from google.appengine.api.app_identity import app_identity
 from google.appengine.api import runtime
-from google.appengine.ext import ndb
+try:
+  from google.cloud import ndb
+  use_cloud_ndb = True
+except ImportError:
+  from google.appengine.ext import ndb
+  use_cloud_ndb = False
 
 from infra_libs.ts_mon import exporter
 from infra_libs.ts_mon import handlers
@@ -49,8 +54,14 @@ def _shutdown_hook(time_fn=time.time):
   else:
     logging.warning('Shutdown hook: deleting %s, metrics were NOT flushed.',
                     shared.instance_key_id())
-  with shared.instance_namespace_context():
-    ndb.Key(shared.Instance._get_kind(), shared.instance_key_id()).delete()
+  # TODO(kweng) does ndb.Key().delete() need to be inside a request context?
+  # TODO(kweng) cloud ndb.Key() no longer uses namespace_context
+  if use_cloud_ndb:
+    with shared.client.context():
+      ndb.Key(shared.Instance._get_kind(), shared.instance_key_id()).delete()
+  else:
+    with shared.instance_namespace_context():
+      ndb.Key(shared.Instance._get_kind(), shared.instance_key_id()).delete()
 
 
 def _internal_callback():
