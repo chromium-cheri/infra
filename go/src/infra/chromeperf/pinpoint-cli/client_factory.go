@@ -1,0 +1,166 @@
+// Copyright 2020 The Chromium Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package main
+
+import (
+	"context"
+	"crypto/rand"
+	"encoding/base64"
+	"fmt"
+	"infra/chromeperf/pinpoint"
+	"log"
+	"sync"
+
+	"github.com/coreos/go-oidc/oidc"
+	"golang.org/x/oauth2"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials"
+)
+
+type pinpointClientFactory struct {
+	mu             sync.Mutex
+	Endpoint       string
+	TCache         *tokenCache
+	TLSCredentials credentials.TransportCredentials
+	cachedClient   pinpoint.PinpointClient
+	Connection     *grpc.ClientConn
+}
+
+func (p *pinpointClientFactory) NewClient(ctx context.Context) (pinpoint.PinpointClient, error) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if p.cachedClient != nil {
+		return p.cachedClient, nil
+	}
+
+	tok, err := getUserToken(ctx, p.TCache)
+	if err != nil {
+		log.Printf("ERROR: Failed to get user token: %s", err)
+		return nil, err
+	}
+
+	log.Printf("Connecting to %s", p.Endpoint)
+	conn, err := grpc.Dial(
+		p.Endpoint,
+		grpc.WithTransportCredentials(p.TLSCredentials),
+		grpc.WithPerRPCCredentials(newJWTCredentials([]byte(tok))),
+	)
+	if err != nil {
+		log.Printf("ERROR: Failed connecting to the service: %v", err)
+		return nil, err
+	}
+
+	p.Connection = conn
+	p.cachedClient = pinpoint.NewPinpointClient(conn)
+	return p.cachedClient, nil
+}
+
+// Closer should be used with a defer function which will acquire the
+// appropriate locks when cleaning up.
+func (p *pinpointClientFactory) Closer() {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if p.Connection != nil {
+		p.Connection.Close()
+	}
+	p.cachedClient = nil
+}
+
+func newPinpointClientFactory(endpoint string, tCache *tokenCache, tlsCreds credentials.TransportCredentials) *pinpointClientFactory {
+	return &pinpointClientFactory{
+		Endpoint:       endpoint,
+		TCache:         tCache,
+		TLSCredentials: tlsCreds,
+		Connection:     nil,
+	}
+}
+
+var authScopes = []string{oidc.ScopeOpenID, "email"}
+
+// Get the token string.
+func getUserToken(ctx context.Context, tCache *tokenCache) (string, error) {
+	p, err := oidc.NewProvider(ctx, *providerUrl)
+	if err != nil {
+		return "", err
+	}
+
+	// From here we'll get an ID token using a combination of oidc and the standard oauth2 package.
+	c := oauth2.Config{
+		// We're hard-coding the ClientID for the Chromeperf Dashboard service here,
+		// since we're the first one using OpenID Connect and we are looking only
+		// for end-user authentication. This client ID only has very limited scopes
+		// it requires, particularly just for getting the identity of a user.
+		ClientID:     "62121018386-kbva23qhdraiklj3ksdc8lams93q4gk6.apps.googleusercontent.com",
+		ClientSecret: "SUeCohQkddFi6gs737yE1k_y",
+		Endpoint:     p.Endpoint(),
+		Scopes:       authScopes,
+		// This is a special URL which tells the provider that we're getting a token
+		// for offline usage (i.e. no redirect necessary).
+		RedirectURL: "urn:ietf:wg:oauth:2.0:oob",
+	}
+	v := p.Verifier(&oidc.Config{ClientID: c.ClientID})
+
+	// Check the cache for the token and re-use if possible. Continue on if the
+	// token in the cache is no longer valid.
+	if tCache != nil {
+		t, err := tCache.GetVerifiedOrRefreshedToken(ctx, v, &c)
+		if err == nil {
+			return string(t), nil
+		} else {
+			log.Printf("Error getting cached token: %s", err)
+		}
+	}
+
+	// Create a random 32 byte sequence, then base64 encode it.
+	sb := make([]byte, 32)
+	if _, err := rand.Read(sb); err != nil {
+		return "", err
+	}
+	state := base64.URLEncoding.EncodeToString(sb)
+	url := c.AuthCodeURL(state, oauth2.AccessTypeOffline)
+	fmt.Printf("Please visit the URL to obtain a code:\n\n%v\n\nThen enter the code provided: ", url)
+
+	var code string
+	if _, err := fmt.Scan(&code); err != nil {
+		return "", err
+	}
+
+	// Here we'll get the code and exchange it for an oauth2 token.
+	t, err := c.Exchange(ctx, code)
+	if err != nil {
+		return "", err
+	}
+
+	// Let's pull out the ID token from the response.
+	rt, ok := t.Extra("id_token").(string)
+	if !ok {
+		return "", fmt.Errorf("Failed to find an id_token in the response.")
+	}
+
+	_, err = v.Verify(ctx, rt)
+	if err != nil {
+		return "", err
+	}
+
+	// Before continuing, we should update the cache, and log errors.
+	if tCache != nil {
+		log.Printf("Refresh token = %s", t.RefreshToken)
+		_, err := tCache.UpdateToken(t, v)
+		if err != nil {
+			log.Printf("INFO: Failed updating the token cache: %s", err)
+		}
+	}
+	return rt, nil
+}
