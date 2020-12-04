@@ -138,6 +138,24 @@
       "message": "There are two errors here.  err is the error from WaitOperation, op has the error from the CacheForDut.  My comment was about the WaitOperation err as it\u0027s more of a polling type call.  I have no particular comment on retrying the CacheForDut currently.",
       "revId": "ccb01f2efb0eef79c6dccf9db154251995686e8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa97a037_f794b978",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-04T19:05:03Z",
+      "side": 1,
+      "message": "Thanks for addressing this, missed this comment for some reason\nDone now",
+      "parentUuid": "215e3487_f0180824",
+      "revId": "ccb01f2efb0eef79c6dccf9db154251995686e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

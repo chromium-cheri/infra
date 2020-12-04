@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e1eff4_e1e0dcff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-04T19:05:03Z",
+      "side": 1,
+      "message": "\u003e \"arguements\" is a possible misspelling of \"arguments\".\n\nPlease fix.",
+      "parentUuid": "31062a6e_a3f04077",
+      "range": {
+        "startLine": 13,
+        "startChar": 32,
+        "endLine": 13,
+        "endChar": 42
+      },
+      "revId": "6cc31c987ab1ffa6f9bf8f551d15efed127080b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
