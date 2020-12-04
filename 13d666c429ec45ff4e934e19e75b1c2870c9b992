@@ -16,6 +16,24 @@
       "message": "Delete GetResults too?\n\nhttps://chromium.googlesource.com/infra/infra/+/8f23b78d84dbcd2ac4ef47d94c64f6c5f6ed668f/go/src/infra/cmd/skylab_swarming_worker/internal/parser/parser.go#35",
       "revId": "13d666c429ec45ff4e934e19e75b1c2870c9b992",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f1de07_72a07d08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-04T22:52:00Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "abdc0886_f8103a2b",
+      "revId": "13d666c429ec45ff4e934e19e75b1c2870c9b992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
