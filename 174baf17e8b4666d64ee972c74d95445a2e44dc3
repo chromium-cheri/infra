@@ -16,6 +16,29 @@
       "message": "Joanna, in the diff from patchset 3 to patchset 4, did I handle the API response as you indicated, correctly?\n",
       "revId": "174baf17e8b4666d64ee972c74d95445a2e44dc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18a2a409_a6f0d39f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/notification.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-12-04T23:44:11Z",
+      "side": 1,
+      "message": "sorry, i assumed you were asking about v3 in the doc\n\nLooking at our v1 endpoints\nboth cases of\n1) proposed owner does not exist in Monorail\n2) proposed owner is not a project member \nresult in 400",
+      "range": {
+        "startLine": 224,
+        "startChar": 7,
+        "endLine": 224,
+        "endChar": 21
+      },
+      "revId": "174baf17e8b4666d64ee972c74d95445a2e44dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
