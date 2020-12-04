@@ -5,5 +5,8 @@ runtime: go113
 
 service: gentasks
 
+env_variables:
+  PROCESS_PAGE_URL: "https://us-central1-chromiumcodereview-hr.cloudfunctions.net/process_page"
+
 manual_scaling:
   instances: 1
