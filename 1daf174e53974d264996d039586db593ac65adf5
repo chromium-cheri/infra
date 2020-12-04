@@ -34,6 +34,24 @@
       "parentUuid": "cb6edf3f_e09733ed",
       "revId": "1daf174e53974d264996d039586db593ac65adf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a445cdd_7c396717",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-04T22:42:25Z",
+      "side": 1,
+      "message": "I think set all actions is good rule and provide just exclusion from key actions is good enough and make good abstraction for lab-techs. On this i a with Eshwar for previous vision.\n\n-skip-download-image\n-skip-install-os\n-skip-install-firmware\n\nI think the control only for DUT or for labstations too?",
+      "parentUuid": "e5831b8f_37e68579",
+      "revId": "1daf174e53974d264996d039586db593ac65adf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
