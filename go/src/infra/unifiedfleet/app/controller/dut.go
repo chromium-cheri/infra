@@ -33,11 +33,19 @@ const (
 
 var servoV3HostnameRegex = regexp.MustCompile(`.*-servo`)
 
-// createDUT creates ChromeOSMachineLSE entities for a DUT.
+// CreateDUT creates ChromeOSMachineLSE entities for a DUT.
 //
-// creates one MachineLSE for DUT and updates another MachineLSE for the
+// Creates one MachineLSE for DUT and updates another MachineLSE for the
 // Labstation(with new Servo info from DUT)
-func createDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.MachineLSE, error) {
+func CreateDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.MachineLSE, error) {
+	inv2Client, err := util.NewInventoryV2Client(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return createDUT(ctx, machinelse, inv2Client)
+}
+
+func createDUT(ctx context.Context, machinelse *ufspb.MachineLSE, ic util.InventoryV2Client) (*ufspb.MachineLSE, error) {
 	f := func(ctx context.Context) error {
 		hc := getHostHistoryClient(machinelse)
 		machinelses := []*ufspb.MachineLSE{machinelse}
@@ -54,7 +62,7 @@ func createDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 		}
 
 		// Validate device config
-		if err := validateDeviceConfig(ctx, machine); err != nil {
+		if err := validateDeviceConfig(ctx, machine, ic); err != nil {
 			return errors.Annotate(err, "Validation error - Failed to create DUT").Err()
 		}
 
@@ -62,6 +70,7 @@ func createDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 		machine.ResourceState = ufspb.State_STATE_SERVING
 		setOutputField(ctx, machine, machinelse)
 
+		var newLabstationMachinelse, oldLabstationMachinelse *ufspb.MachineLSE
 		// Check if the DUT has Servo information.
 		// Update Labstation MachineLSE with new Servo info.
 		newServo := machinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
@@ -69,8 +78,9 @@ func createDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 			// Check if the Labstation MachineLSE exists in the system.
 			labstationMachinelse, err := getLabstationMachineLSE(ctx, newServo.GetServoHostname())
 			if err != nil {
-				return err
+				return errors.Annotate(err, "Validation error - Cannot get labstation").Err()
 			}
+			oldLabstationMachinelse = proto.Clone(labstationMachinelse).(*ufspb.MachineLSE)
 			// Check if the servo port is assigned, If missing assign a new one.
 			if err := assignServoPortIfMissing(labstationMachinelse, newServo); err != nil {
 				return err
@@ -80,10 +90,17 @@ func createDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 			if err != nil {
 				return err
 			}
+			// Check if the servo port and servo serial are already in use
+			if err := validateServoForLabstation(newServo, labstationMachinelse); err != nil {
+				return err
+			}
+			// Clean servo type and servo topology as that will be updated from SSW.
+			cleanPreDeployFields(newServo)
 			// Update the Labstation MachineLSE with new Servo information.
 			// Append the new Servo entry to the Labstation
 			appendServoEntryToLabstation(newServo, labstationMachinelse)
 			machinelses = append(machinelses, labstationMachinelse)
+			newLabstationMachinelse = labstationMachinelse
 		}
 
 		// BatchUpdate both DUT (and its machine), and Labstation
@@ -96,8 +113,12 @@ func createDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 		if err != nil {
 			return errors.Annotate(err, "Failed to BatchUpdate MachineLSEs").Err()
 		}
-		// TODO: skip logging labstation changes for now
 		hc.LogMachineLSEChanges(nil, machinelse)
+
+		// Log labstation changes if any
+		if newServo != nil {
+			hc.LogMachineLSEChanges(oldLabstationMachinelse, newLabstationMachinelse)
+		}
 
 		// Update states
 		if err := hc.stUdt.addLseStateHelper(ctx, machinelse, machine); err != nil {
@@ -148,6 +169,8 @@ func updateDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 
 		machinelses := []*ufspb.MachineLSE{machinelse}
 
+		// newLabstationMachinelses will be used to update labstation history
+		var newLabstationMachinelses, oldLabstationMachinelses []*ufspb.MachineLSE
 		// Check if the DUT has Servo information.
 		// Update Labstation MachineLSE with new Servo info.
 		newServo := machinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
@@ -161,19 +184,28 @@ func updateDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 			if err := assignServoPortIfMissing(newLabstationMachinelse, newServo); err != nil {
 				return err
 			}
+			cleanPreDeployFields(newServo)
 			// Check if the ServoHostName and ServoPort are already in use
 			_, err = validateServoInfoForDUT(ctx, newServo, machinelse.GetName())
 			if err != nil {
 				return err
 			}
+
+			// Check if the servo port and serial are available on the labstation.
+			if err := validateServoForLabstation(newServo, newLabstationMachinelse); err != nil {
+				return err
+			}
+
 			// Update the Labstation MachineLSE with new Servo information.
 			oldServo := oldMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
 			// check if the DUT is connected to the same Labstation or different Labstation
 			if newServo.GetServoHostname() == oldServo.GetServoHostname() {
+				newLabstationMachinelses = append(newLabstationMachinelses, proto.Clone(newLabstationMachinelse).(*ufspb.MachineLSE))
 				// DUT is connected to the same Labstation,
 				// replace the oldServo entry from the Labstation with the newServo entry
 				replaceServoEntryInLabstation(oldServo, newServo, newLabstationMachinelse)
 				machinelses = append(machinelses, newLabstationMachinelse)
+				oldLabstationMachinelses = append(oldLabstationMachinelses, newLabstationMachinelse)
 			} else {
 				// DUT is connected to a different Labstation,
 				// remove the oldServo entry of DUT form oldLabstationMachinelse
@@ -181,10 +213,14 @@ func updateDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 				if err != nil {
 					return err
 				}
+				oldLabstationMachinelses = append(oldLabstationMachinelses, proto.Clone(oldLabstationMachinelse).(*ufspb.MachineLSE))
 				removeServoEntryFromLabstation(oldServo, oldLabstationMachinelse)
+				newLabstationMachinelses = append(newLabstationMachinelses, oldLabstationMachinelse)
 				machinelses = append(machinelses, oldLabstationMachinelse)
+				oldLabstationMachinelses = append(oldLabstationMachinelses, proto.Clone(newLabstationMachinelse).(*ufspb.MachineLSE))
 				// Append the newServo entry of DUT to the newLabstationMachinelse
 				appendServoEntryToLabstation(newServo, newLabstationMachinelse)
+				newLabstationMachinelses = append(newLabstationMachinelses, newLabstationMachinelse)
 				machinelses = append(machinelses, newLabstationMachinelse)
 			}
 		}
@@ -195,8 +231,12 @@ func updateDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 			logging.Errorf(ctx, "Failed to BatchUpdate ChromeOSMachineLSEDUTs %s", err)
 			return err
 		}
-		// TODO: skip logging labstation changes for now
 		hc.LogMachineLSEChanges(oldMachinelse, machinelse)
+
+		// Log labstation changes
+		for i, oldLabstation := range oldLabstationMachinelses {
+			hc.LogMachineLSEChanges(oldLabstation, newLabstationMachinelses[i])
+		}
 
 		// Update states
 		if err := hc.stUdt.addLseStateHelper(ctx, machinelse, machine); err != nil {
@@ -246,18 +286,13 @@ func assignServoPortIfMissing(labstation *ufspb.MachineLSE, newServo *ufslab.Ser
 // validateDeviceConfig checks if the corresponding device config exists in IV2
 //
 // Checks if the device configuration is known by querying IV2. Returns error if the device config doesn't exist.
-func validateDeviceConfig(ctx context.Context, dut *ufspb.Machine) error {
+func validateDeviceConfig(ctx context.Context, dut *ufspb.Machine, ic util.InventoryV2Client) error {
 	devConfig, err := getDeviceConfig(dut)
 	if err != nil {
 		return err
 	}
 
-	inv2Client, err := util.NewInventoryV2Client(ctx)
-	if err != nil {
-		return err
-	}
-
-	resp, err := inv2Client.DeviceConfigsExists(ctx, &iv2api.DeviceConfigsExistsRequest{
+	resp, err := ic.DeviceConfigsExists(ctx, &iv2api.DeviceConfigsExistsRequest{
 		ConfigIds: []*device.ConfigId{devConfig},
 	})
 	if err != nil {
@@ -265,6 +300,23 @@ func validateDeviceConfig(ctx context.Context, dut *ufspb.Machine) error {
 	}
 	if !resp.GetExists()[0] {
 		return errors.Reason("Device config doesn't exist").Err()
+	}
+	return nil
+}
+
+// validateServoForLabstation validates if the servo info is assigned elsewhere on the labstation.
+func validateServoForLabstation(servo *ufslab.Servo, labstation *ufspb.MachineLSE) error {
+	servos := labstation.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
+	port := servo.GetServoPort()
+	serial := servo.GetServoSerial()
+	host := servo.GetServoHostname()
+	for _, s := range servos {
+		if s.GetServoPort() == port {
+			return errors.Reason("Port %v is already taken on %v", port, host).Err()
+		}
+		if s.GetServoSerial() == serial {
+			return errors.Reason("Servo %v is already in use on %v", serial, host).Err()
+		}
 	}
 	return nil
 }
@@ -287,4 +339,9 @@ func getDeviceConfig(dut *ufspb.Machine) (*device.ConfigId, error) {
 		},
 	}, nil
 
+}
+
+func cleanPreDeployFields(servo *ufslab.Servo) {
+	servo.ServoType = ""
+	servo.ServoTopology = nil
 }
