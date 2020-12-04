@@ -1,0 +1,289 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2def4bc9_830ab58b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-04T00:44:28Z",
+      "side": 1,
+      "message": "Sorry for lots of comment. But good job as a first time Go programmer :)",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b7ce4c8_ee59d499",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-04T00:44:28Z",
+      "side": 1,
+      "message": "nit: Generally, import is organized as\n```\n(\n  // native lib import\n  // break line\n  // third party import\n  // break line\n  // luci-go import from the package that is not in the context of your change (e.g. \"go.chromium.org/luci/common/errors\")\n  // break line\n  // import that is in the context of your change (i.e. all the provenance related stuff)\n  // break line\n  // period import: https://golang.org/ref/spec#Import_declarations\n)\n```",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "779d5d1a_81f0afdd",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-04T00:44:28Z",
+      "side": 1,
+      "message": "Do we need to store this? It is derived from authFlags. Can we just do validate and calculation at L64?",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd4863ac_c62225bf",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-04T00:44:28Z",
+      "side": 1,
+      "message": "Are you expecting we have more subcommands other than `generate`?\n\nIf so, are you expecting keyPath will always be the first positional argument for those subcommands?\n\nIf not, can this be a flag of generateRun? you can mark it as Required in the doc and validate its presence.",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aabe19fa_c7cfb0c4",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-04T00:44:28Z",
+      "side": 1,
+      "message": "I would just call this func makeKMSClient. commonMain is an ambiguous name that requires people looking at its implementation to figure out what it is doing. \n\nAlso, I think you can merge the func `createAuthTokenSource` into it as it is not used anywhere.",
+      "range": {
+        "startLine": 71,
+        "startChar": 22,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78835d4_a102534d",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-04T00:44:28Z",
+      "side": 1,
+      "message": "document this behavior",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28c21137_3db55a18",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-04T00:44:28Z",
+      "side": 1,
+      "message": "Consider using regex (e.g. \"^projects/\\w+/locations/\\w+/keyRings/\\w+/cryptoKeys/\\w+$\"; \\w might not be accurate) to match the string. It will make your validation logic much easier and readable. Also, it allows you to validate individual segment in the future.",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "010a5b7d_07087853",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-04T00:44:28Z",
+      "side": 1,
+      "message": "You\u0027ll need to check for empty string before accessing first character of path.",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 11
+      },
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38581189_a1c2de63",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-04T00:44:28Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem common? Maybe put it into a new cmd_generate.go file?",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "114db946_dbd18d9f",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-04T00:44:28Z",
+      "side": 1,
+      "message": "Maybe just default to stdout? I think that\u0027s what most of the CLIs do.",
+      "range": {
+        "startLine": 147,
+        "startChar": 73,
+        "endLine": 147,
+        "endChar": 93
+      },
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "036c512d_cc68ae9a",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-04T00:44:28Z",
+      "side": 1,
+      "message": "Maybe rename it to Validate? It\u0027s not doing any parsing work. same for Parse func received by commonRun.",
+      "range": {
+        "startLine": 150,
+        "startChar": 22,
+        "endLine": 150,
+        "endChar": 27
+      },
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2aa9919_3011156f",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-04T00:44:28Z",
+      "side": 1,
+      "message": "nit: I think you can inline in func `Run`, as it is not called anywhere else I believe.",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d84c7ea6_7f4fde2d",
+        "filename": "go/src/infra/tools/provenance/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-04T00:44:28Z",
+      "side": 1,
+      "message": "nit: may be use semantic version as it is universally adopted? i.e. major.minor.patch",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "affcde52_be8d84ca",
+        "filename": "go/src/infra/tools/provenance/provenance_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-04T00:44:28Z",
+      "side": 1,
+      "message": "WDYT making this a proto message as well since you\u0027ve embedded a proto message. The golang native json library may not be able to handle marshal/unmarshal of proto message.",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "966e491b_a3dbcd2a",
+        "filename": "go/src/infra/tools/provenance/provenance_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-04T00:44:28Z",
+      "side": 1,
+      "message": "I would put this in cmd_generate.go as well",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
