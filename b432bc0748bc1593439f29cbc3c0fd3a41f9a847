@@ -16,6 +16,24 @@
       "message": "Should we deploy this version directly? or wait after comms is sent?",
       "revId": "b432bc0748bc1593439f29cbc3c0fd3a41f9a847",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc79f631_228b1710",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-12-04T19:03:37Z",
+      "side": 1,
+      "message": "Good point. Will holdoff submitting this until we are close to the announcement around Dec 14.",
+      "parentUuid": "fe2b05f6_ed2758df",
+      "revId": "b432bc0748bc1593439f29cbc3c0fd3a41f9a847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
