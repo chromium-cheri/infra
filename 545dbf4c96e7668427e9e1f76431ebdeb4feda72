@@ -16,6 +16,29 @@
       "message": "Seeking an initial review of this CL. See comment on crrev.com/c/2573731.",
       "revId": "545dbf4c96e7668427e9e1f76431ebdeb4feda72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e1836e0_809e6cd5",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/importing_adapter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-04T07:53:13Z",
+      "side": 1,
+      "message": "if you only expose LicenseType in v1, some commands which actually uses v1 format will not display the track number as it\u0027s omitted. E.g. `skylab dut-info` or `skylab update-dut`, it reads data from V2 (which contains identifier), but won\u0027t show identifier for users to read/update, because the adapter here omits the identifier.\n\nBetter to keep the same definition in CL:2573997 device.proto.",
+      "range": {
+        "startLine": 307,
+        "startChar": 2,
+        "endLine": 309,
+        "endChar": 4
+      },
+      "revId": "545dbf4c96e7668427e9e1f76431ebdeb4feda72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
