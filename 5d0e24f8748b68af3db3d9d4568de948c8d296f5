@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad52f9c6_c9459099",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-04T23:59:26Z",
+      "side": 1,
+      "message": "Recommend not making the functions that only have ssh.Client and one other parameter into methods.  It isn\u0027t really reducing the number of parameters too much (you still have two parameters, one of them being the method receiver), but you\u0027re tying the function to other state that isn\u0027t necessary (like the image request).",
+      "revId": "5d0e24f8748b68af3db3d9d4568de948c8d296f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b91099b3_cd9fd297",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-04T23:59:26Z",
+      "side": 1,
+      "message": "Recommend not making the functions that only have ssh.Client and one other parameter into methods.  It isn\u0027t really reducing the number of parameters too much (you still have two parameters, one of them being the method receiver), but you\u0027re tying the function to other state that isn\u0027t necessary (like the image request).",
+      "revId": "5d0e24f8748b68af3db3d9d4568de948c8d296f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48300c7d_a407f903",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-04T23:59:26Z",
+      "side": 1,
+      "message": "Recommend not making the functions that only have ssh.Client and one other parameter into methods.  It isn\u0027t really reducing the number of parameters too much (you still have two parameters, one of them being the method receiver), but you\u0027re tying the function to other state that isn\u0027t necessary (like the image request).",
+      "revId": "5d0e24f8748b68af3db3d9d4568de948c8d296f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c0c642_49af9aa9",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-04T23:59:26Z",
+      "side": 1,
+      "message": "Don\u0027t make this a method, it doesn\u0027t use any of the state.\n\nprefer old varname, rootdev rootDev is unnecessarily verbose in the small scope here",
+      "range": {
+        "startLine": 169,
+        "startChar": 42,
+        "endLine": 169,
+        "endChar": 49
+      },
+      "revId": "5d0e24f8748b68af3db3d9d4568de948c8d296f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92c6c914_52d62574",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-04T23:59:26Z",
+      "side": 1,
+      "message": "Recommend not making the functions that only have ssh.Client and one other parameter into methods.  It isn\u0027t really reducing the number of parameters too much (you still have two parameters, one of them being the method receiver), but you\u0027re tying the function to other state that isn\u0027t necessary (like the image request).",
+      "revId": "5d0e24f8748b68af3db3d9d4568de948c8d296f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "339cd850_f97d6fa4",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-04T23:59:26Z",
+      "side": 1,
+      "message": "Recommend inlining this and setTargetBuilderPath.  Having loose methods that need to be called in a particular order during init is poor form as it makes the API of the object confusing.\n\nOnce you\u0027ve inlined it, you\u0027ll no longer need to store the req on provisionState, you can just store the DUT name only.\n\nedit: another approach is to make these getter methods instead, which cache the values the first time they are called.",
+      "range": {
+        "startLine": 519,
+        "startChar": 25,
+        "endLine": 519,
+        "endChar": 37
+      },
+      "revId": "5d0e24f8748b68af3db3d9d4568de948c8d296f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab9f43e6_9bea9368",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-04T23:59:26Z",
+      "side": 1,
+      "message": "Should probably use https://chromium-review.googlesource.com/c/infra/infra/+/2569072/",
+      "revId": "5d0e24f8748b68af3db3d9d4568de948c8d296f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
