@@ -290,6 +290,27 @@ func getPools(l *inventory.SchedulableLabels) []string {
 	return pools
 }
 
+func getLicenses(l *inventory.SchedulableLabels) []*lab.License {
+	var licenses []*lab.License
+	for _, v := range l.Licenses {
+		var l lab.LicenseType
+		switch v {
+		case inventory.LicenseType_LICENSE_TYPE_WINDOWS_10_PRO:
+			l = lab.LicenseType_LICENSE_TYPE_WINDOWS_10_PRO
+		case inventory.LicenseType_LICENSE_TYPE_MS_OFFICE_STANDARD:
+			l = lab.LicenseType_LICENSE_TYPE_MS_OFFICE_STANDARD
+		default:
+			l = lab.LicenseType_LICENSE_TYPE_UNSPECIFIED
+		}
+
+		// License identifier is not part of schedulable labels.
+		licenses = append(licenses, &lab.License{
+			Type: l,
+		})
+	}
+	return licenses
+}
+
 func createDut(devices *[]*lab.ChromeOSDevice, servoHostRegister servoHostRegister, olddata *inventory.CommonDeviceSpecs) error {
 	hwid, servo, rpm := importAttributes(olddata.GetAttributes())
 
@@ -305,6 +326,7 @@ func createDut(devices *[]*lab.ChromeOSDevice, servoHostRegister servoHostRegist
 	}
 
 	pools := getPools(olddata.GetLabels())
+	licenses := getLicenses(olddata.GetLabels())
 	newDut := lab.ChromeOSDevice{
 		Id:              &lab.ChromeOSDeviceID{Value: olddata.GetId()},
 		SerialNumber:    olddata.GetSerialNumber(),
@@ -316,6 +338,7 @@ func createDut(devices *[]*lab.ChromeOSDevice, servoHostRegister servoHostRegist
 				Hostname:    olddata.GetHostname(),
 				Peripherals: peri,
 				Pools:       pools,
+				Licenses:    licenses,
 			},
 		},
 	}

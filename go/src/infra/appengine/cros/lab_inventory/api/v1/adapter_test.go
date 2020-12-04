@@ -126,6 +126,18 @@ var devInV2 = lab.ChromeOSDevice{
 				},
 				SmartUsbhub: true,
 			},
+			Licenses: []*lab.License{
+				{
+					Type: lab.LicenseType_LICENSE_TYPE_WINDOWS_10_PRO,
+					// This is a property of the v2 inventory, but not the v1.
+					Identifier: "",
+				},
+				{
+					Type: lab.LicenseType_LICENSE_TYPE_MS_OFFICE_STANDARD,
+					// This is a property of the v2 inventory, but not the v1.
+					Identifier: "",
+				},
+			},
 		},
 	},
 }
@@ -309,6 +321,8 @@ common {
 		cr50_ro_keyid: "prod"
 		ec_type: EC_TYPE_CHROME_OS
 		hwid_sku: "test_sku"
+		licenses: 1
+		licenses: 2
 		model: "test_model"
 		os_type: OS_TYPE_CROS
 		sku: "test_variant"

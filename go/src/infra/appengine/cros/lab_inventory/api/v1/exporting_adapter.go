@@ -309,6 +309,20 @@ func setHwidData(l *inventory.SchedulableLabels, h *HwidData) {
 	}
 }
 
+func setLicenses(l *inventory.SchedulableLabels, lic []*lab.License) {
+	l.Licenses = make([]inventory.LicenseType, len(lic))
+	for i, v := range lic {
+		switch v.Type {
+		case lab.LicenseType_LICENSE_TYPE_MS_OFFICE_STANDARD:
+			l.Licenses[i] = inventory.LicenseType_LICENSE_TYPE_MS_OFFICE_STANDARD
+		case lab.LicenseType_LICENSE_TYPE_WINDOWS_10_PRO:
+			l.Licenses[i] = inventory.LicenseType_LICENSE_TYPE_WINDOWS_10_PRO
+		default:
+			l.Licenses[i] = inventory.LicenseType_LICENSE_TYPE_UNSPECIFIED
+		}
+	}
+}
+
 func setDutStateHelper(s lab.PeripheralState) *bool {
 	var val bool
 	if s == lab.PeripheralState_UNKNOWN || s == lab.PeripheralState_NOT_CONNECTED {
@@ -452,6 +466,7 @@ func adaptV2DutToV1DutSpec(data *ExtendedDeviceData) (*inventory.DeviceUnderTest
 	labels := createDutLabels(lc, &osType)
 
 	setDutPools(labels, lc.GetDut().GetPools())
+	setLicenses(labels, lc.GetDut().GetLicenses())
 	setDutPeripherals(labels, p)
 	setDutState(labels, data.GetDutState())
 	setDeviceConfig(labels, data.GetDeviceConfig())
