@@ -105,6 +105,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8871aebe_3e7ff9a3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-04T20:09:05Z",
+      "side": 1,
+      "message": "Need to test snapshotmsg as well\nmsgs, err :\u003d history.QuerySnapshotMsgByPropertyName(ctx, \"resource_name\", \"hosts/dut-6\")",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66a1f7b5_ac471bff",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
         "patchSetId": 6
@@ -116,6 +133,40 @@
       "writtenOn": "2020-12-04T20:03:00Z",
       "side": 1,
       "message": "Why are the existing test cases commented out?",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a2dd8f8_35e67bc7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-04T20:09:05Z",
+      "side": 1,
+      "message": "Why is this change needed?",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ea07241_ac5d4a61",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-04T20:09:05Z",
+      "side": 1,
+      "message": "same here",
       "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
