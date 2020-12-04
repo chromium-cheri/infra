@@ -74,7 +74,7 @@ func (c CommentOrFileMonorailIssue) Notify(ctx context.Context, cfg *RefConfig, 
 		}
 
 		if existingIssue == nil || !isValidIssue(existingIssue, sa, cfg) {
-			if issueID, err = PostIssue(ctx, cfg, summary, resultText(cfg, rc, false), cs, c.Components, labels); err != nil {
+			if issueID, err = PostIssue(ctx, cfg, summary, rc.AuthorAccount, resultText(cfg, rc, false), cs, c.Components, labels); err != nil {
 				return "", err
 			}
 		} else {
@@ -187,7 +187,7 @@ func (c CommentOnBugToAcknowledgeMerge) Notify(ctx context.Context, cfg *RefConf
 }
 
 // PostIssue will create an issue based on the given parameters.
-func PostIssue(ctx context.Context, cfg *RefConfig, s, d string, cs *Clients, components, labels []string) (int32, error) {
+func PostIssue(ctx context.Context, cfg *RefConfig, s, o, d string, cs *Clients, components, labels []string) (int32, error) {
 	// TODO: Replace monorail v1 api with v3.
 	labels = append(labels, "Pri-1", "Type-Task")
 
@@ -198,9 +198,16 @@ func PostIssue(ctx context.Context, cfg *RefConfig, s, d string, cs *Clients, co
 		Description: d,
 		Components:  components,
 		Labels:      labels,
-		Status:      monorail.StatusUntriaged,
+		Status:      monorail.StatusAvailable,
 		Summary:     s,
 		ProjectId:   cfg.MonorailProject,
+	}
+
+	if o != "" {
+		ownAtom := &monorail.AtomPerson{
+			Name: o,
+		}
+		iss.Owner = ownAtom
 	}
 
 	req := &monorail.InsertIssueRequest{
