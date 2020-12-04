@@ -33,6 +33,24 @@
       "message": "Nit: leave a comment about the two match statements validating that it\u0027s a valid-enough path not to error when trying to match on it?",
       "revId": "e670afa59f0dccb1b2cc245cd0ea271fd1454915",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee628868_ae29ad9d",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/validate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-12-04T20:29:57Z",
+      "side": 1,
+      "message": "Thx for reminding! Added",
+      "parentUuid": "646773c6_73978b96",
+      "revId": "e670afa59f0dccb1b2cc245cd0ea271fd1454915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
