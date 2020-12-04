@@ -12,6 +12,9 @@ import (
 	"strconv"
 	"strings"
 
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+
 	cpb "infra/appengine/cr-audit-commits/app/proto"
 	"infra/monorail"
 
@@ -74,7 +77,7 @@ func (c CommentOrFileMonorailIssue) Notify(ctx context.Context, cfg *RefConfig, 
 		}
 
 		if existingIssue == nil || !isValidIssue(existingIssue, sa, cfg) {
-			if issueID, err = PostIssue(ctx, cfg, summary, resultText(cfg, rc, false), cs, c.Components, labels); err != nil {
+			if issueID, err = PostIssue(ctx, cfg, summary, rc.AuthorAccount, resultText(cfg, rc, false), cs, c.Components, labels); err != nil {
 				return "", err
 			}
 		} else {
@@ -187,7 +190,7 @@ func (c CommentOnBugToAcknowledgeMerge) Notify(ctx context.Context, cfg *RefConf
 }
 
 // PostIssue will create an issue based on the given parameters.
-func PostIssue(ctx context.Context, cfg *RefConfig, s, d string, cs *Clients, components, labels []string) (int32, error) {
+func PostIssue(ctx context.Context, cfg *RefConfig, s, o, d string, cs *Clients, components, labels []string) (int32, error) {
 	// TODO: Replace monorail v1 api with v3.
 	labels = append(labels, "Pri-1", "Type-Task")
 
@@ -198,7 +201,7 @@ func PostIssue(ctx context.Context, cfg *RefConfig, s, d string, cs *Clients, co
 		Description: d,
 		Components:  components,
 		Labels:      labels,
-		Status:      monorail.StatusUntriaged,
+		Status:      monorail.StatusAssigned,
 		Summary:     s,
 		ProjectId:   cfg.MonorailProject,
 	}
@@ -206,6 +209,27 @@ func PostIssue(ctx context.Context, cfg *RefConfig, s, d string, cs *Clients, co
 	req := &monorail.InsertIssueRequest{
 		Issue:     iss,
 		SendEmail: true,
+	}
+
+	if o != "" {
+		ownAtom := &monorail.AtomPerson{
+			Name: o,
+		}
+		iss.Owner = ownAtom
+
+		resp, err := cs.Monorail.InsertIssue(ctx, req)
+		switch status.Code(err) {
+		case codes.OK:
+			return resp.Issue.Id, nil
+		case codes.NotFound:
+			// The Gerrit user doesn't have a corresponding Monorail account so we'll CC them instead
+			iss.Status = monorail.StatusAvailable
+			iss.Owner = nil
+			iss.Cc = []*monorail.AtomPerson{ownAtom}
+			break // Try to insert again below
+		default:
+			return 0, err
+		}
 	}
 
 	resp, err := cs.Monorail.InsertIssue(ctx, req)
