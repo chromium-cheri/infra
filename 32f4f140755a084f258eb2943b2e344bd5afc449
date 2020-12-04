@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fd78f7c_8892f882",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-04T21:37:52Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "32f4f140755a084f258eb2943b2e344bd5afc449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81be7369_4ae03ded",
+        "filename": "go/src/infra/libs/lro/wait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-04T21:37:52Z",
+      "side": 1,
+      "message": "since status.Code returns codes.OK if err \u003d\u003d nil, you can simplify the if+switch using case codes.OK",
+      "range": {
+        "startLine": 43,
+        "startChar": 3,
+        "endLine": 44,
+        "endChar": 26
+      },
+      "revId": "32f4f140755a084f258eb2943b2e344bd5afc449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62f7d016_3b322193",
+        "filename": "go/src/infra/libs/lro/wait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-04T21:37:52Z",
+      "side": 1,
+      "message": "nit: you can do\n\n case codes.Unavailable, codes.ResourceExhausted:",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "32f4f140755a084f258eb2943b2e344bd5afc449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
