@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce0d291_0ce4d167",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-04T23:49:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b7ce4c8_ee59d499",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "779d5d1a_81f0afdd",
@@ -77,6 +101,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd2aa31a_9f518a94",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-04T23:49:21Z",
+      "side": 1,
+      "message": "I think we can do that, but IMO will make it a bit messy.",
+      "parentUuid": "779d5d1a_81f0afdd",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd4863ac_c62225bf",
         "filename": "go/src/infra/tools/provenance/common.go",
         "patchSetId": 1
@@ -88,6 +130,24 @@
       "writtenOn": "2020-12-04T00:44:28Z",
       "side": 1,
       "message": "Are you expecting we have more subcommands other than `generate`?\n\nIf so, are you expecting keyPath will always be the first positional argument for those subcommands?\n\nIf not, can this be a flag of generateRun? you can mark it as Required in the doc and validate its presence.",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98659a61_3a170f7c",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-04T23:49:21Z",
+      "side": 1,
+      "message": "\u003e Are you expecting we have more subcommands other than `generate`?\n\u003e Yes\n\u003e If so, are you expecting keyPath will always be the first positional argument for those subcommands?\n\u003e Yes\n\u003e If not, can this be a flag of generateRun? you can mark it as Required in the doc and validate its presence.\n\nKey is going to be always the first positional argument for provenance.",
+      "parentUuid": "cd4863ac_c62225bf",
       "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0913bd5_4174e91a",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-04T23:49:21Z",
+      "side": 1,
+      "message": "Done.\n\n\u003eAlso, I think you can merge the func `createAuthTokenSource` into it as it is not used anywhere.\n\nIf it\u0027s okay, I\u0027d like to keep it as a separate func. This way the goal of makeKMSClient is clear and leaves us the opportunity to use the auth for other service (BCID) outside KMS.",
+      "parentUuid": "aabe19fa_c7cfb0c4",
+      "range": {
+        "startLine": 71,
+        "startChar": 22,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d78835d4_a102534d",
@@ -128,6 +212,24 @@
       "writtenOn": "2020-12-04T00:44:28Z",
       "side": 1,
       "message": "document this behavior",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c10c0bf_f517e556",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-04T23:49:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d78835d4_a102534d",
       "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -162,6 +264,30 @@
       "writtenOn": "2020-12-04T00:44:28Z",
       "side": 1,
       "message": "You\u0027ll need to check for empty string before accessing first character of path.",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 11
+      },
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b62394_a1aa9994",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-04T23:49:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "010a5b7d_07087853",
       "range": {
         "startLine": 118,
         "startChar": 4,
@@ -208,6 +334,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "088534d5_be8d47e4",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-04T23:49:21Z",
+      "side": 1,
+      "message": "It is getting used in calling the generate func?",
+      "parentUuid": "5fe5ff80_0f86534d",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "114db946_dbd18d9f",
         "filename": "go/src/infra/tools/provenance/common.go",
         "patchSetId": 1
@@ -219,6 +363,30 @@
       "writtenOn": "2020-12-04T00:44:28Z",
       "side": 1,
       "message": "Maybe just default to stdout? I think that\u0027s what most of the CLIs do.",
+      "range": {
+        "startLine": 147,
+        "startChar": 73,
+        "endLine": 147,
+        "endChar": 93
+      },
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80fd6a25_351ad5ea",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-04T23:49:21Z",
+      "side": 1,
+      "message": "Provenance CLI would mostly be used to write it out as we\u0027d be attaching it to each artifacts. Making it default might hide some errors?",
+      "parentUuid": "114db946_dbd18d9f",
       "range": {
         "startLine": 147,
         "startChar": 73,
@@ -252,6 +420,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b09e66f6_5af86638",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-04T23:49:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "036c512d_cc68ae9a",
+      "range": {
+        "startLine": 150,
+        "startChar": 22,
+        "endLine": 150,
+        "endChar": 27
+      },
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2aa9919_3011156f",
@@ -269,6 +461,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1dbf695_5113ed32",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-04T23:49:21Z",
+      "side": 1,
+      "message": "Just trying to keep each methods small, main implements the logic and Run just runs the CLI after creating context.",
+      "parentUuid": "b2aa9919_3011156f",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d84c7ea6_7f4fde2d",
@@ -282,6 +492,24 @@
       "writtenOn": "2020-12-04T00:44:28Z",
       "side": 1,
       "message": "nit: may be use semantic version as it is universally adopted? i.e. major.minor.patch",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17fe1b23_e658fdbd",
+        "filename": "go/src/infra/tools/provenance/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-04T23:49:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d84c7ea6_7f4fde2d",
       "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -305,6 +533,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8dc7dc6f_ea0fb891",
+        "filename": "go/src/infra/tools/provenance/provenance_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-04T23:49:21Z",
+      "side": 1,
+      "message": "My intent was to just use the already proto generated struct here, nothing other than that. Recipe will send in this json struct which has nothing to do with proto?",
+      "parentUuid": "affcde52_be8d84ca",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "966e491b_a3dbcd2a",
         "filename": "go/src/infra/tools/provenance/provenance_generator.go",
         "patchSetId": 1
@@ -316,6 +562,24 @@
       "writtenOn": "2020-12-04T00:44:28Z",
       "side": 1,
       "message": "I would put this in cmd_generate.go as well",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f316c63d_add82c59",
+        "filename": "go/src/infra/tools/provenance/provenance_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-04T23:49:21Z",
+      "side": 1,
+      "message": "Not sure if I understood. This file is basically for that purpose?",
+      "parentUuid": "966e491b_a3dbcd2a",
       "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
