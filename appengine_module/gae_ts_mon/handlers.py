@@ -12,7 +12,16 @@ import time
 import webapp2
 
 from google.appengine.api import runtime as apiruntime
-from google.appengine.ext import ndb
+
+# TODO(kweng) figure out how to determine which ndb to use. Existence of
+# cloud.ndb, which could come from infra/ENV for testing or vendoring does not
+# indicate that the consuming application actually uses cloud datastore.
+try:
+  from google.cloud import ndb
+  use_cloud_ndb = True
+except ImportError:
+  from google.appengine.ext import ndb
+  use_cloud_ndb = False
 
 from infra_libs.ts_mon import shared
 from infra_libs.ts_mon.common import distribution
@@ -37,27 +46,50 @@ def find_gaps(num_iter):
 
 
 def _assign_task_num(time_fn=datetime.datetime.utcnow):
+  logging.debug('handlers._assign_task_num')
   expired_keys = []
   unassigned = []
   used_task_nums = []
   time_now = time_fn()
   expired_time = time_now - datetime.timedelta(
       seconds=shared.INSTANCE_EXPIRE_SEC)
-  for entity in shared.Instance.query():
-    # Don't reassign expired task_num right away to avoid races.
-    if entity.task_num >= 0:
-      used_task_nums.append(entity.task_num)
-    # At the same time, don't assign task_num to expired entities.
-    if entity.last_updated < expired_time:
-      expired_keys.append(entity.key)
-      shared.expired_counter.increment()
-      logging.debug(
-          'Expiring %s task_num %d, inactive for %s',
-          entity.key.id(), entity.task_num,
-          time_now - entity.last_updated)
-    elif entity.task_num < 0:
-      shared.started_counter.increment()
-      unassigned.append(entity)
+  if use_cloud_ndb:
+    logging.debug('handlers._assign_task_num detects using cloud ndb')
+    # "All interactions with Datastore mode need to occur within an NDB runtime
+    # context"
+    with shared.client.context():
+      logging.debug('using namespaced ndb client and in context')
+      for entity in shared.Instance.query():
+        # Don't reassign expired task_num right away to avoid races.
+        if entity.task_num >= 0:
+          used_task_nums.append(entity.task_num)
+        # At the same time, don't assign task_num to expired entities.
+        if entity.last_updated < expired_time:
+          expired_keys.append(entity.key)
+          shared.expired_counter.increment()
+          logging.debug(
+              'Expiring %s task_num %d, inactive for %s',
+              entity.key.id(), entity.task_num,
+              time_now - entity.last_updated)
+        elif entity.task_num < 0:
+          shared.started_counter.increment()
+          unassigned.append(entity)
+  else:
+    for entity in shared.Instance.query():
+      # Don't reassign expired task_num right away to avoid races.
+      if entity.task_num >= 0:
+        used_task_nums.append(entity.task_num)
+      # At the same time, don't assign task_num to expired entities.
+      if entity.last_updated < expired_time:
+        expired_keys.append(entity.key)
+        shared.expired_counter.increment()
+        logging.debug(
+            'Expiring %s task_num %d, inactive for %s',
+            entity.key.id(), entity.task_num,
+            time_now - entity.last_updated)
+      elif entity.task_num < 0:
+        shared.started_counter.increment()
+        unassigned.append(entity)
 
   logging.debug('Found %d expired and %d unassigned instances',
                 len(expired_keys), len(unassigned))
@@ -66,9 +98,16 @@ def _assign_task_num(time_fn=datetime.datetime.utcnow):
   for entity, task_num in zip(unassigned, find_gaps(used_task_nums)):
     entity.task_num = task_num
     logging.debug('Assigned %s task_num %d', entity.key.id(), task_num)
-  futures_unassigned = ndb.put_multi_async(unassigned)
-  futures_expired = ndb.delete_multi_async(expired_keys)
-  ndb.Future.wait_all(futures_unassigned + futures_expired)
+
+  if use_cloud_ndb:
+    with shared.client.context():
+      futures_unassigned = ndb.put_multi_async(unassigned)
+      futures_expired = ndb.delete_multi_async(expired_keys)
+      ndb.Future.wait_all(futures_unassigned + futures_expired)
+  else:
+    futures_unassigned = ndb.put_multi_async(unassigned)
+    futures_expired = ndb.delete_multi_async(expired_keys)
+    ndb.Future.wait_all(futures_unassigned + futures_expired)
   logging.debug('Committed all changes')
 
 

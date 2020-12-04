@@ -1,0 +1,21 @@
+runtime: python27
+api_version: 1
+threadsafe: true
+
+handlers:
+- url: /.*
+  script: main.app
+
+libraries:
+# - name: flask
+#   version: 0.12
+- name: grpcio
+  version: 1.0.0
+# - name: setuptools
+#   version: 36.6.0 # You can also use `latest`
+  # Otherwise would default to 0.6c11 setuptools, which is deprecated and won't
+  # be able to import google-cloud-ndb see:
+  # https://www.pygopar.com/google-app-engines-distribution-not-found-google-cloud-ndb
+
+includes:
+- gae_ts_mon/include_flask.yaml

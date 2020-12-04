@@ -6,7 +6,14 @@ import contextlib
 
 from google.appengine.api import modules
 from google.appengine.api import namespace_manager
-from google.appengine.ext import ndb
+import logging
+try:
+  from google.cloud import ndb
+  use_cloud_ndb = True
+except ImportError:
+  from google.appengine.ext import ndb
+  use_cloud_ndb = False
+
 
 from infra_libs.ts_mon.common import metrics
 
@@ -75,5 +82,18 @@ def instance_namespace_context():
 
 
 def get_instance_entity():
-  with instance_namespace_context():
-    return Instance.get_or_insert(instance_key_id())
+  if use_cloud_ndb:
+    logging.debug('get_instance_entity using cloud ndb')
+    with client.context():
+      logging.debug('get_instance_entity with client.context')
+      return Instance.get_or_insert(instance_key_id())
+  else:
+    logging.debug('get_instance_entity using ndb')
+    with instance_namespace_context():
+      logging.debug('get_instance_entity namespace context')
+      return Instance.get_or_insert(instance_key_id())
+
+if use_cloud_ndb:
+  client = ndb.Client(namespace=INSTANCE_NAMESPACE)
+else:
+  client = None

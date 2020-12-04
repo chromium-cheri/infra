@@ -12,6 +12,16 @@ from infra_libs.ts_mon import shared
 from infra_libs.ts_mon.common import http_metrics
 from infra_libs.ts_mon.common import interface
 
+# TODO(kweng) figure out how to determine which ndb to use. Existence of
+# cloud.ndb, which could come from infra/ENV for testing or vendoring does not
+# indicate that the consuming application actually uses cloud datastore.
+try:
+  from google.cloud import ndb
+  use_cloud_ndb = True
+except ImportError:
+  from google.appengine.ext import ndb
+  use_cloud_ndb = False
+
 
 def _is_instrumented(app):
   """Checks if FlaskInstrumentor() has been installed into the middleware chain.
@@ -148,8 +158,12 @@ def assign_task_num():
   if flask.request.headers.get('X-Appengine-Cron') != 'true':
     flask.abort(403)
 
-  with shared.instance_namespace_context():
+  if use_cloud_ndb:
+    logging.debug('instrument_flask.assign_task_num detects using cloud ndb')
     handlers._assign_task_num()
+  else:
+    with shared.instance_namespace_context():
+      handlers._assign_task_num()
   interface.invoke_global_callbacks()
 
   return "OK"
