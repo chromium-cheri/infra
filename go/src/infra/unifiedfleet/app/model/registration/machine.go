@@ -40,6 +40,13 @@ type MachineEntity struct {
 	Zone             string   `gae:"zone"`
 	Tags             []string `gae:"tags"`
 	State            string   `gae:"state"`
+	Model            string   `gae:"model"`
+	ReferenceBoard   string   `gae:"reference_board"`
+	BuildTarget      string   `gae:"build_target"`
+	DeviceType       string   `gae:"device_type"`
+	GoogleCodeName   string   `gae:"google_code_name"`
+	CostCenter       string   `gae:"cost_center"`
+	Phase            string   `gae:"phase"`
 	// ufspb.Machine cannot be directly used as it contains pointer.
 	Machine []byte `gae:",noindex"`
 }
@@ -73,6 +80,13 @@ func newMachineEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity,
 		Tags:             p.GetTags(),
 		Machine:          machine,
 		State:            p.GetResourceState().String(),
+		Model:            p.GetChromeosMachine().GetModel(),
+		ReferenceBoard:   p.GetChromeosMachine().GetReferenceBoard(),
+		BuildTarget:      p.GetChromeosMachine().GetBuildTarget(),
+		DeviceType:       p.GetChromeosMachine().GetDeviceType().String(),
+		GoogleCodeName:   p.GetChromeosMachine().GetGoogleCodeName(),
+		CostCenter:       p.GetChromeosMachine().GetCostCenter(),
+		Phase:            p.GetChromeosMachine().GetPhase(),
 	}, nil
 }
 
@@ -288,8 +302,22 @@ func GetMachineIndexedFieldName(input string) (string, error) {
 		field = "state"
 	case util.KVMPortFilterName:
 		field = "kvm_port"
+	case util.ModelFilterName:
+		field = "model"
+	case util.ReferenceBoardFilterName:
+		field = "reference_board"
+	case util.BuildTargetFilterName:
+		field = "build_target"
+	case util.DeviceTypeFilterName:
+		field = "device_type"
+	case util.GoogleCodeNameFilterName:
+		field = "google_code_name"
+	case util.CostCenterFilterName:
+		field = "cost_center"
+	case util.PhaseFilterName:
+		field = "phase"
 	default:
-		return "", status.Errorf(codes.InvalidArgument, "Invalid field name %s - field name for machine are kvm/kvmport/rpm/zone/rack/platform/tag/state", input)
+		return "", status.Errorf(codes.InvalidArgument, "Invalid field name %s - field name for machine are kvm/kvmport/rpm/zone/rack/platform/tag/state/model/referenceboard(board)/buildtarget(target)/devicetype/googlecodename(gcn)/costcenter/phase", input)
 	}
 	return field, nil
 }
