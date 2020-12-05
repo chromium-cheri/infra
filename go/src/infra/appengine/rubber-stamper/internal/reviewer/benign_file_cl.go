@@ -43,6 +43,10 @@ func reviewBenignFileChange(ctx context.Context, hostCfg *config.HostConfig, gc 
 
 	var invalidFiles []string
 	for file := range resp.Files {
+		if file == "/COMMIT_MSG" {
+			continue
+		}
+
 		isValid := false
 		ext := path.Ext(file)
 		if _, ok := fileExtensionMap[ext]; !ok {
