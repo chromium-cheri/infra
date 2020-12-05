@@ -52,6 +52,24 @@
       "parentUuid": "e5831b8f_37e68579",
       "revId": "1daf174e53974d264996d039586db593ac65adf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1938110_295a0d7c",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-05T07:43:22Z",
+      "side": 1,
+      "message": "oh, I misunderstood that -deploy-actions is \"-skip-deploy-actions\"... I thought that user can specify -skip-deploy-actions A, B, C instead of passing 3 parameters.\n\n+1 for providing only skip option. Providing it separately or in -skip-deploy-actions are both ok for me.",
+      "parentUuid": "6a445cdd_7c396717",
+      "revId": "1daf174e53974d264996d039586db593ac65adf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
