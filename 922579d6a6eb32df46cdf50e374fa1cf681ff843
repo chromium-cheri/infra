@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae06ca55_92f19d3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-12-05T00:37:56Z",
+      "side": 1,
+      "message": "lgtm\nbut noticed a potential issue if there are project settings changes or other projects are added to cr-audit-commits config.",
+      "revId": "922579d6a6eb32df46cdf50e374fa1cf681ff843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e8139f_7e6591bd",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/notification.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-12-05T00:37:56Z",
+      "side": 1,
+      "message": "NOTE:\nThe hardcoded statuses in https://osscs.corp.google.com/chromium/infra/infra/+/master:go/src/infra/monorail/monorail.go\n\nare not guaranteed to exist in every project hosted in Monorail.\n\nStatuses in projects are customizable and can be deleted/updated by project owners at any time.\nhttps://bugs.chromium.org/p/chromium/adminStatuses\n\nIf cfg.MonorailProject is ever a project that doesn\u0027t have \"Available\" as a status this would also fail with 400. \n\nBut i looked at the cr-audit-commits config and the two possible \"monorail_project\" projects\nboth have the \"Available\" status.\nSo this error wouldn\u0027t occur in the current state.\n\nMonorail currently requires a Status when creating an issue",
+      "range": {
+        "startLine": 232,
+        "startChar": 3,
+        "endLine": 232,
+        "endChar": 40
+      },
+      "revId": "922579d6a6eb32df46cdf50e374fa1cf681ff843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
