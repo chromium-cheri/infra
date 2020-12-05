@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0677135d_a76f994e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-12-05T06:14:05Z",
+      "side": 1,
+      "message": "Hi\n\nSince the refresh-weblayer-skew-tests will be running once a day, we make it use the PROD goma backend. Also as an FYI the create-weblayer-skew-tests builder will be deprecated very soon.\n\nRegards\nRakib Hasan",
+      "revId": "d426b4ccc16ce302d62f0a0a8064401dd55b76c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
