@@ -19,9 +19,11 @@ func validateConfig(c *validation.Context, cfg *Config) {
 }
 
 func validateHostConfig(c *validation.Context, hostConfig *HostConfig) {
-	c.Enter("benign_file_pattern")
-	validateBenignFilePattern(c, hostConfig.BenignFilePattern)
-	c.Exit()
+	if hostConfig.BenignFilePattern != nil {
+		c.Enter("benign_file_pattern")
+		validateBenignFilePattern(c, hostConfig.BenignFilePattern)
+		c.Exit()
+	}
 }
 
 func validateBenignFilePattern(c *validation.Context, benignFilePattern *BenignFilePattern) {
