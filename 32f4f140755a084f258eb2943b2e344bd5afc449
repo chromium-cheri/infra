@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24122a32_8f136d53",
+        "filename": "go/src/infra/libs/lro/wait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-06T22:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81be7369_4ae03ded",
+      "range": {
+        "startLine": 43,
+        "startChar": 3,
+        "endLine": 44,
+        "endChar": 26
+      },
+      "revId": "32f4f140755a084f258eb2943b2e344bd5afc449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62f7d016_3b322193",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-12-04T21:37:52Z",
       "side": 1,
       "message": "nit: you can do\n\n case codes.Unavailable, codes.ResourceExhausted:",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "32f4f140755a084f258eb2943b2e344bd5afc449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "894f2832_143c497b",
+        "filename": "go/src/infra/libs/lro/wait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-06T22:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62f7d016_3b322193",
       "range": {
         "startLine": 46,
         "startChar": 4,
