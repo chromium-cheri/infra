@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6364d094_e7c00210",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-06T19:52:47Z",
+      "side": 1,
+      "message": "Done - lower case for model.\n\nHwId - The manufacturing ID for a given DUT\n\"hwid\": \"ESCHE-ZZCR A3B-A2B-B3B-F5S-A2F\"\n\nI referenced this proto for index fields - https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/api/v1/models/machine.proto;l\u003d114\n\nLet me know if need to add/delete any index.\n\n\n./shivas get machine -json 001699dd-10fd-42cc-a706-fc0be5ba82d4\n[{\n\t\"name\": \"001699dd-10fd-42cc-a706-fc0be5ba82d4\",\n\t\"serialNumber\": \"5CD0396LVZ\",\n\t\"location\": {\n\t\t\"aisle\": \"\",\n\t\t\"row\": \"16\",\n\t\t\"rack\": \"chromeos6-row16-rack10\",\n\t\t\"rackNumber\": \"10\",\n\t\t\"shelf\": \"\",\n\t\t\"position\": \"1\",\n\t\t\"barcodeName\": \"chromeos6-row16-rack10-host1\",\n\t\t\"zone\": \"ZONE_CHROMEOS6\"\n\t},\n\t\"chromeosMachine\": {\n\t\t\"referenceBoard\": \"\",\n\t\t\"buildTarget\": \"jacuzzi\",\n\t\t\"model\": \"esche\",\n\t\t\"deviceType\": \"DEVICE_CHROMEBOOK\",\n\t\t\"googleCodeName\": \"\",\n\t\t\"macAddress\": \"\",\n\t\t\"sku\": \"16\",\n\t\t\"phase\": \"\",\n\t\t\"costCenter\": \"\",\n\t\t\"hwid\": \"ESCHE-ZZCR A3B-A2B-B3B-F5S-A2F\"\n\t},\n\t\"updateTime\": \"2020-11-20T23:33:05.636090721Z\",\n\t\"realm\": \"@internal:ufs/os-atl\",\n\t\"tags\": [],\n\t\"resourceState\": \"STATE_REGISTERED\"\n}\n]",
+      "parentUuid": "371709ed_de7a6f21",
+      "revId": "9017b2fe9dd87a3873a1256a3155a32f0a86a9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17deeee4_d6293e6e",
         "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
         "patchSetId": 1
@@ -61,6 +79,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85f358de_188c95cd",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-06T19:52:47Z",
+      "side": 1,
+      "message": "Done - removed them as it is not useful for the lab team.",
+      "parentUuid": "17deeee4_d6293e6e",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 50
+      },
+      "revId": "9017b2fe9dd87a3873a1256a3155a32f0a86a9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d395c39a_65119f52",
         "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
         "patchSetId": 1
@@ -72,6 +114,30 @@
       "writtenOn": "2020-12-05T07:39:37Z",
       "side": 1,
       "message": "same comments for these, unless HaRT will use our tool.",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 46
+      },
+      "revId": "9017b2fe9dd87a3873a1256a3155a32f0a86a9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63bfa95f_02dfa7d5",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-06T19:52:47Z",
+      "side": 1,
+      "message": "Done - removed them.",
+      "parentUuid": "d395c39a_65119f52",
       "range": {
         "startLine": 47,
         "startChar": 1,
