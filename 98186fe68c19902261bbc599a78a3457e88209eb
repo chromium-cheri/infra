@@ -16,6 +16,24 @@
       "message": "What problem is this addressing?  The linked bug doesn\u0027t seem directly related.\n\nWhy is run-pre-deploy-verification failing early a problem?  Wouldn\u0027t the DUT go into deploy failed until all of the steps are run successfully?",
       "revId": "98186fe68c19902261bbc599a78a3457e88209eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ce6f0d_ba09baf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-07T20:02:07Z",
+      "side": 1,
+      "message": "Yes. If run-pre-deploy-verification will fail early then we will lost update-labels. We have list of labels which we need and they are only updating at the first deploy process.\n\nskylab update-dut will run run-pre-deploy-verification but not update-labels. And lab can forgot to re-run it during first deploy of the DUT.\n\nWe do not want to call this step when just update the DUT config.",
+      "parentUuid": "a3ad0d2b_0ff854cd",
+      "revId": "98186fe68c19902261bbc599a78a3457e88209eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
