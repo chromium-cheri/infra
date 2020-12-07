@@ -51,8 +51,10 @@ def process_page(path, page_type, private):
         KNOWN_PAGE_TYPES, page_type)
     raise FatalError(message)
 
+  if not path.startswith('/'):
+    path = '/' + path
   response = session.get(
-      posixpath.join(os.getenv('RIETVELD_HOST'), path),
+      os.getenv('RIETVELD_HOST') + path,
       headers=_get_auth_headers())
 
   # Forward transient errors to the client so tasks can be retried.
