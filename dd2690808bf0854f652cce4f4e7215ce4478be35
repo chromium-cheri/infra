@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b37e604f_1c0c7f17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-07T18:04:29Z",
+      "side": 1,
+      "message": "Thanks a lot for the review. Please see my replies below.\nI will start working on the comments and tests.",
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be2750fa_c0050c9f",
@@ -31,6 +48,30 @@
       "writtenOn": "2020-12-07T07:39:21Z",
       "side": 1,
       "message": "I thought we decided to drop force_upload for now?\n\nAre you still thinking of uploading artifacts into CIPD from tryjob runs?",
+      "range": {
+        "startLine": 531,
+        "startChar": 61,
+        "endLine": 531,
+        "endChar": 73
+      },
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2356f8cc_c37e45ac",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-07T18:04:29Z",
+      "side": 1,
+      "message": "Sorry for the confusion. I am keeping it for now just to be able to test the packages via LED.\nI will remote this in a later patchset.",
+      "parentUuid": "be2750fa_c0050c9f",
       "range": {
         "startLine": 531,
         "startChar": 61,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d22e23_20b93fc7",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-07T18:04:29Z",
+      "side": 1,
+      "message": "An use case is https://crrev.com/c/2519841/4/recipes/recipes/chromium_3pp.py#68, where load_packages_from_path is called for the second time to find the to-built packages from an explicitly list. This will cause DuplicatePackage error if we don\u0027t have check_dup flag.",
+      "parentUuid": "b3baa3cc_3caaeb53",
+      "range": {
+        "startLine": 568,
+        "startChar": 8,
+        "endLine": 568,
+        "endChar": 24
+      },
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5df32d89_6f0ffe45",
@@ -83,6 +148,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd66dfc6_9e8e2e66",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-07T18:04:29Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. I will add a check here.",
+      "parentUuid": "5df32d89_6f0ffe45",
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb32af6b_ceae9522",
         "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
         "patchSetId": 19
@@ -94,6 +177,30 @@
       "writtenOn": "2020-12-07T07:39:21Z",
       "side": 1,
       "message": "Same as above.",
+      "range": {
+        "startLine": 229,
+        "startChar": 59,
+        "endLine": 229,
+        "endChar": 77
+      },
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcfdd731_c45c7bf1",
+        "filename": "recipes/recipe_modules/support_3pp/cipd_spec.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-07T18:04:29Z",
+      "side": 1,
+      "message": "I will remove it in a later patchset. Thanks!",
+      "parentUuid": "fb32af6b_ceae9522",
       "range": {
         "startLine": 229,
         "startChar": 59,
@@ -141,6 +248,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16a41b5c_7715932c",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-07T18:04:29Z",
+      "side": 1,
+      "message": "Yes, \"_source_cache\" is the cipd package name to store the source of the packages.\n\nThe original \"sources\" is ambiguous for package_prefixes that don\u0027t have \"3pp\", for example \"chromium\" (chromium/sources). People won\u0027t be able to tell what is this for from the name.\nChanging it to \"3pp_sources\" would make it more clear and specific (chromium/3pp_sources).\n\nThoughts?",
+      "parentUuid": "e1937604_4803a7af",
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1c3c944_bc669f48",
         "filename": "recipes/recipes/3pp.py",
         "patchSetId": 19
@@ -152,6 +277,30 @@
       "writtenOn": "2020-12-07T07:39:21Z",
       "side": 1,
       "message": "Same as above.",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8467401a_344b21e8",
+        "filename": "recipes/recipes/3pp.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-07T18:04:29Z",
+      "side": 1,
+      "message": "I will remove it in a later patchset :)",
+      "parentUuid": "f1c3c944_bc669f48",
       "range": {
         "startLine": 58,
         "startChar": 2,
