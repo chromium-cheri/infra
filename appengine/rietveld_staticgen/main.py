@@ -31,7 +31,7 @@ def process_page(request):
 
     pages.process_page(path, page_type, private)
 
-    return ''
+    return '', 200
 
   except pages.FatalError as e:
     # Log exception using structured logs, so problems are easy to find.
@@ -39,10 +39,19 @@ def process_page(request):
     print(json.dumps({
       'severity': 'ERROR',
       'exception': 'FatalError',
-      'message': str(e),
+      'message': traceback.format_exc(),
       'path': path,
       'page_type': page_type,
       'private': private,
     }))
     # Ignore exception, so that cloud tasks doesn't retry it.
-    return ''
+    return '', 200
+
+  except:
+    print(json.dumps({
+      'severity': 'ERROR',
+      'exception': 'Exception',
+      'message': traceback.format_exc(),
+      'params': params,
+    }))
+    return '', 500
