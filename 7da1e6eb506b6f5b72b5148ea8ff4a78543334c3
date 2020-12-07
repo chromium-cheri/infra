@@ -16,6 +16,24 @@
       "message": "What owner file for cmd will be used?",
       "revId": "7da1e6eb506b6f5b72b5148ea8ff4a78543334c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac926d63_b6eb6c6e",
+        "filename": "go/src/infra/libs/cros/dutstate/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-07T22:34:41Z",
+      "side": 0,
+      "message": "Whichever owner files is closest in the new parent directory, which looks like https://chromium.googlesource.com/infra/infra/+/refs/changes/26/2570526/2/go/src/infra/cros/OWNERS",
+      "parentUuid": "14ed4948_a2b43275",
+      "revId": "7da1e6eb506b6f5b72b5148ea8ff4a78543334c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
