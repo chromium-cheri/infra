@@ -135,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02aaad04_040eaa35",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-07T21:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ac4797c_4a7f328c",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd4863ac_c62225bf",
@@ -289,6 +307,24 @@
       "writtenOn": "2020-12-04T00:44:28Z",
       "side": 1,
       "message": "Consider using regex (e.g. \"^projects/\\w+/locations/\\w+/keyRings/\\w+/cryptoKeys/\\w+$\"; \\w might not be accurate) to match the string. It will make your validation logic much easier and readable. Also, it allows you to validate individual segment in the future.",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c43f380_ddb2658e",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-07T21:43:10Z",
+      "side": 1,
+      "message": "Ack.\n\nAdded a TODO, can I do this at a later CL, at this point, my main focus is to see if this can generate the provenance as expected.",
+      "parentUuid": "28c21137_3db55a18",
       "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
