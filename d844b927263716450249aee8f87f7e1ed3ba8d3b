@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee775a5c_4b0ca21b",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/queries.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-12-07T17:12:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f7f8a25d_8847bc5d",
+      "revId": "d844b927263716450249aee8f87f7e1ed3ba8d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9ab1e0b_83a9e82f",
@@ -48,6 +66,24 @@
       "writtenOn": "2020-12-04T23:14:39Z",
       "side": 1,
       "message": "Don\u0027t really need TODO here since this function is good by itself.",
+      "revId": "d844b927263716450249aee8f87f7e1ed3ba8d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3da11cec_2a5fbf35",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/queries.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2020-12-07T17:12:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a9ab1e0b_83a9e82f",
       "revId": "d844b927263716450249aee8f87f7e1ed3ba8d3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
