@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89845d88_87bf486f",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fleet.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-07T23:00:21Z",
+      "side": 0,
+      "message": "we have several callers to call cs.newMachineDBInterfaceFactory() \u0026 other factories. Renaming the function will break all callers?\n\nTo minimize the code change, the code should be like\n\nfunc (cs *FleetServerImpl) newMachineDBInterfaceFactory(ctx context.Context, host string) (crimson.CrimsonClient, error) {\n    if esif.ExternalServerInterfaceFactory.machineDBInterfaceFactory \u003d\u003d nil {\n        esif....\n    }\n\treturn esif.ExternalServerInterfaceFactory.machineDBInterfaceFactory(ctx, host)\n}\n...",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 55
+      },
+      "revId": "ed01a346842bbdb1370a4b3d8160a1e020fe072c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
