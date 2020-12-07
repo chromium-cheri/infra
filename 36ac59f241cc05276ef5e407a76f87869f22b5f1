@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dd7bc4e_2c524cf4",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-07T19:36:51Z",
+      "side": 1,
+      "message": "nit: Better to include all unexpected positional arguments in error message i.e. \n\n```\nerrors.Reason(\"unexpected positional arguments %q; only keyPath is allowed\", args[1:]).Err()\n```",
+      "revId": "36ac59f241cc05276ef5e407a76f87869f22b5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8250b839_13ea0568",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-07T19:36:51Z",
+      "side": 1,
+      "message": "\"\" instead. \u0027\u0027 is not a string",
+      "range": {
+        "startLine": 124,
+        "startChar": 12,
+        "endLine": 124,
+        "endChar": 14
+      },
+      "revId": "36ac59f241cc05276ef5e407a76f87869f22b5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3335d3f0_c91aa198",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-07T19:36:51Z",
+      "side": 1,
+      "message": "Del. ctx is unused.",
+      "range": {
+        "startLine": 159,
+        "startChar": 31,
+        "endLine": 159,
+        "endChar": 50
+      },
+      "revId": "36ac59f241cc05276ef5e407a76f87869f22b5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

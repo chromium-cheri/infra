@@ -119,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ac4797c_4a7f328c",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-07T19:36:51Z",
+      "side": 1,
+      "message": "Why? Only one place is using it. Are you expecting more?\n\ncreateAuthTokenSource has the error signature so it is okay to return error there and it looks a bit weird that Validate func is setting `c.parsedAuthOpts`.",
+      "parentUuid": "fd2aa31a_9f518a94",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd4863ac_c62225bf",
         "filename": "go/src/infra/tools/provenance/common.go",
         "patchSetId": 1
@@ -189,6 +207,30 @@
       "side": 1,
       "message": "Done.\n\n\u003eAlso, I think you can merge the func `createAuthTokenSource` into it as it is not used anywhere.\n\nIf it\u0027s okay, I\u0027d like to keep it as a separate func. This way the goal of makeKMSClient is clear and leaves us the opportunity to use the auth for other service (BCID) outside KMS.",
       "parentUuid": "aabe19fa_c7cfb0c4",
+      "range": {
+        "startLine": 71,
+        "startChar": 22,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4997459_0341c4f3",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-07T19:36:51Z",
+      "side": 1,
+      "message": "\u003e If it\u0027s okay, I\u0027d like to keep it as a separate func. This way the goal of makeKMSClient is clear and leaves us the opportunity to use the auth for other service (BCID) outside KMS.\n\nsgtm",
+      "parentUuid": "e0913bd5_4174e91a",
       "range": {
         "startLine": 71,
         "startChar": 22,
@@ -352,6 +394,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32e068ed_d1f8642f",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-07T19:36:51Z",
+      "side": 1,
+      "message": "Yes. But on L183 in the latest PS, you can directly call the function since they are in the same package. i.e.\n\n```\nresult, err :\u003d generateProvenance(ctx, service, data, s.keyPath)\n```\n\nI don\u0027t see a need to make this function a property of generateRun struct unless you plan to test this struct and you want to mock the behavior of generateProvenance. Though imo, all functions in this struct are too trivial to test.",
+      "parentUuid": "088534d5_be8d47e4",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "114db946_dbd18d9f",
         "filename": "go/src/infra/tools/provenance/common.go",
         "patchSetId": 1
@@ -387,6 +447,30 @@
       "side": 1,
       "message": "Provenance CLI would mostly be used to write it out as we\u0027d be attaching it to each artifacts. Making it default might hide some errors?",
       "parentUuid": "114db946_dbd18d9f",
+      "range": {
+        "startLine": 147,
+        "startChar": 73,
+        "endLine": 147,
+        "endChar": 93
+      },
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63df63dd_e406a444",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-07T19:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "80fd6a25_351ad5ea",
       "range": {
         "startLine": 147,
         "startChar": 73,
@@ -479,6 +563,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8212802a_8ad19558",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-07T19:36:51Z",
+      "side": 1,
+      "message": "sgtm, but I would rename it to execute as main sounds too general.",
+      "parentUuid": "e1dbf695_5113ed32",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d84c7ea6_7f4fde2d",
@@ -551,6 +653,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1cbc43e4_16d5436c",
+        "filename": "go/src/infra/tools/provenance/provenance_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-07T19:36:51Z",
+      "side": 1,
+      "message": "\u003e My intent was to just use the already proto generated struct here, nothing other than that\n\nNot really. I think you will also import this proto message in your python/recipe code and use the generated message there. This is exactly what protobuf designed for so that you can interpolate between languages. \n\n\u003e Recipe will send in this json struct which has nothing to do with proto. \n\nSure, but note that JSON is just an intermediate format and the transformation is actually proto message -\u003e json  -\u003e proto message. One should always use json encoding package provided by the proto team in any language when marshal and unmarshal message. \n  * python: https://googleapis.dev/python/protobuf/latest/google/protobuf/json_format.html\n  * golang: https://pkg.go.dev/google.golang.org/protobuf/encoding/protojson\n\nThe side effect of not using that, quoted from the package doc of go library: \n\n\u003e This package produces a different output than the standard \"encoding/json\" package, which does not operate correctly on protocol buffer messages.\n\nWhich means you basically will lose language interpolation if you use language built in json encoding library. For your change, I think `_ \u003d json.Unmarshal([]byte(input), \u0026payloadData)` on L180 will definitely become a problem although it might work now since message is pretty simple. That\u0027s why I\u0027m proposing making this a protobuf message as well so that you can use protobuf json library to marshal/unmarshall on both python and golang side.",
+      "parentUuid": "8dc7dc6f_ea0fb891",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "966e491b_a3dbcd2a",
         "filename": "go/src/infra/tools/provenance/provenance_generator.go",
         "patchSetId": 1
@@ -580,6 +700,24 @@
       "side": 1,
       "message": "Not sure if I understood. This file is basically for that purpose?",
       "parentUuid": "966e491b_a3dbcd2a",
+      "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac2d83b3_e30627ba",
+        "filename": "go/src/infra/tools/provenance/provenance_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-07T19:36:51Z",
+      "side": 1,
+      "message": "I think my meta point is to put this function together with the generateRun struct as they are coherent. They could both be in this file or in a separate file. Your call on this.\n\nSide note: I think we should name this file generator.go or generate.go. Prefixing it with provenance_ is not adding much value because it is already in the provenance package(i.e. within provenance context).",
+      "parentUuid": "f316c63d_add82c59",
       "revId": "7d3c257c6c10863284255ebe302f3d4e9bddec2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
