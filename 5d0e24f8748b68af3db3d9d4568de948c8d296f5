@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93842701_b5b29d92",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-07T20:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad52f9c6_c9459099",
+      "revId": "5d0e24f8748b68af3db3d9d4568de948c8d296f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b91099b3_cd9fd297",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c1e6f5_f175a0e5",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-07T20:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b91099b3_cd9fd297",
+      "revId": "5d0e24f8748b68af3db3d9d4568de948c8d296f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48300c7d_a407f903",
@@ -48,6 +84,24 @@
       "writtenOn": "2020-12-04T23:59:26Z",
       "side": 1,
       "message": "Recommend not making the functions that only have ssh.Client and one other parameter into methods.  It isn\u0027t really reducing the number of parameters too much (you still have two parameters, one of them being the method receiver), but you\u0027re tying the function to other state that isn\u0027t necessary (like the image request).",
+      "revId": "5d0e24f8748b68af3db3d9d4568de948c8d296f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e34be46d_955c9a57",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-07T20:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48300c7d_a407f903",
       "revId": "5d0e24f8748b68af3db3d9d4568de948c8d296f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30657690_dafceb59",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-07T20:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6c0c642_49af9aa9",
+      "range": {
+        "startLine": 169,
+        "startChar": 42,
+        "endLine": 169,
+        "endChar": 49
+      },
+      "revId": "5d0e24f8748b68af3db3d9d4568de948c8d296f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92c6c914_52d62574",
@@ -88,6 +166,24 @@
       "writtenOn": "2020-12-04T23:59:26Z",
       "side": 1,
       "message": "Recommend not making the functions that only have ssh.Client and one other parameter into methods.  It isn\u0027t really reducing the number of parameters too much (you still have two parameters, one of them being the method receiver), but you\u0027re tying the function to other state that isn\u0027t necessary (like the image request).",
+      "revId": "5d0e24f8748b68af3db3d9d4568de948c8d296f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "225a9944_32fa317f",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-07T20:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92c6c914_52d62574",
       "revId": "5d0e24f8748b68af3db3d9d4568de948c8d296f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a40f0ed_92d28fff",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-07T20:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "339cd850_f97d6fa4",
+      "range": {
+        "startLine": 519,
+        "startChar": 25,
+        "endLine": 519,
+        "endChar": 37
+      },
+      "revId": "5d0e24f8748b68af3db3d9d4568de948c8d296f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab9f43e6_9bea9368",
@@ -128,6 +248,24 @@
       "writtenOn": "2020-12-04T23:59:26Z",
       "side": 1,
       "message": "Should probably use https://chromium-review.googlesource.com/c/infra/infra/+/2569072/",
+      "revId": "5d0e24f8748b68af3db3d9d4568de948c8d296f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "970d9a1f_8b73abef",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-07T20:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab9f43e6_9bea9368",
       "revId": "5d0e24f8748b68af3db3d9d4568de948c8d296f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
