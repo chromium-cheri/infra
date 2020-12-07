@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31f42ea1_4fd4fb92",
+        "filename": "appengine/rietveld_staticgen/main.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-12-07T21:53:28Z",
+      "side": 1,
+      "message": "Cloud task should retry it, and we can utilize cloud task max retries to eventually drop tasks for which errors persist.",
+      "revId": "ec4e570fd4fe5fcee255bc5df5136e38b73fc1d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
