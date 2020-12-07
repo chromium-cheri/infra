@@ -43,11 +43,3 @@ builder(
     bucket = "tasks",
     execution_timeout = 6 * time.hour,
 )
-
-builder(
-    name = "create-weblayer-skew-tests",
-    recipe = "build_weblayer_version_tests_apk_cipd_pkg",
-    schedule = "with 600s interval",
-    bucket = "cron",
-    execution_timeout = 6 * time.hour,
-)
