@@ -49,6 +49,9 @@ var AddDUTCmd = &subcommands.Command{
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.commonFlags.Register(&c.Flags)
+
+		c.Flags.StringVar(&c.newSpecsFile, "f", "", cmdhelp.DUTRegistrationFileText)
+
 		c.Flags.StringVar(&c.hostname, "name", "", "hostname of the DUT.")
 		c.Flags.StringVar(&c.machine, "machine", "", "asset tag of the machine.")
 		c.Flags.StringVar(&c.servo, "servo", "", "servo hostname and port as hostname:port. (port is assigned by UFS if missing)")
@@ -56,7 +59,6 @@ var AddDUTCmd = &subcommands.Command{
 		c.Flags.Var(flag.StringSlice(&c.pools), "pools", "comma seperated pools assigned to the DUT.")
 		c.Flags.StringVar(&c.rpm, "rpm", "", "rpm assigned to the DUT.")
 		c.Flags.StringVar(&c.rpmOutlet, "rpm-outlet", "", "rpm outlet used for the DUT.")
-		c.Flags.StringVar(&c.newSpecsFile, "f", "", cmdhelp.DUTRegistrationFileText)
 		c.Flags.BoolVar(&c.deploy, "deploy", true, "run the deploy task.")
 		c.Flags.Int64Var(&c.deployTaskTimeout, "deploy-timeout", swarming.DeployTaskExecutionTimeout, "execution timeout for deploy task in seconds.")
 		c.Flags.BoolVar(&c.ufs, "ufs", true, "update UFS with the DUT info.")
@@ -89,6 +91,17 @@ type addDUT struct {
 	deployActions     []string
 	deployDimensions  map[string]string
 	deployTags        []string
+}
+
+var mcsvFields = []string{
+	"name",
+	"machine",
+	"servo_host",
+	"servo_port",
+	"servo_serial",
+	"rpm_host",
+	"rpm_outlet",
+	"pools",
 }
 
 func (c *addDUT) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -130,41 +143,49 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 	}
 	tc.LogdogService = e.LogdogService
 	tc.SwarmingServiceAccount = e.SwarmingServiceAccount
-
-	// Update the UFS database if enabled.
-	if c.ufs {
-		ic := ufsAPI.NewFleetPRPCClient(&prpc.Client{
-			C:       hc,
-			Host:    e.UnifiedFleetService,
-			Options: site.DefaultPRPCOptions,
-		})
-
-		machineLSE, err := c.parseArgs()
-		if err != nil {
-			return err
-		}
-
-		var machineLSERequest ufsAPI.CreateMachineLSERequest
-
-		machineLSERequest.MachineLSEId = c.hostname
-		machineLSERequest.MachineLSE = machineLSE
-
-		res, err := ic.CreateMachineLSE(ctx, &machineLSERequest)
-		if err != nil {
-			return err
-		}
-		res.Name = ufsUtil.RemovePrefix(res.Name)
-		utils.PrintProtoJSON(res, !utils.NoEmitMode(false))
-		fmt.Printf("Successfully added DUT to UFS: %s \n", res.GetName())
+	ic := ufsAPI.NewFleetPRPCClient(&prpc.Client{
+		C:       hc,
+		Host:    e.UnifiedFleetService,
+		Options: site.DefaultPRPCOptions,
+	})
+	machineLSEs, err := c.parseArgs()
+	if err != nil {
+		return err
 	}
-
-	// Start a swarming deploy task for the DUT.
-	if c.deploy {
-		task, err := tc.DeployDut(ctx, c.machine, c.pools[0], c.deployTaskTimeout, c.deployActions, c.deployTags, c.deployDimensions)
-		if err != nil {
-			return err
+	for _, lse := range machineLSEs {
+		if len(lse.GetMachines()) == 0 {
+			fmt.Printf("Failed to add DUT %s to UFS. Machine field cannot be empty for DUT.\n", lse.GetName())
+			continue
 		}
-		fmt.Printf("Triggered Deploy task for DUT %s. Follow the deploy job at %s\n", c.hostname, task.TaskURL)
+
+		// Update the UFS database if enabled.
+		if c.ufs {
+			res, err := ic.CreateMachineLSE(ctx, &ufsAPI.CreateMachineLSERequest{
+				MachineLSE:   lse,
+				MachineLSEId: lse.GetName(),
+			})
+			if err != nil {
+				fmt.Printf("Failed to add DUT %s to UFS. UFS add failed %s\n", lse.GetName(), err)
+				continue
+			}
+			res.Name = ufsUtil.RemovePrefix(res.Name)
+			utils.PrintProtoJSON(res, !utils.NoEmitMode(false))
+			fmt.Printf("Successfully added DUT to UFS: %s \n", res.GetName())
+		}
+
+		// Start a swarming deploy task for the DUT.
+		if c.deploy {
+			if len(lse.GetChromeosMachineLse().GetDeviceLse().GetDut().Pools) == 0 {
+				fmt.Printf("Failed to trigger Deploy task for DUT %s. Need at least one pool to deploy the DUT.\n", lse.GetName())
+				continue
+			}
+			task, err := tc.DeployDut(ctx, lse.GetMachines()[0], lse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPools()[0], c.deployTaskTimeout, c.deployActions, c.deployTags, c.deployDimensions)
+			if err != nil {
+				fmt.Printf("Failed to trigger Deploy task for DUT %s. Deploy failed %s\n", lse.GetName(), err)
+				continue
+			}
+			fmt.Printf("Triggered Deploy task for DUT %s. Follow the deploy job at %s\n", c.hostname, task.TaskURL)
+		}
 	}
 	return nil
 }
@@ -189,65 +210,149 @@ func (c addDUT) validateArgs() error {
 		if c.rpmOutlet == "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Need rpm outlet to create a DUT")
 		}
-	}
-	if c.deploy {
-		if len(c.pools) == 0 {
-			return cmdlib.NewQuietUsageError(c.Flags, "Need at least one pool to deploy the DUT.")
+		if c.deploy {
+			if len(c.pools) == 0 {
+				return cmdlib.NewQuietUsageError(c.Flags, "Need at least one pool to deploy the DUT.")
+			}
 		}
 	}
+
 	return nil
 }
 
-func (c *addDUT) parseArgs() (*ufspb.MachineLSE, error) {
-	machineLSE := &ufspb.MachineLSE{}
+func (c *addDUT) parseArgs() ([]*ufspb.MachineLSE, error) {
+	machinelse := &ufspb.MachineLSE{}
+	var machinelses []*ufspb.MachineLSE
+	var err error
 	if c.newSpecsFile != "" {
-		if err := utils.ParseJSONFile(c.newSpecsFile, machineLSE); err != nil {
-			return nil, err
+		if utils.IsCSVFile(c.newSpecsFile) {
+			machinelses, err = c.parseMCSV()
+			if err != nil {
+				return nil, err
+			}
+		} else {
+			if err := utils.ParseJSONFile(c.newSpecsFile, machinelse); err != nil {
+				return nil, err
+			}
 		}
-		return machineLSE, nil
-	}
-
-	machineLSE.Hostname = c.hostname
-	machineLSE.Machines = []string{c.machine}
-
-	var servoHostname string
-	var servoPort int32
-	servoHostnamePort := strings.Split(c.servo, ":")
-	if len(servoHostnamePort) == 2 {
-		servoHostname = servoHostnamePort[0]
-		port, err := strconv.ParseInt(servoHostnamePort[1], 10, 32)
-		if err != nil {
-			return nil, err
-		}
-		servoPort = int32(port)
 	} else {
-		servoHostname = servoHostnamePort[0]
-	}
+		machinelse.Hostname = c.hostname
+		machinelse.Machines = []string{c.machine}
 
-	machineLSE.Lse = &ufspb.MachineLSE_ChromeosMachineLse{
-		ChromeosMachineLse: &ufspb.ChromeOSMachineLSE{
-			ChromeosLse: &ufspb.ChromeOSMachineLSE_DeviceLse{
-				DeviceLse: &ufspb.ChromeOSDeviceLSE{
-					Device: &ufspb.ChromeOSDeviceLSE_Dut{
-						Dut: &lab.DeviceUnderTest{
-							Hostname: c.hostname,
-							Peripherals: &lab.Peripherals{
-								Servo: &lab.Servo{
-									ServoHostname: servoHostname,
-									ServoPort:     servoPort,
-									ServoSerial:   c.servoSerial,
+		var servoHostname string
+		var servoPort int32
+		servoHostnamePort := strings.Split(c.servo, ":")
+		if len(servoHostnamePort) == 2 {
+			servoHostname = servoHostnamePort[0]
+			port, err := strconv.ParseInt(servoHostnamePort[1], 10, 32)
+			if err != nil {
+				return nil, err
+			}
+			servoPort = int32(port)
+		} else {
+			servoHostname = servoHostnamePort[0]
+		}
+
+		machinelse.Lse = &ufspb.MachineLSE_ChromeosMachineLse{
+			ChromeosMachineLse: &ufspb.ChromeOSMachineLSE{
+				ChromeosLse: &ufspb.ChromeOSMachineLSE_DeviceLse{
+					DeviceLse: &ufspb.ChromeOSDeviceLSE{
+						Device: &ufspb.ChromeOSDeviceLSE_Dut{
+							Dut: &lab.DeviceUnderTest{
+								Hostname: c.hostname,
+								Peripherals: &lab.Peripherals{
+									Servo: &lab.Servo{
+										ServoHostname: servoHostname,
+										ServoPort:     servoPort,
+										ServoSerial:   c.servoSerial,
+									},
+									Rpm: &lab.RPM{
+										PowerunitName:   c.rpm,
+										PowerunitOutlet: c.rpmOutlet,
+									},
 								},
-								Rpm: &lab.RPM{
-									PowerunitName:   c.rpm,
-									PowerunitOutlet: c.rpmOutlet,
-								},
+								Pools: c.pools,
 							},
-							Pools: c.pools,
 						},
 					},
 				},
 			},
-		},
+		}
 	}
-	return machineLSE, nil
+	if len(machinelses) == 0 {
+		machinelses = append(machinelses, machinelse)
+	}
+	return machinelses, nil
+}
+
+// parseMCSV parses the MCSV file and returns rpms
+func (c *addDUT) parseMCSV() ([]*ufspb.MachineLSE, error) {
+	records, err := utils.ParseMCSVFile(c.newSpecsFile)
+	if err != nil {
+		return nil, err
+	}
+	var lses []*ufspb.MachineLSE
+	for i, rec := range records {
+		// if i is 1, determine whether this is a header
+		if i == 0 && utils.LooksLikeHeader(rec) {
+			if err := utils.ValidateSameStringArray(mcsvFields, rec); err != nil {
+				return nil, err
+			}
+			continue
+		}
+		lse := &ufspb.MachineLSE{
+			Lse: &ufspb.MachineLSE_ChromeosMachineLse{
+				ChromeosMachineLse: &ufspb.ChromeOSMachineLSE{
+					ChromeosLse: &ufspb.ChromeOSMachineLSE_DeviceLse{
+						DeviceLse: &ufspb.ChromeOSDeviceLSE{
+							Device: &ufspb.ChromeOSDeviceLSE_Dut{
+								Dut: &lab.DeviceUnderTest{
+									Hostname: c.hostname,
+									Peripherals: &lab.Peripherals{
+										Servo: &lab.Servo{},
+										Rpm:   &lab.RPM{},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		}
+		for i := range mcsvFields {
+			name := mcsvFields[i]
+			value := rec[i]
+			switch name {
+			case "name":
+				lse.Name = value
+				lse.Hostname = value
+				lse.GetChromeosMachineLse().GetDeviceLse().GetDut().Hostname = value
+			case "machine":
+				lse.Machines = []string{value}
+			case "servo_host":
+				lse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().ServoHostname = value
+			case "servo_port":
+				if value == "" {
+					break
+				}
+				servoPort, err := strconv.ParseInt(value, 10, 32)
+				if err != nil {
+					return nil, fmt.Errorf("failed to parse servo port %s", value)
+				}
+				lse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().ServoPort = int32(servoPort)
+			case "servo_serial":
+				lse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().ServoSerial = value
+			case "rpm_host":
+				lse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetRpm().PowerunitName = value
+			case "rpm_outlet":
+				lse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetRpm().PowerunitOutlet = value
+			case "pools":
+				lse.GetChromeosMachineLse().GetDeviceLse().GetDut().Pools = strings.Fields(value)
+			default:
+				return nil, fmt.Errorf("unknown field: %s", name)
+			}
+		}
+		lses = append(lses, lse)
+	}
+	return lses, nil
 }
