@@ -33,6 +33,24 @@
       "message": "wondering if this could pass unittest?\n\nIt seems that it misses initializing zero value of license type at least.\n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/libs/skylab/inventory/labels.go;l\u003d8\n\n",
       "revId": "7d743952a9d26d0e6c6053ff09ce754c422e0894",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "211a9a3a_550ac34b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-07T00:06:28Z",
+      "side": 1,
+      "message": "I\u0027m happy to provide an explicit initialization, but the type of the Licenses field is []LicenseType, whose default initialisation (nil) is already the correct initialization (empty slice).\n\nNone of the other protobuf fields which are slices (CriticalPools, CtsAbi, CtsCpu, HwidComponent, SelfServePools and Variant) have been explicitly initialized here either, presumably for the same reason.",
+      "parentUuid": "f3b9c001_b7cf1676",
+      "revId": "7d743952a9d26d0e6c6053ff09ce754c422e0894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
