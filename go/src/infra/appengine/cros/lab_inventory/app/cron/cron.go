@@ -80,6 +80,8 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 	r.GET("/internal/cron/backfill-asset-tags", mwCron, logAndSetHTTPErr(backfillAssetTagsToDevicesHandler))
 
 	r.GET("/internal/cron/sync-manual-repair-records-to-bq", mwCron, logAndSetHTTPErr(syncManualRepairRecordsToBQCronHandler))
+
+	r.GET("/internal/cron/backfill-mr-user-ldap", mwCron, logAndSetHTTPErr(backfillMRUserLdapCronHandler))
 }
 
 const pageSize = 500
@@ -559,4 +561,44 @@ func logAndSetHTTPErr(f func(c *router.Context) error) func(*router.Context) {
 			http.Error(c.Writer, "Internal server error", http.StatusInternalServerError)
 		}
 	}
+}
+
+func backfillMRUserLdapCronHandler(c *router.Context) error {
+	ctx := c.Context
+	logging.Infof(c.Context, "Start to backfill User LDAP to manual repair records")
+
+	var counter int32 = 0
+	var offset int32 = 0
+	q := ds.NewQuery(datastore.DeviceManualRepairRecordEntityKind).Limit(100)
+
+	var entities []*datastore.DeviceManualRepairRecordEntity
+	if err := ds.GetAll(ctx, q, &entities); err != nil {
+		return err
+	}
+
+	for len(entities) > 0 {
+		logging.Debugf(c.Context, "Processing manual repair entities %s to %s", counter*100, (counter+1)*100)
+		for _, e := range entities {
+			var content invprotos.DeviceManualRepairRecord
+			if err := proto.Unmarshal(e.Content, &content); err != nil {
+				return err
+			}
+			e.UserLdap = content.GetUserLdap()
+		}
+
+		if err := ds.Put(ctx, entities); err != nil {
+			return err
+		}
+
+		entities = nil
+
+		counter++
+		offset = 100 * counter
+		q = ds.NewQuery(datastore.DeviceManualRepairRecordEntityKind).Limit(100).Offset(offset)
+		if err := ds.GetAll(ctx, q, &entities); err != nil {
+			return err
+		}
+	}
+
+	return nil
 }
