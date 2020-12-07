@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0593599_fee7740c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-12-07T17:36:48Z",
+      "side": 1,
+      "message": "Hi Michael\n\nThis CL deprecates the create-weblayer-skew-tests builder.\n\nPTAL\nRegards\nRakib Hasan",
+      "revId": "ae8d9ec564c68d8b4365eade0399320445150965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
