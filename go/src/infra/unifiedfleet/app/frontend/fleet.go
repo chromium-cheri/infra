@@ -12,6 +12,7 @@ import (
 	"github.com/golang/protobuf/proto"
 	authclient "go.chromium.org/luci/auth"
 	gitilesapi "go.chromium.org/luci/common/api/gitiles"
+	"go.chromium.org/luci/common/errors"
 	"golang.org/x/net/context"
 	"google.golang.org/genproto/googleapis/rpc/errdetails"
 	"google.golang.org/grpc"
@@ -26,6 +27,7 @@ import (
 	"infra/libs/cros/sheet"
 	"infra/libs/git"
 	"infra/unifiedfleet/app/config"
+	"infra/unifiedfleet/app/util"
 )
 
 const (
@@ -40,6 +42,9 @@ const (
 )
 
 var spreadSheetScope = []string{authclient.OAuthScopeEmail, "https://www.googleapis.com/auth/spreadsheets", "https://www.googleapis.com/auth/drive.readonly"}
+
+// ExternalServerInterfaceFactoryKey is the key used to store instance of ExternalServerInterfaceFactory in context.
+var ExternalServerInterfaceFactoryKey = util.Key("ufs external-server-interface key")
 
 // CfgInterfaceFactory is a contsructor for a luciconfig.Interface
 // For potential unittest usage
@@ -56,27 +61,55 @@ type CrosInventoryInterfaceFactory func(ctx context.Context, host string) (CrosI
 type SheetInterfaceFactory func(ctx context.Context) (sheet.ClientInterface, error)
 
 // GitInterfaceFactory is a constructor for a git.ClientInterface
-type GitInterfaceFactory func(ctx context.Context) (git.ClientInterface, error)
+type GitInterfaceFactory func(ctx context.Context, gitilesHost, project, branch string) (git.ClientInterface, error)
 
 // FleetServerImpl implements the configuration server interfaces.
 type FleetServerImpl struct {
+	ExternalServerInterfaceFactory
+	importPageSize int
+}
+
+// ExternalServerInterfaceFactory provides a collection of interfaces to external clients.
+type ExternalServerInterfaceFactory struct {
 	cfgInterfaceFactory           CfgInterfaceFactory
 	machineDBInterfaceFactory     MachineDBInterfaceFactory
-	crosInventoryInterfaceFactory CrosInventoryInterfaceFactory
+	CrosInventoryInterfaceFactory CrosInventoryInterfaceFactory
 	sheetInterfaceFactory         SheetInterfaceFactory
 	gitInterfaceFactory           GitInterfaceFactory
-	importPageSize                int
+}
+
+// GetExternalServerInterface retrieves the ExternalServerInterface from context.
+func GetExternalServerInterface(ctx context.Context) (*ExternalServerInterfaceFactory, error) {
+	if esif := ctx.Value(ExternalServerInterfaceFactoryKey); esif != nil {
+		return esif.(*ExternalServerInterfaceFactory), nil
+	}
+	return nil, errors.Reason("ExternalServerInterfaceFactory not initialized in context").Err()
+}
+
+// WithExternalServerInterface adds the external server interface to context.
+func WithExternalServerInterface(ctx context.Context) context.Context {
+	return context.WithValue(ctx, ExternalServerInterfaceFactoryKey, &ExternalServerInterfaceFactory{
+		machineDBInterfaceFactory:     machineDBInterfaceFactoryImpl,
+		CrosInventoryInterfaceFactory: crosInventoryInterfaceFactoryImpl,
+		sheetInterfaceFactory:         sheetInterfaceFactoryImpl,
+		gitInterfaceFactory:           gitInterfaceFactoryImpl,
+	})
 }
 
 // CrosInventoryClient refers to the fake inventory v2 client
 type CrosInventoryClient interface {
 	ListCrosDevicesLabConfig(ctx context.Context, in *invV2Api.ListCrosDevicesLabConfigRequest, opts ...grpc.CallOption) (*invV2Api.ListCrosDevicesLabConfigResponse, error)
+	DeviceConfigsExists(ctx context.Context, in *invV2Api.DeviceConfigsExistsRequest, opts ...grpc.CallOption) (*invV2Api.DeviceConfigsExistsResponse, error)
 }
 
-func (cs *FleetServerImpl) newMachineDBInterfaceFactory(ctx context.Context, host string) (crimson.CrimsonClient, error) {
-	if cs.machineDBInterfaceFactory != nil {
-		return cs.machineDBInterfaceFactory(ctx, host)
+func (esif *ExternalServerInterfaceFactory) newMachineDBInterfaceFactory(ctx context.Context, host string) (crimson.CrimsonClient, error) {
+	if esif.machineDBInterfaceFactory == nil {
+		esif.machineDBInterfaceFactory = machineDBInterfaceFactoryImpl
 	}
+	return esif.machineDBInterfaceFactory(ctx, host)
+}
+
+func machineDBInterfaceFactoryImpl(ctx context.Context, host string) (crimson.CrimsonClient, error) {
 	t, err := auth.GetRPCTransport(ctx, auth.AsSelf)
 	if err != nil {
 		return nil, err
@@ -88,10 +121,14 @@ func (cs *FleetServerImpl) newMachineDBInterfaceFactory(ctx context.Context, hos
 	return crimson.NewCrimsonPRPCClient(pclient), nil
 }
 
-func (cs *FleetServerImpl) newCrosInventoryInterfaceFactory(ctx context.Context, host string) (CrosInventoryClient, error) {
-	if cs.crosInventoryInterfaceFactory != nil {
-		return cs.crosInventoryInterfaceFactory(ctx, host)
+func (esif *ExternalServerInterfaceFactory) newCrosInventoryInterfaceFactory(ctx context.Context, host string) (CrosInventoryClient, error) {
+	if esif.CrosInventoryInterfaceFactory == nil {
+		esif.CrosInventoryInterfaceFactory = crosInventoryInterfaceFactoryImpl
 	}
+	return esif.CrosInventoryInterfaceFactory(ctx, host)
+}
+
+func crosInventoryInterfaceFactoryImpl(ctx context.Context, host string) (CrosInventoryClient, error) {
 	t, err := auth.GetRPCTransport(ctx, auth.AsSelf)
 	if err != nil {
 		return nil, err
@@ -102,10 +139,14 @@ func (cs *FleetServerImpl) newCrosInventoryInterfaceFactory(ctx context.Context,
 	}), nil
 }
 
-func (cs *FleetServerImpl) newSheetInterface(ctx context.Context) (sheet.ClientInterface, error) {
-	if cs.sheetInterfaceFactory != nil {
-		return cs.sheetInterfaceFactory(ctx)
+func (esif *ExternalServerInterfaceFactory) newSheetInterface(ctx context.Context) (sheet.ClientInterface, error) {
+	if esif.sheetInterfaceFactory == nil {
+		esif.sheetInterfaceFactory = sheetInterfaceFactoryImpl
 	}
+	return esif.sheetInterfaceFactory(ctx)
+}
+
+func sheetInterfaceFactoryImpl(ctx context.Context) (sheet.ClientInterface, error) {
 	// Testing sheet-access@unified-fleet-system-dev.iam.gserviceaccount.com, if works, will move it to config file.
 	sheetSA := config.Get(ctx).GetSheetServiceAccount()
 	if sheetSA == "" {
@@ -118,15 +159,20 @@ func (cs *FleetServerImpl) newSheetInterface(ctx context.Context) (sheet.ClientI
 	return sheet.NewClient(ctx, &http.Client{Transport: t})
 }
 
-func (cs *FleetServerImpl) newGitInterface(ctx context.Context, gitilesHost, project, branch string) (git.ClientInterface, error) {
-	if cs.sheetInterfaceFactory != nil {
-		return cs.gitInterfaceFactory(ctx)
+func (esif *ExternalServerInterfaceFactory) newGitInterface(ctx context.Context, gitilesHost, project, branch string) (git.ClientInterface, error) {
+	if esif.gitInterfaceFactory == nil {
+		esif.gitInterfaceFactory = gitInterfaceFactoryImpl
 	}
+	return esif.gitInterfaceFactory(ctx, gitilesHost, project, branch)
+}
+
+func gitInterfaceFactoryImpl(ctx context.Context, gitilesHost, project, branch string) (git.ClientInterface, error) {
 	t, err := auth.GetRPCTransport(ctx, auth.AsSelf, auth.WithScopes(authclient.OAuthScopeEmail, gitilesapi.OAuthScope))
 	if err != nil {
 		return nil, err
 	}
 	return git.NewClient(ctx, &http.Client{Transport: t}, "", gitilesHost, project, branch)
+
 }
 
 func (cs *FleetServerImpl) getImportPageSize() int {

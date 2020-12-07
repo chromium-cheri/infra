@@ -38,14 +38,15 @@ func newTestFixtureWithContext(ctx context.Context, t *testing.T) (testFixture, 
 	mc := gomock.NewController(t)
 
 	tf.Fleet = &FleetServerImpl{
-		cfgInterfaceFactory:           fakeCfgInterfaceFactory,
-		machineDBInterfaceFactory:     fakeMachineDBInterface,
-		crosInventoryInterfaceFactory: fakeCrosInventoryInterface,
-		sheetInterfaceFactory:         fakeSheetInterfaceFactory,
-		gitInterfaceFactory:           fakeGitInterfaceFactory,
-		importPageSize:                testImportPageSize,
+		ExternalServerInterfaceFactory: ExternalServerInterfaceFactory{
+			cfgInterfaceFactory:           fakeCfgInterfaceFactory,
+			machineDBInterfaceFactory:     fakeMachineDBInterface,
+			CrosInventoryInterfaceFactory: fakeCrosInventoryInterface,
+			sheetInterfaceFactory:         fakeSheetInterfaceFactory,
+			gitInterfaceFactory:           fakeGitInterfaceFactory,
+		},
+		importPageSize: testImportPageSize,
 	}
-
 	validate := func() {
 		mc.Finish()
 	}
@@ -201,7 +202,7 @@ func fakeSheetInterfaceFactory(ctx context.Context) (sheet.ClientInterface, erro
 	return &fake.SheetClient{}, nil
 }
 
-func fakeGitInterfaceFactory(ctx context.Context) (git.ClientInterface, error) {
+func fakeGitInterfaceFactory(ctx context.Context, gitilesHost, project, branch string) (git.ClientInterface, error) {
 	return &fake.GitClient{}, nil
 }
 
