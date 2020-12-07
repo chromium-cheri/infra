@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e082987f_8a4157e0",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/docker/command.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-07T18:15:12Z",
+      "side": 1,
+      "message": "Please document what volumeHostDir is / how it\u0027s used in the docstring.",
+      "range": {
+        "startLine": 66,
+        "startChar": 61,
+        "endLine": 66,
+        "endChar": 74
+      },
+      "revId": "87d688d6eb8ed535df3a6a80b22d39e5466ca4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6627026_fa90f461",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/docker/command.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-07T18:15:12Z",
+      "side": 1,
+      "message": "This name is a bit confusing to me. It makes me think that it \"executes a container\".\n\nI\u0027d prefer ExecCommand(), since this really executes a command.\nThe docstring should document that container must be started first with StartContainer()",
+      "range": {
+        "startLine": 84,
+        "startChar": 17,
+        "endLine": 84,
+        "endChar": 30
+      },
+      "revId": "87d688d6eb8ed535df3a6a80b22d39e5466ca4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
