@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec6231b8_3d6815d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-12-07T04:17:43Z",
+      "side": 1,
+      "message": "Really close now, just a couple of questions.",
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5df32d89_6f0ffe45",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-12-07T04:17:43Z",
+      "side": 1,
+      "message": "Should we bounds-check this, in case spec_path.pieces is too short?",
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cdb3907_d29da72c",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-12-07T04:17:43Z",
+      "side": 1,
+      "message": "I\u0027d like Akash to comment on whether changing the source package specs makes sense. At minimum, it seems like if we change it, then we\u0027ll trigger one rebuild of everything, which might not be too bad.",
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
