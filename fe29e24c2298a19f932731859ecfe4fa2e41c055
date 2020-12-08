@@ -190,6 +190,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0742de6f_c1f3ab43",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-08T18:54:48Z",
+      "side": 1,
+      "message": "What about the case where user just wants to update UFS and not do any deploy?\n\nAdded to above case, think about partial update scenario as well.",
+      "parentUuid": "ae2a8883_1b9a1a6b",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7875ee32_862dbe86",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
         "patchSetId": 6
@@ -363,6 +381,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c024be_45888550",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-08T18:54:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "74132792_1836d602",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a2dd8f8_35e67bc7",
@@ -394,6 +430,24 @@
       "side": 1,
       "message": "If there is another servo on the labstation occupying the same port we return error",
       "parentUuid": "8a2dd8f8_35e67bc7",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01b2c165_99289366",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-08T18:54:48Z",
+      "side": 1,
+      "message": "Its updating the MachineLSE with same servo hostname and servoport. There should be no error here.",
+      "parentUuid": "417bfb6f_49a2d347",
       "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

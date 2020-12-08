@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9d9068d_1c4f1e7e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-08T18:54:48Z",
+      "side": 1,
+      "message": ":nit\n\nrename oldLabstationMachinelse to oldLabstationMachinelseCopy/Clone",
+      "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d241b631_918bdf0b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-08T18:54:48Z",
+      "side": 1,
+      "message": ":nit\n\nCan you name the variable (oldLabstationMachinelse) as newLabstationMachinelseCopy or newLabstationMachinelseClone as it is only used for logging.\n\nWe have one more oldLabstationMachinelse on line 207. It may confuse readers.",
+      "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7d0cac8_f19d43d4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-08T18:54:48Z",
+      "side": 1,
+      "message": ":nit\n\nsame here, copy or clone as it is only for logging.\nrename previousOldLabstation to oldLabstationMachinelseCopy/Clone",
+      "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a4a8c6e_84ffbf42",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-08T18:54:48Z",
+      "side": 1,
+      "message": ":nit \n\nsame here.\nrename newOldLabstation to newLabstationMachinelseCopy/Clone",
+      "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc98d42_1e738d9a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-08T18:54:48Z",
+      "side": 1,
+      "message": "You also need to Query MachineLSE table with servo+port index to check if its the same machinelse using the servo and port.\n\nQuery MachineLSE table also gives you any other MachineLSE using same servo+port and you can return err.",
+      "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d1ff81_ee1a05db",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-08T18:54:48Z",
+      "side": 1,
+      "message": "What is the err here?",
+      "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e04e6403_1b2341e4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-08T18:54:48Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
