@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cda1726_60a25eb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-12-08T01:56:05Z",
+      "side": 1,
+      "message": "Hi Michael\n\nThis CL changes the key searched for in input properties to \u0027chrome_version\u0027 since that is what is used by the chrome-release builder.\n\nPTAL\nRegards\nRakib Hasan",
+      "revId": "deb18a2550be6f633c5abdabfdbdacbda3e22035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
