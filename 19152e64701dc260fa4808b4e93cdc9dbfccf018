@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d81542_d1219f2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-08T06:38:58Z",
+      "side": 1,
+      "message": "LGTM % naming",
+      "revId": "19152e64701dc260fa4808b4e93cdc9dbfccf018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5719ce82_d5cca82c",
+        "filename": "go/src/infra/unifiedfleet/app/external/interface_factory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-08T06:38:58Z",
+      "side": 1,
+      "message": "GetServerInterface (it\u0027s already in external package, duplicated external is not needed)",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 31
+      },
+      "revId": "19152e64701dc260fa4808b4e93cdc9dbfccf018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef033e5_d4d19c48",
+        "filename": "go/src/infra/unifiedfleet/app/external/interface_factory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-08T06:38:58Z",
+      "side": 1,
+      "message": "WithServerInterface",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 32
+      },
+      "revId": "19152e64701dc260fa4808b4e93cdc9dbfccf018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
