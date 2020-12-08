@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34634de0_44a2ea41",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-08T03:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9ed7bf1_a3e7ab0e",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25312467_e3883fd2",
@@ -88,6 +112,30 @@
       "writtenOn": "2020-12-08T03:21:59Z",
       "side": 1,
       "message": "This doesn\u0027t do anything different than just directly returning cloudkms.NKMC(). Do you want to handle the error somehow here? If not, just return the outcome?",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 19
+      },
+      "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2fdb73a_24ad599b",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-08T03:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25312467_e3883fd2",
       "range": {
         "startLine": 80,
         "startChar": 1,
@@ -115,6 +163,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24999311_d1dcdfc5",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-08T03:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7c53724_bd12eb8e",
+      "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "822a1c2c_3dab0896",
@@ -128,6 +194,30 @@
       "writtenOn": "2020-12-08T03:21:59Z",
       "side": 1,
       "message": "IIRC, idiomatic Go uses https://golang.org/pkg/path/filepath/#Split",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 39
+      },
+      "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5325c308_43fe0411",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-08T03:57:28Z",
+      "side": 1,
+      "message": "I see, good to know.\n\nBut here we are getting all components and filepath.Split gives us the dir and filename.",
+      "parentUuid": "822a1c2c_3dab0896",
       "range": {
         "startLine": 128,
         "startChar": 0,
@@ -161,6 +251,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1544a41a_b7b3d1c2",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-08T03:57:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "40cfd492_a802cea2",
+      "range": {
+        "startLine": 130,
+        "startChar": 55,
+        "endLine": 130,
+        "endChar": 67
+      },
+      "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b2457f0_11a2ba54",
@@ -174,6 +288,30 @@
       "writtenOn": "2020-12-08T02:07:52Z",
       "side": 1,
       "message": "nit: I would name it `execute`. main sounds too general",
+      "range": {
+        "startLine": 169,
+        "startChar": 22,
+        "endLine": 169,
+        "endChar": 26
+      },
+      "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df4c82a7_5b8aa458",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-08T03:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b2457f0_11a2ba54",
       "range": {
         "startLine": 169,
         "startChar": 22,
@@ -207,6 +345,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a663e3_0698b3f0",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-08T03:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "901068b6_75133ab6",
+      "range": {
+        "startLine": 191,
+        "startChar": 50,
+        "endLine": 191,
+        "endChar": 57
+      },
+      "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "065e4037_839c38f7",
@@ -220,6 +382,30 @@
       "writtenOn": "2020-12-08T02:07:52Z",
       "side": 1,
       "message": "```\nimport (\n\t\"testing\"\n\n\t. \"github.com/smartystreets/goconvey/convey\"\n\t. \"go.chromium.org/luci/common/testing/assertions\"\n)\n```",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 1
+      },
+      "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff90a836_eec1ed12",
+        "filename": "go/src/infra/tools/provenance/common_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-08T03:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "065e4037_839c38f7",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -253,6 +439,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c72a60_b35e514e",
+        "filename": "go/src/infra/tools/provenance/generator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-08T03:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7b998a0_4f5dabcd",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 48
+      },
+      "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69ed10c2_3503d413",
@@ -266,6 +476,30 @@
       "writtenOn": "2020-12-08T02:07:52Z",
       "side": 1,
       "message": "nit: Use `errors.Annotate(err, \"failed to unmarshal ProvenanceData\").Err()` instead. Very handy when it comes to annotate error instead of manually constructing it. Same for L181 \u0026 L189",
+      "range": {
+        "startLine": 175,
+        "startChar": 14,
+        "endLine": 175,
+        "endChar": 75
+      },
+      "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30d340f9_25862478",
+        "filename": "go/src/infra/tools/provenance/generator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-08T03:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69ed10c2_3503d413",
       "range": {
         "startLine": 175,
         "startChar": 14,
@@ -299,6 +533,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd87ed4a_9653e7d5",
+        "filename": "go/src/infra/tools/provenance/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-08T03:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5eef83d_ff1949a4",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 5
+      },
+      "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cef80165_87dee605",
@@ -312,6 +570,30 @@
       "writtenOn": "2020-12-08T02:10:54Z",
       "side": 1,
       "message": "nit: I wouldn\u0027t cover that much details in the proto message doc. I think you can just mention it is the input for generate command because you may likely have user other than recipe in the future.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 64
+      },
+      "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "342acb39_e7f2f5af",
+        "filename": "go/src/infra/tools/provenance/proto/provenance.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-08T03:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cef80165_87dee605",
       "range": {
         "startLine": 132,
         "startChar": 0,
