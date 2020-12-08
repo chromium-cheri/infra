@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "206e7ff5_5df7b71f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-08T21:09:55Z",
+      "side": 1,
+      "message": "The cipd package path is formed by \"\u003cpkg_prefix in the 3pp.pb\u003e/\u003cthe package name\u003e\".\nThe code used to use the package name to check the duplication, find the dep/tool, etc.\nThis CL replaces it with the cipd package path, which is more scalable and works better with tree structure.",
+      "parentUuid": "8a0cfa5e_36805418",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 25
+      },
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f90b4491_69fc2fc0",
         "filename": "/COMMIT_MSG",
         "patchSetId": 19
@@ -96,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acf65d1d_5527a0b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-08T21:09:55Z",
+      "side": 1,
+      "message": "This code (https://source.chromium.org/chromium/infra/infra/+/master:recipes/recipe_modules/support_3pp/api.py;drc\u003d8695c6922ddbd88b644810c44ea194ee115263e8;l\u003d567) tries to generate a hash for the given path.\nWhen the repo root of \"chromium/src\" is passed to it, that would make it generating a hash for the entire repo, which as Brian mentioned brings more file that intended.\n\nBased on my understanding, what the code really tried to do is to generate a hash for all the 3pp package definitions. The new proposed code would work better with tree structure.",
+      "parentUuid": "79aa2e14_175457a0",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 52
+      },
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5b36182_e42d5625",
         "filename": "/COMMIT_MSG",
         "patchSetId": 19
@@ -107,6 +155,30 @@
       "writtenOn": "2020-12-07T23:25:24Z",
       "side": 1,
       "message": "I can\u0027t parse this :D",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 58
+      },
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e709d7b_ee237641",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-08T21:09:55Z",
+      "side": 1,
+      "message": "Sorry that I did not make it clear.\nThis is to describe the code change in https://chromium-review.googlesource.com/c/infra/infra/+/2528117/19/recipes/recipe_modules/support_3pp/api.py#568.",
+      "parentUuid": "e5b36182_e42d5625",
       "range": {
         "startLine": 19,
         "startChar": 5,
@@ -168,6 +240,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d68853c5_9a74b1e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-08T21:09:55Z",
+      "side": 1,
+      "message": "Sorry for the late reply. Please check my replies below and LMK your thoughts.",
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eab1a4a3_9c5c73fd",
@@ -181,6 +270,30 @@
       "writtenOn": "2020-12-07T23:25:24Z",
       "side": 1,
       "message": "doc re: tags",
+      "range": {
+        "startLine": 279,
+        "startChar": 67,
+        "endLine": 279,
+        "endChar": 72
+      },
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de86fa43_53e19ea2",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-08T21:09:55Z",
+      "side": 1,
+      "message": "Thanks for the clarification.\nThe `force_upload` feature will be removed in a later patchset. So I will leave it for now.",
+      "parentUuid": "eab1a4a3_9c5c73fd",
       "range": {
         "startLine": 279,
         "startChar": 67,
@@ -299,6 +412,30 @@
       "side": 1,
       "message": "If we check for duplicates at the file level (i.e. pkg \u0027a/b/c\u0027 is provided by Path(\u0027a/b/c/3pp.pb\u0027)) then we should be able to safely ignore these?",
       "parentUuid": "29d22e23_20b93fc7",
+      "range": {
+        "startLine": 568,
+        "startChar": 8,
+        "endLine": 568,
+        "endChar": 24
+      },
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "009cd37d_9101aa64",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-08T21:09:55Z",
+      "side": 1,
+      "message": "Not really. It is not checked at the file level, but at the CIPD package path level.\nTechnically there could be packages that incorrectly have same CIPD package path so it should be good to double check this",
+      "parentUuid": "6b06c95c_852a7034",
       "range": {
         "startLine": 568,
         "startChar": 8,
@@ -469,6 +606,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "902da377_ba66e387",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-08T21:09:55Z",
+      "side": 1,
+      "message": "Oh, I see. I will update this",
+      "parentUuid": "0eef05bf_0e34a874",
+      "range": {
+        "startLine": 22,
+        "startChar": 30,
+        "endLine": 22,
+        "endChar": 51
+      },
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1c3c944_bc669f48",
         "filename": "recipes/recipes/3pp.py",
         "patchSetId": 19
@@ -527,6 +688,30 @@
       "writtenOn": "2020-12-07T23:25:24Z",
       "side": 1,
       "message": "can you document what happens with tags? Is this going to generate duplicate version tags?",
+      "range": {
+        "startLine": 61,
+        "startChar": 29,
+        "endLine": 61,
+        "endChar": 38
+      },
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b3ef7e_57fd64ca",
+        "filename": "recipes/recipes/3pp.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-08T21:09:55Z",
+      "side": 1,
+      "message": "It should not be a concern since `force_upload` will be removed in a later patchset :)",
+      "parentUuid": "9c6a6953_dce78fde",
       "range": {
         "startLine": 61,
         "startChar": 29,
