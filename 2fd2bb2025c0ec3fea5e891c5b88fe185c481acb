@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d133ec7_99602226",
+        "filename": "chromeperf/src/chromeperf_pipelines/delete_upload_tokens.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2020-12-08T05:07:59Z",
+      "side": 1,
+      "message": "Note that with the default reference_time (i.e. “now”), I believe different workers will end up with slightly different values for reference_time based on when they first evaluate this expression.\n\nFor this pipeline the inconsistency seems harmless, but worth being aware of.",
+      "range": {
+        "startLine": 130,
+        "startChar": 20,
+        "endLine": 130,
+        "endChar": 53
+      },
+      "revId": "2fd2bb2025c0ec3fea5e891c5b88fe185c481acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
