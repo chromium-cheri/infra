@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d00dcf4e_b02b1e26",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-08T23:21:25Z",
+      "side": 1,
+      "message": "I think we should not give an option to skip any step which is failing? we have special option to skip steps which can be done manual.",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 229
+      },
+      "revId": "45f9b6850a8fb711cd9dd0747d6125c735bb72dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3b39de5_2e036a8d",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-08T23:21:25Z",
+      "side": 1,
+      "message": "What else we can specify for deployment?",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 234
+      },
+      "revId": "45f9b6850a8fb711cd9dd0747d6125c735bb72dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "239878c2_ea7acd92",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-08T23:21:25Z",
+      "side": 1,
+      "message": "i think this part belong to the next loop (line 214). and i think it should not be option to skip it?",
+      "range": {
+        "startLine": 211,
+        "startChar": 3,
+        "endLine": 213,
+        "endChar": 4
+      },
+      "revId": "45f9b6850a8fb711cd9dd0747d6125c735bb72dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69ef22bd_0f069883",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-08T23:21:25Z",
+      "side": 1,
+      "message": "update-labels has to stay.\nif lab-tech manual re-imaged and flashed firmware we still want collect labels for inventory?",
+      "range": {
+        "startLine": 302,
+        "startChar": 74,
+        "endLine": 302,
+        "endChar": 88
+      },
+      "revId": "45f9b6850a8fb711cd9dd0747d6125c735bb72dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
