@@ -33,6 +33,40 @@
       "message": "(given that we don\u0027t have go modules set up)",
       "revId": "f1f7bf89ea56fca5e28d281a3c2cbcc9cc7d6b45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f93a683_7d4a35ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-12-08T20:35:48Z",
+      "side": 1,
+      "message": "lgtm % I\u0027d store everything in 1 folder.",
+      "revId": "f1f7bf89ea56fca5e28d281a3c2cbcc9cc7d6b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "450089e9_271347b9",
+        "filename": "go/src/infra/config/fleet/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-12-08T20:35:48Z",
+      "side": 1,
+      "message": "what do you need this folder for? Why can\u0027t it be stored in infra/fleet/config?",
+      "revId": "f1f7bf89ea56fca5e28d281a3c2cbcc9cc7d6b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
