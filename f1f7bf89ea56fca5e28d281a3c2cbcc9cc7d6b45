@@ -85,6 +85,24 @@
       "parentUuid": "450089e9_271347b9",
       "revId": "f1f7bf89ea56fca5e28d281a3c2cbcc9cc7d6b45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "830d80ce_d72b9ad4",
+        "filename": "go/src/infra/config/fleet/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-12-08T21:18:35Z",
+      "side": 1,
+      "message": "I don\u0027t have a strong opinion here, I just noticed for LUCI services we just stick .proto of configs/apis alongside the service. It works fine for us, since it doesn\u0027t matter which path in the same repo you import protos from.",
+      "parentUuid": "cb4dbe0f_b329976a",
+      "revId": "f1f7bf89ea56fca5e28d281a3c2cbcc9cc7d6b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
