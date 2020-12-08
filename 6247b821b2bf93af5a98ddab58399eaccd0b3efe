@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ee9c76_74c1f285",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-12-08T22:16:45Z",
+      "side": 1,
+      "message": "Done. Backed up under gs://staging.cros-lab-inventory.appspot.com/datastore-backup/DeviceManualRepairRecord/default_namespace/kind_DeviceManualRepairRecord/",
+      "parentUuid": "adb144ca_b883881f",
+      "range": {
+        "startLine": 566,
+        "startChar": 5,
+        "endLine": 566,
+        "endChar": 33
+      },
+      "revId": "6247b821b2bf93af5a98ddab58399eaccd0b3efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c005ba62_f94ad47a",
@@ -204,6 +228,30 @@
       "side": 1,
       "message": "I think so but didn\u0027t really test it.",
       "parentUuid": "59ef4168_45333d60",
+      "range": {
+        "startLine": 600,
+        "startChar": 2,
+        "endLine": 600,
+        "endChar": 16
+      },
+      "revId": "6247b821b2bf93af5a98ddab58399eaccd0b3efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "064b9538_930ee8eb",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-12-08T22:16:45Z",
+      "side": 1,
+      "message": "Turns out this is needed or else entities will always have length\u003e0.",
+      "parentUuid": "c8e16958_3bd9f8d4",
       "range": {
         "startLine": 600,
         "startChar": 2,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f79d689_6253c75b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-12-08T22:16:45Z",
+      "side": 1,
+      "message": "Tested in stage. Prod datastore backed up under gs://staging.cros-lab-inventory.appspot.com/datastore-backup/DeviceManualRepairRecord/default_namespace/kind_DeviceManualRepairRecord/",
+      "revId": "acaf439034e5e3f2623a28fcb62fe04050daf9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
