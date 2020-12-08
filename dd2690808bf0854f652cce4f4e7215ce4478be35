@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79aa2e14_175457a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-12-08T01:31:13Z",
+      "side": 1,
+      "message": "I\u0027ll let Haiyang reply, but I don\u0027t think it is for the whole repo -- this is just referring to self._infra_3pp_hash in https://source.chromium.org/chromium/infra/infra/+/master:recipes/recipe_modules/support_3pp/api.py , right?\n\nIs that unworkably slow for the chromium/src repo for some reason? Could it be inadvertently bringing in more files that intended?",
+      "parentUuid": "f90b4491_69fc2fc0",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 52
+      },
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5b36182_e42d5625",
         "filename": "/COMMIT_MSG",
         "patchSetId": 19
