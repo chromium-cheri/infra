@@ -70,6 +70,24 @@
       "parentUuid": "6a445cdd_7c396717",
       "revId": "1daf174e53974d264996d039586db593ac65adf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd260de0_b810ceda",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-08T22:10:39Z",
+      "side": 1,
+      "message": "Added both the options to the tool. User can decide how to use them.\n\nAdded a warning on skipping run-pre-deploy-verification",
+      "parentUuid": "e1938110_295a0d7c",
+      "revId": "1daf174e53974d264996d039586db593ac65adf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
