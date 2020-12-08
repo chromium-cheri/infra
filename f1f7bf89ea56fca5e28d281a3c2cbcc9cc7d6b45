@@ -67,6 +67,24 @@
       "message": "what do you need this folder for? Why can\u0027t it be stored in infra/fleet/config?",
       "revId": "f1f7bf89ea56fca5e28d281a3c2cbcc9cc7d6b45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb4dbe0f_b329976a",
+        "filename": "go/src/infra/config/fleet/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1408727
+      },
+      "writtenOn": "2020-12-08T21:11:28Z",
+      "side": 1,
+      "message": "There isn\u0027t any reason we can\u0027t keep out config in the other folder. This was just an initial thought.",
+      "parentUuid": "450089e9_271347b9",
+      "revId": "f1f7bf89ea56fca5e28d281a3c2cbcc9cc7d6b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
