@@ -129,3 +129,13 @@ message CIPD {
   // Instance id that identifies a cipd package uniquely.
   string instance_id = 2;
 }
+
+// Used to serialize/deserialize data between Recipe and CLI.
+// Recipe will use proto recipe_module `JSONPB` to write input into a json file,
+// that is read by the CLI to produce provenance of an artifact.
+message ProvenanceData {
+  string subjectHash = 1;
+  string recipe = 2;
+  int32 exp = 3;
+  TopLevelSource topLevelSource = 4;
+}
