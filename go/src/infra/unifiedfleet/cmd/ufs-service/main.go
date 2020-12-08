@@ -56,6 +56,7 @@ func main() {
 		srv.RunInBackground("ufs.config", cfgLoader.ReloadLoop)
 
 		srv.Context = config.Use(srv.Context, cfgLoader.Config())
+		srv.Context = frontend.WithExternalServerInterface(srv.Context)
 		srv.RegisterUnaryServerInterceptor(versionInterceptor)
 		srv.RegisterUnaryServerInterceptor(namespaceInterceptor)
 		frontend.InstallServices(srv.PRPC)
