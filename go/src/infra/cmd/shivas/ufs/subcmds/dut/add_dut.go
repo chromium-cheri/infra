@@ -31,6 +31,7 @@ const (
 // Regexp to enforce the input format
 var servoHostPortRegexp = regexp.MustCompile(`^[a-zA-Z0-9\-\.]+:[0-9]+$`)
 var defaultDeployTaskActions = []string{"stage-usb", "install-test-image", "update-label", "install-firmware", "verify-recovery-mode", "run-pre-deploy-verification"}
+var defaultDeployTaskActionsString = fmt.Sprintf("[%s]", strings.Join(defaultDeployTaskActions, ", "))
 
 // TODO(anushruth): Find a better place to put these tags.
 var shivasTags = []string{"shivas:" + site.VersionNumber, "triggered_using:shivas"}
@@ -42,9 +43,10 @@ var AddDUTCmd = &subcommands.Command{
 	LongDesc:  cmdhelp.AddDUTLongDesc,
 	CommandRun: func() subcommands.CommandRun {
 		c := &addDUT{
-			pools:            []string{},
-			deployTags:       shivasTags,
-			deployDimensions: make(map[string]string),
+			pools:             []string{},
+			deployTags:        shivasTags,
+			deployDimensions:  make(map[string]string),
+			deploySkipActions: []string{},
 		}
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
@@ -53,17 +55,19 @@ var AddDUTCmd = &subcommands.Command{
 		c.Flags.StringVar(&c.machine, "machine", "", "asset tag of the machine.")
 		c.Flags.StringVar(&c.servo, "servo", "", "servo hostname and port as hostname:port. (port is assigned by UFS if missing)")
 		c.Flags.StringVar(&c.servoSerial, "servo-serial", "", "serial number for the servo")
-		c.Flags.Var(flag.StringSlice(&c.pools), "pools", "comma seperated pools assigned to the DUT.")
+		c.Flags.Var(flag.StringSlice(&c.pools), "pools", "comma seperated pools assigned to the DUT. Enclose in double quotes (\") for list of pools.")
 		c.Flags.StringVar(&c.rpm, "rpm", "", "rpm assigned to the DUT.")
 		c.Flags.StringVar(&c.rpmOutlet, "rpm-outlet", "", "rpm outlet used for the DUT.")
 		c.Flags.StringVar(&c.newSpecsFile, "f", "", cmdhelp.DUTRegistrationFileText)
 		c.Flags.BoolVar(&c.deploy, "deploy", true, "run the deploy task.")
 		c.Flags.Int64Var(&c.deployTaskTimeout, "deploy-timeout", swarming.DeployTaskExecutionTimeout, "execution timeout for deploy task in seconds.")
 		c.Flags.BoolVar(&c.ufs, "ufs", true, "update UFS with the DUT info.")
-		c.deployActions = defaultDeployTaskActions
-		c.Flags.Var(flag.StringSlice(&c.deployActions), "deploy-actions", "comma seperated actions for deployment task.")
-		c.Flags.Var(flag.StringSlice(&c.deployTags), "deploy-tags", "comma seperated tags for deployment task.")
-		c.Flags.Var(flag.StringMap(c.deployDimensions), "deploy-dim", "dimension for deployment (Ex: id:crossk-chromeos1-row4-rack8-host2). 'dut_id:<machine>' and 'pool:<pool>'  dimsensions included by default.")
+		c.Flags.Var(flag.StringSlice(&c.deploySkipActions), "deploy-skip-actions", "comma seperated actions for deployment task to skip. Enclose in double quotes (\") for list of actions. Valid values: "+defaultDeployTaskActionsString)
+		c.Flags.Var(flag.StringSlice(&c.deployTags), "deploy-tags", "comma seperated tags for deployment task. Enclose in double quotes (\") for list of tags")
+		c.Flags.Var(flag.StringMap(c.deployDimensions), "deploy-dim", "dimension for deployment (Ex: id:crossk-chromeos1-row4-rack8-host2). Can specify multiple times. 'dut_id:<machine>' and 'pool:<pool>'  dimsensions included by default.")
+		c.Flags.BoolVar(&c.deploySkipDownloadImage, "deploy-skip-download-image", false, "removes 'stage-usb' action from deployment. Same as '-deploy-skip-actions stage-usb'")
+		c.Flags.BoolVar(&c.deploySkipInstallFirmware, "deploy-skip-install-fw", false, "removes 'install-firmware' and 'verify-recovery-mode' action from deployment. Same as '-deploy-skip-actions \"install-firmware, verify-recovery-mode\"'")
+		c.Flags.BoolVar(&c.deploySkipInstallOS, "deploy-skip-install-os", false, "removes 'install-test-image' and 'update-label' action from deployment. Same as '-deploy-skip-actions \"install-test-image, update-label\"'")
 		return c
 	},
 }
@@ -83,12 +87,15 @@ type addDUT struct {
 	rpm          string
 	rpmOutlet    string
 
-	deploy            bool
-	ufs               bool
-	deployTaskTimeout int64
-	deployActions     []string
-	deployDimensions  map[string]string
-	deployTags        []string
+	deploy                    bool
+	ufs                       bool
+	deployTaskTimeout         int64
+	deploySkipActions         []string
+	deployDimensions          map[string]string
+	deployTags                []string
+	deploySkipDownloadImage   bool
+	deploySkipInstallOS       bool
+	deploySkipInstallFirmware bool
 }
 
 func (c *addDUT) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -160,7 +167,8 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 
 	// Start a swarming deploy task for the DUT.
 	if c.deploy {
-		task, err := tc.DeployDut(ctx, c.machine, c.pools[0], c.deployTaskTimeout, c.deployActions, c.deployTags, c.deployDimensions)
+		c.updateDeploySkipActions()
+		task, err := tc.DeployDut(ctx, c.machine, c.pools[0], c.deployTaskTimeout, getDeployActions(defaultDeployTaskActions, c.deploySkipActions), c.deployTags, c.deployDimensions)
 		if err != nil {
 			return err
 		}
@@ -193,6 +201,21 @@ func (c addDUT) validateArgs() error {
 	if c.deploy {
 		if len(c.pools) == 0 {
 			return cmdlib.NewQuietUsageError(c.Flags, "Need at least one pool to deploy the DUT.")
+		}
+		// Check if the action is allowed. Default actions are all the allowed actions.
+		// Copy of action list in https://chromium.googlesource.com/infra/infra/+/8408301748c22e660a123e851f8134f7c40b9cef/go/src/infra/cros/cmd/lucifer/internal/autotest/dutprep/action.go#86
+		allowedActions := make(map[string]struct{}) // Set of allowed actions
+		for _, action := range defaultDeployTaskActions {
+			allowedActions[action] = struct{}{}
+			// Provide a warning if pre deploy verification is skipped. This is run by default on all jobs.
+			if action == "run-pre-deploy-verification" {
+				fmt.Println("Warning: skipping pre deploy verification.")
+			}
+		}
+		for _, action := range c.deploySkipActions {
+			if _, ok := allowedActions[action]; !ok {
+				return cmdlib.NewQuietUsageError(c.Flags, "Invalid action %s. Not supported in add dut", action)
+			}
 		}
 	}
 	return nil
@@ -250,4 +273,35 @@ func (c *addDUT) parseArgs() (*ufspb.MachineLSE, error) {
 		},
 	}
 	return machineLSE, nil
+}
+
+// getDeployActions removes skipActions from defaultActions akin to a set difference operation.
+func getDeployActions(defaultActions, skipActions []string) []string {
+	if len(skipActions) == 0 {
+		return defaultActions
+	}
+	deployActions := []string{}
+	skipppedActions := make(map[string]struct{})
+	for _, skip := range skipActions {
+		skipppedActions[skip] = struct{}{}
+	}
+	for _, action := range defaultActions {
+		if _, ok := skipppedActions[action]; !ok {
+			deployActions = append(deployActions, action)
+		}
+	}
+	return deployActions
+}
+
+// updateDeploySkipActions updates the deploySkipActions based on boolean skip options
+func (c addDUT) updateDeploySkipActions() {
+	if c.deploySkipDownloadImage {
+		c.deploySkipActions = append(c.deploySkipActions, "stage-usb")
+	}
+	if c.deploySkipInstallOS {
+		c.deploySkipActions = append(c.deploySkipActions, "install-test-image", "update-label")
+	}
+	if c.deploySkipInstallFirmware {
+		c.deploySkipActions = append(c.deploySkipActions, "install-firmware", "verify-recovery-mode")
+	}
 }
