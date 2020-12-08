@@ -22,6 +22,30 @@
       },
       "revId": "ed01a346842bbdb1370a4b3d8160a1e020fe072c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42deac87_155aa692",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fleet.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-08T02:37:08Z",
+      "side": 0,
+      "message": "It works because FleetServerImpl embeds ExternalServerInterfaceFactory. However the new changes do not include that.",
+      "parentUuid": "89845d88_87bf486f",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 55
+      },
+      "revId": "ed01a346842bbdb1370a4b3d8160a1e020fe072c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

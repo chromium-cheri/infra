@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfddf427_0846292b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-08T02:37:08Z",
+      "side": 1,
+      "message": "Some major redesign was carried out. The issue with cyclic dependencies if we want to use FleetServerImpl to embed the external server interface cannot be overcome without some ugly hacks. It\u0027s best if we have an uniform interface for access wherever possible. \n\nThis new change creates such an interface and replaces old FleetServerImpl code to use the new interface. Tests were modified to include the context and therefore work as expected.\n\nRenamed ExternalServerInterfaceFactory to InterfaceFactory as go lint complained of the long name and the package also being named \u0027external\u0027.",
+      "revId": "1828495713cfbb88d37d901cd380fce9e30f6e5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
