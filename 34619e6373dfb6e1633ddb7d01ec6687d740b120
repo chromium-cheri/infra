@@ -16,6 +16,178 @@
       "message": "As discussed on GVC, moved the deserialization logic to protojson from native go structs.",
       "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7aa14dd_758fa5b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-08T02:07:52Z",
+      "side": 1,
+      "message": "lgtm % a few nits",
+      "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9ed7bf1_a3e7ab0e",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-08T02:07:52Z",
+      "side": 1,
+      "message": "nit: Move this before all go.chromium.org imports.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c53724_bd12eb8e",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-08T02:07:52Z",
+      "side": 1,
+      "message": "nit: move this line to the bottom of the func comments. Otherwise, I think the package doc won\u0027t be correctly generated if it doesn\u0027t start with validateCryptoKeysKMSPath.",
+      "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b2457f0_11a2ba54",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-08T02:07:52Z",
+      "side": 1,
+      "message": "nit: I would name it `execute`. main sounds too general",
+      "range": {
+        "startLine": 169,
+        "startChar": 22,
+        "endLine": 169,
+        "endChar": 26
+      },
+      "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "901068b6_75133ab6",
+        "filename": "go/src/infra/tools/provenance/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-08T02:07:52Z",
+      "side": 1,
+      "message": "validating",
+      "range": {
+        "startLine": 191,
+        "startChar": 50,
+        "endLine": 191,
+        "endChar": 57
+      },
+      "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "065e4037_839c38f7",
+        "filename": "go/src/infra/tools/provenance/common_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-08T02:07:52Z",
+      "side": 1,
+      "message": "```\nimport (\n\t\"testing\"\n\n\t. \"github.com/smartystreets/goconvey/convey\"\n\t. \"go.chromium.org/luci/common/testing/assertions\"\n)\n```",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 1
+      },
+      "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7b998a0_4f5dabcd",
+        "filename": "go/src/infra/tools/provenance/generator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-08T02:07:52Z",
+      "side": 1,
+      "message": "nit: Move it closer to what it is used (i.e. ~L178) because this variable is useless if proto unmarshal fails.",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 48
+      },
+      "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69ed10c2_3503d413",
+        "filename": "go/src/infra/tools/provenance/generator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-12-08T02:07:52Z",
+      "side": 1,
+      "message": "nit: Use `errors.Annotate(err, \"failed to unmarshal ProvenanceData\").Err()` instead. Very handy when it comes to annotate error instead of manually constructing it. Same for L181 \u0026 L189",
+      "range": {
+        "startLine": 175,
+        "startChar": 14,
+        "endLine": 175,
+        "endChar": 75
+      },
+      "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
