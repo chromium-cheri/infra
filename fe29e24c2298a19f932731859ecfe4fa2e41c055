@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dd62b48_7136684f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-08T10:19:49Z",
+      "side": 1,
+      "message": "Made changes in crrev.com/c/2577944",
+      "parentUuid": "507948a9_24673c4f",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 50
+      },
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49aa5a55_303cb541",
@@ -37,6 +61,24 @@
       "writtenOn": "2020-12-04T20:03:00Z",
       "side": 1,
       "message": "separate CL for inv2 changes.",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fded1b8_893c5b62",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-08T10:19:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "49aa5a55_303cb541",
       "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d42aaed0_5901cf42",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-08T10:19:49Z",
+      "side": 1,
+      "message": "Ack. My bad. Good catch",
+      "parentUuid": "a111c50f_943bff06",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4926287b_67ea2472",
@@ -71,6 +131,24 @@
       "writtenOn": "2020-12-04T20:03:00Z",
       "side": 1,
       "message": "This is for logging only, then hc should be initialized with their own machinelse.",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfdcdd82_0bfeeaac",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-08T10:19:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4926287b_67ea2472",
       "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae2a8883_1b9a1a6b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-08T10:19:49Z",
+      "side": 1,
+      "message": "Yes. That is because deploy task is run on update (Which is an issue for SSW if these fields aren\u0027t cleared, I\u0027m not entirely sure why). deploy task updates these fields.",
+      "parentUuid": "f0c6c8c1_22f71a1a",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7875ee32_862dbe86",
@@ -109,6 +205,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fb70d54_234f9f6a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-08T10:19:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7875ee32_862dbe86",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2173c2e_c84907de",
@@ -122,6 +236,24 @@
       "writtenOn": "2020-12-04T20:03:00Z",
       "side": 1,
       "message": "case where dut is reusing the same servo, this will return error.",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b87fbc79_7b870001",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-08T10:19:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c2173c2e_c84907de",
       "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -145,6 +277,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e15eb33_d0631a17",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-08T10:19:49Z",
+      "side": 1,
+      "message": "This mock is not for inventoryV2. It\u0027s for UFS, They are similar to some degree. But, I don\u0027t agree that we should merge them both. The protos are also not from the same location.",
+      "parentUuid": "ca9656b5_2f7101c5",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8871aebe_3e7ff9a3",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
         "patchSetId": 6
@@ -156,6 +306,24 @@
       "writtenOn": "2020-12-04T20:09:05Z",
       "side": 1,
       "message": "Need to test snapshotmsg as well\nmsgs, err :\u003d history.QuerySnapshotMsgByPropertyName(ctx, \"resource_name\", \"hosts/dut-6\")",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77556b9b_e5bc7037",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-08T10:19:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8871aebe_3e7ff9a3",
       "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -179,6 +347,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74132792_1836d602",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-08T10:19:49Z",
+      "side": 1,
+      "message": "Testing the same thing in createDUT. And these fail due to new checks.",
+      "parentUuid": "66a1f7b5_ac471bff",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a2dd8f8_35e67bc7",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
         "patchSetId": 6
@@ -190,6 +376,24 @@
       "writtenOn": "2020-12-04T20:09:05Z",
       "side": 1,
       "message": "Why is this change needed?",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "417bfb6f_49a2d347",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-08T10:19:49Z",
+      "side": 1,
+      "message": "If there is another servo on the labstation occupying the same port we return error",
+      "parentUuid": "8a2dd8f8_35e67bc7",
       "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -230,6 +434,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25bbe300_748c2338",
+        "filename": "go/src/infra/unifiedfleet/app/util/fake/inventory_v2.mock.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-08T10:19:49Z",
+      "side": 1,
+      "message": "Deleted due to crrev.com/c/2577944",
+      "parentUuid": "7480823b_c257d6fb",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86f84bd3_e9d15f15",
         "filename": "go/src/infra/unifiedfleet/fake/inventory_v2.mock.go",
         "patchSetId": 6
@@ -241,6 +463,24 @@
       "writtenOn": "2020-12-04T22:13:58Z",
       "side": 1,
       "message": "you miss some gen.go change in this CL. Plus why there\u0027re 2 inventory_v2.mock.go file?",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a4b288_94f20371",
+        "filename": "go/src/infra/unifiedfleet/fake/inventory_v2.mock.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-08T10:19:49Z",
+      "side": 1,
+      "message": "Deleted both the generated files",
+      "parentUuid": "86f84bd3_e9d15f15",
       "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
