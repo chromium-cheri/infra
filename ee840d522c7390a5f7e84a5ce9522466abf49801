@@ -16,6 +16,24 @@
       "message": "I wonder if we should hide the names of our development instances in these screenshots? Are these deployment screenshots public?",
       "revId": "ee840d522c7390a5f7e84a5ce9522466abf49801",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "934b5ba4_7aafb9a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-12-08T18:53:52Z",
+      "side": 1,
+      "message": "we often paste links to the \u0027tainted\u0027 versions in our publicly visible CLs for reviewers to test the changes so the existence of these is already known for anyone following our CLs.\nand for the non-tainted deployed versions, those names are already visible at the bottom of the monorail site when you hover over \"About Monorail\"\n\nBefore taking the screenshot I double checked the visible versions to make sure none of them were versions or had version names that revealed something they shouldn\u0027t. So I think this should be fine.",
+      "parentUuid": "bfe4598b_dc5d6983",
+      "revId": "ee840d522c7390a5f7e84a5ce9522466abf49801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
