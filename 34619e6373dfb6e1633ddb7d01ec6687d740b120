@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb11c34_da20799e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-08T01:48:24Z",
+      "side": 1,
+      "message": "As discussed on GVC, moved the deserialization logic to protojson from native go structs.",
+      "revId": "34619e6373dfb6e1633ddb7d01ec6687d740b120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
