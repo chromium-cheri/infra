@@ -102,7 +102,7 @@ func scanner(ctx context.Context, dsClient *datastore.Client, kind string,
 			log.Panic(err)
 		}
 		cb(key)
-		if i == saveCursorAfter {
+		if i > 0 && i%saveCursorAfter == 0 {
 			c, err := t.Cursor()
 			if err == nil {
 				log.Printf("Processed %d of %s", i, kind)
