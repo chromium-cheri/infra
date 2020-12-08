@@ -353,6 +353,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9d82a7a_672e0578",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-08T23:46:06Z",
+      "side": 1,
+      "message": "Let\u0027s keep this one open, so that it does not get lost in the woods?",
+      "parentUuid": "2356f8cc_c37e45ac",
+      "range": {
+        "startLine": 531,
+        "startChar": 61,
+        "endLine": 531,
+        "endChar": 73
+      },
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3baa3cc_3caaeb53",
         "filename": "recipes/recipe_modules/support_3pp/api.py",
         "patchSetId": 19
@@ -577,6 +601,24 @@
       "side": 1,
       "message": "Yes, \"_source_cache\" is the cipd package name to store the source of the packages.\n\nThe original \"sources\" is ambiguous for package_prefixes that don\u0027t have \"3pp\", for example \"chromium\" (chromium/sources). People won\u0027t be able to tell what is this for from the name.\nChanging it to \"3pp_sources\" would make it more clear and specific (chromium/3pp_sources).\n\nThoughts?",
       "parentUuid": "e1937604_4803a7af",
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ffd3c22_cd09de35",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-08T23:46:06Z",
+      "side": 1,
+      "message": "Can we do chromium/3pp/sources?\nIMO, it seems clearer not having `_` in package path.\n\nBut that will make package prefix for chromium/src 3pp packages to be chromium/3pp, what did you have in mind?",
+      "parentUuid": "16a41b5c_7715932c",
       "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
