@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7aeac50_5bf98463",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-12-09T21:49:34Z",
+      "side": 1,
+      "message": "One quick thought here, since \"tricium\" is a codename, and the service will go away, maybe it\u0027s best to stop using \"tricium\" in names. Another naming pattern that would match some other analyzers in chomium would be:\n\n - infra-analysis\n - luci-py-analysis\n - luci-go-analysis",
+      "revId": "e755fce1b013620c4c779ffda75f2db8576a74f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
