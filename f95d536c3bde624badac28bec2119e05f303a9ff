@@ -196,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3eebaa34_1f7d59b2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-09T22:15:58Z",
+      "side": 1,
+      "message": "I came across this issue while writing test cases for UpdateDUT. Here are my thoughts regd this\n\nSo the idea is that we query the MacineLSE table to see if some DUT has servo host:port already assigned in validateServoInfoForDUT. Which means that labstation should have the record of the servo in them and the check (s.getServoPort() \u003d\u003d port) would never actually happen. But, if the labstation has a record for the servo which is not assigned to any DUT, we still need a check to see if that port is not assigned to the servo.\n\nBasically, we should not be dependent on the integrity of the database when validating. As both the validation functions look for data in different rows which are supposed to be consistent, We should not assume that they are.",
+      "parentUuid": "d6e8a57d_9afca8fa",
+      "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a7f1179_38cbfcc1",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
         "patchSetId": 7
