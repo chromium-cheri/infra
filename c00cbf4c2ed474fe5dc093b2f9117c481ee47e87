@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01ed7f02_ba5da4e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-09T04:41:30Z",
+      "side": 1,
+      "message": "Ready for review. The names of the commands are quite long (build-parallels-image-provision and build-parallels-image-save); if you have better ideas let me know.\n\nSo far, I\u0027ve deliberately avoided extending the existing test_platform protobufs and added new commands instead (lest that constrain test platform from evolving its API in the way that it wants.)\n\nAll CLs in this review packet:\n1. crrev.com/c/2580661 (migrate build_parallels_image command to phosphorus); this CL\n2. crrev.com/c/2580662 (adds build-parallels-image-save command, follows on from (2))\n3. crrev.com/c/2580921 (CIPD tool command protos, ProvisionRequest \u0026 SaveRequest)\n4. crrev.com/c/2580979 (recipes updates to use phosphorus instead of build_parallels_image).\n\nI didn\u0027t bother staging the changes (adding commands to phosphorus before deleting build_parallels_image) as the build_parallels_image recipe isn\u0027t currently in production so I don\u0027t need to support a smooth transition.\n\nThe original build_parallels_image CIPD tool was reviewed here:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2559754",
+      "revId": "c00cbf4c2ed474fe5dc093b2f9117c481ee47e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be139a5_a5d6e326",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-09T04:41:30Z",
+      "side": 1,
+      "message": "FYI because I needed to expose these methods to code outside the package, I also opted to fix the capitalization:\nhttps://github.com/golang/go/wiki/CodeReviewComments#initialisms",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "c00cbf4c2ed474fe5dc093b2f9117c481ee47e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
