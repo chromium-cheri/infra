@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a3f346a_cb36a9c3",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/parallels/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-09T19:39:27Z",
+      "side": 1,
+      "message": "this is currently hard-coded by fleet.\nBut, with crbug.com/1141223, it\u0027ll be dynamically determined.\n\nphosphorus sub-commands should accept the port as an input at that point.\n\nOK to land as is right now, I think, but you should follow along at crbug.com/1141223, especially because your recipe will be responsible for starting TLS.",
+      "parentUuid": "c7b20dcb_89de2944",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 15
+      },
+      "revId": "c00cbf4c2ed474fe5dc093b2f9117c481ee47e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c70f824f_33fba8c4",
