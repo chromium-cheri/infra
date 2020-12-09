@@ -347,7 +347,7 @@ def RunSteps(api):
   api.gclient.set_config('chromium_no_telemetry_dependencies')
   api.gclient.apply_config('android')
   # Checkout chromium/src at ToT
-  api.bot_update.ensure_checkout(with_tags=True)
+  api.bot_update.ensure_checkout()
   # Ensure GOMA is installed
   api.goma.ensure_goma()
   # start the GOMA proxy
