@@ -1,6 +1,63 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80355fde_78c8ae97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-12-09T23:49:40Z",
+      "side": 1,
+      "message": "approach lgtm % don\u0027t add them to CQ.",
+      "revId": "808cbd9a5042e31b8a406fae4e608fdec5c8749b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f2a9321_21a3a06f",
+        "filename": "infra/config/generated/commit-queue.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-12-09T23:49:40Z",
+      "side": 1,
+      "message": "this shouldn\u0027t be modified.",
+      "revId": "808cbd9a5042e31b8a406fae4e608fdec5c8749b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11169e0d_057a4630",
+        "filename": "infra/config/subprojects/infra.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-12-09T23:49:40Z",
+      "side": 1,
+      "message": "you need to make this optional.",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 5
+      },
+      "revId": "808cbd9a5042e31b8a406fae4e608fdec5c8749b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25205217_18013997",
