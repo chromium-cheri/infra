@@ -208,6 +208,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c32e23e4_78f8407e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-09T07:56:01Z",
+      "side": 1,
+      "message": "I\u0027ll have to check what the use case is. Because AFAIK, we need to run a deploy task if we update servo. I\u0027ll check with otabek if there are any use cases where we need to edit the servo without clearing the fields. But, I\u0027m pretty sure that is not possible in skylab + crosskylabadmin scenario.",
+      "parentUuid": "0742de6f_c1f3ab43",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7875ee32_862dbe86",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
         "patchSetId": 6
@@ -448,6 +466,24 @@
       "side": 1,
       "message": "Its updating the MachineLSE with same servo hostname and servoport. There should be no error here.",
       "parentUuid": "417bfb6f_49a2d347",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6f7813c_b9bd11e2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-09T07:56:01Z",
+      "side": 1,
+      "message": "Fixed in latest patchset",
+      "parentUuid": "01b2c165_99289366",
       "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
