@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b075149_7db46517",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-09T23:08:49Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "7f1734466a001d6b4bc93fe8ec6f35aa00654394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6326e50_90584eca",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-09T23:08:49Z",
+      "side": 1,
+      "message": "nits: suggest to have shorter error msg, a.k.a omit some symbols or words, as it may be omitted due to word limit in response..\n\nsimilar for checking other error msg",
+      "range": {
+        "startLine": 187,
+        "startChar": 44,
+        "endLine": 187,
+        "endChar": 115
+      },
+      "revId": "7f1734466a001d6b4bc93fe8ec6f35aa00654394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8faec58c_e0a26bcb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-09T23:08:49Z",
+      "side": 1,
+      "message": "Could we rephrase this to host? end users may be not familiar with this word. similar to other error msg if it\u0027s the same case.",
+      "range": {
+        "startLine": 343,
+        "startChar": 44,
+        "endLine": 343,
+        "endChar": 54
+      },
+      "revId": "7f1734466a001d6b4bc93fe8ec6f35aa00654394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da18ba7_26f9b073",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-09T23:08:49Z",
+      "side": 1,
+      "message": "can we include the hostname here?",
+      "range": {
+        "startLine": 370,
+        "startChar": 91,
+        "endLine": 370,
+        "endChar": 102
+      },
+      "revId": "7f1734466a001d6b4bc93fe8ec6f35aa00654394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
