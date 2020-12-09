@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a434e33f_70731daa",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-09T02:11:12Z",
+      "side": 1,
+      "message": "skylab provide only command to ignore action but not freedom of exclude them. I think the goal is run deploy without changes and do it in one run.",
+      "parentUuid": "a330d8c7_76f7aa06",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 229
+      },
+      "revId": "45f9b6850a8fb711cd9dd0747d6125c735bb72dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3b39de5_2e036a8d",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
         "patchSetId": 5
@@ -112,6 +136,29 @@
         "startChar": 74,
         "endLine": 302,
         "endChar": 88
+      },
+      "revId": "45f9b6850a8fb711cd9dd0747d6125c735bb72dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34693f18_739c30eb",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-09T02:11:12Z",
+      "side": 1,
+      "message": "I think we want to keep it too as lab cannot confirm it for us?",
+      "range": {
+        "startLine": 305,
+        "startChar": 72,
+        "endLine": 305,
+        "endChar": 94
       },
       "revId": "45f9b6850a8fb711cd9dd0747d6125c735bb72dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
