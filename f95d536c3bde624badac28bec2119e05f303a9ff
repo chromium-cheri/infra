@@ -178,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6e8a57d_9afca8fa",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-09T21:11:01Z",
+      "side": 1,
+      "message": "Ah!! ok.\n\nbut why is this check needed - validateServoForLabstation?\n\nLabstation can have a list of servos and they may not be used. We already check if any other MachineLSE is using the same servo and port in validateServoInfoForDUT.\nJust add the serial check there?",
+      "parentUuid": "c40321d8_baad4816",
+      "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a7f1179_38cbfcc1",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
         "patchSetId": 7

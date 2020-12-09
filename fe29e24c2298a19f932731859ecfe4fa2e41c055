@@ -226,6 +226,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66be1af6_f72ae754",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-09T21:11:01Z",
+      "side": 1,
+      "message": "Please check and update here.",
+      "parentUuid": "c32e23e4_78f8407e",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7875ee32_862dbe86",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
         "patchSetId": 6
