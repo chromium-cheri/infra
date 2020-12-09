@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6dfbb550_0dfd0afd",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-09T02:35:26Z",
+      "side": 1,
+      "message": "shortened variable name",
+      "parentUuid": "e3f7181b_fb407796",
+      "range": {
+        "startLine": 218,
+        "startChar": 60,
+        "endLine": 218,
+        "endChar": 68
+      },
+      "revId": "b457ca2a4f947810815f4c44c6491f8fded1a825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ed45131a_f7fdf80a",
         "filename": "go/src/infra/cros/tlslib/provision.go",
         "patchSetId": 13
@@ -37,6 +61,24 @@
       "writtenOn": "2020-12-09T00:33:11Z",
       "side": 1,
       "message": "For comparison, this is great as a method since it uses p.s, p.c and p.dutName",
+      "revId": "b457ca2a4f947810815f4c44c6491f8fded1a825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0fa6379_41d55097",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-09T02:35:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ed45131a_f7fdf80a",
       "revId": "b457ca2a4f947810815f4c44c6491f8fded1a825",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +151,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1ffe511_bea77a44",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-09T02:35:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5f06a4f_82b37f1a",
+      "revId": "b457ca2a4f947810815f4c44c6491f8fded1a825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d5a5c3b_19e392d3",
@@ -126,6 +186,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e9708f8_4c9d39ce",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-09T02:35:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d5a5c3b_19e392d3",
+      "revId": "b457ca2a4f947810815f4c44c6491f8fded1a825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de3fa4e4_388d6a4b",
@@ -139,6 +217,24 @@
       "writtenOn": "2020-12-09T00:33:11Z",
       "side": 1,
       "message": "can be standalone function, only uses p.c",
+      "revId": "b457ca2a4f947810815f4c44c6491f8fded1a825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbf5703c_daed8e6d",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-09T02:35:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de3fa4e4_388d6a4b",
       "revId": "b457ca2a4f947810815f4c44c6491f8fded1a825",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -179,6 +275,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63ce5b30_fe615101",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-09T02:35:26Z",
+      "side": 1,
+      "message": "For followup CL, is golang ordering:\n\n1\n```\nmain() { foo(); }\nfoo() {}\n```\n\nor 2\n```\nfoo() {}\nmain() { foo(); }\n```",
+      "parentUuid": "17794539_73dd1830",
+      "revId": "b457ca2a4f947810815f4c44c6491f8fded1a825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a71acca_921d9d2b",
         "filename": "go/src/infra/cros/tlslib/provision.go",
         "patchSetId": 13
@@ -190,6 +304,24 @@
       "writtenOn": "2020-12-09T00:33:11Z",
       "side": 1,
       "message": "This is nice.  I recommend also setting dutName \u003d req.Name here and renaming this to setTarget.\n\nSo you would do\n\n ps :\u003d newProvisionState(s)\n err \u003d ps.setTarget(someRequest)\n // check error\n // provision DUT\n err \u003d ps.setTarget(otherRequest) // now use it for a different provision\n\nAlthough there isn\u0027t really a use case for reusing the same provisionState so you could combine the steps\n\n\n ps, err :\u003d newProvisionState(s, someRequest)  // This also does what setTarget does",
+      "revId": "b457ca2a4f947810815f4c44c6491f8fded1a825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36603836_83ed8c02",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-09T02:35:26Z",
+      "side": 1,
+      "message": "Thanks to you!\n\nI\u0027ll do the join so we get rid of setTarget entirely\nDone",
+      "parentUuid": "6a71acca_921d9d2b",
       "revId": "b457ca2a4f947810815f4c44c6491f8fded1a825",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -211,6 +343,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f1df19_ceeb997c",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-09T02:35:26Z",
+      "side": 1,
+      "message": "Let\u0027s make it into a method then, since it need to be called multiple times.",
+      "parentUuid": "64252ed9_fa8c9a38",
+      "revId": "b457ca2a4f947810815f4c44c6491f8fded1a825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d00e405e_15d07160",
@@ -228,6 +378,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16e5064_71455f93",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-09T02:35:26Z",
+      "side": 1,
+      "message": "Let\u0027s leave this as is since creating that method would actually make things longer\nAs the error setting is still withing |provision|.",
+      "parentUuid": "d00e405e_15d07160",
+      "revId": "b457ca2a4f947810815f4c44c6491f8fded1a825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4fbeb63_5497ffe6",
@@ -241,6 +409,24 @@
       "writtenOn": "2020-12-09T00:33:11Z",
       "side": 1,
       "message": "You should extract and check the error from op as lro.Wait just waits for the result and doesn\u0027t check if the result of the original op is an error.\n\nop.GetError()",
+      "revId": "b457ca2a4f947810815f4c44c6491f8fded1a825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "331ed97a_2df7efe5",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-09T02:35:26Z",
+      "side": 1,
+      "message": "Good catch, Done",
+      "parentUuid": "b4fbeb63_5497ffe6",
       "revId": "b457ca2a4f947810815f4c44c6491f8fded1a825",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
