@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2495b172_926e40d4",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/fetch-crashes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-12-09T23:44:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8418035b_406dcd16",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 3
+      },
+      "revId": "6c19d6c40c1c29081fd25867ba32d81da1e5c611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f37c6a4e_21de6269",
@@ -37,6 +61,24 @@
       "writtenOn": "2020-12-09T19:22:51Z",
       "side": 1,
       "message": "Can you add some helper methods here (suggestions below)? As it is, following the logic through this many nested loops/conditionals takes more concentration than I\u0027d like it to.",
+      "revId": "6c19d6c40c1c29081fd25867ba32d81da1e5c611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ebb445_3af86337",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/fetch-crashes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-12-09T23:44:36Z",
+      "side": 1,
+      "message": "Simplified some of the logic (the code wasn\u0027t using the values in the map, so I just got rid of them) and pulled out addCrashesInDir to a function. I don\u0027t think there\u0027s too much benefit in pulling out the others necessarily; findRTDCrashes is pretty concise now.\n\nLet me know if you think there should be more methods here.",
+      "parentUuid": "f37c6a4e_21de6269",
       "revId": "6c19d6c40c1c29081fd25867ba32d81da1e5c611",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -60,6 +102,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1c789762_385d482c",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/fetch-crashes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-12-09T23:44:36Z",
+      "side": 1,
+      "message": "I *think* at this point there\u0027s not enough complexity in the body of this loop to justify an additional method. Feel free to push back if you disagree though :)",
+      "parentUuid": "33ac2220_12f30d49",
+      "revId": "6c19d6c40c1c29081fd25867ba32d81da1e5c611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5355d81d_de5e69a6",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/fetch-crashes.go",
         "patchSetId": 2
@@ -71,6 +131,24 @@
       "writtenOn": "2020-12-09T19:22:51Z",
       "side": 1,
       "message": "crashes, err :\u003d addCrashesInDir(d, crashes)",
+      "revId": "6c19d6c40c1c29081fd25867ba32d81da1e5c611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c5b4cce_047684da",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/fetch-crashes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-12-09T23:44:36Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "5355d81d_de5e69a6",
       "revId": "6c19d6c40c1c29081fd25867ba32d81da1e5c611",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a507e262_db224f35",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/fetch-crashes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-12-09T23:44:36Z",
+      "side": 1,
+      "message": "Instead I just got rid of most of the complex logic here, as we weren\u0027t using the results of it.",
+      "parentUuid": "ec50ec34_e72518df",
+      "revId": "6c19d6c40c1c29081fd25867ba32d81da1e5c611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36b92936_ca14d207",
@@ -105,6 +201,30 @@
       "writtenOn": "2020-12-09T19:22:51Z",
       "side": 1,
       "message": "Nit: exit early to avoid extra indentation (feel free to ignore)\n\t\t\t\t\tif base \u003d\u003d \"\" {\n\t\t\t\t\t\tcontinue\n\t\t\t\t\t}\n\t\t\t\t\tif _, ok :\u003d crashes[base]; !ok || strings.HasSuffix(f.Name(), \".meta\") {\n\n\t\t\t\t\t\tcrashes[base] \u003d strings.TrimPrefix(filepath.Join(d, f.Name()), rootDir+\"/\")\n\t\t\t\t\t}",
+      "range": {
+        "startLine": 467,
+        "startChar": 5,
+        "endLine": 474,
+        "endChar": 5
+      },
+      "revId": "6c19d6c40c1c29081fd25867ba32d81da1e5c611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cdd8196_1d9596e9",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/fetch-crashes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-12-09T23:44:36Z",
+      "side": 1,
+      "message": "Ack - instead, removed the complex pieces here.",
+      "parentUuid": "36b92936_ca14d207",
       "range": {
         "startLine": 467,
         "startChar": 5,
