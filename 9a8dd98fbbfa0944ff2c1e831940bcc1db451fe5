@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a77ec220_fd0d6998",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-09T19:09:24Z",
+      "side": 1,
+      "message": "So we allow to update change in the UFS without re-deploy or run verification that this changes will work?\nIf servo will be changed then i will prefer to run this re-deploy verification to be sure that servo is working.\n\nI think that is just for debugging purpose and `-ufs` and should not be publish.\ncan we hide it and `-ufs` as well?\n\nSorry, i missed on first review.",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 68
+      },
+      "revId": "9a8dd98fbbfa0944ff2c1e831940bcc1db451fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

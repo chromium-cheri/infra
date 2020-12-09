@@ -239,6 +239,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9940a20b_eeeec58d",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-09T19:09:24Z",
+      "side": 1,
+      "message": "Yes right. I did not touched it yet. Probably will wait your changes. but fo update-dut I have applied it already (https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/cmd/skylab/internal/cmd/inventory/update-dut.go;l\u003d304)",
+      "parentUuid": "2c6a8661_40afa712",
+      "range": {
+        "startLine": 302,
+        "startChar": 74,
+        "endLine": 302,
+        "endChar": 88
+      },
+      "revId": "45f9b6850a8fb711cd9dd0747d6125c735bb72dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34693f18_739c30eb",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
         "patchSetId": 5
@@ -274,6 +298,30 @@
       "side": 1,
       "message": "Same here https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go;l\u003d595",
       "parentUuid": "34693f18_739c30eb",
+      "range": {
+        "startLine": 305,
+        "startChar": 72,
+        "endLine": 305,
+        "endChar": 94
+      },
+      "revId": "45f9b6850a8fb711cd9dd0747d6125c735bb72dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b075af9_4047344d",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-09T19:09:24Z",
+      "side": 1,
+      "message": "Right. The proposal based on if lab teach will flash image and Fw to the DUT then we still need to confirm the functionality which we can miss.\nI am looking to make deploy more robust and prevent to bring to the lab what we need to fix before finish deployment.",
+      "parentUuid": "f5192acd_89523a22",
       "range": {
         "startLine": 305,
         "startChar": 72,
