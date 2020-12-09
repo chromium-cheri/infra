@@ -58,6 +58,6 @@ func extractPortOrDie(addr net.Addr) int32 {
 func (*fakeTLSCommonService) ExecDutCommand(req *tls.ExecDutCommandRequest, srv tls.Common_ExecDutCommandServer) error {
 	return status.Errorf(codes.Unimplemented, "method ExecDutCommand not implemented")
 }
-func (*fakeTLSCommonService) Provision(ctx context.Context, req *tls.ProvisionRequest) (*longrunning.Operation, error) {
+func (*fakeTLSCommonService) Provision(ctx context.Context, req *tls.ProvisionDutRequest) (*longrunning.Operation, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Provision not implemented")
 }
