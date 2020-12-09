@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b82f8dc7_583bf69b",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-09T10:04:31Z",
+      "side": 1,
+      "message": "Ok. I\u0027ll just stick to skylab options and remove this flag. This makes it exactly same as skylab. Except for skip deploy option, which is handled by \u0027-deploy\u003dfalse\u0027",
+      "parentUuid": "a434e33f_70731daa",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 229
+      },
+      "revId": "45f9b6850a8fb711cd9dd0747d6125c735bb72dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3b39de5_2e036a8d",
@@ -95,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "894a4ebd_ed53318d",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-09T10:04:31Z",
+      "side": 1,
+      "message": "Oh, ya. This feature is useless now. I\u0027ll remove it",
+      "parentUuid": "d3b39de5_2e036a8d",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 234
+      },
+      "revId": "45f9b6850a8fb711cd9dd0747d6125c735bb72dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "239878c2_ea7acd92",
@@ -108,6 +156,30 @@
       "writtenOn": "2020-12-08T23:21:25Z",
       "side": 1,
       "message": "i think this part belong to the next loop (line 214). and i think it should not be option to skip it?",
+      "range": {
+        "startLine": 211,
+        "startChar": 3,
+        "endLine": 213,
+        "endChar": 4
+      },
+      "revId": "45f9b6850a8fb711cd9dd0747d6125c735bb72dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb52c39c_ad227748",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-09T10:04:31Z",
+      "side": 1,
+      "message": "Yup. My bad",
+      "parentUuid": "239878c2_ea7acd92",
       "range": {
         "startLine": 211,
         "startChar": 3,
@@ -143,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c6a8661_40afa712",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-09T10:04:31Z",
+      "side": 1,
+      "message": "That\u0027s not how crosskylabadmin handles it (https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go;l\u003d591). I don\u0027t know if its safe to do that change.",
+      "parentUuid": "69ef22bd_0f069883",
+      "range": {
+        "startLine": 302,
+        "startChar": 74,
+        "endLine": 302,
+        "endChar": 88
+      },
+      "revId": "45f9b6850a8fb711cd9dd0747d6125c735bb72dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34693f18_739c30eb",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
         "patchSetId": 5
@@ -154,6 +250,30 @@
       "writtenOn": "2020-12-09T02:11:12Z",
       "side": 1,
       "message": "I think we want to keep it too as lab cannot confirm it for us?",
+      "range": {
+        "startLine": 305,
+        "startChar": 72,
+        "endLine": 305,
+        "endChar": 94
+      },
+      "revId": "45f9b6850a8fb711cd9dd0747d6125c735bb72dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5192acd_89523a22",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-09T10:04:31Z",
+      "side": 1,
+      "message": "Same here https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go;l\u003d595",
+      "parentUuid": "34693f18_739c30eb",
       "range": {
         "startLine": 305,
         "startChar": 72,
