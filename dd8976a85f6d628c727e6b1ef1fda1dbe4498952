@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e7600b5_6e8f5f78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-12-09T01:15:39Z",
+      "side": 1,
+      "message": "Hi\n\nThis CL makes sure we don\u0027t pass --with_tags to bot_update.py in the  refresh-weblayer-skew-tests. --with_tags makes git fetch all chromium/src tags which makes bot updates very slow.  We don\u0027t need to pass this arg since we already pass \"--ref refs/tags/\u003cchromium version\u003e\"\n\nBest Regards\nRakib Hasan",
+      "revId": "dd8976a85f6d628c727e6b1ef1fda1dbe4498952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
