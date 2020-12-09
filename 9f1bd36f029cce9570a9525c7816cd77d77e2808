@@ -34,6 +34,23 @@
       "parentUuid": "8b933baa_4933c789",
       "revId": "9f1bd36f029cce9570a9525c7816cd77d77e2808",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c722f4_b0737488",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-09T21:36:35Z",
+      "side": 1,
+      "message": "Offline chat:\n\nGradually lab meta should move to dutstate in UFS and this api should update only dutstate with alb meta.\n\nHart needs to give all the info for machine(dut meta). Once that part is working, there is no need for SSW to update dut meta. Adding this API we are preventing access to UpdateMachine to SSW/external services.",
+      "revId": "9f1bd36f029cce9570a9525c7816cd77d77e2808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
