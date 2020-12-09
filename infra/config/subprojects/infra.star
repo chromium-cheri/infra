@@ -121,6 +121,17 @@ try_builder(name = "infra-try-mac", os = "Mac-10.15")
 try_builder(name = "infra-try-win", os = "Windows-10")
 try_builder(name = "infra-try-frontend", os = "Ubuntu-16.04", recipe = "infra_frontend_tester")
 
+try_builder(
+    name = "infra-tricium",
+    os = "Ubuntu-16.04",
+    recipe = "tricium_infra",
+    properties = {
+        "gclient_config_name": "infra",
+        "patch_root": "infra",
+        "analyzers": ["Copyright", "ESlint", "Gosec", "Spacey", "Spellchecker"],
+    },
+)
+
 # Experimental trybot for building docker images out of infra.git CLs.
 try_builder(
     name = "infra-try-images",
