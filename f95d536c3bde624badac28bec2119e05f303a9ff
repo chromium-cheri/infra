@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e1116a_9ef0e07b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-09T07:48:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9d9068d_1c4f1e7e",
+      "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d241b631_918bdf0b",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-08T18:54:48Z",
       "side": 1,
       "message": ":nit\n\nCan you name the variable (oldLabstationMachinelse) as newLabstationMachinelseCopy or newLabstationMachinelseClone as it is only used for logging.\n\nWe have one more oldLabstationMachinelse on line 207. It may confuse readers.",
+      "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f157381_1d59b41f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-09T07:48:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d241b631_918bdf0b",
       "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd0ed01_5a9f2a0f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-09T07:48:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7d0cac8_f19d43d4",
+      "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a4a8c6e_84ffbf42",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f0715b3_008a6e8e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-09T07:48:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a4a8c6e_84ffbf42",
+      "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cc98d42_1e738d9a",
@@ -82,6 +154,24 @@
       "writtenOn": "2020-12-08T18:54:48Z",
       "side": 1,
       "message": "You also need to Query MachineLSE table with servo+port index to check if its the same machinelse using the servo and port.\n\nQuery MachineLSE table also gives you any other MachineLSE using same servo+port and you can return err.",
+      "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c40321d8_baad4816",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-09T07:48:07Z",
+      "side": 1,
+      "message": "Would be redundant to do that. See line 84 (https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/unifiedfleet/app/controller/machine_lse.go;l\u003d810?q\u003dvalidateServoInfoForDUT\u0026ss\u003dchromium%2Finfra%2Finfra).",
+      "parentUuid": "2cc98d42_1e738d9a",
       "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b07973b_f6ab18d8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-09T07:48:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a7f1179_38cbfcc1",
+      "range": {
+        "startLine": 110,
+        "startChar": 3,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4d1ff81_ee1a05db",
@@ -126,6 +240,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4656f410_77fea2a6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-09T07:48:07Z",
+      "side": 1,
+      "message": "Fixed the test in latest patch.",
+      "parentUuid": "f4d1ff81_ee1a05db",
+      "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e04e6403_1b2341e4",
@@ -139,6 +271,24 @@
       "writtenOn": "2020-12-08T18:54:48Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e88309f7_e0a0bf22",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-09T07:48:07Z",
+      "side": 1,
+      "message": "Fixed the test in latest patch.",
+      "parentUuid": "e04e6403_1b2341e4",
       "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
