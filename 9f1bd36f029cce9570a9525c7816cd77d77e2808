@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b933baa_4933c789",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-09T20:44:10Z",
+      "side": 1,
+      "message": "If we are updating the MachineLSE(Lab meta) and Machine(Dut meta), why do we need this API?",
+      "revId": "9f1bd36f029cce9570a9525c7816cd77d77e2808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
