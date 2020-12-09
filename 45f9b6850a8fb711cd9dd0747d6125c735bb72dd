@@ -261,6 +261,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "965a4dae_554e49fb",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-09T22:29:56Z",
+      "side": 1,
+      "message": "Ack. Changed in the latest patchset.",
+      "parentUuid": "9940a20b_eeeec58d",
+      "range": {
+        "startLine": 302,
+        "startChar": 74,
+        "endLine": 302,
+        "endChar": 88
+      },
+      "revId": "45f9b6850a8fb711cd9dd0747d6125c735bb72dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34693f18_739c30eb",
@@ -322,6 +346,30 @@
       "side": 1,
       "message": "Right. The proposal based on if lab teach will flash image and Fw to the DUT then we still need to confirm the functionality which we can miss.\nI am looking to make deploy more robust and prevent to bring to the lab what we need to fix before finish deployment.",
       "parentUuid": "f5192acd_89523a22",
+      "range": {
+        "startLine": 305,
+        "startChar": 72,
+        "endLine": 305,
+        "endChar": 94
+      },
+      "revId": "45f9b6850a8fb711cd9dd0747d6125c735bb72dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda3d6e3_bbc7dddd",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-09T22:29:56Z",
+      "side": 1,
+      "message": "Ack. Changed in the latest patch.",
+      "parentUuid": "4b075af9_4047344d",
       "range": {
         "startLine": 305,
         "startChar": 72,

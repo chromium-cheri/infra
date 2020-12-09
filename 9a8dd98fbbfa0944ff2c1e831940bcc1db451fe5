@@ -39,6 +39,30 @@
       },
       "revId": "9a8dd98fbbfa0944ff2c1e831940bcc1db451fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f473e981_f1e20e67",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-09T22:29:56Z",
+      "side": 1,
+      "message": "We should not remove/hide the options (-ufs -deploy). There are many other use cases other than a servo update. We can add a check if servo is updated and deploy is disabled and throw an error.\n\nPS: \"run-pre-deploy-verification\" is run for all by default and cannot be disabled. Except for -depoly\u003dfalse where the task is not run",
+      "parentUuid": "a77ec220_fd0d6998",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 68
+      },
+      "revId": "9a8dd98fbbfa0944ff2c1e831940bcc1db451fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
