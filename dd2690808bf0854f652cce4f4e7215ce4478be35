@@ -377,6 +377,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed205f69_cecbf82a",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-09T00:19:07Z",
+      "side": 1,
+      "message": "SG. Thanks!",
+      "parentUuid": "d9d82a7a_672e0578",
+      "range": {
+        "startLine": 531,
+        "startChar": 61,
+        "endLine": 531,
+        "endChar": 73
+      },
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3baa3cc_3caaeb53",
         "filename": "recipes/recipe_modules/support_3pp/api.py",
         "patchSetId": 19
@@ -619,6 +643,24 @@
       "side": 1,
       "message": "Can we do chromium/3pp/sources?\nIMO, it seems clearer not having `_` in package path.\n\nBut that will make package prefix for chromium/src 3pp packages to be chromium/3pp, what did you have in mind?",
       "parentUuid": "16a41b5c_7715932c",
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35fecedd_d8b65d2d",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-09T00:19:07Z",
+      "side": 1,
+      "message": "I don\u0027t think it will work. It would be a *huge* work to move all the CIPD packages from \"chromium\" to \"chromium/3pp\", and might break a lot of existing pipelines.",
+      "parentUuid": "4ffd3c22_cd09de35",
       "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
