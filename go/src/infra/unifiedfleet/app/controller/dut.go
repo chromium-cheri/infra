@@ -14,6 +14,9 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
+	"google.golang.org/genproto/protobuf/field_mask"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
 	iv2api "infra/appengine/cros/lab_inventory/api/v1"
 	ufspb "infra/unifiedfleet/api/v1/models"
@@ -22,6 +25,7 @@ import (
 	"infra/unifiedfleet/app/external"
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
+	"infra/unifiedfleet/app/util"
 )
 
 const (
@@ -127,7 +131,7 @@ func CreateDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 	return machinelse, nil
 }
 
-// updateChromeOSMachineLSEDUT updates ChromeOSMachineLSE entities.
+// UpdateDUT updates a chrome OS DUT.
 //
 // updates one MachineLSE for DUT and updates Labstation MachineLSE
 // (with new Servo info from DUT). If DUT is connected to the same
@@ -135,115 +139,125 @@ func CreateDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 // If DUT is connected to a different labstation, then old servo info of DUT
 // is removed from old Labstation and new servo info from the DUT is added
 // to the new labstation.
-func updateDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.MachineLSE, error) {
-	// TODO(eshwarn) : provide partial update for dut.
+func UpdateDUT(ctx context.Context, machineLse *ufspb.MachineLSE, mask *field_mask.FieldMask) (*ufspb.MachineLSE, error) {
 	f := func(ctx context.Context) error {
-		hc := getHostHistoryClient(machinelse)
+		hc := getHostHistoryClient(machineLse)
 
-		// Get the existing MachineLSE(DUT)
-		oldMachinelse, err := inventory.GetMachineLSE(ctx, machinelse.GetName())
+		// Get the existing MachineLSE(DUT).
+		oldMachineLse, err := inventory.GetMachineLSE(ctx, machineLse.GetName())
 		if err != nil {
 			return errors.Annotate(err, "Failed to get existing MachineLSE").Err()
 		}
 
-		// Validate the input
-		if err := validateUpdateMachineLSE(ctx, oldMachinelse, machinelse, nil); err != nil {
+		// Validate the input. Not passing the update mask as there is a different validation for dut.
+		if err := validateUpdateMachineLSE(ctx, oldMachineLse, machineLse, nil); err != nil {
 			return errors.Annotate(err, "Validation error - Failed to update ChromeOSMachineLSEDUT").Err()
 		}
 
-		var machine *ufspb.Machine
-		if len(machinelse.GetMachines()) > 0 {
-			// Get machine to get lab and rack info for machinelse table indexing
-			machine, err = GetMachine(ctx, machinelse.GetMachines()[0])
-			if err != nil {
-				return errors.Annotate(err, "Unable to get machine %s", machinelse.GetMachines()[0]).Err()
+		// Validate the update mask and process it.
+		if mask != nil && len(mask.Paths) > 0 {
+			if err := validateUpdateMachineLSEDUTMask(mask, machineLse); err != nil {
+				return err
 			}
-			setOutputField(ctx, machine, machinelse)
+			machineLse, err = processUpdateMachineLSEUpdateMask(ctx, proto.Clone(oldMachineLse).(*ufspb.MachineLSE), machineLse, mask)
+			if err != nil {
+				return err
+			}
 		}
 
-		machinelses := []*ufspb.MachineLSE{machinelse}
+		var machine *ufspb.Machine
+		if len(machineLse.GetMachines()) > 0 {
+			// Get machine to get lab and rack info for machineLse table indexing.
+			machine, err = GetMachine(ctx, machineLse.GetMachines()[0])
+			if err != nil {
+				return errors.Annotate(err, "Unable to get machine %s", machineLse.GetMachines()[0]).Err()
+			}
+			setOutputField(ctx, machine, machineLse)
+		}
+
+		machineLses := []*ufspb.MachineLSE{machineLse}
 
 		// Check if the DUT has Servo information.
 		// Update Labstation MachineLSE with new Servo info.
-		newServo := machinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
+		newServo := machineLse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
 		if newServo != nil {
 			// Check if the Labstation MachineLSE exists in the system.
-			newLabstationMachinelse, err := getLabstationMachineLSE(ctx, newServo.GetServoHostname())
+			newLabstationMachineLse, err := getLabstationMachineLSE(ctx, newServo.GetServoHostname())
 			if err != nil {
 				return err
 			}
-			// Check if a servo port is assigned. Assign one if its not
-			if err := assignServoPortIfMissing(newLabstationMachinelse, newServo); err != nil {
+			// Check if a servo port is assigned. Assign one if its not.
+			if err := assignServoPortIfMissing(newLabstationMachineLse, newServo); err != nil {
 				return err
 			}
 			cleanPreDeployFields(newServo)
-			// Check if the ServoHostName and ServoPort are already in use
-			_, err = validateServoInfoForDUT(ctx, newServo, machinelse.GetName())
+			// Check if the ServoHostName and ServoPort are already in use.
+			_, err = validateServoInfoForDUT(ctx, newServo, machineLse.GetName())
 			if err != nil {
 				return err
 			}
 
 			// Check if the servo port and serial are available on the labstation.
-			if err := validateServoForLabstation(newServo, newLabstationMachinelse); err != nil {
+			if err := validateServoForLabstation(newServo, newLabstationMachineLse); err != nil {
 				return err
 			}
 
 			// For logging new Labstation changes.
-			hcNewLabstation := getHostHistoryClient(newLabstationMachinelse)
+			hcNewLabstation := getHostHistoryClient(newLabstationMachineLse)
 
 			// Update the Labstation MachineLSE with new Servo information.
-			oldServo := oldMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
-			// check if the DUT is connected to the same Labstation or different Labstation
+			oldServo := oldMachineLse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
+			// check if the DUT is connected to the same Labstation or different Labstation.
 			if newServo.GetServoHostname() == oldServo.GetServoHostname() {
-				newLabstationMachineLseClone := proto.Clone(newLabstationMachinelse).(*ufspb.MachineLSE)
+				newLabstationMachineLseClone := proto.Clone(newLabstationMachineLse).(*ufspb.MachineLSE)
 				// DUT is connected to the same Labstation,
 				// replace the oldServo entry from the Labstation with the newServo entry
-				replaceServoEntryInLabstation(oldServo, newServo, newLabstationMachinelse)
-				machinelses = append(machinelses, newLabstationMachinelse)
-				hcNewLabstation.LogMachineLSEChanges(newLabstationMachineLseClone, newLabstationMachinelse)
+				replaceServoEntryInLabstation(oldServo, newServo, newLabstationMachineLse)
+				machineLses = append(machineLses, newLabstationMachineLse)
+				hcNewLabstation.LogMachineLSEChanges(newLabstationMachineLseClone, newLabstationMachineLse)
 			} else {
 				// DUT is connected to a different Labstation,
-				// remove the oldServo entry of DUT form oldLabstationMachinelse
-				oldLabstationMachinelse, err := inventory.GetMachineLSE(ctx, oldServo.GetServoHostname())
+				// remove the oldServo entry of DUT form oldLabstationMachineLse
+				oldLabstationMachineLse, err := inventory.GetMachineLSE(ctx, oldServo.GetServoHostname())
 				if err != nil {
 					return err
 				}
-				hcOldLabstation := getHostHistoryClient(oldLabstationMachinelse)
+				hcOldLabstation := getHostHistoryClient(oldLabstationMachineLse)
 				// Make a copy to log the changes for the labstation (servo host) being replaced.
-				oldLabstationMachineLseCopy := proto.Clone(oldLabstationMachinelse).(*ufspb.MachineLSE)
+				oldLabstationMachineLseCopy := proto.Clone(oldLabstationMachineLse).(*ufspb.MachineLSE)
 
-				removeServoEntryFromLabstation(oldServo, oldLabstationMachinelse)
+				removeServoEntryFromLabstation(oldServo, oldLabstationMachineLse)
 
 				// Log changes to history.
-				hcOldLabstation.LogMachineLSEChanges(oldLabstationMachineLseCopy, oldLabstationMachinelse)
+				hcOldLabstation.LogMachineLSEChanges(oldLabstationMachineLseCopy, oldLabstationMachineLse)
 				if err := hcOldLabstation.SaveChangeEvents(ctx); err != nil {
 					return err
 				}
 
-				machinelses = append(machinelses, oldLabstationMachinelse)
+				machineLses = append(machineLses, oldLabstationMachineLse)
 
 				// Make a copy to log changes for the replacing labstation (servo host).
-				newLabstationMachineLseCopy := proto.Clone(newLabstationMachinelse).(*ufspb.MachineLSE)
-				// Append the newServo entry of DUT to the newLabstationMachinelse.
-				appendServoEntryToLabstation(newServo, newLabstationMachinelse)
-				machinelses = append(machinelses, newLabstationMachinelse)
-				hcNewLabstation.LogMachineLSEChanges(newLabstationMachineLseCopy, newLabstationMachinelse)
+				newLabstationMachineLseCopy := proto.Clone(newLabstationMachineLse).(*ufspb.MachineLSE)
+				// Append the newServo entry of DUT to the newLabstationMachineLse.
+				appendServoEntryToLabstation(newServo, newLabstationMachineLse)
+				machineLses = append(machineLses, newLabstationMachineLse)
+				hcNewLabstation.LogMachineLSEChanges(newLabstationMachineLseCopy, newLabstationMachineLse)
 			}
 			if err := hcNewLabstation.SaveChangeEvents(ctx); err != nil {
 				return err
 			}
 		}
 
-		// BatchUpdate both DUT and Labstation/s
-		_, err = inventory.BatchUpdateMachineLSEs(ctx, machinelses)
+		// BatchUpdate both DUT and Labstation(s)
+		_, err = inventory.BatchUpdateMachineLSEs(ctx, machineLses)
 		if err != nil {
 			logging.Errorf(ctx, "Failed to BatchUpdate ChromeOSMachineLSEDUTs %s", err)
 			return err
 		}
-		hc.LogMachineLSEChanges(oldMachinelse, machinelse)
+		hc.LogMachineLSEChanges(oldMachineLse, machineLse)
 
 		// Update states
-		if err := hc.stUdt.addLseStateHelper(ctx, machinelse, machine); err != nil {
+		if err := hc.stUdt.addLseStateHelper(ctx, machineLse, machine); err != nil {
 			return err
 		}
 		return hc.SaveChangeEvents(ctx)
@@ -252,7 +266,7 @@ func updateDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 		logging.Errorf(ctx, "Failed to update MachineLSE DUT in datastore: %s", err)
 		return nil, err
 	}
-	return machinelse, nil
+	return machineLse, nil
 }
 
 // assignServoPortIfMissing assigns a servo port to the given servo
@@ -340,6 +354,7 @@ func validateServoForLabstation(servo *ufslab.Servo, labstation *ufspb.MachineLS
 	return nil
 }
 
+// extractDeviceConfigID returns a corresponding ConfigID object from machine.
 func extractDeviceConfigID(dut *ufspb.Machine) (*device.ConfigId, error) {
 	crosMachine := dut.GetChromeosMachine()
 	if crosMachine == nil {
@@ -360,7 +375,224 @@ func extractDeviceConfigID(dut *ufspb.Machine) (*device.ConfigId, error) {
 
 }
 
+// cleanPreDeployFields clears servo type and topology.
 func cleanPreDeployFields(servo *ufslab.Servo) {
 	servo.ServoType = ""
 	servo.ServoTopology = nil
+}
+
+// validateUpdateMachineLSEDUTMask validates the input mask for the given machineLSE.
+func validateUpdateMachineLSEDUTMask(mask *field_mask.FieldMask, machinelse *ufspb.MachineLSE) error {
+	var servo *ufslab.Servo
+	var rpm *ufslab.RPM
+	var dut *ufslab.DeviceUnderTest
+
+	// GetChromeosMachineLse should return an object. Otherwise UpdateDUT isn't called
+	if deviceLse := machinelse.GetChromeosMachineLse().GetDeviceLse(); deviceLse != nil {
+		dut = deviceLse.GetDut()
+	}
+	if dut != nil {
+		if peripherals := dut.GetPeripherals(); peripherals != nil {
+			servo = peripherals.GetServo()
+			rpm = peripherals.GetRpm()
+		}
+	}
+
+	if mask != nil {
+		// validate the give field mask
+		for _, path := range mask.Paths {
+			switch path {
+			case "name":
+				return status.Error(codes.InvalidArgument, "validateUpdateMachineLSEDUTUpdateMask - name cannot be updated, delete and create a new machinelse instead")
+			case "update_time":
+				return status.Error(codes.InvalidArgument, "validateUpdateMachineLSEDUTUpdateMask - update_time cannot be updated, it is a Output only field")
+			case "machines":
+				if machinelse.GetMachines() == nil || len(machinelse.GetMachines()) == 0 || machinelse.GetMachines()[0] == "" {
+					return status.Error(codes.InvalidArgument, "machines field cannot be empty/nil.")
+				}
+			case "deploymentTicket":
+			case "tags":
+			case "description":
+			case "resourceState":
+				// valid fields, nothing to validate.
+			default:
+				if strings.HasPrefix(path, "dut") {
+					// TODO(anushruth): Support update mask for other peripherals
+					if strings.HasPrefix(path, "dut.servo") {
+						if err := validateUpdateDUTServoMask(path, servo); err != nil {
+							return err
+						}
+						continue
+					}
+					if strings.HasPrefix(path, "dut.rpm") {
+						if err := validateUpdateDUTRPMMask(path, rpm); err != nil {
+							return err
+						}
+						continue
+					}
+					if err := validateUpdateDUTMask(path, dut); err != nil {
+						return err
+					}
+					continue
+				}
+				return status.Errorf(codes.InvalidArgument, "validateUpdateMachineLSEDUTUpdateMask - unsupported update mask path %q", path)
+			}
+		}
+	}
+	return nil
+}
+
+// validateUpdateDUTMask validates the input mask for dut.
+func validateUpdateDUTMask(path string, dut *ufslab.DeviceUnderTest) error {
+	if dut == nil {
+		return status.Errorf(codes.InvalidArgument, "validateUpdateDUTMask - missing dut info to update %q", path)
+	}
+	switch path {
+	case "dut.hostname":
+		return status.Error(codes.InvalidArgument, "validateUpdateDUTMask - hostname cannot be updated")
+	case "dut.pools":
+		if len(dut.GetPools()) == 0 {
+			return status.Errorf(codes.InvalidArgument, "validateUpdateDUTMask - missing pools to update %q", path)
+		}
+	default:
+		return status.Errorf(codes.InvalidArgument, "validateUpdateDUTMask - unsupported update mask path %q", path)
+	}
+	return nil
+}
+
+// validateUpdateDUTServoMask validates the input mask for servo.
+func validateUpdateDUTServoMask(path string, servo *ufslab.Servo) error {
+	if servo == nil {
+		return status.Errorf(codes.InvalidArgument, "validateUpdateDUTMask - missing servo parameters for %q", path)
+	}
+	switch path {
+	case "dut.servo.hostname":
+		if servo.GetServoHostname() == "" {
+			return status.Errorf(codes.InvalidArgument, "validateUpdateDUTServoMask - missing servo hostname for %q", path)
+		}
+	case "dut.servo.port": // ServoPort can be int32(0) as it will be auto assigned if only the mask is present
+	case "dut.servo.serial":
+		if servo.GetServoSerial() == "" {
+			return status.Errorf(codes.InvalidArgument, "validateUpdateDUTServoMask - missing servo serial for %q", path)
+		}
+	default:
+		return status.Errorf(codes.InvalidArgument, "validateUpdateDUTServoMask - unsupported update mask path %q", path)
+	}
+	return nil
+}
+
+// valiteUpdateDUTRPMMask validates the input rpm mask.
+func validateUpdateDUTRPMMask(path string, rpm *ufslab.RPM) error {
+	if rpm == nil {
+		return status.Errorf(codes.InvalidArgument, "validateUpdateDUTMask - missing rpm parameters for %q", path)
+	}
+	switch path {
+	case "dut.rpm.host":
+		if rpm.GetPowerunitName() == "" {
+			return status.Errorf(codes.InvalidArgument, "validateUpdateDUTRPMMask - missing hostname for %q", path)
+		}
+	case "dut.rpm.outlet":
+		if rpm.GetPowerunitOutlet() == "" {
+			return status.Errorf(codes.InvalidArgument, "validateUpdateDUTRPMMask - missing outlet for %q", path)
+		}
+	default:
+		return status.Errorf(codes.InvalidArgument, "validateUpdateDUTRPMMask - unsupported update mask path %q", path)
+	}
+	return nil
+}
+
+// processUpdateMachineLSEUpdateMask process the update mask and returns the machine lse with updated parameters.
+func processUpdateMachineLSEUpdateMask(ctx context.Context, oldMachineLse, newMachineLse *ufspb.MachineLSE, mask *field_mask.FieldMask) (*ufspb.MachineLSE, error) {
+	// Extract all the peripherals to avoid doing it for every update in loop.
+	var oldServo, newServo *ufslab.Servo
+	var oldRPM, newRPM *ufslab.RPM
+	var oldPeripherals *ufslab.Peripherals
+	oldDut := oldMachineLse.GetChromeosMachineLse().GetDeviceLse().GetDut()
+	newDut := newMachineLse.GetChromeosMachineLse().GetDeviceLse().GetDut()
+	if oldDut != nil {
+		if oldPeripherals = oldDut.GetPeripherals(); oldPeripherals != nil {
+			oldServo = oldPeripherals.GetServo()
+			oldRPM = oldPeripherals.GetRpm()
+		}
+	}
+	if newDut != nil {
+		if newPeripherals := newDut.GetPeripherals(); newPeripherals != nil {
+			newServo = newPeripherals.GetServo()
+			newRPM = newPeripherals.GetRpm()
+		}
+	}
+	for _, path := range mask.Paths {
+		switch path {
+		case "machines":
+			// Get machine to get zone and rack info for machinelse table indexing
+			machine, err := GetMachine(ctx, newMachineLse.GetMachines()[0])
+			if err != nil {
+				return oldMachineLse, errors.Annotate(err, "Unable to get machine %s", newMachineLse.GetMachines()[0]).Err()
+			}
+			oldMachineLse.Machines = newMachineLse.GetMachines()
+			// Check permission
+			if err := util.CheckPermission(ctx, util.InventoriesUpdate, machine.GetRealm()); err != nil {
+				return oldMachineLse, err
+			}
+			setOutputField(ctx, machine, oldMachineLse)
+			if err := updateIndexingForMachineLSEResources(ctx, oldMachineLse, map[string]string{"zone": machine.GetLocation().GetZone().String()}); err != nil {
+				return oldMachineLse, errors.Annotate(err, "failed to update zone indexing").Err()
+			}
+		case "mlseprototype":
+			oldMachineLse.MachineLsePrototype = newMachineLse.GetMachineLsePrototype()
+		case "resourceState":
+			oldMachineLse.ResourceState = newMachineLse.GetResourceState()
+		case "tags":
+			oldMachineLse.Tags = mergeTags(oldMachineLse.GetTags(), newMachineLse.GetTags())
+		case "description":
+			oldMachineLse.Description = newMachineLse.Description
+		case "deploymentTicket":
+			oldMachineLse.DeploymentTicket = newMachineLse.GetDeploymentTicket()
+		default:
+			if strings.HasPrefix(path, "dut") {
+				if strings.HasPrefix(path, "dut.servo") {
+					oldPeripherals.Servo = processUpdateMachineLSEServoMask(oldServo, newServo, path)
+				}
+				if strings.HasPrefix(path, "dut.rpm") {
+					oldPeripherals.Rpm = processUpdateMachineLSERPMMask(oldRPM, newRPM, path)
+				}
+				oldDut = processUpdateMachineLSEDUTMask(oldDut, newDut, path)
+			}
+		}
+	}
+	// return existing/old machinelse with new updated values.
+	return oldMachineLse, nil
+}
+
+// processUpdateMachineLSEUDTMask returns updated dut with the new parameters from the mask.
+func processUpdateMachineLSEDUTMask(oldDut, newDut *ufslab.DeviceUnderTest, path string) *ufslab.DeviceUnderTest {
+	switch path {
+	case "dut.pools":
+		oldDut.Pools = newDut.GetPools()
+	}
+	return oldDut
+}
+
+// processUpdateMachineLSEServoMask returns servo with new updated params from the mask.
+func processUpdateMachineLSEServoMask(oldServo, newServo *ufslab.Servo, path string) *ufslab.Servo {
+	switch path {
+	case "dut.servo.hostname":
+		oldServo.ServoHostname = newServo.GetServoHostname()
+	case "dut.servo.port":
+		oldServo.ServoPort = newServo.GetServoPort()
+	case "dut.servo.serial":
+		oldServo.ServoSerial = newServo.GetServoSerial()
+	}
+	return oldServo
+}
+
+// processUpdateMacineLSERPMMask returns rpm with new updated params from the mask
+func processUpdateMachineLSERPMMask(oldRPM, newRPM *ufslab.RPM, path string) *ufslab.RPM {
+	switch path {
+	case "dut.rpm.host":
+		oldRPM.PowerunitName = newRPM.GetPowerunitName()
+	case "dut.rpm.outlet":
+		oldRPM.PowerunitOutlet = newRPM.GetPowerunitOutlet()
+	}
+	return oldRPM
 }
