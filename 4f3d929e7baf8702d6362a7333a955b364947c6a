@@ -16,6 +16,23 @@
       "message": "Other CLs in this review packet:\n1. crrev.com/c/2580661 (migrate build_parallels_image command to phosphorus)\n2. crrev.com/c/2580662 (adds build-parallels-image-save command, follows on from (1)); this CL\n3. crrev.com/c/2580921 (CIPD tool command protos, ProvisionRequest \u0026 SaveRequest)\n4. crrev.com/c/2580979 (recipes updates to use phosphorus instead of build_parallels_image).",
       "revId": "4f3d929e7baf8702d6362a7333a955b364947c6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ea5baf_09ce93ed",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/ufs/save.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-12-09T16:10:44Z",
+      "side": 1,
+      "message": "add license details at the top",
+      "revId": "4f3d929e7baf8702d6362a7333a955b364947c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
