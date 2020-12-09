@@ -739,6 +739,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50ffed3d_56b96c21",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-09T17:01:37Z",
+      "side": 1,
+      "message": "np. Take your time, Robbie.\n\n\n\u003e Perhaps we should just allow the source cache prefix to be set on Support3ppApi, like the package prefix is? \nSGTM. I can add this, if there is no objection :)",
+      "parentUuid": "b43ac989_3f7ec61f",
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0eef05bf_0e34a874",
         "filename": "recipes/recipe_modules/support_3pp/spec.proto",
         "patchSetId": 19
