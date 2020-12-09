@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9cccdd5a_19c60ac0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-09T04:44:06Z",
+      "side": 1,
+      "message": "Oops, second numbered line should say:\n2. crrev.com/c/2580662 (adds build-parallels-image-save command, follows on from (1)) \n(not \"follows on from (2)\")",
+      "parentUuid": "01ed7f02_ba5da4e1",
+      "revId": "c00cbf4c2ed474fe5dc093b2f9117c481ee47e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5be139a5_a5d6e326",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/common.go",
         "patchSetId": 2
