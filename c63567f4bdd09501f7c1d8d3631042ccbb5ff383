@@ -46,6 +46,30 @@
       },
       "revId": "c63567f4bdd09501f7c1d8d3631042ccbb5ff383",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4c731a2_67fb6549",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2020-12-09T17:42:46Z",
+      "side": 1,
+      "message": "Hrm, that\u0027s weird, I swear I looked at a build yesterday and didn\u0027t see that. Maybe I was looking at the wrong builder.\n\nIf the code is depending on that implicit behavior, maybe it should add a check to make sure the gitilesCommit really is being passed with a \u0027ref\u0027 value? That would make this assumption explicit and obvious, since I could see this breaking in a very confusing way if the trigger ever changes. And I think the tests could then even check that the expected flag is being added to the bot_update command-line, so if something ever changes in that API, it will break these tests and be caught.",
+      "parentUuid": "e0089e59_a3fba377",
+      "range": {
+        "startLine": 12,
+        "startChar": 25,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "c63567f4bdd09501f7c1d8d3631042ccbb5ff383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
