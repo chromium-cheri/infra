@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8418035b_406dcd16",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/fetch-crashes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-12-09T19:22:51Z",
+      "side": 1,
+      "message": "Nit to reduce indentation (IMO makes it more readable; feel free to ignore):\n\t\tif c.FilenameBase \u003d\u003d \"\" {\n\t\t\tcontinue\n\t\t}\n\t\tif _, ok :\u003d rtdCrashes[c.FilenameBase]; !ok {\n\t\t\textra \u003d append(extra, c.FilenameBase)\n\t\t}",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 3
+      },
+      "revId": "6c19d6c40c1c29081fd25867ba32d81da1e5c611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f37c6a4e_21de6269",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/fetch-crashes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-12-09T19:22:51Z",
+      "side": 1,
+      "message": "Can you add some helper methods here (suggestions below)? As it is, following the logic through this many nested loops/conditionals takes more concentration than I\u0027d like it to.",
+      "revId": "6c19d6c40c1c29081fd25867ba32d81da1e5c611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ac2220_12f30d49",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/fetch-crashes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-12-09T19:22:51Z",
+      "side": 1,
+      "message": "for _, g :\u003d range crashGlobs {\n\tcrashes, err :\u003d findRTDCrashesInGlob(g, crashes)\n\tif err !\u003d nil {\n\t\treturn nil, err\n\t}\n}",
+      "revId": "6c19d6c40c1c29081fd25867ba32d81da1e5c611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5355d81d_de5e69a6",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/fetch-crashes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-12-09T19:22:51Z",
+      "side": 1,
+      "message": "crashes, err :\u003d addCrashesInDir(d, crashes)",
+      "revId": "6c19d6c40c1c29081fd25867ba32d81da1e5c611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec50ec34_e72518df",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/fetch-crashes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-12-09T19:22:51Z",
+      "side": 1,
+      "message": "crashes, err :\u003d addCrashesInFile(f, crashes)",
+      "revId": "6c19d6c40c1c29081fd25867ba32d81da1e5c611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36b92936_ca14d207",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/fetch-crashes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2020-12-09T19:22:51Z",
+      "side": 1,
+      "message": "Nit: exit early to avoid extra indentation (feel free to ignore)\n\t\t\t\t\tif base \u003d\u003d \"\" {\n\t\t\t\t\t\tcontinue\n\t\t\t\t\t}\n\t\t\t\t\tif _, ok :\u003d crashes[base]; !ok || strings.HasSuffix(f.Name(), \".meta\") {\n\n\t\t\t\t\t\tcrashes[base] \u003d strings.TrimPrefix(filepath.Join(d, f.Name()), rootDir+\"/\")\n\t\t\t\t\t}",
+      "range": {
+        "startLine": 467,
+        "startChar": 5,
+        "endLine": 474,
+        "endChar": 5
+      },
+      "revId": "6c19d6c40c1c29081fd25867ba32d81da1e5c611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
