@@ -22,6 +22,30 @@
       },
       "revId": "ef6144fa65d459997ab916b1c112a07824135bce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "495922e1_d6f970f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2020-12-09T21:09:10Z",
+      "side": 1,
+      "message": "oops, that\u0027s what I get for copying the description from another CL like this one :). Thanks",
+      "parentUuid": "08bbe037_897cb600",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "ef6144fa65d459997ab916b1c112a07824135bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
