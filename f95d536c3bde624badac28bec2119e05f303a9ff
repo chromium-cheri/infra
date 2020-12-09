@@ -214,6 +214,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5db21ee_cf0dc6f8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-09T23:32:12Z",
+      "side": 1,
+      "message": "due to some manual/system mistakes there can be servos in a labstation not connected to any dut.\nnormally it shouldn\u0027t happen, But we see some cases in inventory v2 because of system bug\nSo if there is extra servo info in the labstation and it is not used, then add dut using the existing servo info will fail",
+      "parentUuid": "3eebaa34_1f7d59b2",
+      "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a7f1179_38cbfcc1",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
         "patchSetId": 7
