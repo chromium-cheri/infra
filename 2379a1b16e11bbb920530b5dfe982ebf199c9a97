@@ -70,6 +70,24 @@
       "parentUuid": "4f22df49_66d7e64b",
       "revId": "2379a1b16e11bbb920530b5dfe982ebf199c9a97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fdc111b_a7100c9c",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-09T01:15:28Z",
+      "side": 1,
+      "message": "I believe guocb was suggesting to use the implementation so we don\u0027t need to write our own.  We do need to modify it a little because it does local forwarding rather than the remote forwarding we need.\n\nThis CL is close to done though, which skews the cost-benefit.  I took a quick look and the code is meh.  It doesn\u0027t close the forwarded connections when the tunnel is closed (it\u0027s arguable whether that\u0027s desired, I would expect the connections to be closed as well).\n\nIf we do use it, we should put it in a third_party dir and get an extra review from chromium-third-party\n\nhttps://chromium.googlesource.com/chromium/src.git/+/master/docs/adding_to_third_party.md#get-a-review",
+      "parentUuid": "c3734c01_082f403c",
+      "revId": "2379a1b16e11bbb920530b5dfe982ebf199c9a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

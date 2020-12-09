@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d4bbaa3_37f15918",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-09T01:15:28Z",
+      "side": 1,
+      "message": "The way you approached this led you to extra complexity IMO.  My suggestion:\n\nIn NewTunnel:\n\n Start remote listening\n go func() {\n   \u003c- t.interrupt\n   t.Listener.Close() // this interrupts any t.Listener.Accept()\n }()\n go t.forward()\n\nthen\n\n func t.forward() {\n   for notDone {\n     c :\u003d t.Listener.Accept()\n     go func() {\n       cancel :\u003d make(chan struct{})\n       go func() {\n         \u003c- t.interrupt or \u003c- cancel\n         c.Close()\n       } ()\n       copy copy remote to local\n       close(cancel)\n     }()\n   }\n }\n\nabove is not guaranteed to be bug free nor was it refactored\n\nIt\u0027s probably cleaner to use context rather than channels for cancellation",
+      "revId": "dcc7185f212463c18c86ad5ea8186f64353ada3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b227f3a1_f70013cb",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-09T01:15:28Z",
+      "side": 1,
+      "message": "You can just close without the preceeding send.  A closed channel is like infinitely sending the zero value.",
+      "revId": "dcc7185f212463c18c86ad5ea8186f64353ada3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
