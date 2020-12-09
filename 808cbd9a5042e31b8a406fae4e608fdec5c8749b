@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25205217_18013997",
+        "filename": "infra/config/subprojects/luci-go.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-12-09T22:02:24Z",
+      "side": 1,
+      "message": "Note that here and in the infra repo, adding gosec like this will slightly change the behavior from before, because in the current configs, we have explicitly disabled gosec warning G204,G304 for infra and luci-go.\n\nIn order to avoid to be able to just specify only the name but keep the current behavior, I\u0027ll plan to change the analyzer to skip G204 and G304.",
+      "range": {
+        "startLine": 104,
+        "startChar": 23,
+        "endLine": 104,
+        "endChar": 28
+      },
+      "revId": "808cbd9a5042e31b8a406fae4e608fdec5c8749b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
