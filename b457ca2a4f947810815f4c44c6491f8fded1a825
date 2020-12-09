@@ -293,6 +293,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2606ff9_563ef603",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-09T21:02:55Z",
+      "side": 1,
+      "message": "There isn\u0027t an explicit policy, but 1 is preferred, as code should be read top-down.  For methods, they should come immediately after the type definition and any constructors\n\n type Blah struct{}\n\n func NewBlah() {}\n\n func (b Blah) SomeMethod() {}\n\ngo/go-style/guide#simplicity\n\nsimple code:\n\nIs easy to read from top to bottom",
+      "parentUuid": "63ce5b30_fe615101",
+      "revId": "b457ca2a4f947810815f4c44c6491f8fded1a825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a71acca_921d9d2b",
         "filename": "go/src/infra/cros/tlslib/provision.go",
         "patchSetId": 13
