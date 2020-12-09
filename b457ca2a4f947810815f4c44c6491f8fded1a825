@@ -309,6 +309,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24359ac2_79f6c743",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-09T21:13:15Z",
+      "side": 1,
+      "message": "Great to know! Will followup soon with cleanups",
+      "parentUuid": "d2606ff9_563ef603",
+      "revId": "b457ca2a4f947810815f4c44c6491f8fded1a825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a71acca_921d9d2b",
