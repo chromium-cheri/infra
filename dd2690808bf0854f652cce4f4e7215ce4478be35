@@ -721,6 +721,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b43ac989_3f7ec61f",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-12-09T03:04:58Z",
+      "side": 1,
+      "message": "Agree that moving the actual packages would be painful.\n\nMoving the source cache would be less painful (since it\u0027s only used by the 3pp recipe) but it still seems like something to be avoided if we can. It would complicate tracing the history of source packages.\n\nPerhaps we should just allow the source cache prefix to be set on Support3ppApi, like the package prefix is? That way chromium could set a source cache path that makes sense, but we wouldn\u0027t need to change it for infra 3pp.",
+      "parentUuid": "5711c610_abbecc97",
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0eef05bf_0e34a874",
         "filename": "recipes/recipe_modules/support_3pp/spec.proto",
         "patchSetId": 19
