@@ -93,3 +93,14 @@ try_builder(
         "manifests": ["infra/build/images/deterministic/luci"],
     },
 )
+
+try_builder(
+    name = "luci-go-tricium",
+    os = "Ubuntu-16.04",
+    recipe = "tricium_infra",
+    properties = {
+        "gclient_config_name": "luci_go",
+        "patch_root": "infra/go/src/go.chromium.org/luci",
+        "analyzers": ["Gosec", "Spacey", "Spellchecker"],
+    },
+)
