@@ -703,6 +703,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5711c610_abbecc97",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-12-09T00:29:53Z",
+      "side": 1,
+      "message": "(sorry if that question was obvious, I\u0027m still catching up from being on leave! I\u0027ll take a look at the doc :D)",
+      "parentUuid": "f4feb962_cd5ec32e",
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0eef05bf_0e34a874",
         "filename": "recipes/recipe_modules/support_3pp/spec.proto",
         "patchSetId": 19
