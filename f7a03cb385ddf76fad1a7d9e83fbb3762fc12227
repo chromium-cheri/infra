@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b0dec44_f4e19e86",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-09T21:48:18Z",
+      "side": 1,
+      "message": "\"It\u0027s not linked to any Asset\"? or sth more easily understandable for technicians assuming they know nothing about the internal structure of LSE (e.g. machine field)",
+      "range": {
+        "startLine": 159,
+        "startChar": 44,
+        "endLine": 159,
+        "endChar": 81
+      },
+      "revId": "f7a03cb385ddf76fad1a7d9e83fbb3762fc12227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab5124f_54990e42",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-09T21:48:18Z",
+      "side": 1,
+      "message": "if it\u0027s a batch update, this will cause some inconvenience. Before we have a feature for batch update, which is to add a common tag in deploy tags, e.g. DeploymentAttemptID:attempt_id.\n\nWhen we show the deploy link, we only show sth like \"swarming.appspot.com/*****\"?DeploymentAttemptID\u003dattempt_id\", instead of listing all individual deploy task URL, so that user can check all deploy tasks for one deployment attempt in one swarming page.\n\nShivas should support the same thing.",
+      "range": {
+        "startLine": 274,
+        "startChar": 1,
+        "endLine": 274,
+        "endChar": 192
+      },
+      "revId": "f7a03cb385ddf76fad1a7d9e83fbb3762fc12227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
