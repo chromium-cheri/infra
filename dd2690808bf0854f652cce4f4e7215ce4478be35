@@ -685,6 +685,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4feb962_cd5ec32e",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-09T00:25:03Z",
+      "side": 1,
+      "message": "Yes, that is the main purpose.\nThe design doc is https://docs.google.com/document/d/17etLZmpcvJpmGCUEWAnerHU1mwIwrOu6UaKhGkd7Vyw/edit?usp\u003dsharing, if interested.",
+      "parentUuid": "70b31be7_444766f5",
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0eef05bf_0e34a874",
         "filename": "recipes/recipe_modules/support_3pp/spec.proto",
         "patchSetId": 19
