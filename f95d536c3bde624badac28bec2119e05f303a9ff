@@ -88,6 +88,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a7f1179_38cbfcc1",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-09T00:15:37Z",
+      "side": 1,
+      "message": "could we compare the error msg to make sure it fails for this reason? similar for other tests.",
+      "range": {
+        "startLine": 110,
+        "startChar": 3,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4d1ff81_ee1a05db",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
         "patchSetId": 7
