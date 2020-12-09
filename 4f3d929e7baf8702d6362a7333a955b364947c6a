@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a24a05a1_0b5f05be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-09T04:42:09Z",
+      "side": 1,
+      "message": "Other CLs in this review packet:\n1. crrev.com/c/2580661 (migrate build_parallels_image command to phosphorus)\n2. crrev.com/c/2580662 (adds build-parallels-image-save command, follows on from (1)); this CL\n3. crrev.com/c/2580921 (CIPD tool command protos, ProvisionRequest \u0026 SaveRequest)\n4. crrev.com/c/2580979 (recipes updates to use phosphorus instead of build_parallels_image).",
+      "revId": "4f3d929e7baf8702d6362a7333a955b364947c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
