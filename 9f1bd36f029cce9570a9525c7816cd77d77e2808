@@ -16,6 +16,24 @@
       "message": "If we are updating the MachineLSE(Lab meta) and Machine(Dut meta), why do we need this API?",
       "revId": "9f1bd36f029cce9570a9525c7816cd77d77e2808",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f5cf8ae_0b34a410",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-09T21:18:51Z",
+      "side": 1,
+      "message": "I don\u0027t fully get the question, could you be more specific? \n\nSSW is only allowed to call this API to update things back. In addition to update dut state, we also update lab meta \u0026 dut meta inside this API.",
+      "parentUuid": "8b933baa_4933c789",
+      "revId": "9f1bd36f029cce9570a9525c7816cd77d77e2808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
