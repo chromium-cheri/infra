@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d5d74d1_cddca37d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122966
+      },
+      "writtenOn": "2020-12-10T17:10:13Z",
+      "side": 1,
+      "message": "Thanks for working on this Joey!",
+      "revId": "31a5a2b9385cc1b6adc0786a7d6c0a9e580b2bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5d1817d_9ddb12a1",
@@ -67,6 +84,24 @@
       "side": 1,
       "message": "Yeah, and also we should not mention test failure if the failure is not test-related.",
       "parentUuid": "0831b317_6b57698c",
+      "revId": "31a5a2b9385cc1b6adc0786a7d6c0a9e580b2bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "191ce928_a1c98bab",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1122966
+      },
+      "writtenOn": "2020-12-10T17:10:13Z",
+      "side": 1,
+      "message": "Are there other common failure types besides failing tests and infra failures? These are the two most common types of issues I encounter sheriffing, but could definitely be missing some!\n\n\nFor the label - could we drop in the label that\u0027s automatically added by the bug template? For Android tree that\u0027s sheriff-android, for other trees it\u0027d be something else.",
+      "parentUuid": "1bad7f85_006460cd",
       "revId": "31a5a2b9385cc1b6adc0786a7d6c0a9e580b2bba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
