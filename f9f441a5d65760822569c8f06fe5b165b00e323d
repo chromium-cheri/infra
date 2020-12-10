@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "756d8a18_ac495a7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-10T01:54:08Z",
+      "side": 1,
+      "message": "sorry for new comments",
+      "revId": "f9f441a5d65760822569c8f06fe5b165b00e323d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04075701_6826dcf0",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-10T01:54:08Z",
+      "side": 1,
+      "message": "I do not see servo_serial when you do deployment. It is not need for servo_v3 but required for labstations (servo_v4)",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 9
+      },
+      "revId": "f9f441a5d65760822569c8f06fe5b165b00e323d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d707b2_5e72fdb3",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-10T01:54:08Z",
+      "side": 1,
+      "message": "add_dut?",
+      "range": {
+        "startLine": 48,
+        "startChar": 7,
+        "endLine": 48,
+        "endChar": 14
+      },
+      "revId": "f9f441a5d65760822569c8f06fe5b165b00e323d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ac724c5_4a797918",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-10T01:54:08Z",
+      "side": 1,
+      "message": "add_dut?",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "f9f441a5d65760822569c8f06fe5b165b00e323d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee2759ec_1c6d7d64",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-10T01:54:08Z",
+      "side": 1,
+      "message": "old description?",
+      "range": {
+        "startLine": 58,
+        "startChar": 128,
+        "endLine": 58,
+        "endChar": 168
+      },
+      "revId": "f9f441a5d65760822569c8f06fe5b165b00e323d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89af8c2f_99470d70",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-10T01:54:08Z",
+      "side": 1,
+      "message": "old description?",
+      "range": {
+        "startLine": 59,
+        "startChar": 160,
+        "endLine": 59,
+        "endChar": 233
+      },
+      "revId": "f9f441a5d65760822569c8f06fe5b165b00e323d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d242bc_3ce9f403",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-10T01:54:08Z",
+      "side": 1,
+      "message": "old description?",
+      "range": {
+        "startLine": 60,
+        "startChar": 148,
+        "endLine": 60,
+        "endChar": 215
+      },
+      "revId": "f9f441a5d65760822569c8f06fe5b165b00e323d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af014b92_aeab7227",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-10T01:54:08Z",
+      "side": 1,
+      "message": "Do we want to verify servo-serial if servo does not have name \u0027servo\u0027?",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 3
+      },
+      "revId": "f9f441a5d65760822569c8f06fe5b165b00e323d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c759eec_4a88fe90",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-10T01:54:08Z",
+      "side": 1,
+      "message": "RPM is not critical as HTL does not use RPMs for DUTs and labstations. But if rpm provide then outlet has to be too.",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 3
+      },
+      "revId": "f9f441a5d65760822569c8f06fe5b165b00e323d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
