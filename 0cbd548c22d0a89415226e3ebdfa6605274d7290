@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1345aa39_d390d935",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-12-10T23:55:26Z",
+      "side": 1,
+      "message": "I\u0027m preparing a CL for switching off swarming/isolate support now even though I don\u0027t think we will actually deploy this immediately.\n\nI\u0027m planning to test this with tricium-dev before and after switching infra repo to recipe-based analyzers, so that I can confirm what it will do in those cases.",
+      "revId": "0cbd548c22d0a89415226e3ebdfa6605274d7290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
