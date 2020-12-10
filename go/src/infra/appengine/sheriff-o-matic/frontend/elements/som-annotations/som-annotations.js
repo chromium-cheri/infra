@@ -12,6 +12,24 @@ const ONE_MIN_MS = 1000 * 60;
 const MONORAIL_PROJECTS = ['chromium',
   'fuchsia', 'gn', 'monorail', 'v8', 'webrtc', 'angleproject'];
 
+const BUG_NOTE_TO_SHERIFFS = `
+------- Note to sheriffs -------
+
+For failing tests:
+Please file a separate bug for each failing test suite, filling in the requested information (<in angle brackets>).
+
+Add a component so that bugs end up in the appropriate triage queue, and assign an owner if possible.
+
+If applicable, also include a sample stack trace, link to the flakiness dashboard, and/or post-test screenshot to help with future debugging.
+
+If a culprit CL can be identified, revert the CL. Otherwise, disable the test. When either action is complete and the issue no longer requires sheriff attention, remove the sheriff-android label.
+
+For infra failures:
+See go/bugatrooper for instructions and bug templates
+
+------------------------------
+`;
+
 class SomAnnotations extends Polymer.mixinBehaviors([
   AnnotationManagerBehavior,
   PostBehavior,
@@ -203,11 +221,10 @@ class SomAnnotations extends Polymer.mixinBehaviors([
 
     let bugSummary = 'Bug filed from Sheriff-o-Matic';
 
-    if (alerts) {
+    if (alerts && alerts.length) {
+      bugSummary = this._summaryForBug(alerts[0]);
       if (alerts.length > 1) {
-        bugSummary = `${alerts[0].title} and ${alerts.length - 1} other alerts`;
-      } else if (alerts.length) {
-        bugSummary = alerts[0].title;
+        bugSummary += ` and ${alerts.length - 1} other alerts`;
       }
     }
 
@@ -299,20 +316,29 @@ class SomAnnotations extends Polymer.mixinBehaviors([
     return s;
   }
 
+  _summaryForBug(alert) {
+    if (alert.extension && alert.extension.builders &&
+        alert.extension.builders.length == 1) {
+      return `<insert test name/suite> is failing on builder "${alert.extension.builders[0].name}"`;
+    }
+    return alert.title;
+  }
+
   _commentForBug(alerts) {
     return alerts.reduce((comment, alert) => {
-      let result = alert.title + '\n\n';
-      if (alert.extension) {
-        if (alert.extension.builders && alert.extension.builders.length > 0) {
-          const failuresInfo = [];
-          for (const builder of alert.extension.builders) {
-            failuresInfo.push(this._builderFailureInfo(builder));
-          }
-          result += 'List of failed builders:\n\n' +
-                    failuresInfo.join('\n--------------------\n') + '\n\n';
+      let result = '';
+      if (alert.extension && alert.extension.builders && alert.extension.builders.length > 0) {
+        result += `<insert test name/suite> is failing in step "${alert.extension.reason.step}" on builder "${alert.extension.builders[0].name}"\n\n`;
+        const failuresInfo = [];
+        for (const builder of alert.extension.builders) {
+          failuresInfo.push(this._builderFailureInfo(builder));
         }
+        result += 'List of failed builders:\n\n' +
+                  failuresInfo.join('\n--------------------\n') + '\n';
+      } else {
+        result = alert.title + '\n\n';
       }
-      return comment + result;
+      return comment + result + BUG_NOTE_TO_SHERIFFS;
     }, '');
   }
 
