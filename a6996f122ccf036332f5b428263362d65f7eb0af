@@ -22,6 +22,47 @@
       },
       "revId": "a6996f122ccf036332f5b428263362d65f7eb0af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "054e2dd4_a7b1aa51",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-12-10T00:11:09Z",
+      "side": 1,
+      "message": "Indeed, it\u0027s not a good answer in general -- but then again, infra and luci-go are the only places where the Gosec analyzer is used, and the main places where it\u0027s likely to be used in the future as well.",
+      "parentUuid": "1fe35758_8e6cef13",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "a6996f122ccf036332f5b428263362d65f7eb0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccc30fd3_3d5e01a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-12-10T00:11:09Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "a6996f122ccf036332f5b428263362d65f7eb0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
