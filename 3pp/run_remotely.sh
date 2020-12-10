@@ -92,13 +92,8 @@ done
 set -x
 # pick a super-vanilla builder
 led get-builder -canary 'luci.infra-internal.try:infra-internal-presubmit' | \
-  # Remove the first task slice; we don't want its named cache entry for the
-  # builder, and swarming prevents us from triggering a task with two identical
-  # task slices (which, if we remove the named cache, the two slices will be the
-  # same).
-  python $SCRIPT_DIR/run_remotely_tweak_task.py | \
   # Tweak dimensions
-  led edit -d builder= -d caches= -d os=$TARG_OS | \
+  led edit -d builder= -d caches= -d os=$TARG_OS -d role=docker | \
   # Remove LUCI global properties
   led edit -p buildbucket= -p buildername= -p buildnumber= | \
   # Remove 'infra-try-presubmit' properties
@@ -130,10 +125,9 @@ REF=$(python ./run_remotely_extract_repo_ref.py ref < $RAW_TMP)
 rm $RAW_TMP
 
 set -x
-led edit \
-  -p 'package_locations=[{"repo": "'"$REPO"'", "ref": "'"$REF"'", "subdir": "3pp"}]' \
-  < $TMPFILE | \
-led launch
+cat $TMPFILE | led edit \
+  -p 'package_locations=[{"repo": "'"$REPO"'", "ref": "'"$REF"'", "subdir": "3pp"}]' > aaa
+#led launch
 set +x
 
 rm $TMPFILE
