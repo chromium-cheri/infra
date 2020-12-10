@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32650159_a186dade",
+        "filename": "recipes/recipes/refresh_weblayer_skew_tests.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2020-12-10T16:56:06Z",
+      "side": 1,
+      "message": "Nit: I\u0027d just hard-code this (and remove the \"os\" dependency), since it\u0027s kind of arbitrary anyway (i.e. nothing requires this builder/recipe name relationship, and either could change at any time).",
+      "revId": "84fc2bf5e5474cb1f39c807524abd6baa29230b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
