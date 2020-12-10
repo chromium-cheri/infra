@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17923b80_cf66a7b7",
+        "filename": "infra/config/subprojects/luci-go.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-12-10T22:05:14Z",
+      "side": 1,
+      "message": "try_build implies to be a trybot, how about `in_cq \u003d True` instead?",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 17
+      },
+      "revId": "a40ae966bd69ffdb1724888c3beff62e3ebd6274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
