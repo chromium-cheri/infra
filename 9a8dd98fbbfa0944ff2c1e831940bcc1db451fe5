@@ -63,6 +63,30 @@
       },
       "revId": "9a8dd98fbbfa0944ff2c1e831940bcc1db451fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aca495f3_b6538e96",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-10T00:23:12Z",
+      "side": 1,
+      "message": "Removed the deploy flag. Changed ufs flag to ignore-ufs. Now the deploy task can be run with only hostname and pools given.",
+      "parentUuid": "f473e981_f1e20e67",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 68
+      },
+      "revId": "9a8dd98fbbfa0944ff2c1e831940bcc1db451fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
