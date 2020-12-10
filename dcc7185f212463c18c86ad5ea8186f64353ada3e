@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ac14c4_43e589c7",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-10T01:23:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d4bbaa3_37f15918",
+      "revId": "dcc7185f212463c18c86ad5ea8186f64353ada3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b227f3a1_f70013cb",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-09T01:15:28Z",
       "side": 1,
       "message": "You can just close without the preceeding send.  A closed channel is like infinitely sending the zero value.",
+      "revId": "dcc7185f212463c18c86ad5ea8186f64353ada3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "690ae730_e68ba9a3",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-10T01:23:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b227f3a1_f70013cb",
       "revId": "dcc7185f212463c18c86ad5ea8186f64353ada3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
