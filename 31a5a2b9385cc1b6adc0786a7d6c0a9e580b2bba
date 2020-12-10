@@ -33,6 +33,24 @@
       "message": "I think you added this for every SoM tree. I suppose we only do it for android tree?",
       "revId": "31a5a2b9385cc1b6adc0786a7d6c0a9e580b2bba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0831b317_6b57698c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-12-10T05:31:45Z",
+      "side": 1,
+      "message": "I was about to say it\u0027s not android-specific and we should just use it for everyone, but then I realised it mentions the \"sheriff-android\" label 😞\n\nWill look at this again on Monday and figure out the cleanest way to avoid applying android-specific instructions to non-android trees. In general I think most of this change should also apply to the other trees though.",
+      "parentUuid": "b5d1817d_9ddb12a1",
+      "revId": "31a5a2b9385cc1b6adc0786a7d6c0a9e580b2bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
