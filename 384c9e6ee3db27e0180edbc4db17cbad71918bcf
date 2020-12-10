@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49fc8475_02c8d1e7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-10T23:52:05Z",
+      "side": 1,
+      "message": "This should be inside transaction.",
+      "revId": "384c9e6ee3db27e0180edbc4db17cbad71918bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
