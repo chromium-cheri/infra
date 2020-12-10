@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d085a986_7f728c3e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-10T09:32:05Z",
+      "side": 1,
+      "message": "could we make all naming change to a separate CL? hard to distinguish the real change here..",
+      "range": {
+        "startLine": 169,
+        "startChar": 9,
+        "endLine": 169,
+        "endChar": 19
+      },
+      "revId": "9bc356813cef8bf20e58018f4637751c17ae5e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc71cafd_4b710e4a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-10T09:32:05Z",
+      "side": 1,
+      "message": "if mask \u003d\u003d nil, could we return at the beginning?",
+      "range": {
+        "startLine": 385,
+        "startChar": 37,
+        "endLine": 385,
+        "endChar": 41
+      },
+      "revId": "9bc356813cef8bf20e58018f4637751c17ae5e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fc1dcd4_29e2fda9",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-10T09:32:05Z",
+      "side": 1,
+      "message": "is it possible that deviceLSE or dut \u003d\u003d nil? What happened then?",
+      "range": {
+        "startLine": 392,
+        "startChar": 2,
+        "endLine": 392,
+        "endChar": 26
+      },
+      "revId": "9bc356813cef8bf20e58018f4637751c17ae5e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "630f8ede_38d5d35c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-10T09:32:05Z",
+      "side": 1,
+      "message": "one line between Convey",
+      "range": {
+        "startLine": 396,
+        "startChar": 2,
+        "endLine": 396,
+        "endChar": 54
+      },
+      "revId": "9bc356813cef8bf20e58018f4637751c17ae5e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65b29304_fb7d6d8d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-10T09:32:05Z",
+      "side": 1,
+      "message": "non-existent as above",
+      "range": {
+        "startLine": 408,
+        "startChar": 27,
+        "endLine": 408,
+        "endChar": 39
+      },
+      "revId": "9bc356813cef8bf20e58018f4637751c17ae5e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cf46118_ec5f37c3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-10T09:32:05Z",
+      "side": 1,
+      "message": "Google\u0027s best practice in unittest: one testing case should be in one test. All the following verification for masks should be in several Convey. You could extract the above preparations to a helper func.",
+      "range": {
+        "startLine": 540,
+        "startChar": 3,
+        "endLine": 550,
+        "endChar": 32
+      },
+      "revId": "9bc356813cef8bf20e58018f4637751c17ae5e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
