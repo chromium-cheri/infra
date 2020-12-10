@@ -40,7 +40,7 @@ func TestDecodePubsubMessage(t *testing.T) {
 	Convey("Test Environment", t, func() {
 		ctx := triciumtest.Context()
 		Convey("Decodes pubsub message without error", func() {
-			_, _, _, err := decodePubsubMessage(ctx, msg)
+			_, _, err := decodePubsubMessage(ctx, msg)
 			So(err, ShouldBeNil)
 		})
 	})

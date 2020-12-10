@@ -36,33 +36,25 @@ type PatchDetails struct {
 
 // TriggerParameters contains the parameters for a Trigger call to a TaskServerAPI.
 type TriggerParameters struct {
-	Server           string
-	IsolateServerURL string
-	Worker           *admin.Worker
-	WorkerIsolate    string
-	PubsubUserdata   string
-	Tags             []string
-	Patch            PatchDetails
+	Server         string
+	Worker         *admin.Worker
+	PubsubUserdata string
+	Tags           []string
+	Patch          PatchDetails
 }
 
 // TriggerResult contains the return value of a Trigger call to a TaskServerAPI.
 //
-// One and only one of TaskID and BuildID should be populated.
-// TaskID is the string representation of the ID of the triggered swarming task
 // BuildID is the int64 representation of the ID of the triggered buildbucket build
 type TriggerResult struct {
-	TaskID  string
 	BuildID int64
 }
 
 // CollectParameters contains the parameters for a Collect call to a TaskServerAPI.
 //
-// One and only one of TaskID and BuildID should be populated.
-// TaskID is the string representation of the ID of the collected swarming task
-// BuildID is the int64 representation of the ID of the collected buildbucket build
+// BuildID is the int64 representation of the ID of the collected buildbucket build.
 type CollectParameters struct {
 	Server  string
-	TaskID  string
 	BuildID int64
 }
 
@@ -72,10 +64,6 @@ type CollectParameters struct {
 type CollectResult struct {
 	// State is the current status of the task (can be PENDING, SUCCESS, or FAILURE)
 	State ResultState
-	// IsolatedOutputHash is the data value of a completed Swarming task; if this
-	// is given, then IsolatedNamespace is also required.
-	IsolatedOutputHash string
-	IsolatedNamespace  string
 	// BuildbucketOutput is the data value of a completed Buildbucket build,
 	// which is the JSON serialization of the Results protobuf message; it
 	// should be deserialized with jsonpb since fields use camelCase names.
@@ -119,7 +107,7 @@ type mockTaskServerAPI struct {
 //
 // For any testing actually using the return value, create a new mock.
 func (mockTaskServerAPI) Trigger(c context.Context, params *TriggerParameters) (*TriggerResult, error) {
-	return &TriggerResult{TaskID: "mocktaskid"}, nil
+	return &TriggerResult{BuildID: int64(123)}, nil
 }
 
 // Collect is a mock function for the MockTaskServerAPI.
@@ -127,8 +115,6 @@ func (mockTaskServerAPI) Trigger(c context.Context, params *TriggerParameters) (
 // For any testing actually using the return value, create a new mock.
 func (mockTaskServerAPI) Collect(c context.Context, params *CollectParameters) (*CollectResult, error) {
 	return &CollectResult{
-		State:              Success,
-		IsolatedOutputHash: "mockisolatedoutput",
-		IsolatedNamespace:  "mockisolatednamespace",
+		State: Success,
 	}, nil
 }
