@@ -94,6 +94,30 @@
       },
       "revId": "c63567f4bdd09501f7c1d8d3631042ccbb5ff383",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76bd710b_4238f431",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2020-12-10T16:56:33Z",
+      "side": 1,
+      "message": "That\u0027s perfect, thanks!",
+      "parentUuid": "ad8f4f90_83aea20e",
+      "range": {
+        "startLine": 12,
+        "startChar": 25,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "c63567f4bdd09501f7c1d8d3631042ccbb5ff383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
