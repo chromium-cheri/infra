@@ -650,9 +650,9 @@ class SyncBuildTest(BaseTest):
 
     self.build_token = 'beeff00d'
     self.gen_build_token_mock = self.patch(
-        'tokens.generate_build_token',
+        'tokens.generate_build_token_async',
         autospec=True,
-        return_value=self.build_token,
+        return_value=future(self.build_token),
     )
 
     self.task_def = {'is_task_def': True, 'task_slices': [{
@@ -705,8 +705,9 @@ class SyncBuildTest(BaseTest):
   def test_build_entity_without_update_token(self):
     net.json_request_async.return_value = future({'task_id': 'x'})
 
-    # if the build entity has no update_token, then tokens.generate_build_token
-    # should be called with the build_id to generate a new token.
+    # if the build entity has no update_token, then
+    # tokens.generate_build_token_async should be called with the build_id to
+    # generate a new token.
     self.build.update_token = None
     self.build_bundle.put()
     swarming._sync_build(self.build.proto.id, 0)
@@ -730,8 +731,8 @@ class SyncBuildTest(BaseTest):
   def test_build_entity_with_update_token(self):
     net.json_request_async.return_value = future({'task_id': 'x'})
 
-    # if the build entity has a update_token, then tokens.generate_build_token
-    # should not be called.
+    # if the build entity has a update_token, then
+    # tokens.generate_build_token_async should not be called.
     self.build.update_token = 'different_token'
     self.build_bundle.put()
     swarming._sync_build(self.build.proto.id, 0)

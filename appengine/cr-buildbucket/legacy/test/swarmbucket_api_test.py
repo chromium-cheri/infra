@@ -239,9 +239,9 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
 
   def test_get_task_def(self):
     self.patch(
-        'tokens.generate_build_token',
+        'tokens.generate_build_token_async',
         autospec=True,
-        return_value='beeff00d',
+        return_value=future('beeff00d'),
     )
 
     req = {

@@ -272,7 +272,7 @@ class BuildRequest(_BuildRequestBase):
         create_time=now,
         never_leased=self.lease_expiration_date is None,
         retry_of=self.retry_of,
-        update_token=tokens.generate_build_token(build_id),
+        update_token=(yield tokens.generate_build_token_async(build_id)),
     )
 
     if sbr.HasField('notify'):

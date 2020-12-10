@@ -11,5 +11,5 @@ class BuildTokenTests(testing.AppengineTestCase):
 
   def test_roundtrip_simple(self):
     build_id = 1234567890
-    token = tokens.generate_build_token(build_id)
-    tokens.validate_build_token(token, build_id)
+    token = tokens.generate_build_token_async(build_id).get_result()
+    tokens.validate_build_token_async(token, build_id).get_result()

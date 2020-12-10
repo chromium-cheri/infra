@@ -230,10 +230,10 @@ class UpdateBuildTests(BaseTestCase):
 
   def setUp(self):
     super(UpdateBuildTests, self).setUp()
-    self.validate_build_token = self.patch(
-        'tokens.validate_build_token',
+    self.validate_build_token_async = self.patch(
+        'tokens.validate_build_token_async',
         autospec=True,
-        return_value=None,
+        return_value=future(None),
     )
 
     self.can_update_build_async = self.patch(
@@ -484,7 +484,10 @@ class UpdateBuildTests(BaseTestCase):
   def test_invalid_token(self):
     test_util.build(id=123).put()
 
-    self.validate_build_token.side_effect = auth.InvalidTokenError
+    @ndb.tasklet
+    def invalid_token(*_args):
+      raise auth.InvalidTokenError()
+    self.validate_build_token_async.side_effect = invalid_token
 
     build = build_pb2.Build(
         id=123,

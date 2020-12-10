@@ -4,6 +4,8 @@
 
 """Provides functions for handling tokens."""
 
+from google.appengine.ext import ndb
+
 from components import auth
 import model
 
@@ -19,11 +21,11 @@ def _token_message(build_id):
   return str(build_id)
 
 
-def generate_build_token(build_id):
+def generate_build_token_async(build_id):
   """Returns a token associated with the build."""
-  return BuildToken.generate(_token_message(build_id))
+  return BuildToken.generate_async(_token_message(build_id))
 
 
-def validate_build_token(token, build_id):
+def validate_build_token_async(token, build_id):
   """Raises auth.InvalidTokenError if the token is invalid."""
-  return BuildToken.validate(token, _token_message(build_id))
+  return BuildToken.validate_async(token, _token_message(build_id))

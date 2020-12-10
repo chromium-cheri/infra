@@ -549,7 +549,9 @@ def _create_swarming_task(build):
 
   # Insert secret bytes.
   # TODO(crbug/1110990): raise an exception if build.update_token is empty.
-  build_token = build.update_token or tokens.generate_build_token(build_id)
+  build_token = (
+      build.update_token or
+      tokens.generate_build_token_async(build_id).get_result())
   secrets = launcher_pb2.BuildSecrets(
       build_token=build_token,
       resultdb_invocation_update_token=build.resultdb_update_token,

@@ -317,7 +317,8 @@ def search_builds_async(req, res, _ctx, mask):
   )
 
 
-def validate_build_token(build, ctx):
+@ndb.tasklet
+def validate_build_token_async(build, ctx):
   """Validates build token stored in RPC metadata."""
   metadata = dict(ctx.invocation_metadata())
   token = metadata.get(BUILD_TOKEN_HEADER)
@@ -334,7 +335,7 @@ def validate_build_token(build, ctx):
     # TODO(crbug.com/1110990): if build.update_token is set and matched with
     # the token from the request, skip validation on the MAC tag,
     # but validate the version, timestamp, and expiration of the token.
-    tokens.validate_build_token(token, build.key.id())
+    yield tokens.validate_build_token_async(token, build.key.id())
   except auth.InvalidTokenError as e:
     raise StatusError(prpc.StatusCode.UNAUTHENTICATED, '%s', e.message)
 
@@ -403,7 +404,7 @@ def update_build_async(req, _res, ctx, _mask):
     raise ndb.Return(build)
 
   build = yield get_async()
-  validate_build_token(build, ctx)
+  yield validate_build_token_async(build, ctx)
 
   # Prepare a field mask to merge req.build into model.Build.proto.
   build_mask = protoutil.Mask.from_field_mask(
