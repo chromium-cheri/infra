@@ -4,6 +4,7 @@
 
 import ast
 import contextlib
+import os
 import re
 
 from recipe_engine import post_process
@@ -18,6 +19,7 @@ DEPS = [
   'depot_tools/gclient',
   'depot_tools/git',
   'depot_tools/git_cl',
+  'recipe_engine/buildbucket',
   'recipe_engine/cipd',
   'recipe_engine/context',
   'recipe_engine/file',
@@ -347,7 +349,7 @@ def RunSteps(api):
   api.gclient.set_config('chromium_no_telemetry_dependencies')
   api.gclient.apply_config('android')
   # Checkout chromium/src at ToT
-  api.bot_update.ensure_checkout(with_tags=True)
+  api.bot_update.ensure_checkout()
   # Ensure GOMA is installed
   api.goma.ensure_goma()
   # start the GOMA proxy
@@ -438,6 +440,7 @@ def GenTests(api):
   },
 }
 """
+  builder_name = os.path.basename(__file__).replace('.py', '').replace('_', '-')
 
   def cipd_step_data(version, instances=0):
     return api.step_data(
@@ -460,13 +463,27 @@ def GenTests(api):
 
   yield api.test(
       'basic',
+      api.buildbucket.ci_build(
+          project='infra',
+          bucket='tasks',
+          builder=builder_name,
+          git_repo='https://chromium.googlesource.com/chromium/src',
+          revision='a' * 40,
+          git_ref='refs/tags/82.0.4000.90') +
       api.properties(chrome_version='82.0.4000.90') +
       milestone_json_step_datas(['4000', '4103', '3900', '3300']) +
       api.step_data('Read %s' % VARIANTS_PYL_PATH,
           api.file.read_text(TEST_VARIANTS_PYL)) +
       api.path.exists(api.path['cleanup'].join('binaries')) +
       cipd_step_data('82.0.4000.90') +
-      chrome_version_step_data('82.0.4000.90'))
+      chrome_version_step_data('82.0.4000.90') +
+      # "--refs refs/tags/<chrome version>" will be implicitly
+      # passed as an arg to bot_update.py because the ref is
+      # passed to this recipe in the gitilesCommit input dictionary.
+      # We need to make sure that we pass this arg or else we won't
+      # be able to checkout the tag.
+      api.post_process(post_process.StepCommandContains, 'bot_update',
+                       ["--refs", "refs/tags/82.0.4000.90"]))
 
   yield api.test(
       'build_fails',
