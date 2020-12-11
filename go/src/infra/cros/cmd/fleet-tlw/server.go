@@ -6,21 +6,36 @@ package main
 
 import (
 	"context"
+	"infra/libs/sshtunnel"
 	"net"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+
+	"golang.org/x/crypto/ssh"
 )
 
 type server struct {
 	tls.UnimplementedWiringServer
+	sshConfig *ssh.ClientConfig
+	tPool     *sshtunnel.Pool
+}
+
+func newServer(clientConfig *ssh.ClientConfig) server {
+	s := server{
+		sshConfig: clientConfig,
+		tPool:     sshtunnel.NewPool(),
+	}
+	return s
 }
 
 func (s server) Serve(l net.Listener) error {
 	server := grpc.NewServer()
 	tls.RegisterWiringServer(server, &s)
+	s.tPool = sshtunnel.NewPool()
+	defer s.tPool.Close()
 	return server.Serve(l)
 }
 
