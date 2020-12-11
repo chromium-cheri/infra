@@ -55,7 +55,8 @@ The input and output types that Tricium Analyzers can take are defined in
     analyzer directories like [../functions/spellchecker].
 
 All legacy analyzers take FILES input, and all recipe analyzers take
-GIT_FILE_DETAILS. All analyzers produce RESULTS.
+GIT_FILE_DETAILS (although in fact recipes don't use this). All analyzers
+produce RESULTS.
 
 ### Linters
 
@@ -252,7 +253,7 @@ release a new version, the following is a general process for release:
 
 First, test locally; try both unit tests and a test-invocation on sample input.
 Note, you can run Go unit tests by running `go test ./...`. Make sure you run
-this on a machine that is binary-compatible with the actual Swarming task
+this on a machine that is binary-compatible with the production execution
 environment.
 
 Optionally, you could **try with a local devserver instance of Tricium**
