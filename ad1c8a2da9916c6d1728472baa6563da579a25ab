@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66242c23_9fee353c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311766
+      },
+      "writtenOn": "2020-12-11T18:46:02Z",
+      "side": 1,
+      "message": "Hi Michael\n\nThis CL makes the bot_update step ignore the input ref in the gitilesCommit dictionary in the\nrefresh-weblayer-skew-tests recipe. The bot_update step was having trouble doing the \"gclient sync\"\nstep in bot_update.py when checking out the revision for the chrome version tag. Checking out\ntip of tree while fetching the tag\u0027s ref worked when I ran the recipe locally.\n\nPTAL\nRegards\nRakib Hasan",
+      "revId": "ad1c8a2da9916c6d1728472baa6563da579a25ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
