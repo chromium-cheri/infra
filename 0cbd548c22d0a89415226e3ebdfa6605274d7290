@@ -16,6 +16,69 @@
       "message": "I\u0027m preparing a CL for switching off swarming/isolate support now even though I don\u0027t think we will actually deploy this immediately.\n\nI\u0027m planning to test this with tricium-dev before and after switching infra repo to recipe-based analyzers, so that I can confirm what it will do in those cases.",
       "revId": "0cbd548c22d0a89415226e3ebdfa6605274d7290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c526cdc3_7a637637",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-12-11T02:32:21Z",
+      "side": 1,
+      "message": "Looks good. Have you tried deploying this to dev?",
+      "revId": "0cbd548c22d0a89415226e3ebdfa6605274d7290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb63d0f9_fa20446c",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-12-11T02:32:21Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 14,
+        "startChar": 75,
+        "endLine": 14,
+        "endChar": 78
+      },
+      "revId": "0cbd548c22d0a89415226e3ebdfa6605274d7290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac1df67d_7deecb4c",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_trigger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-12-11T02:32:21Z",
+      "side": 1,
+      "message": "here is fine for consistency, but in new code erorrs.New() is fine (so long errors is a LUCI package)",
+      "range": {
+        "startLine": 85,
+        "startChar": 16,
+        "endLine": 85,
+        "endChar": 52
+      },
+      "revId": "0cbd548c22d0a89415226e3ebdfa6605274d7290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
