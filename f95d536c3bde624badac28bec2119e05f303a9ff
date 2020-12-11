@@ -232,6 +232,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0873dd10_352e78f0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-11T20:12:40Z",
+      "side": 1,
+      "message": "I\u0027ve removed the validation check for now. Just keeping the servo serial check wouldn\u0027t make sense a we delete the old servo and add new one on update, which means the servo serial duplication should not be an issue when doing an update. But, when creating a new DUT we should check if there is a servo with the same serial on the labstation and replace it. Which means modifying this https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/unifiedfleet/app/controller/machine_lse.go;l\u003d849?q\u003dappendServoEntryToLabstation\u0026ss\u003dchromium%2Finfra%2Finfra from doing a blind update to check and update/replace. \n\nWill upload a different CL for that change",
+      "parentUuid": "e5db21ee_cf0dc6f8",
+      "revId": "f95d536c3bde624badac28bec2119e05f303a9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a7f1179_38cbfcc1",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
         "patchSetId": 7
