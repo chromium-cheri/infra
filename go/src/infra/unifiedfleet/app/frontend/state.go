@@ -18,6 +18,7 @@ import (
 	api "infra/unifiedfleet/api/v1/rpc"
 	"infra/unifiedfleet/app/controller"
 	"infra/unifiedfleet/app/external"
+	"infra/unifiedfleet/app/util"
 )
 
 // ImportStates imports states of crimson objects.
@@ -127,5 +128,25 @@ func (fs *FleetServerImpl) UpdateDutState(ctx context.Context, req *api.UpdateDu
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
-	return nil, nil
+	osCtx, err := util.SetupDatastoreNamespace(ctx, util.OSNamespace)
+	if err != nil {
+		logging.Debugf(ctx, "Failed to set os namespace in context: %s", err.Error())
+		return nil, errors.Annotate(err, "UpdateDutState - Fail to set os namespace").Err()
+	}
+
+	if err := controller.UpdateDutMeta(osCtx, req.GetDutMeta()); err != nil {
+		logging.Errorf(ctx, "fail to update dut meta: %s", err.Error())
+		return nil, err
+	}
+
+	if err := controller.UpdateLabMeta(osCtx, req.GetLabMeta()); err != nil {
+		logging.Errorf(ctx, "fail to update lab meta: %s", err.Error())
+		return nil, err
+	}
+
+	res, err := controller.UpdateDutState(osCtx, req.GetDutState())
+	if err != nil {
+		return nil, err
+	}
+	return res, nil
 }
