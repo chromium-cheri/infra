@@ -326,20 +326,13 @@ def should_create_skew_test(version, milestones):
 
 def RunSteps(api):
   # Get Chromium version to build skew tests for
-  input_ref = api.buildbucket.gitiles_commit.ref
   version = api.properties.get('chrome_version')
 
-  assert input_ref, (
-      'Triggerers for this recipe need to add the git ref to the '
-      'gitilesCommit dictionary.')
   assert version, (
       'Recipe needs to be initialized with chromium'
       ' version in input properties')
   assert re.match(CHROMIUM_VERSION_REGEX, version), ('%r does not match the'
                                                      ' chromium version regex.')
-  assert input_ref == 'refs/tags/%s' % version, (
-      'Triggerers need to pass the git ref for the chrome version '
-      'git tag to the gitilesCommit dictionary.')
 
   # Get milestones
   milestones = api.chromiumdash.milestones(
@@ -356,8 +349,15 @@ def RunSteps(api):
   # Set gclient config
   api.gclient.set_config('chromium_no_telemetry_dependencies')
   api.gclient.apply_config('android')
-  # Checkout chromium/src at ToT
-  api.bot_update.ensure_checkout()
+
+  # Checkout chromium/src at ToT and also fetch the git ref for
+  # the chrome version git tag. If we don't ingore the ref inputted
+  # with the gitilesCommit, then bot_update.py will attempt to
+  # checkout the revision for git tag. The 'gclient sync' call
+  # within bot_update.py will fail for this revision.
+  api.bot_update.ensure_checkout(
+      ignore_input_commit=True, refs=['refs/tags/%s' % version])
+
   # Ensure GOMA is installed
   api.goma.ensure_goma()
   # start the GOMA proxy
@@ -488,13 +488,11 @@ def GenTests(api):
       api.path.exists(api.path['cleanup'].join('binaries')) +
       cipd_step_data('82.0.4000.90') +
       chrome_version_step_data('82.0.4000.90') +
-      # "--refs refs/tags/<chrome version>" will be implicitly
-      # passed as an arg to bot_update.py because the ref is
-      # passed to this recipe in the gitilesCommit input dictionary.
-      # We need to make sure that we pass this arg or else we won't
-      # be able to checkout the tag.
+      # We need to make sure we checkout chromium/src at tip of tree
+      # and also fetch the ref for chrome version git tag 82.0.4000.90.
       api.post_process(post_process.StepCommandContains, 'bot_update',
-                       ["--refs", "refs/tags/82.0.4000.90"]))
+                       ["--revision", "src@HEAD",
+                        "--refs", "refs/tags/82.0.4000.90"]))
 
   yield api.test(
       'build_fails',
