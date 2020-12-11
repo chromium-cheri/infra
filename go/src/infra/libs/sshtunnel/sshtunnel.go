@@ -119,6 +119,18 @@ func (t *Tunnel) closeConn(conn net.Conn, done <-chan struct{}) {
 	}
 }
 
+// IsAlive checks if the Tunnel is alive.
+func (t *Tunnel) IsAlive() bool {
+	// TODO(sanikak): this method probably needs to be a little more robust. But
+	// for now, checking if the interrupt channel is open works.
+	select {
+	case <-t.interrupt:
+		return false
+	default:
+	}
+	return true
+}
+
 // RemoteAddr returns the address and port on which the service is
 // running on the remote device.
 func (t *Tunnel) RemoteAddr() net.Addr {
