@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bdf9eb5_774e8732",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-12-11T17:33:20Z",
+      "side": 1,
+      "message": "Groups are both users and groups.\ngoing with LookupUserGroupID to make code and tests more clear that these are groups.",
+      "range": {
+        "startLine": 102,
+        "startChar": 26,
+        "endLine": 102,
+        "endChar": 43
+      },
+      "revId": "107ba48278e292267957c17d5116c211e38f5a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
