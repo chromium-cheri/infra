@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176f9e5d_29daed6b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-11T16:30:17Z",
+      "side": 1,
+      "message": "Is this required? As it is already set in frontend rpc layer.",
+      "revId": "a7e22d21ad9b9f7f3db554f729f71839dbeb52b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
