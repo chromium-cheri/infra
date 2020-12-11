@@ -1390,6 +1390,9 @@ func updateIndexingForMachineLSE(ctx context.Context, property, oldValue, newVal
 
 // UpdateLabMeta updates only lab meta data for a given ChromeOS DUT.
 func UpdateLabMeta(ctx context.Context, meta *ufspb.LabMeta) error {
+	if meta == nil {
+		return nil
+	}
 	lse, err := inventory.GetMachineLSE(ctx, meta.GetHostname())
 	if err != nil {
 		return err

@@ -180,6 +180,9 @@ func UpdateMachine(ctx context.Context, machine *ufspb.Machine, mask *field_mask
 // It's a temporary method to correct serial number & HWID.
 // Will remove once HaRT could provide us the correct info.
 func UpdateDutMeta(ctx context.Context, meta *ufspb.DutMeta) error {
+	if meta == nil {
+		return nil
+	}
 	machine, err := registration.GetMachine(ctx, meta.GetChromeosDeviceId())
 	if err != nil {
 		return errors.Annotate(err, "UpdateDutMeta").Err()

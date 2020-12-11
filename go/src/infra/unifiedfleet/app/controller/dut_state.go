@@ -22,13 +22,13 @@ func UpdateDutState(ctx context.Context, ds *chromeosLab.DutState) (*chromeosLab
 	newCtx, err := util.SetupDatastoreNamespace(ctx, util.OSNamespace)
 	if err != nil {
 		logging.Debugf(newCtx, "Failed to set os namespace in context: %s", err.Error())
-		return nil, err
+		return nil, errors.Annotate(err, "UpdateDutState - Fail to set os namespace").Err()
 	}
 
 	// It's not ok that no such DUT (machine lse) exists in UFS.
 	_, err = inventory.GetMachineLSE(newCtx, ds.GetHostname())
 	if err != nil {
-		return nil, err
+		return nil, errors.Annotate(err, "UpdateDutState - Fail to get %s", ds.GetHostname()).Err()
 	}
 
 	f := func(ctx context.Context) error {
@@ -44,7 +44,7 @@ func UpdateDutState(ctx context.Context, ds *chromeosLab.DutState) (*chromeosLab
 	}
 
 	if err := datastore.RunInTransaction(newCtx, f, nil); err != nil {
-		logging.Errorf(ctx, "Failed to update dut state: %s", err)
+		logging.Errorf(ctx, "UpdateDutState - %s", err)
 		return nil, err
 	}
 	return ds, nil
