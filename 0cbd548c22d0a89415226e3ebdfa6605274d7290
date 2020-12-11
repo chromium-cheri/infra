@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efe4698f_68f38b35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-12-11T22:42:00Z",
+      "side": 1,
+      "message": "Trying this afternoon.\n\nSo far, there have *suspicously* been no warnings. I\u0027m expected there should be warnings (or errors) for projects that still have legacy analyzers in the config.\n\nNote: tricium-dev is set up to poll infra repo, playground repo, and some fuchsia repos.",
+      "parentUuid": "c526cdc3_7a637637",
+      "revId": "0cbd548c22d0a89415226e3ebdfa6605274d7290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb63d0f9_fa20446c",
@@ -48,6 +66,54 @@
       "writtenOn": "2020-12-11T02:32:21Z",
       "side": 1,
       "message": "del",
+      "range": {
+        "startLine": 14,
+        "startChar": 75,
+        "endLine": 14,
+        "endChar": 78
+      },
+      "revId": "0cbd548c22d0a89415226e3ebdfa6605274d7290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32818274_390bc041",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-12-11T22:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb63d0f9_fa20446c",
+      "range": {
+        "startLine": 14,
+        "startChar": 75,
+        "endLine": 14,
+        "endChar": 78
+      },
+      "revId": "0cbd548c22d0a89415226e3ebdfa6605274d7290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e818760b_277cd399",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-12-11T22:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb63d0f9_fa20446c",
       "range": {
         "startLine": 14,
         "startChar": 75,
@@ -94,6 +160,24 @@
       "writtenOn": "2020-12-11T18:58:25Z",
       "side": 1,
       "message": "I don\u0027t think this was intentional?",
+      "revId": "0cbd548c22d0a89415226e3ebdfa6605274d7290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b13710_73c1e28d",
+        "filename": "go/src/infra/tricium/appengine/devcfg/projects/playground-gerrit-tricium/tricium-dev.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-12-11T22:42:00Z",
+      "side": 1,
+      "message": "Indeed, I must have somehow accidentally lower-cased it... Fixed.",
+      "parentUuid": "0189247f_2ef72dfb",
       "revId": "0cbd548c22d0a89415226e3ebdfa6605274d7290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
