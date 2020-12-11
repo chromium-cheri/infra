@@ -13,6 +13,7 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
+import logging
 import functools
 import itertools
 import re
@@ -96,13 +97,14 @@ def FilterViewableEmails(cnxn, services, user_auth, other_users):
   if user_auth.user_pb.is_site_admin:
     return other_users
 
-  # Case 3: full_emails_perm_group members always see unobscured emails.
-  try:
-    if services.user.LookupUserID(
-        cnxn, settings.full_emails_perm_group) in user_auth.effective_ids:
-      return other_users
-  except exceptions.NoSuchUserException:
-    pass
+  # Case 3: full_emails_perm_group or full_emails_perm_sa_group
+  # members always see unobscured emails.
+  if services.usergroup.LookupUserGroupID(
+      cnxn, settings.full_emails_perm_group) in user_auth.effective_ids:
+    return other_users
+  if services.usergroup.LookupUserGroupID(
+      cnxn, settings.full_emails_perm_sa_group) in user_auth.effective_ids:
+    return other_users
 
   # Case 4: Users see unobscured emails as long as they share a common Project.
   return WhichUsersShareAProject(
