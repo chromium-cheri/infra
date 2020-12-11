@@ -106,6 +106,24 @@
       "parentUuid": "4fdc111b_a7100c9c",
       "revId": "2379a1b16e11bbb920530b5dfe982ebf199c9a97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de485b2c_88e3d2eb",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-12-11T02:22:02Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t mean to use it. If possible, I\u0027d like to have our own implementation.",
+      "parentUuid": "bd13a50a_ebcd33fb",
+      "revId": "2379a1b16e11bbb920530b5dfe982ebf199c9a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
