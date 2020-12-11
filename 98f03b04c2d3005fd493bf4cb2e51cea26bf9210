@@ -16,6 +16,23 @@
       "message": "We\u0027ll have to force the source packages to rebuild for this to work. How were you planning to do that?\n",
       "revId": "98f03b04c2d3005fd493bf4cb2e51cea26bf9210",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e817d411_15091884",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-12-11T04:26:54Z",
+      "side": 1,
+      "message": "Diff in test looks good, please run `./recipes.py test train` to upload the expectations.",
+      "revId": "98f03b04c2d3005fd493bf4cb2e51cea26bf9210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
