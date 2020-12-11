@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "918b6a1d_39c6ed8f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-11T09:58:40Z",
+      "side": 1,
+      "message": "as it\u0027s a read operation, why we need this in transaction?",
+      "parentUuid": "70e08487_4364ac3a",
+      "revId": "10aadb433173269479eb4383f750b082b5f5c79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b4a48df_64825d23",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-10T23:51:50Z",
       "side": 1,
       "message": "this check can come before cloning",
+      "revId": "10aadb433173269479eb4383f750b082b5f5c79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5906df16_9f21056d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-11T09:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b4a48df_64825d23",
       "revId": "10aadb433173269479eb4383f750b082b5f5c79f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
