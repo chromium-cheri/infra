@@ -16,6 +16,24 @@
       "message": "These checks are needed.\n\nWhen a user gives json/csv input, they are not allowed to give command line parameters like switchName/switchPort.",
       "revId": "cae390b8e1f17300412160cfd3b6bb8f58f387ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd6c3809_5c47daa7",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/nic/add_nic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-12-12T04:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92353fe9_cbe4044f",
+      "revId": "cae390b8e1f17300412160cfd3b6bb8f58f387ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
