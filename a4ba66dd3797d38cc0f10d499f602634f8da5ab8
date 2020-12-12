@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d86c41_c97ca687",
+        "filename": "recipes/recipes/tricium_infra.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2020-12-12T01:36:30Z",
+      "side": 1,
+      "message": "To fix the error in `test train`\n```\nUnexpected exception in RunSteps. Use `api.expect_exception` if the crash is intentional.\n  File \"/Users/yuanjunh/chrome_infra/infra/recipes/recipes/tricium_infra.py\", line 57, in RunSteps\n    analyzers \u003d [analyzers_mapping[name] for name in inputs.analyzers]\nKeyError: u\u0027ESlint\u0027\n```\n\nIt\u0027s the \"Eslint\" in newest recipe_engine/tricium. - https://chromium.googlesource.com/infra/luci/recipes-py/+/refs/heads/master/recipe_modules/tricium/legacy_analyzers.py#85",
+      "range": {
+        "startLine": 103,
+        "startChar": 35,
+        "endLine": 103,
+        "endChar": 41
+      },
+      "revId": "a4ba66dd3797d38cc0f10d499f602634f8da5ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
