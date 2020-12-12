@@ -45,6 +45,30 @@
       },
       "revId": "ae3caccc1e071b6b6fd3d2fd79d19057d9720731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d023109a_b270c6d3",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-12-12T01:21:46Z",
+      "side": 1,
+      "message": "config.component_defs[start:start+0] returns []\nI feel like this behavior is fine.",
+      "parentUuid": "90c7054b_c7f15e76",
+      "range": {
+        "startLine": 899,
+        "startChar": 4,
+        "endLine": 899,
+        "endChar": 21
+      },
+      "revId": "ae3caccc1e071b6b6fd3d2fd79d19057d9720731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
