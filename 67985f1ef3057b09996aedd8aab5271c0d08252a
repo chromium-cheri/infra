@@ -16,6 +16,40 @@
       "message": "Ready for review",
       "revId": "67985f1ef3057b09996aedd8aab5271c0d08252a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32699d67_19ec52a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-12T01:04:30Z",
+      "side": 1,
+      "message": "LGTM % comment about provision_util.go",
+      "revId": "67985f1ef3057b09996aedd8aab5271c0d08252a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f745a8b_2b53b07c",
+        "filename": "go/src/infra/cros/tlslib/provision_util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-12T01:04:30Z",
+      "side": 1,
+      "message": "the other files are great, but this file is meh for the same reason util packages are discouraged (go/go-utility-packages).  It\u0027s better to leave these in provision.go until there\u0027s a good grouping for them.",
+      "revId": "67985f1ef3057b09996aedd8aab5271c0d08252a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
