@@ -22,6 +22,30 @@
       },
       "revId": "a4ba66dd3797d38cc0f10d499f602634f8da5ab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8356d41_c392f849",
+        "filename": "recipes/recipes/tricium_infra.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-12-12T22:29:58Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "17d86c41_c97ca687",
+      "range": {
+        "startLine": 103,
+        "startChar": 35,
+        "endLine": 103,
+        "endChar": 41
+      },
+      "revId": "a4ba66dd3797d38cc0f10d499f602634f8da5ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
