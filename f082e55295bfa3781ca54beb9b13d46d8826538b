@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "413e8996_81a89761",
+        "filename": "go/src/infra/libs/sshtunnel/pool.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-12T00:53:42Z",
+      "side": 1,
+      "message": "SSH is uppercase when used as a word in sentences/comments",
+      "range": {
+        "startLine": 16,
+        "startChar": 18,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "f082e55295bfa3781ca54beb9b13d46d8826538b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c45927ad_676bb6e6",
+        "filename": "go/src/infra/libs/sshtunnel/pool.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-12T00:53:42Z",
+      "side": 1,
+      "message": "This comment should describe what this is used for and how it is used.\n\nRegarding the name, pool generally refers to a resource that can be reused.  e.g., SSHPool enables SSH connections to be reused for the same host.  But we aren\u0027t reusing SSHTunnels for the same host here.",
+      "revId": "f082e55295bfa3781ca54beb9b13d46d8826538b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98fdcd3e_16655a6b",
+        "filename": "go/src/infra/libs/sshtunnel/pool.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-12T00:53:42Z",
+      "side": 1,
+      "message": "What\u0027s the ID for?",
+      "range": {
+        "startLine": 49,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "f082e55295bfa3781ca54beb9b13d46d8826538b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
