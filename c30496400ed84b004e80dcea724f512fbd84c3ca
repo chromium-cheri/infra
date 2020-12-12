@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ccd5908_4196843d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-12-12T18:59:36Z",
+      "side": 1,
+      "message": "lgtm % suggestions",
+      "revId": "c30496400ed84b004e80dcea724f512fbd84c3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "736beb7c_0a7d2be7",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-12-12T18:59:36Z",
+      "side": 1,
+      "message": "move right after `case nil` for ease of reading,\nand then you can combine L344 \u0026 345:\n\nswitch tasks, err :\u003d ....; err {",
+      "range": {
+        "startLine": 352,
+        "startChar": 2,
+        "endLine": 352,
+        "endChar": 35
+      },
+      "revId": "c30496400ed84b004e80dcea724f512fbd84c3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c421b3fb_3424cbda",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-12-12T18:59:36Z",
+      "side": 1,
+      "message": "just `nil`",
+      "range": {
+        "startLine": 353,
+        "startChar": 3,
+        "endLine": 353,
+        "endChar": 35
+      },
+      "revId": "c30496400ed84b004e80dcea724f512fbd84c3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9d8ce61_7898e03b",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-12-12T18:59:36Z",
+      "side": 1,
+      "message": "FYI: consider ShouldHaveLength, since it shows elements of the list in the error, which makes debugging faster.\n(no need to change in this test, since you\u0027ll be deleting this shortly)",
+      "range": {
+        "startLine": 142,
+        "startChar": 24,
+        "endLine": 142,
+        "endChar": 35
+      },
+      "revId": "c30496400ed84b004e80dcea724f512fbd84c3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36d44277_66cec0b8",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-12-12T18:59:36Z",
+      "side": 1,
+      "message": "the order is weird now. Usually, we split import blocks like this:\n\n\u003cstandard\u003e\n\n\u003cgithub, google, other 3rd party\u003e\n\n\u003call non-immediate luci/ stuff\u003e\n\n\u003cthis app\u0027s siblings, e.g arquebus here\u003e\n\n. goconvey [tests only]",
+      "revId": "c30496400ed84b004e80dcea724f512fbd84c3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
