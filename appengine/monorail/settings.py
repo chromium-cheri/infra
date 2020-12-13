@@ -61,11 +61,11 @@ send_noreply_email_as_format = 'monorail+noreply@%(domain)s'
 # Replica names for -prod, -staging, and -dev may diverge if replicas ever fail.
 # In such cases the db_replica_names list can be overwritten in Part 5.
 db_database_name = 'monorail'
-db_primary_name = 'master-g2'
+db_primary_name = 'primary'
 db_replica_names = [
-        'replica-g2-00', 'replica-g2-01', 'replica-g2-02', 'replica-g2-03',
-        'replica-g2-04', 'replica-g2-05', 'replica-g2-06', 'replica-g2-07',
-        'replica-g2-08', 'replica-g2-09']
+    'replica-00', 'replica-01', 'replica-02', 'replica-03', 'replica-04',
+    'replica-05', 'replica-06', 'replica-07', 'replica-08', 'replica-09'
+]
 db_region = 'us-central1'
 
 # The default connection pool size for mysql connections.
@@ -122,18 +122,16 @@ linkable_domains = {
 # Part 2: Settings you would edit on certain occasions.
 
 # Read-only mode prevents changes while we make server-side changes.
-read_only = True
+read_only = False
 
 # Timestamp used to notify users when the read only mode or other status
 # described in the banner message takes effect.  It is
 # expressed as a tuple of ints: (year, month, day[, hour[, minute[, second]]])
 # e.g. (2009, 3, 20, 21, 45) represents March 20 2009 9:45PM UTC.
-banner_time = (2020, 12, 13, 3, 0)
+banner_time = None
 
 # Display a site maintenance banner on every monorail page.
-banner_message = (
-    'Monorail is in read-only mode on Sat 12/12 at '
-    '7pm - 1am PST for a database migration.')
+banner_message = ''
 
 # User accounts with email addresses at these domains are all banned.
 banned_user_domains = []
