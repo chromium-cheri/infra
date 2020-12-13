@@ -33,6 +33,24 @@
       "message": "add license details at the top",
       "revId": "4f3d929e7baf8702d6362a7333a955b364947c6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d299c819_78715c44",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/ufs/save.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-13T23:53:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4ea5baf_09ce93ed",
+      "revId": "4f3d929e7baf8702d6362a7333a955b364947c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
