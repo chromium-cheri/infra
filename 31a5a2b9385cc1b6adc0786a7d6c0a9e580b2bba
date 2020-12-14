@@ -104,6 +104,24 @@
       "parentUuid": "1bad7f85_006460cd",
       "revId": "31a5a2b9385cc1b6adc0786a7d6c0a9e580b2bba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c66499b_396d593a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-14T04:28:23Z",
+      "side": 1,
+      "message": "I think for simplicity, we can consider 3 types:\n- Test failure\n- Infra failure\n- Build failure (the rest, not test, not infra)\n\nWe may use a template each type of failures (Maybe we can use the same for infra and build - not sure).",
+      "parentUuid": "191ce928_a1c98bab",
+      "revId": "31a5a2b9385cc1b6adc0786a7d6c0a9e580b2bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
