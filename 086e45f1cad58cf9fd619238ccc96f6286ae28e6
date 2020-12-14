@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "489bf5b3_4f6ed4ac",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-14T17:06:47Z",
+      "side": 1,
+      "message": "Why not do a two part 1) delete the relevant part of the config and then 2) remove these implementations altogether?",
+      "range": {
+        "startLine": 97,
+        "startChar": 8,
+        "endLine": 97,
+        "endChar": 40
+      },
+      "revId": "086e45f1cad58cf9fd619238ccc96f6286ae28e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
