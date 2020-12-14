@@ -19,7 +19,7 @@ import (
 	"google.golang.org/protobuf/testing/protocmp"
 
 	invV2Api "infra/appengine/cros/lab_inventory/api/v1"
-	iv2ds "infra/libs/cros/lab_inventory/datastore"
+	iv2ds "infra/cros/lab_inventory/datastore"
 	iv2pr "infra/libs/fleet/protos"
 	iv2pr2 "infra/libs/fleet/protos/go"
 	ufspb "infra/unifiedfleet/api/v1/models"
@@ -91,7 +91,7 @@ func SyncAssetsFromIV2(ctx context.Context) error {
 			// Create rack when creating assets if rack is missing
 			if err := checkRackExists(ctx, iv2Asset.GetLocation().GetRack()); err != nil {
 				if err := registerRacksForAsset(ctx, iv2Asset); err != nil {
-					logging.Warningf(ctx, "Unable to create rack %s: %s", iv2Asset.GetLocation().GetRack(), err.Error())
+					logging.Warningf(ctx, "Unable to create rack %s (asset %s): %s", iv2Asset.GetLocation().GetRack(), iv2Asset.GetName(), err.Error())
 					continue
 				}
 			}

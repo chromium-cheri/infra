@@ -10,7 +10,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"infra/libs/cros/lab_inventory/utils"
+	"infra/cros/lab_inventory/utils"
 )
 
 func checkDuplicatedString() (input chan string, result chan bool) {
@@ -206,18 +206,5 @@ func (r *AssetList) Validate() error {
 	if r.Asset == nil || len(r.Asset) == 0 {
 		return status.Errorf(codes.InvalidArgument, "no asset to add/update")
 	}
-	return nil
-}
-
-// Validate validates the input requests of ListManualRepairRecords.
-func (r *ListManualRepairRecordsRequest) Validate() error {
-	if r.GetHostname() == "" {
-		return status.Errorf(codes.InvalidArgument, "Hostname cannot be empty")
-	}
-
-	if r.GetAssetTag() == "" {
-		return status.Errorf(codes.InvalidArgument, "Asset tag cannot be empty")
-	}
-
 	return nil
 }

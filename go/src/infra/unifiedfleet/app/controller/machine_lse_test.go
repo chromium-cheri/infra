@@ -347,165 +347,6 @@ func TestCreateMachineLSE(t *testing.T) {
 	})
 }
 
-func TestCreateMachineLSEDUT(t *testing.T) {
-	t.Parallel()
-	ctx := testingContext()
-	servo1 := &chromeosLab.Servo{
-		ServoHostname: "BlueLabstation-0",
-		ServoPort:     22,
-	}
-	servo2 := &chromeosLab.Servo{
-		ServoHostname: "BlueLabstation-0",
-		ServoPort:     33,
-	}
-
-	labstationMachinelse := mockLabstationMachineLSE("BlueLabstation-0")
-	labstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = []*chromeosLab.Servo{servo1, servo2}
-	inventory.CreateMachineLSE(ctx, labstationMachinelse)
-
-	peripherals1 := &chromeosLab.Peripherals{
-		Servo: servo1,
-	}
-	dutMachinelse1 := mockDutMachineLSE("DUTMachineLSE-1")
-	dutMachinelse1.GetChromeosMachineLse().GetDeviceLse().GetDut().Peripherals = peripherals1
-	inventory.CreateMachineLSE(ctx, dutMachinelse1)
-
-	peripherals2 := &chromeosLab.Peripherals{
-		Servo: servo2,
-	}
-	dutMachinelse2 := mockDutMachineLSE("DUTMachineLSE-2")
-	dutMachinelse2.GetChromeosMachineLse().GetDeviceLse().GetDut().Peripherals = peripherals2
-	inventory.CreateMachineLSE(ctx, dutMachinelse2)
-
-	labstationMachinelse, _ = inventory.GetMachineLSE(ctx, "BlueLabstation-0")
-	servos := labstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
-	Convey("CreateMachineLSE for a DUT", t, func() {
-		Convey("Create machineLSE DUT without Servo Info", func() {
-			machine := &ufspb.Machine{
-				Name: "machine-32",
-			}
-			_, err := registration.CreateMachine(ctx, machine)
-			So(err, ShouldBeNil)
-
-			dutMachinelse := mockDutMachineLSE("DUTMachineLSE-10")
-			dutMachinelse.Machines = []string{"machine-32"}
-			resp, err := CreateMachineLSE(ctx, dutMachinelse, nil)
-			So(resp, ShouldNotBeNil)
-			So(err, ShouldBeNil)
-			So(resp, ShouldResembleProto, dutMachinelse)
-			s, err := state.GetStateRecord(ctx, "hosts/DUTMachineLSE-10")
-			So(err, ShouldBeNil)
-			So(s.GetState(), ShouldEqual, ufspb.State_STATE_REGISTERED)
-			s, err = state.GetStateRecord(ctx, "machines/machine-32")
-			So(err, ShouldBeNil)
-			So(s.GetState(), ShouldEqual, ufspb.State_STATE_SERVING)
-		})
-
-		Convey("Create existing machineLSE DUT", func() {
-			dutMachinelse := mockDutMachineLSE("DUTMachineLSE-11")
-			dutMachinelse.Machines = []string{"machine-33"}
-			_, err := inventory.CreateMachineLSE(ctx, dutMachinelse)
-			So(err, ShouldBeNil)
-
-			machine := &ufspb.Machine{
-				Name: "machine-33",
-			}
-			_, err = registration.CreateMachine(ctx, machine)
-			So(err, ShouldBeNil)
-
-			resp, err := CreateMachineLSE(ctx, dutMachinelse, nil)
-			So(resp, ShouldBeNil)
-			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, "MachineLSE DUTMachineLSE-11 already exists in the system.")
-
-			_, err = state.GetStateRecord(ctx, "hosts/DUTMachineLSE-11")
-			So(err.Error(), ShouldContainSubstring, NotFound)
-		})
-
-		Convey("Create machineLSE DUT with distinct Servo Info and existing Labstation", func() {
-			machine := &ufspb.Machine{
-				Name: "machine-34",
-			}
-			_, err := registration.CreateMachine(ctx, machine)
-			So(err, ShouldBeNil)
-
-			servo := &chromeosLab.Servo{
-				ServoHostname: "BlueLabstation-0",
-				ServoPort:     55,
-			}
-			peripherals := &chromeosLab.Peripherals{
-				Servo: servo,
-			}
-			dutMachinelse := mockDutMachineLSE("DUTMachineLSE-12")
-			dutMachinelse.Machines = []string{"machine-34"}
-			dutMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().Peripherals = peripherals
-			resp, err := CreateMachineLSE(ctx, dutMachinelse, nil)
-			So(resp, ShouldNotBeNil)
-			So(err, ShouldBeNil)
-			So(resp, ShouldResembleProto, dutMachinelse)
-
-			servos = append(servos, servo)
-			resp, _ = inventory.GetMachineLSE(ctx, "BlueLabstation-0")
-			So(resp.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos, ShouldResembleProto, servos)
-
-			s, err := state.GetStateRecord(ctx, "hosts/DUTMachineLSE-12")
-			So(err, ShouldBeNil)
-			So(s.GetState(), ShouldEqual, ufspb.State_STATE_REGISTERED)
-			// labstation host's state is not updated.
-			s, err = state.GetStateRecord(ctx, "hosts/BlueLabstation-0")
-			So(err.Error(), ShouldContainSubstring, NotFound)
-			s, err = state.GetStateRecord(ctx, "machines/machine-34")
-			So(err, ShouldBeNil)
-			So(s.GetState(), ShouldEqual, ufspb.State_STATE_SERVING)
-		})
-
-		Convey("Create machineLSE DUT with non-existing Labstation", func() {
-			machine := &ufspb.Machine{
-				Name: "machine-35",
-			}
-			_, err := registration.CreateMachine(ctx, machine)
-			So(err, ShouldBeNil)
-
-			servo := &chromeosLab.Servo{
-				ServoHostname: "BlueLabstation-99",
-				ServoPort:     12,
-			}
-			peripherals := &chromeosLab.Peripherals{
-				Servo: servo,
-			}
-			dutMachinelse := mockDutMachineLSE("DUTmachinelse-13")
-			dutMachinelse.Machines = []string{"machine-35"}
-			dutMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().Peripherals = peripherals
-			resp, err := CreateMachineLSE(ctx, dutMachinelse, nil)
-			So(resp, ShouldBeNil)
-			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, "not found in the system")
-
-			_, err = state.GetStateRecord(ctx, "hosts/DUTMachineLSE-13")
-			So(err.Error(), ShouldContainSubstring, NotFound)
-		})
-
-		Convey("Create machineLSE with already assigned ServoHostname and ServoPort", func() {
-			machine := &ufspb.Machine{
-				Name: "machine-36",
-			}
-			_, err := registration.CreateMachine(ctx, machine)
-			So(err, ShouldBeNil)
-
-			dutMachinelse := mockDutMachineLSE("DUTmachinelse-13")
-			dutMachinelse.Machines = []string{"machine-36"}
-			dutMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().Peripherals = peripherals2
-			resp, err := CreateMachineLSE(ctx, dutMachinelse, nil)
-			So(resp, ShouldBeNil)
-			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, "already in use")
-
-			_, err = state.GetStateRecord(ctx, "hosts/DUTMachineLSE-13")
-			So(err.Error(), ShouldContainSubstring, NotFound)
-		})
-	})
-}
-
 func TestCreateMachineLSELabstation(t *testing.T) {
 	t.Parallel()
 	ctx := testingContext()
@@ -1288,6 +1129,67 @@ func TestUpdateMachineLSE(t *testing.T) {
 			So(resp, ShouldNotBeNil)
 			So(resp.GetTags(), ShouldResemble, []string{"tag-1", "tag-2"})
 			So(resp.GetMachines(), ShouldResemble, []string{"machine-7"})
+		})
+	})
+}
+
+func TestUpdateLabMeta(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	Convey("UpdateLabMeta for an OS machine lse", t, func() {
+		Convey("Update a non-OS machine lse", func() {
+			machineLSE1 := &ufspb.MachineLSE{
+				Name:     "machinelse-labmeta-1",
+				Hostname: "machinelse-labmeta-1",
+				Machines: []string{"machine-labmeta1"},
+				Lse: &ufspb.MachineLSE_ChromeBrowserMachineLse{
+					ChromeBrowserMachineLse: &ufspb.ChromeBrowserMachineLSE{},
+				},
+			}
+			_, err := registration.CreateMachine(ctx, &ufspb.Machine{
+				Name: "machine-labmeta1",
+			})
+			So(err, ShouldBeNil)
+			_, err = inventory.CreateMachineLSE(ctx, machineLSE1)
+			So(err, ShouldBeNil)
+
+			err = UpdateLabMeta(ctx, &ufspb.LabMeta{
+				ChromeosDeviceId: "machine-labmeta1",
+				Hostname:         "machinelse-labmeta-1",
+				SmartUsbhub:      true,
+			})
+			// Update is skipped without error
+			So(err, ShouldBeNil)
+		})
+
+		Convey("Update a OS machine lse - happy path", func() {
+			machineLSE1 := mockDutMachineLSE("machinelse-labmeta-2")
+			machineLSE1.GetChromeosMachineLse().GetDeviceLse().GetDut().Peripherals = &chromeosLab.Peripherals{
+				Servo: &chromeosLab.Servo{},
+			}
+			req, err := inventory.CreateMachineLSE(ctx, machineLSE1)
+			So(err, ShouldBeNil)
+			So(req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), ShouldBeFalse)
+
+			topology := &chromeosLab.ServoTopology{
+				Main: &chromeosLab.ServoTopologyItem{
+					Type: "v3",
+				},
+			}
+			err = UpdateLabMeta(ctx, &ufspb.LabMeta{
+				ChromeosDeviceId: "machine-labmeta1",
+				Hostname:         "machinelse-labmeta-2",
+				SmartUsbhub:      true,
+				ServoType:        "fake-type",
+				ServoTopology:    topology,
+			})
+			So(err, ShouldBeNil)
+			req, err = inventory.GetMachineLSE(ctx, "machinelse-labmeta-2")
+			So(err, ShouldBeNil)
+			peri := req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
+			So(peri.GetSmartUsbhub(), ShouldBeTrue)
+			So(peri.Servo.GetServoType(), ShouldEqual, "fake-type")
+			So(peri.Servo.GetServoTopology(), ShouldResembleProto, topology)
 		})
 	})
 }
