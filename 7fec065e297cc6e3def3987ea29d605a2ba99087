@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "802ecdf9_dec59768",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-14T23:20:16Z",
+      "side": 1,
+      "message": "Once this lands, we\u0027ll build TLS into phosphorus and launch it before using it.\nThis means that we get the benefit of the dev/staging/prod release process described at https://g3doc.corp.google.com/company/teams/chrome/ops/chromeos/chromeos-infra/test_platform/internal/services/ctp.md?cl\u003dhead#releasing\n\nIn particular, TLS authors can use `led` to iterate on changes and do not need drone rollout in their release cycle.\n\nCan\u0027t actually test this today because bbagent is broken on ToT.",
+      "revId": "7fec065e297cc6e3def3987ea29d605a2ba99087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
