@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72d76203_2a84c0de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-14T19:11:04Z",
+      "side": 1,
+      "message": "LGTM modulo the requisite tests being edited/deleted as well - can probably keep one test for \"does it not enforce\" and delete the rest?",
+      "revId": "086e45f1cad58cf9fd619238ccc96f6286ae28e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "489bf5b3_4f6ed4ac",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "Yep! Will do that but realized while writing this that we can never delete a rule because the DB contains old records that contain the rule names that were executed in the past. When it sweeps through records, it picks up these old entries and dispatches to the registered handler. One way to fix that would be to ensure that we only pull in records that haven\u0027t been handled yet that contain only new/active rules. But, currently, the query may pull in many rules.",
       "parentUuid": "489bf5b3_4f6ed4ac",
+      "range": {
+        "startLine": 97,
+        "startChar": 8,
+        "endLine": 97,
+        "endChar": 40
+      },
+      "revId": "086e45f1cad58cf9fd619238ccc96f6286ae28e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e268d621_ce426bbb",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-14T19:11:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4054b1db_6dd433f1",
       "range": {
         "startLine": 97,
         "startChar": 8,
