@@ -23,14 +23,9 @@ import (
 	ufsUtil "infra/unifiedfleet/app/util"
 )
 
-const (
-	// SwarmingAPIBasePathFormat is the endpoint format for swarming servers.
-	SwarmingAPIBasePathFormat = "%s_ah/api/swarming/v1/"
-)
-
 // Regexp to enforce the input format
 var servoHostPortRegexp = regexp.MustCompile(`^[a-zA-Z0-9\-\.]+:[0-9]+$`)
-var defaultDeployTaskActions = []string{"stage-usb", "install-test-image", "update-label", "install-firmware", "verify-recovery-mode", "run-pre-deploy-verification"}
+var defaultDeployTaskActions = []string{"update-label", "verify-recovery-mode", "run-pre-deploy-verification"}
 
 // TODO(anushruth): Find a better place to put these tags.
 var shivasTags = []string{"shivas:" + site.VersionNumber, "triggered_using:shivas"}
@@ -42,9 +37,9 @@ var AddDUTCmd = &subcommands.Command{
 	LongDesc:  cmdhelp.AddDUTLongDesc,
 	CommandRun: func() subcommands.CommandRun {
 		c := &addDUT{
-			pools:            []string{},
-			deployTags:       shivasTags,
-			deployDimensions: make(map[string]string),
+			pools:         []string{},
+			deployTags:    shivasTags,
+			deployActions: defaultDeployTaskActions,
 		}
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
@@ -52,18 +47,22 @@ var AddDUTCmd = &subcommands.Command{
 		c.Flags.StringVar(&c.hostname, "name", "", "hostname of the DUT.")
 		c.Flags.StringVar(&c.machine, "machine", "", "asset tag of the machine.")
 		c.Flags.StringVar(&c.servo, "servo", "", "servo hostname and port as hostname:port. (port is assigned by UFS if missing)")
-		c.Flags.StringVar(&c.servoSerial, "servo-serial", "", "serial number for the servo")
-		c.Flags.Var(flag.StringSlice(&c.pools), "pools", "comma seperated pools assigned to the DUT.")
+		c.Flags.StringVar(&c.servoSerial, "servo-serial", "", "serial number for the servo. Can skip for Servo V3.")
+		c.Flags.StringVar(&c.servoSetupType, "servo-setup", "", "servo setup type. Allowed values are "+cmdhelp.ServoSetupTypeAllowedValuesString()+", UFS assigns SERVO_SETUP_REGULAR if unassigned.")
+		c.Flags.Var(flag.StringSlice(&c.pools), "pools", "comma seperated pools assigned to the DUT. Enclose in double quotes (\") for list of pools. Allowed values are "+cmdhelp.CriticalPoolsAllowedValuesString()+".")
 		c.Flags.StringVar(&c.rpm, "rpm", "", "rpm assigned to the DUT.")
 		c.Flags.StringVar(&c.rpmOutlet, "rpm-outlet", "", "rpm outlet used for the DUT.")
 		c.Flags.StringVar(&c.newSpecsFile, "f", "", cmdhelp.DUTRegistrationFileText)
-		c.Flags.BoolVar(&c.deploy, "deploy", true, "run the deploy task.")
 		c.Flags.Int64Var(&c.deployTaskTimeout, "deploy-timeout", swarming.DeployTaskExecutionTimeout, "execution timeout for deploy task in seconds.")
-		c.Flags.BoolVar(&c.ufs, "ufs", true, "update UFS with the DUT info.")
-		c.deployActions = defaultDeployTaskActions
-		c.Flags.Var(flag.StringSlice(&c.deployActions), "deploy-actions", "comma seperated actions for deployment task.")
-		c.Flags.Var(flag.StringSlice(&c.deployTags), "deploy-tags", "comma seperated tags for deployment task.")
-		c.Flags.Var(flag.StringMap(c.deployDimensions), "deploy-dim", "dimension for deployment (Ex: id:crossk-chromeos1-row4-rack8-host2). 'dut_id:<machine>' and 'pool:<pool>'  dimsensions included by default.")
+		c.Flags.BoolVar(&c.ignoreUFS, "ignore-ufs", false, "skip updating UFS create a deploy task.")
+		c.Flags.Var(flag.StringSlice(&c.deployTags), "deploy-tags", "comma seperated tags for deployment task. Enclose in double quotes (\") for list of tags")
+		c.Flags.BoolVar(&c.deploySkipDownloadImage, "deploy-skip-download-image", false, "skips downloading image and staging usb")
+		c.Flags.BoolVar(&c.deploySkipInstallFirmware, "deploy-skip-install-fw", false, "skips installing firmware")
+		c.Flags.BoolVar(&c.deploySkipInstallOS, "deploy-skip-install-os", false, "skips installing os image")
+		c.Flags.StringVar(&c.deploymentTicket, "ticket", "", "the deployment ticket for this machine.")
+		c.Flags.Var(flag.StringSlice(&c.tags), "tags", "comma separated tags. Enclose in double quotes (\") for list of tags.")
+		c.Flags.StringVar(&c.state, "state", "", cmdhelp.StateHelp)
+		c.Flags.StringVar(&c.description, "desc", "", "description for the machine.")
 		return c
 	},
 }
@@ -74,21 +73,27 @@ type addDUT struct {
 	envFlags    site.EnvFlags
 	commonFlags site.CommonFlags
 
-	newSpecsFile string
-	hostname     string
-	machine      string
-	servo        string
-	servoSerial  string
-	pools        []string
-	rpm          string
-	rpmOutlet    string
+	newSpecsFile   string
+	hostname       string
+	machine        string
+	servo          string
+	servoSerial    string
+	servoSetupType string
+	pools          []string
+	rpm            string
+	rpmOutlet      string
 
-	deploy            bool
-	ufs               bool
-	deployTaskTimeout int64
-	deployActions     []string
-	deployDimensions  map[string]string
-	deployTags        []string
+	ignoreUFS                 bool
+	deployTaskTimeout         int64
+	deployActions             []string
+	deployTags                []string
+	deploySkipDownloadImage   bool
+	deploySkipInstallOS       bool
+	deploySkipInstallFirmware bool
+	deploymentTicket          string
+	tags                      []string
+	state                     string
+	description               string
 }
 
 func (c *addDUT) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -116,12 +121,10 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 
 	e := c.envFlags.Env()
 	if c.commonFlags.Verbose() {
-		if c.ufs {
+		if !c.ignoreUFS {
 			fmt.Printf("Using UFS service %s \n", e.UnifiedFleetService)
 		}
-		if c.deploy {
-			fmt.Printf("Using swarming service %s \n", e.SwarmingService)
-		}
+		fmt.Printf("Using swarming service %s \n", e.SwarmingService)
 	}
 
 	tc, err := swarming.NewTaskCreator(ctx, &c.authFlags, e.SwarmingService)
@@ -132,7 +135,7 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 	tc.SwarmingServiceAccount = e.SwarmingServiceAccount
 
 	// Update the UFS database if enabled.
-	if c.ufs {
+	if !c.ignoreUFS {
 		ic := ufsAPI.NewFleetPRPCClient(&prpc.Client{
 			C:       hc,
 			Host:    e.UnifiedFleetService,
@@ -159,47 +162,57 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 	}
 
 	// Start a swarming deploy task for the DUT.
-	if c.deploy {
-		task, err := tc.DeployDut(ctx, c.machine, c.pools[0], c.deployTaskTimeout, c.deployActions, c.deployTags, c.deployDimensions)
-		if err != nil {
-			return err
-		}
-		fmt.Printf("Triggered Deploy task for DUT %s. Follow the deploy job at %s\n", c.hostname, task.TaskURL)
+	c.updateDeployActions()
+	task, err := tc.DeployDut(ctx, c.hostname, c.machine, c.deployTaskTimeout, c.deployActions, c.deployTags, nil)
+	if err != nil {
+		return err
 	}
+	fmt.Printf("Triggered Deploy task for DUT %s. Follow the deploy job at %s\n", c.hostname, task.TaskURL)
 	return nil
 }
 
 func (c addDUT) validateArgs() error {
-	if !c.deploy && !c.ufs {
-		return cmdlib.NewQuietUsageError(c.Flags, "Nothing to do. Choose deploy=true and/or ufs=true")
-	}
-	if c.ufs && c.newSpecsFile == "" {
-		if c.hostname == "" {
-			return cmdlib.NewQuietUsageError(c.Flags, "Need hostname to create a DUT")
-		}
+	if !c.ignoreUFS && c.newSpecsFile == "" {
 		if c.machine == "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Need machine ID to create a DUT")
 		}
 		if c.servo == "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Need servo config to create a DUT")
 		}
-		if c.rpm == "" {
-			return cmdlib.NewQuietUsageError(c.Flags, "Need rpm config to create a DUT")
+		if c.servo != "" {
+			// If the servo is not servo V3. Then servo serial is needed
+			host, _, err := parseServoHostnamePort(c.servo)
+			if err != nil {
+				return err
+			}
+			if ufsUtil.ServoV3HostnameRegex.MatchString(host) && c.servoSerial == "" {
+				return cmdlib.NewQuietUsageError(c.Flags, "Neeed Servo serial to assign this servo.")
+			}
 		}
-		if c.rpmOutlet == "" {
-			return cmdlib.NewQuietUsageError(c.Flags, "Need rpm outlet to create a DUT")
+		if (c.rpm != "" && c.rpmOutlet == "") || (c.rpm == "" && c.rpmOutlet != "") {
+			return cmdlib.NewQuietUsageError(c.Flags, "Need both rpm and its outlet. %s:%s is invalid", c.rpm, c.rpmOutlet)
+		}
+		if len(c.pools) != 0 {
+			for _, name := range c.pools {
+				if _, ok := lab.DeviceUnderTest_DUTPool_value[name]; !ok {
+					return cmdlib.NewQuietUsageError(c.Flags, "Invalid pool %s, Valid pools are %s.", name, cmdhelp.CriticalPoolsAllowedValuesString())
+				}
+			}
 		}
 	}
-	if c.deploy {
-		if len(c.pools) == 0 {
-			return cmdlib.NewQuietUsageError(c.Flags, "Need at least one pool to deploy the DUT.")
-		}
+	if c.hostname == "" {
+		return cmdlib.NewQuietUsageError(c.Flags, "Need hostname to create a DUT")
 	}
 	return nil
 }
 
 func (c *addDUT) parseArgs() (*ufspb.MachineLSE, error) {
-	machineLSE := &ufspb.MachineLSE{}
+	machineLSE := &ufspb.MachineLSE{
+		Tags:             c.tags,
+		DeploymentTicket: c.deploymentTicket,
+		Description:      c.description,
+		ResourceState:    ufsUtil.ToUFSState(c.state),
+	}
 	if c.newSpecsFile != "" {
 		if err := utils.ParseJSONFile(c.newSpecsFile, machineLSE); err != nil {
 			return nil, err
@@ -210,18 +223,9 @@ func (c *addDUT) parseArgs() (*ufspb.MachineLSE, error) {
 	machineLSE.Hostname = c.hostname
 	machineLSE.Machines = []string{c.machine}
 
-	var servoHostname string
-	var servoPort int32
-	servoHostnamePort := strings.Split(c.servo, ":")
-	if len(servoHostnamePort) == 2 {
-		servoHostname = servoHostnamePort[0]
-		port, err := strconv.ParseInt(servoHostnamePort[1], 10, 32)
-		if err != nil {
-			return nil, err
-		}
-		servoPort = int32(port)
-	} else {
-		servoHostname = servoHostnamePort[0]
+	servoHostname, servoPort, err := parseServoHostnamePort(c.servo)
+	if err != nil {
+		return nil, err
 	}
 
 	machineLSE.Lse = &ufspb.MachineLSE_ChromeosMachineLse{
@@ -242,7 +246,8 @@ func (c *addDUT) parseArgs() (*ufspb.MachineLSE, error) {
 									PowerunitOutlet: c.rpmOutlet,
 								},
 							},
-							Pools: c.pools,
+							Pools:         []string{"ChromeOSSKylab"},
+							CriticalPools: parsePools(c.pools),
 						},
 					},
 				},
@@ -250,4 +255,45 @@ func (c *addDUT) parseArgs() (*ufspb.MachineLSE, error) {
 		},
 	}
 	return machineLSE, nil
+}
+
+func parseServoHostnamePort(servo string) (string, int32, error) {
+	var servoHostname string
+	var servoPort int32
+	servoHostnamePort := strings.Split(servo, ":")
+	if len(servoHostnamePort) == 2 {
+		servoHostname = servoHostnamePort[0]
+		port, err := strconv.ParseInt(servoHostnamePort[1], 10, 32)
+		if err != nil {
+			return "", int32(0), err
+		}
+		servoPort = int32(port)
+	} else {
+		servoHostname = servoHostnamePort[0]
+	}
+	return servoHostname, servoPort, nil
+}
+
+func parsePools(criticalPools []string) []lab.DeviceUnderTest_DUTPool {
+	if len(criticalPools) == 0 {
+		return nil
+	}
+	pools := []lab.DeviceUnderTest_DUTPool{}
+	for _, name := range criticalPools {
+		pools = append(pools, lab.DeviceUnderTest_DUTPool(lab.DeviceUnderTest_DUTPool_value[name]))
+	}
+	return pools
+}
+
+// updateDeployActions updates the deploySkipActions based on boolean skip options
+func (c *addDUT) updateDeployActions() {
+	if !c.deploySkipDownloadImage {
+		c.deployActions = append(c.deployActions, "stage-usb")
+	}
+	if !c.deploySkipInstallOS {
+		c.deployActions = append(c.deployActions, "install-test-image")
+	}
+	if !c.deploySkipInstallFirmware {
+		c.deployActions = append(c.deployActions, "install-firmware")
+	}
 }
