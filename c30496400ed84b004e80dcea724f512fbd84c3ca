@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e030625_3facb100",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-12-14T20:42:44Z",
+      "side": 1,
+      "message": "thanks!",
+      "parentUuid": "7ccd5908_4196843d",
+      "revId": "c30496400ed84b004e80dcea724f512fbd84c3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "736beb7c_0a7d2be7",
@@ -31,6 +49,30 @@
       "writtenOn": "2020-12-12T18:59:36Z",
       "side": 1,
       "message": "move right after `case nil` for ease of reading,\nand then you can combine L344 \u0026 345:\n\nswitch tasks, err :\u003d ....; err {",
+      "range": {
+        "startLine": 352,
+        "startChar": 2,
+        "endLine": 352,
+        "endChar": 35
+      },
+      "revId": "c30496400ed84b004e80dcea724f512fbd84c3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef1e6dab_b603f037",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-12-14T20:42:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "736beb7c_0a7d2be7",
       "range": {
         "startLine": 352,
         "startChar": 2,
@@ -66,6 +108,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1e32d510_5d908c53",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-12-14T20:42:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c421b3fb_3424cbda",
+      "range": {
+        "startLine": 353,
+        "startChar": 3,
+        "endLine": 353,
+        "endChar": 35
+      },
+      "revId": "c30496400ed84b004e80dcea724f512fbd84c3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c9d8ce61_7898e03b",
         "filename": "go/src/infra/appengine/arquebus/app/backend/backend_test.go",
         "patchSetId": 2
@@ -77,6 +143,30 @@
       "writtenOn": "2020-12-12T18:59:36Z",
       "side": 1,
       "message": "FYI: consider ShouldHaveLength, since it shows elements of the list in the error, which makes debugging faster.\n(no need to change in this test, since you\u0027ll be deleting this shortly)",
+      "range": {
+        "startLine": 142,
+        "startChar": 24,
+        "endLine": 142,
+        "endChar": 35
+      },
+      "revId": "c30496400ed84b004e80dcea724f512fbd84c3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f763c0e_f626c159",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-12-14T20:42:44Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "c9d8ce61_7898e03b",
       "range": {
         "startLine": 142,
         "startChar": 24,
@@ -100,6 +190,24 @@
       "writtenOn": "2020-12-12T18:59:36Z",
       "side": 1,
       "message": "the order is weird now. Usually, we split import blocks like this:\n\n\u003cstandard\u003e\n\n\u003cgithub, google, other 3rd party\u003e\n\n\u003call non-immediate luci/ stuff\u003e\n\n\u003cthis app\u0027s siblings, e.g arquebus here\u003e\n\n. goconvey [tests only]",
+      "revId": "c30496400ed84b004e80dcea724f512fbd84c3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98272c0f_7979d831",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-12-14T20:42:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36d44277_66cec0b8",
       "revId": "c30496400ed84b004e80dcea724f512fbd84c3ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
