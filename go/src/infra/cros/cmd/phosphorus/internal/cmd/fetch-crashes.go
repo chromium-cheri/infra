@@ -104,7 +104,7 @@ func (c *fetchCrashesRun) innerRun(ctx context.Context, args []string, env subco
 	}
 
 	resp, err := runTLSFetchCrashes(ctx, r, tlsConfig{
-		Port: tlsPort,
+		Port: droneTLSPort,
 	})
 	if err != nil {
 		return err
