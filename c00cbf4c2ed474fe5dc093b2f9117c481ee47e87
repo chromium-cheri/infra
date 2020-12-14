@@ -127,6 +127,30 @@
       },
       "revId": "c00cbf4c2ed474fe5dc093b2f9117c481ee47e87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "776c57e6_ae3a875b",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/parallels/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2020-12-14T00:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c70f824f_33fba8c4",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 11
+      },
+      "revId": "c00cbf4c2ed474fe5dc093b2f9117c481ee47e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
