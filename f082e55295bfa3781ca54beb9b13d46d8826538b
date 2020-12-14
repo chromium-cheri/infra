@@ -41,6 +41,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac4fd3e8_173748b1",
+        "filename": "go/src/infra/libs/sshtunnel/pool.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-14T23:50:14Z",
+      "side": 1,
+      "message": "Changed this to \"Manager\" instead of Pool.",
+      "parentUuid": "c45927ad_676bb6e6",
+      "revId": "f082e55295bfa3781ca54beb9b13d46d8826538b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d1142f_69795b7c",
+        "filename": "go/src/infra/libs/sshtunnel/pool.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-14T23:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "413e8996_81a89761",
+      "range": {
+        "startLine": 16,
+        "startChar": 18,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "f082e55295bfa3781ca54beb9b13d46d8826538b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98fdcd3e_16655a6b",
@@ -54,6 +96,30 @@
       "writtenOn": "2020-12-12T00:53:42Z",
       "side": 1,
       "message": "What\u0027s the ID for?",
+      "range": {
+        "startLine": 49,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "f082e55295bfa3781ca54beb9b13d46d8826538b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e76b7a7_c4674e8e",
+        "filename": "go/src/infra/libs/sshtunnel/pool.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-14T23:50:14Z",
+      "side": 1,
+      "message": "It is a unique string to store the tunnel in the map.",
+      "parentUuid": "98fdcd3e_16655a6b",
       "range": {
         "startLine": 49,
         "startChar": 15,
