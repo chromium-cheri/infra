@@ -87,6 +87,30 @@
       },
       "revId": "9a8dd98fbbfa0944ff2c1e831940bcc1db451fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41670640_1597d52f",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-14T23:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aca495f3_b6538e96",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 68
+      },
+      "revId": "9a8dd98fbbfa0944ff2c1e831940bcc1db451fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
