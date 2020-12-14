@@ -50,6 +50,24 @@
       "message": "the other files are great, but this file is meh for the same reason util packages are discouraged (go/go-utility-packages).  It\u0027s better to leave these in provision.go until there\u0027s a good grouping for them.",
       "revId": "67985f1ef3057b09996aedd8aab5271c0d08252a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "786d9654_d3ca3a37",
+        "filename": "go/src/infra/cros/tlslib/provision_util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2020-12-14T22:47:11Z",
+      "side": 1,
+      "message": "Sounds good! Thanks for reference again.\nRemove the provision_util.go into provision.go",
+      "parentUuid": "6f745a8b_2b53b07c",
+      "revId": "67985f1ef3057b09996aedd8aab5271c0d08252a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
