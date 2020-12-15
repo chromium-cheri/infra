@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c64b6143_3f27f361",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-12-15T00:44:48Z",
+      "side": 1,
+      "message": "I took some time to replace all the hardcoded filters for get methods with the defined variables. Let me know if I should remove the other changes and just keep get_nic.go and get_drac.go changes.",
+      "revId": "cbbaf996e9568c337b575d67984173f4765a0011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
