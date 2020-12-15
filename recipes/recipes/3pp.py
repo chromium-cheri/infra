@@ -55,6 +55,11 @@ PROPERTIES = {
       help=(
         'Forces building packages, even if they\'re available on the CIPD '
         'server already. Doing this disables uploads.')),
+  'force_upload': Property(
+      kind=bool, default=False,
+      help=(
+        'Forces building and uploading packages, even if they\'re available on'
+        'the CIPD server already.')),
   'package_prefix': Property(
       kind=str,
       help=(
@@ -63,11 +68,18 @@ PROPERTIES = {
         'uploading into the prod namespace. If this recipe is run in '
         'experimental mode (according to the `runtime` module), then '
         'this will default to "experimental/support_3pp/".')),
+  'source_cache_prefix': Property(
+      kind=str, default='sources',
+      help=(
+        'Joins this CIPD namespace after the package_prefix to store the '
+        'source of all downloaded/uploaded packages. This gives the '
+        'flexibility to use different prefixes for different repos '
+        '(Default to "sources").')),
 }
 
 
 def RunSteps(api, package_locations, to_build, platform, force_build,
-             package_prefix):
+             force_upload, package_prefix, source_cache_prefix):
   # NOTE: We essentially ignore the on-machine CIPD cache here. We do this in
   # order to make sure this builder always operates with the current set of tags
   # on the server... Practically speaking, when messing with these builders it's
@@ -94,6 +106,9 @@ def RunSteps(api, package_locations, to_build, platform, force_build,
 
     api.support_3pp.set_package_prefix(package_prefix)
 
+    if source_cache_prefix:
+      api.support_3pp.set_source_cache_prefix(source_cache_prefix)
+
     actual_repos = set()
     with api.step.nest('load packages from desired repos'):
       for pl in package_locations:
@@ -119,7 +134,7 @@ def RunSteps(api, package_locations, to_build, platform, force_build,
                         package_repos.join(hash_name))
 
     _, unsupported = api.support_3pp.ensure_uploaded(
-      to_build, platform, force_build)
+      to_build, platform, force_build, force_upload)
 
     if unsupported:
       api.python.succeeding_step(
@@ -159,6 +174,7 @@ def GenTests(api):
   )
   for pkg, spec in pkgs:
     test += api.step_data(
-      "load packages from desired repos.load package specs.read '%s'" % pkg,
+      "load packages from desired repos."
+      "load package specs.read '%s/3pp.pb'" % pkg,
       api.file.read_text(spec))
   yield test
