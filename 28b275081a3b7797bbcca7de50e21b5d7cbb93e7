@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d2001c_4813c185",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-12-15T19:46:57Z",
+      "side": 1,
+      "message": "I skipped reviewing the generated code. Otherwise LGTM.",
+      "revId": "28b275081a3b7797bbcca7de50e21b5d7cbb93e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0a45ded_9e804d23",
+        "filename": "appengine/monorail/api/v3/test/projects_servicer_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-12-15T19:46:57Z",
+      "side": 1,
+      "message": "Should we make one call that doesn\u0027t specify a page_size to verify that we still get 2 components back?",
+      "range": {
+        "startLine": 125,
+        "startChar": 34,
+        "endLine": 125,
+        "endChar": 45
+      },
+      "revId": "28b275081a3b7797bbcca7de50e21b5d7cbb93e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
