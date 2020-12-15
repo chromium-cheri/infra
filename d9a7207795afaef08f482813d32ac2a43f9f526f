@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b68c5d09_b2ff7085",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-15T09:34:13Z",
+      "side": 1,
+      "message": "I thought the naming are all reverted and moved to a separate CL?",
+      "range": {
+        "startLine": 200,
+        "startChar": 4,
+        "endLine": 200,
+        "endChar": 32
+      },
+      "revId": "d9a7207795afaef08f482813d32ac2a43f9f526f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf8c7f5d_61501758",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-15T09:34:13Z",
+      "side": 1,
+      "message": "you said the mask cannot be nil?\n\nThere\u0027re some assumption inside validateUpdateMachineLSEDUTMask, e.g. mask couldn\u0027t be nil, or machinelse.GetChromeosMachineLse().GetDeviceLse() cannot be nil. Please list it in doc string.",
+      "range": {
+        "startLine": 363,
+        "startChar": 1,
+        "endLine": 363,
+        "endChar": 17
+      },
+      "revId": "d9a7207795afaef08f482813d32ac2a43f9f526f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
