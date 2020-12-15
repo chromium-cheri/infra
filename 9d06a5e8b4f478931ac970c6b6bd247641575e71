@@ -33,6 +33,24 @@
       "message": "Where are you calling this?",
       "revId": "9d06a5e8b4f478931ac970c6b6bd247641575e71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fa1bebd_d31a78fe",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-15T03:05:47Z",
+      "side": 1,
+      "message": "Lol. Good catch. Fixed in the latest patch",
+      "parentUuid": "602f9c5a_db97d1ac",
+      "revId": "9d06a5e8b4f478931ac970c6b6bd247641575e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
