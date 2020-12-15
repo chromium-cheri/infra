@@ -523,7 +523,7 @@ class ConfigService(object):
         label_id, _pid, _rank, label, _doc, _deprecated
         in def_rows}
     label_name_to_id = {
-        label.lower(): label_id
+        label: label_id
         for label_id, label in label_id_to_name.items()}
 
     return label_id_to_name, label_name_to_id
@@ -572,13 +572,13 @@ class ConfigService(object):
     self._EnsureLabelCacheEntry(cnxn, project_id)
     _label_id_to_name, label_name_to_id = self.label_cache.GetItem(
         project_id)
-    if label.lower() in label_name_to_id:
-      return label_name_to_id[label.lower()]
+    if label in label_name_to_id:
+      return label_name_to_id[label]
 
     # Double check that the label does not already exist in the DB.
     rows = self.labeldef_tbl.Select(
         cnxn, cols=['id'], project_id=project_id,
-        where=[('LOWER(label) = %s', [label.lower()])],
+        where=[('label = %s', [label])],
         limit=1)
     logging.info('Double checking for %r gave %r', label, rows)
     if rows:
