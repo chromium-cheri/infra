@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f805cec3_3321db32",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-15T22:36:22Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be an actual error?",
+      "range": {
+        "startLine": 285,
+        "startChar": 23,
+        "endLine": 285,
+        "endChar": 42
+      },
+      "revId": "9aa3d2c9977edd471b7c04f70e8331f0a11fa006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
