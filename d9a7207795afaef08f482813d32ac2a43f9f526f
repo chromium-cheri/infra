@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f14e21bf_75879069",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-15T09:34:58Z",
+      "side": 1,
+      "message": "Generally LGTM % comments, defer to Eshwar to check the mask-related logic as he\u0027s pretty familiar with mask operations.",
+      "revId": "d9a7207795afaef08f482813d32ac2a43f9f526f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b68c5d09_b2ff7085",
