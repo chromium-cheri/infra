@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b632c64d_5c3ba2f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-15T01:23:04Z",
+      "side": 1,
+      "message": "LGTM with comments. Passing to Otabek for final review.",
+      "revId": "9d06a5e8b4f478931ac970c6b6bd247641575e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "602f9c5a_db97d1ac",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-15T01:23:04Z",
+      "side": 1,
+      "message": "Where are you calling this?",
+      "revId": "9d06a5e8b4f478931ac970c6b6bd247641575e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
