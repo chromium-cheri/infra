@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fa61be4_a10defc4",
+        "filename": "appengine/findit/services/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-15T23:43:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66d92663_5d5bd045",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "a34b268d1ab9b526602afd5aa42c117b8bb62537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed523ef2_e469780c",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cb43495_03e310e3",
+        "filename": "appengine/findit/services/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-15T23:43:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed523ef2_e469780c",
+      "range": {
+        "startLine": 19,
+        "startChar": 16,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "a34b268d1ab9b526602afd5aa42c117b8bb62537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "307d0716_ce4a62af",
@@ -77,6 +125,30 @@
       "writtenOn": "2020-12-15T01:15:41Z",
       "side": 1,
       "message": "This should be an invocation name (\"invocations/inv_id\").",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 25
+      },
+      "revId": "a34b268d1ab9b526602afd5aa42c117b8bb62537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eec117ae_291262ea",
+        "filename": "appengine/findit/services/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-15T23:43:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "307d0716_ce4a62af",
       "range": {
         "startLine": 22,
         "startChar": 19,
