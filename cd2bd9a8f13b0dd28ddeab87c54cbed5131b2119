@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fa84105_70b309a2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-15T22:33:47Z",
+      "side": 1,
+      "message": "You are already doing this for mask !\u003d nil\n\nYou can add this part in else block. Do this only for full update.",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 3
+      },
+      "revId": "cd2bd9a8f13b0dd28ddeab87c54cbed5131b2119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
