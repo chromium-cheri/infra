@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "248bd8c0_ab7487dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-15T18:44:02Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "d9a7207795afaef08f482813d32ac2a43f9f526f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b68c5d09_b2ff7085",
@@ -60,6 +77,57 @@
         "endLine": 363,
         "endChar": 17
       },
+      "revId": "d9a7207795afaef08f482813d32ac2a43f9f526f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba11fb22_cc9acdec",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-15T18:44:02Z",
+      "side": 1,
+      "message": "Create a bug for this.",
+      "revId": "d9a7207795afaef08f482813d32ac2a43f9f526f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9d15664_a67e1fa9",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-15T18:44:02Z",
+      "side": 1,
+      "message": "As discussed offline - User can clear this field. Skip validation. Same for other fields which can be cleared or empty.",
+      "revId": "d9a7207795afaef08f482813d32ac2a43f9f526f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "227d21cc_f33c4353",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-15T18:44:02Z",
+      "side": 1,
+      "message": "This is only to update VM table indexing. For ChromeOS MachineLSE, we can skip this as there are no VMs.",
       "revId": "d9a7207795afaef08f482813d32ac2a43f9f526f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
