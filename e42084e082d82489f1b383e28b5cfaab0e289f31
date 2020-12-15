@@ -33,6 +33,24 @@
       "message": "please update README.md",
       "revId": "e42084e082d82489f1b383e28b5cfaab0e289f31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e734522d_6c7cb9c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-12-15T20:22:24Z",
+      "side": 1,
+      "message": "We at least should remove the led.yaml bit in January. I think you\u0027re right though that the whole thing can be removed then, too, since it\u0027s only needed for badly deployed packages (like led)",
+      "parentUuid": "9f9c7df4_38aee194",
+      "revId": "e42084e082d82489f1b383e28b5cfaab0e289f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
