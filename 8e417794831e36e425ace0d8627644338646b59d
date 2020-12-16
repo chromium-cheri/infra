@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc6f253e_bf45bb15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-12-16T23:25:11Z",
+      "side": 1,
+      "message": "Good news, this appears to work as intended.\n\nRecipe-only runs are triggered as they should be e.g. (https://tricium-dev.appspot.com/run/5068384288899072), and non-recipe runs are not started.\n\nSpecifically, we get warning logs saying something like \"no functions to run\", and nothing is triggered.\n\nThis can remain uncommitted until we\u0027re ready to deploy (and therefore disable non-recipe analyzers in chromiumos and skia). Or it could also be committed and undeployed if that sounds OK.",
+      "revId": "8e417794831e36e425ace0d8627644338646b59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
