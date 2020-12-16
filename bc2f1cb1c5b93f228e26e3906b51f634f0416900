@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b92d1e8_38f0f830",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-12-16T23:15:15Z",
+      "side": 1,
+      "message": "This is a follow-up to the earlier change to add by_name to the recipe module; now it can be used to slightly simplify the recipe.",
+      "revId": "bc2f1cb1c5b93f228e26e3906b51f634f0416900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
