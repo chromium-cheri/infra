@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6beb87f0_3032213f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-16T23:44:06Z",
+      "side": 1,
+      "message": "ack, done",
+      "parentUuid": "13c98f69_9faf34e7",
+      "revId": "10aadb433173269479eb4383f750b082b5f5c79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b4a48df_64825d23",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
         "patchSetId": 2
