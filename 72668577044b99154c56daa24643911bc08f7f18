@@ -16,6 +16,24 @@
       "message": "Do you want to only check for Android tree here?",
       "revId": "72668577044b99154c56daa24643911bc08f7f18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ae6c5e_a0922883",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-12-16T05:55:44Z",
+      "side": 1,
+      "message": "Good catch, done.",
+      "parentUuid": "d6ad3887_f792f429",
+      "revId": "72668577044b99154c56daa24643911bc08f7f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
