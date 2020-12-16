@@ -39,6 +39,30 @@
       },
       "revId": "28b275081a3b7797bbcca7de50e21b5d7cbb93e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b30c25de_e04d3188",
+        "filename": "appengine/monorail/api/v3/test/projects_servicer_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-12-16T04:15:00Z",
+      "side": 1,
+      "message": "yeah good catch, i made the above test case take care of this.",
+      "parentUuid": "e0a45ded_9e804d23",
+      "range": {
+        "startLine": 125,
+        "startChar": 34,
+        "endLine": 125,
+        "endChar": 45
+      },
+      "revId": "28b275081a3b7797bbcca7de50e21b5d7cbb93e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
