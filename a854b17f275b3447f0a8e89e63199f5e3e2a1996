@@ -16,6 +16,92 @@
       "message": "Hello, can you take a look when get a chance?\nI have added the recipe tests, also updated the code according to the previous comments.",
       "revId": "a854b17f275b3447f0a8e89e63199f5e3e2a1996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1b28260_35e13f52",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-12-16T03:04:36Z",
+      "side": 1,
+      "message": "Seems like this comment should still read \"Must be a package registered via ...\"",
+      "range": {
+        "startLine": 467,
+        "startChar": 53,
+        "endLine": 467,
+        "endChar": 54
+      },
+      "revId": "a854b17f275b3447f0a8e89e63199f5e3e2a1996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0463c162_e13cf022",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-12-16T03:04:36Z",
+      "side": 1,
+      "message": "For both \u0027dep\u0027 and \u0027tool\u0027, it doesn\u0027t seem like \u0027raw_path\u0027 accurately describes the format of the corresponding proto field. What\u0027s the motivation for the renaming?",
+      "revId": "a854b17f275b3447f0a8e89e63199f5e3e2a1996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec31310_6f29d6f7",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-12-16T03:04:36Z",
+      "side": 1,
+      "message": "I think this has the same concern as above -- is \u0027pkg_raw_path\u0027 actually a path? If not, why do this renaming?",
+      "range": {
+        "startLine": 693,
+        "startChar": 50,
+        "endLine": 693,
+        "endChar": 62
+      },
+      "revId": "a854b17f275b3447f0a8e89e63199f5e3e2a1996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaf352a3_4de39a3f",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-12-16T03:04:36Z",
+      "side": 1,
+      "message": "Unnecessary extra \u0027#\u0027",
+      "range": {
+        "startLine": 250,
+        "startChar": 6,
+        "endLine": 250,
+        "endChar": 7
+      },
+      "revId": "a854b17f275b3447f0a8e89e63199f5e3e2a1996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
