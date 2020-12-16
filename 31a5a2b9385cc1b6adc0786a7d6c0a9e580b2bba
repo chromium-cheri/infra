@@ -140,6 +140,24 @@
       "parentUuid": "9c66499b_396d593a",
       "revId": "31a5a2b9385cc1b6adc0786a7d6c0a9e580b2bba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f979875_28d77263",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-12-16T01:24:14Z",
+      "side": 1,
+      "message": "I\u0027ve made the following key changes:\n* Only show the \u003cinsert test name/suite\u003e text if we think the alert is a failing test. Otherwise use the alert name.\n* Insert the per-tree bug label instead of hardcoding \"sheriff-android\".\n\nHaving different templates for different failure types turns out to be too difficult a change to get done today (last day to push before prod freeze), but let\u0027s consider it in future.",
+      "parentUuid": "71cb8e11_be7dc7d3",
+      "revId": "31a5a2b9385cc1b6adc0786a7d6c0a9e580b2bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
