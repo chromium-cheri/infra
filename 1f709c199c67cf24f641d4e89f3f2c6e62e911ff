@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b451089_fc5bce96",
+        "filename": "infra/config/generated/tricium-dev.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-12-16T23:26:41Z",
+      "side": 0,
+      "message": "This was actually never used.",
+      "revId": "1f709c199c67cf24f641d4e89f3f2c6e62e911ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f7e818_01839931",
+        "filename": "infra/config/generated/tricium-dev.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-12-16T23:26:41Z",
+      "side": 0,
+      "message": "This becomes deprecated/ignored after https://chromium-review.googlesource.com/c/infra/infra/+/2585556",
+      "revId": "1f709c199c67cf24f641d4e89f3f2c6e62e911ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
