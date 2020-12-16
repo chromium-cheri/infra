@@ -33,6 +33,24 @@
       "message": "LGTM",
       "revId": "fd5cac4ebee5541c550a5fbe62b7de9d12addd5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc0c5e7_605f3a72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-16T19:45:34Z",
+      "side": 1,
+      "message": "Nope.\n\nThis allows you to iterate on the TLS faster - you can now run test_runner builds with local modifications to the TLS implementation included.\nI\u0027ve updated https://docs.google.com/document/d/1BuNzlJuvYtLOCj3JmctSxgvTB70kXzuwhCVXCXLhwVE",
+      "parentUuid": "231f4c4a_b1cdfa1e",
+      "revId": "fd5cac4ebee5541c550a5fbe62b7de9d12addd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
