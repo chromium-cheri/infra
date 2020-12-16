@@ -170,8 +170,18 @@ func (ip *indexPack) processExistingKzip(ctx context.Context, kzip string, kzipE
 		return nil
 	}
 
-	if protoUnit != nil && ip.buildConfig != "" {
-		injectUnitBuildDetails(ip.ctx, protoUnit, ip.buildConfig)
+	if protoUnit != nil {
+		if ip.buildConfig != "" {
+			injectUnitBuildDetails(ip.ctx, protoUnit, ip.buildConfig)
+		}
+
+		// Set VName root for unit and required inputs.
+		if ip.root != "" {
+			protoUnit.GetVName().Root = ip.root
+			for _, input := range protoUnit.GetRequiredInput() {
+				input.GetVName().Root = ip.root
+			}
+		}
 	}
 
 	entry, err := indexedCompilationToKzipEntry(indexedCompilationProto)

@@ -29,6 +29,7 @@ var (
 	compDbFlag        = flag.String("path_to_compdb", "", "Path to the compilation database.")
 	gnFlag            = flag.String("path_to_gn_targets", "", "Path to the gn targets json file.")
 	corpusFlag        = flag.String("corpus", "", "Kythe corpus to use for the vname.")
+	rootFlag          = flag.String("root", "", "Kythe root to use for the vname.")
 	existingKzipsFlag = flag.String("path_to_java_kzips", "", "Path to already generated java kzips which will be included in the final index pack.")
 	buildFlag         = flag.String("build_config", "", "Build config to use in the unit file.")
 	checkoutFlag      = flag.String("checkout_dir", "", "Root of the repository.")
@@ -95,7 +96,7 @@ func main() {
 		panic(err)
 	}
 	ip := newIndexPack(ctx, *outputFlag, rootPath, *outDirFlag, *compDbFlag,
-		*gnFlag, *existingKzipsFlag, *corpusFlag, *buildFlag)
+		*gnFlag, *existingKzipsFlag, *corpusFlag, *rootFlag, *buildFlag)
 
 	// Process existing kzips.
 	existingKzipChannel := make(chan string, chanSize)
@@ -130,7 +131,7 @@ func main() {
 	for i := 0; i < numRoutines; i++ {
 		go func() {
 			err := clangTargets.ProcessClangTargets(ip.ctx, ip.rootPath, ip.outDir, ip.corpus,
-				ip.buildConfig, ip.hashMaps, dataFileChannel, unitProtoChannel)
+				ip.root, ip.buildConfig, ip.hashMaps, dataFileChannel, unitProtoChannel)
 			if err != nil {
 				panic(err)
 			}
@@ -144,8 +145,8 @@ func main() {
 	gnTargets.UnitWg.Add(numRoutines)
 	for i := 0; i < numRoutines; i++ {
 		go func() {
-			err := gnTargets.ProcessGnTargets(ip.ctx, ip.rootPath, ip.outDir, ip.corpus, ip.buildConfig, ip.hashMaps,
-				dataFileChannel, unitProtoChannel)
+			err := gnTargets.ProcessGnTargets(ip.ctx, ip.rootPath, ip.outDir, ip.corpus, ip.root, ip.buildConfig,
+				ip.hashMaps, dataFileChannel, unitProtoChannel)
 			if err != nil {
 				panic(err)
 			}

@@ -23,6 +23,8 @@ type indexPack struct {
 	// A VName identifies a node in the Kythe index.
 	// For more details, see: https://kythe.io/docs/kythe-storage.html
 	corpus string
+	// The root to use for the generated Kythe VNames.
+	root string
 	// The build config to specify in the unit file, e.g. 'android' or 'windows' (optional)
 	buildConfig string
 
@@ -35,7 +37,7 @@ type indexPack struct {
 
 // newIndexPack initializes a new indexPack struct.
 func newIndexPack(ctx context.Context, outputFile, rootPath, outDir, compDbPath,
-	gnTargetsPath, existingJavaKzipsPath, corpus, buildConfig string) *indexPack {
+	gnTargetsPath, existingJavaKzipsPath, corpus, root, buildConfig string) *indexPack {
 	// Initialize indexPack.
 	ip := &indexPack{
 		outputFile:            outputFile,
@@ -45,6 +47,7 @@ func newIndexPack(ctx context.Context, outputFile, rootPath, outDir, compDbPath,
 		gnTargetsPath:         gnTargetsPath,
 		existingJavaKzipsPath: existingJavaKzipsPath,
 		corpus:                corpus,
+		root:                  root,
 		buildConfig:           buildConfig,
 		ctx:                   ctx,
 	}
