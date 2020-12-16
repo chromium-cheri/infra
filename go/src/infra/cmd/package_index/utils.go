@@ -183,13 +183,14 @@ func findImports(ctx context.Context, regex *regexp.Regexp, fpath string, import
 // Specifically, this checks if the file should be put in a special corpus
 // (e.g. the one for the Windows SDK), and if so overrides defaultCorpus
 // and moves the windows path to root.
-func setVnameForFile(ctx context.Context, vnameProto *kpb.VName, filepath, defaultCorpus string) {
+func setVnameForFile(ctx context.Context, vnameProto *kpb.VName, filepath, defaultCorpus, defaultRoot string) {
 	if strings.Contains(filepath, "\\") {
 		panic("Filepath contains \\")
 	}
 
 	vnameProto.Corpus = defaultCorpus
 	vnameProto.Path = filepath
+	vnameProto.Root = defaultRoot
 	for prefix, corpus := range externalCorpora {
 		if strings.HasPrefix(filepath, prefix+"/") {
 			vnameProto.Path = filepath[len(prefix)+1:]

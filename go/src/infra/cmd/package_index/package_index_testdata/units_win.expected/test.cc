@@ -1,11 +1,13 @@
 unit {
   v_name {
+    root: "chromium-root"
     corpus: "chromium-test"
     language: "c++"
   }
   required_input {
     v_name {
       corpus: "chromium-test"
+      root: "chromium-root"
       path: "src/test.cc"
     }
     info {
@@ -16,6 +18,7 @@ unit {
   required_input {
     v_name {
       corpus: "chromium-test"
+      root: "chromium-root"
       path: "src/test.h"
     }
     info {
@@ -26,6 +29,7 @@ unit {
   required_input {
     v_name {
       corpus: "chromium-test"
+      root: "chromium-root"
       path: "src/test2.h"
     }
     info {
@@ -58,6 +62,7 @@ unit {
   required_input {
     v_name {
       corpus: "chromium-test"
+      root: "chromium-root"
       path: "src/out/Debug/gen/main.pb.h"
     }
     info {
@@ -68,6 +73,7 @@ unit {
   required_input {
     v_name {
       corpus: "chromium-test"
+      root: "chromium-root"
       path: "src/out/Debug/gen/main.pb.h.meta"
     }
     info {

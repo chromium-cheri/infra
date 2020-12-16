@@ -1,11 +1,13 @@
 unit {
   v_name {
+    root: "chromium-root"
     signature: "#2186a1be811eaf56d7637f18695b2e2f9ecd4fa05439d8e925f21e7bc44a8693"
     language: "java"
   }
   required_input {
     v_name {
       corpus: "chromium-test"
+      root: "chromium-root"
       path: "/source/chromium/src/build/android/buildhooks/java/org/chromium/build/BuildHooks.java"
     }
     info {
@@ -16,6 +18,7 @@ unit {
   required_input {
     v_name {
       corpus: "chromium-test"
+      root: "chromium-root"
       path: "gen/build/android/buildhooks/build_hooks_java/generated_java/input_srcjars/org/chromium/build/BuildHooksConfig.java"
     }
     info {

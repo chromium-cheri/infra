@@ -243,23 +243,21 @@ func TestSetVname(t *testing.T) {
 	t.Parallel()
 	Convey("Inject unit details", t, func() {
 		ctx := context.Background()
-		var vnameProto kpb.VName
-		vnameProtoRoot := "root"
-		vnameProto.Root = vnameProtoRoot
-
+		vnameProto := &kpb.VName{}
+		defaultRoot := "root"
 		defaultCorpus := "corpus"
 
 		Convey("Bad filepath", func() {
 			p := "\\bad\\path"
 
 			So(func() {
-				setVnameForFile(ctx, &vnameProto, p, defaultCorpus)
+				setVnameForFile(ctx, vnameProto, p, defaultCorpus, defaultRoot)
 			}, ShouldPanic)
 		})
 
 		Convey("Filepath has special corpus", func() {
 			p := "src/third_party/depot_tools/win_toolchain/rest/of/path"
-			setVnameForFile(ctx, &vnameProto, p, defaultCorpus)
+			setVnameForFile(ctx, vnameProto, p, defaultCorpus, defaultRoot)
 
 			Convey("Should modify vnameProto with special/external settings", func() {
 				So(vnameProto.Path, ShouldEqual, "rest/of/path")
@@ -270,11 +268,11 @@ func TestSetVname(t *testing.T) {
 
 		Convey("Filepath has no special corpus", func() {
 			p := "src/build/rest/of/path"
-			setVnameForFile(ctx, &vnameProto, p, defaultCorpus)
+			setVnameForFile(ctx, vnameProto, p, defaultCorpus, defaultRoot)
 
 			Convey("Should vnameProto with default settings", func() {
 				So(vnameProto.Path, ShouldEqual, p)
-				So(vnameProto.Root, ShouldEqual, vnameProtoRoot)
+				So(vnameProto.Root, ShouldEqual, defaultRoot)
 				So(vnameProto.Corpus, ShouldEqual, defaultCorpus)
 			})
 		})
