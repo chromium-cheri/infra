@@ -267,6 +267,9 @@ func (ip *indexPack) dataFileToKzipEntry(ctx context.Context,
 			if err != nil {
 				return err
 			}
+
+			// Replace carriage returns with newline.
+			content = []byte(strings.ReplaceAll(string(content), "\r\n", "\n"))
 			hashByte := sha256.Sum256(content)
 			hash := hex.EncodeToString(hashByte[:])
 
