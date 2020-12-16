@@ -145,7 +145,7 @@ def resolve_latest(api, spec):
 
   # TODO(akashmukherjee): Get/compute hash for script method.
   elif method_name == 'script':
-    script = spec.host_dir.join(source_method_pb.name[0])
+    script = spec.pkg_dir.join(source_method_pb.name[0])
     args = map(str, source_method_pb.name[1:]) + ['latest']
     version = run_script(api,
       script, *args,
@@ -247,11 +247,18 @@ def fetch_source(api, workdir, spec, version, source_hash, spec_lookup,
   # then we're planning to directly package the result of the checkout, and
   # we don't want to include these scripts.
   if spec.create_pb.HasField("build"):
-    # Copy all package definition stuff into the checkout
+    ## Copy all package definition stuff into the checkout
+
     api.file.copytree(
       'copy package definition',
-      spec.base_path,
-      workdir.script_dir_base)
+      spec.pkg_dir,
+      workdir.script_dir(spec))
+
+    for subpkg in sorted(spec.all_possible_deps_and_tools):
+      api.file.copytree(
+          "copy package's dep/tool %s" % subpkg.cipd_pkg_name,
+          subpkg.pkg_dir,
+          workdir.script_dir(subpkg))
 
 
 # TODO(akashmukherjee): Reconstruct the manifest object to beautify.
@@ -314,7 +321,7 @@ def _generate_download_manifest(api, spec, checkout_dir,
 
   elif method_name == 'script':
     # version is already in env as $_3PP_VERSION
-    script = spec.host_dir.join(source_method_pb.name[0])
+    script = spec.pkg_dir.join(source_method_pb.name[0])
     args = map(str, source_method_pb.name[1:]) + ['get_url']
     result = run_script(
         api,
@@ -322,7 +329,8 @@ def _generate_download_manifest(api, spec, checkout_dir,
         *args,
         stdout=api.json.output(),
         step_test_data=lambda: api.json.test_api.output_stream({
-            'url': ['https://some.internet.example.com/%s' % (spec.name,)],
+            'url': ['https://some.internet.example.com/%s' % (
+                spec.cipd_pkg_name,)],
             'ext': '.test',
             'name': ['test_source']
         }))
@@ -498,6 +506,6 @@ def _source_checkout(api,
       patch_dir = str(patch_dir)
       patches.extend(
           api.file.glob_paths('find patches in %s' % patch_dir,
-                              spec.host_dir.join(*(patch_dir.split('/'))), '*'))
+                              spec.pkg_dir.join(*(patch_dir.split('/'))), '*'))
     with api.context(cwd=checkout_dir):
       api.git('apply', '-v', *patches)
