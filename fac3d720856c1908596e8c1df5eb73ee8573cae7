@@ -16,6 +16,195 @@
       "message": "New demo: https://37160-d9dc2d5-jsca-som-bug-template-dot-sheriff-o-matic-staging.appspot.com/",
       "revId": "fac3d720856c1908596e8c1df5eb73ee8573cae7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "356ad0fd_888d7c01",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-16T03:14:41Z",
+      "side": 1,
+      "message": "I would extract this to a function bugSummaryForAlerts(...) or something, but up to you.",
+      "revId": "fac3d720856c1908596e8c1df5eb73ee8573cae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c97c6f29_67842108",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-16T03:14:41Z",
+      "side": 1,
+      "message": "Does this cover for the filing bug for group case?",
+      "revId": "fac3d720856c1908596e8c1df5eb73ee8573cae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f589b05_7a45ba45",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-16T03:14:41Z",
+      "side": 1,
+      "message": "Nits: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 302,
+        "startChar": 22,
+        "endLine": 302,
+        "endChar": 24
+      },
+      "revId": "fac3d720856c1908596e8c1df5eb73ee8573cae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b692611_b02c5300",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-16T03:14:41Z",
+      "side": 1,
+      "message": "Nits: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 309,
+        "startChar": 40,
+        "endLine": 309,
+        "endChar": 42
+      },
+      "revId": "fac3d720856c1908596e8c1df5eb73ee8573cae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36e9f130_2e8470fe",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-16T03:14:41Z",
+      "side": 1,
+      "message": "Where do we expect people to get this information from? The list of failing test in SoM or Milo?\n\nPerhaps if it\u0027s just 1 test, we can just use that test name",
+      "range": {
+        "startLine": 310,
+        "startChar": 14,
+        "endLine": 310,
+        "endChar": 38
+      },
+      "revId": "fac3d720856c1908596e8c1df5eb73ee8573cae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df747486_82431cb5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-16T03:14:41Z",
+      "side": 1,
+      "message": "Nits: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 320,
+        "startChar": 44,
+        "endLine": 320,
+        "endChar": 46
+      },
+      "revId": "fac3d720856c1908596e8c1df5eb73ee8573cae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df4ac47c_faf54fc3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-16T03:14:41Z",
+      "side": 1,
+      "message": "There is only one angle bracket here. I think it\u0027s better to make it clear, like \"Fill in the information for test name/test suite\"",
+      "range": {
+        "startLine": 337,
+        "startChar": 94,
+        "endLine": 337,
+        "endChar": 113
+      },
+      "revId": "fac3d720856c1908596e8c1df5eb73ee8573cae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5370c464_3f742b45",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-16T03:14:41Z",
+      "side": 1,
+      "message": "I guess not every tree has this value: https://screenshot.googleplex.com/AJ7JvdP6ceuxukN",
+      "range": {
+        "startLine": 344,
+        "startChar": 94,
+        "endLine": 344,
+        "endChar": 117
+      },
+      "revId": "fac3d720856c1908596e8c1df5eb73ee8573cae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ba78b19_da71adb1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-16T03:14:41Z",
+      "side": 1,
+      "message": "Do you need this? You already have a condition to only check for test failures",
+      "revId": "fac3d720856c1908596e8c1df5eb73ee8573cae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
