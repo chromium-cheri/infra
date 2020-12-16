@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7b23ee7_979bf635",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-16T22:08:34Z",
+      "side": 1,
+      "message": "Yes, Fixed this.",
+      "parentUuid": "e1b28260_35e13f52",
+      "range": {
+        "startLine": 467,
+        "startChar": 53,
+        "endLine": 467,
+        "endChar": 54
+      },
+      "revId": "a854b17f275b3447f0a8e89e63199f5e3e2a1996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0463c162_e13cf022",
@@ -54,6 +78,24 @@
       "writtenOn": "2020-12-16T03:04:36Z",
       "side": 1,
       "message": "For both \u0027dep\u0027 and \u0027tool\u0027, it doesn\u0027t seem like \u0027raw_path\u0027 accurately describes the format of the corresponding proto field. What\u0027s the motivation for the renaming?",
+      "revId": "a854b17f275b3447f0a8e89e63199f5e3e2a1996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e298b275_07fa47f5",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-16T22:08:34Z",
+      "side": 1,
+      "message": "I renamed to call it out that it is a CIPD package name.\nChanged to \"dep_cipd_pkg_name\" and \"tool_cipd_pkg_name\" might be better, following the format in line 622.\nDoes such change look better?",
+      "parentUuid": "0463c162_e13cf022",
       "revId": "a854b17f275b3447f0a8e89e63199f5e3e2a1996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1dea4cb_6f3d229a",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-16T22:08:34Z",
+      "side": 1,
+      "message": "I agree with your concern. Reverted it back.",
+      "parentUuid": "0ec31310_6f29d6f7",
+      "range": {
+        "startLine": 693,
+        "startChar": 50,
+        "endLine": 693,
+        "endChar": 62
+      },
+      "revId": "a854b17f275b3447f0a8e89e63199f5e3e2a1996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aaf352a3_4de39a3f",
@@ -94,6 +160,30 @@
       "writtenOn": "2020-12-16T03:04:36Z",
       "side": 1,
       "message": "Unnecessary extra \u0027#\u0027",
+      "range": {
+        "startLine": 250,
+        "startChar": 6,
+        "endLine": 250,
+        "endChar": 7
+      },
+      "revId": "a854b17f275b3447f0a8e89e63199f5e3e2a1996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a4d1f79_3ffe61d8",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-16T22:08:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaf352a3_4de39a3f",
       "range": {
         "startLine": 250,
         "startChar": 6,
