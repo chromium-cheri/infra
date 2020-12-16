@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2782a373_37dad0ff",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-12-16T04:38:08Z",
+      "side": 1,
+      "message": "Will leave for now; filing a bug for multiple alerts seems like a feature we shouldn\u0027t have at all, so don\u0027t want to spend too much time refactoring here.",
+      "parentUuid": "356ad0fd_888d7c01",
+      "revId": "fac3d720856c1908596e8c1df5eb73ee8573cae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c97c6f29_67842108",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da94fe42_8a6c9f70",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-12-16T04:38:08Z",
+      "side": 1,
+      "message": "It\u0027s for the very specific case where:\n* user selects multiple alerts\n* user clicks \"link bug to all\"\n* user clicks \"file bug\" inside the link dialog",
+      "parentUuid": "c97c6f29_67842108",
+      "revId": "fac3d720856c1908596e8c1df5eb73ee8573cae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f589b05_7a45ba45",
@@ -65,6 +101,30 @@
       "writtenOn": "2020-12-16T03:14:41Z",
       "side": 1,
       "message": "Nits: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 302,
+        "startChar": 22,
+        "endLine": 302,
+        "endChar": 24
+      },
+      "revId": "fac3d720856c1908596e8c1df5eb73ee8573cae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74bf4d6c_377f6715",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-12-16T04:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f589b05_7a45ba45",
       "range": {
         "startLine": 302,
         "startChar": 22,
@@ -98,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b702aa8e_76a20658",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-12-16T04:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b692611_b02c5300",
+      "range": {
+        "startLine": 309,
+        "startChar": 40,
+        "endLine": 309,
+        "endChar": 42
+      },
+      "revId": "fac3d720856c1908596e8c1df5eb73ee8573cae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36e9f130_2e8470fe",
@@ -111,6 +195,30 @@
       "writtenOn": "2020-12-16T03:14:41Z",
       "side": 1,
       "message": "Where do we expect people to get this information from? The list of failing test in SoM or Milo?\n\nPerhaps if it\u0027s just 1 test, we can just use that test name",
+      "range": {
+        "startLine": 310,
+        "startChar": 14,
+        "endLine": 310,
+        "endChar": 38
+      },
+      "revId": "fac3d720856c1908596e8c1df5eb73ee8573cae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b4f950_42699dde",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-12-16T04:38:08Z",
+      "side": 1,
+      "message": "Either, I guess. There\u0027s almost never only one test in the SoM list though, so I\u0027ll leave this for now. This code is already overly complicated IMO.\n\nAs discussed offline I think we should just move to using Monorail templates.",
+      "parentUuid": "36e9f130_2e8470fe",
       "range": {
         "startLine": 310,
         "startChar": 14,
@@ -144,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf85d39_c1820728",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-12-16T04:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df747486_82431cb5",
+      "range": {
+        "startLine": 320,
+        "startChar": 44,
+        "endLine": 320,
+        "endChar": 46
+      },
+      "revId": "fac3d720856c1908596e8c1df5eb73ee8573cae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df4ac47c_faf54fc3",
@@ -157,6 +289,30 @@
       "writtenOn": "2020-12-16T03:14:41Z",
       "side": 1,
       "message": "There is only one angle bracket here. I think it\u0027s better to make it clear, like \"Fill in the information for test name/test suite\"",
+      "range": {
+        "startLine": 337,
+        "startChar": 94,
+        "endLine": 337,
+        "endChar": 113
+      },
+      "revId": "fac3d720856c1908596e8c1df5eb73ee8573cae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac24ccb_40cf7c61",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-12-16T04:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df4ac47c_faf54fc3",
       "range": {
         "startLine": 337,
         "startChar": 94,
@@ -190,6 +346,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "724fe19f_02d053c4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-12-16T04:38:08Z",
+      "side": 1,
+      "message": "I\u0027ve made this whole message only show up for the android tree for now.",
+      "parentUuid": "5370c464_3f742b45",
+      "range": {
+        "startLine": 344,
+        "startChar": 94,
+        "endLine": 344,
+        "endChar": 117
+      },
+      "revId": "fac3d720856c1908596e8c1df5eb73ee8573cae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ba78b19_da71adb1",
@@ -203,6 +383,24 @@
       "writtenOn": "2020-12-16T03:14:41Z",
       "side": 1,
       "message": "Do you need this? You already have a condition to only check for test failures",
+      "revId": "fac3d720856c1908596e8c1df5eb73ee8573cae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a95a9d10_04f8b85c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-12-16T04:38:08Z",
+      "side": 1,
+      "message": "I meant to remove that condition; gone now. (This message will now always show up for android)",
+      "parentUuid": "8ba78b19_da71adb1",
       "revId": "fac3d720856c1908596e8c1df5eb73ee8573cae7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
