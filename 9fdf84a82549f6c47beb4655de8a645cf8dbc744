@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba936341_7277f448",
+        "filename": "go/src/infra/monitoring/messages/buildextract.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-12-16T05:18:13Z",
+      "side": 1,
+      "message": "chrome-build-extract.appspot.com seems not to exist anymore. What\u0027s this file used for now?",
+      "range": {
+        "startLine": 5,
+        "startChar": 3,
+        "endLine": 6,
+        "endChar": 6
+      },
+      "revId": "9fdf84a82549f6c47beb4655de8a645cf8dbc744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
