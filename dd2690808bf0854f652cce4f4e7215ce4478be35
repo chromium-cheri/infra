@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ea7657a_d29631d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-16T01:03:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b12293d_06f1b495",
+      "range": {
+        "startLine": 12,
+        "startChar": 57,
+        "endLine": 12,
+        "endChar": 66
+      },
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a0cfa5e_36805418",
@@ -399,6 +423,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e12cf4e_07d6e5e3",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-16T01:03:55Z",
+      "side": 1,
+      "message": "Removed in patchset 24.",
+      "parentUuid": "ed205f69_cecbf82a",
+      "range": {
+        "startLine": 531,
+        "startChar": 61,
+        "endLine": 531,
+        "endChar": 73
+      },
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3baa3cc_3caaeb53",
@@ -525,6 +573,24 @@
       "side": 1,
       "message": "Thanks for the suggestion. I will add a check here.",
       "parentUuid": "5df32d89_6f0ffe45",
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d56ad04a_7cc4ed17",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-16T01:03:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd66dfc6_9e8e2e66",
       "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -755,6 +821,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2332e2b1_437f05e3",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-16T01:03:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50ffed3d_56b96c21",
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0eef05bf_0e34a874",
@@ -792,6 +876,30 @@
       "side": 1,
       "message": "Oh, I see. I will update this",
       "parentUuid": "0eef05bf_0e34a874",
+      "range": {
+        "startLine": 22,
+        "startChar": 30,
+        "endLine": 22,
+        "endChar": 51
+      },
+      "revId": "dd2690808bf0854f652cce4f4e7215ce4478be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f7454a0_18794bd8",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-16T01:03:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "902da377_ba66e387",
       "range": {
         "startLine": 22,
         "startChar": 30,
