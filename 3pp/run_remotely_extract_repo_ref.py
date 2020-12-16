@@ -20,4 +20,5 @@ if mode == 'ref':
   print('refs/changes/%d/%s/%s' % (
     int(ref['change'])%100, ref['change'], ref['patchset']))
 elif mode == 'repo':
-  print(properties['repository'])
+  # TODO: do not hard code this
+  print('https://chromium.googlesource.com/infra/infra')
