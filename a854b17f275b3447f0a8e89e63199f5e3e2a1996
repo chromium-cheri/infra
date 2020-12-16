@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a34bfd5_5761bcec",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-12-16T23:30:55Z",
+      "side": 1,
+      "message": "Looks good, thanks.",
+      "parentUuid": "e298b275_07fa47f5",
+      "revId": "a854b17f275b3447f0a8e89e63199f5e3e2a1996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ec31310_6f29d6f7",
