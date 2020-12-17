@@ -104,6 +104,23 @@
       "message": "publish_tarball: https://ci.chromium.org/ui/p/infra/builders/cron/publish_tarball/b8860721314219336352/steps?succeeded\u003dtrue\u0026debug\u003dfalse\n\nwpt_export: https://ci.chromium.org/ui/p/infra/builders/cron/wpt-exporter/b8860713372324541344/overview\n\nwpt_import: https://ci.chromium.org/ui/p/infra/builders/cron/wpt-importer/b8860713493256188144/steps?succeeded\u003dtrue\u0026debug\u003dfalse",
       "revId": "a74f003a84a15ca23f01f4bb6496acab7ff56303",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00342cd5_af5c136e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2020-12-17T00:19:37Z",
+      "side": 1,
+      "message": "I think you can also remove that \"wpt-import-export\" file that you just moved over to build. AFAICT, only the import/export recipes use that.",
+      "revId": "a74f003a84a15ca23f01f4bb6496acab7ff56303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
