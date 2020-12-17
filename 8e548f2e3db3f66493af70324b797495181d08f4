@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29ffc10b_5216d99b",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-17T01:34:05Z",
+      "side": 1,
+      "message": "you need remove only if block but keep else.\n\nstate.Servo \u003d chromeosLab.PeripheralState(p.GetServoState()) is doing backfill of the servo.\n\nAck.",
+      "parentUuid": "fbe27bdf_1052c957",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 10
+      },
+      "revId": "8e548f2e3db3f66493af70324b797495181d08f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "192c483f_3e413474",
@@ -103,6 +127,24 @@
       "side": 1,
       "message": "it would be more complicated to implement as I need to preserve error raised from inventory V2 \u0026 skip return, then call UFS, finally return v2 error or nil. Any reason to first update v2?",
       "parentUuid": "192c483f_3e413474",
+      "revId": "8e548f2e3db3f66493af70324b797495181d08f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4549635f_54147139",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-17T01:34:05Z",
+      "side": 1,
+      "message": "Just strange that we collecting infor for inv2 then collect it for UFS, save UFS and then inv2. Maybe organize then in collect-dataand save will be easier to read?",
+      "parentUuid": "7759fa60_f23da57d",
       "revId": "8e548f2e3db3f66493af70324b797495181d08f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
