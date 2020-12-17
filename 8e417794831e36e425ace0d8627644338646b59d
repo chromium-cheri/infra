@@ -68,6 +68,24 @@
       "parentUuid": "f86c4476_414b0370",
       "revId": "8e417794831e36e425ace0d8627644338646b59d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceff0b9d_02016b94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-12-17T14:23:36Z",
+      "side": 1,
+      "message": "No we still use old style analyzers.",
+      "parentUuid": "d7e95f6b_fdedc043",
+      "revId": "8e417794831e36e425ace0d8627644338646b59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
