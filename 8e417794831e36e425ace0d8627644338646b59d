@@ -33,6 +33,23 @@
       "message": "Thanks for testing!\nLet\u0027s keep unlanded. Easier to make an emergency release if we have to, and if we don\u0027t, it\u0027d be trivial to land in Q1.",
       "revId": "8e417794831e36e425ace0d8627644338646b59d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f86c4476_414b0370",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-12-17T01:41:35Z",
+      "side": 1,
+      "message": "I think it\u0027d be better to commit the protos first, since they are no-op, then the logic after. I makes reverting/hot fixing easier. As you prefer.\nWe still have non-recipe tricium analyzers that I need to convert.",
+      "revId": "8e417794831e36e425ace0d8627644338646b59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
