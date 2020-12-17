@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c99efe47_38ccb165",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-17T19:40:27Z",
+      "side": 1,
+      "message": "Hi,\n\nCan you help review this CL?\n\nHere are the LED jobs which\n* Run on original structure with minor fix in crrev.com/c/2568452: https://luci-milo.appspot.com/swarming/task/508ae54bb0278610?server\u003dchrome-swarming.appspot.com\n* Run with this CL: https://luci-milo.appspot.com/swarming/task/50873cd3c905ee10?server\u003dchrome-swarming.appspot.com\n\nAnd they have similar number of failed packages, which means this CL does not bring any new breakage.",
+      "revId": "4debf260d3b1f40ad797c9ad43932774e2c72205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
