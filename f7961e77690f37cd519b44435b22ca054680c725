@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "523bdb1e_bc387e24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-12-17T17:26:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b479f69_75bf4297",
+      "revId": "f7961e77690f37cd519b44435b22ca054680c725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fa46dbf_69ca26c3",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-12-17T01:43:52Z",
       "side": 1,
       "message": "why?",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 13
+      },
+      "revId": "f7961e77690f37cd519b44435b22ca054680c725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3a669cf_921dd151",
+        "filename": "go/src/infra/tricium/functions/https-check/Makefile",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-12-17T17:26:33Z",
+      "side": 1,
+      "message": "Oops, this must have been acidentally left here. Removed.",
+      "parentUuid": "1fa46dbf_69ca26c3",
       "range": {
         "startLine": 11,
         "startChar": 1,
