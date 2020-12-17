@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c9140e9_70cd46cb",
+        "filename": "go/src/infra/appengine/rietveld-static/default/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-12-17T18:38:46Z",
+      "side": 1,
+      "message": "Add TODO comment to add auth?",
+      "revId": "8d073da225f435fd9b7048ddf64953f95e33b476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d295a28_f50ed235",
+        "filename": "go/src/infra/appengine/rietveld-static/default/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-12-17T18:38:46Z",
+      "side": 1,
+      "message": "Replace with more meaningful message. Applies to other two errors too",
+      "range": {
+        "startLine": 95,
+        "startChar": 14,
+        "endLine": 95,
+        "endChar": 33
+      },
+      "revId": "8d073da225f435fd9b7048ddf64953f95e33b476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
