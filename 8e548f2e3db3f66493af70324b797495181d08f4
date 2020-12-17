@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbe27bdf_1052c957",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-17T00:59:49Z",
+      "side": 1,
+      "message": "remove \"resolved\"",
+      "parentUuid": "bacb4068_d59ef1c5",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 10
+      },
+      "revId": "8e548f2e3db3f66493af70324b797495181d08f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "192c483f_3e413474",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
         "patchSetId": 2
