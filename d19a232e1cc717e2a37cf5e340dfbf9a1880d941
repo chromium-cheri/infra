@@ -33,6 +33,24 @@
       "message": "Should this be inside the transaction?\n\nWhat is the case where you update dut state but corresponding MachineLSE gets deleted?",
       "revId": "d19a232e1cc717e2a37cf5e340dfbf9a1880d941",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9211cded_51e4c730",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-17T00:07:22Z",
+      "side": 1,
+      "message": "make sense, move it into transaction",
+      "parentUuid": "1aeb3365_20366655",
+      "revId": "d19a232e1cc717e2a37cf5e340dfbf9a1880d941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
