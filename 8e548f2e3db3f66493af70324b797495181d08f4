@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bacb4068_d59ef1c5",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-17T00:59:20Z",
+      "side": 1,
+      "message": "ack, will remove in next CL. Add TODO.\n\nHow is servo state get reported back now?",
+      "parentUuid": "f3abfdd8_19988664",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 10
+      },
+      "revId": "8e548f2e3db3f66493af70324b797495181d08f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "192c483f_3e413474",
@@ -37,6 +61,24 @@
       "writtenOn": "2020-12-11T23:26:35Z",
       "side": 1,
       "message": "Can we keep update of inventory V2 first and then try to update UFS?",
+      "revId": "8e548f2e3db3f66493af70324b797495181d08f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7759fa60_f23da57d",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-17T00:59:20Z",
+      "side": 1,
+      "message": "it would be more complicated to implement as I need to preserve error raised from inventory V2 \u0026 skip return, then call UFS, finally return v2 error or nil. Any reason to first update v2?",
+      "parentUuid": "192c483f_3e413474",
       "revId": "8e548f2e3db3f66493af70324b797495181d08f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "607e060c_65459ae6",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-17T00:59:20Z",
+      "side": 1,
+      "message": "ufsDutState \u003d\u003e the dut_state we record in https://chromium.googlesource.com/chromiumos/infra/proto/+/refs/heads/master/src/lab/dut_state.proto, what you said is the ufsState? the state for any object in UFS?\n\nChanged it to ufsDutComponentState to make it more clear.",
+      "parentUuid": "aa5b7b49_a08c622a",
+      "range": {
+        "startLine": 418,
+        "startChar": 1,
+        "endLine": 418,
+        "endChar": 12
+      },
+      "revId": "8e548f2e3db3f66493af70324b797495181d08f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3d74d23_402dfe55",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
         "patchSetId": 2
@@ -77,6 +143,24 @@
       "writtenOn": "2020-12-11T16:45:26Z",
       "side": 1,
       "message": "Set the namespace as os in ctx here. In the future UFS will reject calls without namespace in context.\n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/cmd/ufs-service/main.go;l\u003d112\n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/cros/dutstate/dutstate.go;l\u003d100\n\nand you can remove the code for setting namespace in ufs rpc- https://chromium-review.googlesource.com/c/infra/infra/+/2586838/3/go/src/infra/unifiedfleet/app/frontend/state.go#131",
+      "revId": "8e548f2e3db3f66493af70324b797495181d08f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd1ee7d2_7a1e6db7",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-17T00:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3d74d23_402dfe55",
       "revId": "8e548f2e3db3f66493af70324b797495181d08f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +178,30 @@
       "writtenOn": "2020-12-11T23:26:35Z",
       "side": 1,
       "message": "UFS?",
+      "range": {
+        "startLine": 430,
+        "startChar": 29,
+        "endLine": 430,
+        "endChar": 41
+      },
+      "revId": "8e548f2e3db3f66493af70324b797495181d08f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dee7362_a47d989f",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-17T00:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13c7c592_b420cfb0",
       "range": {
         "startLine": 430,
         "startChar": 29,
