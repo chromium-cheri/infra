@@ -34,6 +34,24 @@
       "parentUuid": "6dc88ee2_a410d824",
       "revId": "01c56c708e2aa4a55e575a9f194e44e050669209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6d4dc4c_edd16831",
+        "filename": "infra/config/subprojects/build.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-12-17T07:17:27Z",
+      "side": 0,
+      "message": "Yep that sounds right to me; Changes in infra will now need to be tested against build.",
+      "parentUuid": "f5f63773_e341a94a",
+      "revId": "01c56c708e2aa4a55e575a9f194e44e050669209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
