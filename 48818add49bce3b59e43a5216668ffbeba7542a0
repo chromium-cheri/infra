@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64a60285_37dc53da",
+        "filename": "go/src/infra/appengine/rietveld-static/default/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-12-17T00:05:21Z",
+      "side": 1,
+      "message": "This is causing appengine to be very slow - this is not supported in go1.13. You should use standard go http listener (check staticgen too)\n\nhttps://cloud.google.com/appengine/docs/standard/go/go-differences",
+      "revId": "48818add49bce3b59e43a5216668ffbeba7542a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f5ad458_14c5e4ea",
+        "filename": "go/src/infra/appengine/rietveld-static/default/path.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-12-17T00:05:21Z",
+      "side": 1,
+      "message": "This should be part of main imo",
+      "revId": "48818add49bce3b59e43a5216668ffbeba7542a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32d0724d_c7a97d3d",
+        "filename": "go/src/infra/appengine/rietveld-static/default/path.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-12-17T00:05:21Z",
+      "side": 1,
+      "message": "wrong comment",
+      "revId": "48818add49bce3b59e43a5216668ffbeba7542a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
