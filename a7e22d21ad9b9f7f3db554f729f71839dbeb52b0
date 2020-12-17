@@ -16,6 +16,24 @@
       "message": "Is this required? As it is already set in frontend rpc layer.",
       "revId": "a7e22d21ad9b9f7f3db554f729f71839dbeb52b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "345817fc_d1440fc2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-17T00:44:39Z",
+      "side": 1,
+      "message": "I see, remove all osctx setup",
+      "parentUuid": "176f9e5d_29daed6b",
+      "revId": "a7e22d21ad9b9f7f3db554f729f71839dbeb52b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
