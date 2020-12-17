@@ -39,6 +39,30 @@
       },
       "revId": "c2722bb7a708c65c9b8681bc5f2a5a18d04169e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37ebe2b2_c0fc43a7",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-12-17T20:29:05Z",
+      "side": 1,
+      "message": "Not sure if I understand. ip.outDir is something along the lines of \"src/out/Debug\" but ip.genRoot is optional and would be \"build_artifacts\". Could you explain a little more?",
+      "parentUuid": "12c6ff2c_0d30ac59",
+      "range": {
+        "startLine": 178,
+        "startChar": 8,
+        "endLine": 178,
+        "endChar": 15
+      },
+      "revId": "c2722bb7a708c65c9b8681bc5f2a5a18d04169e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
