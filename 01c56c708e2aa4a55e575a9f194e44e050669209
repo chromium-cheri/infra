@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc88ee2_a410d824",
+        "filename": "infra/config/subprojects/build.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2020-12-17T07:05:30Z",
+      "side": 0,
+      "message": "Should this simply be inverted to allow the rolls from infra into build?\n\nie/\n\nrecipes.roll_trybots(\n  upstream \u003d \"infra\",\n  downstream \u003d [\n    \"build\",\n  [,\n  cq_group \u003d \"infra\"\n)",
+      "revId": "01c56c708e2aa4a55e575a9f194e44e050669209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
