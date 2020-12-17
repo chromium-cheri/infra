@@ -50,6 +50,24 @@
       "message": "I think it\u0027d be better to commit the protos first, since they are no-op, then the logic after. I makes reverting/hot fixing easier. As you prefer.\nWe still have non-recipe tricium analyzers that I need to convert.",
       "revId": "8e417794831e36e425ace0d8627644338646b59d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7e95f6b_fdedc043",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-12-17T03:02:53Z",
+      "side": 1,
+      "message": "I can separate the protos out to commit them first, no problem.\n\nWhat non-recipe analyzers? I thought fuchsia used only recipe-based analyzers?",
+      "parentUuid": "f86c4476_414b0370",
+      "revId": "8e417794831e36e425ace0d8627644338646b59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
