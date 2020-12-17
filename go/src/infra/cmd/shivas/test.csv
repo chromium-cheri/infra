@@ -1,0 +1,5 @@
+name,machine,servo_host,servo_port,servo_serial,servo_setup,rpm_host,rpm_outlet,pools
+dut-1,machine-1,servo-1,9998,servo-serial-1,REGULAR_TEA,rpm-1,22,QUOTA
+dut-1,machine-1,servo-1,9998,servo-serial-1,REGULAR,rpm-1,22,QUOTA
+dut-1,machine-1,servo-1,9998,servo-serial-1,REGULAR_TEA,rpm-1,22,QUOTA
+dut-1,machine-1,servo-1,9998,servo-serial-1,REGULAR_TEA,rpm-1,22,QUOTA

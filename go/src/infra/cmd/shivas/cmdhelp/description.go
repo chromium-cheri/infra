@@ -86,9 +86,11 @@ Example DUT:
 						"powerunitOutlet": ".A1"
 					},
 				},
-				"criticalPools": [],
+				"criticalPools": [
+						"DUT_POOL_QUOTA"
+				],
 				"pools": [
-						"faft_test_debug"
+						"ChromeOSSkylab"
 				]
 			}
 		}
@@ -168,9 +170,9 @@ Example DUT with peripherals:
 The file may have multiple or one dut csv record.
 The header format and sequence should be: [name,machine,servo_host,servo_port,servo_serial,rpm_host,rpm_outlet,pools]
 Example mcsv format:
-name,machine,servo_host,servo_port,servo_serial,rpm_host,rpm_outlet,pools
-dut-1,machine-1,servo-1,9998,ServoXdw,rpm-1,23,"CTS QUOTA"
-dut-2,machine-2,servo-2,9998,ServoYdw,rpm-2,43,QUOTA
+name,machine,servo_host,servo_port,servo_serial,servo_setup,rpm_host,rpm_outlet,pools
+dut-1,machine-1,servo-1,9998,ServoXdw,REGULAR,rpm-1,23,"CTS QUOTA"
+dut-2,machine-2,servo-2,9998,ServoYdw,,rpm-2,43,QUOTA
 
 The protobuf definition of machine is part of
 https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/models/machine.proto`
@@ -1271,7 +1273,7 @@ https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/u
 func ServoSetupTypeAllowedValuesString() string {
 	servoSetupTypeAllowedValueList := []string{}
 	for name := range lab.ServoSetupType_value {
-		servoSetupTypeAllowedValueList = append(servoSetupTypeAllowedValueList, name)
+		servoSetupTypeAllowedValueList = append(servoSetupTypeAllowedValueList, strings.TrimPrefix(name, "SERVO_SETUP_"))
 	}
 	return fmt.Sprintf("[%s]", strings.Join(servoSetupTypeAllowedValueList, ", "))
 }
@@ -1280,7 +1282,7 @@ func ServoSetupTypeAllowedValuesString() string {
 func CriticalPoolsAllowedValuesString() string {
 	criticalPools := []string{}
 	for name := range lab.DeviceUnderTest_DUTPool_value {
-		criticalPools = append(criticalPools, name)
+		criticalPools = append(criticalPools, strings.TrimPrefix(name, "DUT_POOL_"))
 	}
 	return fmt.Sprintf("[%s]", strings.Join(criticalPools, ", "))
 }
