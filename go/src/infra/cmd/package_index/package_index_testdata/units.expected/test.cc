@@ -58,6 +58,7 @@ unit {
   required_input {
     v_name {
       corpus: "chromium-test"
+      root: "chromium-root"
       path: "src/out/Debug/gen/main.pb.h"
     }
     info {
@@ -68,6 +69,7 @@ unit {
   required_input {
     v_name {
       corpus: "chromium-test"
+      root: "chromium-root"
       path: "src/out/Debug/gen/main.pb.h.meta"
     }
     info {

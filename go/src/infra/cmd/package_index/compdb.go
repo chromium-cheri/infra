@@ -84,7 +84,7 @@ func (clangTargets *ClangTargets) populateChannel() {
 }
 
 // ProcessClangTargets processes clang targets from a given compdb file in clangTargets' filePath.
-func (clangTargets *ClangTargets) ProcessClangTargets(ctx context.Context, rootPath, outDir, corpus, buildConfig string,
+func (clangTargets *ClangTargets) ProcessClangTargets(ctx context.Context, rootPath, outDir, corpus, genRoot, buildConfig string,
 	hashMaps *FileHashMap, targetDataOut chan<- string, targetUnitOut chan<- *kpb.CompilationUnit) error {
 	// Parse compdb once.
 	clangTargets.once.Do(clangTargets.populateChannel)
@@ -113,7 +113,7 @@ func (clangTargets *ClangTargets) ProcessClangTargets(ctx context.Context, rootP
 
 	// Process compilation units.
 	for clangInfo := range clangTargetChan {
-		unit, err := getClangUnit(ctx, clangInfo, rootPath, outDir, corpus, buildConfig, hashMaps)
+		unit, err := getClangUnit(ctx, clangInfo, rootPath, outDir, corpus, genRoot, buildConfig, hashMaps)
 		if err != nil {
 			return err
 		}
@@ -180,7 +180,7 @@ func getClangFiles(ctx context.Context, filepathsSet *ConcurrentSet,
 }
 
 // getClangUnit returns the compilation unit for a given clang target.
-func getClangUnit(ctx context.Context, clangInfo *clangUnitInfo, rootPath, outDir, corpus, buildConfig string,
+func getClangUnit(ctx context.Context, clangInfo *clangUnitInfo, rootPath, outDir, corpus, genRoot, buildConfig string,
 	hashMaps *FileHashMap) (*kpb.CompilationUnit, error) {
 	unitProto := &kpb.CompilationUnit{}
 	commandList, err := shellSplit(clangInfo.unit.Command)
@@ -276,7 +276,7 @@ func getClangUnit(ctx context.Context, clangInfo *clangUnitInfo, rootPath, outDi
 			fname = strings.ReplaceAll(fname, "//", "/")
 		}
 		fnameFullpath, err := addClangUnitInput(ctx,
-			fname, clangInfo.unit.Directory, outDir, corpus, hashMaps, unitProto)
+			fname, clangInfo.unit.Directory, outDir, corpus, genRoot, hashMaps, unitProto)
 		if err != nil {
 			return nil, err
 		}
@@ -284,7 +284,7 @@ func getClangUnit(ctx context.Context, clangInfo *clangUnitInfo, rootPath, outDi
 		// .pb.h.meta file is required for CC/PB cross references
 		if _, err := os.Stat(fnameFullpath + ".meta"); err == nil && strings.HasSuffix(fname, ".pb.h") {
 			_, err = addClangUnitInput(ctx,
-				fname+".meta", clangInfo.unit.Directory, outDir, corpus, hashMaps, unitProto)
+				fname+".meta", clangInfo.unit.Directory, outDir, corpus, genRoot, hashMaps, unitProto)
 			if err != nil {
 				return nil, err
 			}
@@ -326,8 +326,8 @@ func getClangUnit(ctx context.Context, clangInfo *clangUnitInfo, rootPath, outDi
 
 // addClangUnitInput adds required input to unitProto and returns full path to file
 // that was added. Used as a helper function in getClangUnit.
-func addClangUnitInput(ctx context.Context, fname, dir, outDir, corpus string, hashMaps *FileHashMap,
-	unitProto *kpb.CompilationUnit) (string, error) {
+func addClangUnitInput(ctx context.Context, fname, dir, outDir, corpus, genRoot string,
+	hashMaps *FileHashMap, unitProto *kpb.CompilationUnit) (string, error) {
 	// Clean up fname and set to absolute path for use in hashMaps.
 	fname = filepath.Clean(fname)
 	fnameFullpath := fname
@@ -360,12 +360,16 @@ func addClangUnitInput(ctx context.Context, fname, dir, outDir, corpus string, h
 
 	vname := &kpb.VName{}
 	setVnameForFile(ctx, vname, convertPathToForwardSlashes(normalizePath(outDir, fname)), corpus)
+	fname = convertPathToForwardSlashes(fname)
 	requiredInput := &kpb.CompilationUnit_FileInput{
 		VName: vname,
 		Info: &kpb.FileInfo{
-			Path:   convertPathToForwardSlashes(fname),
+			Path:   fname,
 			Digest: hash,
 		},
+	}
+	if strings.HasPrefix(fname, "gen/") {
+		requiredInput.GetVName().Root = genRoot
 	}
 
 	unitProto.RequiredInput = append(unitProto.GetRequiredInput(), requiredInput)

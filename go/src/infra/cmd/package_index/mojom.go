@@ -30,6 +30,7 @@ type mojomTarget struct {
 	rootDir     string
 	outDir      string
 	corpus      string
+	genRoot     string
 	buildConfig string
 	targetName  string
 	target      gnTargetInfo
@@ -39,13 +40,14 @@ type mojomTarget struct {
 
 // newMojomTarget initializes a new mojomTarget struct.
 func newMojomTarget(ctx context.Context, gnTargetDict map[string]gnTargetInfo, targetName string,
-	hashMap *FileHashMap, rootDir, outDir, corpus, buildConfig string) (*mojomTarget, error) {
+	hashMap *FileHashMap, rootDir, outDir, corpus, genRoot, buildConfig string) (*mojomTarget, error) {
 	m := &mojomTarget{
 		ctx:         ctx,
 		targetName:  targetName,
 		rootDir:     rootDir,
 		outDir:      outDir,
 		corpus:      corpus,
+		genRoot:     genRoot,
 		buildConfig: buildConfig,
 		hashMap:     hashMap,
 	}
@@ -167,6 +169,7 @@ func (m *mojomTarget) getUnit() (*kpb.CompilationUnit, error) {
 			continue
 		}
 
+		infoPath := convertPathToForwardSlashes(requiredFile)
 		requiredInput := &kpb.CompilationUnit_FileInput{
 			VName: &kpb.VName{
 				Corpus: m.corpus,
@@ -174,8 +177,11 @@ func (m *mojomTarget) getUnit() (*kpb.CompilationUnit, error) {
 			},
 			Info: &kpb.FileInfo{
 				Digest: h,
-				Path:   convertPathToForwardSlashes(requiredFile),
+				Path:   infoPath,
 			},
+		}
+		if strings.HasPrefix(infoPath, "gen/") {
+			requiredInput.GetVName().Root = m.genRoot
 		}
 		unitProto.RequiredInput = append(unitProto.GetRequiredInput(), requiredInput)
 	}
@@ -200,13 +206,13 @@ func (m *mojomTarget) getFiles() ([]string, error) {
 // isn't a proto target or returns a processedTarget struct.
 //
 // If files is true, process the target files. Otherwise, process the target unit.
-func mojomTargetProcessor(ctx context.Context, rootPath, outDir, corpus, buildConfig string,
+func mojomTargetProcessor(ctx context.Context, rootPath, outDir, corpus, genRoot, buildConfig string,
 	hashMaps *FileHashMap, t *gnTarget) (GnTargetInterface, error) {
 	if !isMojomTarget(t) {
 		return nil, errNotSupported
 	}
 
-	return newMojomTarget(ctx, gnTargetsMap, t.targetName, hashMaps, rootPath, outDir, corpus, buildConfig)
+	return newMojomTarget(ctx, gnTargetsMap, t.targetName, hashMaps, rootPath, outDir, corpus, genRoot, buildConfig)
 }
 
 // IsMojomTarget checks if a GN target is a Mojom target.

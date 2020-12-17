@@ -16,6 +16,7 @@ unit {
   required_input {
     v_name {
       corpus: "chromium-test"
+      root: "chromium-root"
       path: "gen/build/android/buildhooks/build_hooks_java/generated_java/input_srcjars/org/chromium/build/BuildHooksConfig.java"
     }
     info {

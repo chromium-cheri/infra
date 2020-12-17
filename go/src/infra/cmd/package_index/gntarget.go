@@ -18,7 +18,7 @@ import (
 var errNotSupported = errors.New("not supported")
 
 // Used to process GN targets.
-type processor func(context.Context, string, string, string, string,
+type processor func(context.Context, string, string, string, string, string,
 	*FileHashMap, *gnTarget) (GnTargetInterface, error)
 
 // GnTargetInterface the return value of the GN target processors that contains
@@ -98,7 +98,7 @@ func (gnTargets *GnTargets) populateChannel() {
 //
 // If files is true, then process and send target data files. Otherwise, process
 // and send the compilation unit.
-func (gnTargets *GnTargets) ProcessGnTargets(ctx context.Context, rootPath, outDir, corpus, buildConfig string,
+func (gnTargets *GnTargets) ProcessGnTargets(ctx context.Context, rootPath, outDir, corpus, genRoot, buildConfig string,
 	hashMaps *FileHashMap, targetDataOut chan<- string, targetUnitOut chan<- *kpb.CompilationUnit) error {
 	// Parse GN targets once.
 	gnTargets.once.Do(gnTargets.populateChannel)
@@ -108,7 +108,7 @@ func (gnTargets *GnTargets) ProcessGnTargets(ctx context.Context, rootPath, outD
 	for target := range gnTargets.targetChan {
 		// Iterate through processors to find appropriate language.
 		for _, proc := range gnTargets.processors {
-			gnInterface, err := proc(ctx, rootPath, outDir, corpus, buildConfig, hashMaps, target)
+			gnInterface, err := proc(ctx, rootPath, outDir, corpus, genRoot, buildConfig, hashMaps, target)
 			if err != nil {
 				continue
 			}

@@ -33,6 +33,7 @@ type protoTarget struct {
 	protoPaths  []string
 	metaDirs    []string
 	corpus      string
+	genRoot     string
 	buildConfig string
 	filehashes  *FileHashMap
 	ctx         context.Context
@@ -40,7 +41,7 @@ type protoTarget struct {
 
 // newProtoTarget initializes a new protoTarget struct.
 func newProtoTarget(ctx context.Context, t gnTargetInfo, rootDir, outDir,
-	corpus, buildConfig string, filehashes *FileHashMap) (*protoTarget, error) {
+	corpus, genRoot, buildConfig string, filehashes *FileHashMap) (*protoTarget, error) {
 	if !strings.HasPrefix(outDir, "src") {
 		return nil, errNotSupported
 	}
@@ -48,6 +49,7 @@ func newProtoTarget(ctx context.Context, t gnTargetInfo, rootDir, outDir,
 	p := &protoTarget{
 		ctx:         ctx,
 		corpus:      corpus,
+		genRoot:     genRoot,
 		buildConfig: buildConfig,
 		filehashes:  filehashes,
 		sources:     t.Sources,
@@ -148,6 +150,7 @@ func (p protoTarget) getUnit() (*kpb.CompilationUnit, error) {
 		}
 
 		infoPath, err := filepath.Rel(filepath.Join(p.rootDir, p.outDir), f)
+		infoPath = convertPathToForwardSlashes(infoPath)
 		if err != nil {
 			return nil, err
 		}
@@ -163,8 +166,11 @@ func (p protoTarget) getUnit() (*kpb.CompilationUnit, error) {
 			},
 			Info: &kpb.FileInfo{
 				Digest: h,
-				Path:   convertPathToForwardSlashes(infoPath),
+				Path:   infoPath,
 			},
+		}
+		if strings.HasPrefix(infoPath, "gen/") {
+			requiredInput.GetVName().Root = p.genRoot
 		}
 		unitProto.RequiredInput = append(unitProto.GetRequiredInput(), requiredInput)
 	}
@@ -234,13 +240,13 @@ func (p protoTarget) getFiles() ([]string, error) {
 // isn't a proto target or returns a processedTarget struct.
 //
 // If files is true, process the target files. Otherwise, process the target unit.
-func protoTargetProcessor(ctx context.Context, rootPath, outDir, corpus, buildConfig string,
+func protoTargetProcessor(ctx context.Context, rootPath, outDir, corpus, genRoot, buildConfig string,
 	hashMaps *FileHashMap, t *gnTarget) (GnTargetInterface, error) {
 	if !t.IsProtoTarget() {
 		return nil, errNotSupported
 	}
 
-	p, err := newProtoTarget(ctx, t.targetInfo, rootPath, outDir, corpus, buildConfig, hashMaps)
+	p, err := newProtoTarget(ctx, t.targetInfo, rootPath, outDir, corpus, genRoot, buildConfig, hashMaps)
 	if err != nil {
 		return nil, err
 	}
