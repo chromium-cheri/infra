@@ -16,6 +16,29 @@
       "message": "abandoned the last change",
       "revId": "c2722bb7a708c65c9b8681bc5f2a5a18d04169e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c6ff2c_0d30ac59",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-12-17T18:44:05Z",
+      "side": 1,
+      "message": "I think we can use ip.outDir instead of ip.genRoot here and everywhere else.",
+      "range": {
+        "startLine": 178,
+        "startChar": 8,
+        "endLine": 178,
+        "endChar": 15
+      },
+      "revId": "c2722bb7a708c65c9b8681bc5f2a5a18d04169e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
