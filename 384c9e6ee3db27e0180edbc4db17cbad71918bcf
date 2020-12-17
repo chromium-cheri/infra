@@ -16,6 +16,24 @@
       "message": "This should be inside transaction.",
       "revId": "384c9e6ee3db27e0180edbc4db17cbad71918bcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9335e76_2c3ebb5e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-12-17T20:30:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "49fc8475_02c8d1e7",
+      "revId": "384c9e6ee3db27e0180edbc4db17cbad71918bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
