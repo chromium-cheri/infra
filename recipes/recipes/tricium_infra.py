@@ -43,8 +43,7 @@ def RunSteps(api, inputs):
       api.tryserver.gerrit_change.change, api.tryserver.gerrit_change.patchset)
   input_dir = api.path['checkout']
   affected_files = [
-      f for f in checkout.get_changed_files()
-      if api.path.exists(input_dir.join(f)) and 'third_party/' not in f
+      f for f in checkout.get_changed_files() if 'third_party/' not in f
   ]
 
   by_name = api.tricium.analyzers.by_name()
