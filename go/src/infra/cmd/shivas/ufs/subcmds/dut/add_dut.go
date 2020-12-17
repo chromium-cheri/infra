@@ -32,7 +32,7 @@ var defaultDeployTaskActions = []string{"update-label", "verify-recovery-mode", 
 var shivasTags = []string{"shivas:" + site.VersionNumber, "triggered_using:shivas"}
 
 // defaultPools contains the list of critical pools used by default.
-var defaultPools = []string{"DUT_POOL_QUOTA"}
+var defaultPools = []string{"QUOTA"}
 
 // AddDUTCmd adds a MachineLSE to the database. And starts a swarming job to deploy.
 var AddDUTCmd = &subcommands.Command{
@@ -55,7 +55,7 @@ var AddDUTCmd = &subcommands.Command{
 		c.Flags.StringVar(&c.machine, "machine", "", "asset tag of the machine.")
 		c.Flags.StringVar(&c.servo, "servo", "", "servo hostname and port as hostname:port. (port is assigned by UFS if missing)")
 		c.Flags.StringVar(&c.servoSerial, "servo-serial", "", "serial number for the servo. Can skip for Servo V3.")
-		c.Flags.StringVar(&c.servoSetupType, "servo-setup", "", "servo setup type. Allowed values are "+cmdhelp.ServoSetupTypeAllowedValuesString()+", UFS assigns SERVO_SETUP_REGULAR if unassigned.")
+		c.Flags.StringVar(&c.servoSetupType, "servo-setup", "", "servo setup type. Allowed values are "+cmdhelp.ServoSetupTypeAllowedValuesString()+", UFS assigns REGULAR if unassigned.")
 		c.Flags.Var(flag.StringSlice(&c.pools), "pools", "comma seperated pools assigned to the DUT. Enclose in double quotes (\") for list of pools. Allowed values are "+cmdhelp.CriticalPoolsAllowedValuesString()+".")
 		c.Flags.StringVar(&c.rpm, "rpm", "", "rpm assigned to the DUT.")
 		c.Flags.StringVar(&c.rpmOutlet, "rpm-outlet", "", "rpm outlet used for the DUT.")
@@ -210,7 +210,7 @@ func (c addDUT) validateArgs() error {
 			}
 		}
 		if c.servoSetupType != "" {
-			if _, ok := lab.ServoSetupType_value[c.servoSetupType]; !ok {
+			if _, ok := lab.ServoSetupType_value[appendServoSetupPrefix(c.servoSetupType)]; !ok {
 				return cmdlib.NewQuietUsageError(c.Flags, "Invalid servo setup %s", c.servoSetupType)
 			}
 		}
@@ -225,7 +225,7 @@ func (c addDUT) validateArgs() error {
 			}
 		}
 	}
-	if c.hostname == "" {
+	if c.newSpecsFile == "" && c.hostname == "" {
 		return cmdlib.NewQuietUsageError(c.Flags, "Need hostname to create a DUT")
 	}
 	return nil
@@ -271,9 +271,10 @@ func (c *addDUT) parseMCSV() ([]*ufspb.MachineLSE, error) {
 		}
 		lse, err := c.initializeLSE(recMap)
 		if err != nil {
-			return nil, err
+			fmt.Printf("Error [%s:%v]: %v. Skipping update on this line\n", c.newSpecsFile, i, err.Error())
+		} else {
+			lses = append(lses, lse)
 		}
-		lses = append(lses, lse)
 	}
 	return lses, nil
 }
@@ -339,10 +340,11 @@ func (c *addDUT) initializeLSE(recMap map[string]string) (*ufspb.MachineLSE, err
 			servoPort = int32(port)
 		}
 		servoSerial = recMap["servo_serial"]
-		if _, ok := lab.ServoSetupType_value[recMap["servo_setup"]]; !ok {
+		sst, ok := lab.ServoSetupType_value[appendServoSetupPrefix(recMap["servo_setup"])]
+		if !ok {
 			return nil, fmt.Errorf("Invalid servo setup %s. Valid types are %s", recMap["servo_setup"], cmdhelp.ServoSetupTypeAllowedValuesString())
 		}
-		servoSetup = lab.ServoSetupType(lab.ServoSetupType_value[recMap["servo_setup"]])
+		servoSetup = lab.ServoSetupType(sst)
 		rpmHost = recMap["rpm_host"]
 		rpmOutlet = recMap["rpm_outlet"]
 		machines = []string{recMap["machine"]}
@@ -356,7 +358,7 @@ func (c *addDUT) initializeLSE(recMap map[string]string) (*ufspb.MachineLSE, err
 			return nil, err
 		}
 		servoSerial = c.servoSerial
-		servoSetup = lab.ServoSetupType(lab.ServoSetupType_value[c.servoSetupType])
+		servoSetup = lab.ServoSetupType(lab.ServoSetupType_value[appendServoSetupPrefix(c.servoSetupType)])
 		rpmHost = c.rpm
 		rpmOutlet = c.rpmOutlet
 		machines = []string{c.machine}
@@ -407,7 +409,7 @@ func parsePools(criticalPools []string) []lab.DeviceUnderTest_DUTPool {
 	}
 	pools := []lab.DeviceUnderTest_DUTPool{}
 	for _, name := range criticalPools {
-		pools = append(pools, lab.DeviceUnderTest_DUTPool(lab.DeviceUnderTest_DUTPool_value[name]))
+		pools = append(pools, lab.DeviceUnderTest_DUTPool(lab.DeviceUnderTest_DUTPool_value[fmt.Sprintf("DUT_POOL_%s", name)]))
 	}
 	return pools
 }
@@ -423,4 +425,8 @@ func (c *addDUT) updateDeployActions() {
 	if !c.deploySkipInstallFirmware {
 		c.deployActions = append(c.deployActions, "install-firmware")
 	}
+}
+
+func appendServoSetupPrefix(servoSetup string) string {
+	return fmt.Sprintf("SERVO_SETUP_%s", servoSetup)
 }
