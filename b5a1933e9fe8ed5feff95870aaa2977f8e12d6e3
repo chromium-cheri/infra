@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d88b811a_e462b5bb",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-12-17T17:57:57Z",
+      "side": 0,
+      "message": "consider: The positional arguments must be paths to DIR_METADATA files.",
+      "range": {
+        "startLine": 22,
+        "startChar": 45,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "b5a1933e9fe8ed5feff95870aaa2977f8e12d6e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
