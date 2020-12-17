@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d6d3b5d_8f8b22e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-12-17T00:33:31Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e88e9bcaca991277d95c891136b8ec05c6c33425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1e6eabf_6f41e341",
@@ -14,6 +31,30 @@
       "writtenOn": "2020-12-17T00:30:08Z",
       "side": 1,
       "message": "Should we return 200 if page is patch?",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "revId": "e88e9bcaca991277d95c891136b8ec05c6c33425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5ae7c92_f76bb5ec",
+        "filename": "appengine/rietveld_staticgen/main.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2020-12-17T00:33:31Z",
+      "side": 1,
+      "message": "I suggest we do initial pass where we return 500 for everything. Once task queue is slow to process requests, we can start returning 200 if patch.",
+      "parentUuid": "e1e6eabf_6f41e341",
       "range": {
         "startLine": 50,
         "startChar": 15,
