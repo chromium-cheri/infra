@@ -6,6 +6,7 @@ package dirmd
 
 import (
 	"context"
+	"io"
 	"io/ioutil"
 	"os"
 	"path/filepath"
@@ -92,50 +93,70 @@ func (r *mappingReader) ReadAll(form dirmdpb.MappingForm) error {
 
 	ctx := context.Background()
 	eg, ctx := errgroup.WithContext(ctx)
-	sem := semaphore.NewWeighted(100) // read up to 100 files concurrently
+	sem := semaphore.NewWeighted(100) // make up to 100 IO syscalls concurrently.
 	var mu sync.Mutex
-	eg.Go(func() error {
-		return filepath.Walk(r.Root, func(path string, info os.FileInfo, err error) error {
-			switch {
-			case ctx.Err() != nil:
-				return ctx.Err()
 
-			case err != nil:
-				return err
+	var visit func(dir string) error
+	visit = func(dir string) error {
+		if err := sem.Acquire(ctx, 1); err != nil {
+			return err
+		}
+		defer sem.Release(1)
 
-			case info.IsDir() && form == dirmdpb.MappingForm_FULL:
-				// Put an empty metadata, so that ComputeAll() populates it below.
-				mu.Lock()
-				r.Dirs[r.mustDirKey(path)] = &dirmdpb.Metadata{}
-				mu.Unlock()
-				return nil
+		key := r.mustDirKey(dir)
 
-			case info.IsDir() || info.Name() != Filename:
-				// Ignore it if it is not a metadata file.
-				return nil
+		f, err := os.Open(dir)
+		if err != nil {
+			return err
+		}
+		defer f.Close()
+
+		hasMeta := false
+		for {
+			names, err := f.Readdirnames(128)
+			if err == io.EOF {
+				break // We have exhausted all entries in the directory.
+			}
+			if err != nil {
+				return errors.Annotate(err, "failed to read %q", dir).Err()
 			}
 
-			// Read the metadata concurrently.
-			eg.Go(func() error {
-				if err := sem.Acquire(ctx, 1); err != nil {
-					return err
-				}
-				defer sem.Release(1)
-
-				key := r.mustDirKey(filepath.Dir(path))
-				switch meta, err := ReadMetadata(path); {
+			for _, name := range names {
+				fullName := filepath.Join(dir, name)
+				switch fileInfo, err := os.Lstat(fullName); {
 				case err != nil:
-					return errors.Annotate(err, "failed to read %q", path).Err()
+					return err
+				case fileInfo.IsDir():
+					eg.Go(func() error {
+						return visit(fullName)
+					})
+				case name == Filename:
+					switch meta, err := ReadMetadata(fullName); {
+					case err != nil:
+						return errors.Annotate(err, "failed to read %q", fullName).Err()
 
-				case meta != nil:
-					mu.Lock()
-					r.Dirs[key] = meta
-					mu.Unlock()
+					case meta != nil:
+						mu.Lock()
+						r.Dirs[key] = meta
+						mu.Unlock()
+						hasMeta = true
+					}
 				}
-				return nil
-			})
-			return nil
-		})
+			}
+		}
+
+		if !hasMeta && form == dirmdpb.MappingForm_FULL {
+			// Ensure the key is registered in the mapping, so that ComputeAll()
+			// populates it below.
+			mu.Lock()
+			r.Dirs[key] = nil
+			mu.Unlock()
+		}
+		return nil
+	}
+
+	eg.Go(func() error {
+		return visit(r.Root)
 	})
 	if err := eg.Wait(); err != nil {
 		return err
