@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "925cd45a_b4f04278",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-12-18T00:33:05Z",
+      "side": 1,
+      "message": "I was hoping that this CL will give a significant performance boost, but after writing this, I have discovered that the vast majority of the time is spent in filepath.Walk() - noop walking takes about the same amount of time.\n\nfilepath.Walk has this comment:\n\n\u003e The files are walked in lexical order, which makes the output deterministic but means that for very large directories Walk can be inefficient. \n\nso in the next CL, I will fork filepath.Walk() and remove sorting.",
+      "revId": "4197fff23b9ea52d869b66d3318a72cb55e53a8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
