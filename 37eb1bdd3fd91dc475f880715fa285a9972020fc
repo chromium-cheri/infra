@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0323e483_42901e8f",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-12-18T02:07:59Z",
+      "side": 1,
+      "message": "Should be something like \"DutName cannot be empty\".",
+      "range": {
+        "startLine": 63,
+        "startChar": 69,
+        "endLine": 63,
+        "endChar": 112
+      },
+      "revId": "37eb1bdd3fd91dc475f880715fa285a9972020fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da61d3b6_7cae9a56",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
         "patchSetId": 2
@@ -19,6 +42,29 @@
         "startChar": 16,
         "endLine": 66,
         "endChar": 27
+      },
+      "revId": "37eb1bdd3fd91dc475f880715fa285a9972020fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf233ba_0eb7d744",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-12-18T02:07:59Z",
+      "side": 1,
+      "message": "s/could/can/ ?",
+      "range": {
+        "startLine": 77,
+        "startChar": 61,
+        "endLine": 77,
+        "endChar": 66
       },
       "revId": "37eb1bdd3fd91dc475f880715fa285a9972020fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -59,6 +105,52 @@
         "startChar": 18,
         "endLine": 89,
         "endChar": 67
+      },
+      "revId": "37eb1bdd3fd91dc475f880715fa285a9972020fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a7b39c7_09ab0304",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-12-18T02:07:59Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 94,
+        "startChar": 71,
+        "endLine": 94,
+        "endChar": 78
+      },
+      "revId": "37eb1bdd3fd91dc475f880715fa285a9972020fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62060334_eac98040",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-12-18T02:07:59Z",
+      "side": 1,
+      "message": "please be consistent with line 94, either \u0027due to: ...\u0027 or \"due to \u0027...\u0027\".",
+      "range": {
+        "startLine": 99,
+        "startChar": 96,
+        "endLine": 99,
+        "endChar": 100
       },
       "revId": "37eb1bdd3fd91dc475f880715fa285a9972020fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
