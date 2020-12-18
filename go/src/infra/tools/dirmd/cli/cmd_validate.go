@@ -19,7 +19,7 @@ func cmdValidate() *subcommands.Command {
 		LongDesc: text.Doc(`
 			Validate metadata files.
 
-			The positional arguments must be paths to DIR_METADATA files.
+			The positional arguments must be paths to the files.
 
 			The subcommand returns a non-zero exit code if any of the files is
 			invalid.
