@@ -487,6 +487,20 @@ func (g *Generator) testRunnerRequest(ctx context.Context) (*skylab_test_runner.
 			},
 			Offload: g.offloadOptions(),
 		},
+		Tests: map[string]*skylab_test_runner.Request_Test{
+			"default": {
+				Harness: &skylab_test_runner.Request_Test_Autotest_{
+					Autotest: &skylab_test_runner.Request_Test_Autotest{
+						DisplayName:  g.displayName(ctx, kv),
+						IsClientTest: isClient,
+						Name:         g.Invocation.Test.Name,
+						Keyvals:      kv,
+						TestArgs:     g.Invocation.TestArgs,
+					},
+				},
+				Offload: g.offloadOptions(),
+			},
+		},
 		ParentRequestUid: g.ParentRequestUID,
 		ParentBuildId:    g.ParentBuildID,
 	}, nil
