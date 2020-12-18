@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac4bada_16f7fdfb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-12-18T01:21:43Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 7,
+        "startChar": 55,
+        "endLine": 7,
+        "endChar": 57
+      },
+      "revId": "39ff0063d950f522c05473f1926b1791de72089b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a867d2db_9fd24fe0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-12-18T01:21:43Z",
+      "side": 1,
+      "message": "did you run on a CL that deleted some files?\n\nAFAIR, I didn\u0027t skip deleted ones in get_changed_files\nhttps://source.chromium.org/chromium/infra/infra/+/master:recipes/recipe_modules/infra_checkout/api.py;l\u003d112",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "39ff0063d950f522c05473f1926b1791de72089b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1c686c54_70c92185",
