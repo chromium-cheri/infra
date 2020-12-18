@@ -24,26 +24,17 @@ import (
 // Filename is the standard name of the metadata file.
 const Filename = "DIR_METADATA"
 
-// ReadMetadata reads metadata from a single directory.
+// ReadMetadata reads metadata from a file.
 // See also MappingReader.
-//
-// Returns (nil, nil) if the metadata is not defined.
-//
-// TODO(nodir): replace dir parameter with filename.
-func ReadMetadata(dir string) (*dirmdpb.Metadata, error) {
-	fullPath := filepath.Join(dir, Filename)
-	contents, err := ioutil.ReadFile(fullPath)
-	switch {
-	case os.IsNotExist(err):
-		return nil, nil
-
-	case err != nil:
+func ReadMetadata(fileName string) (*dirmdpb.Metadata, error) {
+	contents, err := ioutil.ReadFile(fileName)
+	if err != nil {
 		return nil, err
 	}
 
 	var ret dirmdpb.Metadata
 	if err := prototext.Unmarshal(contents, &ret); err != nil {
-		return nil, errors.Annotate(err, "failed to parse %q", fullPath).Err()
+		return nil, err
 	}
 	return &ret, nil
 }
@@ -104,13 +95,23 @@ func (r *mappingReader) ReadAll(form dirmdpb.MappingForm) error {
 	sem := semaphore.NewWeighted(100) // read up to 100 files concurrently
 	var mu sync.Mutex
 	eg.Go(func() error {
-		return filepath.Walk(r.Root, func(dir string, info os.FileInfo, err error) error {
+		return filepath.Walk(r.Root, func(path string, info os.FileInfo, err error) error {
 			switch {
 			case ctx.Err() != nil:
 				return ctx.Err()
+
 			case err != nil:
 				return err
-			case !info.IsDir():
+
+			case info.IsDir() && form == dirmdpb.MappingForm_FULL:
+				// Put an empty metadata, so that ComputeAll() populates it below.
+				mu.Lock()
+				r.Dirs[r.mustDirKey(path)] = &dirmdpb.Metadata{}
+				mu.Unlock()
+				return nil
+
+			case info.IsDir() || info.Name() != Filename:
+				// Ignore it if it is not a metadata file.
 				return nil
 			}
 
@@ -121,20 +122,14 @@ func (r *mappingReader) ReadAll(form dirmdpb.MappingForm) error {
 				}
 				defer sem.Release(1)
 
-				key := r.mustDirKey(dir)
-				switch meta, err := ReadMetadata(dir); {
+				key := r.mustDirKey(filepath.Dir(path))
+				switch meta, err := ReadMetadata(path); {
 				case err != nil:
-					return errors.Annotate(err, "failed to read metadata of %q", dir).Err()
+					return errors.Annotate(err, "failed to read %q", path).Err()
 
 				case meta != nil:
 					mu.Lock()
 					r.Dirs[key] = meta
-					mu.Unlock()
-
-				case form == dirmdpb.MappingForm_FULL:
-					// Put an empty metadata, so that ComputeAll() populates it below.
-					mu.Lock()
-					r.Dirs[key] = &dirmdpb.Metadata{}
 					mu.Unlock()
 				}
 				return nil
@@ -158,30 +153,34 @@ func (r *mappingReader) ReadAll(form dirmdpb.MappingForm) error {
 
 // readUpMissing reads metadata of directories on the node path from target to
 // root, and stops as soon as it finds a directory with metadata.
+// If a directory does not have metadata, then r.Dir[key] is set to nil.
 func (r *mappingReader) readUpMissing(target string) error {
 	root := filepath.Clean(r.Root)
 	target = filepath.Clean(target)
 
 	for {
 		key, err := r.DirKey(target)
-		switch {
-		case err != nil:
+		if err != nil {
 			return err
-		case r.Dirs[key] != nil:
-			// Exit early.
+		}
+
+		// Exit early if we have already seen everything between root and `key`.
+		if _, seen := r.Dirs[key]; seen {
 			return nil
 		}
 
-		switch meta, err := ReadMetadata(target); {
-		case err != nil:
-			return errors.Annotate(err, "failed to read metadata of %q", target).Err()
-
-		case meta != nil:
-			if r.Dirs == nil {
-				r.Dirs = map[string]*dirmdpb.Metadata{}
-			}
-			r.Dirs[key] = meta
+		fileName := filepath.Join(target, Filename)
+		meta, err := ReadMetadata(fileName)
+		if err != nil && !os.IsNotExist(err) {
+			return errors.Annotate(err, "failed to read metadata from %q", fileName).Err()
 		}
+
+		if r.Dirs == nil {
+			r.Dirs = map[string]*dirmdpb.Metadata{}
+		}
+		// It is important to add the key to the map even if meta is nil.
+		// ComputeAll relies on the set of keys in the map.
+		r.Dirs[key] = meta
 
 		if target == root {
 			return nil
