@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9147aa6_264e36ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-18T00:48:15Z",
+      "side": 1,
+      "message": "Merge this CL with the exposeporttodut one.  This CL by itself isn\u0027t really doing anything so I can\u0027t provide a meaningful review.  These changes are coupled with the exposeporttodut one such that if I were to request a significant change on that CL, it would require changes to this CL and overall it just adds overhead.",
+      "revId": "f54c76335250067c2a1a66984f72041c301873d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
