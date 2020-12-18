@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a99a4f1_26d3e290",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-18T01:09:29Z",
+      "side": 1,
+      "message": "Also merge this CL with the exposeporttodut one.  Reasons in no particular order:\n\nI\u0027ll be reviewing them together so having multiple CLs adds management overhead.\nThe API needed here is still in flux since we don\u0027t have full session support in TLW yet.  It\u0027s not useful to expose this as a shared library.\n\nAlso, make this private to fleet-tlw since it is in flux and not shareable.",
+      "revId": "641e555c5a64429ce85a1460f8857d68e2bc1473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88a25201_ff7aefca",
