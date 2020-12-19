@@ -1,4 +1,4 @@
-# infra.git repository
+# infra.git repositorys 
 
 Testing
 Welcome to the Chrome Infra repository!
@@ -22,7 +22,7 @@ The rest of this page is specific to this repo.
   they are stabilized and reviewed, they should be moved in a more permanent
   place.
 
-## Miscellaneous technical stuff
+## Miscellaneous technical stuff 
 
 * [bootstrap/](bootstrap): utilities to set up a proper Python virtual
   environment.
