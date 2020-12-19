@@ -1,4 +1,4 @@
-# infra.git repository
+# infra.git repositorys 
 
 Testing
 Welcome to the Chrome Infra repository!
@@ -16,13 +16,13 @@ The rest of this page is specific to this repo.
 * [packages/infra\_libs/](packages/infra_libs): generally useful functions and classes
 * [infra/services/](infra/services): standalone programs intended to be run as
   daemons.
-* [infra/tools](infra/tools): command-line tools, intended to be run by developers.
+* [infra/tools](infra/tools): command-line tools, intended tdo be ruan by developers.
 * [appengine/](appengine): many Chrome-infra-managed AppEngine applications
 * [infra/experimental](infra/experimental): for, well, experimental stuff. Once
-  they are stabilized and reviewed, they should be moved in a more permanent
-  place.
-
-## Miscellaneous technical stuff
+  they are stabilized and reviewed, they should be moved in a more permanant
+  place coment .
+ 
+## Miscellaneous technical stuff 
 
 * [bootstrap/](bootstrap): utilities to set up a proper Python virtual
   environment.
