@@ -5,6 +5,7 @@
 package api
 
 import (
+	"fmt"
 	"testing"
 
 	"github.com/golang/protobuf/proto"
@@ -174,6 +175,7 @@ var devInV2State = lab.DutState{
 	Cr50KeyEnv:             lab.DutState_CR50_KEYENV_PROD,
 	StorageState:           lab.HardwareState_HARDWARE_NORMAL,
 	ServoUsbState:          lab.HardwareState_HARDWARE_NEED_REPLACEMENT,
+	RpmState:               lab.PeripheralState_WORKING,
 }
 
 var labstationInV2 = lab.ChromeOSDevice{
@@ -368,6 +370,7 @@ common {
 			  }
 			servo_state: BROKEN
 			servo_type: "v3"
+			rpm_state: WORKING
 			smart_usbhub: true
 			storage_state: HARDWARE_NORMAL,
 			servo_usb_state: HARDWARE_NEED_REPLACEMENT,
@@ -507,7 +510,7 @@ common {
           servo: false
           servo_state: UNKNOWN
           smart_usbhub: false
-          stylus: false
+		  stylus: false
           camerabox: false
           wificell: false
           router_802_11ax: false
@@ -715,6 +718,7 @@ func TestImportFromV1DutSpecs(t *testing.T) {
 		So(err, ShouldBeNil)
 		var l1 inventory.DeviceUnderTest
 		err = proto.UnmarshalText(labstationTextProto, &l1)
+		fmt.Println(err)
 		So(err, ShouldBeNil)
 
 		var l2 inventory.DeviceUnderTest
