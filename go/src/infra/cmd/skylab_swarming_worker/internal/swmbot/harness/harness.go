@@ -222,6 +222,7 @@ func getStatesFromLabel(dutID string, l *inventory.SchedulableLabels) *lab.DutSt
 		} else {
 			state.Servo = lab.PeripheralState(p.GetServoState())
 		}
+		state.RpmState = lab.PeripheralState(p.GetRpmState())
 		if p.GetChameleon() {
 			state.Chameleon = lab.PeripheralState_WORKING
 		}
