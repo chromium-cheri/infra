@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f391e0b_71b49df7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-21T17:37:01Z",
+      "side": 1,
+      "message": "Please test with a `led` run to make sure that logging context is setup correctly on the builders.",
+      "revId": "296721992cfaba5badd0e45580bfab145ad34ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
