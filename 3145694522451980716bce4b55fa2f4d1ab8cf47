@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd9b024_37780714",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-12-21T21:39:23Z",
+      "side": 1,
+      "message": "PTAL, small CSS tweak to make mobile a little friendlier on the issue entry page. \n\nScreenshot: https://screenshot.googleplex.com/7gbAXMvnx8DoqSN\nDemo: https://37147-3b7fa09-tainted-zhangtiff-mobile-buttons-dot-monorail-dev.appspot.com/p/chromium/issues/entry (You\u0027ll likely need to use mobile mode on DevTools to get your screen size small enough to get the responsive layout)",
+      "revId": "3145694522451980716bce4b55fa2f4d1ab8cf47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
