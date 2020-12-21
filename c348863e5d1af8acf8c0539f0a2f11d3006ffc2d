@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f49601e5_a55a876d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-21T00:23:35Z",
+      "side": 1,
+      "message": "I couldn\u0027t reach stgao@, but I tested this with a custom version and it seems to be OK. So I am landing this to unblock myself.",
+      "revId": "c348863e5d1af8acf8c0539f0a2f11d3006ffc2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
