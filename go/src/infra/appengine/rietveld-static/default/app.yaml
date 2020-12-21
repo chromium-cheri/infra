@@ -3,6 +3,8 @@
 # found in the LICENSE file.
 runtime: go113
 
+default_expiration: "1m"
+
 handlers:
 - url: /static
   static_dir: static
