@@ -16,6 +16,24 @@
       "message": "JFYI, based on the usage, you may consider specifying Expectancy predicate[1] to reduce the amount of consumed data. Since there\u0027s no real usage for this function yet, I think you could do it later.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/resultdb/proto/v1/predicate.proto;l\u003d37",
       "revId": "e0706414b3d31aff53cb76d987f9fa99409598ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c099f99_b1694335",
+        "filename": "appengine/findit/services/resultdb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-21T00:38:12Z",
+      "side": 1,
+      "message": "Thank you. I will update it when we have the callsites for this function",
+      "parentUuid": "766c6101_32655fb3",
+      "revId": "e0706414b3d31aff53cb76d987f9fa99409598ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
