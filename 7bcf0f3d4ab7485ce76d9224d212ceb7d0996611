@@ -33,6 +33,24 @@
       "message": "Josip, FYI, when you come back from vacation :) ",
       "revId": "7bcf0f3d4ab7485ce76d9224d212ceb7d0996611",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d943a4e8_6e92aade",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2020-12-22T23:19:25Z",
+      "side": 1,
+      "message": "Should we remove the \"More Reviews\" link on the left as well? \n\nAlso, when I click on a file name under \"Unified Diffs\", I get a \"storage: object doesn\u0027t exist\" error. Is that intended?",
+      "parentUuid": "27bbf2f7_34f04dbd",
+      "revId": "7bcf0f3d4ab7485ce76d9224d212ceb7d0996611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
