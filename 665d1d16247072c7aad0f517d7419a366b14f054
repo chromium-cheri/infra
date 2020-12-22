@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "981201df_20413738",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-22T23:28:33Z",
+      "side": 1,
+      "message": "Should I split it up?",
+      "parentUuid": "ee0ca646_21aa8409",
+      "revId": "665d1d16247072c7aad0f517d7419a366b14f054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34425335_bddc8d48",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-22T00:07:01Z",
       "side": 1,
       "message": "\"pools\" - should this be critical pool?",
+      "revId": "665d1d16247072c7aad0f517d7419a366b14f054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e2e8d0_15bbe7b8",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-22T23:28:33Z",
+      "side": 1,
+      "message": "Maintaining the same name as skylab tool.",
+      "parentUuid": "34425335_bddc8d48",
       "revId": "665d1d16247072c7aad0f517d7419a366b14f054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2031d704_eab48746",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-22T23:28:33Z",
+      "side": 1,
+      "message": "I\u0027d argue that this implementation is better, on the following reasons\n1. We don\u0027t have to process the string input before using it.\n2. Allows for combining multiple inputs. (Ex. -tags eve,no-battery ... -tags browser-test -\u003e tags{eve,no-battery,browser-test})",
+      "parentUuid": "6afd0b12_d8dc7352",
+      "revId": "665d1d16247072c7aad0f517d7419a366b14f054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "457348f4_f9ab9c7d",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
         "patchSetId": 7
@@ -65,6 +119,24 @@
       "writtenOn": "2020-12-22T00:07:01Z",
       "side": 1,
       "message": "Skipping \"add\" on this line?\n\nline \u003d i+1",
+      "revId": "665d1d16247072c7aad0f517d7419a366b14f054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59e9786d_e08ed1e2",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-22T23:28:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "457348f4_f9ab9c7d",
       "revId": "665d1d16247072c7aad0f517d7419a366b14f054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +164,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9fb6e1c_5828e537",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-22T23:28:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "92753f66_65af1bc0",
+      "range": {
+        "startLine": 344,
+        "startChar": 2,
+        "endLine": 344,
+        "endChar": 84
+      },
+      "revId": "665d1d16247072c7aad0f517d7419a366b14f054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26def189_b73101f4",
@@ -109,6 +205,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aec8935d_c0bc73e3",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-22T23:28:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "26def189_b73101f4",
+      "revId": "665d1d16247072c7aad0f517d7419a366b14f054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4805aae3_a68b6b0b",
@@ -122,6 +236,30 @@
       "writtenOn": "2020-12-22T00:37:29Z",
       "side": 1,
       "message": "nit: will we have any option to set pool which is not in the enum as for now we have many diff pools in the lab?",
+      "range": {
+        "startLine": 419,
+        "startChar": 79,
+        "endLine": 419,
+        "endChar": 111
+      },
+      "revId": "665d1d16247072c7aad0f517d7419a366b14f054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c509c3ae_83525bed",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-22T23:28:33Z",
+      "side": 1,
+      "message": "Changed pools to fix the issue. Thanks for pointing it out 👍",
+      "parentUuid": "4805aae3_a68b6b0b",
       "range": {
         "startLine": 419,
         "startChar": 79,
