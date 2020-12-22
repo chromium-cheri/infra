@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5953a329_42d8360f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-22T17:18:01Z",
+      "side": 1,
+      "message": "Meta question: do we want to have something like a \"default\" repoconfig where the key is \"**\" or \"All-Projects\" to set reasonable defaults for all projects, since I suspect each project having it\u0027s own config will get quite unwieldy.",
+      "revId": "790dfb85d135983df1e223bb88f8a718d8031ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "483ea329_3a8e3fd1",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-22T17:18:01Z",
+      "side": 1,
+      "message": "Nit: will eventually want to abstract out validateTimeWindow since it\u0027s needed both for clean revert and for cherry picks",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 25
+      },
+      "revId": "790dfb85d135983df1e223bb88f8a718d8031ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
