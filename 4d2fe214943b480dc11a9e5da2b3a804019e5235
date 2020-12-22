@@ -16,6 +16,23 @@
       "message": "No CSP changes needed this time because -- for better or worse -- there is no CSP \n\nDemo: https://37001-446a237-tainted-jessan-crbug-dot-chromiumbugs-hr.appspot.com/?token\u003dDjZwzotrCWDIImvDdGvw0joxNjA4NjY0MTYz\u0026role\u003d\u0026continue\u003dhttps://bugs.chromium.org/p/chromium/issues/entry.do# \n\n(submit won\u0027t work until it is the default version)\n\n",
       "revId": "4d2fe214943b480dc11a9e5da2b3a804019e5235",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec00291_84d424f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-12-22T19:25:47Z",
+      "side": 1,
+      "message": "LGTM, thanks for continuing to follow up on this!",
+      "revId": "4d2fe214943b480dc11a9e5da2b3a804019e5235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
