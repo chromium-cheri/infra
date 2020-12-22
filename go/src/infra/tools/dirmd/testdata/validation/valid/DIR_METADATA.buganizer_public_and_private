@@ -1,0 +1,8 @@
+team_email: "chromium-review@chromium.org"
+buganizer {
+  component_id: 1234
+}
+buganizer {
+  component_id: 5678
+  public: true
+}
