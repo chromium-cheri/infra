@@ -22,6 +22,30 @@
       },
       "revId": "d7265bcd493cf359ec5cdeb62435c5aee9100583",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ef8ba9_d70c0363",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-12-22T18:03:27Z",
+      "side": 1,
+      "message": "Fixed.\n\nYes, there probably is but this seems like a bug in either the v1 API or the Golang bindings to Monorail\u0027s v1 API which would be best addressed by migrating to v3. I don\u0027t think there\u0027s any other way for us to handle that here. In the worst case, for now, it will simply fail another time (with logging).",
+      "parentUuid": "a7d33d64_306bcc01",
+      "range": {
+        "startLine": 152,
+        "startChar": 3,
+        "endLine": 152,
+        "endChar": 14
+      },
+      "revId": "d7265bcd493cf359ec5cdeb62435c5aee9100583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
