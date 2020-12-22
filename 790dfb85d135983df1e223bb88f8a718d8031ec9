@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "060e9eed_2a49e035",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-22T21:29:08Z",
+      "side": 1,
+      "message": "I think time window default should be host-level, but individual projects should still be able to set project-level windows to override. @Jason wdyt?",
+      "parentUuid": "889cd247_29c3ffd5",
+      "revId": "790dfb85d135983df1e223bb88f8a718d8031ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "483ea329_3a8e3fd1",
         "filename": "go/src/infra/appengine/rubber-stamper/config/validate.go",
         "patchSetId": 3
