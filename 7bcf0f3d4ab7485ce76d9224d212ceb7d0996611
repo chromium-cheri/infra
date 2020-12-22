@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27bbf2f7_34f04dbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-12-22T00:19:47Z",
+      "side": 1,
+      "message": "Live at https://37222-31a166e-ehmaldo-rietveld-script-dot-chromiumcodereview-hr.appspot.com\n\nWe can sync on this tomorrow, but the idea is to archive some pages in https://codereview.chromium.org, and remove references to everything else.\n\ne.g. \nhttps://codereview.chromium.org/2942613002/#ps20001\nis transformed into\nhttps://37222-31a166e-ehmaldo-rietveld-script-dot-chromiumcodereview-hr.appspot.com/2942613002/#ps20001\n\nThe codereview.chromium.org page is dynamically generated, the other one is just serving snapshots of the pages removing generated content (like search, settings, diffs between patchsets, etc).",
+      "revId": "7bcf0f3d4ab7485ce76d9224d212ceb7d0996611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
