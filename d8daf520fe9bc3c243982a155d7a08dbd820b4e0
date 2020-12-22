@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b2be2b2_f39a86c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-12-22T00:41:03Z",
+      "side": 1,
+      "message": "PTAL, this is an implementation of a FR to add a warning when users try to download certain file types. \n\nJason, if possible, would love a review of the list of extensions/file types included/excluded to make sure they make sense. \n\nDemo: https://37147-3b7fa09-tainted-zhangtiff-ui-warning-dot-monorail-dev.appspot.com/p/chromium/issues/detail?id\u003d908973#c12 - One \"safe\" file and another \"unknown\" file",
+      "revId": "d8daf520fe9bc3c243982a155d7a08dbd820b4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
