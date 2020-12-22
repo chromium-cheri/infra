@@ -1190,7 +1190,7 @@
       "git",
       "fetch",
       "origin",
-      "master",
+      "HEAD",
       "--progress"
     ],
     "cwd": "[START_DIR]/3pp/wd/tool/linux-amd64/1.5.0-rc1/checkout",
