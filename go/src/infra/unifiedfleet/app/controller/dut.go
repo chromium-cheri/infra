@@ -498,11 +498,11 @@ func processUpdateMachineLSEUpdateMask(ctx context.Context, oldMachineLse, newMa
 func processUpdateMachineLSEDUTMask(oldDut, newDut *ufslab.DeviceUnderTest, path string) {
 	switch path {
 	case "dut.pools":
-		if pools := newDut.GetCriticalPools(); pools != nil && len(pools) > 0 {
-			oldDut.CriticalPools = newDut.GetCriticalPools()
+		if pools := newDut.GetPools(); pools != nil && len(pools) > 0 {
+			oldDut.Pools = newDut.GetPools()
 		} else {
 			// Assign DUT_POOL_QUOTA by default if everything is cleared.
-			oldDut.CriticalPools = []ufslab.DeviceUnderTest_DUTPool{ufslab.DeviceUnderTest_DUT_POOL_QUOTA}
+			oldDut.Pools = []string{"DUT_POOL_QUOTA"}
 		}
 	}
 }
