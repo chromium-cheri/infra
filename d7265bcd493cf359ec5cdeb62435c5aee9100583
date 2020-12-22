@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7d33d64_306bcc01",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-12-22T17:33:55Z",
+      "side": 1,
+      "message": "1. Why use fallthrough instead of a multivalue expression? That is:\n\n```\ncase codes.InvalidArgument, codes.Unknown:\n```\n\n2. Is there any case where Unknown would be returned that we should handle that isn\u0027t due to to owners on issue not being a member?",
+      "range": {
+        "startLine": 152,
+        "startChar": 3,
+        "endLine": 152,
+        "endChar": 14
+      },
+      "revId": "d7265bcd493cf359ec5cdeb62435c5aee9100583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
