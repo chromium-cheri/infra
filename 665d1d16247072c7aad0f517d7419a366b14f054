@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34425335_bddc8d48",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-22T00:07:01Z",
+      "side": 1,
+      "message": "\"pools\" - should this be critical pool?",
+      "revId": "665d1d16247072c7aad0f517d7419a366b14f054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6afd0b12_d8dc7352",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-22T00:07:01Z",
+      "side": 1,
+      "message": "consider this https://source.corp.google.com/chromium_infra/go/src/infra/cmd/shivas/ufs/subcmds/vm/add_vm.go;l\u003d158 ?\n\nSame for other comma separated values.",
+      "revId": "665d1d16247072c7aad0f517d7419a366b14f054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "457348f4_f9ab9c7d",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-22T00:07:01Z",
+      "side": 1,
+      "message": "Skipping \"add\" on this line?\n\nline \u003d i+1",
+      "revId": "665d1d16247072c7aad0f517d7419a366b14f054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26def189_b73101f4",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-22T00:07:01Z",
+      "side": 1,
+      "message": "Consider making it a constant at the top. Easy to read.",
+      "revId": "665d1d16247072c7aad0f517d7419a366b14f054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
