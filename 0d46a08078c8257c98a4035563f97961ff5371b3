@@ -1,0 +1,313 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "558bc8c3_7f85f4d3",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-22T21:51:05Z",
+      "side": 1,
+      "message": "Should have empty line separating functions",
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd693448_4cdd4eec",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-22T21:51:05Z",
+      "side": 1,
+      "message": "Recommend defining these consts inside the function that uses them.",
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cee49c0_8e1addd8",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-22T21:51:05Z",
+      "side": 1,
+      "message": "This should be moved into a helper function and deduped with OpenDutPort",
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "947b90fd_8b785648",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-22T21:51:05Z",
+      "side": 1,
+      "message": "You should move the \"Get the IP of the caller of this RPC\" part into a helper function with a similar name.",
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c30992c2_e80eec71",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-22T21:51:05Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 90,
+        "startChar": 65,
+        "endLine": 90,
+        "endChar": 66
+      },
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cca407cd_ea1d8fe7",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-22T21:51:05Z",
+      "side": 1,
+      "message": "You should do .(*net.TCPAddr) here to dedupe",
+      "range": {
+        "startLine": 92,
+        "startChar": 17,
+        "endLine": 92,
+        "endChar": 29
+      },
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18f3eeb6_66126dfe",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-22T21:51:05Z",
+      "side": 1,
+      "message": "should return nil for no error",
+      "range": {
+        "startLine": 97,
+        "startChar": 18,
+        "endLine": 97,
+        "endChar": 79
+      },
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f39bbf32_1adcbbf9",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-22T21:51:05Z",
+      "side": 1,
+      "message": "comment should be more specific, this is used to make sure all tunnels are cleaned up.",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 39
+      },
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc40365_fe13d628",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-22T21:51:05Z",
+      "side": 1,
+      "message": "These should all be private",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f0bb3c_946a7089",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-22T21:51:05Z",
+      "side": 1,
+      "message": "These should all be private",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9615b475_738c5a74",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-22T21:51:05Z",
+      "side": 1,
+      "message": "You only need the lock before the append, not before the NewTunnel.  You want to minimize the time with the lock held.",
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "330a9f49_55e2a3fd",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-22T21:51:05Z",
+      "side": 1,
+      "message": "put is never used, so delete",
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd3d2480_6a55bdcf",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-22T21:51:05Z",
+      "side": 1,
+      "message": "since the wg is only used in this function, its scope should be limited to this function rather than on the manager.",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 6
+      },
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b958c83b_ff1378fa",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-22T21:51:05Z",
+      "side": 1,
+      "message": "i is unused",
+      "range": {
+        "startLine": 59,
+        "startChar": 10,
+        "endLine": 59,
+        "endChar": 11
+      },
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec71c63_f8f53854",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-22T21:51:05Z",
+      "side": 1,
+      "message": "you can reset by setting to nil",
+      "range": {
+        "startLine": 66,
+        "startChar": 10,
+        "endLine": 66,
+        "endChar": 38
+      },
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
