@@ -32,7 +32,7 @@ message Metadata {
   WPT wpt = 4;
 
   // Buganizer metadata.
-  Buganizer buganizer = 5;
+  repeated Buganizer buganizer = 5;
 
   // Reserved for metadata information for third-party code. See
   // https://opensource.google/docs/thirdparty/metadata/
@@ -71,6 +71,8 @@ message Monorail {
 message Buganizer {
   // The component id. For example, 690873.
   int64 component_id = 1;
+  // Whether the buganizer component is public.
+  bool public = 2;
 }
 
 // Trinary is a tri-state boolean.
