@@ -475,17 +475,19 @@ func (g *Generator) testRunnerRequest(ctx context.Context) (*skylab_test_runner.
 		Prejob: &skylab_test_runner.Request_Prejob{
 			ProvisionableLabels: pl,
 		},
-		Test: &skylab_test_runner.Request_Test{
-			Harness: &skylab_test_runner.Request_Test_Autotest_{
-				Autotest: &skylab_test_runner.Request_Test_Autotest{
-					DisplayName:  g.displayName(ctx, kv),
-					IsClientTest: isClient,
-					Name:         g.Invocation.Test.Name,
-					Keyvals:      kv,
-					TestArgs:     g.Invocation.TestArgs,
+		Tests: map[string]*skylab_test_runner.Request_Test{
+			"original_test": {
+				Harness: &skylab_test_runner.Request_Test_Autotest_{
+					Autotest: &skylab_test_runner.Request_Test_Autotest{
+						DisplayName:  g.displayName(ctx, kv),
+						IsClientTest: isClient,
+						Name:         g.Invocation.Test.Name,
+						Keyvals:      kv,
+						TestArgs:     g.Invocation.TestArgs,
+					},
 				},
+				Offload: g.offloadOptions(),
 			},
-			Offload: g.offloadOptions(),
 		},
 		ParentRequestUid: g.ParentRequestUID,
 		ParentBuildId:    g.ParentBuildID,
