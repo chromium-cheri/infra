@@ -17,6 +17,7 @@ from libs.test_results import test_results_util
 from model.wf_step import WfStep
 from services import ci_failure
 from services import constants
+from services import resultdb
 from services import step_util
 from services import swarmed_test_util
 from services import swarming
@@ -69,6 +70,16 @@ def _SaveIsolatedResultToStep(master_name, builder_name, build_number,
         'Failed to save data in %s/%s/%d/%s: %s' %
         (master_name, builder_name, build_number, step_name, e.message))
     step.put()
+
+
+def QueryResultDBForFailedTestInSteps(failed_step):
+  logging.info("QueryResultDBForFailedTestInSteps")
+  swarming_ids = failed_step.swarming_ids
+  logging.info("Swarming ids = %s", swarming_ids)
+  # TODO (nqmtuan): Consider running this in parallel
+  for swarming_id in swarming_ids:
+    inv_id = resultdb.invocation_id_from_swarming_task_id(swarming_id)
+    resultdb.query_resultdb(inv_id)
 
 
 def _StartTestLevelCheckForFirstFailure(master_name, builder_name, build_number,
@@ -136,8 +147,9 @@ def _GetTestLevelLogForAStep(master_name, builder_name, build_number, step_name,
   test_results = test_results_util.GetTestResultObject(result_log)
 
   if not test_results:
-    logging.warning('Failed to get swarming test results for build %s/%s/%d/%s.'
-                    % (master_name, builder_name, build_number, step_name))
+    logging.warning(
+        'Failed to get swarming test results for build %s/%s/%d/%s.' %
+        (master_name, builder_name, build_number, step_name))
     return None
 
   failed_test_log, _ = (
@@ -200,8 +212,9 @@ def _UpdateFirstFailureOnTestLevel(master_name, builder_name,
       continue
     # Checks back until farthest_first_failure or build 1, don't use build 0
     # since there might be some abnormalities in build 0.
-    failed_test_log = _GetTestLevelLogForAStep(
-        master_name, builder_name, build_number, step_name, http_client)
+    failed_test_log = _GetTestLevelLogForAStep(master_name, builder_name,
+                                               build_number, step_name,
+                                               http_client)
     _SaveIsolatedResultToStep(master_name, builder_name, build_number,
                               step_name, failed_test_log)
     if failed_test_log is None:
@@ -266,6 +279,13 @@ def UpdateSwarmingSteps(master_name, builder_name, build_number, failed_steps,
     new_steps.append(step)
 
   ndb.put_multi(new_steps)
+
+  logging.info("GetSwarmingTaskIdsForFailedStep")
+  swarming_data = swarming.GetSwarmingTaskIdsForFailedStep(
+      builder_name, build_number, failed_steps, http_client)
+  logging.info("Swarming data: %s", swarming_data)
+  for step_name in swarming_data:
+    failed_steps[step_name].swarming_ids = swarming_data[step_name]
   return True
 
 
@@ -285,6 +305,7 @@ def CheckFirstKnownFailureForSwarmingTests(master_name, builder_name,
     if not failed_step.supported or not failed_step.list_isolated_data:
       # Not supported step or Non-swarming step.
       continue  # pragma: no cover.
+    QueryResultDBForFailedTestInSteps(failed_step)
     # Checks tests in one step and updates failed_step info if swarming.
     result = _StartTestLevelCheckForFirstFailure(master_name, builder_name,
                                                  build_number, step_name,
@@ -307,8 +328,9 @@ def AnyTestHasFirstTimeFailure(tests, build_number):
   return False
 
 
-def GetContinuouslyFailedTestsInLaterBuilds(
-    master_name, builder_name, build_number, failure_to_culprit_map):
+def GetContinuouslyFailedTestsInLaterBuilds(master_name, builder_name,
+                                            build_number,
+                                            failure_to_culprit_map):
   """Gets tests which continuously fail in all later builds.
 
   Compares originally failed tests to failed tests in each following builds

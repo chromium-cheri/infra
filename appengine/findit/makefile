@@ -71,7 +71,7 @@ findit-predeploy:
 	@echo "Deployable Changes. (git pull and client sync if not current)"
 	@git log $(REMOTE_FINDIT_HASH)..HEAD --pretty=oneline .
 
-deploy-findit-prod: test
+deploy-findit-prod:
 	@$(INFRAPYTHON) $(GAE_PY) upload -A $(APPID) $(FINDIT_MODULES);
 	@echo "New version '$(LOCAL_VERSION)' of Findit was" \
 	      "deployed to $(APPID)."
