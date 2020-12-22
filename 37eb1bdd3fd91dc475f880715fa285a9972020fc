@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "496c88d5_74e20723",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-22T01:09:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0323e483_42901e8f",
+      "range": {
+        "startLine": 63,
+        "startChar": 69,
+        "endLine": 63,
+        "endChar": 112
+      },
+      "revId": "37eb1bdd3fd91dc475f880715fa285a9972020fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da61d3b6_7cae9a56",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-18T01:10:02Z",
       "side": 1,
       "message": "You shouldn\u0027t be calling other APIs from within TLW.  You can factor out any functionality you need to helper methods or functions and call those.",
+      "range": {
+        "startLine": 66,
+        "startChar": 16,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "37eb1bdd3fd91dc475f880715fa285a9972020fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbb05d22_28b445b9",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-22T01:09:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da61d3b6_7cae9a56",
       "range": {
         "startLine": 66,
         "startChar": 16,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e273a0ef_a7cfc0a3",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-22T01:09:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abf233ba_0eb7d744",
+      "range": {
+        "startLine": 77,
+        "startChar": 61,
+        "endLine": 77,
+        "endChar": 66
+      },
+      "revId": "37eb1bdd3fd91dc475f880715fa285a9972020fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dbeaff5_548f2afc",
@@ -87,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d86cff4_1b7c579f",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-22T01:09:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dbeaff5_548f2afc",
+      "revId": "37eb1bdd3fd91dc475f880715fa285a9972020fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcde3181_7ec58a1b",
@@ -100,6 +190,30 @@
       "writtenOn": "2020-12-18T01:10:02Z",
       "side": 1,
       "message": "Don\u0027t do this, use https://pkg.go.dev/net#JoinHostPort\n\nIn general, be very careful about doing manual string surgery.  In the worst case, you should hide the string surgery behind helper functions so that a reader sees \n\n doFooToString()\n\nrather than\n\n // explanation about how we\u0027re doing Foo to String\n fmt.Sprintf(\"!@#$%^\")\n fmt.Sprintf(\"!@#$%^\")\n fmt.Sprintf(\"!@#$%^\")\n\nAlso makes the string manipulation easily testable",
+      "range": {
+        "startLine": 89,
+        "startChar": 18,
+        "endLine": 89,
+        "endChar": 67
+      },
+      "revId": "37eb1bdd3fd91dc475f880715fa285a9972020fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91d9ca4f_ad58cb4d",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-22T01:09:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcde3181_7ec58a1b",
       "range": {
         "startLine": 89,
         "startChar": 18,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86eda2c2_119d7513",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-22T01:09:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a7b39c7_09ab0304",
+      "range": {
+        "startLine": 94,
+        "startChar": 71,
+        "endLine": 94,
+        "endChar": 78
+      },
+      "revId": "37eb1bdd3fd91dc475f880715fa285a9972020fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62060334_eac98040",
@@ -146,6 +284,30 @@
       "writtenOn": "2020-12-18T02:07:59Z",
       "side": 1,
       "message": "please be consistent with line 94, either \u0027due to: ...\u0027 or \"due to \u0027...\u0027\".",
+      "range": {
+        "startLine": 99,
+        "startChar": 96,
+        "endLine": 99,
+        "endChar": 100
+      },
+      "revId": "37eb1bdd3fd91dc475f880715fa285a9972020fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81de5e4b_cc39b6e1",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-22T01:09:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62060334_eac98040",
       "range": {
         "startLine": 99,
         "startChar": 96,
