@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1b14c35_3d613786",
+        "filename": "appengine/findit/libs/test_results/resultdb_test_results.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-12-23T21:08:25Z",
+      "side": 1,
+      "message": "nit: Creates?",
+      "range": {
+        "startLine": 14,
+        "startChar": 7,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "revId": "8455c5f8e652718e98331d380c2f2e6f95cc7bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32ca0dfc_3d6b0349",
+        "filename": "appengine/findit/libs/test_results/resultdb_test_results.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-12-23T21:08:25Z",
+      "side": 1,
+      "message": "Do you mean luci.resultdb.v1.TestResult?",
+      "range": {
+        "startLine": 16,
+        "startChar": 27,
+        "endLine": 16,
+        "endChar": 37
+      },
+      "revId": "8455c5f8e652718e98331d380c2f2e6f95cc7bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0518db29_3e9e8d5e",
+        "filename": "appengine/findit/libs/test_results/resultdb_test_results.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-12-23T21:08:25Z",
+      "side": 1,
+      "message": "nit: trailing space.",
+      "range": {
+        "startLine": 17,
+        "startChar": 73,
+        "endLine": 17,
+        "endChar": 74
+      },
+      "revId": "8455c5f8e652718e98331d380c2f2e6f95cc7bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea1f80cb_5162bb99",
+        "filename": "appengine/findit/libs/test_results/resultdb_test_results.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-12-23T21:08:25Z",
+      "side": 1,
+      "message": "nit: indent",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "8455c5f8e652718e98331d380c2f2e6f95cc7bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db69375f_5aaeb481",
+        "filename": "appengine/findit/services/resultdb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-12-23T21:08:25Z",
+      "side": 1,
+      "message": "I just realized that this will not work for duplicated swarming tasks. For example: https://screenshot.googleplex.com/8HAnrFjvXQhjN6q\n\nAnd while querying that task, I noticed that the API actually exposes resultdb_id, which contains the invocation by name: https://screenshot.googleplex.com/7HS4EpABLuCHQjn\n\nSo I think the reliable way now is to send a request to swarming to get invocation name then query resultdb using that.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 64
+      },
+      "revId": "8455c5f8e652718e98331d380c2f2e6f95cc7bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63a6db37_1d626c02",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-12-23T21:08:25Z",
+      "side": 1,
+      "message": "nit: list",
+      "range": {
+        "startLine": 251,
+        "startChar": 18,
+        "endLine": 251,
+        "endChar": 21
+      },
+      "revId": "8455c5f8e652718e98331d380c2f2e6f95cc7bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c513c84c_b06d464c",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-12-23T21:08:25Z",
+      "side": 1,
+      "message": "nit: needed_swarming_data or task_ids_by_step or something else?",
+      "range": {
+        "startLine": 253,
+        "startChar": 2,
+        "endLine": 253,
+        "endChar": 22
+      },
+      "revId": "8455c5f8e652718e98331d380c2f2e6f95cc7bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2caadf0_d8d94442",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-12-23T21:08:25Z",
+      "side": 1,
+      "message": "nit: swarming_ids_by_step?",
+      "range": {
+        "startLine": 283,
+        "startChar": 4,
+        "endLine": 283,
+        "endChar": 17
+      },
+      "revId": "8455c5f8e652718e98331d380c2f2e6f95cc7bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
