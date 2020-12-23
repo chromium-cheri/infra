@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69f28b60_9870f0c0",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-12-23T23:54:54Z",
+      "side": 1,
+      "message": "Oh no, Gerrit doesn\u0027t do syntax highlighting well for JSX it seems.\n\nFiled https://crbug.com/gerrit/13857 for this.",
+      "revId": "6bb90785665ef7ba49645caf94dcc621a2dfc1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
