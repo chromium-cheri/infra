@@ -28,8 +28,9 @@ def RunSteps(api, inputs):
   """This recipe runs legacy analyzers for the infra repo."""
   assert api.platform.is_linux and api.platform.bits == 64
 
-  if not inputs or not inputs.gclient_config_name:
-    raise api.step.StepFailure('Input properties are required')
+  if not inputs or not (inputs.gclient_config_name and inputs.patch_root and
+                        inputs.analyzers):
+    raise api.step.StepFailure('All input properties are required')
 
   # We want line numbers for the file as it is in the CL, not rebased.
   # gerrit_no_rebase_patch_ref prevents rebasing.
@@ -38,10 +39,14 @@ def RunSteps(api, inputs):
       patch_root=inputs.patch_root,
       gerrit_no_rebase_patch_ref=True)
   checkout.gclient_runhooks()
+  input_dir = api.path['checkout'].join(inputs.patch_root)
+
   commit_message = api.gerrit.get_change_description(
       'https://%s' % api.tryserver.gerrit_change.host,
       api.tryserver.gerrit_change.change, api.tryserver.gerrit_change.patchset)
-  input_dir = api.path['checkout']
+
+  # Affected files are file path relative to input_dir as strings.
+  # Paths of deleted files are filtered out.
   affected_files = [
       f for f in checkout.get_changed_files()
       if api.path.exists(input_dir.join(f)) and 'third_party/' not in f
