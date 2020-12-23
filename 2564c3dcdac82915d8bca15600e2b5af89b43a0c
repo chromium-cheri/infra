@@ -16,6 +16,92 @@
       "message": "LGTM with comments.",
       "revId": "2564c3dcdac82915d8bca15600e2b5af89b43a0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af11ec4_5e6ee93d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-23T00:04:54Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "2564c3dcdac82915d8bca15600e2b5af89b43a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a8449f_34fe6b5e",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-23T00:04:54Z",
+      "side": 1,
+      "message": "debug point?",
+      "range": {
+        "startLine": 177,
+        "startChar": 3,
+        "endLine": 177,
+        "endChar": 19
+      },
+      "revId": "2564c3dcdac82915d8bca15600e2b5af89b43a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b002b60e_5af71e5c",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-23T00:04:54Z",
+      "side": 1,
+      "message": "sorry i was wrong. we do not need this check ;)",
+      "range": {
+        "startLine": 351,
+        "startChar": 9,
+        "endLine": 351,
+        "endChar": 39
+      },
+      "revId": "2564c3dcdac82915d8bca15600e2b5af89b43a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce809eae_254fd136",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-23T00:04:54Z",
+      "side": 1,
+      "message": "defaultPools?",
+      "range": {
+        "startLine": 505,
+        "startChar": 18,
+        "endLine": 505,
+        "endChar": 44
+      },
+      "revId": "2564c3dcdac82915d8bca15600e2b5af89b43a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
