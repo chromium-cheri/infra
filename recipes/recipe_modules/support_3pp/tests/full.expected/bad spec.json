@@ -53,7 +53,7 @@
     "cmd": [],
     "name": "load package specs",
     "~followup_annotations": [
-      "@@@STEP_EXCEPTION@@@"
+      "@@@STEP_FAILURE@@@"
     ]
   },
   {
@@ -109,14 +109,16 @@
       "Traceback (most recent call last):",
       "  File \"RECIPE_REPO[infra]/recipes/recipe_modules/support_3pp/tests/full.py\", line 38, in RunSteps",
       "    builder.join('package_repo'))",
-      "  File \"RECIPE_REPO[infra]/recipes/recipe_modules/support_3pp/api.py\", line 584, in load_packages_from_path",
-      "    raise BadParse('While adding %r: %r' % (pkg, str(ex)))",
-      "BadParse: While adding 'bad': '1:1 : Message type \"recipe_modules.infra.support_3pp.Spec\" has no field named \"narwhal\".'"
+      "  File \"RECIPE_REPO[infra]/recipes/recipe_modules/support_3pp/api.py\", line 579, in load_packages_from_path",
+      "    self._loaded_specs[pkg] = (path, self._load_spec(spec, presentation))",
+      "  File \"RECIPE_REPO[infra]/recipes/recipe_modules/support_3pp/api.py\", line 681, in _load_spec",
+      "    raise BadParse('While parsing %r: %r' % (pkg, str(ex)))",
+      "BadParse: While parsing 'bad': '1:1 : Message type \"recipe_modules.infra.support_3pp.Spec\" has no field named \"narwhal\".'"
     ]
   },
   {
     "failure": {
-      "humanReason": "Uncaught Exception: BadParse('While adding \\'bad\\': \\'1:1 : Message type \"recipe_modules.infra.support_3pp.Spec\" has no field named \"narwhal\".\\'',)"
+      "humanReason": "Uncaught Exception: BadParse('While parsing \\'bad\\': \\'1:1 : Message type \"recipe_modules.infra.support_3pp.Spec\" has no field named \"narwhal\".\\'',)"
     },
     "name": "$result"
   }

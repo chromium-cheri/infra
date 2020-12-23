@@ -95,14 +95,29 @@
     "name": "load package specs.read 'bad'",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_LOG_END@3pp.pb@@@",
-      "@@@STEP_FAILURE@@@"
+      "@@@STEP_LOG_END@3pp.pb@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "RECIPE CRASH (Uncaught exception)",
+    "~followup_annotations": [
+      "@@@STEP_EXCEPTION@@@",
+      "The recipe has crashed at point 'Uncaught exception'!",
+      "",
+      "Traceback (most recent call last):",
+      "  File \"RECIPE_REPO[infra]/recipes/recipe_modules/support_3pp/tests/full.py\", line 38, in RunSteps",
+      "    builder.join('package_repo'))",
+      "  File \"RECIPE_REPO[infra]/recipes/recipe_modules/support_3pp/api.py\", line 579, in load_packages_from_path",
+      "    self._loaded_specs[pkg] = (path, self._load_spec(spec, presentation))",
+      "  File \"RECIPE_REPO[infra]/recipes/recipe_modules/support_3pp/api.py\", line 675, in _load_spec",
+      "    raise MissingOrEmptySpec('%r' % spec_file)",
+      "MissingOrEmptySpec: Path([CACHE], 'builder', 'package_repo', '[CACHE]', 'builder', 'package_repo', 'bad', '3pp.pb')"
     ]
   },
   {
     "failure": {
-      "failure": {},
-      "humanReason": "Bad spec PB for 'bad'"
+      "humanReason": "Uncaught Exception: MissingOrEmptySpec(\"Path([CACHE], 'builder', 'package_repo', '[CACHE]', 'builder', 'package_repo', 'bad', '3pp.pb')\",)"
     },
     "name": "$result"
   }

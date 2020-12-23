@@ -2,6 +2,10 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import re
+
+from RECIPE_MODULES.infra.infra_checkout.api import InfraCheckoutApi
+
 DEPS = [
     'depot_tools/osx_sdk',
     'infra_checkout',
@@ -15,6 +19,7 @@ DEPS = [
     'recipe_engine/raw_io',
     'recipe_engine/runtime',
     'recipe_engine/step',
+    'support_3pp',
 ]
 
 
@@ -70,6 +75,15 @@ def RunSteps(api):
             'recipe lint',
             co.path.join('infra', 'recipes', 'recipes.py'),
             ['lint'])
+
+    changed_3pp_specs = []
+    for f in files:
+      if re.match('^3pp/[^/]+/3pp.pb$', f):
+        spec_file_path = co.path.join(patch_root, *f.split('/'))
+        if api.path.exists(spec_file_path):
+          changed_3pp_specs.append(spec_file_path)
+    if changed_3pp_specs:
+      api.support_3pp.validate_specs(changed_3pp_specs)
 
   # Some third_party go packages on OSX rely on cgo and thus a configured
   # clang toolchain.
@@ -156,3 +170,8 @@ def GenTests(api):
     test('only_cipd_build') +
     diff('build/build.py')
   )
+
+  yield (test('3pp_validate') + diff('3pp/test/3pp.pb') +
+         api.path.exists(api.path['cache'].join(
+             InfraCheckoutApi.PUBLIC_NAMED_CACHE, 'infra', '3pp', 'test',
+             '3pp.pb')) + api.support_3pp.example_valid_spec('test'))

@@ -1,0 +1,70 @@
+[
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "compute_hash",
+      "RECIPE_REPO[infra]",
+      "recipes/recipe_modules/support_3pp",
+      "recipes/recipes/3pp.py",
+      "infra/tools/dockerbuild"
+    ],
+    "infra_step": true,
+    "name": "compute recipe file hash",
+    "~followup_annotations": [
+      "@@@STEP_TEXT@Hash calculated: deadbeef@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "Validate 3pp specs",
+    "~followup_annotations": [
+      "@@@STEP_FAILURE@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[CACHE]/builder/3pp/bad_parse/3pp.pb",
+      "/path/to/tmp/"
+    ],
+    "infra_step": true,
+    "name": "Validate 3pp specs.read 'bad_parse'",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@abcdefg@@@",
+      "@@@STEP_LOG_END@3pp.pb@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "RECIPE CRASH (Uncaught exception)",
+    "~followup_annotations": [
+      "@@@STEP_EXCEPTION@@@",
+      "The recipe has crashed at point 'Uncaught exception'!",
+      "",
+      "Traceback (most recent call last):",
+      "  File \"RECIPE_REPO[infra]/recipes/recipe_modules/support_3pp/tests/3pp_validation.py\", line 23, in RunSteps",
+      "    api.support_3pp.validate_specs([builder.join('3pp', test_name, '3pp.pb')])",
+      "  File \"RECIPE_REPO[infra]/recipes/recipe_modules/support_3pp/api.py\", line 692, in validate_specs",
+      "    parsed_spec = self._load_spec(spec_file, presentation)",
+      "  File \"RECIPE_REPO[infra]/recipes/recipe_modules/support_3pp/api.py\", line 681, in _load_spec",
+      "    raise BadParse('While parsing %r: %r' % (pkg, str(ex)))",
+      "BadParse: While parsing 'bad_parse': '1:1 : Message type \"recipe_modules.infra.support_3pp.Spec\" has no field named \"abcdefg\".'"
+    ]
+  },
+  {
+    "failure": {
+      "humanReason": "Uncaught Exception: BadParse('While parsing \\'bad_parse\\': \\'1:1 : Message type \"recipe_modules.infra.support_3pp.Spec\" has no field named \"abcdefg\".\\'',)"
+    },
+    "name": "$result"
+  }
+]

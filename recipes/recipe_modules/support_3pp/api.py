@@ -307,7 +307,8 @@ from recipe_engine import recipe_api
 
 from .resolved_spec import ResolvedSpec, parse_name_version, tool_platform
 from .resolved_spec import platform_for_host
-from .exceptions import BadParse, DuplicatePackage, UnsupportedPackagePlatform
+from .exceptions import BadParse, DuplicatePackage, MissingCpeBaseAddress
+from .exceptions import MissingOrEmptySpec, UnsupportedPackagePlatform
 
 from . import create
 from . import cipd_spec
@@ -434,6 +435,8 @@ class Support3ppApi(recipe_api.RecipeApi):
 
   BadParse = BadParse
   DuplicatePackage = DuplicatePackage
+  MissingCpeBaseAddress = MissingCpeBaseAddress
+  MissingOrEmptySpec = MissingOrEmptySpec
   UnsupportedPackagePlatform = UnsupportedPackagePlatform
 
   def _resolve_for(self, pkgname, platform):
@@ -562,7 +565,7 @@ class Support3ppApi(recipe_api.RecipeApi):
 
     discovered = set()
 
-    with self.m.step.nest('load package specs'):
+    with self.m.step.nest('load package specs') as presentation:
       # Add package hash each time recipe loads a package from path
       self._infra_3pp_hash.update(self.m.file.compute_hash(
                                             'Compute package hash',
@@ -573,15 +576,7 @@ class Support3ppApi(recipe_api.RecipeApi):
         if pkg in self._loaded_specs:
           raise DuplicatePackage(pkg)
 
-        data = self.m.file.read_text('read %r' % pkg, spec)
-        if not data:
-          self.m.step.active_result.presentation.status = self.m.step.FAILURE
-          raise self.m.step.StepFailure('Bad spec PB for %r' % pkg)
-
-        try:
-          self._loaded_specs[pkg] = (path, textpb.Merge(data, Spec()))
-        except Exception as ex:
-          raise BadParse('While adding %r: %r' % (pkg, str(ex)))
+        self._loaded_specs[pkg] = (path, self._load_spec(spec, presentation))
         discovered.add(pkg)
 
     return discovered
@@ -662,3 +657,39 @@ class Support3ppApi(recipe_api.RecipeApi):
       for spec, version in sorted(expanded_build_plan):
         ret.append(self._build_resolved_spec(spec, version, force_build))
     return ret, unsupported
+
+  def _load_spec(self, spec_file, presentation):
+    """Loads and parses a 3pp spec file.
+
+    Args:
+      * spec_file (Path) - A spec file to load.
+      * presentation (step_data.Presentation) - To update with status.
+
+    On success, returns a Spec proto. On failure, sets presentation.status
+    to FAILURE and raises an appropriate exception.
+    """
+    pkg = spec_file.pieces[-2]
+    data = self.m.file.read_text('read %r' % pkg, spec_file)
+    if not data:
+      presentation.status = self.m.step.FAILURE
+      raise MissingOrEmptySpec('%r' % spec_file)
+
+    try:
+      parsed_spec = textpb.Merge(data, Spec())
+    except Exception as ex:
+      presentation.status = self.m.step.FAILURE
+      raise BadParse('While parsing %r: %r' % (pkg, str(ex)))
+    return parsed_spec
+
+  def validate_specs(self, spec_files):
+    """Validates a list of 3pp specs, for example as a presubmit test.
+
+      Args:
+        * spec_files (seq[Path]) - A sequence of spec files to validate.
+      """
+    with self.m.step.nest('Validate 3pp specs') as presentation:
+      for spec_file in spec_files:
+        parsed_spec = self._load_spec(spec_file, presentation)
+        for spec_create in parsed_spec.create:
+          if not spec_create.source.cpe_base_address:
+            raise MissingCpeBaseAddress('%r' % spec_file)

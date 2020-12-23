@@ -1,0 +1,78 @@
+[
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "compute_hash",
+      "RECIPE_REPO[infra]",
+      "recipes/recipe_modules/support_3pp",
+      "recipes/recipes/3pp.py",
+      "infra/tools/dockerbuild"
+    ],
+    "infra_step": true,
+    "name": "compute recipe file hash",
+    "~followup_annotations": [
+      "@@@STEP_TEXT@Hash calculated: deadbeef@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "Validate 3pp specs",
+    "~followup_annotations": [
+      "@@@STEP_EXCEPTION@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[CACHE]/builder/3pp/missing_cpe/3pp.pb",
+      "/path/to/tmp/"
+    ],
+    "infra_step": true,
+    "name": "Validate 3pp specs.read 'missing_cpe'",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@              create {@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@                source {@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@                  url {@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@                    download_url: \"https://example.com/src.tar.gz\"@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@                    version: \"1.0\"@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@                    extension: \".tar.gz\"@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@                  }@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@                  unpack_archive: true@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@                }@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@              }@@@",
+      "@@@STEP_LOG_END@3pp.pb@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "RECIPE CRASH (Uncaught exception)",
+    "~followup_annotations": [
+      "@@@STEP_EXCEPTION@@@",
+      "The recipe has crashed at point 'Uncaught exception'!",
+      "",
+      "Traceback (most recent call last):",
+      "  File \"RECIPE_REPO[infra]/recipes/recipe_modules/support_3pp/tests/3pp_validation.py\", line 23, in RunSteps",
+      "    api.support_3pp.validate_specs([builder.join('3pp', test_name, '3pp.pb')])",
+      "  File \"RECIPE_REPO[infra]/recipes/recipe_modules/support_3pp/api.py\", line 695, in validate_specs",
+      "    raise MissingCpeBaseAddress('%r' % spec_file)",
+      "MissingCpeBaseAddress: Path([CACHE], 'builder', '3pp', 'missing_cpe', '3pp.pb')"
+    ]
+  },
+  {
+    "failure": {
+      "humanReason": "Uncaught Exception: MissingCpeBaseAddress(\"Path([CACHE], 'builder', '3pp', 'missing_cpe', '3pp.pb')\",)"
+    },
+    "name": "$result"
+  }
+]
