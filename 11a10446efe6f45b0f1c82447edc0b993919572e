@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eedc03a3_cab67606",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-12-23T15:32:19Z",
+      "side": 1,
+      "message": "+Josip: this contains https://crrev.com/c/2580190 changing \u0027master\u0027 to \u0027HEAD\u0027.\nIt appears its revert in https://crrev.com/c/2597065 didn\u0027t land yet.\n\nKnowing the problems that CL caused to GCE autorollers, I\u0027m reluctant to LGTM this change, at least not until prod is unfrozen. ",
+      "revId": "11a10446efe6f45b0f1c82447edc0b993919572e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
