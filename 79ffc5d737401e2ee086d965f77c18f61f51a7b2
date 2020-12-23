@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2316339a_90e00b30",
+        "filename": "appengine/monorail/static/js/tracker/ac.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-12-23T20:59:46Z",
+      "side": 1,
+      "message": "This was the condition that caused this legacy bug - Using the legacy event.keyCode API, \u0026 and ) would have the same key codes as the up and down arrow keys, causing them to be canceled by the legacy autocomplete code/",
+      "range": {
+        "startLine": 301,
+        "startChar": 4,
+        "endLine": 304,
+        "endChar": 0
+      },
+      "revId": "79ffc5d737401e2ee086d965f77c18f61f51a7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

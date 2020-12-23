@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf58569d_f278f28a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-12-23T20:59:46Z",
+      "side": 1,
+      "message": "PTAL, demo here: https://37249-08efb0b-tainted-zhangtiff-ampersand-dot-monorail-dev.appspot.com/p/chromium/issues/list \n\nThis CL fixes a 5 year old bug where you couldn\u0027t type \u0026 and ( into Monorail\u0027s search bar. The answer, it turns out, was that the legacy event.keyCode API in the browser had a collision in keyCode names that caused our event handlers to think ( and \u0026 were different keys - moving to the modern event.key API, supported in all major browsers, resolves this problem. ",
+      "revId": "fb133a726d3c652456d3daea0416089e7c64db1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
