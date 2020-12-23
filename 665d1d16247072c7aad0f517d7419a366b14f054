@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcb91cf5_e9a0ef2b",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-23T07:06:32Z",
+      "side": 1,
+      "message": "Ya. I\u0027ll take that up later.",
+      "parentUuid": "c54996a3_2e1e2258",
+      "revId": "665d1d16247072c7aad0f517d7419a366b14f054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "457348f4_f9ab9c7d",

@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3200f60_368e57cf",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-23T07:06:32Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "13a8449f_34fe6b5e",
+      "range": {
+        "startLine": 177,
+        "startChar": 3,
+        "endLine": 177,
+        "endChar": 19
+      },
+      "revId": "2564c3dcdac82915d8bca15600e2b5af89b43a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b002b60e_5af71e5c",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0951f12_3c9e9ba9",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-23T07:06:32Z",
+      "side": 1,
+      "message": "Yes. It\u0027s needed. If nothing is given for servo_setup then we set REGULAR. Without the check we get an error returned back.",
+      "parentUuid": "b002b60e_5af71e5c",
+      "range": {
+        "startLine": 351,
+        "startChar": 9,
+        "endLine": 351,
+        "endChar": 39
+      },
+      "revId": "2564c3dcdac82915d8bca15600e2b5af89b43a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce809eae_254fd136",
@@ -94,6 +142,30 @@
       "writtenOn": "2020-12-23T00:04:54Z",
       "side": 1,
       "message": "defaultPools?",
+      "range": {
+        "startLine": 505,
+        "startChar": 18,
+        "endLine": 505,
+        "endChar": 44
+      },
+      "revId": "2564c3dcdac82915d8bca15600e2b5af89b43a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f4e1ab8_c34d410e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-23T07:06:32Z",
+      "side": 1,
+      "message": "Added a new const. That was declared in shivas internally.",
+      "parentUuid": "ce809eae_254fd136",
       "range": {
         "startLine": 505,
         "startChar": 18,
