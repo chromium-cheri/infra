@@ -48,6 +48,8 @@ type Agent struct {
 	// used for instrumenting the state for testing.  If nil, this
 	// is a no-op.
 	wrapStateFunc func(*state.State) stateInterface
+	// hive information of the drone agent
+	Hive string
 }
 
 // logger defines the logging interface used by Agent.
@@ -248,6 +250,7 @@ func (a *Agent) reportRequest(ctx context.Context, uuid string) *api.ReportDrone
 		DroneUuid: uuid,
 		LoadIndicators: &api.ReportDroneRequest_LoadIndicators{
 			DutCapacity: intToUint32(a.DUTCapacity),
+			Hive:        a.Hive,
 		},
 		DroneDescription: hostname,
 	}
