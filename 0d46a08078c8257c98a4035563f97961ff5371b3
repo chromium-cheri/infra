@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2118625_a8d9c3c4",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-23T00:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "558bc8c3_7f85f4d3",
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd693448_4cdd4eec",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-22T21:51:05Z",
       "side": 1,
       "message": "Recommend defining these consts inside the function that uses them.",
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b5ac32f_ed187dd2",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-23T00:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd693448_4cdd4eec",
       "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f667221a_a7199f32",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-23T00:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cee49c0_8e1addd8",
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "947b90fd_8b785648",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "727dfd2d_2d8c75e4",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-23T00:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "947b90fd_8b785648",
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c30992c2_e80eec71",
@@ -82,6 +154,30 @@
       "writtenOn": "2020-12-22T21:51:05Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 90,
+        "startChar": 65,
+        "endLine": 90,
+        "endChar": 66
+      },
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d100a10_ffcb46e9",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-23T00:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c30992c2_e80eec71",
       "range": {
         "startLine": 90,
         "startChar": 65,
@@ -115,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd95daf_ebe95348",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-23T00:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cca407cd_ea1d8fe7",
+      "range": {
+        "startLine": 92,
+        "startChar": 17,
+        "endLine": 92,
+        "endChar": 29
+      },
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18f3eeb6_66126dfe",
@@ -128,6 +248,30 @@
       "writtenOn": "2020-12-22T21:51:05Z",
       "side": 1,
       "message": "should return nil for no error",
+      "range": {
+        "startLine": 97,
+        "startChar": 18,
+        "endLine": 97,
+        "endChar": 79
+      },
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe185049_318eca3d",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-23T00:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18f3eeb6_66126dfe",
       "range": {
         "startLine": 97,
         "startChar": 18,
@@ -161,6 +305,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80bd8d4a_f9fbd096",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-23T00:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f39bbf32_1adcbbf9",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 39
+      },
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fc40365_fe13d628",
@@ -174,6 +342,30 @@
       "writtenOn": "2020-12-22T21:51:05Z",
       "side": 1,
       "message": "These should all be private",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43895294_78c0ac57",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-23T00:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fc40365_fe13d628",
       "range": {
         "startLine": 17,
         "startChar": 5,
@@ -207,6 +399,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b71dbb6_c3b4fbbf",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-23T00:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17f0bb3c_946a7089",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9615b475_738c5a74",
@@ -220,6 +436,24 @@
       "writtenOn": "2020-12-22T21:51:05Z",
       "side": 1,
       "message": "You only need the lock before the append, not before the NewTunnel.  You want to minimize the time with the lock held.",
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1959c10e_6c2f69a7",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-23T00:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9615b475_738c5a74",
       "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -241,6 +475,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12f8b530_58a32de1",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-23T00:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "330a9f49_55e2a3fd",
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd3d2480_6a55bdcf",
@@ -254,6 +506,30 @@
       "writtenOn": "2020-12-22T21:51:05Z",
       "side": 1,
       "message": "since the wg is only used in this function, its scope should be limited to this function rather than on the manager.",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 6
+      },
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0f97950_4bc94fb6",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-23T00:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd3d2480_6a55bdcf",
       "range": {
         "startLine": 58,
         "startChar": 4,
@@ -287,6 +563,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f278645e_d1ce5d1e",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-23T00:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b958c83b_ff1378fa",
+      "range": {
+        "startLine": 59,
+        "startChar": 10,
+        "endLine": 59,
+        "endChar": 11
+      },
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bec71c63_f8f53854",
@@ -300,6 +600,30 @@
       "writtenOn": "2020-12-22T21:51:05Z",
       "side": 1,
       "message": "you can reset by setting to nil",
+      "range": {
+        "startLine": 66,
+        "startChar": 10,
+        "endLine": 66,
+        "endChar": 38
+      },
+      "revId": "0d46a08078c8257c98a4035563f97961ff5371b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c2622e7_d5669949",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-23T00:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bec71c63_f8f53854",
       "range": {
         "startLine": 66,
         "startChar": 10,
