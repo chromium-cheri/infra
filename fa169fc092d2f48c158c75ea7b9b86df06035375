@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf6f779_034afd62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-12-23T22:55:55Z",
+      "side": 1,
+      "message": "Will +1 after fixing some minor comments.",
+      "revId": "fa169fc092d2f48c158c75ea7b9b86df06035375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c31536f3_20322e25",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-12-23T22:55:55Z",
+      "side": 1,
+      "message": "You could remove this comment.",
+      "revId": "fa169fc092d2f48c158c75ea7b9b86df06035375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3e1d06c_3224e178",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/queries.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-12-23T22:55:55Z",
+      "side": 1,
+      "message": "You could remove this comment.",
+      "revId": "fa169fc092d2f48c158c75ea7b9b86df06035375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
