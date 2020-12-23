@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fedff1f0_46cc3abc",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-23T17:17:25Z",
+      "side": 1,
+      "message": "This should be named maxServiceVersion to reflect that we can\u0027t support more recent versions.",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 18
+      },
+      "revId": "45da169e43a3e3a51d8bacb2db54ebde95d58c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e288cbf_94747fa2",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-23T17:17:25Z",
+      "side": 1,
+      "message": "This gets down to err vs panic.\n\nSince serviceVersion is a constant, conversion failure here is a programming error. Just panic().\n\n\nPut another way: There\u0027s absolutely nothing the calling code to do to handle this error. So panic().",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 2
+      },
+      "revId": "45da169e43a3e3a51d8bacb2db54ebde95d58c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f1ae4fa_b06ce1f5",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-23T17:17:25Z",
+      "side": 1,
+      "message": "It\u0027s clear from the argument that this adds the version to build props.\nI\u0027d simply name this addServiceVersion()",
+      "range": {
+        "startLine": 128,
+        "startChar": 15,
+        "endLine": 128,
+        "endChar": 44
+      },
+      "revId": "45da169e43a3e3a51d8bacb2db54ebde95d58c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
