@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdbed87a_2d365cc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-12-23T23:51:48Z",
+      "side": 1,
+      "message": "Not looking for review right now - For now, this is a proof of concept of two things: \n\n- Adding TypeScript support to Monorail. \n- Adding React pages to our existing Monorail SPA, in a way that doesn\u0027t increase bundle size for non-React pages, allowing us to incrementally update Monorail to React, if we desired. \n\nDemo: https://37252-7fe3987-tainted-zhangtiff-react-test-dot-monorail-dev.appspot.com/p/chromium/issues/wizard\n\nReferenced docs: https://reactjs.org/docs/web-components.html ",
+      "revId": "571adf432e0883d13459d59464902425b0934ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
