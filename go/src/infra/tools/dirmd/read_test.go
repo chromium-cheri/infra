@@ -33,6 +33,12 @@ func TestRead(t *testing.T) {
 							Project:   "chromium",
 							Component: "Some>Component",
 						},
+						Resultdb: &dirmdpb.Resultdb{
+							Tags: []string{
+								"feature:read-later",
+								"feature:another-one",
+							},
+						},
 					},
 					// "subdir/empty_subdir" is not present because it has
 					// no metadata.
@@ -56,6 +62,12 @@ func TestRead(t *testing.T) {
 							Project:   "chromium",
 							Component: "Some>Component",
 						},
+						Resultdb: &dirmdpb.Resultdb{
+							Tags: []string{
+								"feature:read-later",
+								"feature:another-one",
+							},
+						},
 					},
 					"subdir/empty_subdir": {
 						TeamEmail: "team-email@chromium.org",
@@ -63,6 +75,12 @@ func TestRead(t *testing.T) {
 						Monorail: &dirmdpb.Monorail{
 							Project:   "chromium",
 							Component: "Some>Component",
+						},
+						Resultdb: &dirmdpb.Resultdb{
+							Tags: []string{
+								"feature:read-later",
+								"feature:another-one",
+							},
 						},
 					},
 				},
@@ -85,6 +103,12 @@ func TestRead(t *testing.T) {
 							Project:   "chromium",
 							Component: "Some>Component",
 						},
+						Resultdb: &dirmdpb.Resultdb{
+							Tags: []string{
+								"feature:read-later",
+								"feature:another-one",
+							},
+						},
 					},
 				},
 			})
@@ -104,6 +128,12 @@ func TestRead(t *testing.T) {
 						Monorail: &dirmdpb.Monorail{
 							Project:   "chromium",
 							Component: "Some>Component",
+						},
+						Resultdb: &dirmdpb.Resultdb{
+							Tags: []string{
+								"feature:read-later",
+								"feature:another-one",
+							},
 						},
 					},
 				},
