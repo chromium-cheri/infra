@@ -97,10 +97,8 @@ message DutObject {
 }
 
 message DeclareDutsRequest {
-  // duts is all of the DUTs to be made available to drones.  DUTs
-  // omitted from this list will be drained and deleted.
-  repeated string duts = 1;
-
+  reserved 1;
+  reserved "duts";
   // dut_objects is a list of duts made available to drones. It contains all
   // the information for a dut. Duts omitted from this list will be
   // drained and deleted.
