@@ -6,6 +6,8 @@ syntax = "proto3";
 
 package chrome.dir_metadata;
 
+import "go.chromium.org/luci/resultdb/proto/v1/common.proto";
+
 option go_package = "infra/tools/dirmd/proto;dirmdpb";
 
 // Metadata information for a directory.
@@ -33,6 +35,9 @@ message Metadata {
 
   // Buganizer metadata.
   Buganizer buganizer = 5;
+
+  // ResultDB tags.
+  Resultdb resultdb = 6;
 
   // Reserved for metadata information for third-party code. See
   // https://opensource.google/docs/thirdparty/metadata/
@@ -92,4 +97,11 @@ enum Trinary {
   TRINARY_UNSPECIFIED = 0;
   YES = 1;
   NO = 2;
+}
+
+// Resultdb contains a list of tags to be attached to results of tests
+// defined in a directory.
+message Resultdb {
+  // A list of tags to be attached to results of tests defined in a directory.
+  repeated luci.resultdb.v1.StringPair tags = 1;
 }

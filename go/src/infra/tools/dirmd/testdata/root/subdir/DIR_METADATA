@@ -3,3 +3,13 @@ monorail {
   project: "chromium"
   component: "Some>Component"
 }
+resultdb {
+  tags: {
+    key: "feature"
+    value: "read-later"
+  }
+  tags: {
+    key: "feature"
+    value: "another-one"
+  }
+}
