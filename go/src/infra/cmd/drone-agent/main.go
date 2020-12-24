@@ -47,6 +47,10 @@ var (
 		ServiceAccountJSONPath: os.Getenv("GOOGLE_APPLICATION_CREDENTIALS"),
 	}
 	workingDirPath = filepath.Join(os.Getenv("HOME"), "skylab_bots")
+	// hive information of the drone agent. This is used for the DUT/drone
+	// affinity. A drone can only control DUTs with the same hive info.
+	// Drone queen will match the hive info when assigning DUTs to a drone.
+	hive = os.Getenv("DRONE_AGENT_HIVE")
 )
 
 func main() {
@@ -94,6 +98,7 @@ func innerMain() error {
 		ReportingInterval: reportingInterval,
 		DUTCapacity:       dutCapacity,
 		StartBotFunc:      bot.NewStarter(h).Start,
+		Hive:              hive,
 	}
 	a.Run(ctx)
 	return nil
