@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaa0d98a_c5c374b3",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-24T03:23:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c2d6a8d_8114d39c",
+      "revId": "e4e00cf6ec6d6941bc8147f4a5d328f9607a17f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "949eb974_88696a75",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-24T03:03:44Z",
       "side": 1,
       "message": "The comment seems not very useful.",
+      "revId": "e4e00cf6ec6d6941bc8147f4a5d328f9607a17f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "affb9d71_42744967",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-24T03:23:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "949eb974_88696a75",
       "revId": "e4e00cf6ec6d6941bc8147f4a5d328f9607a17f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
