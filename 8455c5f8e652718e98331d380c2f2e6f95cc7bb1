@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36981966_3fa9aae0",
+        "filename": "appengine/findit/libs/test_results/resultdb_test_results.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-26T21:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1b14c35_3d613786",
+      "range": {
+        "startLine": 14,
+        "startChar": 7,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "revId": "8455c5f8e652718e98331d380c2f2e6f95cc7bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32ca0dfc_3d6b0349",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-23T21:08:25Z",
       "side": 1,
       "message": "Do you mean luci.resultdb.v1.TestResult?",
+      "range": {
+        "startLine": 16,
+        "startChar": 27,
+        "endLine": 16,
+        "endChar": 37
+      },
+      "revId": "8455c5f8e652718e98331d380c2f2e6f95cc7bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "686b4d31_bf384b06",
+        "filename": "appengine/findit/libs/test_results/resultdb_test_results.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-26T21:46:27Z",
+      "side": 1,
+      "message": "I changed it to luci.resultdb.v1.TestResult",
+      "parentUuid": "32ca0dfc_3d6b0349",
       "range": {
         "startLine": 16,
         "startChar": 27,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e2fea1_b11d143d",
+        "filename": "appengine/findit/libs/test_results/resultdb_test_results.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-26T21:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0518db29_3e9e8d5e",
+      "range": {
+        "startLine": 17,
+        "startChar": 73,
+        "endLine": 17,
+        "endChar": 74
+      },
+      "revId": "8455c5f8e652718e98331d380c2f2e6f95cc7bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea1f80cb_5162bb99",
@@ -83,6 +155,30 @@
       "writtenOn": "2020-12-23T21:08:25Z",
       "side": 1,
       "message": "nit: indent",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "8455c5f8e652718e98331d380c2f2e6f95cc7bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "855517f2_9b7f40b3",
+        "filename": "appengine/findit/libs/test_results/resultdb_test_results.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-26T21:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea1f80cb_5162bb99",
       "range": {
         "startLine": 16,
         "startChar": 4,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38865986_1753987e",
+        "filename": "appengine/findit/services/resultdb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-26T21:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db69375f_5aaeb481",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 64
+      },
+      "revId": "8455c5f8e652718e98331d380c2f2e6f95cc7bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63a6db37_1d626c02",
@@ -129,6 +249,30 @@
       "writtenOn": "2020-12-23T21:08:25Z",
       "side": 1,
       "message": "nit: list",
+      "range": {
+        "startLine": 251,
+        "startChar": 18,
+        "endLine": 251,
+        "endChar": 21
+      },
+      "revId": "8455c5f8e652718e98331d380c2f2e6f95cc7bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bf59a69_2f5443be",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-26T21:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63a6db37_1d626c02",
       "range": {
         "startLine": 251,
         "startChar": 18,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0a36029_da12ab30",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-26T21:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c513c84c_b06d464c",
+      "range": {
+        "startLine": 253,
+        "startChar": 2,
+        "endLine": 253,
+        "endChar": 22
+      },
+      "revId": "8455c5f8e652718e98331d380c2f2e6f95cc7bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2caadf0_d8d94442",
@@ -175,6 +343,30 @@
       "writtenOn": "2020-12-23T21:08:25Z",
       "side": 1,
       "message": "nit: swarming_ids_by_step?",
+      "range": {
+        "startLine": 283,
+        "startChar": 4,
+        "endLine": 283,
+        "endChar": 17
+      },
+      "revId": "8455c5f8e652718e98331d380c2f2e6f95cc7bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "771afa6a_734969c9",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-12-26T21:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2caadf0_d8d94442",
       "range": {
         "startLine": 283,
         "startChar": 4,
