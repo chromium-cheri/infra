@@ -39,6 +39,30 @@
       },
       "revId": "4d417cafd53c35904288934d14892657612bd6e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd45e259_78addbe5",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-28T21:35:48Z",
+      "side": 1,
+      "message": "Ack. Actually this field is not required for asset. Removing it.",
+      "parentUuid": "03e9fdac_8c27aadd",
+      "range": {
+        "startLine": 1653,
+        "startChar": 7,
+        "endLine": 1653,
+        "endChar": 11
+      },
+      "revId": "4d417cafd53c35904288934d14892657612bd6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
