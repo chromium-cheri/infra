@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde8dd7c_7328e423",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-12-28T19:13:24Z",
+      "side": 1,
+      "message": "this code will panic: https://chromium.googlesource.com/infra/infra/+/refs/changes/98/2600598/2/go/src/infra/tools/dirmd/reduce.go#49\n\nthere is another CL that adds a repeated field. https://chromium-review.googlesource.com/c/infra/infra/+/2601783\nmaybe should we wait for that one to land first.\n\nbut then\n- we need validation that only one public and only one private Buganizer message exists in a metadata. \n- when inheriting, public and private buganizers must be treated as if they were different fields.\n\n---------------------------\n\nthe alternative to all of this is a separate buganizer field, e.g. \n\n  Buganizer buganizer \u003d 5;\n  Buganizer buganizer_public \u003d 6;\n\nthis approach has none of the above problems",
+      "revId": "f70645bee57d92eb0543b3800f7093c0bc902bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
