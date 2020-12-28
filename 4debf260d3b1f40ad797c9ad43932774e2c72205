@@ -51,6 +51,24 @@
       "parentUuid": "471cbc75_ddab1324",
       "revId": "4debf260d3b1f40ad797c9ad43932774e2c72205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "522d0b40_683713b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-12-28T23:28:51Z",
+      "side": 1,
+      "message": "If the restructuring isn\u0027t required, I\u0027d probably just as soon leave everything in its current location. I don\u0027t think it\u0027s too confusing, at least for infra repo where we have tens of packages.",
+      "parentUuid": "787373d1_56bc076e",
+      "revId": "4debf260d3b1f40ad797c9ad43932774e2c72205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
