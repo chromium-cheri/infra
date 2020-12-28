@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a1f65ed_318598fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-28T20:55:15Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "4d417cafd53c35904288934d14892657612bd6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03e9fdac_8c27aadd",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-12-28T20:55:15Z",
+      "side": 1,
+      "message": "Add a line to description that nic/drac data is taken from machine. Not all assets are machines",
+      "range": {
+        "startLine": 1653,
+        "startChar": 7,
+        "endLine": 1653,
+        "endChar": 11
+      },
+      "revId": "4d417cafd53c35904288934d14892657612bd6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
