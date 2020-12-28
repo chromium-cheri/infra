@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19fdd6ea_89d180d0",
+        "filename": "go/src/infra/appengine/drone-queen/api/service.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-28T22:55:15Z",
+      "side": 1,
+      "message": "s/ the//",
+      "range": {
+        "startLine": 50,
+        "startChar": 61,
+        "endLine": 50,
+        "endChar": 64
+      },
+      "revId": "e6a73467a415de8f23adf3ec7cb3f39f11c05249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b83acf84_235a7644",
+        "filename": "go/src/infra/appengine/drone-queen/api/service.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-28T22:55:15Z",
+      "side": 1,
+      "message": "s/ information of/ value for/",
+      "range": {
+        "startLine": 50,
+        "startChar": 11,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "e6a73467a415de8f23adf3ec7cb3f39f11c05249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c368e9cb_29c402c1",
+        "filename": "go/src/infra/appengine/drone-queen/api/service.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-28T22:55:15Z",
+      "side": 1,
+      "message": "s/ info need to/value will/",
+      "range": {
+        "startLine": 51,
+        "startChar": 37,
+        "endLine": 51,
+        "endChar": 41
+      },
+      "revId": "e6a73467a415de8f23adf3ec7cb3f39f11c05249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e42a1ef_8f43ea15",
+        "filename": "go/src/infra/appengine/drone-queen/api/service.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-28T22:55:15Z",
+      "side": 1,
+      "message": "LoadIndicators, at least currently, is for reporting the load of the drone (e.g. cpu, mem usage).  hive affinity doesn\u0027t belong here.\n\nWe can repurpose LoadIndicators for general DUT assignment information while updating the comments to explain this, or we can lift the hive field into ReportDroneRequest.\n\nIMO I shouldn\u0027t have added LoadIndicators as having a nested message doesn\u0027t provide any value here.",
+      "revId": "e6a73467a415de8f23adf3ec7cb3f39f11c05249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
