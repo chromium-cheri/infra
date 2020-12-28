@@ -10,6 +10,7 @@ import (
 
 	"infra/cmd/shivas/ufs/subcmds/chromeplatform"
 	"infra/cmd/shivas/ufs/subcmds/drac"
+	"infra/cmd/shivas/ufs/subcmds/dut"
 	"infra/cmd/shivas/ufs/subcmds/host"
 	"infra/cmd/shivas/ufs/subcmds/kvm"
 	"infra/cmd/shivas/ufs/subcmds/machine"
@@ -55,6 +56,7 @@ func (c *update) Run(a subcommands.Application, args []string, env subcommands.E
 func (c updateApp) GetCommands() []*subcommands.Command {
 	return []*subcommands.Command{
 		subcommands.CmdHelp,
+		dut.UpdateDUTCmd,
 		machine.UpdateMachineCmd,
 		host.UpdateHostCmd,
 		kvm.UpdateKVMCmd,
