@@ -147,11 +147,11 @@ func scanPatches(ctx context.Context, c chan<- CloudTaskPayload, dsClient *datas
 			Private:    private,
 			EntityKind: "Patch",
 		}
-		c <- CloudTaskPayload{
-			Path:       fmt.Sprintf("/%d/diff/%d/%s", gpID, pID, patch.Filename),
-			Private:    private,
-			EntityKind: "Patch",
-		}
+		//c <- CloudTaskPayload{
+		//	Path:       fmt.Sprintf("/%d/diff/%d/%s", gpID, pID, patch.Filename),
+		//	Private:    private,
+		//	EntityKind: "Patch",
+		//}
 	})
 }
 
@@ -207,11 +207,11 @@ func StartBackgroundProcess(ctx context.Context) {
 	wgS := &sync.WaitGroup{}
 	wgS.Add(3)
 	go func() {
-		scanIssues(ctx, ch, dsClient)
+		//scanIssues(ctx, ch, dsClient)
 		wgS.Done()
 	}()
 	go func() {
-		scanPatchSets(ctx, ch, dsClient)
+		//scanPatchSets(ctx, ch, dsClient)
 		wgS.Done()
 	}()
 	go func() {
