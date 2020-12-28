@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd6ad765_0973a36b",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-28T23:08:48Z",
+      "side": 1,
+      "message": "remoteHost sounds like it would be a string hostname, recommend client",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 11
+      },
+      "revId": "6a8e043b73c0d8121e6b205024f832155593f16e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79332cf8_2b730e13",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-28T23:08:48Z",
+      "side": 1,
+      "message": "Need to defer close ssh client.",
+      "revId": "6a8e043b73c0d8121e6b205024f832155593f16e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42c6724b_67c86594",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-28T23:08:48Z",
+      "side": 1,
+      "message": "Recommend an example usage here.\n\ns, err :\u003d client.NewSession()\nerr \u003d s.Run(fmt.Sprintf(\"curl %s\", addr))\ns.Close()",
+      "revId": "6a8e043b73c0d8121e6b205024f832155593f16e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "681765b5_29af14e2",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-28T23:08:48Z",
+      "side": 1,
+      "message": "Close the tunnel then?\n\nt.Close()",
+      "revId": "6a8e043b73c0d8121e6b205024f832155593f16e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba69052_7ef39f68",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-28T23:08:48Z",
+      "side": 1,
+      "message": "This defer shuts down the server the moment this function returns.",
+      "revId": "6a8e043b73c0d8121e6b205024f832155593f16e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fab19fcd_7238aa1d",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-28T23:08:48Z",
+      "side": 1,
+      "message": "You can simplify by returning lnAddr.String() here",
+      "revId": "6a8e043b73c0d8121e6b205024f832155593f16e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f65c635_7c6aaa55",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-28T23:08:48Z",
+      "side": 1,
+      "message": "You don\u0027t need auth for the example",
+      "revId": "6a8e043b73c0d8121e6b205024f832155593f16e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
