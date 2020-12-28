@@ -6,6 +6,7 @@ package controller
 
 import (
 	"context"
+	"fmt"
 	"strings"
 
 	"github.com/golang/protobuf/proto"
@@ -16,7 +17,9 @@ import (
 	"google.golang.org/grpc/status"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
+	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
+	"infra/unifiedfleet/app/util"
 )
 
 // AssetRegistration registers the given asset to the datastore after validation
@@ -46,16 +49,18 @@ func UpdateAsset(ctx context.Context, asset *ufspb.Asset, mask *field_mask.Field
 	var err error
 	hc := &HistoryClient{}
 	f := func(ctx context.Context) error {
-		err := validateUpdateAsset(ctx, asset, mask)
-		if err != nil {
-			return err
-		}
 		// TODO(anshruth): Support validation of DUT/Labstation/Servo
 		// created using this asset. And update them accordingly or fail.
 		oldAsset, err = registration.GetAsset(ctx, asset.GetName())
 		if err != nil {
 			return err
 		}
+
+		err := validateUpdateAsset(ctx, oldAsset, asset, mask)
+		if err != nil {
+			return err
+		}
+
 		// updatableAsset will be used to update the asset
 		updatableAsset := asset
 		if mask != nil && mask.Paths != nil {
@@ -109,13 +114,18 @@ func ListAssets(ctx context.Context, pageSize int32, pageToken, filter string, k
 func DeleteAsset(ctx context.Context, name string) error {
 	hc := &HistoryClient{}
 	f := func(ctx context.Context) error {
-		if err := validateDeleteAsset(ctx, name); err != nil {
-			return errors.Annotate(err, "DeleteAsset - failed to delete %s", name).Err()
-		}
 		asset, err := registration.GetAsset(ctx, name)
 		if err != nil {
 			return errors.Annotate(err, "DeleteAsset - cannot find asset %s", name).Err()
 		}
+		if err := validateDeleteAsset(ctx, asset); err != nil {
+			return errors.Annotate(err, "DeleteAsset - failed to delete %s", name).Err()
+		}
+		// delete associated machine
+		if err := deleteMachineHelper(ctx, asset.GetName()); err != nil {
+			return errors.Annotate(err, "DeleteAsset - failed to delete associated machine %s", asset.GetName()).Err()
+		}
+		// delete the asset
 		err = registration.DeleteAsset(ctx, name)
 		if err != nil {
 			return errors.Annotate(err, "DeleteAsset - failed to delete %s", name).Err()
@@ -130,12 +140,40 @@ func DeleteAsset(ctx context.Context, name string) error {
 	return datastore.RunInTransaction(ctx, f, nil)
 }
 
+// deleteMachineHelper deletes a machine. If the machine is not found it return nil.
+// This should be run inside a transaction.
+func deleteMachineHelper(ctx context.Context, id string) error {
+	hc := getMachineHistoryClient(&ufspb.Machine{Name: id})
+	machine, err := registration.GetMachine(ctx, id)
+	if err != nil {
+		if status.Code(err) == codes.NotFound {
+			return nil
+		}
+		return err
+	}
+	// delete the machine
+	if err := registration.DeleteMachine(ctx, id); err != nil {
+		return err
+	}
+	hc.stUdt.deleteStateHelper(ctx)
+	hc.LogMachineChanges(machine, nil)
+	return hc.SaveChangeEvents(ctx)
+}
+
 // getAssetIndexedFieldName returns the same string as the mapping is 1:1
 func getAssetIndexedFieldName(name string) (string, error) {
 	return name, nil
 }
 
-func validateUpdateAsset(ctx context.Context, asset *ufspb.Asset, mask *field_mask.FieldMask) error {
+func validateUpdateAsset(ctx context.Context, oldAsset *ufspb.Asset, asset *ufspb.Asset, mask *field_mask.FieldMask) error {
+	if err := util.CheckPermission(ctx, util.RegistrationsUpdate, oldAsset.GetRealm()); err != nil {
+		return err
+	}
+	if asset.GetRealm() != "" && oldAsset.GetRealm() != asset.GetRealm() {
+		if err := util.CheckPermission(ctx, util.RegistrationsUpdate, asset.GetRealm()); err != nil {
+			return err
+		}
+	}
 	if mask == nil || mask.Paths == nil {
 		// If mask doesn't exist then validate the given asset
 		return validateAsset(ctx, asset)
@@ -145,6 +183,9 @@ func validateUpdateAsset(ctx context.Context, asset *ufspb.Asset, mask *field_ma
 }
 
 func validateAssetRegistration(ctx context.Context, asset *ufspb.Asset) error {
+	if err := util.CheckPermission(ctx, util.RegistrationsCreate, asset.GetRealm()); err != nil {
+		return err
+	}
 	if err := validateAsset(ctx, asset); err != nil {
 		return err
 	}
@@ -235,16 +276,16 @@ func validateAssetUpdateMask(ctx context.Context, asset *ufspb.Asset, mask *fiel
 	return nil
 }
 
-func validateDeleteAsset(ctx context.Context, name string) error {
-	if name == "" {
-		return status.Error(codes.InvalidArgument, "validateDeleteAsset - Missing asset name")
+func validateDeleteAsset(ctx context.Context, asset *ufspb.Asset) error {
+	if err := util.CheckPermission(ctx, util.RegistrationsDelete, asset.GetRealm()); err != nil {
+		return err
 	}
-
-	var errMsg strings.Builder
-	errMsg.WriteString("validateDeleteAsset - ")
-	if err := ResourceExist(ctx, []*Resource{GetMachineResource(name)}, &errMsg); err == nil {
-		// Cannot delete asset if its registered as a machine
-		return status.Error(codes.FailedPrecondition, "validateDeleteAsset - Asset registered as DUT/Labstation")
+	machinelses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", asset.GetName(), true)
+	if err != nil {
+		return err
+	}
+	if len(machinelses) > 0 {
+		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("Asset %s cannot be deleted because DUT %s is referring this Asset.", asset.GetName(), machinelses[0].GetName()))
 	}
 	// TODO(anushruth): Add validation for servo resources
 	return nil
@@ -281,6 +322,7 @@ func processAssetUpdateMask(updatedAsset, oldAsset *ufspb.Asset, mask *field_mas
 				oldAsset.Location.BarcodeName = updatedAsset.Location.BarcodeName
 			case "location.zone":
 				oldAsset.Location.Zone = updatedAsset.Location.Zone
+				oldAsset.Realm = updatedAsset.Realm
 			case "info.serial_number":
 				oldAsset.Info.SerialNumber = updatedAsset.Info.SerialNumber
 			case "info.cost_center":
