@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "13c8a3a3_ac987056",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-12-28T18:49:54Z",
+      "side": 1,
+      "message": "where this logic will be used? This new code is currently not connected with any existing code.",
+      "revId": "5067413744258738c453c7da3b1c3a7bafa74e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c369c736_a75e7bd0",
@@ -14,6 +31,92 @@
       "writtenOn": "2020-12-24T09:25:18Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "5067413744258738c453c7da3b1c3a7bafa74e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d608c2_220432db",
+        "filename": "go/src/infra/tools/dirmd/location_tag.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-12-28T18:49:54Z",
+      "side": 1,
+      "message": "do we have a use case for a generic approach?\nI don\u0027t think this code is correct (writing generic code is hard), e.g. it does not account for repeated messages, but also I don\u0027t see a need.\n\nalso I am worried about dirmd growing and polluting our spanner db with tags nobody needs.\n\nwhy not a concrete approach? e.g.\n\n  if monorail.component !\u003d \"\" {\n    tags \u003d append(tags, ...\n  }\n\nif we really really need to represent all possible metadata, then I think we should use dirmd\u0027s protos inside ResultDB\u0027s proto",
+      "revId": "5067413744258738c453c7da3b1c3a7bafa74e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "173ea431_b4d30a48",
+        "filename": "go/src/infra/tools/dirmd/location_tag.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-12-28T18:49:54Z",
+      "side": 1,
+      "message": "what is repoKey? the func comment doesn\u0027t explain it",
+      "range": {
+        "startLine": 49,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "5067413744258738c453c7da3b1c3a7bafa74e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2191754_e86c1e6b",
+        "filename": "go/src/infra/tools/dirmd/location_tag.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-12-28T18:49:54Z",
+      "side": 1,
+      "message": "for users of dirmd package, this function looks like dirmd.FromDirMD which has does not suggest that this is about location tags, despite them being foreign to this package. I think this function name should be more about location tags than about dirmd (the package is already about dirmd)",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "5067413744258738c453c7da3b1c3a7bafa74e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4cda5ea_cedac38f",
+        "filename": "go/src/infra/tools/dirmd/location_tag.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-12-28T18:49:54Z",
+      "side": 1,
+      "message": "this doesn\u0027t match what\u0027s written in the location_tags.proto.\nThe comments there say that LocationTags has inheritance semantics built-in, so we don\u0027t have to compute it here. It is the consumer that should compute the full set of tags.\n\nalso the full mapping requires more memory and disk space in general. For example, on my chromium checkout, the full mapping is 14MB, while reduced is 476KB.",
+      "range": {
+        "startLine": 50,
+        "startChar": 43,
+        "endLine": 50,
+        "endChar": 59
+      },
       "revId": "5067413744258738c453c7da3b1c3a7bafa74e87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
