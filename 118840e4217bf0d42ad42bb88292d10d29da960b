@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a225c7_5e5a6cee",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-29T23:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baadad49_d33ceb46",
+      "revId": "118840e4217bf0d42ad42bb88292d10d29da960b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af5e27df_92772bb9",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-29T20:58:51Z",
       "side": 1,
       "message": "this should happen after we start serving",
+      "revId": "118840e4217bf0d42ad42bb88292d10d29da960b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdb12328_a4c75212",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-29T23:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af5e27df_92772bb9",
       "revId": "118840e4217bf0d42ad42bb88292d10d29da960b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62589f76_bf358592",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-29T23:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd41aa0a_818d3d6e",
+      "revId": "118840e4217bf0d42ad42bb88292d10d29da960b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1309411b_74421f07",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2679ae2_60b93977",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-29T23:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1309411b_74421f07",
+      "revId": "118840e4217bf0d42ad42bb88292d10d29da960b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44ce87c5_43b7f592",
@@ -82,6 +154,24 @@
       "writtenOn": "2020-12-29T20:58:51Z",
       "side": 1,
       "message": "Use defer close tunnel, same as the other cleanup here",
+      "revId": "118840e4217bf0d42ad42bb88292d10d29da960b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ffafd6_2eec817c",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-29T23:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44ce87c5_43b7f592",
       "revId": "118840e4217bf0d42ad42bb88292d10d29da960b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbf3ea03_fabaca14",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-29T23:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cadd34c8_082a696f",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 25
+      },
+      "revId": "118840e4217bf0d42ad42bb88292d10d29da960b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1161c083_5b10f29d",
@@ -122,6 +236,24 @@
       "writtenOn": "2020-12-29T20:58:51Z",
       "side": 1,
       "message": "need error checks",
+      "revId": "118840e4217bf0d42ad42bb88292d10d29da960b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bff829a7_e31ff9cd",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-29T23:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1161c083_5b10f29d",
       "revId": "118840e4217bf0d42ad42bb88292d10d29da960b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
