@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "135ab837_d1bbfeb5",
+        "filename": "go/src/infra/appengine/drone-queen/api/service.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-29T17:53:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19fdd6ea_89d180d0",
+      "range": {
+        "startLine": 50,
+        "startChar": 61,
+        "endLine": 50,
+        "endChar": 64
+      },
+      "revId": "e6a73467a415de8f23adf3ec7cb3f39f11c05249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c8abe8_c9fc5733",
+        "filename": "go/src/infra/appengine/drone-queen/api/service.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-29T17:53:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b83acf84_235a7644",
+      "range": {
+        "startLine": 50,
+        "startChar": 11,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "e6a73467a415de8f23adf3ec7cb3f39f11c05249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c368e9cb_29c402c1",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-12-28T22:55:15Z",
       "side": 1,
       "message": "s/ info need to/value will/",
+      "range": {
+        "startLine": 51,
+        "startChar": 37,
+        "endLine": 51,
+        "endChar": 41
+      },
+      "revId": "e6a73467a415de8f23adf3ec7cb3f39f11c05249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "132c4db9_09b8a3a1",
+        "filename": "go/src/infra/appengine/drone-queen/api/service.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-29T17:53:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c368e9cb_29c402c1",
       "range": {
         "startLine": 51,
         "startChar": 37,
@@ -101,6 +173,24 @@
       "side": 1,
       "message": "+1 for lifting hive field to the request.",
       "parentUuid": "7e42a1ef_8f43ea15",
+      "revId": "e6a73467a415de8f23adf3ec7cb3f39f11c05249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb569c19_4ce40faa",
+        "filename": "go/src/infra/appengine/drone-queen/api/service.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-29T17:53:08Z",
+      "side": 1,
+      "message": "Moved the hive field out to request.",
+      "parentUuid": "dd6c86e6_ec0922f0",
       "revId": "e6a73467a415de8f23adf3ec7cb3f39f11c05249",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
