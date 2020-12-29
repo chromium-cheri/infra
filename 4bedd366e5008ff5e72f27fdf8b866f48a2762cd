@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5f8337b_9f01927e",
+        "filename": "3pp/cpython/install.sh",
+        "patchSetId": 19
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-29T17:19:17Z",
+      "side": 1,
+      "message": "I did it because the change in https://crrev.com/c/2528117/28/recipes/recipe_modules/support_3pp/source.py#251 only copies the \"tool\" and \"dep\" of a package, thus make it impossible to access other files.\nHow about converting cpython_common into a 3pp package so that cpython and cpython3 can add it as a dep? We could take the commit position or hash value as the version of the package",
+      "parentUuid": "078203a5_09b83f20",
+      "revId": "4bedd366e5008ff5e72f27fdf8b866f48a2762cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5369c506_89040869",
         "filename": "3pp/re2c/3pp.pb",
         "patchSetId": 19
@@ -31,6 +49,30 @@
       "writtenOn": "2020-12-29T02:01:41Z",
       "side": 1,
       "message": "What\u0027s up with this change?",
+      "range": {
+        "startLine": 5,
+        "startChar": 21,
+        "endLine": 5,
+        "endChar": 95
+      },
+      "revId": "4bedd366e5008ff5e72f27fdf8b866f48a2762cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20299787_fcac9d17",
+        "filename": "3pp/re2c/3pp.pb",
+        "patchSetId": 19
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-29T17:19:17Z",
+      "side": 1,
+      "message": "It is because \"download\" URL is the correct one for fetching the source code. \"archive\" URL does not have files like \"configure\" that are needed by install.sh\n(The package nsl has a similar issue as well, but unfortunately it does not provide a \"download\" URL until the latest version)",
+      "parentUuid": "5369c506_89040869",
       "range": {
         "startLine": 5,
         "startChar": 21,
@@ -54,6 +96,30 @@
       "writtenOn": "2020-12-29T02:01:41Z",
       "side": 1,
       "message": "Does this actually fix bug 1082598 ?",
+      "range": {
+        "startLine": 96,
+        "startChar": 14,
+        "endLine": 96,
+        "endChar": 21
+      },
+      "revId": "4bedd366e5008ff5e72f27fdf8b866f48a2762cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d20116_c6638b7a",
+        "filename": "3pp/run_remotely.sh",
+        "patchSetId": 19
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2020-12-29T17:19:17Z",
+      "side": 1,
+      "message": "Yes, it fixes that bug :)",
+      "parentUuid": "d630080e_1cb57070",
       "range": {
         "startLine": 96,
         "startChar": 14,
