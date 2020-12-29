@@ -6,9 +6,9 @@ package reviewer
 
 import (
 	"context"
-	"path"
 	"sort"
 
+	"github.com/sabhiram/go-gitignore"
 	"go.chromium.org/luci/common/logging"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 
@@ -43,6 +43,20 @@ func reviewBenignFileChange(ctx context.Context, hostCfg *config.HostConfig, gc 
 		return invalidFiles, nil
 	}
 
+	var invalidFiles []string
+
+	gi = ignore.CompileIgnoreLines(hostCfg.RepoConfigs[t.Repo].BenignFilePattern.paths)
+	for file := range resp.Files {
+		if file == "/COMMIT_MSG" {
+			continue
+		}
+		if !gi.MatchesPath(file) {
+			invalidFiles = append(invalidFiles, file)
+		}
+	}
+
+	// TODO: remove old code using FileExtensionMap after switching to
+	// gitignore style paths.
 	fileExtensionMap := hostCfg.RepoConfigs[t.Repo].BenignFilePattern.FileExtensionMap
 
 	var allExtPaths []string
@@ -50,7 +64,6 @@ func reviewBenignFileChange(ctx context.Context, hostCfg *config.HostConfig, gc 
 		allExtPaths = val.Paths
 	}
 
-	var invalidFiles []string
 	for file := range resp.Files {
 		if file == "/COMMIT_MSG" {
 			continue
