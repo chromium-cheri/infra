@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5adefe00_a5b74b2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-29T18:10:55Z",
+      "side": 1,
+      "message": "This logic is finicky and somewhat easy to break, so being more picky in the review.\n\nI\u0027d recommend being thorough with the new unit-tests (also see comment inline).",
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf0e9b50_dec13c6c",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/results_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-29T18:10:55Z",
+      "side": 1,
+      "message": "Rename this to reflect that there is only one test in the task\n\n  \u0026\u0026 add a separate Test for more than one test requests in a task translating to the right result:\n    - when both pass\n    - when one fails and one passes\n    - when both return no verdict\n\nI think that\u0027s enough cases to cover, but if you want to be more thorough that\u0027s also OK.",
+      "range": {
+        "startLine": 84,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 34
+      },
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91030992_21633d6d",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/results_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-29T18:10:55Z",
+      "side": 1,
+      "message": "nit: Through arbitrary chops\u0027 convention, we wrap comments within 80 chars.",
+      "range": {
+        "startLine": 92,
+        "startChar": 74,
+        "endLine": 92,
+        "endChar": 78
+      },
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25202239_4f1c7596",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/results_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-29T18:10:55Z",
+      "side": 1,
+      "message": "multiTestID is never referenced again in the test (e.g. in the assertions), so the extra map construction as well as this key name are all noise while reading this test. Consider adding a helper\n\n  results: singleTestResultWithCases(\n    \u0026skylab_test_runner.Result_Autotest_TestCase{\n      Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS,\n    }\n  )\n\nWhere singleTestResultWithCases is a variadic functions:\n\n  func singleTestResultWithCases(cases ...*skylab_test_runner.Result_Autotest_TestCase) map[string]*skylab_test_runner.Result_Autotest {\n    return map[string]*skylab_test_runner.Result_Autotest{\n      \"original_test\": {\n        TestCases: cases,\n      },\n    }\t\t\t\t\t},\n  }",
+      "range": {
+        "startLine": 104,
+        "startChar": 13,
+        "endLine": 109,
+        "endChar": 7
+      },
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74934c4c_731cc5e6",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/results_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-29T18:10:55Z",
+      "side": 1,
+      "message": "Could use singleTestResultWithCases() here as well.",
+      "range": {
+        "startLine": 250,
+        "startChar": 4,
+        "endLine": 251,
+        "endChar": 19
+      },
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b8b255_79938512",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-29T18:10:55Z",
+      "side": 1,
+      "message": "This isn\u0027t quite right.\n\nBefore this change, there was exactly one autotestResult() expected. If that was missing, the overall verdict was UNSPECIFIED. In practice, this would happen when, say, the test_runner build didn\u0027t complete / had an INFRA_FAILURE.\n\n\nConsider the scenario: There are two tests in the tasks, the first one has a non-nil autotestResult() but the second one has nil.\n\nI this case, we should again return UNSPECIFIED, because we have no idea what happened to that other test.\n\nThis CL currently does not have that behaviour.\n\nRecommended way forward:\n* Add a unit-test that reflects the prose above, and that should fail currently.\n* Fix the code.",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 35
+      },
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ab0f8c_dda2420c",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-29T18:10:55Z",
+      "side": 1,
+      "message": "This CL completely drops the information about the tags associated with the invocations in the task.\n\nThis will work, since the created task still has a single invocation, and the tag returned is the hard-coded \"original_test\".\n\nThe next step should be to start creating a test_runner build with a map of invocations (again with a single invocation). But at that point, this will need some more work to ensure we match results back to the right invocation.\n\ne.g., the execution package already has a unique identifier for each invocation that could be used as the tag.",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 136,
+        "endChar": 6
+      },
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aaae521_c7a7178e",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-29T18:10:55Z",
+      "side": 1,
+      "message": "len(t.autotestResults()) \u003d\u003d 0",
+      "range": {
+        "startLine": 172,
+        "startChar": 4,
+        "endLine": 172,
+        "endChar": 30
+      },
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1122dc82_befed460",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-29T18:10:55Z",
+      "side": 1,
+      "message": "Note quite right?\n\nYou want to return nil if len(tcs) after line 200 ends up being 0. (i.e the merged test cases together had no entries).",
+      "range": {
+        "startLine": 192,
+        "startChar": 1,
+        "endLine": 192,
+        "endChar": 19
+      },
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf6dbf31_376aac5f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-29T18:10:55Z",
+      "side": 1,
+      "message": "Consider extracting to t.mergedTestCases() and reusing that from line 136/137.",
+      "range": {
+        "startLine": 196,
+        "startChar": 1,
+        "endLine": 200,
+        "endChar": 2
+      },
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
