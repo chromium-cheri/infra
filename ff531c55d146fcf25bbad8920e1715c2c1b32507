@@ -157,6 +157,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8dcfc76_8ce153b6",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-12-29T20:51:46Z",
+      "side": 1,
+      "message": "VERDICT_NO_VERDICT is equivalent to Tauto\u0027s TEST_NA -- The test ran and determined that it was not applicable to the device it ran on. This means that mostly it will be treated as a success by our clients (and will indeed result in a green test_runner / cros_test_platform build).\n\nOTOH, VERDICT_UNSPECIFIED means that we didn\u0027t get a sensible verdict back (e.g., stuff timed out without giving any verdict back / provision failed so the test never ran). This will often be treated as a failure by our clients (and will indeed result in a red test_runner / cros_test_platform build).",
+      "parentUuid": "7a3cdb6b_d5dd5eba",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 35
+      },
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "81ab0f8c_dda2420c",
