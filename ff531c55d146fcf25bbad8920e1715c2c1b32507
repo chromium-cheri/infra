@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "947bca6a_0fad34b5",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/results_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1451032
+      },
+      "writtenOn": "2020-12-29T23:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf0e9b50_dec13c6c",
+      "range": {
+        "startLine": 84,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 34
+      },
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91030992_21633d6d",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-12-29T18:10:55Z",
       "side": 1,
       "message": "nit: Through arbitrary chops\u0027 convention, we wrap comments within 80 chars.",
+      "range": {
+        "startLine": 92,
+        "startChar": 74,
+        "endLine": 92,
+        "endChar": 78
+      },
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d3831c_b0415156",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/results_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1451032
+      },
+      "writtenOn": "2020-12-29T23:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91030992_21633d6d",
       "range": {
         "startLine": 92,
         "startChar": 74,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0883399e_f489d09b",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/results_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1451032
+      },
+      "writtenOn": "2020-12-29T23:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25202239_4f1c7596",
+      "range": {
+        "startLine": 104,
+        "startChar": 13,
+        "endLine": 109,
+        "endChar": 7
+      },
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74934c4c_731cc5e6",
@@ -100,6 +172,30 @@
       "writtenOn": "2020-12-29T18:10:55Z",
       "side": 1,
       "message": "Could use singleTestResultWithCases() here as well.",
+      "range": {
+        "startLine": 250,
+        "startChar": 4,
+        "endLine": 251,
+        "endChar": 19
+      },
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f96de7a1_80a2de82",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/results_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1451032
+      },
+      "writtenOn": "2020-12-29T23:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74934c4c_731cc5e6",
       "range": {
         "startLine": 250,
         "startChar": 4,
@@ -181,6 +277,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "98750828_6067aff4",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1451032
+      },
+      "writtenOn": "2020-12-29T23:27:53Z",
+      "side": 1,
+      "message": "I still might be misunderstanding the logic here, but it seems like if one Test has test cases and the other is nil, we know the issue isn\u0027t with test_runner, so we return UNSPECIFIED rather than NO_VERDICT. The way I check for that is hacky, I just couldn\u0027t come up with a more elegant way to express that (if I got the logic right to begin with).",
+      "parentUuid": "d8dcfc76_8ce153b6",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 35
+      },
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "81ab0f8c_dda2420c",
@@ -194,6 +314,30 @@
       "writtenOn": "2020-12-29T18:10:55Z",
       "side": 1,
       "message": "This CL completely drops the information about the tags associated with the invocations in the task.\n\nThis will work, since the created task still has a single invocation, and the tag returned is the hard-coded \"original_test\".\n\nThe next step should be to start creating a test_runner build with a map of invocations (again with a single invocation). But at that point, this will need some more work to ensure we match results back to the right invocation.\n\ne.g., the execution package already has a unique identifier for each invocation that could be used as the tag.",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 136,
+        "endChar": 6
+      },
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0e88bd2_215d3e86",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1451032
+      },
+      "writtenOn": "2020-12-29T23:27:53Z",
+      "side": 1,
+      "message": "Will do in a followup CL.",
+      "parentUuid": "81ab0f8c_dda2420c",
       "range": {
         "startLine": 136,
         "startChar": 5,
@@ -227,6 +371,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb7fb19_560f6529",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1451032
+      },
+      "writtenOn": "2020-12-29T23:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4aaae521_c7a7178e",
+      "range": {
+        "startLine": 172,
+        "startChar": 4,
+        "endLine": 172,
+        "endChar": 30
+      },
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1122dc82_befed460",
@@ -250,6 +418,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "011f47df_2cda7af0",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1451032
+      },
+      "writtenOn": "2020-12-29T23:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1122dc82_befed460",
+      "range": {
+        "startLine": 192,
+        "startChar": 1,
+        "endLine": 192,
+        "endChar": 19
+      },
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf6dbf31_376aac5f",
@@ -263,6 +455,30 @@
       "writtenOn": "2020-12-29T18:10:55Z",
       "side": 1,
       "message": "Consider extracting to t.mergedTestCases() and reusing that from line 136/137.",
+      "range": {
+        "startLine": 196,
+        "startChar": 1,
+        "endLine": 200,
+        "endChar": 2
+      },
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f694b520_c00ba6b3",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1451032
+      },
+      "writtenOn": "2020-12-29T23:27:53Z",
+      "side": 1,
+      "message": "Decided not to do this to add in some additional logic in line 136. If that gets changed and has the same need for merged test cases, I\u0027ll pull this out into a helper function.",
+      "parentUuid": "cf6dbf31_376aac5f",
       "range": {
         "startLine": 196,
         "startChar": 1,
