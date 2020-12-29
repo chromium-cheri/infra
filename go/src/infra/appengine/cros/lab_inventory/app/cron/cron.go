@@ -324,10 +324,8 @@ func pushToDroneQueenCronHandler(c *router.Context) error {
 		return err
 	}
 
-	duts := make([]string, len(droneQueenRecord.DUTs))
 	dutObjects := make([]*dronequeenapi.DutObject, len(droneQueenRecord.DUTs))
 	for i := range dutObjects {
-		duts[i] = droneQueenRecord.DUTs[i].Hostname
 		dutObjects[i] = &dronequeenapi.DutObject{
 			Name: droneQueenRecord.DUTs[i].Hostname,
 			Hive: getHiveForDut(droneQueenRecord.DUTs[i].Hostname),
@@ -343,8 +341,8 @@ func pushToDroneQueenCronHandler(c *router.Context) error {
 		C:    h,
 		Host: queenHostname,
 	})
-	logging.Debugf(ctx, "DUTs to declare: %#v", duts)
-	_, err = client.DeclareDuts(ctx, &dronequeenapi.DeclareDutsRequest{Duts: duts, DutObjects: dutObjects})
+	logging.Debugf(ctx, "DUTs to declare: %#v", dutObjects)
+	_, err = client.DeclareDuts(ctx, &dronequeenapi.DeclareDutsRequest{DutObjects: dutObjects})
 	if err != nil {
 		return err
 	}
