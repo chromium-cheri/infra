@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37e2f0e3_df61b6e1",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-29T23:31:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "315be792_d94f9b3a",
+      "revId": "adfb9459282b8efdc7042c99d712d1be973cabf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bfc02e5_a95f36fb",
@@ -31,6 +49,30 @@
       "writtenOn": "2020-12-29T21:12:44Z",
       "side": 1,
       "message": "You can simplify this by inlining it entirely by putting \"127.0.0.1:0\" here.  Having it split across line 48, 63 and 68 doesn\u0027t make it easier to read or maintain.",
+      "range": {
+        "startLine": 68,
+        "startChar": 42,
+        "endLine": 68,
+        "endChar": 55
+      },
+      "revId": "adfb9459282b8efdc7042c99d712d1be973cabf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c4cfff4_9774ed6a",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-29T23:31:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bfc02e5_a95f36fb",
       "range": {
         "startLine": 68,
         "startChar": 42,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09893a08_44e66c5a",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-29T23:31:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7253fd59_36dc3bea",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 5
+      },
+      "revId": "adfb9459282b8efdc7042c99d712d1be973cabf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8890d46_59974da0",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bf8f917_c5de4925",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-29T23:31:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8890d46_59974da0",
+      "revId": "adfb9459282b8efdc7042c99d712d1be973cabf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b07f9cd6_e505c82d",
@@ -94,6 +178,30 @@
       "writtenOn": "2020-12-29T21:12:44Z",
       "side": 1,
       "message": "This prefix unnecessary.  Also, panics include stack trace.",
+      "range": {
+        "startLine": 52,
+        "startChar": 21,
+        "endLine": 52,
+        "endChar": 43
+      },
+      "revId": "adfb9459282b8efdc7042c99d712d1be973cabf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0679a8af_dc505a1a",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/wellknown_ssh_key.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-29T23:31:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b07f9cd6_e505c82d",
       "range": {
         "startLine": 52,
         "startChar": 21,

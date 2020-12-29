@@ -103,6 +103,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06d18147_32ffed82",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-29T23:31:11Z",
+      "side": 1,
+      "message": "This movement will require some additional changes like making some func/var public as the package will be different, and updating tls code that uses its own \"wellknown_ssh_key\" so that is uses the common key, etc\n\nIs it ok if this comment is addressed in a follow up CL?",
+      "parentUuid": "f5b5f8d0_e0346519",
+      "revId": "d51f84777936a1f94ed04ff9627b28e0bf5fc698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "913f82e5_8552dd0d",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
         "patchSetId": 8
