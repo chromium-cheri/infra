@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "678f92d3_ab90cea1",
+        "filename": "3pp/cpython/install.sh",
+        "patchSetId": 19
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-12-29T23:28:21Z",
+      "side": 1,
+      "message": "Ah, I see. Maybe we could just make these symlinks in the repo?",
+      "parentUuid": "c5f8337b_9f01927e",
+      "revId": "4bedd366e5008ff5e72f27fdf8b866f48a2762cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5369c506_89040869",
         "filename": "3pp/re2c/3pp.pb",
         "patchSetId": 19
@@ -120,6 +138,30 @@
       "side": 1,
       "message": "Yes, it fixes that bug :)",
       "parentUuid": "d630080e_1cb57070",
+      "range": {
+        "startLine": 96,
+        "startChar": 14,
+        "endLine": 96,
+        "endChar": 21
+      },
+      "revId": "4bedd366e5008ff5e72f27fdf8b866f48a2762cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e990ee13_ba3c9e8c",
+        "filename": "3pp/run_remotely.sh",
+        "patchSetId": 19
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-12-29T23:28:21Z",
+      "side": 1,
+      "message": "Awesome!",
+      "parentUuid": "43d20116_c6638b7a",
       "range": {
         "startLine": 96,
         "startChar": 14,
