@@ -75,7 +75,7 @@ func TestConfigValidator(t *testing.T) {
 
 	Convey("devcfg template is valid", t, func() {
 		content, err := ioutil.ReadFile(
-			"../devcfg/services/dev/config-template.cfg",
+			"../../devcfg/services/dev/config-template.cfg",
 		)
 		So(err, ShouldBeNil)
 		cfg := &Config{}
