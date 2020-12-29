@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5b5f8d0_e0346519",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-12-29T18:45:21Z",
+      "side": 1,
+      "message": "I am thinking that we can create a new ssh library (say ssh or sshlib) which is on same level with tlslib and fleet-tlw, so it can be reused by TLS, TLW and more in the future. We can also move the tunnel lib to there",
+      "parentUuid": "dd78c6d2_b9c7cceb",
+      "revId": "d51f84777936a1f94ed04ff9627b28e0bf5fc698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "913f82e5_8552dd0d",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
         "patchSetId": 8
