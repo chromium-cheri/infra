@@ -95,8 +95,8 @@ func (t *Task) name() string {
 	return t.args.Cmd.TaskName
 }
 
-func (t *Task) autotestResult() *skylab_test_runner.Result_Autotest {
-	return t.result.GetAutotestResult()
+func (t *Task) autotestResults() map[string]*skylab_test_runner.Result_Autotest {
+	return t.result.GetAutotestResults()
 }
 
 // LifeCyclesWithResults lists all task states which have a chance of producing
@@ -122,25 +122,34 @@ func (t *Task) verdict() test_platform.TaskState_Verdict {
 	if !t.Completed() {
 		return test_platform.TaskState_VERDICT_UNSPECIFIED
 	}
-	if t.autotestResult() == nil {
+	if len(t.autotestResults()) == 0 {
 		return test_platform.TaskState_VERDICT_UNSPECIFIED
 	}
-	if t.autotestResult().Incomplete {
-		return test_platform.TaskState_VERDICT_FAILED
+	for _, tr := range t.autotestResults() {
+		if tr.Incomplete {
+			return test_platform.TaskState_VERDICT_FAILED
+		}
 	}
 
 	// By default (if no test cases ran), then there is no verdict.
+	// If one Result has passing TestCases and the other Result is nil,
+	// the verdict is unspecified since we don't know what happened to the other test.
 	verdict := test_platform.TaskState_VERDICT_NO_VERDICT
-	for _, c := range t.autotestResult().GetTestCases() {
-		switch c.Verdict {
-		case skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL:
-			// Any case failing means the flat verdict is a failure.
-			return test_platform.TaskState_VERDICT_FAILED
-		case skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS:
-			// Otherwise, at least 1 passing verdict means a pass.
-			verdict = test_platform.TaskState_VERDICT_PASSED
-		default: // VERDICT_UNDEFINED and VERDICT_NO_VERDICT
-			// Treat as no-op and do not affect flat verdict.
+	for _, r := range t.autotestResults() {
+		if verdict == test_platform.TaskState_VERDICT_PASSED && len(r.GetTestCases()) == 0 {
+			return test_platform.TaskState_VERDICT_UNSPECIFIED
+		}
+		for _, c := range r.GetTestCases() {
+			switch c.Verdict {
+			case skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL:
+				// Any case failing means the flat verdict is a failure.
+				return test_platform.TaskState_VERDICT_FAILED
+			case skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS:
+				// Otherwise, at least 1 passing verdict means a pass.
+				verdict = test_platform.TaskState_VERDICT_PASSED
+			default: // VERDICT_UNDEFINED and VERDICT_NO_VERDICT
+				// Treat as no-op and do not affect flat verdict.
+			}
 		}
 	}
 	return verdict
@@ -165,7 +174,7 @@ func (t *Task) Refresh(ctx context.Context, c Client) error {
 
 	t.result = resp.Result
 	// If the autotest result is missing, treat the task as incomplete.
-	if t.autotestResult() == nil {
+	if len(t.autotestResults()) == 0 {
 		t.result = &skylab_test_runner.Result{
 			Harness: &skylab_test_runner.Result_AutotestResult{
 				AutotestResult: &skylab_test_runner.Result_Autotest{Incomplete: true},
@@ -183,7 +192,13 @@ var liftTestCaseRunnerVerdict = map[skylab_test_runner.Result_Autotest_TestCase_
 
 // testCases unpacks test cases contained in the results of a task.
 func (t *Task) testCases() []*steps.ExecuteResponse_TaskResult_TestCaseResult {
-	tcs := t.autotestResult().GetTestCases()
+	trs := t.autotestResults()
+	var tcs []*skylab_test_runner.Result_Autotest_TestCase
+	for _, tr := range trs {
+		for _, c := range tr.GetTestCases() {
+			tcs = append(tcs, c)
+		}
+	}
 	if len(tcs) == 0 {
 		// Prefer a nil over an empty slice since it's the proto default.
 		return nil

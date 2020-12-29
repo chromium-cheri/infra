@@ -51,6 +51,8 @@ func (c *fakeClient) URL(TaskReference) string {
 	return ""
 }
 
+var multiTestID = "original_test"
+
 func TestResultBeforeRefresh(t *testing.T) {
 	Convey("Give a single task that has not be Refresh()ed", t, func() {
 		t, err := NewTask(
@@ -79,109 +81,132 @@ func TestResultBeforeRefresh(t *testing.T) {
 }
 
 // Test that autotest results for a single completed task map correctly.
-func TestSingleAutotestTaskResults(t *testing.T) {
+func TestSingleTestInSingleAutotestTaskResults(t *testing.T) {
 	Convey("Given a single task's autotest results", t, func() {
 		cases := []struct {
 			description   string
-			result        *skylab_test_runner.Result_Autotest
+			results       map[string]*skylab_test_runner.Result_Autotest
 			expectVerdict test_platform.TaskState_Verdict
 		}{
 			// 0 autotest test cases.
+			// Tests still ran in test_runner, so we should expect a results
+			// field with the test key mapped to an empty result.
 			{
-				description:   "with no test cases",
-				result:        &skylab_test_runner.Result_Autotest{},
+				description: "with no test cases",
+				results: map[string]*skylab_test_runner.Result_Autotest{
+					multiTestID: {},
+				},
 				expectVerdict: test_platform.TaskState_VERDICT_NO_VERDICT,
 			},
 
 			// 1 autotest test case.
 			{
 				description: "with 1 passing test case",
-				result: &skylab_test_runner.Result_Autotest{
-					TestCases: []*skylab_test_runner.Result_Autotest_TestCase{
-						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS},
+				results: singleTestResultWithCases(
+					false,
+					&skylab_test_runner.Result_Autotest_TestCase{
+						Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS,
 					},
-				},
+				),
 				expectVerdict: test_platform.TaskState_VERDICT_PASSED,
 			},
 			{
 				description: "with 1 failing test case",
-				result: &skylab_test_runner.Result_Autotest{
-					TestCases: []*skylab_test_runner.Result_Autotest_TestCase{
-						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL},
+				results: singleTestResultWithCases(
+					false,
+					&skylab_test_runner.Result_Autotest_TestCase{
+						Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL,
 					},
-				},
+				),
 				expectVerdict: test_platform.TaskState_VERDICT_FAILED,
 			},
 			{
 				description: "with 1 undefined-verdict test case",
-				result: &skylab_test_runner.Result_Autotest{
-					TestCases: []*skylab_test_runner.Result_Autotest_TestCase{
-						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_UNDEFINED},
+				results: singleTestResultWithCases(
+					false,
+					&skylab_test_runner.Result_Autotest_TestCase{
+						Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_UNDEFINED,
 					},
-				},
+				),
 				expectVerdict: test_platform.TaskState_VERDICT_NO_VERDICT,
 			},
 			{
 				description: "with 1 not-available-verdict test case",
-				result: &skylab_test_runner.Result_Autotest{
-					TestCases: []*skylab_test_runner.Result_Autotest_TestCase{
-						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_NO_VERDICT},
+				results: singleTestResultWithCases(
+					false,
+					&skylab_test_runner.Result_Autotest_TestCase{
+						Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_NO_VERDICT,
 					},
-				},
+				),
 				expectVerdict: test_platform.TaskState_VERDICT_NO_VERDICT,
 			},
 
 			// multiple autotest test cases.
 			{
 				description: "with 2 passing test cases",
-				result: &skylab_test_runner.Result_Autotest{
-					TestCases: []*skylab_test_runner.Result_Autotest_TestCase{
-						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS},
-						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS},
+				results: singleTestResultWithCases(
+					false,
+					&skylab_test_runner.Result_Autotest_TestCase{
+						Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS,
 					},
-				},
+					&skylab_test_runner.Result_Autotest_TestCase{
+						Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS,
+					},
+				),
 				expectVerdict: test_platform.TaskState_VERDICT_PASSED,
 			},
 			{
 				description: "with 1 passing and 1 not-applicable test case",
-				result: &skylab_test_runner.Result_Autotest{
-					TestCases: []*skylab_test_runner.Result_Autotest_TestCase{
-						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS},
-						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_NO_VERDICT},
+				results: singleTestResultWithCases(
+					false,
+					&skylab_test_runner.Result_Autotest_TestCase{
+						Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS,
 					},
-				},
+					&skylab_test_runner.Result_Autotest_TestCase{
+						Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_NO_VERDICT,
+					},
+				),
 				expectVerdict: test_platform.TaskState_VERDICT_PASSED,
 			},
 			{
 				description: "with 1 passing and 1 undefined-verdict test case",
-				result: &skylab_test_runner.Result_Autotest{
-					TestCases: []*skylab_test_runner.Result_Autotest_TestCase{
-						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS},
-						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_UNDEFINED},
+				results: singleTestResultWithCases(
+					false,
+					&skylab_test_runner.Result_Autotest_TestCase{
+						Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS,
 					},
-				},
+					&skylab_test_runner.Result_Autotest_TestCase{
+						Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_UNDEFINED,
+					},
+				),
 				expectVerdict: test_platform.TaskState_VERDICT_PASSED,
 			},
 			{
 				description: "with 1 passing and 1 failing test case",
-				result: &skylab_test_runner.Result_Autotest{
-					TestCases: []*skylab_test_runner.Result_Autotest_TestCase{
-						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS},
-						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL},
+				results: singleTestResultWithCases(
+					false,
+					&skylab_test_runner.Result_Autotest_TestCase{
+						Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS,
 					},
-				},
+					&skylab_test_runner.Result_Autotest_TestCase{
+						Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL,
+					},
+				),
 				expectVerdict: test_platform.TaskState_VERDICT_FAILED,
 			},
 
 			// task with incomplete test cases
 			{
 				description: "with 1 passing test case, but incomplete results",
-				result: &skylab_test_runner.Result_Autotest{
-					Incomplete: true,
-					TestCases: []*skylab_test_runner.Result_Autotest_TestCase{
-						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS},
+				results: singleTestResultWithCases(
+					true,
+					&skylab_test_runner.Result_Autotest_TestCase{
+						Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS,
 					},
-				},
+					&skylab_test_runner.Result_Autotest_TestCase{
+						Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS,
+					},
+				),
 				expectVerdict: test_platform.TaskState_VERDICT_FAILED,
 			},
 
@@ -194,7 +219,7 @@ func TestSingleAutotestTaskResults(t *testing.T) {
 		for _, c := range cases {
 			Convey(c.description, func() {
 				Convey("then task results are correctly converted to verdict.", func() {
-					result := callTaskResult(c.result)
+					result := callTaskResult(c.results)
 					So(result, ShouldNotBeNil)
 					So(result.State.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_COMPLETED)
 					So(result.State.Verdict, ShouldEqual, c.expectVerdict)
@@ -213,7 +238,7 @@ func TestAutotestTestCases(t *testing.T) {
 	Convey("Given a single task's autotest results", t, func() {
 		cases := []struct {
 			description     string
-			result          *skylab_test_runner.Result_Autotest
+			results         map[string]*skylab_test_runner.Result_Autotest
 			expectTestCases []*steps.ExecuteResponse_TaskResult_TestCaseResult
 		}{
 			{
@@ -221,25 +246,23 @@ func TestAutotestTestCases(t *testing.T) {
 			},
 			{
 				description: "with no test cases",
-				result:      &skylab_test_runner.Result_Autotest{},
-			},
+				results:     map[string]*skylab_test_runner.Result_Autotest{}},
 			{
 				description: "with multiple test cases",
-				result: &skylab_test_runner.Result_Autotest{
-					TestCases: []*skylab_test_runner.Result_Autotest_TestCase{
-						{
-							Name:    "foo-pass",
-							Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS,
-						},
-						{
-							Name:    "foo-fail",
-							Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL,
-						},
-						{
-							Name: "foo-undefined",
-						},
+				results: singleTestResultWithCases(
+					false,
+					&skylab_test_runner.Result_Autotest_TestCase{
+						Name:    "foo-pass",
+						Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS,
 					},
-				},
+					&skylab_test_runner.Result_Autotest_TestCase{
+						Name:    "foo-fail",
+						Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL,
+					},
+					&skylab_test_runner.Result_Autotest_TestCase{
+						Name: "foo-undefined",
+					},
+				),
 				expectTestCases: []*steps.ExecuteResponse_TaskResult_TestCaseResult{
 					{
 						Name:    "foo-pass",
@@ -256,15 +279,14 @@ func TestAutotestTestCases(t *testing.T) {
 			},
 			{
 				description: "with a test case that has an informational string",
-				result: &skylab_test_runner.Result_Autotest{
-					TestCases: []*skylab_test_runner.Result_Autotest_TestCase{
-						{
-							Name:                 "foo-fail",
-							Verdict:              skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL,
-							HumanReadableSummary: "Something horrible happened.",
-						},
+				results: singleTestResultWithCases(
+					false,
+					&skylab_test_runner.Result_Autotest_TestCase{
+						Name:                 "foo-fail",
+						Verdict:              skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL,
+						HumanReadableSummary: "Something horrible happened.",
 					},
-				},
+				),
 				expectTestCases: []*steps.ExecuteResponse_TaskResult_TestCaseResult{
 					{
 						Name:                 "foo-fail",
@@ -277,7 +299,7 @@ func TestAutotestTestCases(t *testing.T) {
 		for _, c := range cases {
 			Convey(c.description, func() {
 				Convey("then test cases are reported correctly.", func() {
-					result := callTaskResult(c.result)
+					result := callTaskResult(c.results)
 					sort.SliceStable(result.TestCases, func(i, j int) bool {
 						return result.TestCases[i].Name < result.TestCases[j].Name
 					})
@@ -291,12 +313,136 @@ func TestAutotestTestCases(t *testing.T) {
 	})
 }
 
-func callTaskResult(autotestResult *skylab_test_runner.Result_Autotest) *steps.ExecuteResponse_TaskResult {
+// Test that autotest results with multiple tests in a single task map correctly.
+func TestMultipleTestsInSingleAutotestTaskResults(t *testing.T) {
+	Convey("Given a single task's autotest results", t, func() {
+		cases := []struct {
+			description   string
+			results       map[string]*skylab_test_runner.Result_Autotest
+			expectVerdict test_platform.TaskState_Verdict
+		}{
+			{
+				description: "with both tests returning no verdict",
+				results: multipleTestResultsWithCases(
+					false,
+					[]*skylab_test_runner.Result_Autotest_TestCase{
+						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_NO_VERDICT},
+					},
+					[]*skylab_test_runner.Result_Autotest_TestCase{
+						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_NO_VERDICT},
+					}),
+				expectVerdict: test_platform.TaskState_VERDICT_NO_VERDICT,
+			},
+			{
+				description: "with 1 passing test and 1 failing test",
+				results: multipleTestResultsWithCases(
+					false,
+					[]*skylab_test_runner.Result_Autotest_TestCase{
+						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS},
+						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS},
+					},
+					[]*skylab_test_runner.Result_Autotest_TestCase{
+						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS},
+						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL},
+					}),
+				expectVerdict: test_platform.TaskState_VERDICT_FAILED,
+			},
+			{
+				description: "with 2 passing tests",
+				results: multipleTestResultsWithCases(
+					false,
+					[]*skylab_test_runner.Result_Autotest_TestCase{
+						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS},
+						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS},
+					},
+					[]*skylab_test_runner.Result_Autotest_TestCase{
+						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS},
+						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS},
+					}),
+				expectVerdict: test_platform.TaskState_VERDICT_PASSED,
+			},
+			{
+				description: "with 1 test passing and the other incomplete",
+				results: multipleTestResultsWithCases(
+					true,
+					[]*skylab_test_runner.Result_Autotest_TestCase{
+						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS},
+						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS},
+					},
+					[]*skylab_test_runner.Result_Autotest_TestCase{
+						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS},
+						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS},
+					}),
+				expectVerdict: test_platform.TaskState_VERDICT_FAILED,
+			},
+			{
+				description: "with 1 passing test and 1 undefined-verdict test",
+				results: multipleTestResultsWithCases(
+					false,
+					[]*skylab_test_runner.Result_Autotest_TestCase{
+						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS},
+					},
+					[]*skylab_test_runner.Result_Autotest_TestCase{
+						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_UNDEFINED},
+					}),
+				expectVerdict: test_platform.TaskState_VERDICT_PASSED,
+			},
+			{
+				description: "with 1 test that succeeds and 1 nil result",
+				results: multipleTestResultsWithCases(
+					false,
+					[]*skylab_test_runner.Result_Autotest_TestCase{
+						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS},
+						{Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS},
+					},
+					[]*skylab_test_runner.Result_Autotest_TestCase{}),
+				expectVerdict: test_platform.TaskState_VERDICT_UNSPECIFIED,
+			},
+		}
+		for _, c := range cases {
+			Convey(c.description, func() {
+				Convey("then task results are correctly converted to verdict.", func() {
+					result := callTaskResult(c.results)
+					So(result, ShouldNotBeNil)
+					So(result.State.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_COMPLETED)
+					So(result.State.Verdict, ShouldEqual, c.expectVerdict)
+					So(result.LogData, ShouldNotBeNil)
+					if result.LogData != nil {
+						So(result.LogData.GsUrl, ShouldEqual, "gs://some-url")
+					}
+					So(result.LogUrl, ShouldEqual, "https://stainless.corp.google.com/browse/some-url")
+				})
+			})
+		}
+	})
+}
+
+func singleTestResultWithCases(incomplete bool, cases ...*skylab_test_runner.Result_Autotest_TestCase) map[string]*skylab_test_runner.Result_Autotest {
+	return map[string]*skylab_test_runner.Result_Autotest{
+		"original_test": {
+			Incomplete: incomplete,
+			TestCases:  cases,
+		},
+	}
+}
+
+func multipleTestResultsWithCases(incomplete bool, cases []*skylab_test_runner.Result_Autotest_TestCase,
+	secondaryCases []*skylab_test_runner.Result_Autotest_TestCase) map[string]*skylab_test_runner.Result_Autotest {
+	return map[string]*skylab_test_runner.Result_Autotest{
+		"original_test": {
+			Incomplete: incomplete,
+			TestCases:  cases,
+		},
+		"secondTest": {
+			TestCases: secondaryCases,
+		},
+	}
+}
+
+func callTaskResult(autotestResults map[string]*skylab_test_runner.Result_Autotest) *steps.ExecuteResponse_TaskResult {
 	t := &Task{
 		result: &skylab_test_runner.Result{
-			Harness: &skylab_test_runner.Result_AutotestResult{
-				AutotestResult: autotestResult,
-			},
+			AutotestResults: autotestResults,
 			LogData: &common.TaskLogData{
 				GsUrl:        "gs://some-url",
 				StainlessUrl: "https://stainless.corp.google.com/browse/some-url",
