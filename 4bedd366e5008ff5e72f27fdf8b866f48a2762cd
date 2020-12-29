@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "078203a5_09b83f20",
+        "filename": "3pp/cpython/install.sh",
+        "patchSetId": 19
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-12-29T02:01:41Z",
+      "side": 1,
+      "message": "Please leave ssl_suffix.py in cpython_common, it is intentionally shared between python 2 and 3 builds.",
+      "revId": "4bedd366e5008ff5e72f27fdf8b866f48a2762cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5369c506_89040869",
+        "filename": "3pp/re2c/3pp.pb",
+        "patchSetId": 19
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-12-29T02:01:41Z",
+      "side": 1,
+      "message": "What\u0027s up with this change?",
+      "range": {
+        "startLine": 5,
+        "startChar": 21,
+        "endLine": 5,
+        "endChar": 95
+      },
+      "revId": "4bedd366e5008ff5e72f27fdf8b866f48a2762cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d630080e_1cb57070",
+        "filename": "3pp/run_remotely.sh",
+        "patchSetId": 19
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-12-29T02:01:41Z",
+      "side": 1,
+      "message": "Does this actually fix bug 1082598 ?",
+      "range": {
+        "startLine": 96,
+        "startChar": 14,
+        "endLine": 96,
+        "endChar": 21
+      },
+      "revId": "4bedd366e5008ff5e72f27fdf8b866f48a2762cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
