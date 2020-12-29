@@ -133,6 +133,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a3cdb6b_d5dd5eba",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1451032
+      },
+      "writtenOn": "2020-12-29T20:42:03Z",
+      "side": 1,
+      "message": "How does this fit with the case in which there is one test and the result is empty, i.e. the case on line 96 in the tests? I guess, what\u0027s the distinction between returning VERDICT_NO_VERDICT and returning UNSPECIFIED? Trying to make sure I understand it so I don\u0027t do a second incorrect implementation!",
+      "parentUuid": "50b8b255_79938512",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 35
+      },
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "81ab0f8c_dda2420c",
