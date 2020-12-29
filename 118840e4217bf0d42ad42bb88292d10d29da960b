@@ -16,6 +16,114 @@
       "message": "This comment is not very useful. Instead, can you comment on what we do in this example briefly, e.g.\n\n// In this example, we set up a http server on local and expose it to a remote device via ssh tunnel, so on the remote device, we can access the http service on \"localhost:\u003cOS assigned port\u003e\".",
       "revId": "118840e4217bf0d42ad42bb88292d10d29da960b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af5e27df_92772bb9",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-29T20:58:51Z",
+      "side": 1,
+      "message": "this should happen after we start serving",
+      "revId": "118840e4217bf0d42ad42bb88292d10d29da960b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd41aa0a_818d3d6e",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-29T20:58:51Z",
+      "side": 1,
+      "message": "Should check the error here",
+      "revId": "118840e4217bf0d42ad42bb88292d10d29da960b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1309411b_74421f07",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-29T20:58:51Z",
+      "side": 1,
+      "message": "Need to defer close listener",
+      "revId": "118840e4217bf0d42ad42bb88292d10d29da960b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44ce87c5_43b7f592",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-29T20:58:51Z",
+      "side": 1,
+      "message": "Use defer close tunnel, same as the other cleanup here",
+      "revId": "118840e4217bf0d42ad42bb88292d10d29da960b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cadd34c8_082a696f",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-29T20:58:51Z",
+      "side": 1,
+      "message": "Should be consistent like line 34, Addr().String()",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 25
+      },
+      "revId": "118840e4217bf0d42ad42bb88292d10d29da960b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1161c083_5b10f29d",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-29T20:58:51Z",
+      "side": 1,
+      "message": "need error checks",
+      "revId": "118840e4217bf0d42ad42bb88292d10d29da960b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
