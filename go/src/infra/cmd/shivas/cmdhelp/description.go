@@ -43,6 +43,16 @@ Adds an asset by specifying several attributes directly
 shivas add asset -name {asset name} -lab {lab name} -aisle {aisle} -row {row number}-rack {rack name} -type {asset type} -position {asset position}
 Alternate location specification for finer details.`
 
+	// UpdateAssetLongDesc long description for UpdateAssetCmd
+	UpdateAssetLongDesc string = `Update an asset by name.
+
+Examples:
+shivas update asset -f asset.json
+Update a asset by reading a JSON file input.
+
+shivas update asset -name asset1 -zone mtv97 -rack rack1
+Partial updates a asset by parameters. Only specified parameters will be udpated in the asset.`
+
 	// AddDUTLongDesc long description for AddDUTCmd
 	AddDUTLongDesc string = `Add and deploy a DUT.
 Examples:
