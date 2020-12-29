@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e36d1523_0bc8794f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-29T01:40:26Z",
+      "side": 1,
+      "message": "\"add step\" what step?  The commit message is not helpful for someone reading the commit log.",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "4b473508024245554e17e77dc63aff9c9a9074e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7141c926_5e48abb0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-29T01:40:26Z",
+      "side": 1,
+      "message": "Fix typo lucifer",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "4b473508024245554e17e77dc63aff9c9a9074e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e6af2b2_bdaa6f46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-29T01:40:26Z",
+      "side": 1,
+      "message": "Fix this format",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "4b473508024245554e17e77dc63aff9c9a9074e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aedebf41_766a2c1b",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/autotest/dutprep/action.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-29T01:40:26Z",
+      "side": 1,
+      "message": "stringifying this can and should be a separate CL",
+      "revId": "4b473508024245554e17e77dc63aff9c9a9074e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b8a810_46149077",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/autotest/dutprep/action.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-29T01:40:26Z",
+      "side": 1,
+      "message": "Delete",
+      "revId": "4b473508024245554e17e77dc63aff9c9a9074e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e68b162a_0b4da87d",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/autotest/dutprep/action.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-29T01:40:26Z",
+      "side": 1,
+      "message": "Move this next to where the Actions are defined to make it easier to cross-check.  Should be done in the same separate CL mentioned in the comment above.",
+      "revId": "4b473508024245554e17e77dc63aff9c9a9074e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
