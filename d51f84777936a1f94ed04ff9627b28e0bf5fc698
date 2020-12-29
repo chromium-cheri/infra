@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae76330_3449a519",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-29T00:52:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af5305fb_94925782",
+      "range": {
+        "startLine": 74,
+        "startChar": 50,
+        "endLine": 74,
+        "endChar": 61
+      },
+      "revId": "d51f84777936a1f94ed04ff9627b28e0bf5fc698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b43825b_0e897921",
@@ -37,6 +61,24 @@
       "writtenOn": "2020-12-28T23:34:10Z",
       "side": 1,
       "message": "Recommend factoring out creating an ssh client to the DUT into a helper function\n\n func dialDUTSSH(ipAddr string) (*ssh.Client, error)\n\nThis would be used by any TLW code that would need to SSH to DUT, which seems likely to be reused.  Both the SSH port and SSH config are static and should be abstracted away by the helper function.  That way if we need to change them it will affect all usages of SSH.",
+      "revId": "d51f84777936a1f94ed04ff9627b28e0bf5fc698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd78c6d2_b9c7cceb",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-29T00:52:13Z",
+      "side": 1,
+      "message": "The objective of this comment has been accomplished in the new PS but since I moved the sshConfig into the new function, I also had to move the ssh key out of \"main.go\". I have created a new file to store the shh key (wellknown_ssh_key.go) but this file already exists in tlslib package and therefore, in this CL, is a duplicate.\n\nI am assuming I should not import the tlslib package in TLW related code. Is there a better (and common) place to move both the wellknown_ssh_key.go files into?",
+      "parentUuid": "5b43825b_0e897921",
       "revId": "d51f84777936a1f94ed04ff9627b28e0bf5fc698",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67070083_567338f9",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-29T00:52:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "913f82e5_8552dd0d",
+      "range": {
+        "startLine": 78,
+        "startChar": 44,
+        "endLine": 78,
+        "endChar": 59
+      },
+      "revId": "d51f84777936a1f94ed04ff9627b28e0bf5fc698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "102486bc_246f5689",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1085fdf1_44d6118a",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-29T00:52:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "102486bc_246f5689",
+      "revId": "d51f84777936a1f94ed04ff9627b28e0bf5fc698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89b8210f_b27f7f73",
@@ -94,6 +178,30 @@
       "writtenOn": "2020-12-28T23:34:10Z",
       "side": 1,
       "message": "should be NewTunnel rather than Get, we\u0027re not really Getting tunnels from the manager.",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 27
+      },
+      "revId": "d51f84777936a1f94ed04ff9627b28e0bf5fc698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada08660_771187d8",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-29T00:52:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89b8210f_b27f7f73",
       "range": {
         "startLine": 33,
         "startChar": 24,
