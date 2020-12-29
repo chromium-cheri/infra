@@ -34,6 +34,24 @@
       "parentUuid": "c574ba88_369d78b4",
       "revId": "075c5c76e2e99f610dab0c7542eb354bdffee59c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b70a0c1_63c4aa16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-12-29T05:02:52Z",
+      "side": 1,
+      "message": "I don\u0027t know if it applies to the repo as a whole, but I\u0027ve seen that we should hold off on any commits to recipes as these are autorolled.",
+      "parentUuid": "78555dbd_c9a89157",
+      "revId": "075c5c76e2e99f610dab0c7542eb354bdffee59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
