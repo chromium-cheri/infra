@@ -79,6 +79,30 @@
       },
       "revId": "af52ce50775ec6c259a114608310a135a282de73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2094a78_bda5d6a2",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-30T20:40:17Z",
+      "side": 1,
+      "message": "You should use pool.Get instead of ssh.Dial",
+      "parentUuid": "85c32b92_0dcac94f",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 55
+      },
+      "revId": "af52ce50775ec6c259a114608310a135a282de73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
