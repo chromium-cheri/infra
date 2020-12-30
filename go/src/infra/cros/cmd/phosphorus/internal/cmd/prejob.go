@@ -109,7 +109,8 @@ func runPrejobLegacy(ctx context.Context, r phosphorus.PrejobRequest) (*phosphor
 	var ar *atutil.Result
 	var err error
 	if contains(r.ExistingProvisionableLabels, r.DesiredProvisionableLabels) {
-		ar, err = runResetLegacy(ctx, r)
+		log.Printf("EXPERIMENT: Running Provision, that ought to be trivial.")
+		ar, err = runProvisionLegacy(ctx, r)
 	} else {
 		ar, err = runProvisionLegacy(ctx, r)
 	}
