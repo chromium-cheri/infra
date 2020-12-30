@@ -95,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59f0947f_38ce7dbc",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/results_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1451032
+      },
+      "writtenOn": "2020-12-30T17:14:28Z",
+      "side": 1,
+      "message": "I was following the logic from the verdict() function, \"At least 1 passing verdict means a pass,\" but I guess that\u0027s probably different given that these are two separate invocations rather than 2 test cases?",
+      "parentUuid": "030af563_9c6d3b59",
+      "range": {
+        "startLine": 388,
+        "startChar": 33,
+        "endLine": 388,
+        "endChar": 57
+      },
+      "revId": "1a20253a09df31b156b0e285d6ede4996997d631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41b443c0_e5d24961",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/results_test.go",
         "patchSetId": 3
