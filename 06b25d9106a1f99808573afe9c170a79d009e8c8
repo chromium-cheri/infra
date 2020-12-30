@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a6e9b53_66fb9536",
+        "filename": "recipes/recipe_modules/provenance/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-12-30T20:31:34Z",
+      "side": 1,
+      "message": "When the property is accessed the first time, the latest, released provenance will be installed\nusing cipd and verified using the provenance built-in to the OS image (if available).",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 15
+      },
+      "revId": "06b25d9106a1f99808573afe9c170a79d009e8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
