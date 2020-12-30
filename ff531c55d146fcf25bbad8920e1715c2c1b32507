@@ -325,6 +325,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac8282e8_6583f725",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1451032
+      },
+      "writtenOn": "2020-12-30T16:17:06Z",
+      "side": 1,
+      "message": "Oh! Okay that makes more sense, for some reason the logic otherwise wasn\u0027t clicking, but I see that now.",
+      "parentUuid": "86e44e33_3786b756",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 35
+      },
+      "revId": "ff531c55d146fcf25bbad8920e1715c2c1b32507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "81ab0f8c_dda2420c",
