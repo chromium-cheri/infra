@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e4180df_41cdb522",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-30T20:38:59Z",
+      "side": 1,
+      "message": "As a side comment, this is probably unusable in prod without session support since we would only clean up tunnels when TLW shuts down, which would be during drone push.  So we would leak all the tunnels in between and probably run out of fds.  I\u0027ll try to get session support implemented soon.",
+      "revId": "af52ce50775ec6c259a114608310a135a282de73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4ef5df0_54e51c9c",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-30T20:38:59Z",
+      "side": 1,
+      "message": "tl;dr better to name tunnelPool or tPool\n\nThis is not a general sshPool, it\u0027s specifically for tunnels.  So it\u0027s not good to share with anything else that wants to SSH to DUT.  Also, I was wrong; sshPool isn\u0027t the best way to close the SSH connections, but it\u0027s probably the best workaround until we get session support.",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "af52ce50775ec6c259a114608310a135a282de73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f43dae61_e8e5216c",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-30T20:38:59Z",
+      "side": 1,
+      "message": "You want sshpool first since defer runs in stack order.  Close tunnels first then SSH connections.",
+      "revId": "af52ce50775ec6c259a114608310a135a282de73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85c32b92_0dcac94f",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-12-30T20:38:59Z",
+      "side": 1,
+      "message": "This should be the same as the SSH addr, net.JoinHostPort(ipAddr, sshPort).",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 55
+      },
+      "revId": "af52ce50775ec6c259a114608310a135a282de73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
