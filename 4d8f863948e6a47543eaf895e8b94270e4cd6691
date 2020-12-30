@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f977bad_740dd1f5",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-30T22:06:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9591dd8c_9df43b3a",
+      "revId": "4d8f863948e6a47543eaf895e8b94270e4cd6691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cdf6bb6_b608f38f",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-12-30T20:22:29Z",
       "side": 1,
       "message": "nit: no problem inlining this, saves an intermediate variable",
+      "range": {
+        "startLine": 60,
+        "startChar": 9,
+        "endLine": 60,
+        "endChar": 42
+      },
+      "revId": "4d8f863948e6a47543eaf895e8b94270e4cd6691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e4a527_32dd1766",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-30T22:06:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cdf6bb6_b608f38f",
       "range": {
         "startLine": 60,
         "startChar": 9,
