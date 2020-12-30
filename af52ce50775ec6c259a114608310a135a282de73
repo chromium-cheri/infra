@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a0f0c8d_fbe647f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-30T22:05:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8e4180df_41cdb522",
+      "revId": "af52ce50775ec6c259a114608310a135a282de73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4ef5df0_54e51c9c",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e74e5e4_e1789746",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-30T22:05:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4ef5df0_54e51c9c",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "af52ce50775ec6c259a114608310a135a282de73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f43dae61_e8e5216c",
@@ -54,6 +96,24 @@
       "writtenOn": "2020-12-30T20:38:59Z",
       "side": 1,
       "message": "You want sshpool first since defer runs in stack order.  Close tunnels first then SSH connections.",
+      "revId": "af52ce50775ec6c259a114608310a135a282de73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80aed5ec_349893e0",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-30T22:05:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f43dae61_e8e5216c",
       "revId": "af52ce50775ec6c259a114608310a135a282de73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -95,6 +155,30 @@
       "side": 1,
       "message": "You should use pool.Get instead of ssh.Dial",
       "parentUuid": "85c32b92_0dcac94f",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 55
+      },
+      "revId": "af52ce50775ec6c259a114608310a135a282de73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cc285d7_fd998b13",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/server.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2020-12-30T22:05:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2094a78_bda5d6a2",
       "range": {
         "startLine": 71,
         "startChar": 15,
