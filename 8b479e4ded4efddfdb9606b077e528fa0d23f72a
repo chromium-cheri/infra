@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06fcafe5_31f6cf7b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-12-31T01:31:20Z",
+      "side": 1,
+      "message": "\u003e \"pacakge\" is a possible misspelling of \"package\".\n\nPlease fix.",
+      "parentUuid": "271ef379_b67abc22",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "8b479e4ded4efddfdb9606b077e528fa0d23f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
