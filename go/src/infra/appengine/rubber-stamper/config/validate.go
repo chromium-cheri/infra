@@ -27,6 +27,10 @@ func validateHostConfig(c *validation.Context, hostConfig *HostConfig) {
 		validateRepoConfig(c, repoConfig)
 		c.Exit()
 	}
+
+	if hostConfig.CleanRevertTimeWindow != "" {
+		validateTimeWindow(c, hostConfig.CleanRevertTimeWindow)
+	}
 }
 
 func validateRepoConfig(c *validation.Context, repoConfig *RepoConfig) {
@@ -68,10 +72,8 @@ func validateBenignFilePattern(c *validation.Context, benignFilePattern *BenignF
 
 func validateCleanRevertPattern(c *validation.Context, cleanRevertPattern *CleanRevertPattern) {
 	tw := cleanRevertPattern.TimeWindow
-	unit := tw[len(tw)-1:]
-	_, err := strconv.Atoi(tw[:len(tw)-1])
-	if err != nil || !validTimeUnits[unit] {
-		c.Errorf("invalid time_window %s: %s", tw, err)
+	if tw != "" {
+		validateTimeWindow(c, tw)
 	}
 
 	for _, p := range cleanRevertPattern.ExcludedPaths {
@@ -83,5 +85,13 @@ func validateCleanRevertPattern(c *validation.Context, cleanRevertPattern *Clean
 		if _, err := path.Match(p, "src/"); err != nil {
 			c.Errorf("invalid path %s: %s", p, err)
 		}
+	}
+}
+
+func validateTimeWindow(c *validation.Context, tw string) {
+	unit := tw[len(tw)-1:]
+	_, err := strconv.Atoi(tw[:len(tw)-1])
+	if err != nil || !validTimeUnits[unit] {
+		c.Errorf("invalid time_window %s: %s", tw, err)
 	}
 }
