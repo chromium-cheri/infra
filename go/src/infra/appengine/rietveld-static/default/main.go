@@ -26,7 +26,9 @@ type Attrs struct {
 }
 
 func main() {
+	initOauth(context.Background(), rietveldBucket)
 	http.Handle("/", http.HandlerFunc(pathHandler))
+	http.Handle("/auth", http.HandlerFunc(authHandler))
 
 	port := os.Getenv("PORT")
 	if port == "" {
@@ -42,7 +44,7 @@ func main() {
 
 // pathHandler handles /<path> to access gs://chromiumcodereview/<path>.
 func pathHandler(w http.ResponseWriter, req *http.Request) {
-	ctx := context.Background()
+	ctx := req.Context()
 	// Remove trailing slashes, so that '/<issue>/' works as well as '/<issue>'.
 	path := strings.TrimSuffix(req.URL.Path, "/")
 
@@ -64,8 +66,8 @@ func pathHandler(w http.ResponseWriter, req *http.Request) {
 	}
 
 	if attrs.Private {
-		// TODO(crbug.com/1146637): Redirect to login page and get user email.
-		http.Error(w, "login required", http.StatusUnauthorized)
+		http.Redirect(w, req, "/auth?state="+path,
+			http.StatusTemporaryRedirect)
 		return
 	}
 
