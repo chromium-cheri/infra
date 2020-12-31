@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9db50ce_985b133d",
+        "filename": "go/src/infra/libs/cipd/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-31T02:04:01Z",
+      "side": 1,
+      "message": "nit: make it as a second param?",
+      "range": {
+        "startLine": 154,
+        "startChar": 87,
+        "endLine": 154,
+        "endChar": 93
+      },
+      "revId": "5a75a207877eecaf2a375ab67e7c4e4ead588ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f93135f_2afde6cc",
+        "filename": "go/src/infra/libs/cipd/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-31T02:04:01Z",
+      "side": 1,
+      "message": "please add check that refTag is not empty?",
+      "revId": "5a75a207877eecaf2a375ab67e7c4e4ead588ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
