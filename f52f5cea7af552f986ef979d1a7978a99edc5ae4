@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4233f811_8a54cb7d",
+        "filename": "go/src/infra/cmd/shivas/meta/update.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-12-31T02:07:32Z",
+      "side": 1,
+      "message": "I think to avoid human mistake is better to just specify dev param which false by default.\n\n-dev\u003dtrue -\u003e use latest \n-dev\u003dfalse -\u003e use prod",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 86
+      },
+      "revId": "f52f5cea7af552f986ef979d1a7978a99edc5ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
