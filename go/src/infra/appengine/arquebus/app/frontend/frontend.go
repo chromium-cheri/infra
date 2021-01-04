@@ -49,6 +49,7 @@ func InstallHandlers(r *router.Router, bm router.MiddlewareChain) {
 	r.GET("/", m, indexPage)
 	r.GET("/assigner/:AssignerID", m, assignerPage)
 	r.GET("/assigner/:AssignerID/task/:TaskID", m, taskPage)
+	r.GET("/issue_history", m, issueHistoryPage)
 }
 
 // prepareTemplates constructs templates.Bundle for HTML handlers.

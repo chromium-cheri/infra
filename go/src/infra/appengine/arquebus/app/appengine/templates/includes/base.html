@@ -44,6 +44,31 @@ that can be found in the LICENSE file. -->
     p.nav a {
       color:#fff;
     }
+    .chkbox-col {
+      text-align: center;
+      vertical-align: middle;
+      width: 36px;
+    }
+    .no-gutters {
+      margin-right: 0;
+      margin-left: 0;
+
+      > .col,
+      > [class*="col-"] {
+        padding-right: 0;
+        padding-left: 0;
+      }
+    }
+    #issue {
+      color: #684848;
+      margin-bottom: 10px;
+    }
+    .panel .panel-heading {
+      background-color:#e8bb424d;
+    }
+    .panel .panel-heading b {
+      color: #58a559;
+    }
   </style>
   {{template "head" .}}
 </head>
@@ -108,10 +133,48 @@ that can be found in the LICENSE file. -->
     if (elem.innerHTML != "") {
       time = new Date(elem.innerHTML * 1000);
       if (time instanceof Date && !isNaN(time)) {
-        elem.innerHTML = time.toLocaleDateString(undefined, options)
+        elem.innerHTML = time.toLocaleDateString(undefined, options);
       }
     }
   })
+
+  $(document).ready(function() {
+    var $assigner_chkboxes = $("#assigner-list-table input[type='checkbox']");
+    var lastChecked = null;
+
+    $assigner_chkboxes.change(function (e) {
+      if ($(this).is(":checked")) {
+        $(this).closest("tr").addClass("active");
+      } else {
+        $(this).closest("tr").removeClass("active");
+      }
+      $("#issue").attr("disabled", $assigner_chkboxes.filter(":checked").length < 1);
+    });
+
+    $assigner_chkboxes.click(function (e) {
+      if (!lastChecked) {
+        lastChecked = this;
+        return;
+      }
+      if (e.shiftKey) {
+        var start = $assigner_chkboxes.index(this);
+        var end = $assigner_chkboxes.index(lastChecked);
+        $assigner_chkboxes.slice(
+          Math.min(start,end),
+          Math.max(start,end)+ 1
+        ).attr("checked", lastChecked.checked).trigger("change");
+      }
+      lastChecked = this;
+    });
+    $("#issue").on("click", function (e) {
+      $(this).trigger("blur");
+
+      var assigners = $assigner_chkboxes.filter(":checked").map(
+        function() { return $(this).val(); }).get().join(",")
+      $("input#assigners").val(assigners)
+      $("#issue-form").submit();
+    });
+  });
   </script>
 </body>
 </html>

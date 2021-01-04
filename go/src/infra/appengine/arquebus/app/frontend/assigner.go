@@ -68,9 +68,6 @@ func assignerPage(c *router.Context) {
 		util.ErrStatus(c, e, "Failed to load Assigner (%s)", assignerID)
 		return
 	}
-	if err != nil {
-		panic(err)
-	}
 	templates.MustRender(
 		c.Context,
 		c.Writer,

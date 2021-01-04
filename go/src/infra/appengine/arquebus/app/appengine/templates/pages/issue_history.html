@@ -1,0 +1,72 @@
+{{define "title"}}Arquebus{{end}}
+
+{{define "head"}}
+<style type="text/css">
+#assigner-list table {
+  table-layout: fixed;
+
+}
+#assigner-list-table td.long {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#assigner-list-table th {
+  background-color:#e8bb424d;
+  color: #58a559;
+}
+
+.drained {
+  color: red;
+}
+.enabled {
+  color: green;
+}
+.dry-run {
+  color: coral;
+}
+#owners-list {
+  list-style-type: none;
+  padding-left: 0
+}
+</style>
+{{end}}
+
+{{define "assigner-status"}}
+{{if .IsDrained}}drained{{else if .IsDryRun}}dry-run{{else}}enabled{{end}}
+{{end}}
+
+{{define "dry-run-class"}}
+{{if .IsDryRun}}dry-run{{else}}non-dry-run{{end}}
+{{end}}
+
+{{define "content"}}
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item active">Issue History</li>
+</ol>
+
+<hr />
+
+<div class="panel panel-arquebus">
+  {{range .Assigners }}
+  <div class="panel-heading">
+    <b><a href="/assigner/{{.}}">{{.}}</a></b>
+  </div>
+  <table class="table table-bordered table-hover">
+    <thead>
+      <tr>
+        <th style="col-lg-1">Status</th>
+        <th style="col-lg-6">Summary</th>
+        <th style="col-lg-1">Owner</th>
+        <th style="col-lg-3">Update</th>
+        <th style="col-lg-1">At</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+  <br />
+  {{end}}
+</div>
+{{end}}

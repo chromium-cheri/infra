@@ -47,11 +47,15 @@
 </ol>
 
 <hr />
-
+<form id="issue-form" method="GET" action="issue_history">
+  <input type="hidden" name="assigners" id="assigners"/>
+</form>
+<button id="issue" class="btn btn-warning" disabled>Issues</button>
 <div class="panel" id="assigner-list-table">
   <table class="table table-bordered table-hover">
     <thead>
       <tr>
+        <th class="chkbox-col"></th>
         <th style="col-lg-2">AssignerID</th>
         <th style="col-lg-2">Owner(s)</th>
         <th style="col-lg-2">Status</th>
@@ -61,6 +65,7 @@
     <tbody>
       {{range .Assigners }}
       <tr>
+        <td class="chkbox-col"><input type="checkbox" name="assigners_selection" value="{{.ID}}" /></td>
         <td><a href="/assigner/{{.ID}}">{{.ID}}</a></td>
         <td>
           <ul id="owners-list">
@@ -79,5 +84,4 @@
     </tbody>
   </table>
 </div>
-
 {{end}}
