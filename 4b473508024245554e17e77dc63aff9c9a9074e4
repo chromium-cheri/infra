@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c03bd4c3_667b60e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-04T00:38:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7141c926_5e48abb0",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "4b473508024245554e17e77dc63aff9c9a9074e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5321d4b6_e55c3999",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-04T00:38:20Z",
+      "side": 1,
+      "message": "Split to separate CL",
+      "parentUuid": "e36d1523_0bc8794f",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "4b473508024245554e17e77dc63aff9c9a9074e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e6af2b2_bdaa6f46",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-12-29T01:40:26Z",
       "side": 1,
       "message": "Fix this format",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "4b473508024245554e17e77dc63aff9c9a9074e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59bcebf3_6c8f8043",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-04T00:38:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e6af2b2_bdaa6f46",
       "range": {
         "startLine": 11,
         "startChar": 4,
@@ -87,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbbe05f1_c611ffbf",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/autotest/dutprep/action.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-04T00:38:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aedebf41_766a2c1b",
+      "revId": "4b473508024245554e17e77dc63aff9c9a9074e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9b8a810_46149077",
@@ -104,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76852677_5924e693",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/autotest/dutprep/action.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-04T00:38:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9b8a810_46149077",
+      "revId": "4b473508024245554e17e77dc63aff9c9a9074e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e68b162a_0b4da87d",
@@ -117,6 +225,24 @@
       "writtenOn": "2020-12-29T01:40:26Z",
       "side": 1,
       "message": "Move this next to where the Actions are defined to make it easier to cross-check.  Should be done in the same separate CL mentioned in the comment above.",
+      "revId": "4b473508024245554e17e77dc63aff9c9a9074e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1cedb77_a8a3b464",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/autotest/dutprep/action.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-04T00:38:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e68b162a_0b4da87d",
       "revId": "4b473508024245554e17e77dc63aff9c9a9074e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
