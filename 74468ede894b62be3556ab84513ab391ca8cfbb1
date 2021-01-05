@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee456f4_d944556b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-05T21:10:18Z",
+      "side": 1,
+      "message": "go/go-utility-packages\n\ndeduping is a \"nice to have\", but I don\u0027t think there\u0027s a good place to put it right now.  It\u0027s not crucial since the key is not going to be changed anyway.",
+      "revId": "74468ede894b62be3556ab84513ab391ca8cfbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
