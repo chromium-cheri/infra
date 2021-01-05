@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b17912f7_7f37617f",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-01-05T23:18:04Z",
+      "side": 1,
+      "message": "you could set a flag here, say self._committed \u003d True,\nand then assert on the flag in get_changed_files.",
+      "revId": "c29d98d6120b45014f38eebff70c682483f1a280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
