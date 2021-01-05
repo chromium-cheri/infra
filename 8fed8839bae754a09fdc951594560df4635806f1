@@ -16,6 +16,24 @@
       "message": "In separate CLs, can you update this too (as well as the skylab command that calls this RPC)?\n\nThis is used for debugging and will probably be very useful to the people working with hives.",
       "revId": "8fed8839bae754a09fdc951594560df4635806f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a0afaf_f7d3b7ab",
+        "filename": "go/src/infra/appengine/drone-queen/api/service.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-05T18:13:09Z",
+      "side": 1,
+      "message": "Add the hive field for the Drones in ListDronesResponse?\nExtend the same for ListDutsResponse and add hive field in Dut?\n\nI will send separate CLs for the above.",
+      "parentUuid": "7b88ba29_3e2264e1",
+      "revId": "8fed8839bae754a09fdc951594560df4635806f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
