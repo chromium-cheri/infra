@@ -22,6 +22,30 @@
       },
       "revId": "f52f5cea7af552f986ef979d1a7978a99edc5ae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c51e69c_e638ed3c",
+        "filename": "go/src/infra/cmd/shivas/meta/update.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-05T16:42:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4233f811_8a54cb7d",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 86
+      },
+      "revId": "f52f5cea7af552f986ef979d1a7978a99edc5ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
