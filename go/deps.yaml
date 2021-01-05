@@ -589,3 +589,6 @@ import:
 - package: github.com/mostynb/zstdpool-syncpool
   version: master
   repo: https://chromium.googlesource.com/external/github.com/mostynb/zstdpool-syncpool.git
+- package: github.com/sabhiram/go-gitignore
+  version: master
+  repo: https://chromium.googlesource.com/external/github.com/sabhiram/go-gitignore.git
