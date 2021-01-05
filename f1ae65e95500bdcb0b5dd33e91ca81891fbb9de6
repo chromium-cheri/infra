@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03136587_7e9067a3",
+        "filename": "go/deps.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-01-05T22:40:13Z",
+      "side": 1,
+      "message": "it probably should be \"upstream/master\", otherwise updates to github.com/sabhiram/go-gitignore will not reach us (because \"main\" branch will not be updated, it is updated manually only)\n\nAlso consider using gopkg.in/src-d/go-git.v4 if possible. Here\u0027s an example that deals with .gitignore files: https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/cmd/cloudbuildhelper/gitignore/excluder.go",
+      "range": {
+        "startLine": 593,
+        "startChar": 11,
+        "endLine": 593,
+        "endChar": 15
+      },
+      "revId": "f1ae65e95500bdcb0b5dd33e91ca81891fbb9de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
