@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beefaa55_f5b5b04f",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-01-05T20:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eac86b8_fcafd7fa",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 16
+      },
+      "revId": "8edec1f83567efa25ee874116c4a7a4cae4b9726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06d825fd_645cd19c",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c14bdb53_974503e7",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-01-05T20:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06d825fd_645cd19c",
+      "range": {
+        "startLine": 104,
+        "startChar": 11,
+        "endLine": 104,
+        "endChar": 17
+      },
+      "revId": "8edec1f83567efa25ee874116c4a7a4cae4b9726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84c726fd_2c8cd308",
@@ -77,6 +125,24 @@
       "writtenOn": "2020-12-28T18:53:20Z",
       "side": 1,
       "message": "nit: blank line was lost",
+      "revId": "8edec1f83567efa25ee874116c4a7a4cae4b9726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c1453ff_0e09949f",
+        "filename": "go/src/infra/tools/dirmd/reduce.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-01-05T20:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84c726fd_2c8cd308",
       "revId": "8edec1f83567efa25ee874116c4a7a4cae4b9726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
