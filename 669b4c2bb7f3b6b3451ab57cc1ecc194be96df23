@@ -16,6 +16,24 @@
       "message": "forgot to train expectations?",
       "revId": "669b4c2bb7f3b6b3451ab57cc1ecc194be96df23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f2d357d_107b76e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-01-05T23:18:40Z",
+      "side": 1,
+      "message": "Trained expectations, but all expectation json files are dropped, so nothing actually changed.",
+      "parentUuid": "0af75ae8_d598bf74",
+      "revId": "669b4c2bb7f3b6b3451ab57cc1ecc194be96df23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
