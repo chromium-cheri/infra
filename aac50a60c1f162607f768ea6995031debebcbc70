@@ -34,6 +34,24 @@
       "parentUuid": "8408062d_7bd58467",
       "revId": "aac50a60c1f162607f768ea6995031debebcbc70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98877d4e_c30354f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-01-05T21:51:28Z",
+      "side": 1,
+      "message": "Hmm, I guess that\u0027s okay, we can verify it once we have Py3 running, but I worry we\u0027ll forget about it until some future time when we want to look at some metrics and they\u0027re all broken. Maybe we can start a checklist of things to check.",
+      "parentUuid": "e363e17f_d4bbe5e1",
+      "revId": "aac50a60c1f162607f768ea6995031debebcbc70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
