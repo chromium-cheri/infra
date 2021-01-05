@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d306fb4_aea9e7df",
+        "filename": "go/src/infra/appengine/drone-queen/api/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-05T20:35:24Z",
+      "side": 0,
+      "message": "usually the field is marked [deprecated \u003d true] at some point before you remove it.",
+      "range": {
+        "startLine": 101,
+        "startChar": 25,
+        "endLine": 101,
+        "endChar": 27
+      },
+      "revId": "a3ec535e57099915fbcf9c1a15ad04054667723b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
