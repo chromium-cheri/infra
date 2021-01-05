@@ -3,6 +3,115 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "882d3139_4f7b22b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-05T20:01:37Z",
+      "side": 1,
+      "message": "For some reason, gerrit doesn\u0027t seem to be linking this to crbug.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "16dd799a52a3c0754c5581af1e5c5faa768e6d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb76a69_ffdd68e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-05T20:01:37Z",
+      "side": 1,
+      "message": "Haven\u0027t finished reviewing implementation.\n\nBut sending this out for API review first.",
+      "revId": "16dd799a52a3c0754c5581af1e5c5faa768e6d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2449372_9c194f60",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/session.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-05T20:01:37Z",
+      "side": 1,
+      "message": "nit: Might as well 2021.",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "16dd799a52a3c0754c5581af1e5c5faa768e6d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af8c0d2_5b1412e7",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/session.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-05T20:01:37Z",
+      "side": 1,
+      "message": "reqSes.name is dropped on the floor?\n\nIf this can\u0027t be set by the user, please validate it isn\u0027t set.",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 7
+      },
+      "revId": "16dd799a52a3c0754c5581af1e5c5faa768e6d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b92657c4_912c2eec",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/session.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-05T20:01:37Z",
+      "side": 1,
+      "message": "The sc.toProto() call on line 121 is unsafe because it\u0027s not protected by the mutex, but reads the fields of sc, which might be updated via UpdateSession while being read.",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 14
+      },
+      "revId": "16dd799a52a3c0754c5581af1e5c5faa768e6d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53f7d889_43c8ebc6",
         "filename": "go/src/infra/cros/flaapi/fleet.proto",
         "patchSetId": 2
@@ -26,6 +135,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2f954b3_4fa21f9d",
+        "filename": "go/src/infra/cros/flaapi/fleet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-05T20:01:37Z",
+      "side": 1,
+      "message": "Please document if the caller can set the name in CreateSession().",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 13
+      },
+      "revId": "16dd799a52a3c0754c5581af1e5c5faa768e6d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b5d022d_f52a2fd0",
         "filename": "go/src/infra/cros/flaapi/fleet.proto",
         "patchSetId": 2
@@ -42,6 +174,52 @@
         "startChar": 0,
         "endLine": 42,
         "endChar": 25
+      },
+      "revId": "16dd799a52a3c0754c5581af1e5c5faa768e6d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f04631_bf2985c5",
+        "filename": "go/src/infra/cros/flaapi/fleet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-05T20:01:37Z",
+      "side": 1,
+      "message": "Please document if the caller of CreateSession/UpdateSession can set this, or it is set by the service.\n\nIn case it can be set by the caller, please document if there are any limits to the permissible value.\n\nNote that as a matter of implementation, we need to be able to set this from the caller for now -- test_runner can\u0027t actually call UpdateSession() easily / reliably because we don\u0027t have any concurrency support in recipe-land. This problem will be fixed when we convert test_runner to be fully a Go binary, but for now, we\u0027ll begin by creating a session till the test_runner build deadline, and then calling DeleteSession() at the end as a best-effort step.",
+      "range": {
+        "startLine": 45,
+        "startChar": 28,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "16dd799a52a3c0754c5581af1e5c5faa768e6d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46d513cf_f7241ea0",
+        "filename": "go/src/infra/cros/flaapi/gen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-05T20:01:37Z",
+      "side": 1,
+      "message": "I was left head-scratching by this name.\n\ninfra/cros/fleet/access would be more understandable.",
+      "range": {
+        "startLine": 6,
+        "startChar": 8,
+        "endLine": 6,
+        "endChar": 14
       },
       "revId": "16dd799a52a3c0754c5581af1e5c5faa768e6d02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
