@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53f7d889_43c8ebc6",
+        "filename": "go/src/infra/cros/flaapi/fleet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-01-05T15:11:55Z",
+      "side": 1,
+      "message": "is there a reason to make this package different from the folder path? I would\u0027ve expected something like \"infra.cros.flaapi\" here\n\nit seems like there\u0027s no consistent pattern yet for determining a package name\nhttps://source.corp.google.com/search?q\u003df:proto$%20%5Epackage%20package:chromium_infra%20f:src%2Finfra%2Fcros",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 32
+      },
+      "revId": "16dd799a52a3c0754c5581af1e5c5faa768e6d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b5d022d_f52a2fd0",
+        "filename": "go/src/infra/cros/flaapi/fleet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-01-05T15:11:55Z",
+      "side": 1,
+      "message": "in invocation.proto, we use separate fields for address-without-port and port. I\u0027m not overly concerned about this being a different form, but just FYI in case you want those to be consistent\n\nhttp://cs/chromeos_public/src/config/proto/chromiumos/config/api/test/rtd/v1/invocation.proto?l\u003d100-117\u0026rcl\u003d59357358bbfc5b13cbaf65f6daaeefc1d173e239",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "16dd799a52a3c0754c5581af1e5c5faa768e6d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
