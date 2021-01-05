@@ -110,6 +110,14 @@ class InfraCheckoutApi(recipe_api.RecipeApi):
 
       @staticmethod
       def get_changed_files():
+        """Lists files changed in the patch.
+
+        This assumes that commit_change() has been called.
+
+        Returns:
+          A set of relative paths (strings) of changed files,
+          including added, modified and deleted file paths.
+        """
         assert patch_root
         # Grab a list of changed files.
         with self.m.context(cwd=path.join(patch_root)):
