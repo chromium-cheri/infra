@@ -96,9 +96,9 @@ message AvailableDut {
 }
 
 message DeclareDutsRequest {
-  // duts is all of the DUTs to be made available to drones.  DUTs
-  // omitted from this list will be drained and deleted.
-  repeated string duts = 1;
+  // duts is deprecated.  Use available_duts instead.
+  reserved 1;
+  reserved "duts";
 
   // available_duts is a list of DUTs made available to drones.  It contains
   // assignment information for a DUT.  DUTs omitted from this list will be
