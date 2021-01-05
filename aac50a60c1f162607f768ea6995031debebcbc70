@@ -16,6 +16,24 @@
       "message": "lgtm. How do we verify that it\u0027s working right?",
       "revId": "aac50a60c1f162607f768ea6995031debebcbc70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e363e17f_d4bbe5e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2021-01-05T21:46:52Z",
+      "side": 1,
+      "message": "This is a bit of a tough one. These environment variables are set by the appengine python3 runtime. I have verified through a dummy app running in py3, but as far as testing goes, I got nothing.",
+      "parentUuid": "8408062d_7bd58467",
+      "revId": "aac50a60c1f162607f768ea6995031debebcbc70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
