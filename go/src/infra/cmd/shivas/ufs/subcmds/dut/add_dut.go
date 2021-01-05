@@ -29,6 +29,8 @@ import (
 
 // Regexp to enforce the input format
 var servoHostPortRegexp = regexp.MustCompile(`^[a-zA-Z0-9\-\.]+:[0-9]+$`)
+var servoHostRe = regexp.MustCompile(`^.*:`)
+var servoPortRe = regexp.MustCompile(`:.*$`)
 var defaultDeployTaskActions = []string{"update-label", "verify-recovery-mode", "run-pre-deploy-verification"}
 
 // TODO(anushruth): Find a better place to put these tags.
@@ -393,18 +395,19 @@ func (c *addDUT) initializeLSE(recMap map[string]string) (*ufspb.MachineLSE, err
 }
 
 func parseServoHostnamePort(servo string) (string, int32, error) {
-	var servoHostname string
+	// Return hostname if port is not specified
+	if !strings.Contains(servo, ":") {
+		return servo, int32(0), nil
+	}
 	var servoPort int32
-	servoHostnamePort := strings.Split(servo, ":")
-	if len(servoHostnamePort) == 2 {
-		servoHostname = servoHostnamePort[0]
-		port, err := strconv.ParseInt(servoHostnamePort[1], 10, 32)
+	servoHostname := strings.TrimSuffix(servoHostRe.FindString(servo), ":")
+	servoHostnamePort := strings.TrimPrefix(servoPortRe.FindString(servo), ":")
+	if servoHostnamePort != "" {
+		port, err := strconv.ParseInt(servoHostnamePort, 10, 32)
 		if err != nil {
 			return "", int32(0), err
 		}
 		servoPort = int32(port)
-	} else {
-		servoHostname = servoHostnamePort[0]
 	}
 	return servoHostname, servoPort, nil
 }

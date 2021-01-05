@@ -288,6 +288,26 @@ Example DUT with peripherals:
 The protobuf definition of machine lse is part of
 https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto
 
+The file may have multiple or one dut csv record.
+The header format and sequence should be: [name,asset,servo_host,servo_port,servo_serial,rpm_host,rpm_outlet,pools]
+
+Example mcsv format:
+name,asset,servo_host,servo_port,servo_serial,servo_setup,rpm_host,rpm_outlet,pools
+dut-1,asset-1,servo-1,9998,servo-serial-1,DUAL_V4,rpm-1,22,QUOTA
+dut-2,,,9998,,,,,
+dut-3,asset-1,,,,,,,
+dut-4,,,,,,rpm-1,22,
+
+Example mcsv format (delete/clear support. Use - to clear a field where available):
+dut-6,,-,9998,servo-serial-1,DUAL_V4,,,
+dut-7,,,,,,-,,
+dut-8,asset-2,,,,,-,,
+dut-9,,,,,,-,,"QUOTA CQ"
+
+Example mcsv format (run deploy on list of DUTs. need -ignore-ufs):
+dut-5,,,,,,,,
+dut-6,,,,,,,,
+dut-7,,,,,,,,
 `
 
 	// UpdateDUTLongDesc long description for UpdateDUTCmd

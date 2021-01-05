@@ -6,6 +6,7 @@ package utils
 
 import (
 	"bufio"
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -18,11 +19,25 @@ import (
 	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes"
 	"go.chromium.org/luci/common/errors"
+	"golang.org/x/crypto/ssh/terminal"
 	"google.golang.org/protobuf/encoding/protojson"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "infra/unifiedfleet/app/util"
+)
+
+const (
+	// SummaryResultsMinCommentSize is the minimum length of the comment string to be displayed.
+	SummaryResultsMinCommentSize = 15
+	// SummaryResultsTableMinWidth is the min width of a cell including padding in the summary results table.
+	SummaryResultsTableMinWidth = 2
+	// SummaryResultsTableTabWidth is the tab width to be used in the summary results table.
+	SummaryResultsTableTabWidth = 2
+	// SummaryResultsTablePadding is the padding added to the cell before computing its width.
+	SummaryResultsTablePadding = 4
+	// SummaryResultsTablePadChar is the char used for padding a cell in the table.
+	SummaryResultsTablePadChar = ' '
 )
 
 // Titles for printing table format list
@@ -67,6 +82,13 @@ type printNormalFunc func(res []proto.Message, tsv, keysOnly bool) error
 type printAll func(context.Context, ufsAPI.FleetClient, bool, int32, string, string, bool, bool, bool) (string, error)
 type getSingleFunc func(ctx context.Context, ic ufsAPI.FleetClient, name string) (proto.Message, error)
 type deleteSingleFunc func(ctx context.Context, ic ufsAPI.FleetClient, name string) error
+
+// SummaryResultsTable is used to print the summary of operations.
+type SummaryResultsTable struct {
+	entity  string             // Entity on which the operation was carried out.
+	columns []string           // List of operations.
+	results map[string][]error // Map of results for each operation on entity.
+}
 
 // PrintEntities a batch of entities based on user parameters
 func PrintEntities(ctx context.Context, ic ufsAPI.FleetClient, res []proto.Message, printJSON printJSONFunc, printFull printFullFunc, printNormal printNormalFunc, json, emit, full, tsv, keysOnly bool) error {
@@ -1547,4 +1569,85 @@ func PrintAllNormal(title []string, res [][]string, keysOnly bool) {
 		}
 		fmt.Fprintln(tw, out)
 	}
+}
+
+// NewSummaryResultsTable constructs a new SummaryResultsTable.
+func NewSummaryResultsTable(name string, operations []string) *SummaryResultsTable {
+	if len(operations) == 0 {
+		return nil
+	}
+	res := make(map[string][]error)
+	return &SummaryResultsTable{
+		entity:  name,
+		columns: operations,
+		results: res,
+	}
+}
+
+// RecordResult records the res for operation on entity.
+func (sRes *SummaryResultsTable) RecordResult(operation, entity string, res error) {
+	if _, ok := sRes.results[entity]; !ok {
+		sRes.results[entity] = make([]error, len(sRes.columns))
+	}
+	for idx, col := range sRes.columns {
+		if col == operation {
+			sRes.results[entity][idx] = res
+		}
+	}
+}
+
+// PrintResultsTable prints a summary table of the results of operations. Comments are truncated to
+// fit terminal width if fitWidth is true. Doesn't truncate anything, if it results in comment
+// becoming smaller than SummaryResultsMinCommentSize.
+func (sRes *SummaryResultsTable) PrintResultsTable(out *os.File, fitWidth bool) {
+	// Use a buffer to create a table.
+	var buf bytes.Buffer
+	// Construct the rows
+	printRows := [][]string{}
+
+	bufTw := tabwriter.NewWriter(&buf, SummaryResultsTableMinWidth, SummaryResultsTableTabWidth, SummaryResultsTablePadding, SummaryResultsTablePadChar, 0)
+	// Construct the header
+	header := append([]string{sRes.entity}, sRes.columns...)
+	header = append(header, "Comments")
+	fmt.Fprintln(bufTw, strings.Join(header, "\t"))
+
+	// Add header to the printRows
+	printRows = append(printRows, header)
+	for name, row := range sRes.results {
+		rowElements := []string{name}
+		var comment string
+		for _, r := range row {
+			if r == nil {
+				rowElements = append(rowElements, "✔")
+			} else {
+				rowElements = append(rowElements, "✗")
+				// Include error message as a comment.
+				comment = r.Error()
+			}
+		}
+		rowElements = append(rowElements, comment)
+		printRows = append(printRows, rowElements)
+		fmt.Fprintln(bufTw, strings.Join(rowElements, "\t"))
+	}
+	bufTw.Flush()
+	output := buf.String()
+	// If fitWidth is true, Check and truncate the comment row.
+	if width, _, err := terminal.GetSize(int(out.Fd())); fitWidth && err == nil && width > 3 {
+		for idx, line := range strings.Split(output, "\n") {
+			if line == "" {
+				// Skip empty line. Sometimes added by strings.Split
+				continue
+			}
+			// Last string is the comment.
+			comment := printRows[idx][len(printRows[idx])-1]
+			// Check if the line is larger than width and if the comment can be truncated.
+			if len(line) > width && len(comment) > (len(line)-width+SummaryResultsMinCommentSize) {
+				line = line[:(width-3)] + "..."
+			}
+			fmt.Fprintln(out, line)
+		}
+		return
+	}
+	// Print table as is, if truncating comments is not possible.
+	fmt.Fprintln(out, output)
 }
