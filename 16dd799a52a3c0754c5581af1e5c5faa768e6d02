@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea6ac29f_a96712e1",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/session.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-05T22:55:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2449372_9c194f60",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "16dd799a52a3c0754c5581af1e5c5faa768e6d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4af8c0d2_5b1412e7",
@@ -204,6 +228,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "192719b7_f8471c6c",
+        "filename": "go/src/infra/cros/flaapi/fleet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-05T22:55:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2f954b3_4fa21f9d",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 13
+      },
+      "revId": "16dd799a52a3c0754c5581af1e5c5faa768e6d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b5d022d_f52a2fd0",
@@ -252,6 +300,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "124c2b03_2aa92aee",
+        "filename": "go/src/infra/cros/flaapi/fleet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-05T22:55:50Z",
+      "side": 1,
+      "message": "Do we want to explicitly document settable fields? IMO the default behavior is that the caller can set resource fields.  The default value is the protobuf3 default, the zero value.  So if CreateSession doesn\u0027t set it, the default expiration is 0 (but this is not a special case behavior).",
+      "parentUuid": "97f04631_bf2985c5",
+      "range": {
+        "startLine": 45,
+        "startChar": 28,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "16dd799a52a3c0754c5581af1e5c5faa768e6d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46d513cf_f7241ea0",
         "filename": "go/src/infra/cros/flaapi/gen.go",
         "patchSetId": 2
@@ -263,6 +335,30 @@
       "writtenOn": "2021-01-05T20:01:37Z",
       "side": 1,
       "message": "I was left head-scratching by this name.\n\ninfra/cros/fleet/access would be more understandable.",
+      "range": {
+        "startLine": 6,
+        "startChar": 8,
+        "endLine": 6,
+        "endChar": 14
+      },
+      "revId": "16dd799a52a3c0754c5581af1e5c5faa768e6d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2639f527_20fc8182",
+        "filename": "go/src/infra/cros/flaapi/gen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-05T22:55:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46d513cf_f7241ea0",
       "range": {
         "startLine": 6,
         "startChar": 8,
