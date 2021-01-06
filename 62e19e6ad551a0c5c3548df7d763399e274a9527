@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48455bb4_2d116528",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-01-06T00:37:22Z",
+      "side": 1,
+      "message": "I hope it will pick up cipd.bat magically on Windows.",
+      "range": {
+        "startLine": 347,
+        "startChar": 16,
+        "endLine": 347,
+        "endChar": 22
+      },
+      "revId": "62e19e6ad551a0c5c3548df7d763399e274a9527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
