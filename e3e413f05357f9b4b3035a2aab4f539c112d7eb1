@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f4ccb5_6328f964",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/queen/queen-inspect-drones.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-06T21:24:30Z",
+      "side": 1,
+      "message": "nit: I think it\u0027d be more readable if the hive field came right after drone",
+      "revId": "e3e413f05357f9b4b3035a2aab4f539c112d7eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00de2bf7_7c75c15f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/queen/queen-inspect-duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-06T21:24:30Z",
+      "side": 1,
+      "message": "nit: I think it\u0027d be more readable if the hive field came right after the drone or DUT field since it\u0027s more \"stable\"",
+      "range": {
+        "startLine": 79,
+        "startChar": 18,
+        "endLine": 79,
+        "endChar": 47
+      },
+      "revId": "e3e413f05357f9b4b3035a2aab4f539c112d7eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
