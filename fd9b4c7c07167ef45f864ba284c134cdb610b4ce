@@ -41,6 +41,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d054c6ca_5a9cf0a8",
+        "filename": "go/src/infra/tricium/functions/spellchecker/comment_formats.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-01-06T22:31:00Z",
+      "side": 1,
+      "message": "Changed indentation, done.\n\nI decided to keep it \"somewhat sorted\" (keeping similar comment type and similar file types close together instead of sorting by extension) because it seems a little nicer to me.",
+      "parentUuid": "ff720c75_a962f9da",
+      "revId": "fd9b4c7c07167ef45f864ba284c134cdb610b4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fbc8da9_0d8ffc18",
+        "filename": "go/src/infra/tricium/functions/spellchecker/comment_formats.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-01-06T22:31:00Z",
+      "side": 1,
+      "message": "Done. Also added one or two more, but didn\u0027t add .conf since it appears that it might apply to multiple file types with different syntax.",
+      "parentUuid": "71dac655_c0a61c17",
+      "range": {
+        "startLine": 3,
+        "startChar": 4,
+        "endLine": 3,
+        "endChar": 10
+      },
+      "revId": "fd9b4c7c07167ef45f864ba284c134cdb610b4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a80a7b0_7ed25303",
@@ -54,6 +96,24 @@
       "writtenOn": "2021-01-06T21:02:50Z",
       "side": 1,
       "message": "Only one #?",
+      "revId": "fd9b4c7c07167ef45f864ba284c134cdb610b4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8983015d_961cafae",
+        "filename": "go/src/infra/tricium/functions/spellchecker/test/Makefile.rules",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-01-06T22:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a80a7b0_7ed25303",
       "revId": "fd9b4c7c07167ef45f864ba284c134cdb610b4ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
