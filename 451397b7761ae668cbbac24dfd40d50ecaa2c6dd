@@ -46,6 +46,30 @@
       },
       "revId": "451397b7761ae668cbbac24dfd40d50ecaa2c6dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e2382d2_e05b411b",
+        "filename": "go/src/infra/tools/dirmd/validate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-06T19:32:00Z",
+      "side": 1,
+      "message": "\u003e would be complete.\n\nI meant \"would be incomplete\". There are other parts that would need to be changed to support extensions.",
+      "parentUuid": "ac0d9bfa_9f055da7",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 52
+      },
+      "revId": "451397b7761ae668cbbac24dfd40d50ecaa2c6dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
