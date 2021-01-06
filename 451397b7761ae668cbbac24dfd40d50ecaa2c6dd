@@ -22,6 +22,30 @@
       },
       "revId": "451397b7761ae668cbbac24dfd40d50ecaa2c6dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac0d9bfa_9f055da7",
+        "filename": "go/src/infra/tools/dirmd/validate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-06T19:31:13Z",
+      "side": 1,
+      "message": "if this is only for the sake of tests, then please rename DIR_METADATA.buganizer_repeated_private to buganizer_repeated_private/DIR_METADATA\n\nLGTM % this",
+      "parentUuid": "34c56755_4a49e622",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 52
+      },
+      "revId": "451397b7761ae668cbbac24dfd40d50ecaa2c6dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
