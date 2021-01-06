@@ -37,7 +37,6 @@ func (m *Mapping) Compute(key string) *dirmdpb.Metadata {
 	return ret
 }
 
-// Proto converts m back to the protobuf message.
 func (m *Mapping) Proto() *dirmdpb.Mapping {
 	return (*dirmdpb.Mapping)(m)
 }
