@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71dac655_c0a61c17",
+        "filename": "go/src/infra/tricium/functions/spellchecker/comment_formats.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2021-01-06T21:21:37Z",
+      "side": 1,
+      "message": "Can you add the following (followup CL is fine):\n\n .eclass\n .cfg\n .conf\n .gni\n .md\n .policy\n .service\n\n\nSee https://chromium.googlesource.com/chromiumos/platform2 for example files",
+      "range": {
+        "startLine": 3,
+        "startChar": 4,
+        "endLine": 3,
+        "endChar": 10
+      },
+      "revId": "fd9b4c7c07167ef45f864ba284c134cdb610b4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a80a7b0_7ed25303",
         "filename": "go/src/infra/tricium/functions/spellchecker/test/Makefile.rules",
         "patchSetId": 4
