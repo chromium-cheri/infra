@@ -22,6 +22,30 @@
       },
       "revId": "62e19e6ad551a0c5c3548df7d763399e274a9527",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc9c5b11_261a5c34",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-01-06T00:42:18Z",
+      "side": 1,
+      "message": "This will look for \u0027cipd.exe\u0027",
+      "parentUuid": "48455bb4_2d116528",
+      "range": {
+        "startLine": 347,
+        "startChar": 16,
+        "endLine": 347,
+        "endChar": 22
+      },
+      "revId": "62e19e6ad551a0c5c3548df7d763399e274a9527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
