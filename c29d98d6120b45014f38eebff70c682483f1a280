@@ -34,6 +34,24 @@
       "parentUuid": "b17912f7_7f37617f",
       "revId": "c29d98d6120b45014f38eebff70c682483f1a280",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27c3b316_2009a055",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-01-06T20:14:03Z",
+      "side": 1,
+      "message": "Now done, easy change.",
+      "parentUuid": "d10126d5_462700da",
+      "revId": "c29d98d6120b45014f38eebff70c682483f1a280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
