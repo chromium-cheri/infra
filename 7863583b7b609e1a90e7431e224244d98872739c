@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6da2ef2_b2570e75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2021-01-06T15:13:50Z",
+      "side": 1,
+      "message": "In general we want most automated tests to *not* generate crash reports that outlast the test, so it\u0027s a bit tricky.\n\nFor now, camera.CCAPI on an atlas should generate some crashes, IIRC.",
+      "parentUuid": "b297ab7d_84d76d1a",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "7863583b7b609e1a90e7431e224244d98872739c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "44d35a61_af05284e",
