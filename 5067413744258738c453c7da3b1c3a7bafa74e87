@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb1a591_6f2c7abd",
+        "filename": "go/src/infra/tools/dirmd/location_tag.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-01-06T02:28:30Z",
+      "side": 1,
+      "message": "So I guess I got ahead of myself again... Done.",
+      "parentUuid": "71d608c2_220432db",
+      "revId": "5067413744258738c453c7da3b1c3a7bafa74e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "173ea431_b4d30a48",
@@ -98,6 +116,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b4f595c_bf9e0147",
+        "filename": "go/src/infra/tools/dirmd/location_tag.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-01-06T02:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2191754_e86c1e6b",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "5067413744258738c453c7da3b1c3a7bafa74e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d43bc84b_c50113be",
+        "filename": "go/src/infra/tools/dirmd/location_tag.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-01-06T02:28:30Z",
+      "side": 1,
+      "message": "Added a comment, it\u0027s the gitiles url of a repo.\n\nMy plan is to require the gitiles url when user runs the cmd to generate location tags, because I think each time we run the cmd, all the directories should be in the same repo. Am I right?",
+      "parentUuid": "173ea431_b4d30a48",
+      "range": {
+        "startLine": 49,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "5067413744258738c453c7da3b1c3a7bafa74e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4cda5ea_cedac38f",
@@ -111,6 +177,30 @@
       "writtenOn": "2020-12-28T18:49:54Z",
       "side": 1,
       "message": "this doesn\u0027t match what\u0027s written in the location_tags.proto.\nThe comments there say that LocationTags has inheritance semantics built-in, so we don\u0027t have to compute it here. It is the consumer that should compute the full set of tags.\n\nalso the full mapping requires more memory and disk space in general. For example, on my chromium checkout, the full mapping is 14MB, while reduced is 476KB.",
+      "range": {
+        "startLine": 50,
+        "startChar": 43,
+        "endLine": 50,
+        "endChar": 59
+      },
+      "revId": "5067413744258738c453c7da3b1c3a7bafa74e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3989a962_571d1ff9",
+        "filename": "go/src/infra/tools/dirmd/location_tag.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-01-06T02:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4cda5ea_cedac38f",
       "range": {
         "startLine": 50,
         "startChar": 43,
