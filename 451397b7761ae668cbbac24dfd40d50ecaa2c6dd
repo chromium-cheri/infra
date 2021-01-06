@@ -94,6 +94,30 @@
       },
       "revId": "451397b7761ae668cbbac24dfd40d50ecaa2c6dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67fc254e_4ab7e5b3",
+        "filename": "go/src/infra/tools/dirmd/validate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-06T19:45:29Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/2612280 should fix the tests",
+      "parentUuid": "a66f2134_166cbd73",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 52
+      },
+      "revId": "451397b7761ae668cbbac24dfd40d50ecaa2c6dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
