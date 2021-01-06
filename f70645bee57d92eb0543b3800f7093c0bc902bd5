@@ -34,6 +34,24 @@
       "parentUuid": "bde8dd7c_7328e423",
       "revId": "f70645bee57d92eb0543b3800f7093c0bc902bd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "739a19f5_9af0356b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2021-01-06T17:32:53Z",
+      "side": 1,
+      "message": "Went with buganizer_public, since that works better with the current design.",
+      "parentUuid": "9afc6ac5_6efb1ea3",
+      "revId": "f70645bee57d92eb0543b3800f7093c0bc902bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
