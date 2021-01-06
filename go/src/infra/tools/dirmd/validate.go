@@ -8,6 +8,7 @@ import (
 	"io/ioutil"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"google.golang.org/protobuf/encoding/prototext"
 
@@ -21,7 +22,10 @@ import (
 // A valid file has a base filename "DIR_METADATA" or "OWNERS".
 // The format of its contents correspond to the base name.
 func ValidateFile(fileName string) error {
+
 	base := filepath.Base(fileName)
+	// Strip off file extension, so that test files such as DIR_METADATA.ext are allowed.
+	base = strings.TrimSuffix(base, filepath.Ext(base))
 	if base != Filename && base != "OWNERS" {
 		return errors.Reason("unexpected base filename %q; expected DIR_METADATA or OWNERS", base).Err()
 	}
