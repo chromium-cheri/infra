@@ -16,6 +16,24 @@
       "message": "Use https://pkg.go.dev/github.com/golang/protobuf/proto#Clone",
       "revId": "8be643f052a6c6a3c6bfab9b0e57ed8b7d1526a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc655a00_37e70b61",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/doubles_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-06T00:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a58e759f_c29306fc",
+      "revId": "8be643f052a6c6a3c6bfab9b0e57ed8b7d1526a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
