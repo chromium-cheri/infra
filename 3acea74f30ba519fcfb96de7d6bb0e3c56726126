@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4e03975_a7fb7c56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2021-01-06T01:36:09Z",
+      "side": 1,
+      "message": "I tried to not break the existing FileExtensionMap logic. Currently the logic is, a file would be considered invalid only when it is not allowed by both of the gitignore style paths and FileExtensionMap.",
+      "revId": "3acea74f30ba519fcfb96de7d6bb0e3c56726126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
