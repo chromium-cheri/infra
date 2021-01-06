@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6ad62ac_3f26e1ec",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-06T17:16:45Z",
+      "side": 1,
+      "message": "it is a recursive function. If I define it like `visit :\u003d func(dir string) { ... }`\nthen it won\u0027t be able to call itself because `visit` is not defined before the literal. It must be.",
+      "parentUuid": "77a290b4_b5417374",
+      "range": {
+        "startLine": 108,
+        "startChar": 5,
+        "endLine": 108,
+        "endChar": 33
+      },
+      "revId": "f9c3946ee1b436c9bd39e67d39b3f5df1584a265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2d42106_b2db5e1d",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf14d641_caa26737",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-06T17:16:45Z",
+      "side": 1,
+      "message": "if it is a separate function, then I\u0027d have to pass sem, mu, eg and ctx as parameters, which means they\u0027d be pushed on the stack. Given that this is a recursive function, the same data will be repeated in each frame of the stack. We\u0027d be copying it for each directory in src.git.\n\na better solution is to place them in heap. There are two ways of doing that.\n1) create a new struct, place these variables as fields there and make visit() a method of the struct, so that each visit() call has access to all these immutable variables, while still having access to `dir` as a regular parameter. \n2) or just use a closure, which is what I do here. https://tour.golang.org/moretypes/25",
+      "parentUuid": "b2d42106_b2db5e1d",
+      "range": {
+        "startLine": 109,
+        "startChar": 9,
+        "endLine": 109,
+        "endChar": 33
+      },
+      "revId": "f9c3946ee1b436c9bd39e67d39b3f5df1584a265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e4efa11_9fdd3ad6",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-01-06T00:34:21Z",
       "side": 1,
       "message": "Why? shouldn\u0027t this be already true if we are into this branch? \nAlso, it looks like this is not used below.",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 18
+      },
+      "revId": "f9c3946ee1b436c9bd39e67d39b3f5df1584a265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b691b9d_c4fe23cd",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-06T17:16:45Z",
+      "side": 1,
+      "message": "removed. forgot to upload a patchset without this line",
+      "parentUuid": "0e4efa11_9fdd3ad6",
       "range": {
         "startLine": 158,
         "startChar": 0,
