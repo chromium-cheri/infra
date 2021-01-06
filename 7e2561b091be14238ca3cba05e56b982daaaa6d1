@@ -16,6 +16,24 @@
       "message": "The recipe config for this repo at this revision (https://chromium.googlesource.com/chromiumos/config.git/+/608d514a0f740f140512c4b73e4d4ac4e32ebeea/infra/config/recipes.cfg) points at b6f83ba9c0a56a988dde16e04a6c0462e3210650 for the recipe engine. This config here points at d31ba13ede8c21e60116ae61e4490d53ba77fcbd, which is not the same. I\u0027m not sure why the chromiumos config repo is out of date like that, but I think that\u0027s contributing to why everything is stuck.",
       "revId": "7e2561b091be14238ca3cba05e56b982daaaa6d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa8fc72_89ea2e09",
+        "filename": "infra/config/recipes.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-01-06T19:49:24Z",
+      "side": 1,
+      "message": "chromiumos config has had some issues with master-\u003emain migration and has been removed from autoroller. We have path forward to fix that (either manual rollout, or we can sync master and main, and restore config to keep it in sync)",
+      "parentUuid": "592025a6_a4a7f6ba",
+      "revId": "7e2561b091be14238ca3cba05e56b982daaaa6d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
