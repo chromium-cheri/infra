@@ -8,8 +8,7 @@
 Supposed to be invoked after build.py has run. Uses packages from out/*.cipd and
 tests from tests/*.py.
 
-Assumes cipd client is built in out/.cipd_client/cipd_* (true after build.py has
-run).
+CIPD client is assumed to be in PATH already (as 'cipd').
 """
 
 import argparse
@@ -23,9 +22,6 @@ import tempfile
 
 # Root of infra.git repository.
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-# .exe on Windows.
-EXE_SUFFIX = '.exe' if sys.platform == 'win32' else ''
 
 
 class TestException(Exception):
@@ -52,37 +48,12 @@ def get_docstring(test_script):
   return m.group(1).strip().splitlines()[0]
 
 
-def find_cipd_client(out_dir):
-  """Returns path to cipd client built by build.py.
-
-  See build_cipd_client in build.py. It puts cipd client into
-  '<out_dir>/.cipd_client/cipd_<digest>' and there's only one such file there.
-
-  Prints error message and returns None if the file cannot be found.
-  """
-  out_dir = os.path.join(out_dir, '.cipd_client')
-  files = [f for f in os.listdir(out_dir) if f.startswith('cipd_')]
-  if not files:
-    print >> sys.stderr, 'Cannot find CIPD client in %s' % out_dir
-    return None
-  if len(files) != 1:
-    print >> sys.stderr, (
-        'There should be only one cipd client binary in %s, found %s' %
-        (out_dir, files))
-    return None
-  cipd_client = os.path.join(out_dir, files[0])
-  if not os.access(cipd_client, os.X_OK):
-    print >> sys.stderr, 'CIPD client at %s is not runnable'
-    return None
-  return cipd_client
-
-
-def run_test(cipd_client, package, work_dir, test_script):
+def run_test(package, work_dir, test_script):
   """Extracts a package to a dir and runs test_script with cwd == work_dir."""
   print_title('Deploying %s' % os.path.basename(package))
   cmd_line = ['cipd', 'pkg-deploy', '-root', work_dir, package]
   print ' '.join(cmd_line)
-  if subprocess.call(args=cmd_line, executable=cipd_client):
+  if subprocess.call(args=cmd_line):
     raise TestException('Failed to install %s, see logs' % package)
 
   print_title(get_docstring(test_script) or 'Running tests...')
@@ -139,10 +110,6 @@ def run(
     print 'Nothing to test.'
     return 0
 
-  cipd_client = find_cipd_client(package_out_dir)
-  if not cipd_client:
-    return 1
-
   # Run all tests sequentially. Most of the are extra fast.
   nuke_temp = False
   if not work_dir:
@@ -159,7 +126,6 @@ def run(
         continue
       try:
         run_test(
-            cipd_client=cipd_client,
             package=path,
             work_dir=os.path.join(work_dir, name),
             test_script=test_script)

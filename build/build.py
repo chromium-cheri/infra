@@ -9,6 +9,8 @@ individual packages.
 
 See build/packages/*.yaml for definition of packages and README.md for more
 details.
+
+CIPD client is assumed to be in PATH already (as 'cipd').
 """
 
 import argparse
@@ -327,11 +329,10 @@ def run_python(script, args):
       env=environ)
 
 
-def run_cipd(cipd_exe, cmd, args):
+def run_cipd(cmd, args):
   """Invokes CIPD, parsing -json-output result.
 
   Args:
-    cipd_exe: path to cipd client binary to run.
     cmd: cipd subcommand to run.
     args: list of command line arguments to pass to the subcommand.
 
@@ -343,10 +344,10 @@ def run_cipd(cipd_exe, cmd, args):
     fd, temp_file = tempfile.mkstemp(suffix='.json', prefix='cipd_%s' % cmd)
     os.close(fd)
 
-    cmd_line = [cipd_exe, cmd, '-json-output', temp_file] + list(args)
+    cmd_line = ['cipd', cmd, '-json-output', temp_file] + list(args)
 
     print 'Running %s' % ' '.join(cmd_line)
-    exit_code = subprocess.call(args=cmd_line, executable=cmd_line[0])
+    exit_code = subprocess.call(args=cmd_line)
     try:
       with open(temp_file, 'r') as f:
         json_output = json.load(f)
@@ -816,11 +817,10 @@ def is_targeting_windows(pkg_vars):
   return pkg_vars['platform'].startswith('windows-')
 
 
-def build_pkg(cipd_exe, pkg_def, out_file, package_vars):
+def build_pkg(pkg_def, out_file, package_vars):
   """Invokes CIPD client to build a package.
 
   Args:
-    cipd_exe: path to cipd client binary to use.
     pkg_def: instance of PackageDef representing this package.
     out_file: where to store the built package.
     package_vars: dict with variables to pass as -pkg-var to cipd.
@@ -849,7 +849,7 @@ def build_pkg(cipd_exe, pkg_def, out_file, package_vars):
       args.extend(['-pkg-var', '%s:%s' % (k, v)])
     args.extend(['-out', out_file])
     args.extend(['-hash-algo', HASH_ALGO])
-    exit_code, json_output = run_cipd(cipd_exe, 'pkg-build', args)
+    exit_code, json_output = run_cipd('pkg-build', args)
     if exit_code:
       print
       print >> sys.stderr, 'FAILED! ' * 10
@@ -864,12 +864,10 @@ def build_pkg(cipd_exe, pkg_def, out_file, package_vars):
       os.remove(f)
 
 
-def upload_pkg(cipd_exe, pkg_file, service_url, tags, update_latest_ref,
-               service_account):
+def upload_pkg(pkg_file, service_url, tags, update_latest_ref, service_account):
   """Uploads existing *.cipd file to the storage and tags it.
 
   Args:
-    cipd_exe: path to cipd client binary to use.
     pkg_file: path to *.cipd file to upload.
     service_url: URL of a package repository service.
     tags: a list of tags to attach to uploaded package instance.
@@ -893,7 +891,7 @@ def upload_pkg(cipd_exe, pkg_file, service_url, tags, update_latest_ref,
     args.extend(['-service-account-json', service_account])
   args.extend(['-hash-algo', HASH_ALGO])
   args.append(pkg_file)
-  exit_code, json_output = run_cipd(cipd_exe, 'pkg-register', args)
+  exit_code, json_output = run_cipd('pkg-register', args)
   if exit_code:
     print
     print >> sys.stderr, 'FAILED! ' * 10
@@ -903,63 +901,6 @@ def upload_pkg(cipd_exe, pkg_file, service_url, tags, update_latest_ref,
       service_url, info['package'], info['instance_id'])
   print '%s %s' % (info['package'], info['instance_id'])
   return info
-
-
-def build_cipd_client(go_workspace, out_dir):
-  """Builds cipd client binary for the host platform.
-
-  Ignores GOOS and GOARCH env vars. Puts the client binary into
-  '<out_dir>/.cipd_client/cipd_<digest>'.
-
-  This binary is used by build.py itself and later by test_packages.py.
-
-  Args:
-    go_workspace: path to Go workspace root (contains 'env.py', 'src', etc).
-    out_dir: build output directory, will be used to store the binary.
-
-  Returns:
-    Path to the built binary.
-  """
-  # To avoid rebuilding cipd client all the time, we cache it in out/*, using
-  # a combination of DEPS+deps.lock+bootstrap.py as a cache key (they define
-  # exact set of sources used to build the cipd binary).
-  #
-  # We can't just use the client in infra.git/cipd/* because it is built by this
-  # script itself: it introduced bootstrap dependency cycle in case we need to
-  # add a new platform or if we wipe cipd backend storage.
-  seed_paths = [
-    os.path.join(ROOT, 'DEPS'),
-    os.path.join(ROOT, 'go', 'deps.lock'),
-    os.path.join(ROOT, 'go', 'bootstrap.py'),
-  ]
-  digest = hashlib.sha1()
-  for p in seed_paths:
-    with open(p, 'rb') as f:
-      digest.update(f.read())
-  cache_key = digest.hexdigest()[:20]
-
-  # Already have it?
-  cipd_out_dir = os.path.join(out_dir, '.cipd_client')
-  cipd_exe = os.path.join(cipd_out_dir, 'cipd_%s%s' % (cache_key, EXE_SUFFIX))
-  if os.path.exists(cipd_exe):
-    return cipd_exe
-
-  # Nuke all previous copies, make sure out_dir exists.
-  if os.path.exists(cipd_out_dir):
-    for p in glob.glob(os.path.join(cipd_out_dir, 'cipd_*')):
-      os.remove(p)
-  else:
-    os.makedirs(cipd_out_dir)
-
-  # Build cipd client binary for the host platform.
-  run_go_build(
-      go_workspace,
-      GoEnviron.host_native(),
-      package='go.chromium.org/luci/cipd/client/cmd/cipd',
-      output=cipd_exe,
-      rebuild=True)
-
-  return cipd_exe
 
 
 def get_build_out_file(package_out_dir, pkg_def):
@@ -1097,9 +1038,6 @@ def run(
         (go_env['GOHOSTARCH'], expected_arch))
     return 1
 
-  # Build the cipd client needed later to build or upload packages.
-  cipd_exe = build_cipd_client(go_workspace, package_out_dir)
-
   # Build the world.
   if build:
     should_refresh_python = (
@@ -1108,6 +1046,10 @@ def run(
       not is_cross_compiling())
 
     build_callback(packages_to_visit, should_refresh_python)
+
+  # We are about to use a CIPD client, report its version.
+  print_title('CIPD client version')
+  subprocess.check_call(['cipd', 'version'])
 
   # Package it.
   failed = []
@@ -1120,7 +1062,7 @@ def run(
     try:
       info = None
       if build:
-        info = build_pkg(cipd_exe, pkg_def, out_file, package_vars)
+        info = build_pkg(pkg_def, out_file, package_vars)
       if upload:
         if pkg_def.uses_python_env and not builder:
           print ('Not uploading %s, since it uses a system Python enviornment '
@@ -1129,7 +1071,6 @@ def run(
           continue
 
         info = upload_pkg(
-            cipd_exe,
             out_file,
             service_url,
             tags,
