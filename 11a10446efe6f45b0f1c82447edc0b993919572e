@@ -52,6 +52,24 @@
       "parentUuid": "159d13aa_24537696",
       "revId": "11a10446efe6f45b0f1c82447edc0b993919572e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31b5e943_f1bb9cfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-01-06T00:27:59Z",
+      "side": 1,
+      "message": "https://crrev.com/c/2597065 landed three hours ago so we should be good to roll out newest version of depot_tools. I don\u0027t see reroll cl yet, will look in a bit what\u0027s going on.",
+      "parentUuid": "eef6ac60_90578773",
+      "revId": "11a10446efe6f45b0f1c82447edc0b993919572e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
