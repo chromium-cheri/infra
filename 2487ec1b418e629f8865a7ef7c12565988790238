@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b68cd2f8_ec1221f7",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/session.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-06T03:13:40Z",
+      "side": 1,
+      "message": "Shall we document this somewhere? Or at lease remind users that it must be 5 or more seconds in the error message.",
+      "range": {
+        "startLine": 184,
+        "startChar": 31,
+        "endLine": 184,
+        "endChar": 46
+      },
+      "revId": "2487ec1b418e629f8865a7ef7c12565988790238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c25f4f_2e64e00f",
+        "filename": "go/src/infra/cros/fleet/access/fleet.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-06T03:13:40Z",
+      "side": 1,
+      "message": "Use the key word \u0027MUST NOT\u0027 or \u0027SHALL NOT\u0027.",
+      "range": {
+        "startLine": 57,
+        "startChar": 16,
+        "endLine": 57,
+        "endChar": 22
+      },
+      "revId": "2487ec1b418e629f8865a7ef7c12565988790238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
