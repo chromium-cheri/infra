@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34c56755_4a49e622",
+        "filename": "go/src/infra/tools/dirmd/validate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-06T19:29:33Z",
+      "side": 1,
+      "message": "is this accidental?\n\nseems orthogonal to the intention of the CL and would be complete.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 52
+      },
+      "revId": "451397b7761ae668cbbac24dfd40d50ecaa2c6dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
