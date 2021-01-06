@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b297ab7d_84d76d1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-06T00:19:53Z",
+      "side": 1,
+      "message": "I\u0027ll validate in -dev before release. \n\nIs there a specific Tauto test I can run for that?\nWe\u0027ll want a test like that for crbug.com/1162114 as well.",
+      "parentUuid": "04ae6b34_f5575e01",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "7863583b7b609e1a90e7431e224244d98872739c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "44d35a61_af05284e",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f43d59c_7c42bfee",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/fetch-crashes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-06T00:19:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0a6ce19_661871e7",
+      "range": {
+        "startLine": 533,
+        "startChar": 53,
+        "endLine": 533,
+        "endChar": 76
+      },
+      "revId": "7863583b7b609e1a90e7431e224244d98872739c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23dd1736_7a78a30c",
@@ -94,6 +142,30 @@
       "writtenOn": "2020-12-28T16:58:03Z",
       "side": 1,
       "message": "here too",
+      "range": {
+        "startLine": 554,
+        "startChar": 15,
+        "endLine": 554,
+        "endChar": 36
+      },
+      "revId": "7863583b7b609e1a90e7431e224244d98872739c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b17c5f2f_ba5f8143",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/fetch-crashes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-06T00:19:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23dd1736_7a78a30c",
       "range": {
         "startLine": 554,
         "startChar": 15,
