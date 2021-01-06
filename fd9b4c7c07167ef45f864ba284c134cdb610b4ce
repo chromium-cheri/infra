@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff720c75_a962f9da",
+        "filename": "go/src/infra/tricium/functions/spellchecker/comment_formats.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-01-06T21:02:50Z",
+      "side": 1,
+      "message": "Do you want to keep everything indented the same?\nDo you want to keep the order sorted? It\u0027s \"somewhat sorted\"",
+      "revId": "fd9b4c7c07167ef45f864ba284c134cdb610b4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a80a7b0_7ed25303",
+        "filename": "go/src/infra/tricium/functions/spellchecker/test/Makefile.rules",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-01-06T21:02:50Z",
+      "side": 1,
+      "message": "Only one #?",
+      "revId": "fd9b4c7c07167ef45f864ba284c134cdb610b4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
