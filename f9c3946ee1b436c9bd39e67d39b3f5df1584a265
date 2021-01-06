@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "f9c3946ee1b436c9bd39e67d39b3f5df1584a265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77a290b4_b5417374",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2021-01-06T00:34:21Z",
+      "side": 1,
+      "message": "curious: Why is this needed?",
+      "range": {
+        "startLine": 108,
+        "startChar": 5,
+        "endLine": 108,
+        "endChar": 33
+      },
+      "revId": "f9c3946ee1b436c9bd39e67d39b3f5df1584a265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d42106_b2db5e1d",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2021-01-06T00:34:21Z",
+      "side": 1,
+      "message": "Why not put this on its own function?",
+      "range": {
+        "startLine": 109,
+        "startChar": 9,
+        "endLine": 109,
+        "endChar": 33
+      },
+      "revId": "f9c3946ee1b436c9bd39e67d39b3f5df1584a265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e4efa11_9fdd3ad6",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2021-01-06T00:34:21Z",
+      "side": 1,
+      "message": "Why? shouldn\u0027t this be already true if we are into this branch? \nAlso, it looks like this is not used below.",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 18
+      },
+      "revId": "f9c3946ee1b436c9bd39e67d39b3f5df1584a265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
