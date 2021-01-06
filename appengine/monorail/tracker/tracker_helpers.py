@@ -681,6 +681,8 @@ def ComputeNewQuotaBytesUsed(project, attachments):
   new_bytes_used = project.attachment_bytes_used + total_attach_size
   quota = (project.attachment_quota or
            tracker_constants.ISSUE_ATTACHMENTS_QUOTA_HARD)
+  print(quota)
+  print('chie')
   if new_bytes_used > quota:
     raise exceptions.OverAttachmentQuota(new_bytes_used - quota)
   return new_bytes_used
@@ -1461,6 +1463,33 @@ def PrepareIssueChanges(
   _EnforceNonMergeStatusDeltas(cnxn, issue_delta_pairs, services)
   _AssertIssueChangesValid(
       cnxn, issue_delta_pairs, services, comment_content=comment_content)
+
+  # TODO(crbug.com/monorail/8019): call _EnforceAttachmentQuotaLimits()
+
+
+def _EnforceAttachmentQuotaLimits(
+    cnxn, issue_delta_pairs, services, attachment_uploads):
+  # type: (MonorailConnection, Sequence[Tuple[Issue, IssueDelta]], Services
+  #     Optional[Sequence[work_env.AttachmentUpload]] -> Mapping[int, int]
+  """Assert that the attachments don't exceed project quotas."""
+  issue_count_by_pid = collections.defaultdict(int)
+  for issue, _delta in issue_delta_pairs:
+    issue_count_by_pid[issue.project_id] += 1
+
+  projects_by_id = services.project.GetProjects(cnxn, issue_count_by_pid.keys())
+
+  new_bytes_by_pid = {}
+  with exceptions.ErrorAggregator(exceptions.OverAttachmentQuota) as err_agg:
+    for pid, count in issue_count_by_pid.items():
+      project = projects_by_id[pid]
+      try:
+        new_bytes_used = ComputeNewQuotaBytesUsed(
+            project, attachment_uploads * count)
+        new_bytes_by_pid[pid] = new_bytes_used
+      except exceptions.OverAttachmentQuota:
+        err_agg.AddErrorMessage(
+            'Attachment quota exceeded for project {}', project.project_name)
+  return new_bytes_by_pid
 
 
 def _AssertIssueChangesValid(
