@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b6acb5d_c81efd63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-06T07:51:38Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "ee4d785f22ab585d2702fa468863f20cde130a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5bd3641_086cbbc9",
+        "filename": "go/src/infra/tools/dirmd/location_tag.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-06T07:51:38Z",
+      "side": 1,
+      "message": "this seems to be a scope creep, i.e. this function does more than it needs to.\nwhy not accept already-read mapping as parameter? Then the caller has more flexibility\n\nhttps://en.wikipedia.org/wiki/Single-responsibility_principle",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 2
+      },
+      "revId": "ee4d785f22ab585d2702fa468863f20cde130a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1feb87dc_194ca1a7",
+        "filename": "go/src/infra/tools/dirmd/location_tag.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-06T07:51:38Z",
+      "side": 1,
+      "message": "the order doesn\u0027t matter in this function, does it?\nit could be simpler: \n\n  for d, md :\u003d range mapping {",
+      "range": {
+        "startLine": 27,
+        "startChar": 27,
+        "endLine": 27,
+        "endChar": 39
+      },
+      "revId": "ee4d785f22ab585d2702fa468863f20cde130a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79b554cb_f2e04939",
+        "filename": "go/src/infra/tools/dirmd/location_tag.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-06T07:51:38Z",
+      "side": 1,
+      "message": "same here (SRP). if we return LocationTags_Repo, then the caller can easily add it to a LocationTags if they need to.\n\nthen we don\u0027t need repoKey param",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 7
+      },
+      "revId": "ee4d785f22ab585d2702fa468863f20cde130a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
