@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d3c169_a86357b0",
+        "filename": "go/src/infra/tools/dirmd/location_tag.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-01-07T06:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5bd3641_086cbbc9",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 2
+      },
+      "revId": "ee4d785f22ab585d2702fa468863f20cde130a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1feb87dc_194ca1a7",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd1aa0c_fb5695ee",
+        "filename": "go/src/infra/tools/dirmd/location_tag.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-01-07T06:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1feb87dc_194ca1a7",
+      "range": {
+        "startLine": 27,
+        "startChar": 27,
+        "endLine": 27,
+        "endChar": 39
+      },
+      "revId": "ee4d785f22ab585d2702fa468863f20cde130a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79b554cb_f2e04939",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-01-06T07:51:38Z",
       "side": 1,
       "message": "same here (SRP). if we return LocationTags_Repo, then the caller can easily add it to a LocationTags if they need to.\n\nthen we don\u0027t need repoKey param",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 7
+      },
+      "revId": "ee4d785f22ab585d2702fa468863f20cde130a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e540b80e_eff4f15d",
+        "filename": "go/src/infra/tools/dirmd/location_tag.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-01-07T06:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79b554cb_f2e04939",
       "range": {
         "startLine": 51,
         "startChar": 1,
