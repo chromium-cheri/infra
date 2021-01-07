@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c39289bd_616ea250",
+        "filename": "go/src/infra/tools/dirmd/location_tag.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-01-07T20:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4f73fba_80b4e15f",
+      "revId": "508395f3c08f9b4c2b19e3bb7da8c3f4de933436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20806e16_aa05355d",
@@ -49,6 +67,24 @@
       "writtenOn": "2021-01-07T20:22:05Z",
       "side": 1,
       "message": "curious why not pbutil.StringPairs(...)",
+      "revId": "508395f3c08f9b4c2b19e3bb7da8c3f4de933436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c0d891_0e9365d7",
+        "filename": "go/src/infra/tools/dirmd/location_tag_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-01-07T20:57:18Z",
+      "side": 1,
+      "message": "Ah, yes... Done.",
+      "parentUuid": "20806e16_aa05355d",
       "revId": "508395f3c08f9b4c2b19e3bb7da8c3f4de933436",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
