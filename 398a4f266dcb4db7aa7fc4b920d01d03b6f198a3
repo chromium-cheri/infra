@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b67ac90f_76882ec4",
+        "filename": "appengine/findit/libs/test_results/resultdb_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-01-07T01:09:53Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "398a4f266dcb4db7aa7fc4b920d01d03b6f198a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878a13c2_53837996",
+        "filename": "appengine/findit/libs/test_results/resultdb_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-01-07T01:09:53Z",
+      "side": 1,
+      "message": "Is this correct?",
+      "range": {
+        "startLine": 77,
+        "startChar": 26,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "398a4f266dcb4db7aa7fc4b920d01d03b6f198a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "461ac38d_e61c33d3",
+        "filename": "appengine/findit/libs/test_results/resultdb_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-01-07T01:09:53Z",
+      "side": 1,
+      "message": "naming nit: failure_logs?",
+      "range": {
+        "startLine": 88,
+        "startChar": 13,
+        "endLine": 88,
+        "endChar": 17
+      },
+      "revId": "398a4f266dcb4db7aa7fc4b920d01d03b6f198a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c7414ad_ce62eaf0",
+        "filename": "appengine/findit/libs/test_results/resultdb_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-01-07T01:09:53Z",
+      "side": 1,
+      "message": "use \"for tag in test_result.tags or []\"?\n\nSo L109-110 can be removed.\n\nAlso should we log when there\u0027s no test name?",
+      "range": {
+        "startLine": 111,
+        "startChar": 3,
+        "endLine": 111,
+        "endChar": 32
+      },
+      "revId": "398a4f266dcb4db7aa7fc4b920d01d03b6f198a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78d47c13_d3cecf25",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-01-07T01:09:53Z",
+      "side": 1,
+      "message": "I think this check is unnecessary.",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 16
+      },
+      "revId": "398a4f266dcb4db7aa7fc4b920d01d03b6f198a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbd6fba1_937bf835",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-01-07T01:09:53Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 77
+      },
+      "revId": "398a4f266dcb4db7aa7fc4b920d01d03b6f198a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
