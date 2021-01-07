@@ -83,6 +83,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4f4226a_4e6ebb6a",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-07T04:12:04Z",
+      "side": 1,
+      "message": "can we remove to avoid mistakes?",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 95
+      },
+      "revId": "df473857a8dcf818d383b011f93fb2176cd25118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb4afd0c_10d2a8f5",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-07T04:12:04Z",
+      "side": 1,
+      "message": "we should. not change state as part of deployment",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 61
+      },
+      "revId": "df473857a8dcf818d383b011f93fb2176cd25118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f41daea7_1a670227",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/add_labstation.go",
         "patchSetId": 3
