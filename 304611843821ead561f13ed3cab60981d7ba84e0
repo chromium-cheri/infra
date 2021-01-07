@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3872dd75_11a5e015",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-07T06:44:13Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "304611843821ead561f13ed3cab60981d7ba84e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cbcd636_27293774",
+        "filename": "go/src/infra/tools/dirmd/location_tag_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-07T06:44:13Z",
+      "side": 1,
+      "message": "ShouldResembleProto\n\nShouldResemble is not guaranteed to work correctly for protos",
+      "range": {
+        "startLine": 82,
+        "startChar": 11,
+        "endLine": 82,
+        "endChar": 25
+      },
+      "revId": "304611843821ead561f13ed3cab60981d7ba84e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
