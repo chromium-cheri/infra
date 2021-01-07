@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0704a909_e2d04fa4",
+        "filename": "appengine/monorail/framework/framework_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2021-01-07T03:28:54Z",
+      "side": 1,
+      "message": "it seems better to have this in the framework layer (not the business layer) .\nremoving the work_env.AttachmentUpload\nand all refs to it in the next CL",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 42
+      },
+      "revId": "43ba4f210289c16d801d1e96a89a0018ad5d91d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
