@@ -52,6 +52,24 @@
       "parentUuid": "aa7bce37_45b16522",
       "revId": "75e3ee8677646027efd8f10ca0800e64efd9c40e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d4a5309_21b115fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-01-07T00:44:00Z",
+      "side": 1,
+      "message": "Yes; you should do per-file directives to not be an OWNER for everything though",
+      "parentUuid": "78631308_d70979c2",
+      "revId": "75e3ee8677646027efd8f10ca0800e64efd9c40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
