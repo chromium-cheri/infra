@@ -16,6 +16,24 @@
       "message": "looks like a rebase failure with https://crrev.com/c/2613553?",
       "revId": "7950a2a4c1f82e00af13f60e56ad1ff05c184bb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acdaf05d_6ac5f06a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-01-07T20:39:32Z",
+      "side": 1,
+      "message": "Right - should be fixed now.",
+      "parentUuid": "0c0b2f21_af23a872",
+      "revId": "7950a2a4c1f82e00af13f60e56ad1ff05c184bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
