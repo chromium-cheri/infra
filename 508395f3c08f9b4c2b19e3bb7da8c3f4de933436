@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4f73fba_80b4e15f",
+        "filename": "go/src/infra/tools/dirmd/location_tag.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-07T20:27:38Z",
+      "side": 1,
+      "message": "s/empty heap/heap/",
+      "parentUuid": "04182e50_e8f9edfe",
+      "revId": "508395f3c08f9b4c2b19e3bb7da8c3f4de933436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20806e16_aa05355d",
         "filename": "go/src/infra/tools/dirmd/location_tag_test.go",
         "patchSetId": 7
