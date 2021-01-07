@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1511f4b9_a1fecbf9",
+        "filename": "appengine/findit/libs/test_results/resultdb_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-01-07T02:48:59Z",
+      "side": 1,
+      "message": "I think this is still applicable, as we have not fully implemented all functions in the base class yet: https://source.chromium.org/chromium/infra/infra/+/master:appengine/findit/libs/test_results/base_test_results.py;l\u003d7",
+      "parentUuid": "b67ac90f_76882ec4",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "398a4f266dcb4db7aa7fc4b920d01d03b6f198a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "878a13c2_53837996",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-07T01:09:53Z",
       "side": 1,
       "message": "Is this correct?",
+      "range": {
+        "startLine": 77,
+        "startChar": 26,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "398a4f266dcb4db7aa7fc4b920d01d03b6f198a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a3268ad_03035dd8",
+        "filename": "appengine/findit/libs/test_results/resultdb_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-01-07T02:48:59Z",
+      "side": 1,
+      "message": "Good catch. I changed it to defaultdict(dict)",
+      "parentUuid": "878a13c2_53837996",
       "range": {
         "startLine": 77,
         "startChar": 26,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a212f36_35459d45",
+        "filename": "appengine/findit/libs/test_results/resultdb_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-01-07T02:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "461ac38d_e61c33d3",
+      "range": {
+        "startLine": 88,
+        "startChar": 13,
+        "endLine": 88,
+        "endChar": 17
+      },
+      "revId": "398a4f266dcb4db7aa7fc4b920d01d03b6f198a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c7414ad_ce62eaf0",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-01-07T01:09:53Z",
       "side": 1,
       "message": "use \"for tag in test_result.tags or []\"?\n\nSo L109-110 can be removed.\n\nAlso should we log when there\u0027s no test name?",
+      "range": {
+        "startLine": 111,
+        "startChar": 3,
+        "endLine": 111,
+        "endChar": 32
+      },
+      "revId": "398a4f266dcb4db7aa7fc4b920d01d03b6f198a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deeff4ba_6bc6e863",
+        "filename": "appengine/findit/libs/test_results/resultdb_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-01-07T02:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c7414ad_ce62eaf0",
       "range": {
         "startLine": 111,
         "startChar": 3,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ba7ed51_44db2f96",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-01-07T02:48:59Z",
+      "side": 1,
+      "message": "I copied this from line 314. Should we remove the condition at line 314 as well?",
+      "parentUuid": "78d47c13_d3cecf25",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 16
+      },
+      "revId": "398a4f266dcb4db7aa7fc4b920d01d03b6f198a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbd6fba1_937bf835",
         "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
         "patchSetId": 8
@@ -129,6 +249,30 @@
       "writtenOn": "2021-01-07T01:09:53Z",
       "side": 1,
       "message": "remove?",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 77
+      },
+      "revId": "398a4f266dcb4db7aa7fc4b920d01d03b6f198a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51293acd_a66bc5ec",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-01-07T02:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbd6fba1_937bf835",
       "range": {
         "startLine": 103,
         "startChar": 0,
