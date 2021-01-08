@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74205a0f_0e29fcba",
+        "filename": "appengine/findit/services/swarmed_test_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-01-08T04:30:58Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 73,
+        "startChar": 49,
+        "endLine": 73,
+        "endChar": 50
+      },
+      "revId": "d581a9888a8763ab3c2151e25feda28feff867ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "157ade7f_45999a4e",
+        "filename": "appengine/findit/waterfall/flake/step_mapper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-01-08T04:30:58Z",
+      "side": 1,
+      "message": "nit: else?",
+      "range": {
+        "startLine": 141,
+        "startChar": 6,
+        "endLine": 141,
+        "endChar": 27
+      },
+      "revId": "d581a9888a8763ab3c2151e25feda28feff867ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
