@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd7f91ba_eee48f66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-08T10:12:55Z",
+      "side": 1,
+      "message": "Note: maskless update is from JSON file. As any maskless update request updates servo, deploy task is not skipped for them.",
+      "parentUuid": "42c4b0ae_bb416ce4",
+      "revId": "45eec088103f3f3c4f776d515acf4a2dab1c2389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27861286_42843b38",
