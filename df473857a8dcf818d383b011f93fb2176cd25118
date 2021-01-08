@@ -81,6 +81,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66518c6b_67e8d533",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-08T19:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad41b5f5_9f0fd347",
+      "range": {
+        "startLine": 57,
+        "startChar": 33,
+        "endLine": 57,
+        "endChar": 40
+      },
+      "revId": "df473857a8dcf818d383b011f93fb2176cd25118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82fc89cf_1f3e6398",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-08T19:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f5c2ed8_c30a38ec",
+      "range": {
+        "startLine": 57,
+        "startChar": 23,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "df473857a8dcf818d383b011f93fb2176cd25118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4f4226a_4e6ebb6a",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-01-07T04:12:04Z",
       "side": 1,
       "message": "can we remove to avoid mistakes?",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 95
+      },
+      "revId": "df473857a8dcf818d383b011f93fb2176cd25118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b3703e9_a4e83ed3",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-08T19:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4f4226a_4e6ebb6a",
       "range": {
         "startLine": 62,
         "startChar": 2,
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "077a6128_8d489d76",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-08T19:08:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fb4afd0c_10d2a8f5",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 61
+      },
+      "revId": "df473857a8dcf818d383b011f93fb2176cd25118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f41daea7_1a670227",
@@ -140,6 +236,24 @@
       "writtenOn": "2021-01-06T04:19:11Z",
       "side": 1,
       "message": "https://source.corp.google.com/chromium_infra/go/src/infra/cmd/shivas/ufs/subcmds/kvm/add_kvm.go;l\u003d136\n\nAdd checks similar to the above when input is csv or json.",
+      "revId": "df473857a8dcf818d383b011f93fb2176cd25118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae00041_1b6dfe36",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-08T19:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f41daea7_1a670227",
       "revId": "df473857a8dcf818d383b011f93fb2176cd25118",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
