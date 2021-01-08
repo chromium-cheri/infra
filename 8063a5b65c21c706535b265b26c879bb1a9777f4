@@ -16,6 +16,23 @@
       "message": "unit tests pass but haven\u0027t done end-to-end test with apps script because it\u0027s broken. ",
       "revId": "8063a5b65c21c706535b265b26c879bb1a9777f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ad624f_288a80b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2021-01-08T23:02:33Z",
+      "side": 1,
+      "message": "testAttachments() in apps script successfully attached\n\nhttps://37435-0aefcb7-tainted-jojwang-attachments-dot-monorail-dev.uc.r.appspot.com/p/monkeyrail/issues/detail?id\u003d55#c12\nand\nhttps://37435-0aefcb7-tainted-jojwang-attachments-dot-monorail-dev.uc.r.appspot.com/p/monkeyrail/issues/detail?id\u003d56#c5",
+      "revId": "8063a5b65c21c706535b265b26c879bb1a9777f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
