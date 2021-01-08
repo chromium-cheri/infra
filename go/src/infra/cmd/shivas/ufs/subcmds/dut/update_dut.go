@@ -7,6 +7,7 @@ package dut
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
@@ -72,7 +73,7 @@ var UpdateDUTCmd = &subcommands.Command{
 		c.Flags.StringVar(&c.servoSerial, "servo-serial", "", "serial number for the servo.")
 		c.Flags.StringVar(&c.servoSetupType, "servo-setup", "", "servo setup type. Allowed values are "+cmdhelp.ServoSetupTypeAllowedValuesString()+".")
 		c.Flags.Var(utils.CSVString(&c.pools), "pools", "comma seperated pools assigned to the DUT.")
-		c.Flags.StringVar(&c.rpm, "rpm", "", "rpm assigned to the DUT. "+cmdhelp.ClearFieldHelpText)
+		c.Flags.StringVar(&c.rpm, "rpm", "", "rpm assigned to the DUT. Clearing this field will delete rpm. "+cmdhelp.ClearFieldHelpText)
 		c.Flags.StringVar(&c.rpmOutlet, "rpm-outlet", "", "rpm outlet used for the DUT.")
 		c.Flags.StringVar(&c.deploymentTicket, "ticket", "", "the deployment ticket for this machine. "+cmdhelp.ClearFieldHelpText)
 		c.Flags.Var(utils.CSVString(&c.tags), "tags", "comma separated tags. You can only append new tags or delete all of them. "+cmdhelp.ClearFieldHelpText)
@@ -129,9 +130,13 @@ func (c *updateDUT) Run(a subcommands.Application, args []string, env subcommand
 }
 
 func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
+	// Using a map to collect deploy tasks. This ensures single deploy task per DUT.
+	var deployTasks map[string]*ufsAPI.UpdateMachineLSERequest
+
 	if err := c.validateArgs(); err != nil {
 		return err
 	}
+
 	ctx := cli.GetContext(a, c, env)
 	ns, err := c.envFlags.Namespace()
 	if err != nil {
@@ -151,9 +156,15 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 		fmt.Printf("Using swarming service %s \n", e.SwarmingService)
 	}
 
-	req, err := c.parseArgs()
+	requests, err := c.parseArgs()
 	if err != nil {
 		return err
+	}
+
+	deployTasks = make(map[string]*ufsAPI.UpdateMachineLSERequest)
+	for _, req := range requests {
+		// Collect all the duts into a map.
+		deployTasks[req.MachineLSE.GetName()] = req
 	}
 
 	// Update the UFS database if enabled.
@@ -163,14 +174,20 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 			Host:    e.UnifiedFleetService,
 			Options: site.DefaultPRPCOptions,
 		})
+		for _, req := range requests {
+			req.MachineLSE.Name = ufsUtil.AddPrefix(ufsUtil.MachineLSECollection, req.MachineLSE.Name)
 
-		if err := c.updateDUTToUFS(ctx, ic, req); err != nil {
-			return err
+			err := c.updateDUTToUFS(ctx, ic, req)
+			if err != nil {
+				fmt.Printf("Unable to update %s: %s\n", req.MachineLSE.GetHostname(), err.Error())
+				// Skip deploy task if there was an error updating to UFS.
+				delete(deployTasks, req.MachineLSE.GetHostname())
+			}
 		}
 	}
 
-	// Swarm a deploy task if enabled.
-	if c.isDeployTaskRequired(req) {
+	// Check and start deploy tasks for required DUTs.
+	if len(deployTasks) > 0 {
 		c.updateDeployActions()
 		tc, err := swarming.NewTaskCreator(ctx, &c.authFlags, e.SwarmingService)
 		if err != nil {
@@ -178,9 +195,19 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 		}
 		tc.LogdogService = e.LogdogService
 		tc.SwarmingServiceAccount = e.SwarmingServiceAccount
-		// Start a swarming deploy task for the DUT.
-		if err := c.deployDUTToSwarming(ctx, tc, req.GetMachineLSE()); err != nil {
-			return err
+
+		for _, req := range deployTasks {
+
+			if c.isDeployTaskRequired(req) {
+				err := c.deployDUTToSwarming(ctx, tc, req.MachineLSE)
+				if err != nil {
+					fmt.Printf("Unable to deploy task for %s: %s\n", req.MachineLSE.GetHostname(), err.Error())
+				}
+			}
+		}
+		// Display URL for all tasks if there are more than one.
+		if len(deployTasks) > 1 {
+			fmt.Printf("\nTriggered deployment task(s). Follow at: %s\n\n", tc.SessionTasksURL())
 		}
 	}
 
@@ -323,44 +350,94 @@ func containsAnyStrings(list []string, inputs ...string) bool {
 }
 
 // parseArgs reads input from the cmd line parameters and generates update dut request.
-func (c *updateDUT) parseArgs() (*ufsAPI.UpdateMachineLSERequest, error) {
+func (c *updateDUT) parseArgs() ([]*ufsAPI.UpdateMachineLSERequest, error) {
 	if c.newSpecsFile != "" {
 		if utils.IsCSVFile(c.newSpecsFile) {
-			return nil, fmt.Errorf("Not implemented yet")
+			return c.parseMCSV()
 		}
 		machineLse := &ufspb.MachineLSE{}
 		if err := utils.ParseJSONFile(c.newSpecsFile, machineLse); err != nil {
 			return nil, err
 		}
 		// json input updates without a mask.
-		return &ufsAPI.UpdateMachineLSERequest{
+		return []*ufsAPI.UpdateMachineLSERequest{{
 			MachineLSE: machineLse,
-		}, nil
+		}}, nil
 	}
 
-	lse, mask, err := c.initializeLSEAndMask()
+	lse, mask, err := c.initializeLSEAndMask(nil)
 	if err != nil {
 		return nil, err
 	}
-	return &ufsAPI.UpdateMachineLSERequest{
+	return []*ufsAPI.UpdateMachineLSERequest{{
 		MachineLSE: lse,
 		UpdateMask: mask,
-	}, nil
+	}}, nil
 }
 
-// initializeLSEAndMask reads inputs from cmd line inputs and generates LSE and corresponding mask.
-func (c *updateDUT) initializeLSEAndMask() (*ufspb.MachineLSE, *field_mask.FieldMask, error) {
+// parseMCSV generates update request from mcsv file.
+func (c *updateDUT) parseMCSV() ([]*ufsAPI.UpdateMachineLSERequest, error) {
+	records, err := utils.ParseMCSVFile(c.newSpecsFile)
+	if err != nil {
+		return nil, err
+	}
+	var requests []*ufsAPI.UpdateMachineLSERequest
+	for i, rec := range records {
+		if i == 0 && utils.LooksLikeHeader(rec) {
+			if err := utils.ValidateSameStringArray(mcsvFields, rec); err != nil {
+				return nil, err
+			}
+			continue
+		}
+		recMap := make(map[string]string)
+		for j, title := range mcsvFields {
+			recMap[title] = rec[j]
+		}
+		lse, mask, err := c.initializeLSEAndMask(recMap)
+		if err != nil {
+			// Print the error and the line number and continue to next one.
+			fmt.Printf("Error [%s:%v]: %s\n", c.newSpecsFile, i+1, err.Error())
+			continue
+		}
+		requests = append(requests, &ufsAPI.UpdateMachineLSERequest{
+			MachineLSE: lse,
+			UpdateMask: mask,
+		})
+	}
+	return requests, nil
+}
+
+func (c *updateDUT) initializeLSEAndMask(recMap map[string]string) (*ufspb.MachineLSE, *field_mask.FieldMask, error) {
 	var name, servo, servoSerial, servoSetup, rpmHost, rpmOutlet string
-	var machines, pools []string
-	// command line parameters
-	name = c.hostname
-	servo = c.servo
-	servoSerial = c.servoSerial
-	servoSetup = c.servoSetupType
-	rpmHost = c.rpm
-	rpmOutlet = c.rpmOutlet
-	machines = []string{c.machine}
-	pools = c.pools
+	var pools, machines []string
+	if recMap != nil {
+		// CSV map. Assign all the params to the variables.
+		name = recMap["name"]
+		// Generate cmdline servo input. This allows for easier validation and assignment.
+		if recMap["servo_host"] != "" || recMap["servo_port"] != "" {
+			servo = fmt.Sprintf("%s:%s", recMap["servo_host"], recMap["servo_port"])
+		}
+		servoSerial = recMap["servo_serial"]
+		if recMap["servo_setup"] != "" {
+			servoSetup = appendServoSetupPrefix(recMap["servo_setup"])
+		}
+		rpmHost = recMap["rpm_host"]
+		rpmOutlet = recMap["rpm_outlet"]
+		machines = []string{recMap["asset"]}
+		pools = strings.Fields(recMap["pools"])
+	} else {
+		// command line parameters. Update vars with the correct values.
+		name = c.hostname
+		servo = c.servo
+		servoSerial = c.servoSerial
+		if c.servoSetupType != "" {
+			servoSetup = appendServoSetupPrefix(c.servoSetupType)
+		}
+		rpmHost = c.rpm
+		rpmOutlet = c.rpmOutlet
+		machines = []string{c.machine}
+		pools = c.pools
+	}
 
 	// Generate lse and mask
 	lse := &ufspb.MachineLSE{
@@ -386,9 +463,10 @@ func (c *updateDUT) initializeLSEAndMask() (*ufspb.MachineLSE, *field_mask.Field
 	// Check if machines are being updated.
 	if len(machines) > 0 && machines[0] != "" {
 		lse.Machines = machines
-		mask.Paths = append(mask.Paths, "machines")
+		mask.Paths = append(mask.Paths, machinesPath)
 	}
 
+	// Check and update pools if required.
 	if len(pools) > 0 && pools[0] != "" {
 		mask.Paths = append(mask.Paths, poolsPath)
 		lse.GetChromeosMachineLse().GetDeviceLse().GetDut().Pools = pools
