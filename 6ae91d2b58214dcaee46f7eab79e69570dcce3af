@@ -16,6 +16,57 @@
       "message": "I did a draft implementation with nic commands. Let me know if this is sufficient and I\u0027ll implement for all the other subcmds. Also is the wording ok for the error?",
       "revId": "6ae91d2b58214dcaee46f7eab79e69570dcce3af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6394806a_66e474b1",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/nic/add_nic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-08T03:58:34Z",
+      "side": 1,
+      "message": "validate after line 115. This will cover interactive/json/commandline inputs.\n\nAlso add the same validation for CreateRequest/UpdateRequest on server side\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+      "revId": "6ae91d2b58214dcaee46f7eab79e69570dcce3af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "116b7cda_c498e4ea",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/nic/update_nic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-08T03:58:34Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "6ae91d2b58214dcaee46f7eab79e69570dcce3af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d631924_d79c7667",
+        "filename": "go/src/infra/cmd/shivas/utils/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-08T03:58:34Z",
+      "side": 1,
+      "message": "Move this to server side UFS - https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/util/input.go\n\nUse it for both client and server side validation.",
+      "revId": "6ae91d2b58214dcaee46f7eab79e69570dcce3af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
