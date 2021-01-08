@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb08bc73_d3cca348",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-08T15:35:59Z",
+      "side": 1,
+      "message": "Note: There are two types of update for DUT: mask and maskless.\n\nMaskless update: Calling UpdateMachineLSE with mask \u003d\u003d nil will replace the given machineLSE as is in UFS.\n\nMask update: Calling UpdateMachineLSE with mask !\u003d nil will only replace those paths that are included in the mask.Paths.\n\nThe deployment task is determined by the following logic.\nMaskless update: Need to run deploy task. This is because even if servo is not updated (same data as existing servo), clearDeployTask will be run clearing servoTopology and type. Therefore it\u0027s required to run deploy task to update servo. This is only done for JSON file updates. This is still redundant is if there is no servo assigned to DUT and we update with servo \u003d\u003d nil. \n\nMaskUpdate: Need to run deploy task if the mask contains any servo, rpm or asset(machine) update.\n\nOne more possible approach is to run deploy task by default. Change isDeployTaskRequired to skipDeployTask and generate logic to skip deploy. These two approaches are equivalent. For the former(isDeployTaskRequired) we need to check if servo/rpm/asset is being updated and for the latter(skipDeployTask) we need to check if the servo/rpm/asset is not being updated.",
+      "revId": "c67fc939f3d8b6f99a5fed0f99d2b89fcaecf9cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
