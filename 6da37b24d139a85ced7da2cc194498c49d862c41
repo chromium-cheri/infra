@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65ab60d7_5884a907",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-08T03:51:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49635381_da77d8d9",
+      "range": {
+        "startLine": 197,
+        "startChar": 69,
+        "endLine": 197,
+        "endChar": 73
+      },
+      "revId": "6da37b24d139a85ced7da2cc194498c49d862c41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50695d15_1d1ef7f2",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-01-08T03:37:59Z",
       "side": 1,
       "message": "a.Type?. It probably works because CreateAsset returns the same instance. But, better to use \u0027a\u0027 as that is what is getting updated.",
+      "range": {
+        "startLine": 281,
+        "startChar": 3,
+        "endLine": 281,
+        "endChar": 35
+      },
+      "revId": "6da37b24d139a85ced7da2cc194498c49d862c41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ffbb5ec_2e51a7ad",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-08T03:51:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50695d15_1d1ef7f2",
       "range": {
         "startLine": 281,
         "startChar": 3,
