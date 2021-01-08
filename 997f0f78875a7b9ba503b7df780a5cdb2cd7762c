@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7779de71_e6cdef58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-08T08:19:34Z",
+      "side": 1,
+      "message": "Split from crrev.com/c/2597191. Adds support for cmdline servo updates.",
+      "revId": "997f0f78875a7b9ba503b7df780a5cdb2cd7762c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
