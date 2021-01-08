@@ -107,6 +107,9 @@ func (c *updateNic) innerRun(a subcommands.Application, args []string, env subco
 			}
 		} else {
 			c.parseArgs(&nic)
+			if !utils.ValidateTags(nic.Tags) {
+				return errors.New(fmt.Sprintf("tags field contains invalidate characters."))
+			}
 		}
 	}
 	if err := utils.PrintExistingNic(ctx, ic, nic.Name); err != nil {

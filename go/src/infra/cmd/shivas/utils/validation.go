@@ -9,7 +9,8 @@ import (
 )
 
 const (
-	notFound string = "Entity not found"
+	notFound        string = "Entity not found"
+	invalidTagChars string = "="
 )
 
 // EntityExists checks if the given resource exists in the system
@@ -208,6 +209,16 @@ func VlanExists(ctx context.Context, ic UfleetAPI.FleetClient, name string) bool
 	})
 	if err != nil && (strings.Contains(err.Error(), notFound) || strings.Contains(err.Error(), UfleetAPI.InvalidCharacters)) {
 		return false
+	}
+	return true
+}
+
+// ValidateTags checks if the tags contain only valid characters
+func ValidateTags(tags []string) bool {
+	for _, t := range tags {
+		if strings.ContainsAny(t, invalidTagChars) {
+			return false
+		}
 	}
 	return true
 }

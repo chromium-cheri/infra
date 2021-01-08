@@ -108,6 +108,9 @@ func (c *addNic) innerRun(a subcommands.Application, args []string, env subcomma
 			}
 		} else {
 			c.parseArgs(&nic)
+			if !utils.ValidateTags(nic.Tags) {
+				return errors.New(fmt.Sprintf("tags field contains invalidate characters."))
+			}
 		}
 	}
 	res, err := ic.CreateNic(ctx, &ufsAPI.CreateNicRequest{
