@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c4b0ae_bb416ce4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-08T10:09:38Z",
+      "side": 1,
+      "message": "Removed ignore-deploy. Must be simpler now.",
+      "parentUuid": "20ece018_2e6a3f0e",
+      "revId": "45eec088103f3f3c4f776d515acf4a2dab1c2389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27861286_42843b38",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-01-08T08:57:02Z",
       "side": 1,
       "message": "i thought we will calc it based on provided details?",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 90
+      },
+      "revId": "45eec088103f3f3c4f776d515acf4a2dab1c2389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af7f64dc_40d21d57",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-08T10:09:38Z",
+      "side": 1,
+      "message": "Removed it",
+      "parentUuid": "27861286_42843b38",
       "range": {
         "startLine": 62,
         "startChar": 2,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ebeadbf_c3b446f9",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-08T10:09:38Z",
+      "side": 1,
+      "message": "Yes. It\u0027s possible to update servo using newSpecsFile.",
+      "parentUuid": "095c634f_cb658167",
+      "range": {
+        "startLine": 171,
+        "startChar": 4,
+        "endLine": 171,
+        "endChar": 20
+      },
+      "revId": "45eec088103f3f3c4f776d515acf4a2dab1c2389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dfda0a4_0888c270",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
         "patchSetId": 6
@@ -77,6 +143,30 @@
       "writtenOn": "2021-01-08T08:57:02Z",
       "side": 1,
       "message": "move it upper to execute for all cases?",
+      "range": {
+        "startLine": 309,
+        "startChar": 1,
+        "endLine": 310,
+        "endChar": 24
+      },
+      "revId": "45eec088103f3f3c4f776d515acf4a2dab1c2389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d31e3ca9_e39d47c0",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-08T10:09:38Z",
+      "side": 1,
+      "message": "Should have been removed. It\u0027s done before deploy. Removed",
+      "parentUuid": "8dfda0a4_0888c270",
       "range": {
         "startLine": 309,
         "startChar": 1,
