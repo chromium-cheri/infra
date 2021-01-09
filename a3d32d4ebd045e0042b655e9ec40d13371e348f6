@@ -46,6 +46,30 @@
       },
       "revId": "a3d32d4ebd045e0042b655e9ec40d13371e348f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70940d4a_64f6a551",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-09T02:53:48Z",
+      "side": 1,
+      "message": "2619179: UFS: hwid,sino,sku as output only fields for Machine | https://chromium-review.googlesource.com/c/infra/infra/+/2619179",
+      "parentUuid": "3d0cdedb_b6fb90b1",
+      "range": {
+        "startLine": 241,
+        "startChar": 25,
+        "endLine": 241,
+        "endChar": 58
+      },
+      "revId": "a3d32d4ebd045e0042b655e9ec40d13371e348f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
