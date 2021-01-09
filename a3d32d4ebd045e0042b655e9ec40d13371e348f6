@@ -22,6 +22,30 @@
       },
       "revId": "a3d32d4ebd045e0042b655e9ec40d13371e348f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d0cdedb_b6fb90b1",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-09T02:35:37Z",
+      "side": 1,
+      "message": "I need to make the change in UpdateMachine as well to forbid the user. Missed it.\n\nFor OSlab, they wont be operating anything w.r.t Machine. Its only Asset and DUT.\nWe internally create Machine for an Asset(DUt/Labstation)",
+      "parentUuid": "d6eb5b98_d781dac9",
+      "range": {
+        "startLine": 241,
+        "startChar": 25,
+        "endLine": 241,
+        "endChar": 58
+      },
+      "revId": "a3d32d4ebd045e0042b655e9ec40d13371e348f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
