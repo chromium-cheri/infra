@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a5b60f3_d0c0c000",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-09T00:44:59Z",
+      "side": 1,
+      "message": "Initialize list vars[chameleons, cameras, cables] for the struct here. Otherwise it crashes sometimes trying to read default values.",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 50,
+        "endChar": 29
+      },
+      "revId": "556a2607be949f2688347e86e4d1635853eaee63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
