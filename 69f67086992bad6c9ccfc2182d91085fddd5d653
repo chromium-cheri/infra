@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b19ea092_2673fb08",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-09T06:43:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e3eab2b1_c0331d88",
+      "range": {
+        "startLine": 147,
+        "startChar": 57,
+        "endLine": 147,
+        "endChar": 78
+      },
+      "revId": "69f67086992bad6c9ccfc2182d91085fddd5d653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21f15905_898ce2f9",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "For update dut servo verification is done here https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/unifiedfleet/app/controller/dut.go;l\u003d87. This checks if the servo host:port is assigned to any other DUT.\nWe also check if the servo we are adding already exists on the labstation to the DUT https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/unifiedfleet/app/controller/machine_lse.go;l\u003d869?q\u003dreplaceServoEntryInLabstation\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra. However, the servo uniqueness ie if the servo serial is unique on all UFS is not checked. \n\nPlease let us know if you have any other concerns with the UFS update",
       "parentUuid": "21f15905_898ce2f9",
+      "range": {
+        "startLine": 204,
+        "startChar": 1,
+        "endLine": 204,
+        "endChar": 42
+      },
+      "revId": "69f67086992bad6c9ccfc2182d91085fddd5d653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dfa473d_f1a90e4c",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-09T06:43:46Z",
+      "side": 1,
+      "message": "Tall with Anu and will be another CL to make duplicate check by servo_port/servo_serial in scope of servo_host.\nDone.",
+      "parentUuid": "bb13559f_a003cfcb",
       "range": {
         "startLine": 204,
         "startChar": 1,
