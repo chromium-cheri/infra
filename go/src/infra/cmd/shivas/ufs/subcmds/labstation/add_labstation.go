@@ -96,7 +96,7 @@ type addLabstation struct {
 
 var mcsvFields = []string{
 	"name",
-	"machine",
+	"asset",
 	"rpm_host",
 	"rpm_outlet",
 	"pools",
