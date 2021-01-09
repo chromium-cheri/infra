@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6eb5b98_d781dac9",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/iv2.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-01-09T01:32:18Z",
+      "side": 1,
+      "message": "so we allow user to update hwid/sku/macaddress (we don\u0027t forbidden this behaviour in controller layer) if needed but we don\u0027t allow asset (we forbidden this in controller layer)?",
+      "range": {
+        "startLine": 241,
+        "startChar": 25,
+        "endLine": 241,
+        "endChar": 58
+      },
+      "revId": "a3d32d4ebd045e0042b655e9ec40d13371e348f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
