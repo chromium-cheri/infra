@@ -138,7 +138,11 @@ def FindMatchingWaterfallStep(build_step, test_name):
           task_id, http_client)
       if not test_result_object:
         build_step.supported = False
+<<<<<<< HEAD
       else:
+=======
+      if test_result_object:
+>>>>>>> b3242e8b89 ([Findit][Isolate] Return test result object instead of dict in GetSwarmingTaskDataAndResult)
         test_result_object.partial_result = True
         if not step_util.IsStepSupportedByFindit(
             test_result_object,

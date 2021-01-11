@@ -61,6 +61,20 @@ class ResultDBTestResults(BaseTestResults):
       return result["test_type"]
     return ResultDBTestType.OTHER
 
+  def GetClassifiedTestResults(self):
+    """Parses ResultDB results, counts and classifies test results.
+    Also counts number of expected and unexpected results for each test.
+
+    Returns:
+      (ClassifiedTestResults) An object with information for each test:
+      * total_run: total number of runs,
+      * num_expected_results: total number of runs with expected results,
+      * num_unexpected_results: total number of runs with unexpected results,
+      * results: classified test results in 5 groups: passes, failures, skips,
+        unknowns, notruns.
+    """
+    pass
+
   @staticmethod
   def group_test_results_by_test_id(test_results):
     """Returns a dictionary of
@@ -70,6 +84,7 @@ class ResultDBTestResults(BaseTestResults):
         "reliable_failure": whether the test fail consistently
         "failure_logs": array of failure logs
         "test_type": type of test
+        "classified_test_results": ClassifiedTestResults for the test
       }
     }
     Arguments:
@@ -84,17 +99,26 @@ class ResultDBTestResults(BaseTestResults):
         results[test_id] = {
             "test_name":
                 ResultDBTestResults.test_name_for_test_result(test_result),
-            "reliable_failure":
-                is_failure,
+            "reliable_failure": is_failure,
             "failure_logs": [log] if is_failure else [],
             "test_type":
                 ResultDBTestResults.test_type_for_test_result(test_result),
+            "total_run": 0,
+            "num_expected_results": 0,
+            "num_unexpected_results": 0,
+            "classified_results": defaultdict(int),
         }
       else:
         results[test_id]["reliable_failure"] = results[test_id][
             "reliable_failure"] and is_failure
         if is_failure:
           results[test_id]["failure_logs"].append(log)
+      results[test_id]["total_run"] += 1
+      if test_result.expected:
+        results[test_id]["num_expected_results"] += 1
+      else:
+        results[test_id]["num_unexpected_results"] += 1
+      
     return results
 
   @staticmethod
