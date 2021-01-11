@@ -330,7 +330,7 @@ import:
   version: master
   repo: https://go.googlesource.com/lint.git
 - package: golang.org/x/crypto
-  version: master
+  version: 9e8e0b390897c84cad53ebe9ed2d1d331a5394d9
   repo: https://go.googlesource.com/crypto.git
   subpackages:
   - ssh/terminal
@@ -578,7 +578,7 @@ import:
   version: master
   repo: https://chromium.googlesource.com/external/github.com/google/shlex.git
 - package: golang.org/x/term
-  version: master
+  version: c955d0b553c8bdbd6b706f42bc6fea84ea58a6e1
   repo: https://go.googlesource.com/term.git
 - package: go.etcd.io/bbolt
   version: master

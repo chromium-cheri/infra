@@ -1,8 +1,8 @@
-hash: 29c6133008f6d3e7c9e9bbefede5b9e19aa6709c4362cc2c8b6ef5d447c7a53e
-updated: 2021-01-08T09:51:40.815295472+09:00
+hash: 336cd30bcbee32b22a21ca7d6f668542e622f2a7c827bc8a865cb6517b65447f
+updated: 2021-01-11T15:01:33.90012139-08:00
 imports:
 - name: cloud.google.com/go
-  version: f09c9435e0a6b7c63b8c86fcaba376219c6c7a82
+  version: ac85c2e6eda061aaa3fcea37e513b3add8220909
   repo: https://code.googlesource.com/gocloud.git
   subpackages:
   - bigtable
@@ -29,13 +29,13 @@ imports:
   version: 1edb62f3185db2bf621d84de5fcfbd12fdc8796f
   repo: https://chromium.googlesource.com/external/github.com/aws/aws-sdk-go.git
 - name: github.com/bazelbuild/buildtools
-  version: 174cbb4ba7d15a3ad029c2e4ee4f30ea4d76edce
+  version: e11f50fc5dd3eea7cef1da1da70de29521562b99
   repo: https://chromium.googlesource.com/external/github.com/bazelbuild/buildtools.git
 - name: github.com/bazelbuild/remote-apis
   version: 9e72daff42c941baaf43a4c370e2607a984c58a7
   repo: https://chromium.googlesource.com/external/github.com/bazelbuild/remote-apis.git
 - name: github.com/bazelbuild/remote-apis-sdks
-  version: 58ec3708fd9525f8a2e501df74b10e95083d49d8
+  version: e764324936434b676cbb4791d74642249be51a44
   repo: https://chromium.googlesource.com/external/github.com/bazelbuild/remote-apis-sdks.git
 - name: github.com/beorn7/perks
   version: 37c8de3658fcb183f997c4e13e8337516ab753e6
@@ -231,7 +231,7 @@ imports:
   version: 80517062f582ea3340cd4baf70e86d539ae7d84d
   repo: https://chromium.googlesource.com/external/github.com/kisielk/gotool.git
 - name: github.com/klauspost/compress
-  version: 39a5f72b371c3ae939c279678a03ccf10ab19bf5
+  version: b45090ed3abc972bad41fce9768ed2cd27591673
   repo: https://chromium.googlesource.com/external/github.com/klauspost/compress.git
   subpackages:
   - zlib
@@ -436,12 +436,12 @@ imports:
   version: e81fc95f7bd5bb1495fe69f27c1a99fcc77caa48
   repo: https://chromium.googlesource.com/external/github.com/google/starlark-go.git
 - name: golang.org/x/build
-  version: 0a4bf693f6139da99647cdcccd3fd0b8a6fbfd70
+  version: 789b9298d832791dabdbac856c1d2b52c668c0d9
   repo: https://go.googlesource.com/build.git
   subpackages:
   - gerrit
 - name: golang.org/x/crypto
-  version: eec23a3978adcfd26c29f4153eaa3e3d9b2cc53a
+  version: 9e8e0b390897c84cad53ebe9ed2d1d331a5394d9
   repo: https://go.googlesource.com/crypto.git
   subpackages:
   - ssh/terminal
@@ -480,13 +480,13 @@ imports:
   subpackages:
   - errgroup
 - name: golang.org/x/sys
-  version: 16f7687f5001b816ff9f6b586071238941e88a9d
+  version: 789bb1bd4061037aab923f91266e7b94b91f0eb5
   repo: https://go.googlesource.com/sys.git
   subpackages:
   - unix
   - windows
 - name: golang.org/x/term
-  version: 2321bbc49cbf8303ea9834c419750e793e31be73
+  version: c955d0b553c8bdbd6b706f42bc6fea84ea58a6e1
   repo: https://go.googlesource.com/term.git
 - name: golang.org/x/text
   version: 75a595aef632b07c6eeaaa805adb6f0f66e4130e
@@ -495,7 +495,7 @@ imports:
   version: 7e3f01d253248a0a5694eb5b7376dfea18b6397e
   repo: https://go.googlesource.com/time.git
 - name: golang.org/x/tools
-  version: 4ed967dd8efff4825c99d25809154e3f5ac7a6b3
+  version: d33bae44145976eef532d701e198661ce80178e1
   repo: https://go.googlesource.com/tools.git
   subpackages:
   - cmd/callgraph
@@ -541,13 +541,13 @@ imports:
   - urlfetch
   - user
 - name: google.golang.org/genproto
-  version: 07624b53cd921588a33fb054daf88653756c8539
+  version: c7d5778d165c167459b84bdddd924200bbaf6c8f
   repo: https://chromium.googlesource.com/external/github.com/googleapis/go-genproto.git
   subpackages:
   - googleapis/...
   - protobuf/...
 - name: google.golang.org/grpc
-  version: 0bd76be2bb6b62dba23cef0454c86e97304ac58a
+  version: 4cf4a98505bcdfb27ea2a5427b6e5a2d143dd060
   repo: https://chromium.googlesource.com/external/github.com/grpc/grpc-go.git
   subpackages:
   - codes
