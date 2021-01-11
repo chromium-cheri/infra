@@ -395,7 +395,7 @@ def _source_upload(api, checkout_dir,
         # building the source CIPDSpec into a source type package
         source_cipd_spec.build(
             root=checkout_dir,
-            install_mode=None,
+            install_mode='copy',
             version_file=None,
             exclusions=['\.git'] if method_name == 'git' else [])
         extra_tags = {'external_hash': external_hash} if external_hash else {}
