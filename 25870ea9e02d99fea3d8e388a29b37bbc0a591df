@@ -46,6 +46,30 @@
       },
       "revId": "25870ea9e02d99fea3d8e388a29b37bbc0a591df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8f44f45_48b07544",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-11T19:17:48Z",
+      "side": 1,
+      "message": "Instead of failing, shivas can just ignore updating UFS and proceed with deploy?",
+      "parentUuid": "43cf974e_50333f2f",
+      "range": {
+        "startLine": 309,
+        "startChar": 54,
+        "endLine": 309,
+        "endChar": 65
+      },
+      "revId": "25870ea9e02d99fea3d8e388a29b37bbc0a591df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
