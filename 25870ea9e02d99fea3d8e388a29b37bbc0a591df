@@ -94,6 +94,30 @@
       },
       "revId": "25870ea9e02d99fea3d8e388a29b37bbc0a591df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff0a9263_c79ef40d",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-11T22:04:30Z",
+      "side": 1,
+      "message": "I\u0027d rather not do that. The results can be interpreted differently in scenarios where both valid updates and deploy only updates are input in a csv. User can assume that the update happened successfully (Which means pretty much clearing the DUT record) instead of it being a deploy only thing. \n\nSkylab handles this by comparing the existing proto from the database to the new one provided. It will perform an update if there is any change in the proto else it only starts deployment task. That logic will not work here.",
+      "parentUuid": "535f7172_999350cf",
+      "range": {
+        "startLine": 309,
+        "startChar": 54,
+        "endLine": 309,
+        "endChar": 65
+      },
+      "revId": "25870ea9e02d99fea3d8e388a29b37bbc0a591df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
