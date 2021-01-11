@@ -118,6 +118,30 @@
       },
       "revId": "25870ea9e02d99fea3d8e388a29b37bbc0a591df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8424edf6_ce103a06",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-11T23:36:06Z",
+      "side": 1,
+      "message": "for clearing it is \"-\" right? So user will know that they are not clearing any field and deploying only.",
+      "parentUuid": "ff0a9263_c79ef40d",
+      "range": {
+        "startLine": 309,
+        "startChar": 54,
+        "endLine": 309,
+        "endChar": 65
+      },
+      "revId": "25870ea9e02d99fea3d8e388a29b37bbc0a591df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
