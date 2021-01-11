@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "886d42f7_9bb82431",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-11T21:39:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "033b2e20_7c829a99",
+      "range": {
+        "startLine": 302,
+        "startChar": 30,
+        "endLine": 302,
+        "endChar": 41
+      },
+      "revId": "50075504fbae63615c7d43e81c9b494e2d176f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9241df81_82ea2a66",
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "125aae00_623b895d",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-11T21:39:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9241df81_82ea2a66",
+      "revId": "50075504fbae63615c7d43e81c9b494e2d176f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b17c4df0_d4bdc984",
@@ -88,6 +130,24 @@
       "writtenOn": "2021-01-11T18:06:10Z",
       "side": 1,
       "message": "Remove duplicate check at line 204",
+      "revId": "50075504fbae63615c7d43e81c9b494e2d176f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cd18a31_4252ba68",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-11T21:39:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b17c4df0_d4bdc984",
       "revId": "50075504fbae63615c7d43e81c9b494e2d176f63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
