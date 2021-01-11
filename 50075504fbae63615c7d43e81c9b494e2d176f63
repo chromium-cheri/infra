@@ -16,6 +16,57 @@
       "message": "LGTM. Wait for Otabek +1",
       "revId": "50075504fbae63615c7d43e81c9b494e2d176f63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48358c7c_829a54f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-11T18:06:10Z",
+      "side": 1,
+      "message": "Consider testing it with local ufs dev to make sure it works fine.",
+      "revId": "50075504fbae63615c7d43e81c9b494e2d176f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9241df81_82ea2a66",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-11T18:06:10Z",
+      "side": 1,
+      "message": "Remove duplicate c.servoSerial check at line 186.",
+      "revId": "50075504fbae63615c7d43e81c9b494e2d176f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b17c4df0_d4bdc984",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-11T18:06:10Z",
+      "side": 1,
+      "message": "Remove duplicate check at line 204",
+      "revId": "50075504fbae63615c7d43e81c9b494e2d176f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
