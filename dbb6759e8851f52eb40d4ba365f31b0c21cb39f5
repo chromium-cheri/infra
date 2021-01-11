@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "574706d4_6a511e43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-01-11T18:31:27Z",
+      "side": 1,
+      "message": "Looks correct to me; As an optional nit you could add more information.",
+      "revId": "dbb6759e8851f52eb40d4ba365f31b0c21cb39f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9520cc_e3b4037b",
+        "filename": "go/src/infra/tricium/functions/objective-c-style/objective_c_style.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-01-11T18:31:27Z",
+      "side": 1,
+      "message": "All properties? Are properties with \"delegate;\" a special kind of property in objective C?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 82
+      },
+      "revId": "dbb6759e8851f52eb40d4ba365f31b0c21cb39f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a495ece3_265790cb",
+        "filename": "go/src/infra/tricium/functions/objective-c-style/objective_c_style.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-01-11T18:31:27Z",
+      "side": 1,
+      "message": "Nit (here and below): for consistency use full sentences in comments like this (with capital letter and period).",
+      "revId": "dbb6759e8851f52eb40d4ba365f31b0c21cb39f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "653e74fb_20d4129b",
+        "filename": "go/src/infra/tricium/functions/objective-c-style/objective_c_style.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-01-11T18:31:27Z",
+      "side": 1,
+      "message": "Although this might be clear for people familiar with objective C, I think it might be helpful to add a link to more context or information about strong vs weak delegate properties.",
+      "revId": "dbb6759e8851f52eb40d4ba365f31b0c21cb39f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d365d6d_0bbdf52c",
+        "filename": "go/src/infra/tricium/functions/objective-c-style/objective_c_style.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-01-11T18:31:27Z",
+      "side": 1,
+      "message": "spelling",
+      "range": {
+        "startLine": 120,
+        "startChar": 20,
+        "endLine": 120,
+        "endChar": 30
+      },
+      "revId": "dbb6759e8851f52eb40d4ba365f31b0c21cb39f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
