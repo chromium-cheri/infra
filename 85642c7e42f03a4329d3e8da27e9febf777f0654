@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37870db8_9f5cbb7a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-11T19:03:51Z",
+      "side": 1,
+      "message": "Need this here https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/machine_lse.go;l\u003d224\n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/machine_lse.go;l\u003d232\n\nRefer this flow and also make changes for UpdateDut",
+      "revId": "85642c7e42f03a4329d3e8da27e9febf777f0654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe5db3b4_4bf080f8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-11T19:03:51Z",
+      "side": 1,
+      "message": "Missing https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/machine_lse.go;l\u003d260\n\nSame for UpdateDUT",
+      "revId": "85642c7e42f03a4329d3e8da27e9febf777f0654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dd163d8_f7bc9cea",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-11T19:03:51Z",
+      "side": 1,
+      "message": "Remove this part of the code and move it to new code block.",
+      "revId": "85642c7e42f03a4329d3e8da27e9febf777f0654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
