@@ -135,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f9110a_1425e4d1",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/session.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-11T18:26:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "da9c15fd_4b1ee5ed",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 7
+      },
+      "revId": "16dd799a52a3c0754c5581af1e5c5faa768e6d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b92657c4_912c2eec",
@@ -172,6 +196,30 @@
       "side": 1,
       "message": "sc is a copy not a pointer.  See comment on line 55",
       "parentUuid": "b92657c4_912c2eec",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 14
+      },
+      "revId": "16dd799a52a3c0754c5581af1e5c5faa768e6d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa520c6_5ea3a577",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/session.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-11T18:26:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8fa5b0b5_2363bf61",
       "range": {
         "startLine": 117,
         "startChar": 1,
