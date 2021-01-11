@@ -460,7 +460,9 @@ func DeleteMachineLSE(ctx context.Context, id string) error {
 				oldLabstation := proto.Clone(existingLabstationMachinelse).(*ufspb.MachineLSE)
 
 				// remove the servo entry from labstation
-				removeServoEntryFromLabstation(existingServo, existingLabstationMachinelse)
+				if err := removeServoEntryFromLabstation(ctx, existingServo, existingLabstationMachinelse); err != nil {
+					return err
+				}
 
 				// BatchUpdate Labstation - Using Batch update and not UpdateMachineLSE,
 				// because we cant have nested transaction in datastore
@@ -800,36 +802,176 @@ func getLabstationMachineLSE(ctx context.Context, labstationMachinelseName strin
 	return labstationMachinelse, nil
 }
 
-// appendServoEntryToLabstation append servo entry to the Labstation
-func appendServoEntryToLabstation(newServo *chromeosLab.Servo, labstationMachinelse *ufspb.MachineLSE) {
-	existingServos := labstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
-	existingServos = append(existingServos, newServo)
-	labstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = existingServos
-}
-
-// replaceServoEntryInLabstation replaces oldServo entry with newServo entry in the Labstation
-func replaceServoEntryInLabstation(oldServo, newServo *chromeosLab.Servo, labstationMachinelse *ufspb.MachineLSE) {
-	servos := labstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
-	for i, s := range servos {
-		if s.GetServoHostname() == oldServo.GetServoHostname() && s.GetServoPort() == oldServo.GetServoPort() {
-			servos[i] = newServo
-			break
+// appendServoEntryToLabstation append servo entry to the Labstation.
+//
+// newServo => Servo to be added to the DUT.
+// labstation => Current labstation configuration.
+func appendServoEntryToLabstation(ctx context.Context, newServo *chromeosLab.Servo, labstation *ufspb.MachineLSE) error {
+	// Check if the servo is a V3 device. They can be updated without servo serial.
+	if util.ServoV3HostnameRegex.MatchString(labstation.GetHostname()) {
+		return updateServoV3EntryInLabstation(ctx, nil, newServo, labstation)
+	}
+	// If not a servo V3 device. Servo serial should not be empty.
+	if newServo.GetServoSerial() == "" {
+		return status.Errorf(codes.FailedPrecondition, "Missing servo serial. Cannot assign servo")
+	}
+	// Not a servo V3 device. verify that servo serial/port is unique on the labstation.
+	for _, s := range labstation.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos() {
+		// Check if servo already exists on the labstation.
+		if s.GetServoSerial() == newServo.GetServoSerial() {
+			return status.Errorf(codes.FailedPrecondition, "Servo %s already exists on %s", s.GetServoSerial(), labstation.GetHostname())
+		}
+		// Check if servo port is available
+		if s.GetServoPort() == newServo.GetServoPort() {
+			return status.Errorf(codes.FailedPrecondition, "Cannot use port %v on %s, It's not available", s.GetServoPort(), labstation.GetHostname())
 		}
 	}
-	labstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = servos
+	existingServos := labstation.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
+	existingServos = append(existingServos, newServo)
+	labstation.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = existingServos
+	return nil
 }
 
-// removeServoEntryFromLabstation removes servo entry from the Labstation
-func removeServoEntryFromLabstation(servo *chromeosLab.Servo, labstationMachinelse *ufspb.MachineLSE) {
-	servos := labstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
+// updateServoV3EntryInLabstation replaces oldServo entry with newServo entry in the servo v3 labstation.
+func updateServoV3EntryInLabstation(ctx context.Context, oldServo, newServo *chromeosLab.Servo, labstation *ufspb.MachineLSE) error {
+	if !util.ServoV3HostnameRegex.MatchString(labstation.GetHostname()) {
+		return status.Errorf(codes.Internal, "Not a servo V3 device")
+	}
+	servos := labstation.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
+	if len(servos) > 1 {
+		logging.Warningf(ctx, "Servo V3 host cannot contain more than one servo (has %v)", labstation.GetHostname(), len(servos))
+	}
+	// Publish all the servos on labstation.
+	for _, s := range servos {
+		if oldServo != nil {
+			// Validate the servo being removed.
+			if oldSS := oldServo.GetServoSerial(); oldSS != "" && s.GetServoSerial() == oldSS {
+				logging.Warningf(ctx, "Removing servo %s", s.GetServoSerial())
+				continue
+			}
+		}
+		logging.Warningf(ctx, "%s should not be in labstation %s", s.GetServoSerial(), labstation.GetHostname())
+	}
+	if newServo == nil {
+		// Deleting the servos.
+		labstation.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = nil
+		return nil
+	}
+	// Replacing the servo.
+	if newServo.GetServoPort() != int32(9999) {
+		logging.Warningf(ctx, "Cannot create servo V3 on port %v. Changing to 9999", newServo.GetServoPort())
+		newServo.ServoPort = int32(9999)
+	}
+	labstation.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = []*chromeosLab.Servo{newServo}
+	return nil
+}
+
+// replaceServoEntryInLabstation replaces oldServo entry with newServo entry in the Labstation.
+// oldServo => old record of servo as found in the DUT.
+// newServo => new servo replacing the old one.
+// labstation => current machine lse of the labstation.
+func replaceServoEntryInLabstation(ctx context.Context, oldServo, newServo *chromeosLab.Servo, labstation *ufspb.MachineLSE) error {
+	if newServo == nil {
+		return status.Errorf(codes.Internal, "Use removeServoEntryFromLabstation")
+	}
+	// Check if its a servo V3 device
+	if util.ServoV3HostnameRegex.MatchString(labstation.GetHostname()) {
+		return updateServoV3EntryInLabstation(ctx, oldServo, newServo, labstation)
+	}
+	servos := labstation.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
+	// Check if servo serial is empty. This is not allowed for non servo v3 devices
+	if newServo.GetServoSerial() == "" {
+		return status.Errorf(codes.FailedPrecondition, "Missing servo serial. Cannot process servo for %s", labstation.GetHostname())
+	}
+	// Validate the port uniqueness in labstation and fix servo host records.
+	for _, exiS := range servos {
+		// Verify that the port is available or occupied by the same servo.
+		if exiS.GetServoPort() == newServo.GetServoPort() && exiS.GetServoSerial() != newServo.GetServoSerial() {
+			return status.Errorf(codes.FailedPrecondition, "Cannot create servo on port %v. Conflict with %s", newServo.GetServoPort(), exiS.GetServoSerial())
+		}
+		// Sanity check that all servos are connected to the correct labstation.
+		if h := exiS.GetServoHostname(); h != labstation.GetHostname() {
+			// This shouldn't be here. Connected to wrong labstation?
+			logging.Warningf(ctx, "%s[%s] servo contains the wrong labstation %s", exiS.GetServoSerial(), labstation.GetHostname(), h)
+			// Assign the correct labstation hostname
+			exiS.ServoHostname = labstation.GetHostname()
+		}
+	}
+	// Replace the servo by matching servo serial.
 	for i, s := range servos {
-		if s.GetServoHostname() == servo.GetServoHostname() && s.GetServoPort() == servo.GetServoPort() {
+		// If replacing an existing servo. Servo serial must match.
+		if s.GetServoSerial() == oldServo.GetServoSerial() {
+			if s.GetServoPort() != oldServo.GetServoPort() {
+				// Mismatch in DUT and Labstations record of servo port.
+				logging.Warningf(ctx, "Port mismatch in labstation[%s] and dut[%s] record of the same servo %s", s.ServoPort, oldServo.ServoPort, s.GetServoSerial())
+			}
+			// Replace the servo.
+			servos[i] = newServo
+			labstation.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = servos
+			return nil
+		}
+	}
+	// If the servo wasn't replaced by matching the serial. It was removed from labstation record but not DUT record.
+	logging.Warningf(ctx, "Inconsistencies in servo %s connected to labstation %s", oldServo.GetServoSerial(), labstation.GetHostname())
+	// Append the servo to the labstation
+	servos = append(servos, newServo)
+	logging.Warningf(ctx, "Added new servo to labstation %s bringing the total to %v", labstation.GetHostname(), len(servos))
+	labstation.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = servos
+	return nil
+}
+
+// removeServoEntryFromLabstation removes servo entry from the Labstation.
+//
+// servo => dut record of the servo.
+// labstation => lse of the labstation.
+// Servo is removed from labstation by either matching servo serial or matching servo port if servo serial isn't available.
+func removeServoEntryFromLabstation(ctx context.Context, servo *chromeosLab.Servo, labstation *ufspb.MachineLSE) error {
+	if util.ServoV3HostnameRegex.MatchString(labstation.GetHostname()) {
+		return updateServoV3EntryInLabstation(ctx, servo, nil, labstation)
+	}
+	servos := labstation.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
+	// Attempt to remove by comparing servo serial first.
+	for i, s := range servos {
+		// Check if servo host is mismatched. This means labstation contains a servo with wrong servo host.
+		if sH := s.GetServoHostname(); labstation.GetHostname() != sH {
+			logging.Warningf(ctx, "servo %s host mismatch between servo[%s] and labstation[%s]", s.GetServoSerial(), sH, s.GetServoHostname())
+			// Fix the record in the labstation.
+			s.ServoHostname = labstation.GetHostname()
+		}
+		if s.GetServoSerial() == servo.GetServoSerial() {
+			// Delete the servo. Check if port is mismatched.
+			if dutSP := servo.GetServoPort(); s.GetServoPort() != dutSP {
+				// Mismatch on servo record in DUT and labstation.
+				logging.Warningf(ctx, "servo  %s port mismatch between dut[%s] and labstation[%s] record", s.GetServoSerial(), dutSP, s.GetServoPort())
+			}
 			servos[i] = servos[len(servos)-1]
 			servos = servos[:len(servos)-1]
-			break
+			labstation.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = servos
+			return nil
 		}
 	}
-	labstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = servos
+	// If that didn't work. We either don't have that servo record on the labstation or either/both of the servo serials is nil.
+	for i, s := range servos {
+		// Check if there is a port match
+		if s.GetServoPort() == servo.GetServoPort() {
+			// Check if labstation has no servo serial info.
+			if s.GetServoSerial() == "" {
+				logging.Warningf(ctx, "labstation %s record missing servo serial for %s", labstation.GetHostname(), servo.GetServoSerial())
+			} else if servo.GetServoSerial() == "" {
+				// If dut has no servo serial info. Replace the servo
+				logging.Warningf(ctx, "dut record missing servo serial for %s", labstation.GetHostname(), s.GetServoSerial())
+			} else {
+				// If neither of them have empty servo serial. It's not the correct servo to remove.
+				return status.Errorf(codes.FailedPrecondition, "Cannot remove %s from %s. Not found", servo.GetServoSerial(), labstation.GetHostname())
+			}
+			servos[i] = servos[len(servos)-1]
+			servos = servos[:len(servos)-1]
+			labstation.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = servos
+			return nil
+		}
+	}
+	// If there is no port/serial match on any existing servo on the labstation. It cannot be deleted.
+	return status.Errorf(codes.FailedPrecondition, "Cannot remove servo %v from labstation %s as it contains no such record. %v", servo, labstation.GetHostname(), servos)
 }
 
 // validateCreateMachineLSE validates if a machinelse can be created in the datastore.

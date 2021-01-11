@@ -492,6 +492,7 @@ func TestUpdateMachineLSEDUT(t *testing.T) {
 			servo3 := &chromeosLab.Servo{
 				ServoHostname: "BlueLabstation-10",
 				ServoPort:     358,
+				ServoSerial:   "Serial-1",
 			}
 			peripherals3 := &chromeosLab.Peripherals{
 				Servo: servo3,
@@ -523,18 +524,20 @@ func TestUpdateMachineLSEDUT(t *testing.T) {
 			servo1 := &chromeosLab.Servo{
 				ServoHostname: "BlueLabstation-17",
 				ServoPort:     17,
+				ServoSerial:   "Serial-17",
 			}
 			labstationMachinelse1 := mockLabstationMachineLSE("BlueLabstation-17")
-			labstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = []*chromeosLab.Servo{servo1}
+			labstationMachinelse1.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = []*chromeosLab.Servo{servo1}
 			_, err := inventory.CreateMachineLSE(ctx, labstationMachinelse1)
 			So(err, ShouldBeNil)
 
 			servo2 := &chromeosLab.Servo{
 				ServoHostname: "BlueLabstation-18",
 				ServoPort:     18,
+				ServoSerial:   "Serial-18",
 			}
 			labstationMachinelse2 := mockLabstationMachineLSE("BlueLabstation-18")
-			labstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = []*chromeosLab.Servo{servo2}
+			labstationMachinelse2.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = []*chromeosLab.Servo{}
 			_, err = inventory.CreateMachineLSE(ctx, labstationMachinelse2)
 			So(err, ShouldBeNil)
 

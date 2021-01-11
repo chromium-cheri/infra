@@ -541,7 +541,7 @@ func TestUpdateDUT(t *testing.T) {
 		Convey("UpdateDUT - With valid servo mask", func() {
 			createValidDUTWithLabstation(ctx, "dut-3-servo", "machine-60-servo", "labstation-3-servo", "machine-50-servo")
 			// Update with servo host mask and no servo host.
-			dut1 := mockDUT("dut-3-servo", "machine-60-servo", "labstation-3-servo", "serial-2", "power-1", ".A1", int32(9998), []string{"DUT_POOL_QUOTA"})
+			dut1 := mockDUT("dut-3-servo", "machine-60-servo", "labstation-3-servo", "serial-2", "power-1", ".A1", int32(9999), []string{"DUT_POOL_QUOTA"})
 			resp, err := UpdateDUT(ctx, dut1, mockFieldMask("dut.servo.port", "dut.servo.serial"))
 			So(err, ShouldBeNil)
 			// Clear update time to compare the protos
@@ -554,11 +554,9 @@ func TestUpdateDUT(t *testing.T) {
 			So(dut2, ShouldResembleProto, dut1)
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-3-servo")
 			So(err, ShouldBeNil)
-			So(changes, ShouldHaveLength, 3)
-			So(changes[1].OldValue, ShouldEqual, "9999")
-			So(changes[1].NewValue, ShouldEqual, "9998")
-			So(changes[2].OldValue, ShouldEqual, "serial-1")
-			So(changes[2].NewValue, ShouldEqual, "serial-2")
+			So(changes, ShouldHaveLength, 2)
+			So(changes[1].OldValue, ShouldEqual, "serial-1")
+			So(changes[1].NewValue, ShouldEqual, "serial-2")
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "hosts/labstation-3-servo")
 			So(err, ShouldBeNil)
 			So(changes, ShouldHaveLength, 2)

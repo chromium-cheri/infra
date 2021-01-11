@@ -92,7 +92,9 @@ func CreateDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 			cleanPreDeployFields(newServo)
 			// Update the Labstation MachineLSE with new Servo information.
 			// Append the new Servo entry to the Labstation
-			appendServoEntryToLabstation(newServo, labstationMachinelse)
+			if err := appendServoEntryToLabstation(ctx, newServo, labstationMachinelse); err != nil {
+				return err
+			}
 			machinelses = append(machinelses, labstationMachinelse)
 			// Log labstation changes to history client.
 			hcLabstation.LogMachineLSEChanges(oldLabstationMachineLseCopy, labstationMachinelse)
@@ -199,14 +201,15 @@ func UpdateDUT(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_ma
 			// For logging new Labstation changes.
 			hcNewLabstation := getHostHistoryClient(newLabstationMachinelse)
 
-			// Update the Labstation MachineLSE with new Servo information.
 			oldServo := oldMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
 			// check if the DUT is connected to the same Labstation or different Labstation.
 			if newServo.GetServoHostname() == oldServo.GetServoHostname() {
 				newLabstationMachinelseClone := proto.Clone(newLabstationMachinelse).(*ufspb.MachineLSE)
 				// DUT is connected to the same Labstation,
 				// replace the oldServo entry from the Labstation with the newServo entry
-				replaceServoEntryInLabstation(oldServo, newServo, newLabstationMachinelse)
+				if err := replaceServoEntryInLabstation(ctx, oldServo, newServo, newLabstationMachinelse); err != nil {
+					return err
+				}
 				machinelses = append(machinelses, newLabstationMachinelse)
 				hcNewLabstation.LogMachineLSEChanges(newLabstationMachinelseClone, newLabstationMachinelse)
 			} else {
@@ -220,7 +223,9 @@ func UpdateDUT(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_ma
 				// Make a copy to log the changes for the labstation (servo host) being replaced.
 				oldLabstationMachinelseCopy := proto.Clone(oldLabstationMachinelse).(*ufspb.MachineLSE)
 
-				removeServoEntryFromLabstation(oldServo, oldLabstationMachinelse)
+				if err := removeServoEntryFromLabstation(ctx, oldServo, oldLabstationMachinelse); err != nil {
+					return err
+				}
 
 				// Log changes to history.
 				hcOldLabstation.LogMachineLSEChanges(oldLabstationMachinelseCopy, oldLabstationMachinelse)
@@ -233,7 +238,9 @@ func UpdateDUT(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_ma
 				// Make a copy to log changes for the replacing labstation (servo host).
 				newLabstationMachinelseCopy := proto.Clone(newLabstationMachinelse).(*ufspb.MachineLSE)
 				// Append the newServo entry of DUT to the newLabstationMachinelse.
-				appendServoEntryToLabstation(newServo, newLabstationMachinelse)
+				if err := appendServoEntryToLabstation(ctx, newServo, newLabstationMachinelse); err != nil {
+					return err
+				}
 				machinelses = append(machinelses, newLabstationMachinelse)
 				hcNewLabstation.LogMachineLSEChanges(newLabstationMachinelseCopy, newLabstationMachinelse)
 			}
