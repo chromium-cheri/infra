@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c985149_ddfd8fbb",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/nic/add_nic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-01-11T22:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6394806a_66e474b1",
+      "revId": "6ae91d2b58214dcaee46f7eab79e69570dcce3af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "116b7cda_c498e4ea",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13dc102_3b3abd4d",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/nic/update_nic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-01-11T22:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "116b7cda_c498e4ea",
+      "revId": "6ae91d2b58214dcaee46f7eab79e69570dcce3af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d631924_d79c7667",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-01-08T03:58:34Z",
       "side": 1,
       "message": "Move this to server side UFS - https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/util/input.go\n\nUse it for both client and server side validation.",
+      "revId": "6ae91d2b58214dcaee46f7eab79e69570dcce3af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b7dde8_245b4149",
+        "filename": "go/src/infra/cmd/shivas/utils/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-01-11T22:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d631924_d79c7667",
       "revId": "6ae91d2b58214dcaee46f7eab79e69570dcce3af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
