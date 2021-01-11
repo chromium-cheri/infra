@@ -158,6 +158,30 @@
       },
       "revId": "69f67086992bad6c9ccfc2182d91085fddd5d653",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6f18d25_e660154e",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-11T18:18:00Z",
+      "side": 1,
+      "message": "Servo changes in https://chromium-review.googlesource.com/c/infra/infra/+/2620423",
+      "parentUuid": "4dfa473d_f1a90e4c",
+      "range": {
+        "startLine": 204,
+        "startChar": 1,
+        "endLine": 204,
+        "endChar": 42
+      },
+      "revId": "69f67086992bad6c9ccfc2182d91085fddd5d653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
