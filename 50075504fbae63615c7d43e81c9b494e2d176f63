@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "033b2e20_7c829a99",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-11T18:08:00Z",
+      "side": 1,
+      "message": "is it -deploy-only?",
+      "range": {
+        "startLine": 302,
+        "startChar": 30,
+        "endLine": 302,
+        "endChar": 41
+      },
+      "revId": "50075504fbae63615c7d43e81c9b494e2d176f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9241df81_82ea2a66",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
         "patchSetId": 16
