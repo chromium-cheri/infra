@@ -541,7 +541,7 @@ func TestUpdateDUT(t *testing.T) {
 		Convey("UpdateDUT - With valid servo mask", func() {
 			createValidDUTWithLabstation(ctx, "dut-3-servo", "machine-60-servo", "labstation-3-servo", "machine-50-servo")
 			// Update with servo host mask and no servo host.
-			dut1 := mockDUT("dut-3-servo", "machine-60-servo", "labstation-3-servo", "serial-2", "power-1", ".A1", int32(9998), []string{"DUT_POOL_QUOTA"})
+			dut1 := mockDUT("dut-3-servo", "machine-60-servo", "labstation-3-servo", "serial-2", "power-1", ".A1", int32(9999), []string{"DUT_POOL_QUOTA"})
 			resp, err := UpdateDUT(ctx, dut1, mockFieldMask("dut.servo.port", "dut.servo.serial"))
 			So(err, ShouldBeNil)
 			// Clear update time to compare the protos
@@ -554,11 +554,9 @@ func TestUpdateDUT(t *testing.T) {
 			So(dut2, ShouldResembleProto, dut1)
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-3-servo")
 			So(err, ShouldBeNil)
-			So(changes, ShouldHaveLength, 3)
-			So(changes[1].OldValue, ShouldEqual, "9999")
-			So(changes[1].NewValue, ShouldEqual, "9998")
-			So(changes[2].OldValue, ShouldEqual, "serial-1")
-			So(changes[2].NewValue, ShouldEqual, "serial-2")
+			So(changes, ShouldHaveLength, 2)
+			So(changes[1].OldValue, ShouldEqual, "serial-1")
+			So(changes[1].NewValue, ShouldEqual, "serial-2")
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "hosts/labstation-3-servo")
 			So(err, ShouldBeNil)
 			So(changes, ShouldHaveLength, 2)
@@ -733,5 +731,69 @@ func TestUpdateDUT(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(msgs, ShouldHaveLength, 1)
 		})
+
+		Convey("UpdateDUT - Servo serial conflict", func() {
+			machine3 := &ufspb.Machine{
+				Name: "machine-03",
+				Device: &ufspb.Machine_ChromeosMachine{
+					ChromeosMachine: &ufspb.ChromeOSMachine{
+						BuildTarget: "test",
+						Model:       "test",
+					},
+				},
+			}
+			_, err := registration.CreateMachine(ctx, machine3)
+			So(err, ShouldBeNil)
+			// Create a DUT with labstation.
+			createValidDUTWithLabstation(ctx, "dut-8", "machine-04", "labstation-6", "machine-05")
+			dut1 := mockDUT("dut-9", "machine-03", "labstation-6", "serial-2", "power-1", ".A1", int32(9998), []string{"DUT_POOL_QUOTA"})
+			_, err = CreateDUT(ctx, dut1)
+			So(err, ShouldBeNil)
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-9")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 1)
+			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/dut-9")
+			So(err, ShouldBeNil)
+			So(msgs, ShouldHaveLength, 1)
+			So(msgs[0].Delete, ShouldBeFalse)
+			// Update to dut-8 servo.
+			dut2 := mockDUT("dut-9", "machine-03", "labstation-6", "serial-1", "power-1", ".A1", int32(9997), []string{"DUT_POOL_QUOTA"})
+			_, err = UpdateDUT(ctx, dut2, nil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "Servo serial-1 already exists on labstation-6")
+			changes, err = history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-9")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 1)
+			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/dut-9")
+			So(err, ShouldBeNil)
+			So(msgs, ShouldHaveLength, 1)
+		})
+
+		Convey("UpdateDUT - Move servo to different labstation", func() {
+			createValidDUTWithLabstation(ctx, "dut-10", "machine-06", "labstation-7", "machine-07")
+			createValidDUTWithLabstation(ctx, "dut-11", "machine-08", "labstation-8", "machine-09")
+			// Update the servo serial of the dut to avoid conflict with labstation-7.
+			dut2 := mockDUT("dut-11", "", "", "serial-2", "", "", int32(0), nil)
+			_, err := UpdateDUT(ctx, dut2, mockFieldMask("dut.servo.serial"))
+			So(err, ShouldBeNil)
+			dut2 = mockDUT("dut-11", "", "labstation-7", "", "", "", int32(9998), nil)
+			_, err = UpdateDUT(ctx, dut2, mockFieldMask("dut.servo.hostname", "dut.servo.port"))
+			So(err, ShouldBeNil)
+			// Verify that labstation-8 has no servos left on it.
+			ls8, err := GetMachineLSE(ctx, "labstation-8")
+			So(err, ShouldBeNil)
+			So(ls8.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos(), ShouldHaveLength, 0)
+			// Verify that labstation-7 has 2 servos
+			ls9, err := GetMachineLSE(ctx, "labstation-7")
+			So(err, ShouldBeNil)
+			So(ls9.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos(), ShouldHaveLength, 2)
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-11")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 4)
+			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/dut-11")
+			So(err, ShouldBeNil)
+			So(msgs, ShouldHaveLength, 3)
+		})
+
 	})
 }
