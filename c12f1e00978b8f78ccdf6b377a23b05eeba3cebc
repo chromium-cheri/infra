@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "c12f1e00978b8f78ccdf6b377a23b05eeba3cebc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29dcbd69_87777b70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-01-12T00:23:27Z",
+      "side": 1,
+      "message": "oh, i\u0027m cc-ed.  Well, lgtm anyway though I personally prefer existing path https://chrome-infra-packages.appspot.com/p/chromium/rts/rts-chromium.",
+      "revId": "c12f1e00978b8f78ccdf6b377a23b05eeba3cebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7561361_e9f0a3fa",
+        "filename": "build/packages/rts-chromium.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-01-12T00:23:27Z",
+      "side": 1,
+      "message": "wow, you are going all in!",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 15
+      },
+      "revId": "c12f1e00978b8f78ccdf6b377a23b05eeba3cebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04b81c07_73deae33",
+        "filename": "build/packages/rts-chromium.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-01-12T00:23:27Z",
+      "side": 1,
+      "message": "what\u0027s wrong with https://chrome-infra-packages.appspot.com/p/chromium/rts/rts-chromium ?",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 30
+      },
+      "revId": "c12f1e00978b8f78ccdf6b377a23b05eeba3cebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
