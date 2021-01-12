@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b0aed944_51dfded5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-01-12T00:29:34Z",
+      "side": 1,
+      "message": "lgtm, but infra package builders likely do not have upload access to chromium/ CIPD prefix",
+      "revId": "c12f1e00978b8f78ccdf6b377a23b05eeba3cebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f7561361_e9f0a3fa",
         "filename": "build/packages/rts-chromium.yaml",
         "patchSetId": 1
