@@ -127,6 +127,30 @@
       },
       "revId": "c12f1e00978b8f78ccdf6b377a23b05eeba3cebc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c22f779b_6957c4fd",
+        "filename": "build/packages/rts-chromium.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-01-12T00:27:39Z",
+      "side": 1,
+      "message": "oh, going to my shamecube 😞",
+      "parentUuid": "46ddbfe1_ef76a508",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 30
+      },
+      "revId": "c12f1e00978b8f78ccdf6b377a23b05eeba3cebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
