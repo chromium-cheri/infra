@@ -142,6 +142,30 @@
       },
       "revId": "25870ea9e02d99fea3d8e388a29b37bbc0a591df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c84101f5_32873286",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-12T23:28:48Z",
+      "side": 1,
+      "message": "Yes. I didn\u0027t mean that it will be confusing between clearing and updating. But, if we approve an empty line for update and not throw an error, it can also be misinterpreted.\n\nI am only against adding exceptions to the csv update. Allowing for a deploy only update in a csv file along with valid updates is an exception to the rule. Having a deploy only task in the list of duts where its expected to update UFS is bound to lead to confusion. which means it needs to be documented and maintained. Let\u0027s not do that.\n\nNote that csv file deploy only works even if it has other updates included. It just doesn\u0027t update to UFS.",
+      "parentUuid": "8424edf6_ce103a06",
+      "range": {
+        "startLine": 309,
+        "startChar": 54,
+        "endLine": 309,
+        "endChar": 65
+      },
+      "revId": "25870ea9e02d99fea3d8e388a29b37bbc0a591df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
