@@ -22,6 +22,30 @@
       },
       "revId": "b571774339dd518e34d91ab1e999c1b85a651d0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f626481_bc5bb73b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-12T23:14:29Z",
+      "side": 0,
+      "message": "Oh. That doesn\u0027t work because labstation-3-servo is considered Servo V3 by UFS (because it ends in -servo). We enforce port 9999 for servo V3. So, it changes the point of this test case. Will add another test for that.",
+      "parentUuid": "2fb1ee01_c12c5b27",
+      "range": {
+        "startLine": 558,
+        "startChar": 3,
+        "endLine": 559,
+        "endChar": 47
+      },
+      "revId": "b571774339dd518e34d91ab1e999c1b85a651d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

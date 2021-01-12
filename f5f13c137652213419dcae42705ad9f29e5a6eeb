@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a9bbe69_306b07aa",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-12T23:14:29Z",
+      "side": 1,
+      "message": "Added more tests and comments. PTAL",
+      "parentUuid": "6c2b658a_7e236ab3",
+      "range": {
+        "startLine": 759,
+        "startChar": 3,
+        "endLine": 759,
+        "endChar": 28
+      },
+      "revId": "f5f13c137652213419dcae42705ad9f29e5a6eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2d97da7_86cb7edb",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-01-11T18:53:24Z",
       "side": 1,
       "message": "please show what you values you have under labstation?",
+      "range": {
+        "startLine": 789,
+        "startChar": 3,
+        "endLine": 789,
+        "endChar": 98
+      },
+      "revId": "f5f13c137652213419dcae42705ad9f29e5a6eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c512ff_3f857962",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-12T23:14:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2d97da7_86cb7edb",
       "range": {
         "startLine": 789,
         "startChar": 3,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a98bda_29a8523d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-12T23:14:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96b7c801_9bc8bda6",
+      "range": {
+        "startLine": 820,
+        "startChar": 2,
+        "endLine": 820,
+        "endChar": 12
+      },
+      "revId": "f5f13c137652213419dcae42705ad9f29e5a6eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f72ecd9b_d5ca18fc",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38bc33e6_7df6e8c8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-12T23:14:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f72ecd9b_d5ca18fc",
+      "range": {
+        "startLine": 837,
+        "startChar": 51,
+        "endLine": 837,
+        "endChar": 56
+      },
+      "revId": "f5f13c137652213419dcae42705ad9f29e5a6eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8044c055_3a4e7b6f",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-01-11T18:53:24Z",
       "side": 1,
       "message": "`Servo port: %v already used on %s`?",
+      "range": {
+        "startLine": 841,
+        "startChar": 51,
+        "endLine": 841,
+        "endChar": 95
+      },
+      "revId": "f5f13c137652213419dcae42705ad9f29e5a6eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66741a74_192c253d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-12T23:14:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8044c055_3a4e7b6f",
       "range": {
         "startLine": 841,
         "startChar": 51,
@@ -158,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cae37396_a84f6801",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-12T23:14:29Z",
+      "side": 1,
+      "message": "Yes. It\u0027s only printing log. ServoV3 is determined using to regex to match \u0027*-servo\u0027. So I think it\u0027s better to log this.",
+      "parentUuid": "6a379a98_0ba934da",
+      "range": {
+        "startLine": 852,
+        "startChar": 1,
+        "endLine": 855,
+        "endChar": 2
+      },
+      "revId": "f5f13c137652213419dcae42705ad9f29e5a6eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83b5e7fe_484b2169",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 4
@@ -169,6 +313,30 @@
       "writtenOn": "2021-01-11T18:53:24Z",
       "side": 1,
       "message": "servo_v3 does not have serial-number in inventory.",
+      "range": {
+        "startLine": 857,
+        "startChar": 1,
+        "endLine": 865,
+        "endChar": 2
+      },
+      "revId": "f5f13c137652213419dcae42705ad9f29e5a6eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a505b73a_60d5b62a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-12T23:14:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "83b5e7fe_484b2169",
       "range": {
         "startLine": 857,
         "startChar": 1,
@@ -192,6 +360,30 @@
       "writtenOn": "2021-01-11T18:53:24Z",
       "side": 1,
       "message": "i think just set port as 9999 is better as lab-tech can missed it",
+      "range": {
+        "startLine": 873,
+        "startChar": 1,
+        "endLine": 875,
+        "endChar": 2
+      },
+      "revId": "f5f13c137652213419dcae42705ad9f29e5a6eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe0a2f71_b65c932d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-12T23:14:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "07f7fb66_d20c882c",
       "range": {
         "startLine": 873,
         "startChar": 1,
@@ -227,6 +419,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "250a7a7b_04602c3e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-12T23:14:29Z",
+      "side": 1,
+      "message": "Ideally this should not happen. If it does, then somehow a servo was registered without serial, as recorded in dut. And it\u0027s not servo v3. Better to return error and investigate. It\u0027s similar case as below (line 940) where we return error if labstation\u0027s servo record has no serial.\n\nServo \u003d\u003e dut record of the servo as stored in UFS not input by the user",
+      "parentUuid": "b0c6d966_808b3b93",
+      "range": {
+        "startLine": 922,
+        "startChar": 4,
+        "endLine": 922,
+        "endChar": 32
+      },
+      "revId": "f5f13c137652213419dcae42705ad9f29e5a6eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd455a23_6b2eb498",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 4
@@ -238,6 +454,30 @@
       "writtenOn": "2021-01-11T18:53:24Z",
       "side": 1,
       "message": "this part will be validated when we add servo to the labstation and not important when we delete it. request can come to deploy new labstation on new port",
+      "range": {
+        "startLine": 930,
+        "startChar": 3,
+        "endLine": 933,
+        "endChar": 4
+      },
+      "revId": "f5f13c137652213419dcae42705ad9f29e5a6eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0096c82_6be78265",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-12T23:14:29Z",
+      "side": 1,
+      "message": "It\u0027s not returning an error just printing a log. It\u0027s not important but I don\u0027t see a good reason for ports to mismatch. It\u0027s just there as an indicator so that we can investigate.",
+      "parentUuid": "fd455a23_6b2eb498",
       "range": {
         "startLine": 930,
         "startChar": 3,
@@ -271,6 +511,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8ea2090_734c8bac",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-12T23:14:29Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ll remove the TODO then.",
+      "parentUuid": "f55af219_7c9a18e3",
+      "range": {
+        "startLine": 940,
+        "startChar": 1,
+        "endLine": 950,
+        "endChar": 2
+      },
+      "revId": "f5f13c137652213419dcae42705ad9f29e5a6eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0831cd17_e5a21dd6",
@@ -284,6 +548,30 @@
       "writtenOn": "2021-01-11T18:53:24Z",
       "side": 1,
       "message": "show which values you have",
+      "range": {
+        "startLine": 480,
+        "startChar": 3,
+        "endLine": 480,
+        "endChar": 94
+      },
+      "revId": "f5f13c137652213419dcae42705ad9f29e5a6eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f87ad5_c19dee63",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-12T23:14:29Z",
+      "side": 1,
+      "message": "Will fix.",
+      "parentUuid": "0831cd17_e5a21dd6",
       "range": {
         "startLine": 480,
         "startChar": 3,
