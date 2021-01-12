@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56ebba30_601f31dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-01-12T04:28:23Z",
+      "side": 1,
+      "message": "python code lgtm, though Nodir\u0027s review would be useful.",
+      "revId": "672485b57de9763c7857e729236f1ec89aee881d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcde4470_505a12d1",
+        "filename": "appengine/cr-buildbucket/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-01-12T04:28:23Z",
+      "side": 1,
+      "message": "I recommend to split this into 3 CLs s.t. index modifying part is separately deployable, as it takes time to create an index from scratch:\n\n1. to add new index. \n2. take advantage of a new index [and stop using old if possible]\n3. remove old index.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "672485b57de9763c7857e729236f1ec89aee881d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
