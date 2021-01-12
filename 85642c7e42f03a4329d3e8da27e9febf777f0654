@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c0e86a0_663c8185",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-12T01:48:00Z",
+      "side": 1,
+      "message": "Added check for validating that lse is a labstation. oldMachinelseCopy is not required as the one given to processUpdateLabstationMask is cloned.",
+      "parentUuid": "37870db8_9f5cbb7a",
+      "revId": "85642c7e42f03a4329d3e8da27e9febf777f0654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe5db3b4_4bf080f8",
         "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
         "patchSetId": 4
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a86c436d_6a9bb4cc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-12T01:48:00Z",
+      "side": 1,
+      "message": "Added realm check for machine update.",
+      "parentUuid": "fe5db3b4_4bf080f8",
+      "revId": "85642c7e42f03a4329d3e8da27e9febf777f0654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2dd163d8_f7bc9cea",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 4
@@ -48,6 +84,24 @@
       "writtenOn": "2021-01-11T19:03:51Z",
       "side": 1,
       "message": "Remove this part of the code and move it to new code block.",
+      "revId": "85642c7e42f03a4329d3e8da27e9febf777f0654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91f59ba0_8bbffefe",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-12T01:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dd163d8_f7bc9cea",
       "revId": "85642c7e42f03a4329d3e8da27e9febf777f0654",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
