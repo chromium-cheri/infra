@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "377b90c7_995b2b24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-01-12T00:45:25Z",
+      "side": 1,
+      "message": "Per a discussion with Dave, I intend to land this CL because this CL likely blocks work to try using React components in other parts of Monorail. (Setting up Babel, etc). \n\nI think it\u0027s only a few hours of work to clean up this CL with JS docs and add tests. I plan to use Enzyme as our testing framework for React components because of its interoperability with Karma. (Jest uses its own runner) - Feel free to do an initial review if you have early thoughts. ",
+      "revId": "f3a8649ce3c2c71189e16fa5b1aad3b6ea7c1ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
