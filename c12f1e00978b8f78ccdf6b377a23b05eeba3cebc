@@ -54,6 +54,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fb6bcffd_712cac81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-12T00:35:39Z",
+      "side": 1,
+      "message": "mind if I grant them permissions specifically to chromium/rts/* ?",
+      "parentUuid": "b0aed944_51dfded5",
+      "revId": "c12f1e00978b8f78ccdf6b377a23b05eeba3cebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f7561361_e9f0a3fa",
         "filename": "build/packages/rts-chromium.yaml",
         "patchSetId": 1
