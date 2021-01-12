@@ -39,6 +39,53 @@
       },
       "revId": "672485b57de9763c7857e729236f1ec89aee881d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9bbc0b8_69253b13",
+        "filename": "appengine/cr-buildbucket/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-12T07:13:23Z",
+      "side": 1,
+      "message": "+1\n\nThe third CL isn\u0027t needed - gae doesn\u0027t remove an index because it is not defined in index.yaml (that\u0027s why there are so many indexes in prod)",
+      "parentUuid": "fcde4470_505a12d1",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "672485b57de9763c7857e729236f1ec89aee881d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3916e9d8_4b78aad9",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-12T07:13:23Z",
+      "side": 1,
+      "message": "do we still need StatusFilter? can we update all callsites to use v2 status instead?",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 0
+      },
+      "revId": "672485b57de9763c7857e729236f1ec89aee881d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
