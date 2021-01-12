@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8cc342_4ffc583b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116027
+      },
+      "writtenOn": "2021-01-12T08:54:23Z",
+      "side": 1,
+      "message": "Drive-by comments.",
+      "revId": "2a67c37f05f35e3bbad0ce313b2434ba6d569948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4c5db58_91aade24",
+        "filename": "go/src/infra/tricium/functions/objective-c-style/objective_c_style.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1116027
+      },
+      "writtenOn": "2021-01-12T08:54:23Z",
+      "side": 1,
+      "message": "nit: those two verbs in sequence are probably unintended; I think you want to remove \"looks\" so that the sentence reads \"checkSourceFile performs various regex based ...\"",
+      "range": {
+        "startLine": 85,
+        "startChar": 19,
+        "endLine": 85,
+        "endChar": 33
+      },
+      "revId": "2a67c37f05f35e3bbad0ce313b2434ba6d569948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
