@@ -104,3 +104,15 @@ func GetNewNicNameForRenameMachine(oldNicName, oldMachineName, newMachineName st
 	}
 	return oldNicName
 }
+
+// ContainsAnyStrings returns true if at least one of the inputs is in list.
+func ContainsAnyStrings(list []string, inputs ...string) bool {
+	for _, a := range list {
+		for _, b := range inputs {
+			if b == a {
+				return true
+			}
+		}
+	}
+	return false
+}
