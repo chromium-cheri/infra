@@ -16,6 +16,46 @@
       "message": "PTAL. Hitting the assertion error when navigating to the coverage page for JavaScript: AssertionError: Unrecognized coverage tool: v8",
       "revId": "29a1f7a4f6081323eb435526b02975025e9846cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6030cc77_183fb9ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2021-01-12T22:45:42Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "29a1f7a4f6081323eb435526b02975025e9846cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a92f7f1_c0220d45",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2021-01-12T22:45:42Z",
+      "side": 1,
+      "message": "This looks a little bit awkward, do you mind refactoring it into the following?\n\n  if coverage_tool \u003d\u003d \u0027clang\u0027:\n    metrics \u003d [\u0027line\u0027, \u0027function\u0027, \u0027region\u0027]\n  elif coverage_tool \u003d\u003d \u0027v8\u0027:\n    metrics \u003d [\u0027line\u0027]\n  elif coverage_tool \u003d\u003d \u0027jacoco\u0027:\n    metrics \u003d [\u0027line\u0027, \u0027branch\u0027, \u0027instruction\u0027]\n  else:\n    assert ...",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 47
+      },
+      "revId": "29a1f7a4f6081323eb435526b02975025e9846cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
