@@ -2,6 +2,7 @@ package controller
 
 import (
 	"context"
+	"fmt"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -538,30 +539,32 @@ func TestUpdateDUT(t *testing.T) {
 			So(msgs, ShouldHaveLength, 1)
 		})
 
-		Convey("UpdateDUT - With valid servo mask", func() {
+		Convey("UpdateDUT - Change servo V3 port and serial", func() {
+			// Servo V3 enforces port 9999 and  doesn't store a serial. Therefore, this use case is essentially no-op.
+			// Servo V3 labstations have hostnames with suffix '-servo'.
 			createValidDUTWithLabstation(ctx, "dut-3-servo", "machine-60-servo", "labstation-3-servo", "machine-50-servo")
 			// Update with servo host mask and no servo host.
-			dut1 := mockDUT("dut-3-servo", "machine-60-servo", "labstation-3-servo", "serial-2", "power-1", ".A1", int32(9998), []string{"DUT_POOL_QUOTA"})
+			dut1 := mockDUT("dut-3-servo", "machine-60-servo", "labstation-3-servo", "serial-2", "power-1", ".A1", int32(9988), []string{"DUT_POOL_QUOTA"})
 			resp, err := UpdateDUT(ctx, dut1, mockFieldMask("dut.servo.port", "dut.servo.serial"))
 			So(err, ShouldBeNil)
-			// Clear update time to compare the protos
+			// Clear update time to compare the protos.
 			resp.UpdateTime = nil
+			// ServoPort = 9999; ServoSerial = "" enforced for servo V3.
+			dut1.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().ServoPort = int32(9999)
+			dut1.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().ServoSerial = ""
 			So(resp, ShouldResembleProto, dut1)
 			dut2, err := GetMachineLSE(ctx, "dut-3-servo")
 			So(err, ShouldBeNil)
-			// Clear update time to compare the protos
+			// Clear update time to compare the protos.
 			dut2.UpdateTime = nil
 			So(dut2, ShouldResembleProto, dut1)
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-3-servo")
 			So(err, ShouldBeNil)
-			So(changes, ShouldHaveLength, 3)
-			So(changes[1].OldValue, ShouldEqual, "9999")
-			So(changes[1].NewValue, ShouldEqual, "9998")
-			So(changes[2].OldValue, ShouldEqual, "serial-1")
-			So(changes[2].NewValue, ShouldEqual, "serial-2")
+			So(changes, ShouldHaveLength, 1)
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "hosts/labstation-3-servo")
 			So(err, ShouldBeNil)
-			So(changes, ShouldHaveLength, 2)
+			So(changes, ShouldHaveLength, 1)
+			// No change recorded in the labstation record.
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/dut-3-servo")
 			So(err, ShouldBeNil)
 			So(msgs, ShouldHaveLength, 2)
@@ -570,10 +573,70 @@ func TestUpdateDUT(t *testing.T) {
 			So(msgs, ShouldHaveLength, 2)
 		})
 
-		Convey("UpdateDUT - With valid servo mask (delete servo)", func() {
-			createValidDUTWithLabstation(ctx, "dut-3-servo-del", "machine-60-servo-del", "labstation-3-servo-del", "machine-50-servo-del")
+		Convey("UpdateDUT - With valid servo serial mask", func() {
+			// Create a DUT from a machine and a labstation from another machine.
+			createValidDUTWithLabstation(ctx, "dut-3-serial", "machine-60-serial", "labstation-3-serial", "machine-50-serial")
 			// Update with servo host mask and no servo host.
-			dut1 := mockDUT("dut-3-servo-del", "machine-60-servo-del", "", "", "power-1", ".A1", int32(0), []string{"DUT_POOL_QUOTA"})
+			dut1 := mockDUT("dut-3-serial", "machine-60-serial", "labstation-3-serial", "serial-2", "power-1", ".A1", int32(9999), []string{"DUT_POOL_QUOTA"})
+			resp, err := UpdateDUT(ctx, dut1, mockFieldMask("dut.servo.serial"))
+			So(err, ShouldBeNil)
+			// Clear update time to compare the protos
+			resp.UpdateTime = nil
+			So(resp, ShouldResembleProto, dut1)
+			dut2, err := GetMachineLSE(ctx, "dut-3-serial")
+			So(err, ShouldBeNil)
+			// Clear update time to compare the protos
+			dut2.UpdateTime = nil
+			So(dut2, ShouldResembleProto, dut1)
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-3-serial")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 2)
+			So(changes[1].OldValue, ShouldEqual, "serial-1")
+			So(changes[1].NewValue, ShouldEqual, "serial-2")
+			changes, err = history.QueryChangesByPropertyName(ctx, "name", "hosts/labstation-3-serial")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 2)
+			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/dut-3-serial")
+			So(err, ShouldBeNil)
+			So(msgs, ShouldHaveLength, 2)
+			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/labstation-3-serial")
+			So(err, ShouldBeNil)
+			So(msgs, ShouldHaveLength, 2)
+		})
+
+		Convey("UpdateDUT - With valid servo port mask", func() {
+			// Create a DUT from a machine and a labstation from another machine.
+			createValidDUTWithLabstation(ctx, "dut-3-port", "machine-60-port", "labstation-3-port", "machine-50-port")
+			// Update with servo host mask and no servo host.
+			dut1 := mockDUT("dut-3-port", "machine-60-port", "labstation-3-port", "serial-1", "power-1", ".A1", int32(9988), []string{"DUT_POOL_QUOTA"})
+			resp, err := UpdateDUT(ctx, dut1, mockFieldMask("dut.servo.port"))
+			So(err, ShouldBeNil)
+			fmt.Println(resp)
+			dut2, err := GetMachineLSE(ctx, "dut-3-port")
+			So(err, ShouldBeNil)
+			// Clear update time to compare the protos
+			dut2.UpdateTime = nil
+			So(dut2, ShouldResembleProto, dut1)
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-3-port")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 2)
+			So(changes[1].OldValue, ShouldEqual, "9999")
+			So(changes[1].NewValue, ShouldEqual, "9988")
+			changes, err = history.QueryChangesByPropertyName(ctx, "name", "hosts/labstation-3-port")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 2)
+			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/dut-3-port")
+			So(err, ShouldBeNil)
+			So(msgs, ShouldHaveLength, 2)
+			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/labstation-3-port")
+			So(err, ShouldBeNil)
+			So(msgs, ShouldHaveLength, 2)
+		})
+
+		Convey("UpdateDUT - With valid servo mask (delete servo)", func() {
+			createValidDUTWithLabstation(ctx, "dut-3-del", "machine-60-del", "labstation-3-del", "machine-50-del")
+			// Update with servo host mask and no servo host.
+			dut1 := mockDUT("dut-3-del", "machine-60-del", "", "", "power-1", ".A1", int32(0), []string{"DUT_POOL_QUOTA"})
 			// Remove servo from DUT.
 			dut1.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().Servo = nil
 			resp, err := UpdateDUT(ctx, dut1, mockFieldMask("dut.servo.hostname"))
@@ -581,22 +644,51 @@ func TestUpdateDUT(t *testing.T) {
 			// Clear update time to compare the protos
 			resp.UpdateTime = nil
 			So(resp, ShouldResembleProto, dut1)
-			dut2, err := GetMachineLSE(ctx, "dut-3-servo-del")
+			dut2, err := GetMachineLSE(ctx, "dut-3-del")
 			So(err, ShouldBeNil)
 			// Clear update time to compare the protos
 			dut2.UpdateTime = nil
 			So(dut2, ShouldResembleProto, dut1)
-			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-3-servo-del")
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-3-del")
 			So(err, ShouldBeNil)
 			So(changes, ShouldHaveLength, 4)
-			So(changes[1].OldValue, ShouldEqual, "labstation-3-servo-del")
+			So(changes[1].OldValue, ShouldEqual, "labstation-3-del")
 			So(changes[1].NewValue, ShouldEqual, "")
 			So(changes[2].OldValue, ShouldEqual, "9999")
 			So(changes[2].NewValue, ShouldEqual, "0")
 			So(changes[3].OldValue, ShouldEqual, "serial-1")
 			So(changes[3].NewValue, ShouldEqual, "")
 
-			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/dut-3-servo-del")
+			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/dut-3-del")
+			So(err, ShouldBeNil)
+			So(msgs, ShouldHaveLength, 2)
+		})
+
+		Convey("UpdateDUT - With valid servo mask (delete servo) [Servo V3]", func() {
+			createValidDUTWithLabstation(ctx, "dut-3-del-servo", "machine-60-del-servo", "labstation-3-del-servo", "machine-50-del-servo")
+			// Update with servo host mask and no servo host.
+			dut1 := mockDUT("dut-3-del-servo", "machine-60-del-servo", "", "", "power-1", ".A1", int32(0), []string{"DUT_POOL_QUOTA"})
+			// Remove servo from DUT.
+			dut1.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().Servo = nil
+			resp, err := UpdateDUT(ctx, dut1, mockFieldMask("dut.servo.hostname"))
+			So(err, ShouldBeNil)
+			// Clear update time to compare the protos
+			resp.UpdateTime = nil
+			So(resp, ShouldResembleProto, dut1)
+			dut2, err := GetMachineLSE(ctx, "dut-3-del-servo")
+			So(err, ShouldBeNil)
+			// Clear update time to compare the protos
+			dut2.UpdateTime = nil
+			So(dut2, ShouldResembleProto, dut1)
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-3-del-servo")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 3)
+			So(changes[1].OldValue, ShouldEqual, "labstation-3-del-servo")
+			So(changes[1].NewValue, ShouldEqual, "")
+			So(changes[2].OldValue, ShouldEqual, "9999")
+			So(changes[2].NewValue, ShouldEqual, "0")
+			// No change in servo serial recorded for servo V3.
+			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/dut-3-del-servo")
 			So(err, ShouldBeNil)
 			So(msgs, ShouldHaveLength, 2)
 		})
@@ -733,5 +825,69 @@ func TestUpdateDUT(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(msgs, ShouldHaveLength, 1)
 		})
+
+		Convey("UpdateDUT - Servo serial conflict", func() {
+			machine3 := &ufspb.Machine{
+				Name: "machine-03",
+				Device: &ufspb.Machine_ChromeosMachine{
+					ChromeosMachine: &ufspb.ChromeOSMachine{
+						BuildTarget: "test",
+						Model:       "test",
+					},
+				},
+			}
+			_, err := registration.CreateMachine(ctx, machine3)
+			So(err, ShouldBeNil)
+			// Create a DUT with labstation.
+			createValidDUTWithLabstation(ctx, "dut-8", "machine-04", "labstation-6", "machine-05")
+			dut1 := mockDUT("dut-9", "machine-03", "labstation-6", "serial-2", "power-1", ".A1", int32(9998), []string{"DUT_POOL_QUOTA"})
+			_, err = CreateDUT(ctx, dut1)
+			So(err, ShouldBeNil)
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-9")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 1)
+			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/dut-9")
+			So(err, ShouldBeNil)
+			So(msgs, ShouldHaveLength, 1)
+			So(msgs[0].Delete, ShouldBeFalse)
+			// Update to dut-8 servo.
+			dut2 := mockDUT("dut-9", "machine-03", "labstation-6", "serial-1", "power-1", ".A1", int32(9997), []string{"DUT_POOL_QUOTA"})
+			_, err = UpdateDUT(ctx, dut2, nil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "Servo serial-1 already exists on labstation-6")
+			changes, err = history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-9")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 1)
+			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/dut-9")
+			So(err, ShouldBeNil)
+			So(msgs, ShouldHaveLength, 1)
+		})
+
+		Convey("UpdateDUT - Move servo to different labstation", func() {
+			createValidDUTWithLabstation(ctx, "dut-10", "machine-06", "labstation-7", "machine-07")
+			createValidDUTWithLabstation(ctx, "dut-11", "machine-08", "labstation-8", "machine-09")
+			// Update the servo serial of the dut to avoid conflict with labstation-7.
+			dut2 := mockDUT("dut-11", "", "", "serial-2", "", "", int32(0), nil)
+			_, err := UpdateDUT(ctx, dut2, mockFieldMask("dut.servo.serial"))
+			So(err, ShouldBeNil)
+			dut2 = mockDUT("dut-11", "", "labstation-7", "", "", "", int32(9998), nil)
+			_, err = UpdateDUT(ctx, dut2, mockFieldMask("dut.servo.hostname", "dut.servo.port"))
+			So(err, ShouldBeNil)
+			// Verify that labstation-8 has no servos left on it.
+			ls8, err := GetMachineLSE(ctx, "labstation-8")
+			So(err, ShouldBeNil)
+			So(ls8.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos(), ShouldHaveLength, 0)
+			// Verify that labstation-7 has 2 servos
+			ls9, err := GetMachineLSE(ctx, "labstation-7")
+			So(err, ShouldBeNil)
+			So(ls9.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos(), ShouldHaveLength, 2)
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-11")
+			So(err, ShouldBeNil)
+			So(changes, ShouldHaveLength, 4)
+			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/dut-11")
+			So(err, ShouldBeNil)
+			So(msgs, ShouldHaveLength, 3)
+		})
+
 	})
 }

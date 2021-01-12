@@ -639,6 +639,8 @@ func logServo(resourceName, labelPrefix string, oldServo, newServo *ufslabpb.Ser
 	if oldServo == nil && newServo == nil {
 		return nil
 	}
+	fmt.Println(oldServo)
+	fmt.Println(newServo)
 	changes := make([]*ufspb.ChangeEvent, 0)
 	if oldServo == nil {
 		oldServo = &ufslabpb.Servo{}
