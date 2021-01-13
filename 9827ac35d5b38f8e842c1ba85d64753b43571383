@@ -16,6 +16,23 @@
       "message": "LGTM. Deferring to Allen for further review.",
       "revId": "9827ac35d5b38f8e842c1ba85d64753b43571383",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1788cbe1_be8c18a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-13T23:52:25Z",
+      "side": 1,
+      "message": "Why create this package?\n\ngo/go-utility-packages",
+      "revId": "9827ac35d5b38f8e842c1ba85d64753b43571383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
