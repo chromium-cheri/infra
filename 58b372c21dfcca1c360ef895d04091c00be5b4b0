@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "861c1f9e_d3d251c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T02:07:02Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "58b372c21dfcca1c360ef895d04091c00be5b4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6820e4aa_5f855b8c",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T02:07:02Z",
+      "side": 1,
+      "message": "remove as we always update when we add?",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 23
+      },
+      "revId": "58b372c21dfcca1c360ef895d04091c00be5b4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "933ce015_da7dc25b",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T02:07:02Z",
+      "side": 1,
+      "message": "please remove",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 25
+      },
+      "revId": "58b372c21dfcca1c360ef895d04091c00be5b4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e0b944_e934ebbf",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T02:07:02Z",
+      "side": 1,
+      "message": "delete as we always update when we add new host",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 19
+      },
+      "revId": "58b372c21dfcca1c360ef895d04091c00be5b4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5668e527_bd6e8e30",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T02:07:02Z",
+      "side": 1,
+      "message": "no need to print as it will be part of printed result.",
+      "revId": "58b372c21dfcca1c360ef895d04091c00be5b4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
