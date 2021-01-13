@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981f278e_70272b5d",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T01:41:05Z",
+      "side": 1,
+      "message": "please move it to https://crrev.com/c/2617501",
+      "range": {
+        "startLine": 76,
+        "startChar": 65,
+        "endLine": 76,
+        "endChar": 102
+      },
+      "revId": "4a45e6b9d2f3c19689e6fafbfb1fe7d7827e55ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87a713af_bede7318",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T01:41:05Z",
+      "side": 1,
+      "message": "please print that update for hist skipped for verbose",
+      "range": {
+        "startLine": 180,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 12
+      },
+      "revId": "4a45e6b9d2f3c19689e6fafbfb1fe7d7827e55ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f1a655d_6952d106",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T01:41:05Z",
+      "side": 1,
+      "message": "nit: swap conditions",
+      "range": {
+        "startLine": 203,
+        "startChar": 6,
+        "endLine": 203,
+        "endChar": 49
+      },
+      "revId": "4a45e6b9d2f3c19689e6fafbfb1fe7d7827e55ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26467efa_e00c3568",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T01:41:05Z",
+      "side": 1,
+      "message": "nit: print machine name first for quick reading the logs",
+      "revId": "4a45e6b9d2f3c19689e6fafbfb1fe7d7827e55ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ac1f4e1_5bc63145",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T01:41:05Z",
+      "side": 1,
+      "message": "nit: print machine name first for quick reading the logs.\nremove \\n from the start of the log.",
+      "range": {
+        "startLine": 212,
+        "startChar": 15,
+        "endLine": 212,
+        "endChar": 17
+      },
+      "revId": "4a45e6b9d2f3c19689e6fafbfb1fe7d7827e55ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
