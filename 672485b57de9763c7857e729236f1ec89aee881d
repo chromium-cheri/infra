@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fe78008_667858e1",
+        "filename": "appengine/cr-buildbucket/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-01-13T01:00:05Z",
+      "side": 1,
+      "message": "Thanks for the reminder. Move it to a separate CL - http://crrev.com/c/2626311.\n\nI\u0027ll wait until the index building is done before deploy this one.",
+      "parentUuid": "d9bbc0b8_69253b13",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "672485b57de9763c7857e729236f1ec89aee881d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3916e9d8_4b78aad9",
@@ -78,6 +102,30 @@
       "writtenOn": "2021-01-12T07:13:23Z",
       "side": 1,
       "message": "do we still need StatusFilter? can we update all callsites to use v2 status instead?",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 0
+      },
+      "revId": "672485b57de9763c7857e729236f1ec89aee881d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88b20b5f_71ba39dc",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-01-13T01:00:05Z",
+      "side": 1,
+      "message": "I think we can\u0027t. \n1. If you mean to stop using v1 search api, CQ is still calling it and we don\u0027t want to waste effort to change the CQ code as it\u0027s in the migration. And there are also a few customers which is using v1 (Correct me if i\u0027m wrong @tandrii).\n\n2. Besides, it\u0027s not one-to-one mapping between StatusFilter and common_pb2.Status. The StatusFilter.INCOMPLETE is not mapped to any v2 status. So adding the dict here is the easiest way to do in order to clean up old status index in future.",
+      "parentUuid": "3916e9d8_4b78aad9",
       "range": {
         "startLine": 341,
         "startChar": 0,
