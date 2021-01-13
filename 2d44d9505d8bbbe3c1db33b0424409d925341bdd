@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee0fea97_cce73842",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T00:06:44Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "2d44d9505d8bbbe3c1db33b0424409d925341bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f75d00_eb0cd07c",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T00:06:44Z",
+      "side": 1,
+      "message": "please move it inside of servo check. we do not need servo-setup if servo is not provided?",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 97
+      },
+      "revId": "2d44d9505d8bbbe3c1db33b0424409d925341bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8436b51c_451841af",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T00:06:44Z",
+      "side": 1,
+      "message": "nit: please put next to the first block for better found cases.",
+      "range": {
+        "startLine": 202,
+        "startChar": 1,
+        "endLine": 214,
+        "endChar": 2
+      },
+      "revId": "2d44d9505d8bbbe3c1db33b0424409d925341bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
