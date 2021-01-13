@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f2f6125_984aa97d",
+        "filename": "appengine/findit/services/resultdb_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2021-01-13T04:10:01Z",
+      "side": 1,
+      "message": "nit: remove extra space",
+      "range": {
+        "startLine": 15,
+        "startChar": 10,
+        "endLine": 15,
+        "endChar": 11
+      },
+      "revId": "c1d55880dfc1d43eba10140e9f1402ac08a46cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
