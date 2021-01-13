@@ -16,7 +16,7 @@ from framework import servlet
 from project import project_helpers
 from project import project_views
 
-from third_party import markdown
+import markdown
 
 
 class ProjectSummary(servlet.Servlet):

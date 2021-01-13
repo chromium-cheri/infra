@@ -21,7 +21,7 @@ from google.appengine.api import app_identity
 from google.appengine.api import images
 from google.appengine.api import memcache
 from google.appengine.api import urlfetch
-from third_party import cloudstorage
+import cloudstorage
 from third_party.cloudstorage import errors
 
 from framework import filecontent
