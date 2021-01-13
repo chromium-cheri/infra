@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c23fbc41_879bdecc",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-13T02:12:00Z",
+      "side": 1,
+      "message": "Remove this is in add_dut as well",
+      "parentUuid": "933ce015_da7dc25b",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 25
+      },
+      "revId": "58b372c21dfcca1c360ef895d04091c00be5b4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82e0b944_e934ebbf",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/add_labstation.go",
         "patchSetId": 10
@@ -77,6 +101,30 @@
       "writtenOn": "2021-01-13T02:07:02Z",
       "side": 1,
       "message": "delete as we always update when we add new host",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 19
+      },
+      "revId": "58b372c21dfcca1c360ef895d04091c00be5b4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cec774a6_4f32d389",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-13T02:12:00Z",
+      "side": 1,
+      "message": "Consider removing this flag.\n\nLets stick to skylab command usage for add/update dut and labstation",
+      "parentUuid": "82e0b944_e934ebbf",
       "range": {
         "startLine": 130,
         "startChar": 2,
