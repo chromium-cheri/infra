@@ -22,6 +22,30 @@
       },
       "revId": "156317b543a9384f37c99d4d311be5280b0603c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "618cacbd_c08a206f",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-01-13T01:53:20Z",
+      "side": 1,
+      "message": "oops, sorry for noise.",
+      "parentUuid": "e5e110d5_fbd3e496",
+      "range": {
+        "startLine": 147,
+        "startChar": 39,
+        "endLine": 147,
+        "endChar": 40
+      },
+      "revId": "156317b543a9384f37c99d4d311be5280b0603c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
