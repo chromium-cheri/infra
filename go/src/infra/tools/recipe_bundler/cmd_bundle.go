@@ -413,6 +413,10 @@ func (c *cmdBundle) run(ctx context.Context) error {
 				return parallel.FanOutIn(func(chSpec chan<- func() error) {
 					for _, specref := range strings.Split(spec.ref, ",") {
 						resolvedSpecs, err := repo.resolveSpec(ctx, fetchSpec{spec.revision, specref})
+						if err != nil {
+							return err
+						}
+
 						for _, resolvedSpec := range resolvedSpecs {
 							specref, resolvedSpec := specref, resolvedSpec
 							chSpec <- func() error {
