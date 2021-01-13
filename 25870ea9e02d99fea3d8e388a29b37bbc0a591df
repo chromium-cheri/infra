@@ -166,6 +166,30 @@
       },
       "revId": "25870ea9e02d99fea3d8e388a29b37bbc0a591df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa74c1a_672d2981",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-13T00:40:49Z",
+      "side": 1,
+      "message": "Nevermind there isn\u0027t enough time for this debate.",
+      "parentUuid": "c84101f5_32873286",
+      "range": {
+        "startLine": 309,
+        "startChar": 54,
+        "endLine": 309,
+        "endChar": 65
+      },
+      "revId": "25870ea9e02d99fea3d8e388a29b37bbc0a591df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
