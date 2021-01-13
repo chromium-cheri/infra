@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffdde593_0354e250",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T04:08:13Z",
+      "side": 1,
+      "message": "is it the result only table or requests and one link to swarming? ",
+      "revId": "9e7ff727767ab8a895771a7db266b86e543457aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f36cf97a_d595fb4f",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T04:08:13Z",
+      "side": 1,
+      "message": "put it as comment of skip? line 167",
+      "range": {
+        "startLine": 163,
+        "startChar": 4,
+        "endLine": 163,
+        "endChar": 86
+      },
+      "revId": "9e7ff727767ab8a895771a7db266b86e543457aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7f626b_72b15284",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T04:08:13Z",
+      "side": 1,
+      "message": "record as skip action for swarming.",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "9e7ff727767ab8a895771a7db266b86e543457aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22572da1_4b5724c6",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T04:08:13Z",
+      "side": 1,
+      "message": "we need remove record on line 187 to support condition.",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 3
+      },
+      "revId": "9e7ff727767ab8a895771a7db266b86e543457aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61b71554_db9938ed",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T04:08:13Z",
+      "side": 1,
+      "message": "is it required? can we just allow to continue deploy without explicit tell that it is only deploy",
+      "range": {
+        "startLine": 445,
+        "startChar": 1,
+        "endLine": 448,
+        "endChar": 2
+      },
+      "revId": "9e7ff727767ab8a895771a7db266b86e543457aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8c6737c_9947bab2",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T04:08:13Z",
+      "side": 1,
+      "message": "print only for verbose",
+      "range": {
+        "startLine": 492,
+        "startChar": 1,
+        "endLine": 492,
+        "endChar": 75
+      },
+      "revId": "9e7ff727767ab8a895771a7db266b86e543457aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae051e7a_e7840761",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T04:08:13Z",
+      "side": 1,
+      "message": "print only for verbose",
+      "range": {
+        "startLine": 509,
+        "startChar": 1,
+        "endLine": 509,
+        "endChar": 109
+      },
+      "revId": "9e7ff727767ab8a895771a7db266b86e543457aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
