@@ -7,6 +7,7 @@ package dut
 import (
 	"context"
 	"fmt"
+	"os"
 	"strings"
 
 	"github.com/maruel/subcommands"
@@ -45,6 +46,10 @@ const (
 
 	// DUT related UpdateMask paths.
 	poolsPath = "dut.pools"
+
+	// Operations string for Summary table.
+	ufsOp   = "Update to Database"
+	swarmOp = "Deployment"
 )
 
 var defaultRedeployTaskActions = []string{"run-pre-deploy-verification"}
@@ -133,6 +138,9 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 	// Using a map to collect deploy tasks. This ensures single deploy task per DUT.
 	var deployTasks map[string]*ufsAPI.UpdateMachineLSERequest
 
+	// Create a summary results table with 3 columns.
+	resTable := utils.NewSummaryResultsTable([]string{"DUT", ufsOp, swarmOp})
+
 	if err := c.validateArgs(); err != nil {
 		return err
 	}
@@ -177,6 +185,7 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 		for _, req := range requests {
 			if c.newSpecsFile != "" && utils.IsCSVFile(c.newSpecsFile) && (req.UpdateMask != nil || len(req.UpdateMask.Paths) != 0) {
 				// Exception: Skip update to UFS if there is nothing to update and run deploy task.
+				resTable.RecordSkip(ufsOp, req.MachineLSE.GetHostname(), "Nothing to update UFS")
 				continue
 			}
 			err := c.updateDUTToUFS(ctx, ic, req)
@@ -184,7 +193,10 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 				fmt.Printf("Unable to update %s: %s\n", req.MachineLSE.GetHostname(), err.Error())
 				// Skip deploy task if there was an error updating to UFS.
 				delete(deployTasks, req.MachineLSE.GetHostname())
+				// Record skipping deploy task
+				resTable.RecordSkip(swarmOp, req.MachineLSE.GetHostname(), "")
 			}
+			resTable.RecordResult(ufsOp, req.MachineLSE.GetHostname(), err)
 		}
 	}
 
@@ -205,6 +217,9 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 				if err != nil {
 					fmt.Printf("Unable to deploy task for %s: %s\n", req.MachineLSE.GetHostname(), err.Error())
 				}
+				resTable.RecordResult(swarmOp, req.MachineLSE.GetHostname(), err)
+			} else {
+				resTable.RecordSkip(swarmOp, req.MachineLSE.GetHostname(), "Deploy task not required")
 			}
 		}
 		// Display URL for all tasks if there are more than one.
@@ -212,6 +227,9 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 			fmt.Printf("\nTriggered deployment task(s). Follow at: %s\n\n", tc.SessionTasksURL())
 		}
 	}
+
+	fmt.Println("\nSummary of results:")
+	resTable.PrintResultsTable(os.Stdout, true)
 
 	return nil
 }
