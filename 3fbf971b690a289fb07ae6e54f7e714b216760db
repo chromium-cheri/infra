@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a4ef727_7959faa3",
+        "filename": "appengine/cr-buildbucket/index.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-01-13T01:00:31Z",
+      "side": 1,
+      "message": "This won\u0027t delete the old status index. Need to run `gcloud datastore indexes cleanup` after the new code works.",
+      "revId": "3fbf971b690a289fb07ae6e54f7e714b216760db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
