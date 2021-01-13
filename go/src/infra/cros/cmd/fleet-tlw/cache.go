@@ -6,6 +6,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"log"
 	"net/url"
 
@@ -15,12 +16,15 @@ import (
 // cache implements the logic for the CacheForDut method and runs as a goroutine.
 func (s *server) cache(ctx context.Context, parsedURL *url.URL, dutName, opName string) {
 	log.Printf("CacheForDut: Started Operation = %v", opName)
-	// Devserver URL to be used. In the "real" CacheForDut implementation,
-	// devservers should be resolved here.
-	const baseURL = "http://chromeos6-devserver2:8888/download/"
-	if err := s.lroMgr.SetResult(opName, &tls.CacheForDutResponse{
-		Url: baseURL + parsedURL.Host + parsedURL.Path,
-	}); err != nil {
+
+	path := fmt.Sprintf("%s%s", parsedURL.Host, parsedURL.Path)
+	cs, err := s.cacheMgr.Resolve(dutName, path)
+	if err != nil {
+		log.Printf("CacheForDut: %s", err)
+	}
+
+	u := fmt.Sprintf("%s/%s", cs, path)
+	if err := s.lroMgr.SetResult(opName, &tls.CacheForDutResponse{Url: u}); err != nil {
 		log.Printf("CacheForDut: failed while updating result due to: %s", err)
 	}
 	log.Printf("CacheForDut: Operation Completed = %v", opName)
