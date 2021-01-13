@@ -7,6 +7,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"log"
 	"net"
 	"net/url"
 	"strconv"
@@ -21,24 +22,27 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
+	"infra/cros/cmd/fleet-tlw/internal/cache"
 	"infra/libs/lro"
 	"infra/libs/sshpool"
 )
 
 type server struct {
 	tls.UnimplementedWiringServer
-	grpcServ *grpc.Server
-	lroMgr   *lro.Manager
-	tMgr     *tunnelManager
-	tPool    *sshpool.Pool
+	grpcServ  *grpc.Server
+	lroMgr    *lro.Manager
+	tMgr      *tunnelManager
+	tPool     *sshpool.Pool
+	cFrontend *cache.Frontend
 }
 
 func newServer() server {
 	s := server{
-		grpcServ: grpc.NewServer(),
-		lroMgr:   lro.New(),
-		tPool:    sshpool.New(getSSHClientConfig()),
-		tMgr:     newTunnelManager(),
+		grpcServ:  grpc.NewServer(),
+		lroMgr:    lro.New(),
+		tPool:     sshpool.New(getSSHClientConfig()),
+		tMgr:      newTunnelManager(),
+		cFrontend: cache.NewFrontend(cache.NewEnv()),
 	}
 	tls.RegisterWiringServer(s.grpcServ, &s)
 	longrunning.RegisterOperationsServer(s.grpcServ, s.lroMgr)
@@ -112,9 +116,31 @@ func (s server) CacheForDut(ctx context.Context, req *tls.CacheForDutRequest) (*
 	if dutName == "" {
 		return nil, status.Errorf(codes.InvalidArgument, fmt.Sprintf("CacheForDut: unsupported DutName %s in request", dutName))
 	}
+	addr, err := lookupHost(dutName)
+	if err != nil {
+		return nil, status.Errorf(codes.NotFound, fmt.Sprintf("CacheForDut: lookup IP of %s: %s", dutName, err.Error()))
+	}
+	log.Printf("CacheForDut: the IP of %s is %s", dutName, addr)
 	op := s.lroMgr.NewOperation()
-	go s.cache(ctx, parsedURL, dutName, op.Name)
+	go s.cache(ctx, parsedURL, addr, op.Name)
 	return op, status.Error(codes.OK, "Started: CacheForDut Operation.")
+}
+
+// cache implements the logic for the CacheForDut method and runs as a goroutine.
+func (s *server) cache(ctx context.Context, parsedURL *url.URL, addr, opName string) {
+	log.Printf("CacheForDut: Started Operation = %v", opName)
+
+	path := fmt.Sprintf("%s%s", parsedURL.Host, parsedURL.Path)
+	cs, err := s.cFrontend.AssignBackend(addr, path)
+	if err != nil {
+		log.Printf("CacheForDut: %s", err)
+	}
+
+	u := fmt.Sprintf("%s/%s", cs, path)
+	if err := s.lroMgr.SetResult(opName, &tls.CacheForDutResponse{Url: u}); err != nil {
+		log.Printf("CacheForDut: failed while updating result due to: %s", err)
+	}
+	log.Printf("CacheForDut: Operation Completed = %v", opName)
 }
 
 // lookupHost is a helper function that looks up the IP address of the provided
