@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c794e137_797af05c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-01-13T22:56:56Z",
+      "side": 1,
+      "message": "How often do we expect to use prefixed features?",
+      "revId": "30af16c0f035438e62e44888ea4812a646028df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409fa1f8_02a37bfa",
+        "filename": "appengine/monorail/.babelrc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-01-13T22:56:56Z",
+      "side": 1,
+      "message": "I feel like I have to google all of the config options every time I want to make a change. Would more comments explaining each line help? Like tsconfig.json does.",
+      "revId": "30af16c0f035438e62e44888ea4812a646028df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97fd0350_2debe5d0",
+        "filename": "appengine/monorail/.babelrc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-01-13T22:56:56Z",
+      "side": 1,
+      "message": "May also need \"@babel/plugin-syntax-dynamic-import\"",
+      "revId": "30af16c0f035438e62e44888ea4812a646028df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "560aef78_48000d1c",
+        "filename": "appengine/monorail/tsconfig.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-01-13T22:56:56Z",
+      "side": 1,
+      "message": "async/await are in es2017 and rest/spread operators for object literals are in es2018. I believe es2018 still meets our compatibility requirements.",
+      "revId": "30af16c0f035438e62e44888ea4812a646028df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6a65a4_448716d6",
+        "filename": "appengine/monorail/tsconfig.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-01-13T22:56:56Z",
+      "side": 1,
+      "message": "We use the es2015 module style. or maybe es2020 for dynamic import() support.",
+      "revId": "30af16c0f035438e62e44888ea4812a646028df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff178819_a061d6fa",
+        "filename": "appengine/monorail/tsconfig.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-01-13T22:56:56Z",
+      "side": 1,
+      "message": "If we use ES Modules maybe we don\u0027t need this one?",
+      "revId": "30af16c0f035438e62e44888ea4812a646028df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
