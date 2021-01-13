@@ -16,6 +16,46 @@
       "message": "Added documentation in the keyboard shortcut help dialog. A little clunky, but the best option I saw without a significant change.\n\nhttps://37397-64eb9b8-tainted-jessan-a11y-dot-monorail-dev.uc.r.appspot.com/p/monkeyrail/issues/entry",
       "revId": "44402a25c4d4f0aef27290f078d1b266dd0aef30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9aba9a8_4943ecc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-01-13T23:41:39Z",
+      "side": 1,
+      "message": "Tooltip LGTM - thanks for adding that! ",
+      "revId": "44402a25c4d4f0aef27290f078d1b266dd0aef30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4c547da_ec99b2d3",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-keystrokes/mr-keystrokes.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-01-13T23:41:39Z",
+      "side": 1,
+      "message": "Nit: Maybe word as something like \"issue filing page\" since my first impression when reading this was that it referred to a new version of the \"issue page\".",
+      "range": {
+        "startLine": 56,
+        "startChar": 48,
+        "endLine": 56,
+        "endChar": 62
+      },
+      "revId": "44402a25c4d4f0aef27290f078d1b266dd0aef30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
