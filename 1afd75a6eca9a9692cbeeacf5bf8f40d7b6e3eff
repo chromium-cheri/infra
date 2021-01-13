@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa2f3120_ee20d71f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T08:45:56Z",
+      "side": 1,
+      "message": "probably `||` ?",
+      "range": {
+        "startLine": 833,
+        "startChar": 57,
+        "endLine": 833,
+        "endChar": 59
+      },
+      "revId": "1afd75a6eca9a9692cbeeacf5bf8f40d7b6e3eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b42a8fa9_b7c1f907",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T08:45:56Z",
+      "side": 1,
+      "message": "please remove. serial-number is unique and we do not need check by port.",
+      "range": {
+        "startLine": 948,
+        "startChar": 0,
+        "endLine": 957,
+        "endChar": 2
+      },
+      "revId": "1afd75a6eca9a9692cbeeacf5bf8f40d7b6e3eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

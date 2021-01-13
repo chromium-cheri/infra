@@ -300,6 +300,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b9573b4_94e5e495",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T08:45:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cae37396_a84f6801",
+      "range": {
+        "startLine": 852,
+        "startChar": 1,
+        "endLine": 855,
+        "endChar": 2
+      },
+      "revId": "f5f13c137652213419dcae42705ad9f29e5a6eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83b5e7fe_484b2169",
@@ -441,6 +465,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c05d41_31c09eea",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T08:45:56Z",
+      "side": 1,
+      "message": "That is extra, after talk we leaving it as it is.",
+      "parentUuid": "250a7a7b_04602c3e",
+      "range": {
+        "startLine": 922,
+        "startChar": 4,
+        "endLine": 922,
+        "endChar": 32
+      },
+      "revId": "f5f13c137652213419dcae42705ad9f29e5a6eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd455a23_6b2eb498",
@@ -478,6 +526,30 @@
       "side": 1,
       "message": "It\u0027s not returning an error just printing a log. It\u0027s not important but I don\u0027t see a good reason for ports to mismatch. It\u0027s just there as an indicator so that we can investigate.",
       "parentUuid": "fd455a23_6b2eb498",
+      "range": {
+        "startLine": 930,
+        "startChar": 3,
+        "endLine": 933,
+        "endChar": 4
+      },
+      "revId": "f5f13c137652213419dcae42705ad9f29e5a6eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c730d07c_be406986",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T08:45:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c0096c82_6be78265",
       "range": {
         "startLine": 930,
         "startChar": 3,
