@@ -21,6 +21,8 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
+	"infra/cros/cmd/fleet-tlw/internal/cache"
+	"infra/cros/cmd/fleet-tlw/internal/netwrapper"
 	"infra/libs/lro"
 	"infra/libs/sshpool"
 )
@@ -31,6 +33,7 @@ type server struct {
 	lroMgr   *lro.Manager
 	tMgr     *tunnelManager
 	tPool    *sshpool.Pool
+	cacheMgr *cache.Manager
 }
 
 func newServer() server {
@@ -39,6 +42,7 @@ func newServer() server {
 		lroMgr:   lro.New(),
 		tPool:    sshpool.New(getSSHClientConfig()),
 		tMgr:     newTunnelManager(),
+		cacheMgr: cache.NewManager(cache.NewEnv()),
 	}
 	tls.RegisterWiringServer(s.grpcServ, &s)
 	longrunning.RegisterOperationsServer(s.grpcServ, s.lroMgr)
@@ -58,7 +62,7 @@ func (s server) Close() {
 }
 
 func (s server) OpenDutPort(ctx context.Context, req *tls.OpenDutPortRequest) (*tls.OpenDutPortResponse, error) {
-	addr, err := lookupHost(req.GetName())
+	addr, err := netwrapper.LookupHost(req.GetName())
 	if err != nil {
 		return nil, status.Errorf(codes.NotFound, err.Error())
 	}
@@ -74,7 +78,7 @@ func (s server) ExposePortToDut(ctx context.Context, req *tls.ExposePortToDutReq
 	if dutName == "" {
 		return nil, status.Errorf(codes.InvalidArgument, "DutName cannot be empty")
 	}
-	addr, err := lookupHost(dutName)
+	addr, err := netwrapper.LookupHost(dutName)
 	if err != nil {
 		return nil, status.Errorf(codes.FailedPrecondition, err.Error())
 	}
@@ -115,19 +119,6 @@ func (s server) CacheForDut(ctx context.Context, req *tls.CacheForDutRequest) (*
 	op := s.lroMgr.NewOperation()
 	go s.cache(ctx, parsedURL, dutName, op.Name)
 	return op, status.Error(codes.OK, "Started: CacheForDut Operation.")
-}
-
-// lookupHost is a helper function that looks up the IP address of the provided
-// host by using the local resolver.
-func lookupHost(hostname string) (string, error) {
-	addrs, err := net.LookupHost(hostname)
-	if err != nil {
-		return "", err
-	}
-	if len(addrs) == 0 {
-		return "", fmt.Errorf("No IP addresses found for %s", hostname)
-	}
-	return addrs[0], nil
 }
 
 // getCallerIP gets the peer IP address from the provide context.
