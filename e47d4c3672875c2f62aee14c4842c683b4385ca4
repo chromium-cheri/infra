@@ -1,0 +1,243 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3d3943_f1f523fd",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-13T02:46:53Z",
+      "side": 1,
+      "message": "machinelse",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 85,
+        "endChar": 19
+      },
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99870016_561ceacc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-13T02:46:53Z",
+      "side": 1,
+      "message": "No need for this check?",
+      "range": {
+        "startLine": 86,
+        "startChar": 75,
+        "endLine": 86,
+        "endChar": 105
+      },
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe696209_5f02ec5a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-13T02:46:53Z",
+      "side": 1,
+      "message": "copy rack and zone info here from oldMachinelse\n\nOnly if the machine is changed you can call setoutputfield\n\nPlease follow this logic in this function to capture all checks\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/machine_lse.go;l\u003d226\n\n\nSimilarly updatedut logic needs to changed.",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fbba431_df24d1c1",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-13T02:46:53Z",
+      "side": 1,
+      "message": "You need machine only if machine is changed/updated. No need to get it from datastore if its same machine.",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b1fb96_0a698467",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-13T02:46:53Z",
+      "side": 1,
+      "message": "Dont need machine unless it is changed",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a29ec9f5_8fed2f29",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-13T02:46:53Z",
+      "side": 1,
+      "message": "Why is this check needed? You can remove it.",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff3e523_53928b15",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-13T02:46:53Z",
+      "side": 1,
+      "message": "move this to line 108",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63a6ced5_2407daab",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-13T02:46:53Z",
+      "side": 1,
+      "message": "Line 38 machinelse.go already does it.",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74394139_18ff7602",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-13T02:46:53Z",
+      "side": 1,
+      "message": "Do it in the begining of function.",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2529241_5f07ffb2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-13T02:46:53Z",
+      "side": 1,
+      "message": "move this to line 108 block",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b595dee_4072e2a5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-13T02:46:53Z",
+      "side": 1,
+      "message": "partial update",
+      "range": {
+        "startLine": 140,
+        "startChar": 8,
+        "endLine": 140,
+        "endChar": 16
+      },
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c69a9b6d_8ebd7ab8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-13T02:46:53Z",
+      "side": 1,
+      "message": "I not sure of this logic(partial update/full update). I think we should remove it. Anyways dut state is tracked using swarming. Lets skip this.",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be1b3870_69174e21",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-13T02:46:53Z",
+      "side": 1,
+      "message": "Change updatedut logic for state. Either remove it or change it to updateStateHelper. Currently its addStateHelper",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

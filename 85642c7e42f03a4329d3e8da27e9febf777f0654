@@ -73,6 +73,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d3abd52_7d270b0d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-13T02:46:53Z",
+      "side": 1,
+      "message": "Put this back here. Get the machine only it is changed.",
+      "revId": "85642c7e42f03a4329d3e8da27e9febf777f0654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2dd163d8_f7bc9cea",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 4
