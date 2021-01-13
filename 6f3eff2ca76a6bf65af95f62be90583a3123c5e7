@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd82a952_333cfae0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-13T02:12:33Z",
+      "side": 1,
+      "message": "Probably not required as we do the check in appendServoEntryToLabstation(machine_lse.go:~820). But, this returns error faster and isn\u0027t that costly to be run. So it stays. However removing the check from appendServoToLabstation(machine_lse.go:~820) would not be wise.",
+      "range": {
+        "startLine": 317,
+        "startChar": 1,
+        "endLine": 321,
+        "endChar": 0
+      },
+      "revId": "6f3eff2ca76a6bf65af95f62be90583a3123c5e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
