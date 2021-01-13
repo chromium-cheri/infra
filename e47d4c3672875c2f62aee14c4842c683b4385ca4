@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecf469f4_b4c5eeea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T03:38:34Z",
+      "side": 1,
+      "message": "defer further review to Eshwar",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42dca215_c57cea0f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T03:38:34Z",
+      "side": 1,
+      "message": "why do we need set se state? can we just set Unknown for new one?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 51
+      },
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b3d3943_f1f523fd",
@@ -254,6 +294,75 @@
       "writtenOn": "2021-01-13T02:46:53Z",
       "side": 1,
       "message": "Change updatedut logic for state. Either remove it or change it to updateStateHelper. Currently its addStateHelper",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b995574_6e45591f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T03:38:34Z",
+      "side": 1,
+      "message": "do we need init if it is nil?",
+      "range": {
+        "startLine": 244,
+        "startChar": 4,
+        "endLine": 244,
+        "endChar": 26
+      },
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32fe18d2_7e332cf2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T03:38:34Z",
+      "side": 1,
+      "message": "do we need remove RPM if outlet is empty like hostname?",
+      "range": {
+        "startLine": 246,
+        "startChar": 7,
+        "endLine": 246,
+        "endChar": 31
+      },
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fbbfe85_7426d373",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-13T03:38:34Z",
+      "side": 1,
+      "message": "do we need init if it is nil?",
+      "range": {
+        "startLine": 247,
+        "startChar": 3,
+        "endLine": 247,
+        "endChar": 25
+      },
       "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
