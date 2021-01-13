@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03e6010b_abc1359a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/tbr_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-01-13T20:25:30Z",
+      "side": 1,
+      "message": "I just realized the wording is very chrome specific. That\u0027s quite unfortunate.",
+      "revId": "a29797374232743dd19729cdd2df28ea6d3a65f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
