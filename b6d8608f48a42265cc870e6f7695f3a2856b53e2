@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de646c8f_72b8de8f",
+        "filename": "appengine/findit/libs/test_results/resultdb_test_results.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-01-14T05:23:58Z",
+      "side": 1,
+      "message": "What you said makes sense. I will make the change in another CL.",
+      "parentUuid": "a86bbf0f_79d5dff6",
+      "range": {
+        "startLine": 157,
+        "startChar": 16,
+        "endLine": 157,
+        "endChar": 23
+      },
+      "revId": "b6d8608f48a42265cc870e6f7695f3a2856b53e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "917d9a38_72b6a4f2",
         "filename": "appengine/findit/libs/test_results/resultdb_test_results.py",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2021-01-14T05:11:29Z",
       "side": 1,
       "message": "Nit: change this to\n\nif (not test_result.test_metadata or\n    not test_result.test_metadata.location or\n    not test_result.test_metadata.location.file_name)\n\nIn python style guide (go/pystyle#line-length) it mentioned \"Do not use backslash line continuation except for with statements requiring three or more context managers.\"",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 60
+      },
+      "revId": "b6d8608f48a42265cc870e6f7695f3a2856b53e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b058d4_66fba7ab",
+        "filename": "appengine/findit/libs/test_results/resultdb_test_results.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-01-14T05:23:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "917d9a38_72b6a4f2",
       "range": {
         "startLine": 260,
         "startChar": 0,
