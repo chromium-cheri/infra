@@ -16,6 +16,41 @@
       "message": "I used to send my CLs to Xinyu but I see the other CL was sent to Yulan.\nWho I should send my CLs to?",
       "revId": "66ab413031dec7ea2bf65a4425b20f11a00ac9b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b981781b_b491795f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2021-01-14T16:40:07Z",
+      "side": 1,
+      "message": "Sending CLs to me",
+      "revId": "66ab413031dec7ea2bf65a4425b20f11a00ac9b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df4edf52_a81d2fe1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2021-01-14T16:40:07Z",
+      "side": 1,
+      "message": "Sending to me is fine.",
+      "parentUuid": "9ad1e325_e3168bb5",
+      "revId": "66ab413031dec7ea2bf65a4425b20f11a00ac9b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
