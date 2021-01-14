@@ -159,12 +159,5 @@ class CryptographyPyPI(Cryptography):
         arch_map={
             'mac-x64': ['macosx_10_6_intel'],
         },
-        packaged=[
-            'manylinux-x86',
-            'manylinux-x64',
-            'mac-x64',
-            'windows-x86',
-            'windows-x64',
-        ],
         pyversions=pyversions,
         **kwargs)
