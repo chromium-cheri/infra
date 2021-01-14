@@ -33,6 +33,24 @@
       "message": "Why create this package?\n\ngo/go-utility-packages",
       "revId": "9827ac35d5b38f8e842c1ba85d64753b43571383",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3836868e_c91e4ae9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-14T02:37:10Z",
+      "side": 1,
+      "message": "1. The lookupHost function is also useful in my CacheForDut implementation. But because I\u0027d like to put my code into an internal package, but I cannot call it from \u0027main\u0027, so I move it to another internal package.\n2. Yes, the name \u0027util\u0027 is bad. I will try to find a good name. How about \u0027netwrapper\u0027 which focus on wrapper functions of \u0027net\u0027 package?",
+      "parentUuid": "1788cbe1_be8c18a5",
+      "revId": "9827ac35d5b38f8e842c1ba85d64753b43571383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
