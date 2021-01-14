@@ -1,12 +1,17 @@
 FROM ubuntu:bionic
 
 ENV DEBIAN_FRONTEND noninteractive
-ENV CHROMIUM_REV e41aeaed051c8cc401e0bce2a6d57dcc330808e6
+ENV CHROMIUM_REV 4f36f9c9d232eeb83825f6f5597ae17dd6786445
 
 RUN /usr/bin/apt-get update
 RUN /usr/bin/apt-get -y dist-upgrade
 RUN /usr/bin/apt-get -y install curl iputils-ping locales lsb-release lsof \
-      net-tools netcat-openbsd parted sshpass sudo udev usbutils wget
+      net-tools netcat-openbsd parted python sshpass sudo udev usbutils wget
+
+# Install tzdata here rather than as part of install-build-deps.sh since the
+# DEBIAN_FRONTEND=noninteractive env var doesn't appear to apply to
+# install-build-deps.sh and the package ends up waiting on user input.
+RUN /usr/bin/apt-get -y install tzdata
 
 RUN echo 'ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true' \
       | /usr/bin/debconf-set-selections
@@ -24,7 +29,7 @@ RUN /usr/bin/wget -O- \
         > /tmp/setup-deps/install-build-deps-android.sh
 RUN /bin/chmod a+x /tmp/setup-deps/install-build-deps*.sh
 # This runs install-build-deps.sh as well.
-RUN /bin/bash -x /tmp/setup-deps/install-build-deps-android.sh
+RUN DEBIAN_FRONTEND=noninteractive /bin/bash -x /tmp/setup-deps/install-build-deps-android.sh
 
 # Cleanup to shrink image sizes.
 RUN /usr/bin/find /var/lib/apt/lists /tmp /var/tmp /usr/share/info \
