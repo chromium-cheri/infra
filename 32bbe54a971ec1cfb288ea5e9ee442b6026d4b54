@@ -16,6 +16,24 @@
       "message": "Would it also make sense to build the same docker image for android and cros?",
       "revId": "32bbe54a971ec1cfb288ea5e9ee442b6026d4b54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c21ca00_4e27a7f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-01-14T20:33:53Z",
+      "side": 1,
+      "message": "Almost. The cros and android versions do slightly different things before starting up the swarming bot. Android looks at USB stuff and cros looks at SSH stuff:\nhttps://source.chromium.org/chromium/infra/infra/+/master:docker/docker_devices/android/start_swarm_bot.sh\nhttps://source.chromium.org/chromium/infra/infra/+/master:docker/docker_devices/cros/start_swarm_bot.sh\n\nIf we could put both of those things in same start_swarm_bot.sh file, and have it know which one to execute, then using the same image would make sense.\n\nOtherwise, building separate images is a dumb and easy way of going about it.",
+      "parentUuid": "a6b8ac66_7edcbe14",
+      "revId": "32bbe54a971ec1cfb288ea5e9ee442b6026d4b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
