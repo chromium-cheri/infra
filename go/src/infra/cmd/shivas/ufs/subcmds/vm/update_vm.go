@@ -139,6 +139,9 @@ func (c *updateVM) innerRun(a subcommands.Application, args []string, env subcom
 	}
 
 	vm.Name = ufsUtil.AddPrefix(ufsUtil.VMCollection, vm.Name)
+	if !ufsUtil.ValidateTags(vm.Tags) {
+		return fmt.Errorf("tags field contains invalidate characters")
+	}
 	res, err := ic.UpdateVM(ctx, &ufsAPI.UpdateVMRequest{
 		Vm:            &vm,
 		NetworkOption: nwOpt,
