@@ -33,6 +33,92 @@
       "message": "+nodir@ for help on go reviews and/or redirect",
       "revId": "dba04fc0ffd6c7893b3bb53e2fa25a25889b2159",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d48370a_d232fd5a",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T06:11:36Z",
+      "side": 1,
+      "message": "why parse the string if we always render it back to the same string?\nif the purpose is only validation, so perhaps we don\u0027t need the u variable?\n\nif it is only validation, then it can only happen if the flag is wrong (in which case the server should have even started) or r.Id is wrong (in which case we should return InvalidArgument code)",
+      "range": {
+        "startLine": 140,
+        "startChar": 15,
+        "endLine": 140,
+        "endChar": 20
+      },
+      "revId": "dba04fc0ffd6c7893b3bb53e2fa25a25889b2159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "001625c0_1b6a0e9c",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T06:11:36Z",
+      "side": 1,
+      "message": "is there any alphabet defined for r.id that we should check before forming a URL, with regexp maybe? Currently someone may call it with `foobar/somethingElse` and url.Parse would succeed.",
+      "range": {
+        "startLine": 140,
+        "startChar": 82,
+        "endLine": 140,
+        "endChar": 86
+      },
+      "revId": "dba04fc0ffd6c7893b3bb53e2fa25a25889b2159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f578e31_734cdc2b",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T06:11:36Z",
+      "side": 1,
+      "message": "how does it render in StackDriver Log viewer? are logs of the same request grouped together?\n\nluci/server and logging packages take care of it",
+      "revId": "dba04fc0ffd6c7893b3bb53e2fa25a25889b2159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd6d12f7_aa6bfcc5",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T06:11:36Z",
+      "side": 1,
+      "message": "http.StatusNotFound\n\nsame below",
+      "range": {
+        "startLine": 152,
+        "startChar": 6,
+        "endLine": 152,
+        "endChar": 9
+      },
+      "revId": "dba04fc0ffd6c7893b3bb53e2fa25a25889b2159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
