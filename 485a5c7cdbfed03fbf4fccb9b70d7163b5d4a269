@@ -33,6 +33,523 @@
       "message": "+nodir@\n\nDo you have suggestions on who might be a good reviewer for Go and commandline apps like these?",
       "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8a519da_e240b39b",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/client_factory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "would credentials.NewTLS(nil) work?",
+      "range": {
+        "startLine": 57,
+        "startChar": 32,
+        "endLine": 57,
+        "endChar": 48
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c254fbfe_e8d7c2a2",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/client_factory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "would https://pkg.go.dev/go.chromium.org/luci/auth#Authenticator.PerRPCCredentials work?\n\nsee also \n- https://pkg.go.dev/go.chromium.org/luci/auth#NewAuthenticator\n- https://pkg.go.dev/go.chromium.org/luci/auth#SilentLogin\n- https://pkg.go.dev/go.chromium.org/luci/hardcoded/chromeinfra#DefaultAuthOptions\n- https://source.chromium.org/search?q\u003dauth%5C.NewAuthenticator%5C(\u0026sq\u003d",
+      "range": {
+        "startLine": 58,
+        "startChar": 29,
+        "endLine": 58,
+        "endChar": 59
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b03b9a64_bca8e74d",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/client_factory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "potential double logging of the error, see \"Only handle errors once\" in https://dave.cheney.net/tag/error-handling\n\ni recommend logging it only in the place where you don\u0027t return the error otherwise",
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8a836aa_f2522d9e",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/client_factory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "Close() is a more standard for this?",
+      "range": {
+        "startLine": 72,
+        "startChar": 32,
+        "endLine": 72,
+        "endChar": 38
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d3088f_fcf77fa9",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/client_factory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "unnecessary",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 121,
+        "endChar": 10
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab034216_5e670296",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/experiment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "nit: do you expect it to be called anywhere else?\nusually subcommands.Command.CommandRun() *is* the init and registers all flags.",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 8
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c30ec8c_dee75f48",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/experiment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "is this not a pointer intentionally? it copies entire struct just to get the app name\n\nsame below. below it doesn\u0027t even use e",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 9
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ad6d62a_6026721e",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/experiment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "nit: 0 would probably be more standard and still work (issue 0 doesn\u0027t exist)\n\nsame below.\n\nIMO 0 is a bit more natural because it is the default value for integers",
+      "range": {
+        "startLine": 67,
+        "startChar": 54,
+        "endLine": 67,
+        "endChar": 56
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec906b4_b7c61cf8",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/experiment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "Does the target audience know how to find valid values for this flag?\nAs a reader of this doc, reading this doesn\u0027t tell me what are valid values.\ncould this expanded with a pointer to existing/available configurations?\n\nconsider https://pkg.go.dev/go.chromium.org/luci/common/data/text#Doc for multi-line help.\nusage: https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/rts/cmd/rts-chromium/select.go;l\u003d53?q\u003dtext.Doc%20lang:go",
+      "range": {
+        "startLine": 68,
+        "startChar": 59,
+        "endLine": 68,
+        "endChar": 77
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa4b917_64760785",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/experiment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "nit: if the target audience is humans, consider shorter flags names: -cfg, -repo",
+      "range": {
+        "startLine": 68,
+        "startChar": 38,
+        "endLine": 68,
+        "endChar": 51
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09cc94d0_05dab253",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/experiment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "what is the format of \"repository\"? I\u0027d expect a flag called repository be a gitiles URL, e.g. https://chromium.googlesource.com/chromium/src, but the default value doesn\u0027t match that",
+      "range": {
+        "startLine": 69,
+        "startChar": 61,
+        "endLine": 69,
+        "endChar": 75
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4191d16c_f86290cf",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/experiment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "what\u0027s the reason of inconsistency here (0) and above (-1)\n?\n\npatch 0 doesn\u0027t exist anyway",
+      "range": {
+        "startLine": 72,
+        "startChar": 52,
+        "endLine": 72,
+        "endChar": 53
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f33005e_ce716456",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/experiment_telemetry.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "it seems experimentRu serves two purposes: 1) a self-sufficient commandRun 2) base run for other commandRuns.\n\nfor the sake of SRP, I recommend splitting them. It is common to do so.\nConsider experimentBaseRun.",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a41bc51d_83ae9300",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/experiment_telemetry.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 44,
+        "startChar": 110,
+        "endLine": 44,
+        "endChar": 118
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d818c5_02d6a6e6",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/experiment_telemetry.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "consider: https://pkg.go.dev/go.chromium.org/luci/common/flag#CommaList",
+      "range": {
+        "startLine": 46,
+        "startChar": 55,
+        "endLine": 46,
+        "endChar": 75
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54324b67_820dfc33",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/experiment_telemetry.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "nit: \n\n  const (\n    chromiumGitilesHost \u003d \"chromium.googlesource.com\"\n    chromiumGerritHost \u003d \"chromium-review.googlesource.com\"\n    chromiumGerritProject \u003d \"chromium/src\"\n    chromiumGitilesProject \u003d \"chromium/src\"\n  )",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 5
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5b9ca98_9b9bed3e",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/experiment_telemetry.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "ctx :\u003d cli.GetContext(a, e, env)",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 28
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5fcbc69_da8b13a8",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/experiment_telemetry.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "nit: seems to be self-sufficient piece of code, consider extracting to a separate func",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 2
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2dc234_860b6f73",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "perhaps initially subcommands.Application was designed to be implemented by others, but in practice I have never seen it to be implemented in our code by anything other than DefaultApplication.\nWhen we need some common logic, it is placed into a struct that is embedded into commandRun. Then the code doesn\u0027t have to do type-casting like experiment_telemetry:78",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6574775_94401325",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "do it only if PINPOINT_CACHE_DIR is not defined?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 2
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "486e3f91_99f02781",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "seems to be a self-sufficient piece of code - extract to a separate func?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 3
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac5137c_70a26917",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "does this work? flag.Parse() wasn\u0027t called yet.\nbesides, I have never seen combining global flags with maruel/subcommands usage. Normally if you have a common flag, then a base commandRun struct registers that for all commandRuns, like this\nhttps://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/buildbucket/cli/baserun.go;l\u003d61",
+      "range": {
+        "startLine": 76,
+        "startChar": 34,
+        "endLine": 76,
+        "endChar": 48
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09f45a14_6df30d9d",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/token_cache.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-15T23:15:16Z",
+      "side": 1,
+      "message": "this seems like generic code. My immediate reaction is either\n- it is generally useful (for other apps) and should be in a common place\n- or it solves a problem already solved by common library\n\nIs the need of this caused by the usage of open ID?\n\nAt the very least, could you please split this into a separate CL (go/small-cls). This seems to be orthogonal to CLI.\nThen I\u0027d ask Vadim to review this.\n\n\nsame applies to getUserToken",
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
