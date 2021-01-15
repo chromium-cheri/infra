@@ -31,54 +31,57 @@ const auditBotsQueue = "audit-bots"
 // PushRepairLabstations pushes BOT ids to taskqueue repairLabstationQueue for
 // upcoming repair jobs.
 func PushRepairLabstations(ctx context.Context, botIDs []string) error {
-	return pushDUTs(ctx, botIDs, repairLabstationQueue, labstationRepairTask)
+	return pushDUTs(ctx, botIDs, repairLabstationQueue, "", labstationRepairTask)
 }
 
 // PushRepairDUTs pushes BOT ids to taskqueue repairBotsQueue for upcoming repair
 // jobs.
-func PushRepairDUTs(ctx context.Context, botIDs []string) error {
-	return pushDUTs(ctx, botIDs, repairBotsQueue, crosRepairTask)
+func PushRepairDUTs(ctx context.Context, botIDs []string, expectedState string) error {
+	return pushDUTs(ctx, botIDs, repairBotsQueue, expectedState, crosRepairTask)
 }
 
 // PushResetDUTs pushes BOT ids to taskqueue resetBotsQueue for upcoming reset
 // jobs.
-func PushResetDUTs(ctx context.Context, botIDs []string) error {
-	return pushDUTs(ctx, botIDs, resetBotsQueue, resetTask)
+func PushResetDUTs(ctx context.Context, botIDs []string, expectedState string) error {
+	return pushDUTs(ctx, botIDs, resetBotsQueue, expectedState, resetTask)
 }
 
 // PushAuditDUTs pushes BOT ids to taskqueue auditBotsQueue for upcoming audit jobs.
-func PushAuditDUTs(ctx context.Context, botIDs []string) error {
-	return pushDUTs(ctx, botIDs, auditBotsQueue, crosAuditTask)
+func PushAuditDUTs(ctx context.Context, botIDs []string, expectedState string) error {
+	return pushDUTs(ctx, botIDs, auditBotsQueue, expectedState, crosAuditTask)
 }
 
-func crosRepairTask(botID string) *taskqueue.Task {
+func crosRepairTask(botID, expectedState string) *taskqueue.Task {
 	values := url.Values{}
 	values.Set("botID", botID)
+	values.Set("expectedState", expectedState)
 	return taskqueue.NewPOSTTask(fmt.Sprintf("/internal/task/cros_repair/%s", botID), values)
 }
 
-func labstationRepairTask(botID string) *taskqueue.Task {
+func labstationRepairTask(botID, expectedState string) *taskqueue.Task {
 	values := url.Values{}
 	values.Set("botID", botID)
 	return taskqueue.NewPOSTTask(fmt.Sprintf("/internal/task/labstation_repair/%s", botID), values)
 }
 
-func resetTask(botID string) *taskqueue.Task {
+func resetTask(botID, expectedState string) *taskqueue.Task {
 	values := url.Values{}
 	values.Set("botID", botID)
+	values.Set("expectedState", expectedState)
 	return taskqueue.NewPOSTTask(fmt.Sprintf("/internal/task/reset/%s", botID), values)
 }
 
-func crosAuditTask(botID string) *taskqueue.Task {
+func crosAuditTask(botID, expectedState string) *taskqueue.Task {
 	values := url.Values{}
 	values.Set("botID", botID)
+	values.Set("expectedState", expectedState)
 	return taskqueue.NewPOSTTask(fmt.Sprintf("/internal/task/audit/%s", botID), values)
 }
 
-func pushDUTs(ctx context.Context, botIDs []string, queueName string, taskGenerator func(string) *taskqueue.Task) error {
+func pushDUTs(ctx context.Context, botIDs []string, queueName, expectedState string, taskGenerator func(string, string) *taskqueue.Task) error {
 	tasks := make([]*taskqueue.Task, 0, len(botIDs))
 	for _, id := range botIDs {
-		tasks = append(tasks, taskGenerator(id))
+		tasks = append(tasks, taskGenerator(id, expectedState))
 	}
 	if err := taskqueue.Add(ctx, queueName, tasks...); err != nil {
 		return err
