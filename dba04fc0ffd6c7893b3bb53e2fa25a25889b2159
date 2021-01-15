@@ -16,6 +16,23 @@
       "message": "BTW This is still not complete. I\u0027m sending it out for early review, to show how we\u0027re proxying the requests (and changes to the Job proto to highlight the translation).\n\nI\u0027ll be following this up with the detailed translation from the JSON we\u0027re receiving from the legacy API into the protobuf. I took a random job from production and redacted a few things to allow us to test with something that\u0027s almost exactly what we\u0027ll get using the (undocumented) API provided by the legacy service.",
       "revId": "dba04fc0ffd6c7893b3bb53e2fa25a25889b2159",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f15ba45_b46f0c19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-01-15T03:26:09Z",
+      "side": 1,
+      "message": "+nodir@ for help on go reviews and/or redirect",
+      "revId": "dba04fc0ffd6c7893b3bb53e2fa25a25889b2159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
