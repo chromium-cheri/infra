@@ -34,8 +34,10 @@ func ReadFile(resultsDir string) event.Event {
 }
 
 // specialEvents represents list of expected special Events from admin tasks.
+//
+// Value is represent is state is counting as successful result of process.
 var specialEvents = map[event.Event]bool{
-	event.HostNeedsManualRepair: true,
+	event.HostNeedsManualRepair: false,
 	event.HostNeedsReplacement:  true,
 	event.HostNeedsDeploy:       true,
 }
@@ -54,4 +56,16 @@ func convertDUTStateToEvent(state string) event.Event {
 	}
 	log.Printf("unexpected DUT state: %q", state)
 	return ""
+}
+
+// IsSuccessState checks if the state is successful state.
+//
+// Only for state read from dut_state.repair file.
+func IsSuccessState(e event.Event) bool {
+	if e != "" {
+		if v, ok := specialEvents[e]; ok {
+			return v
+		}
+	}
+	return false
 }
