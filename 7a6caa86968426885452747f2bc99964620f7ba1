@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "7a6caa86968426885452747f2bc99964620f7ba1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79a50cb6_95c0a406",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-01-15T01:03:28Z",
+      "side": 1,
+      "message": "Eh, I didn\u0027t actually look at the CL. \n\nThe file to update is https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/check_deps.allowlist#41",
+      "revId": "7a6caa86968426885452747f2bc99964620f7ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
