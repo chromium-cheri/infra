@@ -134,8 +134,8 @@ func runTask(ctx context.Context, ac *api.Client, m *atutil.MainJob, t *atutil.A
 	event.Send(event.Starting)
 	defer event.Send(event.Completed)
 	te := taskEvents[t.Type]
+	var e event.Event
 	defer func() {
-		e := dutstate.ReadFile(t.ResultsDir)
 		if e == "" {
 			if err == nil {
 				e = te.pass
@@ -146,8 +146,9 @@ func runTask(ctx context.Context, ac *api.Client, m *atutil.MainJob, t *atutil.A
 		sendHostStatus(ctx, ac, []string{t.Host}, e)
 	}()
 	_, err = atutil.RunAutoserv(ctx, m, t, ac.Logger().RawWriter())
-	if err != nil {
-		return fmt.Errorf("task %s failed: %s", t.Type, err)
+	e = dutstate.ReadFile(t.ResultsDir)
+	if dutstate.IsSuccessState(e) || err == nil {
+		return nil
 	}
-	return nil
+	return fmt.Errorf("task %s failed: %s", t.Type, err)
 }
