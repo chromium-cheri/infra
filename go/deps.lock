@@ -235,6 +235,7 @@ imports:
   repo: https://chromium.googlesource.com/external/github.com/klauspost/compress.git
   subpackages:
   - zlib
+  - gzip
 - name: github.com/klauspost/cpuid
   version: d1038c4e95c2ddf4485f99ab0eb39b454358cd71
   repo: https://chromium.googlesource.com/external/github.com/klauspost/cpuid.git
