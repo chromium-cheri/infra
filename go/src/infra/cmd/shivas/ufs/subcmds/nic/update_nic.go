@@ -114,7 +114,7 @@ func (c *updateNic) innerRun(a subcommands.Application, args []string, env subco
 	}
 	nic.Name = ufsUtil.AddPrefix(ufsUtil.NicCollection, nic.Name)
 	if !ufsUtil.ValidateTags(nic.Tags) {
-		return errors.New(fmt.Sprintf("tags field contains invalidate characters."))
+		return fmt.Errorf("tags field contains invalid characters")
 	}
 	res, err := ic.UpdateNic(ctx, &ufsAPI.UpdateNicRequest{
 		Nic: &nic,
