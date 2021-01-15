@@ -172,6 +172,9 @@ func (r *CreateChromePlatformRequest) Validate() error {
 	if !IDRegex.MatchString(id) {
 		return status.Errorf(codes.InvalidArgument, InvalidCharacters)
 	}
+	if !util.ValidateTags(r.ChromePlatform.GetTags()) {
+		return status.Errorf(codes.InvalidArgument, "tags field contains invalidate characters.")
+	}
 	return nil
 }
 
@@ -179,6 +182,9 @@ func (r *CreateChromePlatformRequest) Validate() error {
 func (r *UpdateChromePlatformRequest) Validate() error {
 	if r.ChromePlatform == nil {
 		return status.Errorf(codes.InvalidArgument, NilEntity)
+	}
+	if !util.ValidateTags(r.ChromePlatform.GetTags()) {
+		return status.Errorf(codes.InvalidArgument, "tags field contains invalidate characters.")
 	}
 	return validateResourceName(chromePlatformRegex, ChromePlatformNameFormat, r.ChromePlatform.GetName())
 }
@@ -430,6 +436,9 @@ func (r *CreateMachineLSERequest) Validate() error {
 		if machineName == "" {
 			return status.Errorf(codes.InvalidArgument, EmptyMachineName)
 		}
+	}
+	if !util.ValidateTags(r.MachineLSE.GetTags()) {
+		return status.Errorf(codes.InvalidArgument, "tags field contains invalidate characters.")
 	}
 	return nil
 }
@@ -754,6 +763,9 @@ func (r *CreateKVMRequest) Validate() error {
 		}
 		r.KVM.MacAddress = newMac
 	}
+	if !util.ValidateTags(r.KVM.GetTags()) {
+		return status.Errorf(codes.InvalidArgument, "tags field contains invalidate characters.")
+	}
 	return nil
 }
 
@@ -768,6 +780,9 @@ func (r *UpdateKVMRequest) Validate() error {
 			return status.Errorf(codes.InvalidArgument, err.Error())
 		}
 		r.KVM.MacAddress = newMac
+	}
+	if !util.ValidateTags(r.KVM.GetTags()) {
+		return status.Errorf(codes.InvalidArgument, "tags field contains invalidate characters.")
 	}
 	return validateResourceName(kvmRegex, KVMNameFormat, r.KVM.GetName())
 }
@@ -873,6 +888,9 @@ func validateDrac(drac *ufspb.Drac) error {
 	if drac.GetMacAddress() == "" {
 		return status.Errorf(codes.InvalidArgument, "drac macAddress cannot be empty")
 	}
+	if !util.ValidateTags(drac.GetTags()) {
+		return status.Errorf(codes.InvalidArgument, "tags field contains invalidate characters.")
+	}
 	newMac, err := util.ParseMac(drac.GetMacAddress())
 	if err != nil {
 		return status.Errorf(codes.InvalidArgument, err.Error())
@@ -892,6 +910,9 @@ func (r *UpdateDracRequest) Validate() error {
 			return status.Errorf(codes.InvalidArgument, err.Error())
 		}
 		r.Drac.MacAddress = newMac
+	}
+	if !util.ValidateTags(r.Drac.GetTags()) {
+		return status.Errorf(codes.InvalidArgument, "tags field contains invalidate characters.")
 	}
 	return validateResourceName(dracRegex, DracNameFormat, r.Drac.GetName())
 }
