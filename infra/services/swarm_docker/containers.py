@@ -162,12 +162,18 @@ class DockerClient(object):
 
     self._client.images.pull(image)
 
+  def images(self):
+    return self._client.images.list()
+
   def has_image(self, image):
     try:
       self._client.images.get(image)
       return True
     except docker.errors.ImageNotFound:
       return False
+
+  def remove_image(self, image):
+    self._client.images.remove(image)
 
   def _get_containers_by_status(self, status):
     return [
@@ -296,6 +302,10 @@ class Container(object):
   @property
   def attrs(self):
     return self._container.attrs
+
+  @property
+  def image(self):
+    return self._container.image
 
   def exec_run(self, cmd):
     return self._container.exec_run(cmd)
