@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "617a2e4d_cfeec891",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-01-15T02:36:34Z",
+      "side": 1,
+      "message": "Actually deps.lock change should not be here at all.\n\nSince I\u0027m blocked on this, I\u0027ll do the roll myself.",
+      "revId": "7c0dfb3b984ad6adac585b9f8cb5cf37b99c7f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
