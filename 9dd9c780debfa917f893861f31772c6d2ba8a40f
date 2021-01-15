@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2969042a_cf8b7d4d",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/test_runner/service/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-15T18:36:55Z",
+      "side": 1,
+      "message": "Forgot to rename the package to be consistent with path: https://chromium-review.googlesource.com/c/infra/infra/+/2633144",
+      "range": {
+        "startLine": 6,
+        "startChar": 8,
+        "endLine": 6,
+        "endChar": 10
+      },
+      "revId": "9dd9c780debfa917f893861f31772c6d2ba8a40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
