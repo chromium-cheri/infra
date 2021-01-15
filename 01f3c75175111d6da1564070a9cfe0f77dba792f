@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7b98eac_5232aa67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-15T00:41:19Z",
+      "side": 1,
+      "message": "At this point, the naming sounds more natural:\n\ntestrunner/service::Client to interact with test_runner as a service (abstracts bb/swarming interactions)\ntestrunner::Build as the handle on a single test_runner build.\n\n\nUp next for me:\n - Move fakes into testrunner/service/fakes::{StubClient, AlwaysErrClient ...}\n - Add unit-tests for internal/execution/build using the extracted fakes.\n\nThe idea is that you\u0027d hoist tests in testrunner/results_test.go in a similar fashion.",
+      "revId": "01f3c75175111d6da1564070a9cfe0f77dba792f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
