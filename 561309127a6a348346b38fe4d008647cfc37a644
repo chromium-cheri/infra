@@ -33,6 +33,24 @@
       "message": "Use the constant https://chromium-review.googlesource.com/c/infra/infra/+/2634090/1/go/src/infra/unifiedfleet/api/v1/rpc/validation.go#31 here as well. Same for all",
       "revId": "561309127a6a348346b38fe4d008647cfc37a644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a6306b9_8722df28",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/chromeplatform/add_chrome_platform.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-01-16T04:21:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43a92cf4_80f910b4",
+      "revId": "561309127a6a348346b38fe4d008647cfc37a644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
