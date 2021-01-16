@@ -46,7 +46,7 @@
     "name": "find package specs",
     "~followup_annotations": [
       "@@@STEP_LOG_LINE@glob@[CACHE]\\builder\\package_repo\\dir_build_tools\\git_tool\\3pp.pb@@@",
-      "@@@STEP_LOG_LINE@glob@[CACHE]\\builder\\package_repo\\dir_build_tools\\tool\\3pp.pb@@@",
+      "@@@STEP_LOG_LINE@glob@[CACHE]\\builder\\package_repo\\dir_build_tools\\tool\\3pp\\3pp.pb@@@",
       "@@@STEP_LOG_LINE@glob@[CACHE]\\builder\\package_repo\\dir_deps\\bottom_dep_git\\3pp.pb@@@",
       "@@@STEP_LOG_LINE@glob@[CACHE]\\builder\\package_repo\\dir_deps\\bottom_dep_url\\3pp.pb@@@",
       "@@@STEP_LOG_LINE@glob@[CACHE]\\builder\\package_repo\\dir_deps\\deep_dep\\3pp.pb@@@",
@@ -80,7 +80,7 @@
       "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1"
     },
     "infra_step": true,
-    "name": "load package specs.read 'dir_build_tools\\\\git_tool\\\\3pp.pb'",
+    "name": "load package specs.read 'git_tool'",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@3pp.pb@@@@",
@@ -190,14 +190,14 @@
       "--json-output",
       "/path/to/tmp/json",
       "copy",
-      "[CACHE]\\builder\\package_repo\\dir_build_tools\\tool\\3pp.pb",
+      "[CACHE]\\builder\\package_repo\\dir_build_tools\\tool\\3pp\\3pp.pb",
       "/path/to/tmp/"
     ],
     "env": {
       "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1"
     },
     "infra_step": true,
-    "name": "load package specs.read 'dir_build_tools\\\\tool\\\\3pp.pb'",
+    "name": "load package specs.read 'tool'",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@3pp.pb@@@@",
@@ -287,7 +287,7 @@
       "/path/to/tmp/json",
       "compute_hash",
       "[START_DIR]",
-      "..\\[CACHE]\\builder\\package_repo\\dir_build_tools\\tool"
+      "..\\[CACHE]\\builder\\package_repo\\dir_build_tools\\tool\\3pp"
     ],
     "env": {
       "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1"
@@ -314,7 +314,7 @@
       "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1"
     },
     "infra_step": true,
-    "name": "load package specs.read 'dir_deps\\\\bottom_dep_git\\\\3pp.pb'",
+    "name": "load package specs.read 'bottom_dep_git'",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@3pp.pb@@@@",
@@ -366,7 +366,7 @@
       "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1"
     },
     "infra_step": true,
-    "name": "load package specs.read 'dir_deps\\\\bottom_dep_url\\\\3pp.pb'",
+    "name": "load package specs.read 'bottom_dep_url'",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@3pp.pb@@@@",
@@ -418,7 +418,7 @@
       "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1"
     },
     "infra_step": true,
-    "name": "load package specs.read 'dir_deps\\\\deep_dep\\\\3pp.pb'",
+    "name": "load package specs.read 'deep_dep'",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@3pp.pb@@@@",
@@ -470,7 +470,7 @@
       "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1"
     },
     "infra_step": true,
-    "name": "load package specs.read 'dir_deps\\\\dep\\\\3pp.pb'",
+    "name": "load package specs.read 'dep'",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@3pp.pb@@@@",
@@ -526,7 +526,7 @@
       "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1"
     },
     "infra_step": true,
-    "name": "load package specs.read 'dir_fetch\\\\fetch_and_package\\\\3pp.pb'",
+    "name": "load package specs.read 'fetch_and_package'",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@3pp.pb@@@@",
@@ -575,7 +575,7 @@
       "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1"
     },
     "infra_step": true,
-    "name": "load package specs.read 'dir_tools\\\\already_uploaded\\\\3pp.pb'",
+    "name": "load package specs.read 'already_uploaded'",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@3pp.pb@@@@",
@@ -627,7 +627,7 @@
       "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1"
     },
     "infra_step": true,
-    "name": "load package specs.read 'dir_tools\\\\pkg\\\\3pp.pb'",
+    "name": "load package specs.read 'pkg'",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@3pp.pb@@@@",
@@ -679,7 +679,7 @@
       "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1"
     },
     "infra_step": true,
-    "name": "load package specs.read 'dir_tools\\\\posix_tool\\\\3pp.pb'",
+    "name": "load package specs.read 'posix_tool'",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@3pp.pb@@@@",
@@ -736,7 +736,7 @@
       "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1"
     },
     "infra_step": true,
-    "name": "load package specs.read 'dir_tools\\\\windows_experiment\\\\3pp.pb'",
+    "name": "load package specs.read 'windows_experiment'",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@3pp.pb@@@@",
@@ -800,7 +800,7 @@
       "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1"
     },
     "infra_step": true,
-    "name": "load package specs.read 'unsupported\\\\3pp.pb'",
+    "name": "load package specs.read 'unsupported'",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@3pp.pb@@@@",
@@ -845,7 +845,7 @@
       "CIPD_CACHE_DIR": "[CLEANUP]\\tmp_tmp_1"
     },
     "infra_step": true,
-    "name": "load package specs.read 'unsupported_no_method\\\\3pp.pb'",
+    "name": "load package specs.read 'unsupported_no_method'",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@3pp.pb@@@@",
@@ -6221,7 +6221,7 @@
       "--json-output",
       "/path/to/tmp/json",
       "glob",
-      "[CACHE]\\builder\\package_repo\\dir_build_tools\\tool\\patches",
+      "[CACHE]\\builder\\package_repo\\dir_build_tools\\tool\\3pp\\patches",
       "*"
     ],
     "env": {
@@ -6326,7 +6326,7 @@
       "--json-output",
       "/path/to/tmp/json",
       "copytree",
-      "[CACHE]\\builder\\package_repo\\dir_build_tools\\tool",
+      "[CACHE]\\builder\\package_repo\\dir_build_tools\\tool\\3pp",
       "[START_DIR]\\3pp\\wd\\build_tools\\tool\\windows-amd64\\1.5.0-rc1\\checkout\\.3pp\\build_tools\\tool"
     ],
     "env": {
@@ -7229,7 +7229,7 @@
       "--json-output",
       "/path/to/tmp/json",
       "copytree",
-      "[CACHE]\\builder\\package_repo\\dir_build_tools\\tool",
+      "[CACHE]\\builder\\package_repo\\dir_build_tools\\tool\\3pp",
       "[START_DIR]\\3pp\\wd\\deps\\dep\\windows-amd64\\1.0.0\\checkout\\.3pp\\build_tools\\tool"
     ],
     "env": {
@@ -8207,7 +8207,7 @@
       "--json-output",
       "/path/to/tmp/json",
       "copytree",
-      "[CACHE]\\builder\\package_repo\\dir_build_tools\\tool",
+      "[CACHE]\\builder\\package_repo\\dir_build_tools\\tool\\3pp",
       "[START_DIR]\\3pp\\wd\\tools\\pkg\\windows-amd64\\2.0.0\\checkout\\.3pp\\build_tools\\tool"
     ],
     "env": {

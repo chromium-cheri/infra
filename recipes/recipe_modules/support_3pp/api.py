@@ -175,12 +175,14 @@ If the 'install' script is omitted, it is assumed to be 'install.sh'.
 If the ENTIRE build message is omitted, no build takes place. Instead the
 result of the 'source' stage will be packaged.
 
-During the execution of the build phase, the entire 'root folder' is copied into
-the source checkout in the .3pp directory, and the script will be invoked as
-`/path/to/checkout/.3pp/$package_name/$script_name`. Because the entire root
-folder is copied, you can have shared resources (like `.vpython` files or helper
-scripts) which are common to all package definitions and located relative to the
-install script.
+During the execution of the build phase, the package itself and its dependent
+packages (e.g. "dep" and "tool" in PB file) will be copied into the source
+checkout in the .3pp directory, and the script will be invoked as
+`/path/to/checkout/.3pp/<cipd_pkg_name>/$script_name`. If the package has
+shared resources (like `.vpython` files or helper scripts) which are out side of
+the package directory, you would need to create a symbolic link for it. See
+chromium.googlesource.com/infra/infra/+/master/3pp/cpython/ssl_suffix.py as an
+example.
 
 ##### Package
 
@@ -397,7 +399,7 @@ class Support3ppApi(recipe_api.RecipeApi):
 
     # hashlib.sha256 object storing hash of support_3pp related files/modules.
     # This hash is initialized with support_3pp's self_hash, and will be updated
-    # each time when a new package is loaded by load_packages_from_path method.
+    # each time when a new package is loaded by load_packages method.
     self._infra_3pp_hash = hashlib.sha256()
 
     # (required) The package prefix to use for built packages (not for package
@@ -465,7 +467,7 @@ class Support3ppApi(recipe_api.RecipeApi):
     Args:
       * cipd_pkg_name (str) - The CIPD package name to resolve, excluding the
         package_prefix and platform suffix. Must be a package registered via
-        `load_packages_from_path`.
+        `load_packages`.
       * platform (str) - A CIPD `${platform}` value to resolve this package for.
         Always in the form of `GOOS-GOARCH`, e.g. `windows-amd64`.
 
@@ -550,65 +552,54 @@ class Support3ppApi(recipe_api.RecipeApi):
         self.m, self._resolve_for, self._built_packages, force_build,
         spec, version, self._infra_3pp_hash.hexdigest())
 
-  def load_packages_from_path(self,
-                              base_path,
-                              glob_pattern='**/3pp.pb',
-                              check_dup=True):
-    """Loads all package definitions from the given path.
-
-    This will parse and intern all the 3pp.pb package definition files so that
-    packages can be identified by their name. For example, if you pass:
-
-      path/
-        pkgname/
-          3pp.pb
-          install.sh
-
-    This would parse path/pkgname/3pp.pb and register the "pkgname" package.
+  def find_packages(self, base_path, glob_pattern='**/3pp.pb'):
+    """Looks for all the package definitions from the given glob pattern.
 
     Args:
       * base_path (Path) - A path of a directory where the glob_pattern will be
         applied to.
       * glob_pattern (str) - A glob pattern to look for package definition files
-        "3pp.pb" whose behavior is defined by 3pp.proto. Default to "*/3pp.pb".
-      * check_dup (bool): When set, it will raise DuplicatePackage error if
-        a package spec is already loaded. Default to True.
+        "3pp.pb" whose behavior is defined by 3pp.proto. Default to "**/3pp.pb".
 
-    Returns a set(str) containing the names of the packages which were loaded.
+    Returns a list[Path] containing the path to the pacakge definitions.
+    """
+    return self.m.file.glob_paths('find package specs', base_path, glob_pattern)
+
+  def load_packages(self, package_paths):
+    """Loads package definitions from given paths.
+
+    This will parse and intern all the 3pp.pb package definition files so that
+    packages can be identified by their cipd package name. For example, if a
+    package definition path is "path/pkgname/3pp.pb", the cipd package name will
+    be "<upload.pkg_prefix in the PB>/pkgname".
+
+    Args:
+      * package_paths (iterable[Path]) - Paths to the package definitions.
+
+    Returns a set(str) containing the cipd package names of the packages which
+    were loaded.
 
     Raises a DuplicatePackage exception if this function encounters a package
     whose name is already registered. This could occur if you call
-    load_packages_from_path multiple times, and one of the later calls tries to
+    `load_packages` multiple times, and one of the later calls tries to
     load a package which was registered under one of the earlier calls.
     """
-
-    known_package_specs = self.m.file.glob_paths('find package specs',
-                                                 base_path, glob_pattern)
-
     discovered = set()
 
     with self.m.step.nest('load package specs'):
-      for spec_path in known_package_specs:
+      for pkg_path in package_paths:
         # For foo/bar/3pp.pb:
-        #   * the pkg_name is "bar"
         #   * the pkg_dir is "foo/bar"
-        # For foo/bar/3pp/3pp.pb:
         #   * the pkg_name is "bar"
+        # For foo/bar/3pp/3pp.pb:
         #   * the pkg_dir is "foo/bar/3pp"
+        #   * the pkg_name is "bar"
+        pkg_dir = config_types.Path(pkg_path.base, *pkg_path.pieces[:-1])
+        pkg_name = pkg_dir.pieces[-1]
+        if pkg_name == '3pp':
+          pkg_name = pkg_dir.pieces[-2]
 
-        # Relative path to the base_path (splitted in list)
-        spec_path_rel = self.m.path.relpath(spec_path, base_path)
-        spec_path_rel_pieces = spec_path_rel.split(self.m.path.sep)
-        pkg_dir = base_path.join(*spec_path_rel_pieces[:-1])
-        try:
-          pkg_name = spec_path_rel_pieces[-2]
-          if pkg_name == '3pp':
-            pkg_name = spec_path_rel_pieces[-3]
-        except IndexError:
-          raise Exception('Fail to get package name from %r. Expecting '
-                          'the spec PB in a deeper folder' % spec_path)
-
-        data = self.m.file.read_text('read %r' % spec_path_rel, spec_path)
+        data = self.m.file.read_text('read %r' % pkg_name, pkg_path)
         if not data:
           self.m.step.active_result.presentation.status = self.m.step.FAILURE
           raise self.m.step.StepFailure('Bad spec PB for %r' % pkg_name)
@@ -616,21 +607,21 @@ class Support3ppApi(recipe_api.RecipeApi):
         try:
           pkg_spec = textpb.Merge(data, Spec())
         except Exception as ex:
-          raise BadParse('While adding %r: %r' % (spec_path_rel, str(ex)))
+          raise BadParse('While adding %r: %r' % (pkg_name, str(ex)))
 
         # CIPD package name, excluding the package_prefix and platform suffix
         cipd_pkg_name = get_cipd_pkg_name(
             [pkg_spec.upload.pkg_prefix, pkg_name])
         if cipd_pkg_name in self._loaded_specs:
-          if check_dup:
-            raise DuplicatePackage(cipd_pkg_name)
-        else:
-          # Add package hash each time recipe loads a new package
-          self._infra_3pp_hash.update(self.m.file.compute_hash(
-              'Compute hash for %r' % cipd_pkg_name, [pkg_dir],
-              self.m.path['start_dir'], 'deadbeef'))
-          self._loaded_specs[cipd_pkg_name] = (pkg_dir, pkg_spec)
+          raise DuplicatePackage(cipd_pkg_name)
 
+        # Add package hash each time recipe loads a new package
+        self._infra_3pp_hash.update(
+            self.m.file.compute_hash('Compute hash for %r' % cipd_pkg_name,
+                                     [pkg_dir], self.m.path['start_dir'],
+                                     'deadbeef'))
+
+        self._loaded_specs[cipd_pkg_name] = (pkg_dir, pkg_spec)
         discovered.add(cipd_pkg_name)
 
     return discovered

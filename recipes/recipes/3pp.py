@@ -118,7 +118,8 @@ def RunSteps(api, package_locations, to_build, platform, force_build,
 
         if subdir:
           checkout_path = checkout_path.join(*subdir.split('/'))
-        api.support_3pp.load_packages_from_path(checkout_path)
+        api.support_3pp.load_packages(
+            api.support_3pp.find_packages(checkout_path))
 
     with api.step.nest('remove unused repos'):
       leftovers = current_repos - actual_repos
@@ -167,7 +168,6 @@ def GenTests(api):
   )
   for pkg, spec in pkgs:
     test += api.step_data(
-      "load packages from desired repos."
-      "load package specs.read '%s/3pp.pb'" % pkg,
-      api.file.read_text(spec))
+        "load packages from desired repos."
+        "load package specs.read %r" % pkg, api.file.read_text(spec))
   yield test

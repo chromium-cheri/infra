@@ -69,7 +69,7 @@
       "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1"
     },
     "infra_step": true,
-    "name": "load package specs.read 'dep/3pp.pb'",
+    "name": "load package specs.read 'dep'",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@3pp.pb@@@@",
@@ -122,7 +122,7 @@
       "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1"
     },
     "infra_step": true,
-    "name": "load package specs.read 'tool/3pp.pb'",
+    "name": "load package specs.read 'tool'",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@3pp.pb@@@@",

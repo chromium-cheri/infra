@@ -178,7 +178,7 @@
       "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1"
     },
     "infra_step": true,
-    "name": "load packages from desired repos.load package specs.read 'pkg_a/3pp.pb'",
+    "name": "load packages from desired repos.load package specs.read 'pkg_a'",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
       "@@@STEP_LOG_LINE@3pp.pb@@@@",
@@ -224,7 +224,7 @@
       "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1"
     },
     "infra_step": true,
-    "name": "load packages from desired repos.load package specs.read 'pkg_b/3pp.pb'",
+    "name": "load packages from desired repos.load package specs.read 'pkg_b'",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
       "@@@STEP_LOG_LINE@3pp.pb@@@@",
