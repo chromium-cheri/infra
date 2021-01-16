@@ -16,6 +16,23 @@
       "message": "For `update_dut.go` it seems like the tags flag is not implemented. Is this intentional or I can implement it in a separate CL?",
       "revId": "561309127a6a348346b38fe4d008647cfc37a644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a92cf4_80f910b4",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/chromeplatform/add_chrome_platform.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-16T01:08:56Z",
+      "side": 1,
+      "message": "Use the constant https://chromium-review.googlesource.com/c/infra/infra/+/2634090/1/go/src/infra/unifiedfleet/api/v1/rpc/validation.go#31 here as well. Same for all",
+      "revId": "561309127a6a348346b38fe4d008647cfc37a644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
