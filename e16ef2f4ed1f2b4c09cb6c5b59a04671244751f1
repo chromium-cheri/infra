@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89ec7b2_3d93433b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-16T20:23:18Z",
+      "side": 1,
+      "message": "This is a purely code-movement CL.\n- Tests and helpers are moved to various files\n- Some dead functions are deleted.",
+      "revId": "e16ef2f4ed1f2b4c09cb6c5b59a04671244751f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
