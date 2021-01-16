@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "658f23cf_db404209",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-16T02:26:22Z",
+      "side": 1,
+      "message": "Please drop this from the commit message. I like to keep such messages as gerrit comments -- very useful for the reviewer, but not really useful for code archeology later.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 69
+      },
+      "revId": "b73544814ee7439e839590bcae95cfa9b713ed59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43568bbd_ac1b9cdc",
+        "filename": "build/packages/test_runner.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-16T02:26:22Z",
+      "side": 1,
+      "message": "Should we name this cros_test_runner.yaml? I worry about the name being too broad at chops\u0027 scope.",
+      "revId": "b73544814ee7439e839590bcae95cfa9b713ed59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "793d5116_81e9abcd",
+        "filename": "build/packages/test_runner.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-16T02:26:22Z",
+      "side": 1,
+      "message": "Once you upload this, please set the ACLs for chromiumos/infra/test_runner to be identical to chromiumos/infra/cros_test_platform\n\nSee `cipd acl-edit -help`",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 49
+      },
+      "revId": "b73544814ee7439e839590bcae95cfa9b713ed59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70965b4b_d8c088be",
+        "filename": "go/src/infra/cros/cmd/test_runner/common/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-16T02:26:22Z",
+      "side": 1,
+      "message": "naming nitty nit: ReadIntoRequest() would be better, because it suggests that the `request` argument is modified, as opposed to a new protobuf message being created.",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "b73544814ee7439e839590bcae95cfa9b713ed59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f571251_f2f32690",
+        "filename": "go/src/infra/cros/cmd/test_runner/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-16T02:26:22Z",
+      "side": 1,
+      "message": "Doesn\u0027t govet complain about an undocumented public function?",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "revId": "b73544814ee7439e839590bcae95cfa9b713ed59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19e45673_09e81aea",
+        "filename": "go/src/infra/cros/cmd/test_runner/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-16T02:26:22Z",
+      "side": 1,
+      "message": "This might be a fairly enigmatic log line 😊\nHow about \"Starting test_runner::execute.\"",
+      "range": {
+        "startLine": 28,
+        "startChar": 30,
+        "endLine": 28,
+        "endChar": 37
+      },
+      "revId": "b73544814ee7439e839590bcae95cfa9b713ed59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d8348a_e89f42c0",
+        "filename": "go/src/infra/cros/cmd/test_runner/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-16T02:26:22Z",
+      "side": 1,
+      "message": "copy-pasta leakage.",
+      "range": {
+        "startLine": 32,
+        "startChar": 18,
+        "endLine": 32,
+        "endChar": 33
+      },
+      "revId": "b73544814ee7439e839590bcae95cfa9b713ed59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
