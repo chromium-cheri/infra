@@ -143,12 +143,14 @@ func (c ClientCallCountingWrapper) LaunchTask(ctx context.Context, args *request
 // FetchResults implements Client interface.
 func (c ClientCallCountingWrapper) FetchResults(ctx context.Context, t TaskReference) (*FetchResultsResponse, error) {
 	c.counts.FetchResults++
+	fmt.Printf("Interim: %p, %#v\n", &c.counts, c.counts)
 	return c.Client.FetchResults(ctx, t)
 }
 
 // SwarmingTaskID implements Client interface.
 func (c ClientCallCountingWrapper) SwarmingTaskID(t TaskReference) string {
 	c.counts.SwarmingTaskID++
+	fmt.Printf("Interim: %p, %#v\n", &c.counts, c.counts)
 	return c.Client.SwarmingTaskID(t)
 }
 
@@ -161,6 +163,7 @@ func (c ClientCallCountingWrapper) URL(t TaskReference) string {
 // MethodCallCounts the number of times the Client methods have been called so
 // far on the wrapped Client.
 func (c ClientCallCountingWrapper) MethodCallCounts() ClientMethodCallCounts {
+	fmt.Printf("Interim: %#v\n", c.counts)
 	return c.counts
 }
 
