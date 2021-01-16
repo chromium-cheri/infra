@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "038707c8_56edc631",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/machine/add_machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-16T01:08:31Z",
+      "side": 1,
+      "message": "invalid. same for all files.\n\nUse the constant https://chromium-review.googlesource.com/c/infra/infra/+/2634090/1/go/src/infra/unifiedfleet/api/v1/rpc/validation.go#31 here as well. Same for all",
+      "range": {
+        "startLine": 113,
+        "startChar": 41,
+        "endLine": 113,
+        "endChar": 51
+      },
+      "revId": "8982c5900a181702452a36715b8066791f908af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
