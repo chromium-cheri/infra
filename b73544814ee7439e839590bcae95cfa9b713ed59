@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d1e36d_0d5f647a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-01-19T20:35:18Z",
+      "side": 1,
+      "message": "Ah, good point. Done",
+      "parentUuid": "658f23cf_db404209",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 69
+      },
+      "revId": "b73544814ee7439e839590bcae95cfa9b713ed59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43568bbd_ac1b9cdc",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21cb3199_258a67d7",
+        "filename": "build/packages/test_runner.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-01-19T20:35:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43568bbd_ac1b9cdc",
+      "revId": "b73544814ee7439e839590bcae95cfa9b713ed59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "793d5116_81e9abcd",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-01-16T02:26:22Z",
       "side": 1,
       "message": "Once you upload this, please set the ACLs for chromiumos/infra/test_runner to be identical to chromiumos/infra/cros_test_platform\n\nSee `cipd acl-edit -help`",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 49
+      },
+      "revId": "b73544814ee7439e839590bcae95cfa9b713ed59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c158b4e2_d9f1ee5a",
+        "filename": "build/packages/test_runner.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-01-19T20:35:18Z",
+      "side": 1,
+      "message": "Cool, will do",
+      "parentUuid": "793d5116_81e9abcd",
       "range": {
         "startLine": 1,
         "startChar": 9,
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3155bb2f_417f76c6",
+        "filename": "go/src/infra/cros/cmd/test_runner/common/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-01-19T20:35:18Z",
+      "side": 1,
+      "message": "Sure, though note that I copy-pasted it from here 😊\nhttp://cs/chromium_infra/go/src/infra/cmd/cros_test_platform/luciexe/common/common.go?l\u003d17\u0026rcl\u003dfdb6f05d850744a412ea4243a9a60cb7d91bcb83",
+      "parentUuid": "70965b4b_d8c088be",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "b73544814ee7439e839590bcae95cfa9b713ed59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f571251_f2f32690",
@@ -100,6 +190,30 @@
       "writtenOn": "2021-01-16T02:26:22Z",
       "side": 1,
       "message": "Doesn\u0027t govet complain about an undocumented public function?",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "revId": "b73544814ee7439e839590bcae95cfa9b713ed59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac83c9e1_ac77283f",
+        "filename": "go/src/infra/cros/cmd/test_runner/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-01-19T20:35:18Z",
+      "side": 1,
+      "message": "ah, right, it\u0027s golint that complains, but it\u0027s usually go vet that I remember to run locally. Fixed",
+      "parentUuid": "9f571251_f2f32690",
       "range": {
         "startLine": 27,
         "startChar": 5,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "900c8470_7dd98e09",
+        "filename": "go/src/infra/cros/cmd/test_runner/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-01-19T20:35:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19e45673_09e81aea",
+      "range": {
+        "startLine": 28,
+        "startChar": 30,
+        "endLine": 28,
+        "endChar": 37
+      },
+      "revId": "b73544814ee7439e839590bcae95cfa9b713ed59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5d8348a_e89f42c0",
@@ -146,6 +284,30 @@
       "writtenOn": "2021-01-16T02:26:22Z",
       "side": 1,
       "message": "copy-pasta leakage.",
+      "range": {
+        "startLine": 32,
+        "startChar": 18,
+        "endLine": 32,
+        "endChar": 33
+      },
+      "revId": "b73544814ee7439e839590bcae95cfa9b713ed59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05fb5449_910c1bf9",
+        "filename": "go/src/infra/cros/cmd/test_runner/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-01-19T20:35:18Z",
+      "side": 1,
+      "message": "oops, thanks",
+      "parentUuid": "b5d8348a_e89f42c0",
       "range": {
         "startLine": 32,
         "startChar": 18,
