@@ -39,6 +39,30 @@
       },
       "revId": "1cac36ef7bbab1d86318f0f19478ddfd3cd536c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec4e714f_a713e21d",
+        "filename": "appengine/monorail/proto/api_clients_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2021-01-19T19:09:24Z",
+      "side": 1,
+      "message": "I did this on purpose. \nsorting by tag number happens naturally when you add new fields to the bottom, but we\u0027ve never said sorting was required.\n\nIf it makes sense for a new field to be \"grouped\" with other existing fields, in the past we have inserted the new field out of order.\n\nAnd we are only able to do this because we have the \"Next available tag:\", so we can go out of order and just need to look at \"Next available tag\" rather than searching through all the field tag numbers.\n\nI think \u0027allowed_origins\u0027 should be grouped close to the other things we\u0027re allow-listing (client_email + client_id)",
+      "parentUuid": "55c0f8f7_ed4019bb",
+      "range": {
+        "startLine": 30,
+        "startChar": 18,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "1cac36ef7bbab1d86318f0f19478ddfd3cd536c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
