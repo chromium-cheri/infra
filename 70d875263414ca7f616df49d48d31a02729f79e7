@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c1d7a62_3c89a18b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-01-19T20:36:18Z",
+      "side": 1,
+      "message": "This does create a bit of stutter in the code path (two of cros in infra/cros/cmd/cros_test_runner), but it seems better to use that consistent new name everywhere than just in the package name",
+      "revId": "70d875263414ca7f616df49d48d31a02729f79e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
