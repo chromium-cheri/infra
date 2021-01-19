@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "107a9366f2ee2c92f81cebb5a347971defbae795",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ac6dede_0bd7f11d",
+        "filename": "go/src/infra/rts/affectedness.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-01-19T01:05:49Z",
+      "side": 1,
+      "message": "I think this should stay 2020, since earliest copyright wins (see go/copyright)",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "107a9366f2ee2c92f81cebb5a347971defbae795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
