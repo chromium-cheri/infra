@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e899cab_e1c4fb34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-01-19T18:11:47Z",
+      "side": 1,
+      "message": "LGTM with one nit.",
+      "revId": "7918afa6915bf08b51cc9d9bcdcff8d4a99a10b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10a510ac_bedef7d2",
+        "filename": "infra/services/swarm_docker/containers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-01-19T18:11:47Z",
+      "side": 1,
+      "message": "nit: How about putting this into a method, since this is also called in main_helpers.py (line 263)?",
+      "range": {
+        "startLine": 190,
+        "startChar": 9,
+        "endLine": 190,
+        "endChar": 60
+      },
+      "revId": "7918afa6915bf08b51cc9d9bcdcff8d4a99a10b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
