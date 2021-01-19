@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e97541c3_07541555",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-19T21:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6820e4aa_5f855b8c",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 23
+      },
+      "revId": "58b372c21dfcca1c360ef895d04091c00be5b4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "933ce015_da7dc25b",
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "Remove this is in add_dut as well",
       "parentUuid": "933ce015_da7dc25b",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 25
+      },
+      "revId": "58b372c21dfcca1c360ef895d04091c00be5b4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f925f9d_77a17970",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-19T21:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c23fbc41_879bdecc",
       "range": {
         "startLine": 93,
         "startChar": 1,
@@ -135,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbff3720_847baf10",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-19T21:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cec774a6_4f32d389",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 19
+      },
+      "revId": "58b372c21dfcca1c360ef895d04091c00be5b4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5668e527_bd6e8e30",
@@ -148,6 +220,24 @@
       "writtenOn": "2021-01-13T02:07:02Z",
       "side": 1,
       "message": "no need to print as it will be part of printed result.",
+      "revId": "58b372c21dfcca1c360ef895d04091c00be5b4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59850754_5c17477c",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-19T21:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5668e527_bd6e8e30",
       "revId": "58b372c21dfcca1c360ef895d04091c00be5b4b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
