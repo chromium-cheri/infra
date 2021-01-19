@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e225618f_90e51670",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2021-01-19T18:53:29Z",
+      "side": 1,
+      "message": "Minor nit inline.",
+      "revId": "1cac36ef7bbab1d86318f0f19478ddfd3cd536c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55c0f8f7_ed4019bb",
+        "filename": "appengine/monorail/proto/api_clients_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2021-01-19T18:53:29Z",
+      "side": 1,
+      "message": "It seems most of the other proto messages are sorted by tag number.\n\nDid you intentionally put this one out of order?",
+      "range": {
+        "startLine": 30,
+        "startChar": 18,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "1cac36ef7bbab1d86318f0f19478ddfd3cd536c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
