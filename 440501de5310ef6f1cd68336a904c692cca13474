@@ -22,6 +22,30 @@
       },
       "revId": "440501de5310ef6f1cd68336a904c692cca13474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d6dd7c1_40cc043d",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/service/fakes.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-01-19T15:41:21Z",
+      "side": 1,
+      "message": "on second thought, it looks like these testing packages consistently do panic rather than return errors, and I like consistency. Is there a general style rule about using panic in tests, or this just a thing local to our code? I know that the style guide seems to say to avoid panic",
+      "parentUuid": "f9a8f0f4_bfe3a3fe",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 2
+      },
+      "revId": "440501de5310ef6f1cd68336a904c692cca13474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
