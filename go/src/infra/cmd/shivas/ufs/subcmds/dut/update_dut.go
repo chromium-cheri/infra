@@ -7,6 +7,7 @@ package dut
 import (
 	"context"
 	"fmt"
+	"os"
 	"strings"
 
 	"github.com/maruel/subcommands"
@@ -46,6 +47,10 @@ const (
 
 	// DUT related UpdateMask paths.
 	poolsPath = "dut.pools"
+
+	// Operations string for Summary table.
+	ufsOp   = "Update to Database"
+	swarmOp = "Deployment"
 )
 
 // partialUpdateDeployPaths is a collection of paths for which there is a partial update on servo/rpm.
@@ -149,6 +154,9 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 	// Using a map to collect deploy actions. This ensures single deploy task per DUT.
 	var deployTasks map[string][]string
 
+	// Create a summary results table with 3 columns.
+	resTable := utils.NewSummaryResultsTable([]string{"DUT", ufsOp, swarmOp})
+
 	if err := c.validateArgs(); err != nil {
 		return err
 	}
@@ -196,9 +204,13 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 		if err := c.updateDUTToUFS(ctx, ic, req); err != nil {
 			// Print err and skip deployment if it's not forced.
 			if !c.forceDeploy {
-				fmt.Printf("Error updating UFS. Skip triggering deploy task. %s\n", err.Error())
+				fmt.Printf("[%s] Error updating UFS. Skip triggering deploy task. %s\n", req.MachineLSE.GetName(), err.Error())
+				// Record the skip result.
+				resTable.RecordSkip(swarmOp, req.MachineLSE.GetHostname(), err.Error())
 				continue
 			}
+			// Record the result of the action.
+			resTable.RecordResult(ufsOp, req.MachineLSE.GetHostname(), err)
 			deployTasks[req.MachineLSE.GetName()] = actions
 			fmt.Printf("Failed to update UFS. Attempting to trigger deploy task '-force-deploy'. %s\n", err.Error())
 		}
@@ -232,6 +244,8 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 				// Print err and continue to trigger next one
 				fmt.Printf("Failed to deploy task for %s. %s", req.GetMachineLSE().GetName(), err.Error())
 			}
+			resTable.RecordResult(swarmOp, req.MachineLSE.GetHostname(), err)
+
 			// Remove the task entry to avoid triggering multiple tasks.
 			delete(deployTasks, req.MachineLSE.GetName())
 		}
@@ -239,6 +253,9 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 
 	// Display URL for all tasks if there are more than one.
 	fmt.Printf("\nTriggered deployment task(s). Follow at: %s\n\n", tc.SessionTasksURL())
+
+	fmt.Printf("Summary of results:\n\n")
+	resTable.PrintResultsTable(os.Stdout, true)
 
 	return nil
 }
