@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6753416_3d7fc7f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2021-01-19T16:48:43Z",
+      "side": 1,
+      "message": "I don\u0027t have much to add here. Thank you Dave for diving deep into best practices and ensuring all dependencies we\u0027re adding are required. I left a few other comments and on the full React/Wizard changelist. Overall, LGTM!",
+      "revId": "30af16c0f035438e62e44888ea4812a646028df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "409fa1f8_02a37bfa",
