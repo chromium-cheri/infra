@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "caa93682_b879ecc7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-19T22:21:33Z",
+      "side": 1,
+      "message": "That is machine state not a DUT state. Machine (represents physical device. Contains serial_no, model, board etc) and DUT (Virtual object. Contains hostname, pools servos etc) are different entites in UFS. It\u0027s required to set the machine state to serving to indicate that this machine is already involved in some other DUT. It is however not used in validation for that purpose currently. There is a bug to improve and document how states are handled in UFS. See crbug.com/1166378",
+      "parentUuid": "42dca215_c57cea0f",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 51
+      },
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b3d3943_f1f523fd",
         "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
         "patchSetId": 10
@@ -54,6 +78,30 @@
       "writtenOn": "2021-01-13T02:46:53Z",
       "side": 1,
       "message": "machinelse",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 85,
+        "endChar": 19
+      },
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a315d2c4_157079aa",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-19T22:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b3d3943_f1f523fd",
       "range": {
         "startLine": 85,
         "startChar": 12,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "583fec77_901a1866",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-19T22:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99870016_561ceacc",
+      "range": {
+        "startLine": 86,
+        "startChar": 75,
+        "endLine": 86,
+        "endChar": 105
+      },
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe696209_5f02ec5a",
@@ -100,6 +172,24 @@
       "writtenOn": "2021-01-13T02:46:53Z",
       "side": 1,
       "message": "copy rack and zone info here from oldMachinelse\n\nOnly if the machine is changed you can call setoutputfield\n\nPlease follow this logic in this function to capture all checks\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/machine_lse.go;l\u003d226\n\n\nSimilarly updatedut logic needs to changed.",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca5176c3_22618a7c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-19T22:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe696209_5f02ec5a",
       "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21676116_a1816c5d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-19T22:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fbba431_df24d1c1",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8b1fb96_0a698467",
@@ -138,6 +246,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa5623a_72b87ebb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-19T22:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8b1fb96_0a698467",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a29ec9f5_8fed2f29",
@@ -151,6 +277,24 @@
       "writtenOn": "2021-01-13T02:46:53Z",
       "side": 1,
       "message": "Why is this check needed? You can remove it.",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b07187e_4d4ecc9a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-19T22:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a29ec9f5_8fed2f29",
       "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -174,6 +318,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccc48d5c_7e819f36",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-19T22:21:33Z",
+      "side": 1,
+      "message": "It\u0027s possible to update machines using mask. It should be run for both the cases.",
+      "parentUuid": "5ff3e523_53928b15",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63a6ced5_2407daab",
         "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
         "patchSetId": 10
@@ -185,6 +347,24 @@
       "writtenOn": "2021-01-13T02:46:53Z",
       "side": 1,
       "message": "Line 38 machinelse.go already does it.",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c41231_23219be4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-19T22:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63a6ced5_2407daab",
       "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -206,6 +386,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17f32eb9_cbd86cc5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-19T22:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74394139_18ff7602",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2529241_5f07ffb2",
@@ -223,6 +421,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60bdb07e_34d8f736",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-19T22:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2529241_5f07ffb2",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b595dee_4072e2a5",
@@ -236,6 +452,30 @@
       "writtenOn": "2021-01-13T02:46:53Z",
       "side": 1,
       "message": "partial update",
+      "range": {
+        "startLine": 140,
+        "startChar": 8,
+        "endLine": 140,
+        "endChar": 16
+      },
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b2c11d_6ab20ca2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-19T22:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b595dee_4072e2a5",
       "range": {
         "startLine": 140,
         "startChar": 8,
@@ -281,6 +521,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bad90e4c_7297cfd6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-19T22:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e059de86_0ab9fe8f",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be1b3870_69174e21",
@@ -298,6 +556,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05c40b62_53b38c87",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-19T22:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be1b3870_69174e21",
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b995574_6e45591f",
@@ -311,6 +587,30 @@
       "writtenOn": "2021-01-13T03:38:34Z",
       "side": 1,
       "message": "do we need init if it is nil?",
+      "range": {
+        "startLine": 244,
+        "startChar": 4,
+        "endLine": 244,
+        "endChar": 26
+      },
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0741308_25c1dce3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-19T22:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b995574_6e45591f",
       "range": {
         "startLine": 244,
         "startChar": 4,
@@ -344,6 +644,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a6fd0b_4473a16a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-19T22:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32fe18d2_7e332cf2",
+      "range": {
+        "startLine": 246,
+        "startChar": 7,
+        "endLine": 246,
+        "endChar": 31
+      },
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fbbfe85_7426d373",
@@ -357,6 +681,30 @@
       "writtenOn": "2021-01-13T03:38:34Z",
       "side": 1,
       "message": "do we need init if it is nil?",
+      "range": {
+        "startLine": 247,
+        "startChar": 3,
+        "endLine": 247,
+        "endChar": 25
+      },
+      "revId": "e47d4c3672875c2f62aee14c4842c683b4385ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee675a53_1a48bd6f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-19T22:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fbbfe85_7426d373",
       "range": {
         "startLine": 247,
         "startChar": 3,
