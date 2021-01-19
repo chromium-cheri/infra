@@ -130,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd2a6da3_147119e5",
+        "filename": "build/packages/test_runner.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-01-19T20:56:10Z",
+      "side": 1,
+      "message": "Done. https://chrome-infra-packages.appspot.com/p/chromiumos/infra/cros_test_runner/linux-amd64/+/",
+      "parentUuid": "c158b4e2_d9f1ee5a",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 49
+      },
+      "revId": "b73544814ee7439e839590bcae95cfa9b713ed59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70965b4b_d8c088be",
