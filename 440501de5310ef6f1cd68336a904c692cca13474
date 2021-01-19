@@ -46,6 +46,30 @@
       },
       "revId": "440501de5310ef6f1cd68336a904c692cca13474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af0c8ddb_9ff096a2",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/service/fakes.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-19T17:56:18Z",
+      "side": 1,
+      "message": "The rule of thumb I use (I couldn\u0027t quickly find where I picked this up from):\n\n- Return errors whenever user code can reasonably handle and error (one of the sentiments from https://blog.golang.org/errors-are-values)\n- panic() when there is no reason user code should have to deal with it (i.e., \"programming errors\", for some definition of the term).\n\nA corollary is that test stubs and helper code should aggressively panic() -- this is not user code and any errors in test stubs are programming errors - die hard.",
+      "parentUuid": "5d6dd7c1_40cc043d",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 2
+      },
+      "revId": "440501de5310ef6f1cd68336a904c692cca13474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
