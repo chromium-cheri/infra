@@ -39,6 +39,30 @@
       },
       "revId": "7918afa6915bf08b51cc9d9bcdcff8d4a99a10b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17ead14a_8afd2313",
+        "filename": "infra/services/swarm_docker/containers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-01-19T18:54:36Z",
+      "side": 1,
+      "message": "Good call, done. Moved it to a static method.",
+      "parentUuid": "10a510ac_bedef7d2",
+      "range": {
+        "startLine": 190,
+        "startChar": 9,
+        "endLine": 190,
+        "endChar": 60
+      },
+      "revId": "7918afa6915bf08b51cc9d9bcdcff8d4a99a10b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
