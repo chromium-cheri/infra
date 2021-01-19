@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ae909bd_57131260",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-01-19T20:33:55Z",
+      "side": 1,
+      "message": "Currently, yes, but further experimentation will reveal best practices here.",
+      "parentUuid": "4e36277d_999da57e",
+      "revId": "d5c90bde46f5fcdbf73b1a7662995fefb8985e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "411a5cdf_eb0dd5db",
         "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
         "patchSetId": 6
@@ -48,6 +66,30 @@
       "writtenOn": "2021-01-19T16:33:39Z",
       "side": 1,
       "message": "Do you have any thoughts on component reuse in React? For example, will we need to rebuild the chops-announcement component from scratch? If not, what is the right place for them to intersect?",
+      "range": {
+        "startLine": 80,
+        "startChar": 9,
+        "endLine": 80,
+        "endChar": 24
+      },
+      "revId": "d5c90bde46f5fcdbf73b1a7662995fefb8985e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8af5a048_ab07da92",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-01-19T20:33:55Z",
+      "side": 1,
+      "message": "I think the goal would be full interoperability between lit-element and React, where lit-element components can contain React components and vice-versa. I\u0027ll be looking into a proof of concept this week for lit-element components containing React. That way, we don\u0027t need to rewrite any components in the near term.",
+      "parentUuid": "411a5cdf_eb0dd5db",
       "range": {
         "startLine": 80,
         "startChar": 9,
