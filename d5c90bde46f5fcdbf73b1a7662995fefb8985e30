@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83bfa3f6_7ba88559",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2021-01-19T16:33:39Z",
+      "side": 1,
+      "message": "Thank you for getting the ball rolling on the new Wizard. I\u0027m grateful that you\u0027re adding this in a way that doesn\u0027t impact existing page behavior/size and I\u0027m excited to see Typescript find its way into our frontend codebase! I didn\u0027t look too deeply into best practices for React scaffolding, but overall this change LGTM with a few questions inline.",
+      "revId": "d5c90bde46f5fcdbf73b1a7662995fefb8985e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e36277d_999da57e",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2021-01-19T16:33:39Z",
+      "side": 1,
+      "message": "I assume yes, but want to verify; would we use the same \"reactMount\" div for other pages as we migrated them to React?",
+      "revId": "d5c90bde46f5fcdbf73b1a7662995fefb8985e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "411a5cdf_eb0dd5db",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2021-01-19T16:33:39Z",
+      "side": 1,
+      "message": "Do you have any thoughts on component reuse in React? For example, will we need to rebuild the chops-announcement component from scratch? If not, what is the right place for them to intersect?",
+      "range": {
+        "startLine": 80,
+        "startChar": 9,
+        "endLine": 80,
+        "endChar": 24
+      },
+      "revId": "d5c90bde46f5fcdbf73b1a7662995fefb8985e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
