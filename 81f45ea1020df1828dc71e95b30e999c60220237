@@ -22,6 +22,30 @@
       },
       "revId": "81f45ea1020df1828dc71e95b30e999c60220237",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "350d09ae_37e6690e",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/service/fakes.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-19T18:20:08Z",
+      "side": 1,
+      "message": "Just having some fun: https://www.computerworld.com/article/2534312/the--640k--quote-won-t-go-away----but-did-gates-really-say-it-.html#:~:text\u003dBill%20Gates%20denies%20making%201981,RAM%20needs%2C%20despite%20popular%20legend\u0026text\u003dHere\u0027s%20the%20legend%3A%20at%20a,to%20be%20enough%20for%20anybody.%22",
+      "parentUuid": "44fb02e0_a7b54084",
+      "range": {
+        "startLine": 247,
+        "startChar": 35,
+        "endLine": 247,
+        "endChar": 77
+      },
+      "revId": "81f45ea1020df1828dc71e95b30e999c60220237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
