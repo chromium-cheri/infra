@@ -89,6 +89,9 @@ func UpdateLabstation(ctx context.Context, machinelse *ufspb.MachineLSE, mask *f
 
 		// Assign hostname to the labstation.
 		machinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Hostname = machinelse.GetHostname()
+		// Copy output only fields.
+		machinelse.Zone = oldMachinelse.GetZone()
+		machinelse.Rack = oldMachinelse.GetRack()
 
 		var machine *ufspb.Machine
 
@@ -101,42 +104,28 @@ func UpdateLabstation(ctx context.Context, machinelse *ufspb.MachineLSE, mask *f
 			if machinelse, err = processUpdateLabstationMask(ctx, proto.Clone(oldMachinelse).(*ufspb.MachineLSE), machinelse, mask); err != nil {
 				return errors.Annotate(err, "UpdateLabstation - Failed to process update mask").Err()
 			}
-			if machinelse.GetMachines()[0] == "" {
-				// Empty machines field, Invalid update.
-				return status.Error(codes.InvalidArgument, "UpdateLabstation - machines field cannot be empty/nil.")
-			} else if util.ContainsAnyStrings(mask.Paths, "machines") {
-				// If it's an update on machine/asset. Then verify if such a machine/asset exists.
-				if machine, err = GetMachine(ctx, machinelse.GetMachines()[0]); err != nil {
-					return err
-				}
-			}
 		} else {
 			// Full update, Machines cannot be empty.
 			if len(machinelse.GetMachines()) > 0 {
-				if machine, err = GetMachine(ctx, machinelse.GetMachines()[0]); err != nil {
-					return err
+				if machinelse.GetMachines()[0] != oldMachinelse.GetMachines()[0] {
+					if machine, err = GetMachine(ctx, machinelse.GetMachines()[0]); err != nil {
+						return err
+					}
+					// Check if we have permission for the new machine.
+					if err := util.CheckPermission(ctx, util.InventoriesUpdate, machine.GetRealm()); err != nil {
+						return err
+					}
+					// Machine was changed. Copy zone and rack info into machinelse.
+					setOutputField(ctx, machine, machinelse)
 				}
 			} else {
 				// Empty machines field, Invalid update.
 				return status.Error(codes.InvalidArgument, "UpdateLabstation - machines field cannot be empty/nil.")
 			}
-		}
-		// If the asset/machine was updated(through either partial or full update). We need to check if the user had the permission to do so.
-		if machinelse.GetMachines()[0] != oldMachinelse.GetMachines()[0] {
-			if err := util.CheckPermission(ctx, util.InventoriesUpdate, machine.GetRealm()); err != nil {
-				return err
+			// Copy old state if state was not updated.
+			if machinelse.GetResourceState() == ufspb.State_STATE_UNSPECIFIED {
+				machinelse.ResourceState = oldMachinelse.GetResourceState()
 			}
-			// Machine was changed. Copy zone and rack info into machinelse.
-			setOutputField(ctx, machine, machinelse)
-		} else {
-			// Copy output only fields
-			machinelse.Rack = oldMachinelse.GetRack()
-			machinelse.Zone = oldMachinelse.GetZone()
-		}
-
-		// If state is not being updated. Copy state from oldMachinelse
-		if (mask != nil && !util.ContainsAnyStrings(mask.Paths, "resourceState")) || (mask == nil && machinelse.ResourceState == ufspb.State_STATE_UNSPECIFIED) {
-			machinelse.ResourceState = oldMachinelse.GetResourceState()
 		}
 
 		_, err = inventory.BatchUpdateMachineLSEs(ctx, []*ufspb.MachineLSE{machinelse})
@@ -146,10 +135,8 @@ func UpdateLabstation(ctx context.Context, machinelse *ufspb.MachineLSE, mask *f
 		}
 		hc.LogMachineLSEChanges(oldMachinelse, machinelse)
 
-		// Update states
-		lState := machinelse.GetResourceState()
 		// Update state for the labstation.
-		if err := hc.stUdt.updateStateHelper(ctx, lState); err != nil {
+		if err := hc.stUdt.updateStateHelper(ctx, machinelse.GetResourceState()); err != nil {
 			return err
 		}
 		return hc.SaveChangeEvents(ctx)
@@ -225,6 +212,10 @@ func processUpdateLabstationMask(ctx context.Context, oldMachineLSE, newMachineL
 			machine, err := GetMachine(ctx, newMachineLSE.GetMachines()[0])
 			if err != nil {
 				return oldMachineLSE, errors.Annotate(err, "Unable to get machine %s", newMachineLSE.GetMachines()[0]).Err()
+			}
+			// Check if we have permission for the new machine.
+			if err := util.CheckPermission(ctx, util.InventoriesUpdate, machine.GetRealm()); err != nil {
+				return nil, err
 			}
 			oldMachineLSE.Machines = newMachineLSE.GetMachines()
 			setOutputField(ctx, machine, oldMachineLSE)
