@@ -16,6 +16,24 @@
       "message": "check here?\n\nif machinelse.GetResourceState() \u003d\u003d ufspb.State_STATE_UNSPECIFIED",
       "revId": "5a104588a57fae7ec8f7eaa7bde6d7771fe8dc5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e1b4cb2_198e714a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T02:48:36Z",
+      "side": 1,
+      "message": "So that disable setting state to unspecifed?. I don\u0027t think that is necessary, but I\u0027ve made that change. It would be problem to handle UNSPECIFIED states later",
+      "parentUuid": "3d62cc8d_99835783",
+      "revId": "5a104588a57fae7ec8f7eaa7bde6d7771fe8dc5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
