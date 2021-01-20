@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ccde165_867451d6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T01:22:13Z",
+      "side": 1,
+      "message": "We came to a conclusion that it will be manual_repair right?",
+      "parentUuid": "0f0e6f98_cb9fad7d",
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8995ebe3_5de26ee8",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Not required here. We don\u0027t need a copy as oldMachinelse is not updated anywhere. We can just use oldMachinelse",
       "parentUuid": "8995ebe3_5de26ee8",
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eddeebfc_116e9d52",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T01:22:13Z",
+      "side": 1,
+      "message": "got it. you clone in line 104",
+      "parentUuid": "ed26b715_687cd90f",
       "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -361,6 +397,24 @@
       "side": 1,
       "message": "Done. No need to do this for partial update as the old state is retained if it\u0027s not explicitly updated.",
       "parentUuid": "4ee849b1_2f68724e",
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eec37d8_03b2c0a6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T01:22:13Z",
+      "side": 1,
+      "message": "What id partial update is setting it to ufspb.State_STATE_UNSPECIFIED ?",
+      "parentUuid": "49bbc7a9_c415894d",
       "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

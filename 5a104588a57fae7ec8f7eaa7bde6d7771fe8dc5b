@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d62cc8d_99835783",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T01:22:13Z",
+      "side": 1,
+      "message": "check here?\n\nif machinelse.GetResourceState() \u003d\u003d ufspb.State_STATE_UNSPECIFIED",
+      "revId": "5a104588a57fae7ec8f7eaa7bde6d7771fe8dc5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
