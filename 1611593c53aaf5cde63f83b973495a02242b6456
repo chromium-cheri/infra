@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cda57c2_bc8748f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T01:01:10Z",
+      "side": 1,
+      "message": "otabek - Please review the servo changes( append/remove servo func)",
+      "revId": "1611593c53aaf5cde63f83b973495a02242b6456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cc32914_2287e98a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T01:01:10Z",
+      "side": 1,
+      "message": "where is this used?",
+      "revId": "1611593c53aaf5cde63f83b973495a02242b6456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f71fe892_654de62a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T01:01:10Z",
+      "side": 1,
+      "message": "same comments at labstation (https://chromium-review.googlesource.com/c/infra/infra/+/2612690) . You dont need machine here.",
+      "revId": "1611593c53aaf5cde63f83b973495a02242b6456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53ce3b3c_79336389",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T01:01:10Z",
+      "side": 1,
+      "message": "What about full update?\n\nMove the conditions for mask !\u003d nil to line 504",
+      "revId": "1611593c53aaf5cde63f83b973495a02242b6456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
