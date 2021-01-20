@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31331c58_816a7c82",
+        "filename": "go/src/infra/cmd/shivas/queen/cmds/queen-push-duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T05:48:19Z",
+      "side": 1,
+      "message": "Instead of getting drone config, We get list of all duts in UFS and push it to drone queen.\n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/cmd/skylab/internal/cmd/queen/queen-push-duts.go;l\u003d70",
+      "revId": "fe0b4cc0021e46e2870dd04976859ec67f6b941e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
