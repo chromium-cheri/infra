@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda1c016_e34a271f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T05:46:58Z",
+      "side": 1,
+      "message": "1.Skipped the droneconfig part, where we store the list of duts(hostname and asset tag) in data store as a single record very 24 hours. (cron job) - https://source.corp.google.com/chromium_infra/go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go;l\u003d76\n\n2. Skipped Update the droneConfig on ./skylab deploy/redeploy\nhttps://source.corp.google.com/chromium_infra/go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go;l\u003d123\nhttps://source.corp.google.com/chromium_infra/go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go;l\u003d485\n\n3. Skipped Update droneconfig on ./skylab delete dut\nhttps://source.corp.google.com/chromium_infra/go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go;l\u003d520\n\n4. drone confg is stored in datastore in InvV2 - skipped this\nhttps://source.corp.google.com/chromium_infra/go/src/infra/cros/lab_inventory/dronecfg/dronecfg.go\n\n\nInstead, UFS has a cron job which runs every 10 mins\n1. get the list of all duts in UFS\n2. Send it to dronequeen\n",
+      "revId": "8dc88d9140197145cbd07cdb1f22f696678aed63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
