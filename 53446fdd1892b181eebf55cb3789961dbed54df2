@@ -1,0 +1,227 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a466fcc_b21de267",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T00:10:32Z",
+      "side": 1,
+      "message": "Is this serving?",
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8995ebe3_5de26ee8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T00:10:32Z",
+      "side": 1,
+      "message": "Add this line here.\n// Copy for logging\noldMachinelseCopy :\u003d proto.Clone(oldMachinelse).(*ufspb.MachineLSE)\n\nUse this in line 147\nhc.LogMachineLSEChanges(oldMachinelseCopy, machinelse)",
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e7fa44_38997949",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T00:10:32Z",
+      "side": 1,
+      "message": "Line 221 already doing this check. Remove here.",
+      "range": {
+        "startLine": 104,
+        "startChar": 3,
+        "endLine": 107,
+        "endChar": 4
+      },
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b52300a_8bcba72a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T00:10:32Z",
+      "side": 1,
+      "message": "Line 225 already doing this check. Remove here.",
+      "range": {
+        "startLine": 107,
+        "startChar": 5,
+        "endLine": 112,
+        "endChar": 4
+      },
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d37846_17939b0e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T00:10:32Z",
+      "side": 1,
+      "message": "Refer this: https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/machine_lse.go;l\u003d252\n\nGet the machine only if the user is updating it. If its the same machine, you dont need to get it.\n\nvalidateUpdateMachineLSE already checks permission for existing machine realm.",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 39
+      },
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a976160_94820948",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T00:10:32Z",
+      "side": 1,
+      "message": "Move this check to line 115\n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/machine_lse.go;l\u003d252",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 3
+      },
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79ec2c37_b22f9a4d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T00:10:32Z",
+      "side": 1,
+      "message": "Move this to the beginning after line 91 - https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/machine_lse.go;l\u003d226",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 44
+      },
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ee849b1_2f68724e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T00:10:32Z",
+      "side": 1,
+      "message": "Separate this\n1. Complete object - in block starting line 114\nif machinelse.ResourceState \u003d\u003d ufspb.State_STATE_UNSPECIFIED\n machinelse.ResourceState \u003d oldMachinelse.GetResourceState()\n\n2. Partial - In switch case line 231\nif newMachineLSE.ResourceState !\u003d ufspb.State_STATE_UNSPECIFIED\n oldMachineLSE.ResourceState \u003d newMachineLSE.GetResourceState()\n\nHaving mask logic outside of processUpdateLabstationMask and validateUpdateLabstationMask will be difficult to read.",
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f94ceb2b_c8616c58",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T00:10:32Z",
+      "side": 1,
+      "message": "remove this",
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d9f9717_6072bf5d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T00:10:32Z",
+      "side": 1,
+      "message": "machinelse.GetResourceState()",
+      "range": {
+        "startLine": 152,
+        "startChar": 44,
+        "endLine": 152,
+        "endChar": 50
+      },
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfdd1421_17372317",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T00:10:32Z",
+      "side": 1,
+      "message": "Check realm permission here.\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/machine_lse.go;l\u003d344",
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
