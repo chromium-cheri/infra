@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e90504_ffa43f09",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T02:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41269056_b744f446",
+      "range": {
+        "startLine": 183,
+        "startChar": 37,
+        "endLine": 183,
+        "endChar": 50
+      },
+      "revId": "518f00b8754f923da972b86eebaea86f263849b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76910e88_cdc06916",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edb5c5a5_2cb3ad26",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T02:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76910e88_cdc06916",
+      "revId": "518f00b8754f923da972b86eebaea86f263849b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77eccd09_2a57c0a9",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-01-20T00:53:54Z",
       "side": 1,
       "message": "Full",
+      "range": {
+        "startLine": 234,
+        "startChar": 43,
+        "endLine": 234,
+        "endChar": 51
+      },
+      "revId": "518f00b8754f923da972b86eebaea86f263849b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b2e5d07_930d0565",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T02:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77eccd09_2a57c0a9",
       "range": {
         "startLine": 234,
         "startChar": 43,
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54273cf5_3ec306f6",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T02:07:48Z",
+      "side": 1,
+      "message": "Will not work if its a csv update",
+      "parentUuid": "19de02e7_01e0cabf",
+      "range": {
+        "startLine": 238,
+        "startChar": 4,
+        "endLine": 238,
+        "endChar": 58
+      },
+      "revId": "518f00b8754f923da972b86eebaea86f263849b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b92b044b_b98dac96",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
         "patchSetId": 5
@@ -100,6 +190,30 @@
       "writtenOn": "2021-01-20T00:53:54Z",
       "side": 1,
       "message": "Use c.rpm !\u003d \"\" , c.rpmOutlet !\u003d \"\"",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 242,
+        "endChar": 72
+      },
+      "revId": "518f00b8754f923da972b86eebaea86f263849b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e230b7b1_fd4a7c96",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T02:07:48Z",
+      "side": 1,
+      "message": "Will not work if its a CSV update",
+      "parentUuid": "b92b044b_b98dac96",
       "range": {
         "startLine": 242,
         "startChar": 4,
@@ -135,6 +249,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55044e8b_2719afd0",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T02:07:48Z",
+      "side": 1,
+      "message": "Cannot delete machines through partial update using this tool. But if it\u0027s a full update and machines are not included then it will fail. This check avoids that scenario and fails fast.",
+      "parentUuid": "c3f8f743_d566ba1e",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 3
+      },
+      "revId": "518f00b8754f923da972b86eebaea86f263849b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ae93a5a_0e3c90d5",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
         "patchSetId": 5
@@ -146,6 +284,24 @@
       "writtenOn": "2021-01-20T00:53:54Z",
       "side": 1,
       "message": "What is the case if is 0 or less than 0?",
+      "revId": "518f00b8754f923da972b86eebaea86f263849b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfbeefea_538915ff",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T02:07:48Z",
+      "side": 1,
+      "message": "Don\u0027t really need \u0027machine\u0027 to swarm a task because hostname is unique. But, we include the machine if we have that info. This serves no other purpose than having machine name available in the task description if it fails. Which can help in debugging.\n\nI have no clue if len can return a negative value. Check this stackoverflow answer https://stackoverflow.com/questions/39088945/why-does-len-returned-a-signed-value",
+      "parentUuid": "1ae93a5a_0e3c90d5",
       "revId": "518f00b8754f923da972b86eebaea86f263849b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
