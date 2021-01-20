@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41269056_b744f446",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T00:53:54Z",
+      "side": 1,
+      "message": "Put this as the first condition",
+      "range": {
+        "startLine": 183,
+        "startChar": 37,
+        "endLine": 183,
+        "endChar": 50
+      },
+      "revId": "518f00b8754f923da972b86eebaea86f263849b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76910e88_cdc06916",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T00:53:54Z",
+      "side": 1,
+      "message": "Add similar check https://source.corp.google.com/chops_infra_internal/infra/go/src/infra/cmd/shivas/ufs/subcmds/host/update_host.go;l\u003d284?q\u003dupdate_host.go",
+      "revId": "518f00b8754f923da972b86eebaea86f263849b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77eccd09_2a57c0a9",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T00:53:54Z",
+      "side": 1,
+      "message": "Full",
+      "range": {
+        "startLine": 234,
+        "startChar": 43,
+        "endLine": 234,
+        "endChar": 51
+      },
+      "revId": "518f00b8754f923da972b86eebaea86f263849b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19de02e7_01e0cabf",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T00:53:54Z",
+      "side": 1,
+      "message": "Use c.machine !\u003d \"\"",
+      "range": {
+        "startLine": 238,
+        "startChar": 4,
+        "endLine": 238,
+        "endChar": 58
+      },
+      "revId": "518f00b8754f923da972b86eebaea86f263849b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b92b044b_b98dac96",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T00:53:54Z",
+      "side": 1,
+      "message": "Use c.rpm !\u003d \"\" , c.rpmOutlet !\u003d \"\"",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 242,
+        "endChar": 72
+      },
+      "revId": "518f00b8754f923da972b86eebaea86f263849b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3f8f743_d566ba1e",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T00:53:54Z",
+      "side": 1,
+      "message": "Why this check only for full update?",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 3
+      },
+      "revId": "518f00b8754f923da972b86eebaea86f263849b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ae93a5a_0e3c90d5",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T00:53:54Z",
+      "side": 1,
+      "message": "What is the case if is 0 or less than 0?",
+      "revId": "518f00b8754f923da972b86eebaea86f263849b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
