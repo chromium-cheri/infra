@@ -1,0 +1,279 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "579ec1ae_822b011d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-20T03:58:05Z",
+      "side": 1,
+      "message": "please double check the logic regarding cases",
+      "revId": "4d226f02913b457f0cb42f87d0830eed41b703f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b411a16f_7ba83d00",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-20T03:58:05Z",
+      "side": 1,
+      "message": "logic has to cover cases:\noldServo \u003d\u003d nil and newServo \u003d\u003d nil\noldServo !\u003d nil and newServo \u003d\u003d nil\noldServo !\u003d nil and newServo !\u003d nil\noldServo \u003d\u003d nil and newServo !\u003d nil\n\nsub cases when oldServo !\u003d nil and newServo !\u003d nil is:\n- hostname the same \n- hostname are different",
+      "revId": "4d226f02913b457f0cb42f87d0830eed41b703f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "791b8e4f_eba0096d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-20T03:58:05Z",
+      "side": 1,
+      "message": "+ oldservo !\u003d nil",
+      "range": {
+        "startLine": 191,
+        "startChar": 2,
+        "endLine": 191,
+        "endChar": 59
+      },
+      "revId": "4d226f02913b457f0cb42f87d0830eed41b703f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef8c2c13_39d91352",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-20T03:58:05Z",
+      "side": 1,
+      "message": "i think we do not need continue if labstation doe snot exist?",
+      "range": {
+        "startLine": 196,
+        "startChar": 3,
+        "endLine": 196,
+        "endChar": 78
+      },
+      "revId": "4d226f02913b457f0cb42f87d0830eed41b703f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e3454c_080cabac",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-20T03:58:05Z",
+      "side": 1,
+      "message": "+ oldservo !\u003d nil",
+      "range": {
+        "startLine": 232,
+        "startChar": 3,
+        "endLine": 232,
+        "endChar": 66
+      },
+      "revId": "4d226f02913b457f0cb42f87d0830eed41b703f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d51dfac1_9212c4bf",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-20T03:58:05Z",
+      "side": 1,
+      "message": "need case when oldservo is nil and newServo is present",
+      "revId": "4d226f02913b457f0cb42f87d0830eed41b703f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d27bbffc_57f49911",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-20T03:58:05Z",
+      "side": 1,
+      "message": "rename to servo?",
+      "range": {
+        "startLine": 823,
+        "startChar": 55,
+        "endLine": 823,
+        "endChar": 63
+      },
+      "revId": "4d226f02913b457f0cb42f87d0830eed41b703f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b44ebaac_9f358973",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-20T03:58:05Z",
+      "side": 1,
+      "message": "add check if servo is porovided and is not nil",
+      "revId": "4d226f02913b457f0cb42f87d0830eed41b703f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6d8e8b8_cce2bd7e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-20T03:58:05Z",
+      "side": 1,
+      "message": "check if servo or labstation are nil",
+      "range": {
+        "startLine": 848,
+        "startChar": 4,
+        "endLine": 848,
+        "endChar": 9
+      },
+      "revId": "4d226f02913b457f0cb42f87d0830eed41b703f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4745b9c6_059af39b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-20T03:58:05Z",
+      "side": 1,
+      "message": "why do we need it?",
+      "range": {
+        "startLine": 866,
+        "startChar": 57,
+        "endLine": 866,
+        "endChar": 65
+      },
+      "revId": "4d226f02913b457f0cb42f87d0830eed41b703f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c088b6cf_3b377512",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-20T03:58:05Z",
+      "side": 1,
+      "message": "extra check, when remove id does not matter if it was and when add it has to check in append logic",
+      "range": {
+        "startLine": 893,
+        "startChar": 0,
+        "endLine": 900,
+        "endChar": 2
+      },
+      "revId": "4d226f02913b457f0cb42f87d0830eed41b703f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "198b8e43_0fd7c9ef",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-20T03:58:05Z",
+      "side": 1,
+      "message": "do not fail if servo or labstation is nil",
+      "range": {
+        "startLine": 924,
+        "startChar": 2,
+        "endLine": 924,
+        "endChar": 93
+      },
+      "revId": "4d226f02913b457f0cb42f87d0830eed41b703f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d29526b3_f60eef31",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-20T03:58:05Z",
+      "side": 1,
+      "message": "remove or correct?",
+      "range": {
+        "startLine": 948,
+        "startChar": 1,
+        "endLine": 948,
+        "endChar": 99
+      },
+      "revId": "4d226f02913b457f0cb42f87d0830eed41b703f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
