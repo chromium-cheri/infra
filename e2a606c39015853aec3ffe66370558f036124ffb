@@ -16,6 +16,24 @@
       "message": "lgtm (as long as nothing can consume the unpacked files after they\u0027ve been used for a single build phase)",
       "revId": "e2a606c39015853aec3ffe66370558f036124ffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd25392_5a59fc51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-01-20T05:14:13Z",
+      "side": 1,
+      "message": "I believe that\u0027s the case now that we force install_mode\u003dcopy.",
+      "parentUuid": "f7259d66_b4ea20be",
+      "revId": "e2a606c39015853aec3ffe66370558f036124ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
