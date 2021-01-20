@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aafa68d_5be2de42",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T03:20:35Z",
+      "side": 1,
+      "message": "My bad. This comment for was for line 56 where we set lse state to Registered.\n\nWhat is machinelse state after add dut?",
+      "parentUuid": "f3f30610_b7445a92",
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8995ebe3_5de26ee8",
