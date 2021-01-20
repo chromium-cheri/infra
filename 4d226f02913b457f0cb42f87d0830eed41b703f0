@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3045e74e_dafee8ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T05:38:20Z",
+      "side": 1,
+      "message": "LGTM with comment.\nWait for otabek +1",
+      "revId": "4d226f02913b457f0cb42f87d0830eed41b703f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6218dd0d_0ea161ba",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T05:38:20Z",
+      "side": 1,
+      "message": "check oldMachinelse.GetMachines() \u003e 0. \n\nJust to make sure you wont hit nil pointer exception.",
+      "revId": "4d226f02913b457f0cb42f87d0830eed41b703f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b411a16f_7ba83d00",
