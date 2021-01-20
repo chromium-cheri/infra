@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4655c081_e8319dc5",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2021-01-20T19:49:42Z",
+      "side": 0,
+      "message": "I\u0027m fairly confident that email bouncing is no longer happening so I\u0027d like to remove this. Otherwise the next time this happens, we won\u0027t know about it. Removing this means this problem may occur again for intel folks but at least we\u0027ll know about it immediately.",
+      "range": {
+        "startLine": 325,
+        "startChar": 6,
+        "endLine": 325,
+        "endChar": 12
+      },
+      "revId": "ae343bef79f6c8a4559231a5b9a7d8f034d64f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

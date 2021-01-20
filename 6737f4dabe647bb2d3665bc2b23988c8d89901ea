@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e54fe92_2b4f98af",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2021-01-20T19:49:42Z",
+      "side": 1,
+      "message": "don\u0027t know how often emails bounce, it may be a lot,\nso limiting this log to intel only.",
+      "range": {
+        "startLine": 323,
+        "startChar": 6,
+        "endLine": 323,
+        "endChar": 19
+      },
+      "revId": "6737f4dabe647bb2d3665bc2b23988c8d89901ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
