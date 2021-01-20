@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e24f015_154eae92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T00:31:34Z",
+      "side": 1,
+      "message": "It\u0027s a results only table. No swarming link is included. I\u0027t looks like this \n\nDUT      Update to Database    Deployment    Comments\ndut-4    ✗                     -             Failed to get host: rpc error: code \ndut-6    ✗                     -             Failed to get host: rpc error: code \ndut-7    ✗                     -             Failed to get host: rpc error: code \ndut-8    ✗                     -             Failed to get host: rpc error: code \ndut-9    ✗                     -             Failed to get host: rpc error: code \ndut-1    ✗                     -             Failed to get host: rpc error: code\ndut-2    ✗                     -             Failed to get host: rpc error: code\ndut-3    ✗                     -             Failed to get host: rpc error: code",
+      "parentUuid": "ffdde593_0354e250",
+      "revId": "9e7ff727767ab8a895771a7db266b86e543457aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f36cf97a_d595fb4f",
