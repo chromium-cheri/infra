@@ -177,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9436d49_dd6f01cc",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T03:17:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "54273cf5_3ec306f6",
+      "range": {
+        "startLine": 238,
+        "startChar": 4,
+        "endLine": 238,
+        "endChar": 58
+      },
+      "revId": "518f00b8754f923da972b86eebaea86f263849b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b92b044b_b98dac96",
@@ -214,6 +238,30 @@
       "side": 1,
       "message": "Will not work if its a CSV update",
       "parentUuid": "b92b044b_b98dac96",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 242,
+        "endChar": 72
+      },
+      "revId": "518f00b8754f923da972b86eebaea86f263849b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7b4e5a_ade78ec3",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T03:17:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e230b7b1_fd4a7c96",
       "range": {
         "startLine": 242,
         "startChar": 4,
@@ -273,6 +321,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31fc43c2_daff2e0a",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T03:17:25Z",
+      "side": 1,
+      "message": "Do we check it somewhere for partial update?",
+      "parentUuid": "55044e8b_2719afd0",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 3
+      },
+      "revId": "518f00b8754f923da972b86eebaea86f263849b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ae93a5a_0e3c90d5",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
         "patchSetId": 5
@@ -302,6 +374,24 @@
       "side": 1,
       "message": "Don\u0027t really need \u0027machine\u0027 to swarm a task because hostname is unique. But, we include the machine if we have that info. This serves no other purpose than having machine name available in the task description if it fails. Which can help in debugging.\n\nI have no clue if len can return a negative value. Check this stackoverflow answer https://stackoverflow.com/questions/39088945/why-does-len-returned-a-signed-value",
       "parentUuid": "1ae93a5a_0e3c90d5",
+      "revId": "518f00b8754f923da972b86eebaea86f263849b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77684a39_86236a00",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-20T03:17:25Z",
+      "side": 1,
+      "message": "Ack. I meant equal to 0.\n\nSo machine is not mandatory.",
+      "parentUuid": "cfbeefea_538915ff",
       "revId": "518f00b8754f923da972b86eebaea86f263849b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
