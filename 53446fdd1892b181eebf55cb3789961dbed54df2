@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f0e6f98_cb9fad7d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T01:14:48Z",
+      "side": 1,
+      "message": "I think so. ref: https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/unifiedfleet/app/controller/dut.go;l\u003d66",
+      "parentUuid": "2a466fcc_b21de267",
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8995ebe3_5de26ee8",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed26b715_687cd90f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T01:14:48Z",
+      "side": 1,
+      "message": "Not required here. We don\u0027t need a copy as oldMachinelse is not updated anywhere. We can just use oldMachinelse",
+      "parentUuid": "8995ebe3_5de26ee8",
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0e7fa44_38997949",
         "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
         "patchSetId": 11
@@ -48,6 +84,30 @@
       "writtenOn": "2021-01-20T00:10:32Z",
       "side": 1,
       "message": "Line 221 already doing this check. Remove here.",
+      "range": {
+        "startLine": 104,
+        "startChar": 3,
+        "endLine": 107,
+        "endChar": 4
+      },
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e547ec3c_90eeae86",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T01:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0e7fa44_38997949",
       "range": {
         "startLine": 104,
         "startChar": 3,
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "758f358e_7e1788ce",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T01:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b52300a_8bcba72a",
+      "range": {
+        "startLine": 107,
+        "startChar": 5,
+        "endLine": 112,
+        "endChar": 4
+      },
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9d37846_17939b0e",
@@ -94,6 +178,54 @@
       "writtenOn": "2021-01-20T00:10:32Z",
       "side": 1,
       "message": "Refer this: https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/machine_lse.go;l\u003d252\n\nGet the machine only if the user is updating it. If its the same machine, you dont need to get it.\n\nvalidateUpdateMachineLSE already checks permission for existing machine realm.",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 39
+      },
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a60fa9a8_5650df56",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T01:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9d37846_17939b0e",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 39
+      },
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c13151b_ae02932a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T01:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9d37846_17939b0e",
       "range": {
         "startLine": 115,
         "startChar": 3,
@@ -127,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5ef07e5_f88d0600",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T01:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a976160_94820948",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 3
+      },
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79ec2c37_b22f9a4d",
@@ -140,6 +296,30 @@
       "writtenOn": "2021-01-20T00:10:32Z",
       "side": 1,
       "message": "Move this to the beginning after line 91 - https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/machine_lse.go;l\u003d226",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 44
+      },
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76426aa4_9e59da47",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T01:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79ec2c37_b22f9a4d",
       "range": {
         "startLine": 132,
         "startChar": 0,
@@ -167,6 +347,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49bbc7a9_c415894d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T01:14:48Z",
+      "side": 1,
+      "message": "Done. No need to do this for partial update as the old state is retained if it\u0027s not explicitly updated.",
+      "parentUuid": "4ee849b1_2f68724e",
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f94ceb2b_c8616c58",
@@ -180,6 +378,24 @@
       "writtenOn": "2021-01-20T00:10:32Z",
       "side": 1,
       "message": "remove this",
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32a48b66_8748cd01",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T01:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f94ceb2b_c8616c58",
       "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -207,6 +423,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99d3c6a3_1ad03916",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T01:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d9f9717_6072bf5d",
+      "range": {
+        "startLine": 152,
+        "startChar": 44,
+        "endLine": 152,
+        "endChar": 50
+      },
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfdd1421_17372317",
@@ -220,6 +460,24 @@
       "writtenOn": "2021-01-20T00:10:32Z",
       "side": 1,
       "message": "Check realm permission here.\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/machine_lse.go;l\u003d344",
+      "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dace48ed_3ae917c9",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T01:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfdd1421_17372317",
       "revId": "53446fdd1892b181eebf55cb3789961dbed54df2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
