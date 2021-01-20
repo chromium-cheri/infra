@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b63602c6_a2790875",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T03:23:17Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "4cc32914_2287e98a",
+      "revId": "1611593c53aaf5cde63f83b973495a02242b6456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f71fe892_654de62a",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea612d3f_f5831091",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T03:23:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f71fe892_654de62a",
+      "revId": "1611593c53aaf5cde63f83b973495a02242b6456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53ce3b3c_79336389",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-01-20T01:01:10Z",
       "side": 1,
       "message": "What about full update?\n\nMove the conditions for mask !\u003d nil to line 504",
+      "revId": "1611593c53aaf5cde63f83b973495a02242b6456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b09a0982_0b466391",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T03:23:17Z",
+      "side": 1,
+      "message": "Moved and added code to copy the old state on full update",
+      "parentUuid": "53ce3b3c_79336389",
       "revId": "1611593c53aaf5cde63f83b973495a02242b6456",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
