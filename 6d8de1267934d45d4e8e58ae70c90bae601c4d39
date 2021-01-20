@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed03fe72_5d544281",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T04:16:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d2ab24f1_ad68adfe",
+      "range": {
+        "startLine": 435,
+        "startChar": 63,
+        "endLine": 435,
+        "endChar": 79
+      },
+      "revId": "6d8de1267934d45d4e8e58ae70c90bae601c4d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e066156_d4273ae2",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-01-20T03:37:22Z",
       "side": 1,
       "message": "That is not excuse to continue with deployment if we fail to update UFS.\nWe can continue if we do not need to update UFS but if we need then we should update first and if fail we should stop.",
+      "range": {
+        "startLine": 160,
+        "startChar": 3,
+        "endLine": 160,
+        "endChar": 22
+      },
+      "revId": "6d8de1267934d45d4e8e58ae70c90bae601c4d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d9c9ee_e7423fe1",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-20T04:16:17Z",
+      "side": 1,
+      "message": "I\u0027m assuming that intention of flag force-deploy wasn\u0027t clear.\n\nforce-deploy - forces a redeploy task\n\nIt\u0027s supposed to trigger a deploy task irrespective of UFS update status. If we don\u0027t trigger a task when the flag is given then it\u0027s a problem.\n\nIf you think that it\u0027s an issue due to workflow concerns such as someone might enable the flag by mistake, then please let me submit the CL and we can test that hypothesis in the trail beta run period.\n\nIt is possible to remove this flag and just decide completely based on update. But, IMO that\u0027s a bad design as that would trigger a deploy task for something as simple as \u0027shivas update dut -name xxxxx\u0027, which I\u0027m sure you\u0027ll agree is a very easy thing to do and triggering a deploy task here if it wasn\u0027t intended is costly. However \u0027shivas update dut -name xxx -force-deploy\u0027, this input ensures that the intention of the user is to trigger a deploy task and user doesn\u0027t care about updating to UFS.",
+      "parentUuid": "5e066156_d4273ae2",
       "range": {
         "startLine": 160,
         "startChar": 3,
