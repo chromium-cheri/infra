@@ -39,6 +39,30 @@
       },
       "revId": "29750eaaa261e93727b6ea824c4514274459f596",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f67350ce_ef653f68",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/strategy.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-20T17:42:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "649b4790_8b561667",
+      "range": {
+        "startLine": 43,
+        "startChar": 73,
+        "endLine": 43,
+        "endChar": 75
+      },
+      "revId": "29750eaaa261e93727b6ea824c4514274459f596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
