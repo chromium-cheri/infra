@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7259d66_b4ea20be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-01-20T05:08:45Z",
+      "side": 1,
+      "message": "lgtm (as long as nothing can consume the unpacked files after they\u0027ve been used for a single build phase)",
+      "revId": "e2a606c39015853aec3ffe66370558f036124ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
