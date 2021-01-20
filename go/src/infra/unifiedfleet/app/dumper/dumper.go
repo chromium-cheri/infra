@@ -6,17 +6,23 @@ package dumper
 
 import (
 	"context"
+	"regexp"
 	"time"
 
 	"cloud.google.com/go/bigquery"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/auth"
+	"golang.org/x/oauth2"
 
+	dronequeenapi "infra/appengine/drone-queen/api"
 	bqlib "infra/cros/lab_inventory/bq"
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/cron"
 	"infra/unifiedfleet/app/model/configuration"
+	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/util"
 )
 
@@ -55,6 +61,9 @@ func InitServer(srv *server.Server, opts Options) {
 	})
 	srv.RunInBackground("ufs.sync_assets.sync", func(ctx context.Context) {
 		cron.Run(ctx, 60*time.Minute, SyncAssetsFromIV2)
+	})
+	srv.RunInBackground("ufs.push_to_drone_queen", func(ctx context.Context) {
+		cron.Run(ctx, 10*time.Minute, pushToDroneQueen)
 	})
 }
 
@@ -203,4 +212,70 @@ func exportToBQ(ctx context.Context, f func(ctx context.Context, bqClient *bigqu
 		}
 	}
 	return err
+}
+
+func pushToDroneQueen(ctx context.Context) (err error) {
+	defer func() {
+		dumpPushToDroneQueenTick.Add(ctx, 1, err == nil)
+	}()
+	logging.Infof(ctx, "Start to push ufs duts to drone queen")
+	queenHostname := config.Get(ctx).QueenService
+	if queenHostname == "" {
+		logging.Errorf(ctx, "no drone queen service configured")
+		return errors.New("no drone queen service configured")
+	}
+	// set namespace to OS to get only MachineLSEs for chromeOS
+	ctx, err = util.SetupDatastoreNamespace(ctx, util.OSNamespace)
+	if err != nil {
+		return err
+	}
+	// There are close to 10,000 duts/machinelses in chromOS lab/MachineLSE table
+	// Set pageSize to 100,000 to get all the machinelses. This number is sufficient
+	// to make sure we get all machinelses.
+	// Set keysOnly to true to get only keys. This is faster and consumes less data.
+	lses, _, err := inventory.ListMachineLSEs(ctx, 100000, "", nil, true)
+	if err != nil {
+		err = errors.Annotate(err, "failed to List all MachineLSEs for Chrome OS namespace").Err()
+		logging.Errorf(ctx, err.Error())
+		return err
+	}
+	availableDuts := make([]*dronequeenapi.DeclareDutsRequest_Dut, len(lses))
+	for i, lse := range lses {
+		availableDuts[i] = &dronequeenapi.DeclareDutsRequest_Dut{
+			Name: lse.GetName(),
+			Hive: GetHiveForDut(lse.GetName()),
+		}
+	}
+	ts, err := auth.GetTokenSource(ctx, auth.AsSelf)
+	if err != nil {
+		return err
+	}
+	h := oauth2.NewClient(ctx, ts)
+	client := dronequeenapi.NewInventoryProviderPRPCClient(&prpc.Client{
+		C:    h,
+		Host: queenHostname,
+	})
+	logging.Debugf(ctx, "DUTs to declare(%d): %+v", len(availableDuts), availableDuts)
+	logging.Infof(ctx, "%s", client)
+	_, err = client.DeclareDuts(ctx, &dronequeenapi.DeclareDutsRequest{AvailableDuts: availableDuts})
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+// satlabRegex regular espression to get the hive value from a DUT hostname
+var satlabRegex = regexp.MustCompile(`^satlab-[^-]+`)
+
+// GetHiveForDut returns the hive value for a DUT.
+//
+// hive value is derived from the DUT hostname.
+func GetHiveForDut(d string) string {
+	/* TODO(eshwarn): Add logic to get hive for gTransit DUTs*/
+	// Satlab DUTs.
+	if satlabRegex.MatchString(d) {
+		return satlabRegex.FindString(d)
+	}
+	// Main lab DUTs.
+	return ""
 }
