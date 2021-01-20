@@ -134,6 +134,30 @@
       },
       "revId": "6d8de1267934d45d4e8e58ae70c90bae601c4d39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0943d93_ed2bdc5f",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-20T17:40:04Z",
+      "side": 1,
+      "message": "closing by Anu request to have beta testing and get response from use regarding using the flag.",
+      "parentUuid": "eadc53ca_18f16ab2",
+      "range": {
+        "startLine": 160,
+        "startChar": 3,
+        "endLine": 160,
+        "endChar": 22
+      },
+      "revId": "6d8de1267934d45d4e8e58ae70c90bae601c4d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
