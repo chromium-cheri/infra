@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d4e814_a59fdf25",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-20T21:52:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51200e07_817e9b78",
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd4ffa22_fa07a3c4",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-01-19T23:57:50Z",
       "side": 1,
       "message": "Comment that it\u0027s only used for testing.",
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea6524e_451ff443",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-20T21:52:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd4ffa22_fa07a3c4",
       "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -77,6 +113,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ee84159_4837b35b",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-20T21:52:38Z",
+      "side": 1,
+      "message": "Yes, the name was bad. But \u0027subnet\u0027 is also confusing since the struct represents all backends in the same subnet.\n\nI renamed it to \u0027backendsBySubnet\u0027. Does it sound better?",
+      "parentUuid": "211a5f82_1f7cba6e",
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44064951_aec8bb68",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
         "patchSetId": 3
@@ -88,6 +142,30 @@
       "writtenOn": "2021-01-19T23:57:50Z",
       "side": 1,
       "message": "Manager is a bad name.  maybe Balancer or FrontEnd?",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "796948c5_dcf5db8c",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-20T21:52:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44064951_aec8bb68",
       "range": {
         "startLine": 38,
         "startChar": 5,
@@ -111,6 +189,30 @@
       "writtenOn": "2021-01-19T23:57:50Z",
       "side": 1,
       "message": "recommend not using pointers for each slice item unless there\u0027s a particular reason as here it would have a \"relatively large\" performance impact:\n\nEach item will be allocated on the heap, which means a separate memory allocation and garbage collection for each item.  Also, accessing each item requires dereferencing a pointer, and the items may not be adjacent in memory so it will result in cache misses.  Compare to storing the items in the slice, which is a single memory allocation for the entire array, no pointer dereference, and all of the items are adjacent in memory so good for caching.",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 13
+      },
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fcd65e6_bb29b02e",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-20T21:52:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35d062dd_72bad732",
       "range": {
         "startLine": 40,
         "startChar": 12,
@@ -146,6 +248,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1949c85_6df0d9d4",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-20T21:52:38Z",
+      "side": 1,
+      "message": "This is a little bit awkward. The main reason is for unit test that we can pass mock env. Because we call one function of the env passed in, it will be too late in test to change `env` field after we call `New`.",
+      "parentUuid": "11f41f2f_d8362c1c",
+      "range": {
+        "startLine": 44,
+        "startChar": 16,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f9f7e35_d78d2005",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
         "patchSetId": 3
@@ -163,6 +289,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c45afca9_9cbbdc89",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-20T21:52:38Z",
+      "side": 1,
+      "message": "The guideline I was follow is only test exposed functions. Since this is a internal function, so we either keep it as part of \u0027New\u0027, or just don\u0027t test it. I want to have higher test coverage, so keep it here.",
+      "parentUuid": "6f9f7e35_d78d2005",
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60e9c5c2_9a0e36d2",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
         "patchSetId": 3
@@ -174,6 +318,30 @@
       "writtenOn": "2021-01-19T23:57:50Z",
       "side": 1,
       "message": "Resolve by itself is confusing if you read it where it\u0027s called:\n\n m.Resolve(...) // Is it resolving a hostname?\n\nSuggest FindCacheBackend, AssignCacheBackend, etc.",
+      "range": {
+        "startLine": 56,
+        "startChar": 18,
+        "endLine": 56,
+        "endChar": 25
+      },
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58a66304_6db1f795",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-20T21:52:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60e9c5c2_9a0e36d2",
       "range": {
         "startLine": 56,
         "startChar": 18,
@@ -207,6 +375,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccd0b805_d1fb5739",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-20T21:52:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a3f86de_d663c225",
+      "range": {
+        "startLine": 57,
+        "startChar": 17,
+        "endLine": 57,
+        "endChar": 27
+      },
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a3c5b3e_08f2a9a5",
@@ -224,6 +416,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b46d10a7_33aeb154",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-20T21:52:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a3c5b3e_08f2a9a5",
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18aa60c1_621d9240",
@@ -237,6 +447,30 @@
       "writtenOn": "2021-01-19T23:57:50Z",
       "side": 1,
       "message": "Can we be consistent about naming?  Either call it server or backend, don\u0027t mix the two.",
+      "range": {
+        "startLine": 75,
+        "startChar": 36,
+        "endLine": 75,
+        "endChar": 44
+      },
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "208ddd0a_8daa60a0",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-20T21:52:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18aa60c1_621d9240",
       "range": {
         "startLine": 75,
         "startChar": 36,
@@ -287,6 +521,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a9d90c0_dedea81b",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-20T21:52:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8618b2d0_6d17d49d",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 26
+      },
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b07a4ad_7e857dc7",
@@ -300,6 +558,30 @@
       "writtenOn": "2021-01-19T23:57:50Z",
       "side": 1,
       "message": "Don\u0027t use convey.  I want to start following standard style policy which is to not use test/assertion frameworks like convey in Go.\n\nStandard testing library has subtests if you need them.",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 7
+      },
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "511098ea_bf6135af",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-20T21:52:38Z",
+      "side": 1,
+      "message": "Are you against just goConvey, or any test/assertion framework?\n\nAFAIK, goconvey may not work well with gomock (according to a doc from pprabhu). Do you have any other reason that you don\u0027t like it?\n\nFor now, I can convert the tests to vanilla test cases.",
+      "parentUuid": "8b07a4ad_7e857dc7",
       "range": {
         "startLine": 37,
         "startChar": 1,
@@ -333,6 +615,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e170c7_5cbb1d93",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-20T21:52:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96c415a1_fe44bb80",
+      "range": {
+        "startLine": 47,
+        "startChar": 16,
+        "endLine": 47,
+        "endChar": 22
+      },
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a624b8d5_151d7595",
@@ -352,6 +658,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbcd9b9e_0bd659d0",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/devserver.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-20T21:52:38Z",
+      "side": 1,
+      "message": "Usually we don\u0027t test internal functions. That\u0027s why I didn\u0027t add it to \u0027environment\u0027.",
+      "parentUuid": "a624b8d5_151d7595",
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3d72001_dcc566df",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/devserver.go",
         "patchSetId": 3
@@ -363,6 +687,24 @@
       "writtenOn": "2021-01-19T23:57:50Z",
       "side": 1,
       "message": "Why panic instead of error?",
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "151b512e_a34e2f55",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/devserver.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-20T21:52:38Z",
+      "side": 1,
+      "message": "It only is executed during the start up and cannot be recovered or ignored (the API cannot work without \u0027devserver\u0027 configured).\n\nIf don\u0027t use panic, the TLW server will looks alright during start up, so we may spend more time to check what\u0027s wrong.",
+      "parentUuid": "c3d72001_dcc566df",
       "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
