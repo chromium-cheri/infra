@@ -16,6 +16,52 @@
       "message": "LGTM % comment",
       "revId": "6d8de1267934d45d4e8e58ae70c90bae601c4d39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2ab24f1_ad68adfe",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-20T03:37:22Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 435,
+        "startChar": 63,
+        "endLine": 435,
+        "endChar": 79
+      },
+      "revId": "6d8de1267934d45d4e8e58ae70c90bae601c4d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e066156_d4273ae2",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-20T03:37:22Z",
+      "side": 1,
+      "message": "That is not excuse to continue with deployment if we fail to update UFS.\nWe can continue if we do not need to update UFS but if we need then we should update first and if fail we should stop.",
+      "range": {
+        "startLine": 160,
+        "startChar": 3,
+        "endLine": 160,
+        "endChar": 22
+      },
+      "revId": "6d8de1267934d45d4e8e58ae70c90bae601c4d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
