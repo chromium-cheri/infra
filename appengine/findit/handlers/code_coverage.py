@@ -1382,13 +1382,6 @@ class ServeCodeCoverageData(BaseHandler):
     platform = self.request.get('platform', default_config['platform'])
     list_reports = self.request.get('list_reports', "False").lower() == 'true'
     path = self.request.get('path')
-    data_type = self.request.get('data_type')
-    if path and path.endswith('/'):
-      data_type = 'dirs'
-    elif '>' in path:
-      data_type = 'components'
-    else:
-      data_type = 'files'
 
     logging.info('host=%s', host)
     logging.info('project=%s', project)
@@ -1439,9 +1432,9 @@ class ServeCodeCoverageData(BaseHandler):
         return BaseHandler.CreateError('Report record not found', 404)
 
     def _GetDataType(path):
-      if path.endswith('/'):
+      if not path or path.endswith('/'):
         return 'dirs'
-      elif path and '>' in path:
+      elif '>' in path:
         return 'components'
       else:
         return 'files'
@@ -1455,8 +1448,6 @@ class ServeCodeCoverageData(BaseHandler):
       template = 'coverage/summary_view.html'
     else:
       template = 'coverage/file_view.html'
-
-    path = path or default_path
 
     if data_type == 'files':
       entity = FileCoverageData.Get(
@@ -1490,14 +1481,13 @@ class ServeCodeCoverageData(BaseHandler):
             'Path "%s" does not exist in this report, defaulting to root' %
             path)
         logging.warning(warning)
-        path = default_path
         entity = SummaryCoverageData.Get(
             server_host=host,
             project=project,
             ref=ref,
             revision=revision,
             data_type=data_type,
-            path=path,
+            path=default_path,
             bucket=bucket,
             builder=builder)
 
