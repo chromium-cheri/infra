@@ -16,6 +16,23 @@
       "message": "Defer Matthew to review",
       "revId": "b5c3d292558cb8e234d54be8c9ddd10cb751d2c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc1ed2c_53b9475c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1304443
+      },
+      "writtenOn": "2021-01-21T18:38:17Z",
+      "side": 1,
+      "message": "Matches what we discussed, LGTM",
+      "revId": "b5c3d292558cb8e234d54be8c9ddd10cb751d2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
