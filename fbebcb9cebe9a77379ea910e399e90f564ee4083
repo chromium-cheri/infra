@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e362f8e3_45cf6b14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-21T05:02:00Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "fbebcb9cebe9a77379ea910e399e90f564ee4083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4e01abe_5d7ba4ed",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-21T05:02:00Z",
+      "side": 1,
+      "message": "why not put this call into the try..except block? then we don\u0027t need L555\n\nand then `req` can be inlined",
+      "revId": "fbebcb9cebe9a77379ea910e399e90f564ee4083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
