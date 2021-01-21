@@ -22,6 +22,30 @@
       },
       "revId": "3009857219cb1a0490c33fc0b07751dd8cd55158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7548d7a1_85f2877a",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/clean_revert_cl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2021-01-21T22:06:16Z",
+      "side": 1,
+      "message": "I see! I\u0027ll have another CL replacing all the endpoint error words.",
+      "parentUuid": "53ac54ad_882fd42e",
+      "range": {
+        "startLine": 78,
+        "startChar": 25,
+        "endLine": 78,
+        "endChar": 31
+      },
+      "revId": "3009857219cb1a0490c33fc0b07751dd8cd55158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
