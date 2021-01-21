@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b320c2c3_154d6251",
+        "filename": "go/src/infra/cmd/shivas/queen/cmds/queen-inspect-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-21T03:07:12Z",
+      "side": 1,
+      "message": "nit: use \"text/template\", e.g.\n\n  t :\u003d template.Must(template.New(\"output\").Parse(\"{{range .}}{{.GetId}}\\t{{.GetHive}}\\t...\\n{{end}}\")\n  t.Execute(tw, res.GetDuts())",
+      "revId": "91c142de80de535e3cbbd8f68c0df36e0b836c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99e01bf_ef932a35",
+        "filename": "go/src/infra/cmd/shivas/queen/cmds/queen-push-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-21T03:07:12Z",
+      "side": 1,
+      "message": "just \u0027return err\u0027?",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 11
+      },
+      "revId": "91c142de80de535e3cbbd8f68c0df36e0b836c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
