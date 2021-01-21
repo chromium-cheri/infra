@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fdebf4fc_d1b5c28b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-01-21T22:57:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf3a3031_722f2dff",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "4e566df9d68bc82ee9443fab26ef382f4a9d9181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ba62c5fe_7f52c284",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "856d7d58_85188cd4",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-01-21T22:57:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "233e96ef_1eaf38e0",
+      "range": {
+        "startLine": 1362,
+        "startChar": 15,
+        "endLine": 1362,
+        "endChar": 73
+      },
+      "revId": "4e566df9d68bc82ee9443fab26ef382f4a9d9181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab3c48bc_eecbc379",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-01-21T22:23:15Z",
       "side": 1,
       "message": "This would change |data_type| and will take effect in |if data_type !\u003d \u0027files\u0027:| but not |else:|.",
+      "range": {
+        "startLine": 1469,
+        "startChar": 0,
+        "endLine": 1469,
+        "endChar": 26
+      },
+      "revId": "4e566df9d68bc82ee9443fab26ef382f4a9d9181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94f44a2b_d4826324",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-01-21T22:57:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab3c48bc_eecbc379",
       "range": {
         "startLine": 1469,
         "startChar": 0,
