@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac4d4b6_424ed042",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-21T02:20:41Z",
+      "side": 1,
+      "message": "I saw we use innerMain in some cases. I think that\u0027s better than \u0027main2\u0027.",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 10
+      },
+      "revId": "fd6e101f3224aa3e4c870b6d56e17edf8b7d9681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
