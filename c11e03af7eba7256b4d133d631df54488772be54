@@ -16,6 +16,23 @@
       "message": "Sven got the following error when running run_remotely:\n\nTraceback (most recent call last):\n  File \"./run_remotely_extract_repo_ref.py\", line 17, in \u003cmodule\u003e\n    build_input \u003d properties[\u0027$recipe_engine/buildbucket\u0027][\u0027build\u0027][\u0027input\u0027]\nNameError: name \u0027properties\u0027 is not defined\n\nThis CL should fix it",
       "revId": "c11e03af7eba7256b4d133d631df54488772be54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea355d28_6228dc4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-01-21T03:01:27Z",
+      "side": 1,
+      "message": "I\u0027m not really familiar enough with this to review. Robbie, could you have a look?\n",
+      "revId": "c11e03af7eba7256b4d133d631df54488772be54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
