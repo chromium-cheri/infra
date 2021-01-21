@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec890a6f_07851c4a",
+        "filename": "appengine/monorail/requirements.dev.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2021-01-21T18:07:30Z",
+      "side": 0,
+      "message": "Why are these being removed?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 93
+      },
+      "revId": "5e1cff054075c89814a8eaa4db71097e7bd9d9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
