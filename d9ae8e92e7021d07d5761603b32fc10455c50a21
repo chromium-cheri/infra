@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4486650c_8bf5894d",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/clean_cherry_pick_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2021-01-21T19:01:59Z",
+      "side": 1,
+      "message": "nit: grammar",
+      "range": {
+        "startLine": 32,
+        "startChar": 31,
+        "endLine": 32,
+        "endChar": 44
+      },
+      "revId": "d9ae8e92e7021d07d5761603b32fc10455c50a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "591d3103_cc069e80",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/clean_cherry_pick_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2021-01-21T19:01:59Z",
+      "side": 1,
+      "message": "Not sure that we need this check since they might be cherry-picking a bot-generated commit. And, once the policies are in place, it will be impossible for humans to land these. WDYT?",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 26
+      },
+      "revId": "d9ae8e92e7021d07d5761603b32fc10455c50a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ee96a19_f7895b31",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/clean_cherry_pick_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2021-01-21T19:01:59Z",
+      "side": 1,
+      "message": "Will this be sufficiently descriptive to identify where it is coming from without an annotation?",
+      "range": {
+        "startLine": 62,
+        "startChar": 13,
+        "endLine": 62,
+        "endChar": 16
+      },
+      "revId": "d9ae8e92e7021d07d5761603b32fc10455c50a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e4e4e32_0540dcc4",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/clean_cherry_pick_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2021-01-21T19:01:59Z",
+      "side": 1,
+      "message": "Same",
+      "range": {
+        "startLine": 72,
+        "startChar": 14,
+        "endLine": 72,
+        "endChar": 17
+      },
+      "revId": "d9ae8e92e7021d07d5761603b32fc10455c50a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
