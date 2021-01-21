@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e940fcca_41b61a04",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/queen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-21T03:13:37Z",
+      "side": 1,
+      "message": "\"return err\"",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 11
+      },
+      "revId": "407fed5acd6025c00e8819dbb052561070379d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fe83f00_c90fa0d1",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-21T03:13:37Z",
+      "side": 1,
+      "message": "is this complete?",
+      "revId": "407fed5acd6025c00e8819dbb052561070379d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
