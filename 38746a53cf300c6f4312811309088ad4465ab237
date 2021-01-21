@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab128cb_e7024a05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2021-01-21T19:19:44Z",
+      "side": 1,
+      "message": "Since this is in the infra repo, I think we should just use the proto libraries directly rather than try to translate json this way.",
+      "revId": "38746a53cf300c6f4312811309088ad4465ab237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
