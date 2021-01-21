@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf3a3031_722f2dff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-01-21T22:23:15Z",
+      "side": 1,
+      "message": "It\u0027d make message more understandable to mention \"code coverage findit handler\" is refactored in oneline log.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "4e566df9d68bc82ee9443fab26ef382f4a9d9181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ba62c5fe_7f52c284",
@@ -14,6 +37,69 @@
       "writtenOn": "2021-01-21T21:37:18Z",
       "side": 1,
       "message": "Please LGTM if nothing is obviously wrong. This codebase is in need for wider refactoring. If you feel strongly about a point, please create a bug and assign it to me",
+      "revId": "4e566df9d68bc82ee9443fab26ef382f4a9d9181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eae6a72_f5404913",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-01-21T22:23:15Z",
+      "side": 1,
+      "message": "Seems some original logic would be changed from this CL.",
+      "revId": "4e566df9d68bc82ee9443fab26ef382f4a9d9181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "233e96ef_1eaf38e0",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-01-21T22:23:15Z",
+      "side": 1,
+      "message": "Previously this was a return value of `def HandleGet(self):`, but in this CL it would be assigned to |luci_project| and won\u0027t return in `def HandleGet(self):`.",
+      "range": {
+        "startLine": 1362,
+        "startChar": 15,
+        "endLine": 1362,
+        "endChar": 73
+      },
+      "revId": "4e566df9d68bc82ee9443fab26ef382f4a9d9181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab3c48bc_eecbc379",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-01-21T22:23:15Z",
+      "side": 1,
+      "message": "This would change |data_type| and will take effect in |if data_type !\u003d \u0027files\u0027:| but not |else:|.",
+      "range": {
+        "startLine": 1469,
+        "startChar": 0,
+        "endLine": 1469,
+        "endChar": 26
+      },
       "revId": "4e566df9d68bc82ee9443fab26ef382f4a9d9181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
