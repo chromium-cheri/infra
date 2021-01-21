@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f67cb5b0_8c187570",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2021-01-21T22:00:48Z",
+      "side": 1,
+      "message": "Fixed by repeating the comment",
+      "parentUuid": "70540a24_328266b2",
+      "revId": "389653755e96a81af1d030f8e4ea146af972ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1ed1c01_01035d5d",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-01-21T18:32:59Z",
       "side": 1,
       "message": "How are errors handled? Specifically, rejected invalid syntax.",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "revId": "389653755e96a81af1d030f8e4ea146af972ed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "078d7537_96275ceb",
+        "filename": "go/src/infra/appengine/rubber-stamper/config/validate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2021-01-21T22:00:48Z",
+      "side": 1,
+      "message": "When there\u0027s invalid syntax in the TimeWindow, line 72 will print an error and the whole config will not be accepted. Not sure whether this answers your question?",
+      "parentUuid": "d1ed1c01_01035d5d",
       "range": {
         "startLine": 64,
         "startChar": 2,
