@@ -26,6 +26,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd5cedcf_5df7fae7",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/clean_cherry_pick_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2021-01-21T19:09:35Z",
+      "side": 1,
+      "message": "nit: fix spacing\n\n\"The change cannot be reviewed. There are ...\"",
+      "range": {
+        "startLine": 32,
+        "startChar": 31,
+        "endLine": 32,
+        "endChar": 44
+      },
+      "revId": "d9ae8e92e7021d07d5761603b32fc10455c50a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43917ce2_88dfc44c",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/clean_cherry_pick_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2021-01-21T19:09:35Z",
+      "side": 1,
+      "message": "Similar to the other comment: \n\nI would replace the message with something that says\n\n\"GetChange rpc call failed\" or something of the sort; to make it clear that the rpc was *attempted*",
+      "range": {
+        "startLine": 46,
+        "startChar": 25,
+        "endLine": 46,
+        "endChar": 31
+      },
+      "revId": "d9ae8e92e7021d07d5761603b32fc10455c50a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "591d3103_cc069e80",
         "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/clean_cherry_pick_cl.go",
         "patchSetId": 2
@@ -88,6 +134,29 @@
         "startChar": 14,
         "endLine": 72,
         "endChar": 17
+      },
+      "revId": "d9ae8e92e7021d07d5761603b32fc10455c50a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85c36fe5_b3d23764",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/clean_cherry_pick_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2021-01-21T19:09:35Z",
+      "side": 1,
+      "message": "Similar to above\n\n\"GetMergeable rpc call failed with error: %v\"",
+      "range": {
+        "startLine": 87,
+        "startChar": 25,
+        "endLine": 87,
+        "endChar": 31
       },
       "revId": "d9ae8e92e7021d07d5761603b32fc10455c50a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
