@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b80d30f6_ff0be67c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-01-21T23:02:10Z",
+      "side": 1,
+      "message": "lgtm with some nit comments.",
+      "revId": "204fba319ced0f1c3c1fc746f042615b56e861cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe3da1fd_739e630c",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1432,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-01-21T23:02:10Z",
+      "side": 1,
+      "message": "nit: Same comment as https://chromium-review.googlesource.com/c/infra/infra/+/2643659/comment/e6bc324f_cf315c5f/.",
+      "range": {
+        "startLine": 1430,
+        "startChar": 0,
+        "endLine": 1432,
+        "endChar": 32
+      },
+      "revId": "204fba319ced0f1c3c1fc746f042615b56e861cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "554ee73a_fcbb4d3c",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-01-21T23:02:10Z",
+      "side": 1,
+      "message": "nit: Defining |template| in if-else blocks seems won\u0027t reduce LOC. Meanwhile, I feel it\u0027s more solid to have it created outside of if-else blocks, although in such short if-else blocks this should be fine. (PLMK if defining it in each if-else branch is a better practice 😊)",
+      "range": {
+        "startLine": 1440,
+        "startChar": 0,
+        "endLine": 1440,
+        "endChar": 45
+      },
+      "revId": "204fba319ced0f1c3c1fc746f042615b56e861cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
