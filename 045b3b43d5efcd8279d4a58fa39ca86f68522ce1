@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbb34aca_2a80959b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-01-21T22:32:48Z",
+      "side": 1,
+      "message": "It\u0027d make message more understandable to mention \"code coverage findit handler\" is refactored in oneline log.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "045b3b43d5efcd8279d4a58fa39ca86f68522ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66083408_8c4cb652",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-01-21T22:32:48Z",
+      "side": 1,
+      "message": "LGTM after comment resolved for commit message.",
+      "revId": "045b3b43d5efcd8279d4a58fa39ca86f68522ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
