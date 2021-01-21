@@ -326,6 +326,7 @@ var StrToUFSZone = map[string]string{
 	"fuchsia":           "ZONE_FUCHSIA",
 	"unspecified":       "ZONE_UNSPECIFIED",
 	"cros_googler_desk": "ZONE_CROS_GOOGLER_DESK",
+	"mtv1950_testing":   "ZONE_MTV1950_TESTING",
 }
 
 // IsUFSZone checks if a string refers to a valid UFS zone.
@@ -688,6 +689,8 @@ func LabToZone(lab string) ufspb.Zone {
 		return ufspb.Zone_ZONE_CHROMEOS7
 	case "chromeos15":
 		return ufspb.Zone_ZONE_CHROMEOS15
+	case "mtv1950-testing":
+		return ufspb.Zone_ZONE_MTV1950_TESTING
 	default:
 		for _, r := range googlers {
 			if r.MatchString(lab) {
