@@ -33,6 +33,24 @@
       "message": "why not put this call into the try..except block? then we don\u0027t need L555\n\nand then `req` can be inlined",
       "revId": "fbebcb9cebe9a77379ea910e399e90f564ee4083",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf81521d_7ea88c0a",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-01-21T21:58:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4e01abe_5d7ba4ed",
+      "revId": "fbebcb9cebe9a77379ea910e399e90f564ee4083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
