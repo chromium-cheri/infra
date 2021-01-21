@@ -1394,7 +1394,6 @@ class ServeCodeCoverageData(BaseHandler):
     logging.info('project=%s', project)
     logging.info('ref=%s', ref)
     logging.info('revision=%s', revision)
-    logging.info('data_type=%s', data_type)
     logging.info('path=%s', path)
     logging.info('platform=%s', platform)
 
@@ -1439,15 +1438,22 @@ class ServeCodeCoverageData(BaseHandler):
       if not report:
         return BaseHandler.CreateError('Report record not found', 404)
 
-    template = 'coverage/summary_view.html'
+    def _GetDataType(path):
+      if path.endswith('/'):
+        return 'dirs'
+      elif path and '>' in path:
+        return 'components'
+      else:
+        return 'files'
+
+    data_type = _GetDataType(path)
     if data_type == 'dirs':
       default_path = '//'
+      template = 'coverage/summary_view.html'
     elif data_type == 'components':
       default_path = '>>'
+      template = 'coverage/summary_view.html'
     else:
-      if data_type != 'files':
-        return BaseHandler.CreateError(
-            'Expected data_type to be "files", but got "%s"' % data_type, 400)
       template = 'coverage/file_view.html'
 
     path = path or default_path
