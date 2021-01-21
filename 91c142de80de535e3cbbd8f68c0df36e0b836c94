@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a4eeb00_9be37b51",
+        "filename": "go/src/infra/cmd/shivas/queen/cmds/queen-inspect-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-21T17:49:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b320c2c3_154d6251",
+      "revId": "91c142de80de535e3cbbd8f68c0df36e0b836c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b99e01bf_ef932a35",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-01-21T03:07:12Z",
       "side": 1,
       "message": "just \u0027return err\u0027?",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 11
+      },
+      "revId": "91c142de80de535e3cbbd8f68c0df36e0b836c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9709b3a2_9a0ded85",
+        "filename": "go/src/infra/cmd/shivas/queen/cmds/queen-push-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-21T17:49:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b99e01bf_ef932a35",
       "range": {
         "startLine": 97,
         "startChar": 1,
