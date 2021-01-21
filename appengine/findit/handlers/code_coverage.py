@@ -1444,8 +1444,6 @@ class ServeCodeCoverageData(BaseHandler):
     else:
       template = 'coverage/file_view.html'
 
-    path = path or default_path
-
     if data_type == 'files':
       entity = FileCoverageData.Get(
           server_host=host,
@@ -1478,14 +1476,13 @@ class ServeCodeCoverageData(BaseHandler):
             'Path "%s" does not exist in this report, defaulting to root' %
             path)
         logging.warning(warning)
-        path = default_path
         entity = SummaryCoverageData.Get(
             server_host=host,
             project=project,
             ref=ref,
             revision=revision,
             data_type=data_type,
-            path=path,
+            path=default_path,
             bucket=bucket,
             builder=builder)
 
