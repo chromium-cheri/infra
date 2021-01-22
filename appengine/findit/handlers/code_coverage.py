@@ -1419,20 +1419,15 @@ class ServeCodeCoverageData(BaseHandler):
       report = entities[0]
       revision = report.gitiles_commit.revision
     else:
-      report = PostsubmitReport.Get(
-          server_host=host,
-          project=project,
-          ref=ref,
-          revision=revision,
-          bucket=bucket,
-          builder=builder)
+      report = PostsubmitReport.Get(host, project, ref, revision, bucket,
+                                    builder)
       if not report:
         return BaseHandler.CreateError('Report record not found', 404)
 
     def _GetDataType(path):
       if not path or path.endswith('/'):
         return 'dirs'
-      elif path and '>' in path:
+      elif '>' in path:
         return 'components'
       else:
         return 'files'
@@ -1447,17 +1442,9 @@ class ServeCodeCoverageData(BaseHandler):
     else:
       template = 'coverage/file_view.html'
 
-    path = path or default_path
-
     if data_type == 'files':
-      entity = FileCoverageData.Get(
-          server_host=host,
-          project=project,
-          ref=ref,
-          revision=revision,
-          path=path,
-          bucket=bucket,
-          builder=builder)
+      entity = FileCoverageData.Get(host, project, ref, revision, path, bucket,
+                                    builder)
       if not entity:
         warning = (
             'File "%s" does not exist in this report, defaulting to root' %
@@ -1466,31 +1453,18 @@ class ServeCodeCoverageData(BaseHandler):
         path = '//'
         data_type = 'dirs'
         template = 'coverage/summary_view.html'
+
     if data_type != 'files':
-      entity = SummaryCoverageData.Get(
-          server_host=host,
-          project=project,
-          ref=ref,
-          revision=revision,
-          data_type=data_type,
-          path=path,
-          bucket=bucket,
-          builder=builder)
+      entity = SummaryCoverageData.Get(host, project, ref, revision, data_type,
+                                       path, bucket, builder)
       if not entity:
         warning = (
             'Path "%s" does not exist in this report, defaulting to root' %
             path)
         logging.warning(warning)
-        path = default_path
-        entity = SummaryCoverageData.Get(
-            server_host=host,
-            project=project,
-            ref=ref,
-            revision=revision,
-            data_type=data_type,
-            path=path,
-            bucket=bucket,
-            builder=builder)
+        entity = SummaryCoverageData.Get(host, project, ref, revision,
+                                         data_type, default_path, bucket,
+                                         builder)
 
     def _GetLineToData(report, path, metadata):
       line_to_data = collections.defaultdict(dict)
