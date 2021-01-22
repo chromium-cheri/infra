@@ -69,6 +69,24 @@
       "parentUuid": "aae6536d_f00d0e1e",
       "revId": "57b1f5e6e130e9cb5a3e7314c7d9d33cd20980e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01b5cf4e_3ca5d224",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-01-22T01:41:16Z",
+      "side": 1,
+      "message": "Digging in a bit more here -- it seems like pathos might be a good use case for MultiWheel, if all of the component wheels would always just be used together to import pathos. It would simplify setting up the vpython spec since you\u0027d only need to include one wheel. What do you think?",
+      "parentUuid": "6de15c1c_4ddfed41",
+      "revId": "57b1f5e6e130e9cb5a3e7314c7d9d33cd20980e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -22,6 +22,30 @@
       },
       "revId": "c450657a70930d84b8e9a050e73d9dc3f55f18dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb37a60d_d3a942d3",
+        "filename": "infra/tools/dockerbuild/wheels.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 2515,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-01-22T01:41:16Z",
+      "side": 1,
+      "message": "We don\u0027t have any builders that build wheels for MIPS, so I wouldn\u0027t worry about that unless someone actually needs it on those platforms.",
+      "parentUuid": "80cb387c_3b97c266",
+      "range": {
+        "startLine": 2515,
+        "startChar": 2,
+        "endLine": 2515,
+        "endChar": 11
+      },
+      "revId": "c450657a70930d84b8e9a050e73d9dc3f55f18dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
