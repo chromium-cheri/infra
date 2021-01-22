@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7810177a_e74da1c6",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-01-22T01:09:22Z",
+      "side": 0,
+      "message": "|path| is used later. Should we remove this line?",
+      "range": {
+        "startLine": 1484,
+        "startChar": 8,
+        "endLine": 1484,
+        "endChar": 27
+      },
+      "revId": "50357162f1a0c6f9dab93cc1b46f7047d57d541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

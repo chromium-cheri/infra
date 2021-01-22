@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "368a1e8a_d61798d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-01-22T01:09:22Z",
+      "side": 1,
+      "message": "From:\nhttps://chromium.googlesource.com/chromium/src/+/refs/heads/master/docs/contributing.md#uploading-a-change-for-review\n\n\"Long lines should be wrapped to 72 columns for easier log message\nviewing in terminals.\"",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 231
+      },
+      "revId": "5f7227a7da8f35ae3826ac3bf9aa25edfc330371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
