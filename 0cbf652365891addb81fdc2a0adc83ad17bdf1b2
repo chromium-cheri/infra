@@ -147,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3dfb42_86d4fe8b",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-22T08:43:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbacb0a9_a0630004",
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44064951_aec8bb68",
@@ -314,6 +332,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "911bdc2c_0bfe43d7",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-22T08:43:08Z",
+      "side": 1,
+      "message": "I understood what you said. But the problem is, I call `env.foo()` inside `NewManager()`. So set `m.env` after \u0027NewManager()\u0027 is too late for mocking \u0027env.foo\u0027.\n\nI agree that making \u0027Environment\u0027 public has no extra value for callers. So I changed it to a package level variable and disable parallel unit tests.",
+      "parentUuid": "252153a5_186c1fbd",
+      "range": {
+        "startLine": 44,
+        "startChar": 16,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f9f7e35_d78d2005",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
         "patchSetId": 3
@@ -361,6 +403,24 @@
       "side": 1,
       "message": "It\u0027s okay to test unexported functions too?  I think you\u0027re confusing all testing with black box testing.  It\u0027s best to have unit tests for every function/object in a package.  Of course, it\u0027s also good to have black box tests that only use the public API, but the point is to do only what external users can do.  External users can\u0027t define a mock Environment since the method names are all unexported.\n\nUsually it\u0027s cheaper/easier to get more code coverage with smaller unit tests than larger black box tests, so you have many unit tests and a few larger integration-like tests.",
       "parentUuid": "c45afca9_9cbbdc89",
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e412430_8ab12ad2",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-22T08:43:08Z",
+      "side": 1,
+      "message": "Here\u0027s the guide line I follows.\nhttp://go/unit-test-practice#behavior-testing\nhttp://go/unit-test-practice#public-apis",
+      "parentUuid": "c1fa709f_ae74e753",
       "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -694,6 +754,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c1f7fd_47946298",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-22T08:43:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "adf8da6d_398fc8d8",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 7
+      },
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96c415a1_fe44bb80",
@@ -825,6 +909,24 @@
       "side": 1,
       "message": "You can still return an error up and have TLW exit.\n\nErrors caused by input/files should be errors and not panic.  Panic is better for internal errors like assertions (e.g., if there\u0027s a typo in a constant regexp string so it fails to compile, so you use MustCompile\n\nhttps://pkg.go.dev/regexp#MustCompile",
       "parentUuid": "151b512e_a34e2f55",
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63aebe1f_59ac7537",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/devserver.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-22T08:43:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31cf9684_d386d4d2",
       "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
