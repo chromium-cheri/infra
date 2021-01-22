@@ -1356,12 +1356,14 @@ class ServeCodeCoverageData(BaseHandler):
     if self.request.path == '/coverage/api/coverage-data':
       return self._ServePerCLCoverageData()
 
-    match = _LUCI_PROJECT_REGEX.match(self.request.path)
-    if not match:
+    def _GetLuciProject(path):
+      match = _LUCI_PROJECT_REGEX.match(path)
+      return match.group(1) if match else None
+
+    luci_project = _GetLuciProject(self.request.path)
+    if not luci_project:
       return BaseHandler.CreateError('Invalid url path %s' % self.request.path,
                                      400)
-    luci_project = match.group(1)
-
     default_config = _GetPostsubmitDefaultReportConfig(luci_project)
     if not default_config:
       return BaseHandler.CreateError(
@@ -1372,28 +1374,15 @@ class ServeCodeCoverageData(BaseHandler):
     host = self.request.get('host', default_config['host'])
     project = self.request.get('project', default_config['project'])
     ref = self.request.get('ref', default_config['ref'])
-
     revision = self.request.get('revision')
-    path = self.request.get('path')
-    data_type = self.request.get('data_type')
     platform = self.request.get('platform', default_config['platform'])
-    list_reports = self.request.get('list_reports', False)
-    if isinstance(list_reports, str):
-      list_reports = (list_reports.lower() == 'true')
-
-    if not data_type and path:
-      if path.endswith('/'):
-        data_type = 'dirs'
-      elif path and '>' in path:
-        data_type = 'components'
-      else:
-        data_type = 'files'
+    list_reports = self.request.get('list_reports', "False").lower() == 'true'
+    path = self.request.get('path')
 
     logging.info('host=%s', host)
     logging.info('project=%s', project)
     logging.info('ref=%s', ref)
     logging.info('revision=%s', revision)
-    logging.info('data_type=%s', data_type)
     logging.info('path=%s', path)
     logging.info('platform=%s', platform)
 
@@ -1416,9 +1405,7 @@ class ServeCodeCoverageData(BaseHandler):
                                                 ref, revision, platform, bucket,
                                                 builder)
 
-    template = None
-    if not data_type:
-      data_type = 'dirs'
+    # Get latest report if revision not specified
     if not revision:
       query = PostsubmitReport.query(
           PostsubmitReport.gitiles_commit.server_host == host,
@@ -1429,41 +1416,35 @@ class ServeCodeCoverageData(BaseHandler):
       entities = query.fetch(limit=1)
       report = entities[0]
       revision = report.gitiles_commit.revision
-
     else:
-      report = PostsubmitReport.Get(
-          server_host=host,
-          project=project,
-          ref=ref,
-          revision=revision,
-          bucket=bucket,
-          builder=builder)
+      report = PostsubmitReport.Get(host, project, ref, revision, bucket,
+                                    builder)
       if not report:
         return BaseHandler.CreateError('Report record not found', 404)
 
-    template = 'coverage/summary_view.html'
+    def _GetDataType(path):
+      if not path or path.endswith('/'):
+        return 'dirs'
+      elif '>' in path:
+        return 'components'
+      else:
+        return 'files'
+
+    data_type = _GetDataType(path)
     if data_type == 'dirs':
       default_path = '//'
+      template = 'coverage/summary_view.html'
     elif data_type == 'components':
       default_path = '>>'
+      template = 'coverage/summary_view.html'
     else:
-      if data_type != 'files':
-        return BaseHandler.CreateError(
-            'Expected data_type to be "files", but got "%s"' % data_type, 400)
-
       template = 'coverage/file_view.html'
 
     path = path or default_path
 
     if data_type == 'files':
-      entity = FileCoverageData.Get(
-          server_host=host,
-          project=project,
-          ref=ref,
-          revision=revision,
-          path=path,
-          bucket=bucket,
-          builder=builder)
+      entity = FileCoverageData.Get(host, project, ref, revision, path, bucket,
+                                    builder)
       if not entity:
         warning = (
             'File "%s" does not exist in this report, defaulting to root' %
@@ -1472,41 +1453,21 @@ class ServeCodeCoverageData(BaseHandler):
         path = '//'
         data_type = 'dirs'
         template = 'coverage/summary_view.html'
+
     if data_type != 'files':
-      entity = SummaryCoverageData.Get(
-          server_host=host,
-          project=project,
-          ref=ref,
-          revision=revision,
-          data_type=data_type,
-          path=path,
-          bucket=bucket,
-          builder=builder)
+      entity = SummaryCoverageData.Get(host, project, ref, revision, data_type,
+                                       path, bucket, builder)
       if not entity:
         warning = (
             'Path "%s" does not exist in this report, defaulting to root' %
             path)
         logging.warning(warning)
-        path = default_path
-        entity = SummaryCoverageData.Get(
-            server_host=host,
-            project=project,
-            ref=ref,
-            revision=revision,
-            data_type=data_type,
-            path=path,
-            bucket=bucket,
-            builder=builder)
+        entity = SummaryCoverageData.Get(host, project, ref, revision,
+                                         data_type, default_path, bucket,
+                                         builder)
 
-    metadata = entity.data
-    data = {
-        'metadata': metadata,
-    }
-
-    line_to_data = None
-    if data_type == 'files':
+    def _GetLineToData(report, path, metadata):
       line_to_data = collections.defaultdict(dict)
-
       if metadata.get('revision', ''):
         gs_path = _ComposeSourceFileGsPath(report, path, metadata['revision'])
         file_content = _GetFileContentFromGs(gs_path)
@@ -1548,9 +1509,15 @@ class ServeCodeCoverageData(BaseHandler):
             else:
               line_to_data[line_num]['is_partially_covered'] = False
 
-      line_to_data = list(line_to_data.iteritems())
-      line_to_data.sort(key=lambda x: x[0])
-      data['line_to_data'] = line_to_data
+        line_to_data = list(line_to_data.iteritems())
+        line_to_data.sort(key=lambda x: x[0])
+        return line_to_data
+
+    data = {
+        'metadata': entity.data,
+    }
+    if data_type == 'files':
+      data['line_to_data'] = _GetLineToData(report, path, entity.data)
 
     # Compute the mapping of the name->path mappings in order.
     path_parts = _GetNameToPathSeparator(path, data_type)
@@ -1640,13 +1607,7 @@ class UpdatePostsubmitReport(BaseHandler):
     ref = self.request.get('ref')
     revision = self.request.get('revision')
     visible = self.request.get('visible').lower() == 'true'
-    report = PostsubmitReport.Get(
-        server_host=host,
-        project=project,
-        ref=ref,
-        revision=revision,
-        bucket=bucket,
-        builder=builder)
+    report = PostsubmitReport.Get(host, project, ref, revision, bucket, builder)
 
     if not report:
       return BaseHandler.CreateError('Report record not found', 404)
