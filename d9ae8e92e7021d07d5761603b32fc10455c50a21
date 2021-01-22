@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a716b3c_bde8a3b1",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/clean_cherry_pick_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2021-01-22T07:40:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4486650c_8bf5894d",
+      "range": {
+        "startLine": 32,
+        "startChar": 31,
+        "endLine": 32,
+        "endChar": 44
+      },
+      "revId": "d9ae8e92e7021d07d5761603b32fc10455c50a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5214fc01_69bf1970",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/clean_cherry_pick_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2021-01-22T07:40:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd5cedcf_5df7fae7",
+      "range": {
+        "startLine": 32,
+        "startChar": 31,
+        "endLine": 32,
+        "endChar": 44
+      },
+      "revId": "d9ae8e92e7021d07d5761603b32fc10455c50a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43917ce2_88dfc44c",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-01-21T19:09:35Z",
       "side": 1,
       "message": "Similar to the other comment: \n\nI would replace the message with something that says\n\n\"GetChange rpc call failed\" or something of the sort; to make it clear that the rpc was *attempted*",
+      "range": {
+        "startLine": 46,
+        "startChar": 25,
+        "endLine": 46,
+        "endChar": 31
+      },
+      "revId": "d9ae8e92e7021d07d5761603b32fc10455c50a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e6db434_ffcca456",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/clean_cherry_pick_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2021-01-22T07:40:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43917ce2_88dfc44c",
       "range": {
         "startLine": 46,
         "startChar": 25,
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd58d34_77b79bd0",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/clean_cherry_pick_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2021-01-22T07:40:21Z",
+      "side": 1,
+      "message": "Make sense. I\u0027m removing this check.",
+      "parentUuid": "591d3103_cc069e80",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 26
+      },
+      "revId": "d9ae8e92e7021d07d5761603b32fc10455c50a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ee96a19_f7895b31",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-01-21T19:01:59Z",
       "side": 1,
       "message": "Will this be sufficiently descriptive to identify where it is coming from without an annotation?",
+      "range": {
+        "startLine": 62,
+        "startChar": 13,
+        "endLine": 62,
+        "endChar": 16
+      },
+      "revId": "d9ae8e92e7021d07d5761603b32fc10455c50a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "048c2924_77647bb6",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/clean_cherry_pick_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2021-01-22T07:40:21Z",
+      "side": 1,
+      "message": "Yes. The error is described in https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/appengine/rubber-stamper/internal/reviewer/clean_revert_cl.go;drc\u003d42407a5a60f8f77330da5f8aa8bd9e643854676f;l\u003d103",
+      "parentUuid": "5ee96a19_f7895b31",
       "range": {
         "startLine": 62,
         "startChar": 13,
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c415ca44_1986eee2",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/clean_cherry_pick_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2021-01-22T07:40:21Z",
+      "side": 1,
+      "message": "The error is described in https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/appengine/rubber-stamper/internal/reviewer/clean_revert_cl.go;drc\u003d42407a5a60f8f77330da5f8aa8bd9e643854676f;l\u003d118.",
+      "parentUuid": "1e4e4e32_0540dcc4",
+      "range": {
+        "startLine": 72,
+        "startChar": 14,
+        "endLine": 72,
+        "endChar": 17
+      },
+      "revId": "d9ae8e92e7021d07d5761603b32fc10455c50a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85c36fe5_b3d23764",
@@ -152,6 +296,30 @@
       "writtenOn": "2021-01-21T19:09:35Z",
       "side": 1,
       "message": "Similar to above\n\n\"GetMergeable rpc call failed with error: %v\"",
+      "range": {
+        "startLine": 87,
+        "startChar": 25,
+        "endLine": 87,
+        "endChar": 31
+      },
+      "revId": "d9ae8e92e7021d07d5761603b32fc10455c50a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10193807_83a8c83d",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/clean_cherry_pick_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2021-01-22T07:40:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85c36fe5_b3d23764",
       "range": {
         "startLine": 87,
         "startChar": 25,
