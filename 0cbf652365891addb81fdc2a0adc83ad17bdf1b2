@@ -356,6 +356,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1dde60b2_e0eee873",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-22T23:33:01Z",
+      "side": 1,
+      "message": "A package level variable is even worse, don\u0027t do that please.\n\nHow about this:  Keep Environment public but make its methods public also so it\u0027s not a backdoor per go/unit-test-practice#public-apis  Make the two methods GetSubnets and IsBackendHealthy.",
+      "parentUuid": "911bdc2c_0bfe43d7",
+      "range": {
+        "startLine": 44,
+        "startChar": 16,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f9f7e35_d78d2005",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
         "patchSetId": 3
@@ -421,6 +445,24 @@
       "side": 1,
       "message": "Here\u0027s the guide line I follows.\nhttp://go/unit-test-practice#behavior-testing\nhttp://go/unit-test-practice#public-apis",
       "parentUuid": "c1fa709f_ae74e753",
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc324ef_dc2d0997",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-22T23:33:01Z",
+      "side": 1,
+      "message": "The public API depends on what\u0027s being tested.  Even if you\u0027re testing a function or class that is package internal, that function has a public API used by the other code in the package.  So we should still test parsing devserver config separately.  We can decouple the parsing from NewManager() by using my other comment on makign Environment public.",
+      "parentUuid": "9e412430_8ab12ad2",
       "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
