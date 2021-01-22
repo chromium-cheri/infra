@@ -131,6 +131,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbacb0a9_a0630004",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-22T01:25:43Z",
+      "side": 1,
+      "message": "\u003e\u0027subnet\u0027 is also confusing since the struct represents all backends in the same subnet.\n\nI don\u0027t think it\u0027s confusing?  It\u0027s normal for an object to contain subobjects.\n\n type suite struct {\n   tests []test\n }\n\n type publisher struct {\n   books []book\n }\n\n type labstation struct {\n   duts []dut\n }\n\n type subnet struct {\n   backends []backend\n }",
+      "parentUuid": "4ee84159_4837b35b",
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44064951_aec8bb68",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
         "patchSetId": 3
@@ -272,6 +290,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "252153a5_186c1fbd",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-22T01:25:43Z",
+      "side": 1,
+      "message": "The test can do\n\n m :\u003d NewManager()\n m.env \u003d mockEnv()\n\nor \n\n func newTestmanager() {\n  m :\u003d NewManager()\n  m.env \u003d mockEnv()\n  return m\n }",
+      "parentUuid": "a1949c85_6df0d9d4",
+      "range": {
+        "startLine": 44,
+        "startChar": 16,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f9f7e35_d78d2005",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
         "patchSetId": 3
@@ -301,6 +343,24 @@
       "side": 1,
       "message": "The guideline I was follow is only test exposed functions. Since this is a internal function, so we either keep it as part of \u0027New\u0027, or just don\u0027t test it. I want to have higher test coverage, so keep it here.",
       "parentUuid": "6f9f7e35_d78d2005",
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1fa709f_ae74e753",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-22T01:25:43Z",
+      "side": 1,
+      "message": "It\u0027s okay to test unexported functions too?  I think you\u0027re confusing all testing with black box testing.  It\u0027s best to have unit tests for every function/object in a package.  Of course, it\u0027s also good to have black box tests that only use the public API, but the point is to do only what external users can do.  External users can\u0027t define a mock Environment since the method names are all unexported.\n\nUsually it\u0027s cheaper/easier to get more code coverage with smaller unit tests than larger black box tests, so you have many unit tests and a few larger integration-like tests.",
+      "parentUuid": "c45afca9_9cbbdc89",
       "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -612,6 +672,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "adf8da6d_398fc8d8",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-22T01:25:43Z",
+      "side": 1,
+      "message": "Assertion libraries are recommended against.\n\ngo/go-style/decisions#assert",
+      "parentUuid": "511098ea_bf6135af",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 7
+      },
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96c415a1_fe44bb80",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache_test.go",
         "patchSetId": 3
@@ -723,6 +807,24 @@
       "side": 1,
       "message": "It only is executed during the start up and cannot be recovered or ignored (the API cannot work without \u0027devserver\u0027 configured).\n\nIf don\u0027t use panic, the TLW server will looks alright during start up, so we may spend more time to check what\u0027s wrong.",
       "parentUuid": "c3d72001_dcc566df",
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31cf9684_d386d4d2",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/devserver.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-22T01:25:43Z",
+      "side": 1,
+      "message": "You can still return an error up and have TLW exit.\n\nErrors caused by input/files should be errors and not panic.  Panic is better for internal errors like assertions (e.g., if there\u0027s a typo in a constant regexp string so it fails to compile, so you use MustCompile\n\nhttps://pkg.go.dev/regexp#MustCompile",
+      "parentUuid": "151b512e_a34e2f55",
       "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
