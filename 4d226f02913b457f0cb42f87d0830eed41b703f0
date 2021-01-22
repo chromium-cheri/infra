@@ -504,6 +504,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b1dca0_3ba530cc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-22T00:58:51Z",
+      "side": 1,
+      "message": "resolved in person, UFS will keep strict validation.",
+      "parentUuid": "f8bdb40e_95cf685d",
+      "range": {
+        "startLine": 893,
+        "startChar": 0,
+        "endLine": 900,
+        "endChar": 2
+      },
+      "revId": "4d226f02913b457f0cb42f87d0830eed41b703f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "198b8e43_0fd7c9ef",
@@ -541,6 +565,30 @@
       "side": 1,
       "message": "Isn\u0027t it invalid input to the API?",
       "parentUuid": "198b8e43_0fd7c9ef",
+      "range": {
+        "startLine": 924,
+        "startChar": 2,
+        "endLine": 924,
+        "endChar": 93
+      },
+      "revId": "4d226f02913b457f0cb42f87d0830eed41b703f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2065a8a_7c87ee8e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-22T00:58:51Z",
+      "side": 1,
+      "message": "resolved in person, UFS will keep strict validation.",
+      "parentUuid": "0fb5eb94_412aa1fa",
       "range": {
         "startLine": 924,
         "startChar": 2,
