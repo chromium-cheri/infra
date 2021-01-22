@@ -273,6 +273,11 @@ SPECS.update({
             pyversions=['py3'],
         ),
         SourceOrPrebuilt(
+            'multiprocess',
+            '0.70.11.1',
+            pyversions=['py2', 'py3'],
+        ),
+        SourceOrPrebuilt(
             'netifaces',
             '0.10.9',
             packaged=[
