@@ -380,6 +380,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cfb0aaf4_d0fee0f4",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-22T23:35:16Z",
+      "side": 1,
+      "message": "Having a method return the config text is silly.  Imagine an alternate implementation of Environment, for example if an integration test wants to create a dummy FrontEnd.  It makes more sense to have a GetSubnets method that just returns the []subnet rather than writing a fake config file string that will need to be parsed.",
+      "parentUuid": "1dde60b2_e0eee873",
+      "range": {
+        "startLine": 44,
+        "startChar": 16,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f9f7e35_d78d2005",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
         "patchSetId": 3
