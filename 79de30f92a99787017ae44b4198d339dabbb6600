@@ -16,6 +16,24 @@
       "message": "Side note, do we print something when we skip due to a requirealltests match? ",
       "revId": "79de30f92a99787017ae44b4198d339dabbb6600",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e5aae0_518dfbab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-22T17:01:51Z",
+      "side": 1,
+      "message": "we currently don\u0027t.",
+      "parentUuid": "af69fe4d_58790c27",
+      "revId": "79de30f92a99787017ae44b4198d339dabbb6600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
