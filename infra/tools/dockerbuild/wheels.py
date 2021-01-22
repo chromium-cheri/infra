@@ -483,6 +483,15 @@ SPECS.update({
             ],
         ),
         Prebuilt(
+            'multiprocess',
+            '0.70.11.1',
+            [
+                'mac-x64', 'manylinux-x86', 'manylinux-x64', 'windows-x86',
+                'windows-x64'
+            ],
+            pyversions=['py2', 'py3'],
+        ),
+        Prebuilt(
             'pandas',
             '0.23.4',
             [

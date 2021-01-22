@@ -2500,6 +2500,24 @@ wheel: <
 
 * *universal*
 
+## **multiprocess**
+
+### 0.70.11.1
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/multiprocess/${vpython_platform}"
+  version: "version:0.70.11.1"
+>
+```
+
+
+* *mac-x64*
+* *manylinux-x64*
+* *manylinux-x86*
+* *windows-x64*
+* *windows-x86*
+
 ## **netifaces**
 
 ### 0.10.9
