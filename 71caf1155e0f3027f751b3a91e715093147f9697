@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a396c246_381a4c69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2021-01-22T18:24:40Z",
+      "side": 1,
+      "message": "lgtm, thanks for the refactoring!",
+      "revId": "71caf1155e0f3027f751b3a91e715093147f9697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f26ce0b_73c9126d",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2021-01-22T18:24:40Z",
+      "side": 1,
+      "message": "return match.group(1) if match else None.",
+      "range": {
+        "startLine": 1361,
+        "startChar": 0,
+        "endLine": 1363,
+        "endChar": 27
+      },
+      "revId": "71caf1155e0f3027f751b3a91e715093147f9697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
