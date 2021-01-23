@@ -402,6 +402,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88f9cc30_798cb4fd",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-23T09:16:26Z",
+      "side": 1,
+      "message": "Made \u0027Environment\u0027 public. Also moved devserver environment to a separate package.",
+      "parentUuid": "cfb0aaf4_d0fee0f4",
+      "range": {
+        "startLine": 44,
+        "startChar": 16,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "0cbf652365891addb81fdc2a0adc83ad17bdf1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f9f7e35_d78d2005",
