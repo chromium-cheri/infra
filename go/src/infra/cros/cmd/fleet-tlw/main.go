@@ -32,7 +32,10 @@ func innerMain() error {
 		log.Fatalf("fleet-tlw: %s", err)
 	}
 	s := grpc.NewServer()
-	tlw := newTLWServer()
+	tlw, err := newTLWServer()
+	if err != nil {
+		return err
+	}
 	tlw.registerWith(s)
 	c := setupSignalHandler()
 	var wg sync.WaitGroup
