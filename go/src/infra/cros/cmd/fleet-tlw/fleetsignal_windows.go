@@ -10,6 +10,7 @@ import (
 	"os"
 )
 
-func setupSignalHandler() <-chan os.Signal {
+// SetUpSignalHandler monitors if any OS signals are received.
+func SetUpSignalHandler(sigChan chan os.Signal) {
 	panic("windows not supported")
 }

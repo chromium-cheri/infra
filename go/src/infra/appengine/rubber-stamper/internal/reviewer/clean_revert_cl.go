@@ -52,7 +52,7 @@ func reviewCleanRevert(ctx context.Context, cfg *config.Config, gc gerrit.Client
 		Project: t.Repo,
 	})
 	if err != nil {
-		return "", fmt.Errorf("gerrit GetPureRevert rpc call failed with error: %v", err)
+		return "", fmt.Errorf("failed to call Gerrit GetPureRevert API: %v", err)
 	}
 	if !resp.IsPureRevert {
 		return "Gerrit GetPureRevert API does not mark this CL as a pure revert.", nil
@@ -66,18 +66,11 @@ func reviewCleanRevert(ctx context.Context, cfg *config.Config, gc gerrit.Client
 	if crp != nil && crp.TimeWindow != "" {
 		tw = crp.TimeWindow
 	}
-	validTime, err := getValidTimeFromTimeWindow(tw)
+	ok, err := checkTimeWindow(ctx, tw, gc, t)
 	if err != nil {
 		return "", err
 	}
-	originalClInfo, err := gc.GetChange(ctx, &gerritpb.GetChangeRequest{
-		Number:  t.RevertOf,
-		Options: []gerritpb.QueryOption{gerritpb.QueryOption_CURRENT_REVISION},
-	})
-	if err != nil {
-		return "", fmt.Errorf("gerrit GetChange rpc call failed with error: %v", err)
-	}
-	if originalClInfo.Revisions[originalClInfo.CurrentRevision].Created.AsTime().Before(validTime) {
+	if !ok {
 		return fmt.Sprintf("The change is not in the configured time window. Rubber Stamper is only allowed to review reverts within %s %s.", tw[:len(tw)-1], timeWindowToStr[tw[len(tw)-1:]]), nil
 	}
 
@@ -97,13 +90,23 @@ func reviewCleanRevert(ctx context.Context, cfg *config.Config, gc gerrit.Client
 	return "", nil
 }
 
-func getValidTimeFromTimeWindow(tw string) (time.Time, error) {
+// Check whether the change is inside a valid time window.
+func checkTimeWindow(ctx context.Context, tw string, gc gerrit.Client, t *taskspb.ChangeReviewTask) (bool, error) {
 	val, err := strconv.Atoi(tw[:len(tw)-1])
 	if err != nil || timeWindowToStr[tw[len(tw)-1:]] == "" {
-		return time.Time{}, fmt.Errorf("invalid time_window config %s: %v", tw, err)
+		return false, fmt.Errorf("invalid time_window config %s: %v", tw, err)
 	}
 	duration := timeWindowToDuration[tw[len(tw)-1:]] * time.Duration(val)
-	return time.Now().Add(-duration), nil
+	validTime := time.Now().Add(-duration)
+
+	resp, err := gc.GetChange(ctx, &gerritpb.GetChangeRequest{
+		Number:  t.RevertOf,
+		Options: []gerritpb.QueryOption{gerritpb.QueryOption_CURRENT_REVISION},
+	})
+	if resp.Revisions[resp.CurrentRevision].Created.AsTime().Before(validTime) {
+		return false, nil
+	}
+	return true, nil
 }
 
 // Check whether the change alters any excluded files. Returns a list of
@@ -115,7 +118,7 @@ func checkExcludedFiles(ctx context.Context, excludedPaths []string, gc gerrit.C
 	}
 	resp, err := gc.ListFiles(ctx, listReq)
 	if err != nil {
-		return nil, fmt.Errorf("gerrit ListFiles rpc call failed with error: %v", err)
+		return nil, fmt.Errorf("failed to call Gerrit ListFiles API: %v", err)
 	}
 
 	var patterns []gitignore.Pattern

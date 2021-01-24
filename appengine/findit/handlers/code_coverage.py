@@ -1356,14 +1356,12 @@ class ServeCodeCoverageData(BaseHandler):
     if self.request.path == '/coverage/api/coverage-data':
       return self._ServePerCLCoverageData()
 
-    def _GetLuciProject(path):
-      match = _LUCI_PROJECT_REGEX.match(path)
-      return match.group(1) if match else None
-
-    luci_project = _GetLuciProject(self.request.path)
-    if not luci_project:
+    match = _LUCI_PROJECT_REGEX.match(self.request.path)
+    if not match:
       return BaseHandler.CreateError('Invalid url path %s' % self.request.path,
                                      400)
+    luci_project = match.group(1)
+
     default_config = _GetPostsubmitDefaultReportConfig(luci_project)
     if not default_config:
       return BaseHandler.CreateError(
@@ -1374,16 +1372,22 @@ class ServeCodeCoverageData(BaseHandler):
     host = self.request.get('host', default_config['host'])
     project = self.request.get('project', default_config['project'])
     ref = self.request.get('ref', default_config['ref'])
+
     revision = self.request.get('revision')
-    platform = self.request.get('platform', default_config['platform'])
-    list_reports = self.request.get('list_reports', "False").lower() == 'true'
     path = self.request.get('path')
-    if not path or path.endswith('/'):
-      data_type = 'dirs'
-    elif '>' in path:
-      data_type = 'components'
-    else:
-      data_type = 'files'
+    data_type = self.request.get('data_type')
+    platform = self.request.get('platform', default_config['platform'])
+    list_reports = self.request.get('list_reports', False)
+    if isinstance(list_reports, str):
+      list_reports = (list_reports.lower() == 'true')
+
+    if not data_type and path:
+      if path.endswith('/'):
+        data_type = 'dirs'
+      elif path and '>' in path:
+        data_type = 'components'
+      else:
+        data_type = 'files'
 
     logging.info('host=%s', host)
     logging.info('project=%s', project)
@@ -1412,7 +1416,9 @@ class ServeCodeCoverageData(BaseHandler):
                                                 ref, revision, platform, bucket,
                                                 builder)
 
-    # Get latest report if revision not specified
+    template = None
+    if not data_type:
+      data_type = 'dirs'
     if not revision:
       query = PostsubmitReport.query(
           PostsubmitReport.gitiles_commit.server_host == host,
@@ -1423,6 +1429,7 @@ class ServeCodeCoverageData(BaseHandler):
       entities = query.fetch(limit=1)
       report = entities[0]
       revision = report.gitiles_commit.revision
+
     else:
       report = PostsubmitReport.Get(
           server_host=host,
@@ -1443,6 +1450,7 @@ class ServeCodeCoverageData(BaseHandler):
       if data_type != 'files':
         return BaseHandler.CreateError(
             'Expected data_type to be "files", but got "%s"' % data_type, 400)
+
       template = 'coverage/file_view.html'
 
     path = path or default_path
@@ -1490,8 +1498,15 @@ class ServeCodeCoverageData(BaseHandler):
             bucket=bucket,
             builder=builder)
 
-    def _GetLineToData(report, path, metadata):
+    metadata = entity.data
+    data = {
+        'metadata': metadata,
+    }
+
+    line_to_data = None
+    if data_type == 'files':
       line_to_data = collections.defaultdict(dict)
+
       if metadata.get('revision', ''):
         gs_path = _ComposeSourceFileGsPath(report, path, metadata['revision'])
         file_content = _GetFileContentFromGs(gs_path)
@@ -1533,15 +1548,9 @@ class ServeCodeCoverageData(BaseHandler):
             else:
               line_to_data[line_num]['is_partially_covered'] = False
 
-        line_to_data = list(line_to_data.iteritems())
-        line_to_data.sort(key=lambda x: x[0])
-        return line_to_data
-
-    data = {
-        'metadata': entity.data,
-    }
-    if data_type == 'files':
-      data['line_to_data'] = _GetLineToData(report, path, entity.data)
+      line_to_data = list(line_to_data.iteritems())
+      line_to_data.sort(key=lambda x: x[0])
+      data['line_to_data'] = line_to_data
 
     # Compute the mapping of the name->path mappings in order.
     path_parts = _GetNameToPathSeparator(path, data_type)

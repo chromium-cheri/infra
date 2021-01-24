@@ -7,7 +7,6 @@ package main
 import (
 	"cloud.google.com/go/bigquery"
 	"github.com/maruel/subcommands"
-
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/text"
@@ -64,13 +63,19 @@ func (r *fetchRejectionsRun) Run(a subcommands.Application, args []string, env s
 // rejectedPatchSetsSQL is a BigQuery query that returns patchsets with test
 // failures. Excludes flaky tests.
 const rejectedPatchSetsSQL = commonSubqueries + `
+	-- Select 'try' test results. All early filtering is done here.
+	test_results AS (
+		SELECT *
+		FROM test_results_base
+		WHERE not exonerated  AND status != 'SKIP' -- not needed for RTS purposes
+	),
+
 	-- Test results annotated with patchset.
 	-- Join the two queries above.
 	ps_test_results AS (
 		SELECT change, patchset, ps_approx_timestamp, tr.*
 		FROM tryjobs t
-		JOIN test_results_base tr ON t.id = tr.build_id
-		WHERE not exonerated  AND status != 'SKIP' -- not needed for RTS purposes
+		JOIN test_results tr ON t.id = tr.build_id
 	),
 
 	-- The following two sub-queries detect flaky tests.
@@ -120,7 +125,7 @@ SELECT
 	MIN(ps_approx_timestamp) as timestamp,
 	ARRAY_AGG(testVariant) as failedTestVariants
 FROM failed_test_variants_per_ps f
-LEFT JOIN flaky_test_variants flaky ON f.testVariant.id = flaky.test_id AND f.variant_hash = flaky.variant_hash
+LEFT JOIN flaky_test_variants flaky ON testVariant.id = flaky.test_id AND f.variant_hash = flaky.variant_hash
 -- flaky.test_id is NULL if LEFT JOIN did not find a flaky_test_variants row
 -- for this test variant, i.e. the test is not flaky
 JOIN affected_files af USING (change, patchset)

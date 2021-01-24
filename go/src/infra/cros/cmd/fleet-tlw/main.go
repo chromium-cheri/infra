@@ -10,8 +10,7 @@ import (
 	"fmt"
 	"log"
 	"net"
-
-	"google.golang.org/grpc"
+	"os"
 )
 
 var (
@@ -24,15 +23,13 @@ func main() {
 	if err != nil {
 		log.Fatalf("fleet-tlw: %s", err)
 	}
-	s := grpc.NewServer()
-	tlw := newTLWServer()
-	tlw.registerWith(s)
-	c := setupSignalHandler()
+	sigChan := make(chan os.Signal, 1)
+	s := newTLWServer()
 	go func() {
-		sig := <-c
+		SetUpSignalHandler(sigChan)
+		sig := <-sigChan
 		log.Printf("Captured %v, stopping fleet-tlw service and cleaning up...", sig)
-		s.GracefulStop()
-		tlw.Close()
+		s.Close()
 	}()
 	if err := s.Serve(l); err != nil {
 		log.Fatalf("fleet-tlw: %s", err)
