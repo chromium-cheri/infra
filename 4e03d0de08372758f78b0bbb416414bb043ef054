@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ac670d2_50dd27b2",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-24T18:54:39Z",
+      "side": 1,
+      "message": "\u0027clean up servo_type and servo_topology and regenerate as part of deployment task.\u0027?",
+      "range": {
+        "startLine": 385,
+        "startChar": 105,
+        "endLine": 385,
+        "endChar": 165
+      },
+      "revId": "4e03d0de08372758f78b0bbb416414bb043ef054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6cd80e6_f016f994",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-24T18:54:39Z",
+      "side": 1,
+      "message": "is it only when one of the field update with utils.ClearFieldValue?",
+      "range": {
+        "startLine": 557,
+        "startChar": 1,
+        "endLine": 557,
+        "endChar": 52
+      },
+      "revId": "4e03d0de08372758f78b0bbb416414bb043ef054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f659fe8_757d03b8",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-24T18:54:39Z",
+      "side": 1,
+      "message": "where we use this action?",
+      "revId": "4e03d0de08372758f78b0bbb416414bb043ef054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d354d49_47e78d5d",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-24T18:54:39Z",
+      "side": 1,
+      "message": "nit: move it up as separate check before check servo.",
+      "range": {
+        "startLine": 712,
+        "startChar": 3,
+        "endLine": 712,
+        "endChar": 85
+      },
+      "revId": "4e03d0de08372758f78b0bbb416414bb043ef054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d416d1b_d27d7863",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-24T18:54:39Z",
+      "side": 1,
+      "message": "move it up before check old-dut data. (line 701)",
+      "range": {
+        "startLine": 715,
+        "startChar": 0,
+        "endLine": 724,
+        "endChar": 3
+      },
+      "revId": "4e03d0de08372758f78b0bbb416414bb043ef054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
