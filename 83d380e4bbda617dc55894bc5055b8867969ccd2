@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac98f57c_9c5f3fa1",
+        "filename": "go/src/infra/libs/skylab/autotest/hostinfo/getter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-01-25T01:38:49Z",
+      "side": 1,
+      "message": "removed comment.",
+      "parentUuid": "96678597_0736cc4a",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 63
+      },
+      "revId": "83d380e4bbda617dc55894bc5055b8867969ccd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5b1b78a_59efa696",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-01-23T07:43:00Z",
       "side": 1,
       "message": "make it inline",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "83d380e4bbda617dc55894bc5055b8867969ccd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6562963_81bfb6d2",
+        "filename": "go/src/infra/libs/skylab/autotest/hostinfo/getter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-01-25T01:38:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5b1b78a_59efa696",
       "range": {
         "startLine": 67,
         "startChar": 1,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91ff2fb5_bd6d8c2b",
+        "filename": "go/src/infra/libs/skylab/autotest/hostinfo/getter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-01-25T01:38:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b234845_57b2f75f",
+      "range": {
+        "startLine": 71,
+        "startChar": 41,
+        "endLine": 71,
+        "endChar": 44
+      },
+      "revId": "83d380e4bbda617dc55894bc5055b8867969ccd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20c3519a_f5971f19",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b97d0dd_63310c95",
+        "filename": "go/src/infra/libs/skylab/autotest/hostinfo/getter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-01-25T01:38:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20c3519a_f5971f19",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "83d380e4bbda617dc55894bc5055b8867969ccd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "282f46dd_608e7772",
@@ -140,6 +236,30 @@
       "writtenOn": "2021-01-23T07:43:00Z",
       "side": 1,
       "message": "string(bytes)",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 17
+      },
+      "revId": "83d380e4bbda617dc55894bc5055b8867969ccd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c28d1b0_3afeafd2",
+        "filename": "go/src/infra/libs/skylab/autotest/hostinfo/getter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-01-25T01:38:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "282f46dd_608e7772",
       "range": {
         "startLine": 90,
         "startChar": 8,
