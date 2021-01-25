@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "857624d8_c0e8478c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-01-25T02:54:01Z",
+      "side": 1,
+      "message": "Haiyang, any thoughts on whether this package definition should go here, or in chromium/src, or somewhere else?",
+      "revId": "bc04a2f126e8b5a266f96d9ba7e7fc15d87e0144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98e4d159_1ccbd768",
+        "filename": "3pp/squashfs/3pp.pb",
+        "patchSetId": 17
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-01-25T02:54:01Z",
+      "side": 1,
+      "message": "Please add a CPE base address for this package, see bug 1157238 for more info.",
+      "revId": "bc04a2f126e8b5a266f96d9ba7e7fc15d87e0144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
