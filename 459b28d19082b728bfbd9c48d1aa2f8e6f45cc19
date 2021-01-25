@@ -67,6 +67,24 @@
       "message": "stampified ",
       "revId": "459b28d19082b728bfbd9c48d1aa2f8e6f45cc19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e2c56ee_8b22422e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2021-01-25T20:36:57Z",
+      "side": 1,
+      "message": "Looks like the builders are happy (at least there\u0027s a new revision on CIPD https://chrome-infra-packages.appspot.com/p/infra/python/wheels/pathos/linux-arm64_cp27_cp27mu/+/iO3lXBwiHqiN4PSsmVtxcZ_I_QmDf0qEbTcsx8BeTGgC), but syncing and trying to start vpython with `pathos` in the spec results in it complaining about dill not being available, so looks like there might be an issue with everything in the MultiWheel being made available when only the .vpython entry for pathos is present.",
+      "parentUuid": "3cac579d_326e1a76",
+      "revId": "459b28d19082b728bfbd9c48d1aa2f8e6f45cc19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
