@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2cbef02_1ccd7c07",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-25T23:31:34Z",
+      "side": 1,
+      "message": "Is the subnets expected to change during runtime?  If yes, then it\u0027s not so useful to check if it returns error on the first call.  If no, then we can pass in the subnets to NewFrontend especially since IsBackendHealthy is temporary",
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "508958da_e9300f26",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-25T23:31:34Z",
+      "side": 1,
+      "message": "Don\u0027t call fatal outside of main.  Fatal will immediately exit and not run any defers or cleanup.  Recommend returning an error up the call stack.",
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e49b10f3_c293c090",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/devserver/env.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-25T23:31:34Z",
+      "side": 1,
+      "message": "Why create another package for this?  Seems like unnecessary overhead.  Go isn\u0027t like Java where you create a new package for everything.\n\nIs this about the testing public API thing?  You don\u0027t have to literally create a new package with public API just for testing.",
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0af7821_9cdb6f9d",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/devserver/env.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-25T23:31:34Z",
+      "side": 1,
+      "message": "Recommend keeping it like the original, with a standalone parse function that takes either a string or io.Reader.  Then the standalone parse function has its own API that doesn\u0027t depend on the internal state of a struct, so you can test it as a stateless function rather than creating a struct with a dummy closure.\n\nIf you\u0027re going to read the file in when env is created, why not also parse it at the same time?",
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "287b69d5_bc4c08f6",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/devserver/env_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-25T23:31:34Z",
+      "side": 1,
+      "message": "Suggest putting this inside the test so everything needed to understand the test is inside.",
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b75dfbc_6bff36e8",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/devserver/env_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-25T23:31:34Z",
+      "side": 1,
+      "message": "You don\u0027t need this, the cmp.Diff also checks length?",
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
