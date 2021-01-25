@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce05a2f_16750d68",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/strategy.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2021-01-25T22:56:26Z",
+      "side": 1,
+      "message": "Hold on, are we skipping them or running them? The comment 3 lines up says skip, but the return value here says always run. Is this just confusing terminology or a bug?",
+      "revId": "1f895ca65b617c64186c1402e7d4df11b7705fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
