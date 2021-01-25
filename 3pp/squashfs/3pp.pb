@@ -1,0 +1,14 @@
+create {
+  platform_re: "linux-.*"
+  source {
+    url {
+      download_url: "https://github.com/plougher/squashfs-tools/archive/4.4.zip"
+      version: "4.4"
+    }
+    unpack_archive: true
+    cpe_base_address: "cpe:/a:phillip_lougher:squashfs:4.4"
+  }
+  build {}
+}
+
+upload { pkg_prefix: "tools" }
