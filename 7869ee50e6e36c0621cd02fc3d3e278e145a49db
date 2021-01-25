@@ -16,6 +16,24 @@
       "message": "Where\u0027s this list from? What about .cc?",
       "revId": "7869ee50e6e36c0621cd02fc3d3e278e145a49db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b48c5b_037be28a",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/strategy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-25T22:05:43Z",
+      "side": 1,
+      "message": "it was derived from code search (added a comment), but clearly something went wrong. I did code search again and added more extensions. PTAL.\n\nBTW, this might also mean our scores are bogus. I am rerunning evaluation now, and will update the CL comment when done.",
+      "parentUuid": "a3e6a9a0_38c5b01e",
+      "revId": "7869ee50e6e36c0621cd02fc3d3e278e145a49db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
