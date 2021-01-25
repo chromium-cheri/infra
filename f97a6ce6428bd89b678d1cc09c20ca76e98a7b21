@@ -33,6 +33,29 @@
       "message": "PTAL\nThanks!",
       "revId": "f97a6ce6428bd89b678d1cc09c20ca76e98a7b21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27fda98e_aeff9b96",
+        "filename": "infra/services/lkgr_finder/config/v8_cfg.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-01-25T15:28:46Z",
+      "side": 1,
+      "message": "nit: whitespace.",
+      "range": {
+        "startLine": 49,
+        "startChar": 27,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "f97a6ce6428bd89b678d1cc09c20ca76e98a7b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
