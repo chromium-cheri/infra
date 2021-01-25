@@ -72,6 +72,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5528d83_566ed820",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326772
+      },
+      "writtenOn": "2021-01-25T21:22:51Z",
+      "side": 1,
+      "message": "Another question, do you know why the built binary is not on the cipd?\nI tested with: $ ./run_remotely.sh \u0027platform\u003d\"linux-amd64\"\u0027 \u0027to_build\u003d[\"tools/squashfs\"]\u0027 and got link:\nhttps://ci.chromium.org/raw/build/logs.chromium.org/infra-internal/led/svenzheng_google.com/9bc1b5bc98df605da2d30bdc1b70db63eb20a6b88b19765ab4cdcefea7dfe9f6/+/build.proto?server\u003dchrome-swarming.appspot.com\nThe package was uploaded to:\nhttps://chrome-infra-packages.appspot.com/p/experimental/svenzheng_at_google.com/tools/squashfs/linux-amd64/+/T0TNRdFGoMyuIjJQQoaNDiVY4-YzKoWcVvc--J9i1swC\nBut inside squashfs-tools folder, I didn\u0027t see the mksquashfs binary.",
+      "revId": "bc04a2f126e8b5a266f96d9ba7e7fc15d87e0144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98e4d159_1ccbd768",
