@@ -56,6 +56,30 @@
       },
       "revId": "f97a6ce6428bd89b678d1cc09c20ca76e98a7b21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c52785be_e5ac6f8e",
+        "filename": "infra/services/lkgr_finder/config/v8_cfg.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-01-25T15:31:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27fda98e_aeff9b96",
+      "range": {
+        "startLine": 49,
+        "startChar": 27,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "f97a6ce6428bd89b678d1cc09c20ca76e98a7b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
