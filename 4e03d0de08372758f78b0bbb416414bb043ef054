@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f462244c_dafb4057",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-26T23:47:47Z",
+      "side": 1,
+      "message": "This is just input validation for JSON file. We do clean up this part",
+      "parentUuid": "3ac670d2_50dd27b2",
+      "range": {
+        "startLine": 385,
+        "startChar": 105,
+        "endLine": 385,
+        "endChar": 165
+      },
+      "revId": "4e03d0de08372758f78b0bbb416414bb043ef054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6cd80e6_f016f994",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-24T18:54:39Z",
       "side": 1,
       "message": "is it only when one of the field update with utils.ClearFieldValue?",
+      "range": {
+        "startLine": 557,
+        "startChar": 1,
+        "endLine": 557,
+        "endChar": 52
+      },
+      "revId": "4e03d0de08372758f78b0bbb416414bb043ef054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad45cba_559d61bd",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-26T23:47:47Z",
+      "side": 1,
+      "message": "The utils.ClearFieldvalue is only required for JSON file input. If servo is updated using CSV file or cmdline inputs, we force reset servo type and topology.\n\nIn JSON file input we determine if the servo is changed by comparing host, port and serial and deploy task is not run if nothing is changed. However, this leaves the  workflow to specify a deploy task without changing anything when doing a JSON file input [We discussed this when we talked last]. That workflow can be handled by clearing servo type using utils.ClearFieldValue, this specifies that servo isn\u0027t changed but clear the pre deploy fields and run a deploy task",
+      "parentUuid": "e6cd80e6_f016f994",
       "range": {
         "startLine": 557,
         "startChar": 1,
@@ -66,6 +114,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7fab680_691204a9",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-26T23:47:47Z",
+      "side": 1,
+      "message": "Line 201",
+      "parentUuid": "3f659fe8_757d03b8",
+      "revId": "4e03d0de08372758f78b0bbb416414bb043ef054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d354d49_47e78d5d",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
         "patchSetId": 1
@@ -77,6 +143,30 @@
       "writtenOn": "2021-01-24T18:54:39Z",
       "side": 1,
       "message": "nit: move it up as separate check before check servo.",
+      "range": {
+        "startLine": 712,
+        "startChar": 3,
+        "endLine": 712,
+        "endChar": 85
+      },
+      "revId": "4e03d0de08372758f78b0bbb416414bb043ef054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44c7df58_097cb05f",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-26T23:47:47Z",
+      "side": 1,
+      "message": "Moved logic to IsDUT function",
+      "parentUuid": "4d354d49_47e78d5d",
       "range": {
         "startLine": 712,
         "startChar": 3,
@@ -100,6 +190,30 @@
       "writtenOn": "2021-01-24T18:54:39Z",
       "side": 1,
       "message": "move it up before check old-dut data. (line 701)",
+      "range": {
+        "startLine": 715,
+        "startChar": 0,
+        "endLine": 724,
+        "endChar": 3
+      },
+      "revId": "4e03d0de08372758f78b0bbb416414bb043ef054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c81c7077_c10174b3",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-26T23:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d416d1b_d27d7863",
       "range": {
         "startLine": 715,
         "startChar": 0,
