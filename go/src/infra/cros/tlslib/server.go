@@ -123,6 +123,9 @@ func (s *Server) getCacheURL(ctx context.Context, url, name string) (string, err
 
 // ProvisionDut implements TLS provision API.
 func (s *Server) ProvisionDut(ctx context.Context, req *tls.ProvisionDutRequest) (*longrunning.Operation, error) {
+	m := metricsSetup(ctx)
+	defer m.close()
+
 	op := s.lroMgr.NewOperation()
 	go s.provision(req, op.Name)
 
