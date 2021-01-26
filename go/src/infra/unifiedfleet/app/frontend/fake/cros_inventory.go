@@ -185,6 +185,21 @@ func (ic *InventoryClient) DeviceConfigsExists(ctx context.Context, in *invV2Api
 	}, nil
 }
 
+// GetManufacturingConfig mocks the GetManufaturingConfig api from InvV2.
+func (ic *InventoryClient) GetManufacturingConfig(ctx context.Context, in *invV2Api.GetManufacturingConfigRequest, opts ...grpc.CallOption) (*manufacturing.Config, error) {
+	return nil, nil
+}
+
+// GetDeviceConfig mocks the GetDeviceConfig api from InvV2.
+func (ic *InventoryClient) GetDeviceConfig(ctx context.Context, in *invV2Api.GetDeviceConfigRequest, opts ...grpc.CallOption) (*device.Config, error) {
+	return nil, nil
+}
+
+// GetHwidData mocks the GetHwidData api from InvV2.
+func (ic *InventoryClient) GetHwidData(ctx context.Context, in *invV2Api.GetHwidDataRequest, opts ...grpc.CallOption) (*invV2Api.HwidData, error) {
+	return nil, nil
+}
+
 // GetMockDUT returns a mock lab config with ChromeOS DUT
 func GetMockDUT() *invV2Api.ListCrosDevicesLabConfigResponse_LabConfig {
 	lc := proto.Clone(mockLabConfig).(*invV2Api.ListCrosDevicesLabConfigResponse_LabConfig)
