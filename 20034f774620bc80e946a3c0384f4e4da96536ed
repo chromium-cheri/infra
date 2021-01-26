@@ -111,6 +111,23 @@
       "message": "PTAL",
       "revId": "20034f774620bc80e946a3c0384f4e4da96536ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f125e7c6_fd1dd350",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-26T18:00:35Z",
+      "side": 1,
+      "message": "Ah, ssh.Client.Close() closes the underlying network connection, and errors when that\u0027s already broken, e.g. when DUT reboots.",
+      "revId": "20034f774620bc80e946a3c0384f4e4da96536ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
