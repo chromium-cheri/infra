@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "abddf522_0e3e93b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-01-26T17:38:16Z",
+      "side": 1,
+      "message": "https://source.corp.google.com/chromium_infra/go/src/infra/cros/tlslib/provision.go;l\u003d99\nClose was never called by the client, it\u0027s passed back to sshpool to close or reuse.",
+      "parentUuid": "b923a1f3_66d808eb",
+      "range": {
+        "startLine": 11,
+        "startChar": 47,
+        "endLine": 12,
+        "endChar": 45
+      },
+      "revId": "20034f774620bc80e946a3c0384f4e4da96536ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "27a3a576_091514bf",
