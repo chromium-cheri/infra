@@ -128,6 +128,29 @@
       "message": "Ah, ssh.Client.Close() closes the underlying network connection, and errors when that\u0027s already broken, e.g. when DUT reboots.",
       "revId": "20034f774620bc80e946a3c0384f4e4da96536ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9592d9e2_c3b09cc8",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-26T18:01:13Z",
+      "side": 1,
+      "message": "Better to be explicit you\u0027re dropping return value:\n\n  // Comment about why dropping error is the right thing.\n  _ \u003d c.Close()",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 11
+      },
+      "revId": "20034f774620bc80e946a3c0384f4e4da96536ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
