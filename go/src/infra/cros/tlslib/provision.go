@@ -22,7 +22,17 @@ import (
 
 func (s *Server) provision(req *tls.ProvisionDutRequest, opName string) {
 	log.Printf("provision: started %v", opName)
+
+	// Set a timeout for provisioning.
+	// TODO(kimjae): Tie the context with timeout to op.
+	ctx, cancel := context.WithTimeout(context.TODO(), time.Hour)
+	defer cancel()
+
+	m := metricsSetup(ctx)
 	defer func() {
+		provisionDutCounter.Add(ctx, 1)
+		m.close()
+
 		log.Printf("provision: finished %v", opName)
 	}()
 
@@ -31,11 +41,6 @@ func (s *Server) provision(req *tls.ProvisionDutRequest, opName string) {
 			log.Printf("provision: failed to set Operation error, %s", err)
 		}
 	}
-
-	// Set a timeout for provisioning.
-	// TODO(kimjae): Tie the context with timeout to op.
-	ctx, cancel := context.WithTimeout(context.TODO(), time.Hour)
-	defer cancel()
 
 	p, err := newProvisionState(s, req)
 	if err != nil {
