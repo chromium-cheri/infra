@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebcd30d4_2240f9c4",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-26T23:34:58Z",
+      "side": 1,
+      "message": "Similar to https://source.corp.google.com/chops_infra_internal/infra/go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go;l\u003d240?q\u003dGetCrosDevicesRequest\u0026start\u003d21",
+      "revId": "0b2175250d6deb0e6b2ac91512adce438068b1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "150ae01c_cfb1aa49",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-26T23:34:58Z",
+      "side": 1,
+      "message": "Similar to https://source.corp.google.com/chops_infra_internal/infra/go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go;l\u003d189?q\u003dGetCrosDevicesRequest\u0026start\u003d21",
+      "revId": "0b2175250d6deb0e6b2ac91512adce438068b1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "483e3d61_4a463b02",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-26T23:34:58Z",
+      "side": 1,
+      "message": "Similar to https://source.corp.google.com/chops_infra_internal/infra/go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go;l\u003d146?q\u003dGetCrosDevicesRequest\u0026start\u003d21",
+      "revId": "0b2175250d6deb0e6b2ac91512adce438068b1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
