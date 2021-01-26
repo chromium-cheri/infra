@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fed3f858_b67fb42b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-01-26T17:25:21Z",
+      "side": 1,
+      "message": "The user would then need to check if the client is closed prior to \"Put()\"ing back into the sshpool.\nBut sshpool determines whether the client is good to back into the pool or not, which has the added benefit of easing the use of sshpool.",
+      "parentUuid": "d8fade11_15a82ef4",
+      "range": {
+        "startLine": 11,
+        "startChar": 47,
+        "endLine": 12,
+        "endChar": 45
+      },
+      "revId": "20034f774620bc80e946a3c0384f4e4da96536ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "27a3a576_091514bf",
