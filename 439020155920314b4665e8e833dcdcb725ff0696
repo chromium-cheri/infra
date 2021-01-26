@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2469c3ed_a92ee17f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-01-26T23:48:52Z",
+      "side": 1,
+      "message": "We could either remove it server side, or have `body {display: hidden}` CSS flag which will be removed with js (this also requires editing html before serving).",
+      "parentUuid": "2d8a4c8f_3884fce0",
+      "revId": "439020155920314b4665e8e833dcdcb725ff0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd03e9a8_f5ed2f5d",
