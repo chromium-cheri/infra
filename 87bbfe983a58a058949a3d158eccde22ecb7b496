@@ -33,6 +33,24 @@
       "message": "I feel like this is a little unorthodox which reduces readability.",
       "revId": "87bbfe983a58a058949a3d158eccde22ecb7b496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd83368_fd2e661d",
+        "filename": "go/src/infra/rts/presubmit/eval/history.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-01-26T02:38:15Z",
+      "side": 1,
+      "message": "sorry, what are you suggesting? not sure how to act on this comment.",
+      "parentUuid": "620d7e51_8895cb1d",
+      "revId": "87bbfe983a58a058949a3d158eccde22ecb7b496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
