@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b390dd0_0d348354",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-01-26T20:13:48Z",
+      "side": 1,
+      "message": "Decided to use tsmon following the examples here:\nhttps://chrome-internal.googlesource.com/infra/infra_internal/+/master/doc/ts_mon.md#go-cli-app\n\n@pprabhu, I also wanted to make sure that on the device test_runner starts up TLS(ervice) it has tsmon configured globally.",
+      "revId": "9e3d1f0f22e8c7fbe5718a7e6be93cab2ae7009e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
