@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b923a1f3_66d808eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-26T17:29:26Z",
+      "side": 1,
+      "message": "I can understand that the client connection may have broken without the client noticing. But the client ought to know if they\u0027ve called Close() on the client or not.\n\nAllowing the client to not track the Close() call seems to be encouraging sloppy implementation on the client side. Can you help me understand why we\u0027re currently seeing this error (i.e., where in the client is the client closed before being Put() back)?",
+      "parentUuid": "fed3f858_b67fb42b",
+      "range": {
+        "startLine": 11,
+        "startChar": 47,
+        "endLine": 12,
+        "endChar": 45
+      },
+      "revId": "20034f774620bc80e946a3c0384f4e4da96536ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "27a3a576_091514bf",
