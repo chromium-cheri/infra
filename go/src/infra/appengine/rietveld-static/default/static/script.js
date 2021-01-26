@@ -55,6 +55,14 @@ window.onload = function() {
   _replace(header, projectLogo);
   projectLogo.style.float = null;
 
+  // Create explanatory 'archived' footer.
+  const gerritLink = "https://chromium-review.googlesource.com/";
+  let footer = document.createElement("footer");
+  footer.innerHTML = "<p>Chromium Code Reviews has been turned down in " +
+    "favor of <a href=" + gerritLink + ">Chromium Gerrit</a>. This page " +
+    "was archived in January 2021.</p>";
+  document.body.appendChild(footer);
+
   // Remove links to patch download pages, and replace links to user pages, and
   // search pages with their contents.
   Array.from(document.getElementsByTagName('a')).forEach((a) => {
