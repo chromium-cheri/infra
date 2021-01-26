@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "179b301d_d676ed56",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-26T09:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77c7dd25_295d122c",
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8e57601_97e5616d",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-01-26T01:11:09Z",
       "side": 1,
       "message": "Explicitly label this as concurrency safe.",
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a111a929_17deab14",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-26T09:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8e57601_97e5616d",
       "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a21c54d1_d5a0d12b",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-26T09:14:05Z",
+      "side": 1,
+      "message": "Currently, we don\u0027t suppose the subnets will change during runtime. \n\nWe could pass subnets to NewFrontend, but since the Env instance still needed (to call IsBackendHealthy), so NewEnv will looks like \n\n  NewFrontend(env Environment, subnets []Subnet)\n\nThis is a little bit duplicated, since the \u0027subnets\u0027 can be get from the \u0027env\u0027. So I\u0027d like to keep it as it is.\n\nWe can simplify it once we remove \u0027IsBackendHealthy\u0027 to something like:\n\n  NewFrontend(subnets []Subnet)\n\nWe can even remove the define of \u0027Environment\u0027 then.",
+      "parentUuid": "b2cbef02_1ccd7c07",
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "508958da_e9300f26",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
         "patchSetId": 10
@@ -65,6 +119,24 @@
       "writtenOn": "2021-01-25T23:31:34Z",
       "side": 1,
       "message": "Don\u0027t call fatal outside of main.  Fatal will immediately exit and not run any defers or cleanup.  Recommend returning an error up the call stack.",
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0004c443_27789e2c",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-26T09:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "508958da_e9300f26",
       "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a26f805a_68122d71",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-26T09:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "404a3e66_9f97cf87",
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "102c32aa_4b245a49",
@@ -99,6 +189,24 @@
       "writtenOn": "2021-01-26T01:11:09Z",
       "side": 1,
       "message": "Suggest returning an ok bool so someone doesn\u0027t forget a nil check in the future.\nOtherwise, add a comment explicitly pointing out that nil is returned if missing (less preferable than ok bool).",
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "652b3b35_4b083f4a",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-26T09:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "102c32aa_4b245a49",
       "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "128fa959_8717b6a4",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-26T09:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aa9559f_23e23dcf",
+      "range": {
+        "startLine": 73,
+        "startChar": 29,
+        "endLine": 73,
+        "endChar": 37
+      },
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "117c5a40_b93701ca",
@@ -139,6 +271,24 @@
       "writtenOn": "2021-01-26T01:11:09Z",
       "side": 1,
       "message": "Recommend make mockEnv have a subnet []subnet field\n\nThe inputs for a test should be inside the test and not inside the helper.",
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2abec096_0251a66c",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-26T09:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "117c5a40_b93701ca",
       "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +310,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5223c67_38b43f92",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-26T09:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8150429f_f2f5f852",
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95837b1c_5f3313cc",
@@ -173,6 +341,24 @@
       "writtenOn": "2021-01-26T01:11:09Z",
       "side": 1,
       "message": "nit: You can help the readability by defining these as separate tests, either:\n\n func TestAssignBackend(t *testing.T) {\n  t.Parallel()\n  t.Run(\"some test\", someTest)\n }\n \n func someTest(t *testing.T) {\n  t.Parallel()\n  ...\n }\n\nOr\n\n func TestAssignBackend_someTest(t *testing.T) {\n  t.Parallel()\n  ...\n }\n\nUsually you only keep multiple subtests in the same function if they share some dependencies like fake databases.  It\u0027s easier to understand there\u0027s no shared dependencies if you use one of the above styles.",
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61058dbd_fc3ccf8c",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-26T09:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95837b1c_5f3313cc",
       "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -194,6 +380,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae48117_7ab916f8",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-26T09:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f639e307_05ca835b",
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e49b10f3_c293c090",
@@ -207,6 +411,24 @@
       "writtenOn": "2021-01-25T23:31:34Z",
       "side": 1,
       "message": "Why create another package for this?  Seems like unnecessary overhead.  Go isn\u0027t like Java where you create a new package for everything.\n\nIs this about the testing public API thing?  You don\u0027t have to literally create a new package with public API just for testing.",
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c345713_9fe2be5b",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/devserver/env.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-26T09:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e49b10f3_c293c090",
       "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -228,6 +450,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d6f6358_0a33f92c",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/devserver/env.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-26T09:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0af7821_9cdb6f9d",
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "287b69d5_bc4c08f6",
@@ -241,6 +481,24 @@
       "writtenOn": "2021-01-25T23:31:34Z",
       "side": 1,
       "message": "Suggest putting this inside the test so everything needed to understand the test is inside.",
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0745078c_f54fb5d9",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/devserver/env_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-26T09:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "287b69d5_bc4c08f6",
       "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -262,6 +520,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "540d6ca2_92b0e1a9",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/devserver/env_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-26T09:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b75dfbc_6bff36e8",
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbfd6e94_d90d2faf",
@@ -275,6 +551,30 @@
       "writtenOn": "2021-01-26T01:11:09Z",
       "side": 1,
       "message": "nit: do these kinds of changes separately.",
+      "range": {
+        "startLine": 108,
+        "startChar": 93,
+        "endLine": 108,
+        "endChar": 95
+      },
+      "revId": "d93eb3e2851e801a086f8a6ac7bdc1b1b48ee4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0227dd29_2ebb5e51",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-26T09:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbfd6e94_d90d2faf",
       "range": {
         "startLine": 108,
         "startChar": 93,
