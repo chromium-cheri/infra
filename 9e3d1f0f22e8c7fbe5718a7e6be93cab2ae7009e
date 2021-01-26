@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92885470_10548fb7",
+        "filename": "go/src/infra/cros/tlslib/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-01-26T23:47:51Z",
+      "side": 1,
+      "message": "SGTM, Done",
+      "parentUuid": "71d6cf0c_fd4a2dc4",
+      "revId": "9e3d1f0f22e8c7fbe5718a7e6be93cab2ae7009e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6d6e4a6_f9d034f6",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be9aa7b0_8a6db4c9",
+        "filename": "go/src/infra/cros/tlslib/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-01-26T23:47:51Z",
+      "side": 1,
+      "message": "Set to be \"tls\" as this metrics will apply to all of tls.",
+      "parentUuid": "c6d6e4a6_f9d034f6",
+      "revId": "9e3d1f0f22e8c7fbe5718a7e6be93cab2ae7009e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64499351_33f4be4c",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-01-26T23:17:31Z",
       "side": 1,
       "message": "The metrics setup should happen at the very beginning of a request so that metrics can be emitted from anywhere. We shouldn\u0027t be setting up and shutting down metrics around every place that emits metrics.",
+      "revId": "9e3d1f0f22e8c7fbe5718a7e6be93cab2ae7009e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "499f8271_7581c804",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-01-26T23:47:51Z",
+      "side": 1,
+      "message": "Put into server.go of tls.\nDone",
+      "parentUuid": "64499351_33f4be4c",
       "revId": "9e3d1f0f22e8c7fbe5718a7e6be93cab2ae7009e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
