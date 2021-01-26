@@ -47,7 +47,8 @@ function _filterPatchSetContents(body) {
   });
 }
 
-window.onload = function() {
+// Remove DOM elements for static Rietveld.
+function _modifyStaticPage() {
   // Replace header (containing username and links to settings and help pages)
   // with project logo.
   const header = document.body.children[2];
@@ -112,6 +113,12 @@ window.onload = function() {
   }
 
   _filterPatchSetContents(document.body);
+}
+
+if (document.readyState == 'loading') { // Still loading.
+  document.addEventListener('DOMContentLoaded', _modifyStaticPage);
+} else {  // 'DOMContentLoaded' already fired.
+  _modifyStaticPage();
 }
 
 // Generic helpers
