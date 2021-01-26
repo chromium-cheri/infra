@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaf99449_85b11970",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-01-26T23:48:38Z",
+      "side": 1,
+      "message": "@ayatane, Background fine here, or use TODO?",
+      "range": {
+        "startLine": 54,
+        "startChar": 14,
+        "endLine": 54,
+        "endChar": 34
+      },
+      "revId": "fde6671a9f1e233276671e53c5d3b72d9093abec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
