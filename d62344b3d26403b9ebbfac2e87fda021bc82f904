@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35dce476_b718b925",
+        "filename": "3pp/squashfs/3pp.pb",
+        "patchSetId": 26
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-01-26T01:22:56Z",
+      "side": 1,
+      "message": "Are we supposed to use \"cipd\"? I think it is suggested to use \"git\" or \"url\" now.\nbryner@, can you help confirm?",
+      "range": {
+        "startLine": 4,
+        "startChar": 4,
+        "endLine": 4,
+        "endChar": 8
+      },
+      "revId": "d62344b3d26403b9ebbfac2e87fda021bc82f904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
