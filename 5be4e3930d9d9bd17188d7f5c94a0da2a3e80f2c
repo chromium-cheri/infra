@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ee11f9a_74b682d8",
+        "filename": "go/src/infra/appengine/rietveld-static/default/static/script.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2021-01-26T02:53:46Z",
+      "side": 1,
+      "message": "Example:\n\nhttps://37935-fcdd6b1-gavinma-rietveld-footer-dot-chromiumcodereview-hr.appspot.com/3007803002",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 42
+      },
+      "revId": "5be4e3930d9d9bd17188d7f5c94a0da2a3e80f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
