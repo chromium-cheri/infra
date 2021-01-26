@@ -16,6 +16,57 @@
       "message": "Decided to use tsmon following the examples here:\nhttps://chrome-internal.googlesource.com/infra/infra_internal/+/master/doc/ts_mon.md#go-cli-app\n\n@pprabhu, I also wanted to make sure that on the device test_runner starts up TLS(ervice) it has tsmon configured globally.",
       "revId": "9e3d1f0f22e8c7fbe5718a7e6be93cab2ae7009e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d6cf0c_fd4a2dc4",
+        "filename": "go/src/infra/cros/tlslib/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-26T23:17:31Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem like you really need metricsClient?  You can do \n\n .... tsmon.InitializeFromFlags(ctx, ...)\n defer tsmon.Shutdown(ctx)",
+      "revId": "9e3d1f0f22e8c7fbe5718a7e6be93cab2ae7009e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d6e4a6_f9d034f6",
+        "filename": "go/src/infra/cros/tlslib/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-26T23:17:31Z",
+      "side": 1,
+      "message": "jobname should be provision or something",
+      "revId": "9e3d1f0f22e8c7fbe5718a7e6be93cab2ae7009e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64499351_33f4be4c",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-26T23:17:31Z",
+      "side": 1,
+      "message": "The metrics setup should happen at the very beginning of a request so that metrics can be emitted from anywhere. We shouldn\u0027t be setting up and shutting down metrics around every place that emits metrics.",
+      "revId": "9e3d1f0f22e8c7fbe5718a7e6be93cab2ae7009e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
