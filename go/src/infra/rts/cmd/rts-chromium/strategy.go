@@ -76,6 +76,7 @@ var bannedCPPBaseTestFileWords = []string{
 	"media_router_integration_browsertest",
 	"mojo_core_unittest",
 	"vaapi_unittest",
+	"extension_settings_browsertest",
 }
 
 func init() {
