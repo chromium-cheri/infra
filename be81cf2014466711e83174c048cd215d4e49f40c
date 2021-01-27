@@ -34,6 +34,24 @@
       "parentUuid": "8f5ce999_6c482a5e",
       "revId": "be81cf2014466711e83174c048cd215d4e49f40c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ff1153e_7544e163",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-27T04:17:10Z",
+      "side": 1,
+      "message": "SLS, SSW and skylab are the only 3 which use AdaptToV1DutSpec in InvV2 ExportingAdapter.\n\nOnce these 3 move to use UFS, they will be switched to use this code.\n\nInvV2 code for ExportingAdapter will be deleted that time.",
+      "parentUuid": "3395cea8_4048f684",
+      "revId": "be81cf2014466711e83174c048cd215d4e49f40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
