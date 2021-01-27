@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d311e9a6_6eabd122",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-27T04:16:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f462244c_dafb4057",
+      "range": {
+        "startLine": 385,
+        "startChar": 105,
+        "endLine": 385,
+        "endChar": 165
+      },
+      "revId": "4e03d0de08372758f78b0bbb416414bb043ef054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6cd80e6_f016f994",
@@ -95,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50cfcd1d_2697ce07",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-27T04:16:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aad45cba_559d61bd",
+      "range": {
+        "startLine": 557,
+        "startChar": 1,
+        "endLine": 557,
+        "endChar": 52
+      },
+      "revId": "4e03d0de08372758f78b0bbb416414bb043ef054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f659fe8_757d03b8",
@@ -126,6 +174,24 @@
       "side": 1,
       "message": "Line 201",
       "parentUuid": "3f659fe8_757d03b8",
+      "revId": "4e03d0de08372758f78b0bbb416414bb043ef054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39fd9f32_12f665bf",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-27T04:16:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c7fab680_691204a9",
       "revId": "4e03d0de08372758f78b0bbb416414bb043ef054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
