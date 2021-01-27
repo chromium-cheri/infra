@@ -16,6 +16,24 @@
       "message": "could we just merge this with dut.go? they\u0027re similar",
       "revId": "db34d7085aa7ddc21b6553178ffac43ace712723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7dbf96f_e221d7b3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/chromeos_device_data.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-27T20:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df8335cb_0f2f6dfd",
+      "revId": "db34d7085aa7ddc21b6553178ffac43ace712723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
