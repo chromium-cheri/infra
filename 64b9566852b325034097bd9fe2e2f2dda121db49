@@ -51,6 +51,24 @@
       "message": "Good to go, but please file/update a bug to track the rollback with a nextAction date so that we don\u0027t forget about this..",
       "revId": "64b9566852b325034097bd9fe2e2f2dda121db49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93225665_7e46ff1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-27T01:16:31Z",
+      "side": 1,
+      "message": "Ack. crbug.com/1171021",
+      "parentUuid": "596afa5f_0e9521fb",
+      "revId": "64b9566852b325034097bd9fe2e2f2dda121db49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
