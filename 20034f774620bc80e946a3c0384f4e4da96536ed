@@ -168,6 +168,30 @@
       },
       "revId": "20034f774620bc80e946a3c0384f4e4da96536ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e97ea8f5_36a6f56c",
+        "filename": "go/src/infra/libs/sshpool/sshpool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-01-27T01:47:10Z",
+      "side": 1,
+      "message": "Great idea, done!",
+      "parentUuid": "9592d9e2_c3b09cc8",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 11
+      },
+      "revId": "20034f774620bc80e946a3c0384f4e4da96536ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
