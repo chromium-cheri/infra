@@ -198,6 +198,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d727ffe0_e9503f9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-01-27T09:03:17Z",
+      "side": 1,
+      "message": "hmm, I can\u0027t find it too...\n\nanyway, recent error seems to be\n\nfailed to put BigQuery: 92 row insertions failed (insertion of row [insertID: \"5577006791947779410:10:1611731796971382321:44315947\"; insertIndex: 2] failed with error: {Location: \"\"; Message: \"\"; Reason: \"timeout\"}, insertion of row [insertID: \"5577006791947779410:10:1611731796971382321:44315949\"; insertIndex: 4] failed with error: {Location: \"\"; Message: \"\"; Reason: \"timeout\"}, insertion of row [insertID: \"5577006791947779410:10:1611731796971382321:44315953\"; insertIndex: 8] failed with error: {Location: \"\"; Message: \"\"; Reason: \"timeout\"}, ...)\n\nhttps://pantheon.corp.google.com/logs/query;query\u003d%22failed%20to%20put%20BigQuery%22%0Atimestamp%3D%222021-01-27T08:54:32.835211Z%22%0AinsertId%3D%2260112a7200077bbbf3dba325%22;timeRange\u003dPT5H?project\u003dchromium-build-stats-staging\n\nor\n\nfailed to put BigQuery: googleapi: Error 403: retry failed with context deadline exceeded; last error: Exceeded rate limits: Your table: chromium-build-stats-staging:ninjalog.ninjalog exceeded quota for streaming insert rows per second (try not setting insert_id, for more information, see : https://cloud.google.com/bigquery/quotas#streaming_inserts). For more information, see https://cloud.google.com/bigquery/troubleshooting-errors\nMore details:\nReason: rateLimitExceeded, Message: Exceeded rate limits: Your table: chromium-build-stats-staging:ninjalog.ninjalog exceeded quota for streaming insert rows per second (try not setting insert_id, for more information, see : https://cloud.google.com/bigquery/quotas#streaming_inserts). For more information, see https://cloud.google.com/bigquery/troubleshooting-errors\n\nhttps://pantheon.corp.google.com/logs/query;query\u003d%22failed%20to%20put%20BigQuery%22%0Atimestamp%3D%222021-01-27T05:30:34.607213Z%22%0AinsertId%3D%226010fabc000780546936f1f7%22;timeRange\u003dPT5H?project\u003dchromium-build-stats-staging",
+      "parentUuid": "5646b806_70899e70",
+      "revId": "9a9628b1db0cc8c48dc0fb8b060244d2e510ab7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a462b286_8cbc3208",
