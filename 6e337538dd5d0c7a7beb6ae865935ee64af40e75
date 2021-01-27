@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ad7a370_f0c6b135",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-27T21:18:29Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "6e337538dd5d0c7a7beb6ae865935ee64af40e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e8e2fd1_a061e60c",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/devserverenv.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-27T21:18:29Z",
+      "side": 1,
+      "message": "s/devserverenv/devserverEnv/",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "6e337538dd5d0c7a7beb6ae865935ee64af40e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
