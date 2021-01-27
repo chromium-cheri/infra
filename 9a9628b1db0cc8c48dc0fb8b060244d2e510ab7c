@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "af44b4f9_4fed935c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002224
+      },
+      "writtenOn": "2021-01-27T07:18:30Z",
+      "side": 1,
+      "message": "I also saw the same error:\nhttps://chromium-build-stats-staging.appspot.com/compiler_proxy_log/2021/01/27/luci-chromium-ci-xenial-us-central1-b-8-194-lmtr/compiler_proxy.luci-chromium-ci-xenial-us-central1-b-8-194-lmtr.chrome-bot.log.INFO.20210126-221416.7763.gz",
+      "parentUuid": "02ff3cf9_475ce7c5",
+      "revId": "9a9628b1db0cc8c48dc0fb8b060244d2e510ab7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a462b286_8cbc3208",
