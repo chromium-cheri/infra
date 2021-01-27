@@ -85,6 +85,24 @@
       "parentUuid": "3cac579d_326e1a76",
       "revId": "459b28d19082b728bfbd9c48d1aa2f8e6f45cc19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07993bf8_a35e9d41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-01-27T00:44:47Z",
+      "side": 1,
+      "message": "It looks to me like all the wheel builders are now failing on the multiprocess wheel. The error is the same on all platforms:\n\nINFO:dockerbuild:Building sub-wheel: _Wheel(spec\u003d_Spec(name\u003d\u0027multiprocess\u0027, version\u003d\u00270.70.11.1\u0027, universal\u003dFalse, pyversions\u003d[\u0027py2\u0027], default\u003dTrue), plat\u003dPlatform(name\u003d\u0027mac-x64\u0027, manylinux_name\u003dNone, cross_triple\u003d\u0027\u0027, wheel_abi\u003d\u0027cp27m\u0027, wheel_plat\u003d(\u0027macosx_10_6_intel\u0027,), dockcross_base\u003dNone, openssl_target\u003d\u0027darwin64-x86_64-cc\u0027, packaged\u003dTrue, cipd_platform\u003d\u0027mac-amd64\u0027), pyversion\u003d\u002727\u0027, filename\u003d\u0027multiprocess-0.70.11.1-cp27-cp27m-macosx_10_6_intel.whl\u0027, md_lines\u003d[])\n ERROR:dockerbuild:Command failed (rc\u003d1):\n Collecting multiprocess\u003d\u003d0.70.11.1\n   Could not find a version that satisfies the requirement multiprocess\u003d\u003d0.70.11.1 (from versions: )\n No matching distribution found for multiprocess\u003d\u003d0.70.11.1\n\nI think this is a python ABI mismatch on Mac; it\u0027s looking for a \"10.6\" packaged wheel on pypi, while they provide a \"10.8\". I\u0027ll look into this.",
+      "parentUuid": "2e2c56ee_8b22422e",
+      "revId": "459b28d19082b728bfbd9c48d1aa2f8e6f45cc19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
