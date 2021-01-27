@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "671935e6_68aacb85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-01-27T10:13:14Z",
+      "side": 1,
+      "message": "A goimport run sorts import block like from\n```\n\"fmt\"\n\n\"package/a\"\n\n\"package/b\"\n\"package/c\"\n\"context\"\n```\nto\n```\n\"fmt\"\n\n\"package/a\"\n\n\"context\"\n\n\"package/b\"\n\"package/c\"\n```\n\nSo I need to remove an empty line above \"context\" and apply goimports to fixed point.",
+      "parentUuid": "78109b93_4b0f53bf",
+      "revId": "a9f5276a8517a249d5dc49a43e0225e61f88fdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8165e57b_595bed30",
