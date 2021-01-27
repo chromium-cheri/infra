@@ -16,6 +16,24 @@
       "message": "is the taskname allowed to be empty?",
       "revId": "1baa35e0cd817578b4344c56131bab67584b87a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ad62d2_e49f4635",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/worker/worker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-27T19:06:10Z",
+      "side": 1,
+      "message": "if name is not provided the task name will not be adjusted.",
+      "parentUuid": "06d11f57_c8795124",
+      "revId": "1baa35e0cd817578b4344c56131bab67584b87a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
