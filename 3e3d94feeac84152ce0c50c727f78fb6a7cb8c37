@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13643123_003add89",
+        "filename": "go/src/infra/unifiedfleet/app/controller/chromeos_device_data.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-27T02:02:35Z",
+      "side": 1,
+      "message": "Reason i did not do this, if a new field is added to oldDC, UnmarshalText can break?\nOr it handles and ignores the new field?",
+      "parentUuid": "65eb4989_7bee6e58",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 5
+      },
+      "revId": "3e3d94feeac84152ce0c50c727f78fb6a7cb8c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "edc4bbdb_bd17b42e",
         "filename": "go/src/infra/unifiedfleet/app/controller/chromeos_device_data.go",
         "patchSetId": 3
