@@ -34,6 +34,24 @@
       "parentUuid": "bd4f520e_a11626d2",
       "revId": "4ec2aeb197d9b2be889449e76f0f082f5d66fa54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "241702b1_f43a99ee",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-27T08:47:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "356e95ed_beaac242",
+      "revId": "4ec2aeb197d9b2be889449e76f0f082f5d66fa54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
