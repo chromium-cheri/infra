@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1a4dab9_4e43d755",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002871
+      },
+      "writtenOn": "2021-01-27T08:04:31Z",
+      "side": 1,
+      "message": "LGTM with some comments (I don\u0027t seem to have voting power here, so you have to take my word :))\n\n\u003e @primiano perfetto always asks to \"trust origin and want to proceed\".\ncan we suppress the prompt?\n\nHmm is it a big problem? My answer is: can you ensure that the trace files that end up here cannot be forged by malicious user?\n\nThe reason of that popup is to avoid cross-origin attacks. Scenario is the following:\n\n1. Somebody finds a bug in our UI or parser, and figures that if you forge a trace  you can run arbitrary JS in ui.pefetto.dev\n2. window.open() + postmessage gives the attacker a way to inject the malicious trace into the UI.\n3. Right now the UI is stateless so the attacker won\u0027t gain anything. But in future it could have some oauth cookies, and that would be more problematic.\n\n",
+      "revId": "ebe021e6f2711d9f531bce54ade7d4bb32f2fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0ea295_57ca779a",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002871
+      },
+      "writtenOn": "2021-01-27T08:04:31Z",
+      "side": 1,
+      "message": "If possible, this should be a URL pointing a page you own that, when loaded, does the openPerfetto() dance.\nEssentially this is a link that becomes accessible from the UI here (https://screenshot.googleplex.com/Qg7Zy3DhUiAm8xr) and that is expected to re-open the trace.\n\nWhich if I follow the code here, is what this page does? (just checking)",
+      "range": {
+        "startLine": 102,
+        "startChar": 77,
+        "endLine": 102,
+        "endChar": 97
+      },
+      "revId": "ebe021e6f2711d9f531bce54ade7d4bb32f2fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4909f78c_1deee002",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002871
+      },
+      "writtenOn": "2021-01-27T08:04:31Z",
+      "side": 1,
+      "message": "leftover?",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 31
+      },
+      "revId": "ebe021e6f2711d9f531bce54ade7d4bb32f2fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd174f7a_c3308d85",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002871
+      },
+      "writtenOn": "2021-01-27T08:04:31Z",
+      "side": 1,
+      "message": "FYI here you could detect if the user has popup disabled to reduce one click.\nIn essence:\n1. Try directly window.open() first. This will:\n  1a. Succeed if the user has previously allowed popup for the site.\n  1b. Return null (or undefined, can\u0027t remember) if not.\n2. If the return value of windows.open is (null, undefined), show a button and do the window.open from the onclick handler (as you have here)\n\nWe do something similar in the Perfetto UI to handle the \"open with legacy UI\"\n\nThe effect is this:\nhttps://screenshot.googleplex.com/BeZcsCrmxtncTR4\n\nThe code is here:\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/ui/src/frontend/legacy_trace_viewer.ts;l\u003d133?q\u003dskip%20popup%20next%20f:perfetto",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 5
+      },
+      "revId": "ebe021e6f2711d9f531bce54ade7d4bb32f2fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
