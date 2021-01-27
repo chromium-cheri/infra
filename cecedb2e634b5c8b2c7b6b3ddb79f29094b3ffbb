@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c8cb4f_115d5bf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-27T22:53:58Z",
+      "side": 1,
+      "message": "I cleaned up the defer logic which is annoying to understand, can you double check and +1 Code-Review?",
+      "revId": "cecedb2e634b5c8b2c7b6b3ddb79f29094b3ffbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
