@@ -39,6 +39,30 @@
       },
       "revId": "a1dbead3c43954f01a7cf81c05a81270c1fb0d53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f3a198_0c97ae38",
+        "filename": "go/src/infra/appengine/rietveld-static/default/static/script.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2021-01-27T22:58:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f25d2f4_33b4d162",
+      "range": {
+        "startLine": 65,
+        "startChar": 21,
+        "endLine": 65,
+        "endChar": 33
+      },
+      "revId": "a1dbead3c43954f01a7cf81c05a81270c1fb0d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
