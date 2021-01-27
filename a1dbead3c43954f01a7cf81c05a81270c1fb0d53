@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4a123c_8669d744",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-01-27T22:35:02Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "a1dbead3c43954f01a7cf81c05a81270c1fb0d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f25d2f4_33b4d162",
+        "filename": "go/src/infra/appengine/rietveld-static/default/static/script.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-01-27T22:35:02Z",
+      "side": 1,
+      "message": "It was generated in December 2020 (should we need to regenerate again, we should update it).",
+      "range": {
+        "startLine": 65,
+        "startChar": 21,
+        "endLine": 65,
+        "endChar": 33
+      },
+      "revId": "a1dbead3c43954f01a7cf81c05a81270c1fb0d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
