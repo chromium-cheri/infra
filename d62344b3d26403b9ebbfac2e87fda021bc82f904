@@ -46,6 +46,30 @@
       },
       "revId": "d62344b3d26403b9ebbfac2e87fda021bc82f904",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "029f4b44_d79f7425",
+        "filename": "3pp/squashfs/3pp.pb",
+        "patchSetId": 26
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-01-27T23:27:24Z",
+      "side": 1,
+      "message": "Yes, correct. We\u0027d like everything to use git, url, or script (probably preferred in that order). cipd source has no audit trail of how the artifact was fetched.",
+      "parentUuid": "4e717727_12e7acb6",
+      "range": {
+        "startLine": 4,
+        "startChar": 4,
+        "endLine": 4,
+        "endChar": 8
+      },
+      "revId": "d62344b3d26403b9ebbfac2e87fda021bc82f904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
