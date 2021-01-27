@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39cc5e48_a6f9402a",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-27T08:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3459dea7_081c2a2c",
+      "range": {
+        "startLine": 19,
+        "startChar": 28,
+        "endLine": 19,
+        "endChar": 35
+      },
+      "revId": "12acabaed6e50e9ea3a5a07d7a8a737d32fbc254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "063bb30e_02484ff0",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-26T23:42:11Z",
       "side": 1,
       "message": "nit: colon after paren\n\n TODO(blah): blah",
+      "range": {
+        "startLine": 21,
+        "startChar": 14,
+        "endLine": 21,
+        "endChar": 15
+      },
+      "revId": "12acabaed6e50e9ea3a5a07d7a8a737d32fbc254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99c6c054_d2dcc308",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-27T08:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "063bb30e_02484ff0",
       "range": {
         "startLine": 21,
         "startChar": 14,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be51c43_98066c83",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-27T08:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f39a9f8e_b773a254",
+      "range": {
+        "startLine": 22,
+        "startChar": 44,
+        "endLine": 22,
+        "endChar": 47
+      },
+      "revId": "12acabaed6e50e9ea3a5a07d7a8a737d32fbc254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8554863_dc38ad85",
@@ -83,6 +155,24 @@
       "writtenOn": "2021-01-26T23:42:11Z",
       "side": 1,
       "message": "While we have Environment, it\u0027s better not store subnets since it\u0027s not obvious that the Subnets() method is only called once.  A test might change a mock env and not realize that the frontend caches the subnets for example.\n\nOf course, once we get rid of Environment then we can store it.",
+      "revId": "12acabaed6e50e9ea3a5a07d7a8a737d32fbc254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cad80079_dcb0e48e",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-27T08:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8554863_dc38ad85",
       "revId": "12acabaed6e50e9ea3a5a07d7a8a737d32fbc254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -106,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e146065_7b08ec89",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-27T08:52:55Z",
+      "side": 1,
+      "message": "Since this subnet has two backends and we don\u0027t know which one will be assigned, so I just match the prefix to ensure the assigned one is in the subnet.",
+      "parentUuid": "fbff5bb5_5f7d4ce9",
+      "revId": "12acabaed6e50e9ea3a5a07d7a8a737d32fbc254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30aa62cd_f27244a3",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache_test.go",
         "patchSetId": 11
@@ -117,6 +225,24 @@
       "writtenOn": "2021-01-26T23:42:11Z",
       "side": 1,
       "message": "Empty line between functions",
+      "revId": "12acabaed6e50e9ea3a5a07d7a8a737d32fbc254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd1515d1_81029207",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-27T08:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30aa62cd_f27244a3",
       "revId": "12acabaed6e50e9ea3a5a07d7a8a737d32fbc254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +264,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c71604df_0b6f45fb",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-27T08:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a906e0b_390c433d",
+      "revId": "12acabaed6e50e9ea3a5a07d7a8a737d32fbc254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6499eb4b_2beb0aff",
@@ -151,6 +295,24 @@
       "writtenOn": "2021-01-26T23:42:11Z",
       "side": 1,
       "message": "Maybe pass this in as an argument?  It will probably be useful to be configurable, e.g. as we do labpack fork",
+      "revId": "12acabaed6e50e9ea3a5a07d7a8a737d32fbc254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1cd0b4a_896f5205",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/devserverenv.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-27T08:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6499eb4b_2beb0aff",
       "revId": "12acabaed6e50e9ea3a5a07d7a8a737d32fbc254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -172,6 +334,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bbd0c31_ee4606d5",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/devserverenv.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-27T08:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "484d5156_5633a767",
+      "revId": "12acabaed6e50e9ea3a5a07d7a8a737d32fbc254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "429270f6_99483c00",
@@ -185,6 +365,24 @@
       "writtenOn": "2021-01-26T23:42:11Z",
       "side": 1,
       "message": "Empty line between",
+      "revId": "12acabaed6e50e9ea3a5a07d7a8a737d32fbc254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "097bf347_7b460cfa",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/devserverenv.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-27T08:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "429270f6_99483c00",
       "revId": "12acabaed6e50e9ea3a5a07d7a8a737d32fbc254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -206,6 +404,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69546a56_4f30732b",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-27T08:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b727959_a1e8aca7",
+      "revId": "12acabaed6e50e9ea3a5a07d7a8a737d32fbc254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e61a7922_8ab8f171",
@@ -219,6 +435,30 @@
       "writtenOn": "2021-01-26T23:42:11Z",
       "side": 1,
       "message": "This is not the right context to use, consider the timeout on the original CacheForDut RPC vs the timeout on the longrunnng operation.\n\nUnfortunately we delayed adding context to lroMgr.  There should be a context for the operation that syncs the cancellation.  I guess for now you can use context.TODO() or we can fix lroMgr, which needs to be done at some point.",
+      "range": {
+        "startLine": 128,
+        "startChar": 12,
+        "endLine": 128,
+        "endChar": 15
+      },
+      "revId": "12acabaed6e50e9ea3a5a07d7a8a737d32fbc254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2a7ff56_2c387ccd",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-27T08:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e61a7922_8ab8f171",
       "range": {
         "startLine": 128,
         "startChar": 12,
