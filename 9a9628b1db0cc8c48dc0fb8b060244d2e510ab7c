@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea75ad6e_e33d5360",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-01-27T07:18:01Z",
+      "side": 1,
+      "message": "seems failing with `Request was aborted after waiting too long to attempt to service your request.`\n\nmay need to wait for server up?",
+      "parentUuid": "02ff3cf9_475ce7c5",
+      "revId": "9a9628b1db0cc8c48dc0fb8b060244d2e510ab7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a462b286_8cbc3208",
@@ -88,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b121618_2a8b3471",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-01-27T07:18:01Z",
+      "side": 1,
+      "message": "https://chromium-build-stats-staging.appspot.com/ninja_log/2021/01/27/luci-chromium-ci-goma-rbe-xenial-0-nkwx/ninja_log.luci-chromium-ci-goma-rbe-xenial-0-nkwx.chrome-bot.20210126-161420.5228.gz \nfor example",
+      "parentUuid": "37ebbc91_ec5b6481",
+      "revId": "9a9628b1db0cc8c48dc0fb8b060244d2e510ab7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e1c4d43_2da542e9",
@@ -101,6 +137,30 @@
       "writtenOn": "2021-01-27T06:57:39Z",
       "side": 1,
       "message": "no \u0027]\u0027 for this?",
+      "range": {
+        "startLine": 132,
+        "startChar": 83,
+        "endLine": 132,
+        "endChar": 84
+      },
+      "revId": "9a9628b1db0cc8c48dc0fb8b060244d2e510ab7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcdb9174_63fd37f5",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-01-27T07:18:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e1c4d43_2da542e9",
       "range": {
         "startLine": 132,
         "startChar": 83,
