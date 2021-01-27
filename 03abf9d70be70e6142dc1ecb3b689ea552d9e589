@@ -22,6 +22,30 @@
       },
       "revId": "03abf9d70be70e6142dc1ecb3b689ea552d9e589",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35b800c_c821faf6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-01-27T00:47:16Z",
+      "side": 1,
+      "message": "s/listed/listen; maybe \"watch for\" better tho",
+      "parentUuid": "1f53607a_bccf6395",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "03abf9d70be70e6142dc1ecb3b689ea552d9e589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
