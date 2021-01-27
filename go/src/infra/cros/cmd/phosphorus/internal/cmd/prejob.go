@@ -186,18 +186,44 @@ func contains(x, y map[string]string) bool {
 // This function will be obsoleted once runTLSProvision is globally enabled.
 func runProvisionLegacy(ctx context.Context, r phosphorus.PrejobRequest) (*atutil.Result, error) {
 	j := getMainJob(r.Config)
-	var labels []string
+
+	osVersionValue := ""
+	osFirmwareValue := ""
+
 	for k, v := range r.DesiredProvisionableLabels {
-		labels = append(labels, k+":"+v)
+		switch k {
+		case osVersionKey:
+			osVersionValue = v
+		case osFirmwareKey:
+			osFirmwareValue = v
+		default:
+			panic(fmt.Sprintf("You said what (%s)", v))
+		}
 	}
-	subDir := fmt.Sprintf("provision_%s", r.DutHostname)
-	fullPath := filepath.Join(r.Config.Task.ResultsDir, subDir)
+
 	p := &atutil.Provision{
 		Host:       r.DutHostname,
-		Labels:     labels,
-		ResultsDir: fullPath,
+		Labels:     []string{osVersionValue},
+		ResultsDir: filepath.Join(r.Config.Task.ResultsDir, fmt.Sprintf("provision_os_%s", r.DutHostname)),
 	}
 	ar, err := atutil.RunAutoserv(ctx, j, p, os.Stdout)
+	if err != nil {
+		return nil, errors.Annotate(err, "run provision").Err()
+	}
+	if osFirmwareValue == "" {
+		return ar, nil
+	}
+
+	if !ar.Success() {
+		return ar, nil
+	}
+
+	p = &atutil.Provision{
+		Host:       r.DutHostname,
+		Labels:     []string{osFirmwareValue},
+		ResultsDir: filepath.Join(r.Config.Task.ResultsDir, fmt.Sprintf("provision_fwro_%s", r.DutHostname)),
+	}
+	ar, err = atutil.RunAutoserv(ctx, j, p, os.Stdout)
 	if err != nil {
 		return nil, errors.Annotate(err, "run provision").Err()
 	}
@@ -289,6 +315,7 @@ func runTLSProvision(ctx context.Context, r phosphorus.PrejobRequest) (*phosphor
 
 const (
 	osVersionKey         = "cros-version"
+	osFirmwareKey        = "fwro-version"
 	gsImageArchivePrefix = "gs://chromeos-image-archive"
 )
 
