@@ -69,6 +69,23 @@
       "message": "ayatane for lab_inventory\n\ntandrii for others",
       "revId": "a9f5276a8517a249d5dc49a43e0225e61f88fdd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89c8b8a0_44ba5b26",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/mock/swarming.mock.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-27T20:59:56Z",
+      "side": 1,
+      "message": "This is a generated file, so your change may not stick",
+      "revId": "a9f5276a8517a249d5dc49a43e0225e61f88fdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
