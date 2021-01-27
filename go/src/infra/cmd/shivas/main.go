@@ -19,6 +19,7 @@ import (
 	"infra/cmd/shivas/meta"
 	queen_cmds "infra/cmd/shivas/queen/cmds"
 	"infra/cmd/shivas/query"
+	"infra/cmd/shivas/runlocal/cmds/run"
 	"infra/cmd/shivas/site"
 	sw_cmds "infra/cmd/shivas/swarming/cmds"
 	"infra/cmd/shivas/ufs/cmds/operations"
@@ -63,6 +64,8 @@ Full documentation http://go/shivas-cli`,
 			queen_cmds.InspectDuts,
 			queen_cmds.InspectDrones,
 			queen_cmds.PushDuts,
+			subcommands.Section("Local Commands"),
+			run.RunCmd,
 		},
 	}
 }
