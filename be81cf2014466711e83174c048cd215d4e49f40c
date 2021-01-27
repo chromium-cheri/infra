@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f5ce999_6c482a5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-01-27T00:33:10Z",
+      "side": 1,
+      "message": "can we just move the existing adapter out of inv2 to infra/libs/..., then reference it directly?",
+      "revId": "be81cf2014466711e83174c048cd215d4e49f40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
