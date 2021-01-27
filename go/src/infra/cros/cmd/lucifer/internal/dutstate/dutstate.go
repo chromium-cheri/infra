@@ -40,6 +40,12 @@ var specialEvents = map[event.Event]bool{
 	event.HostNeedsDeploy:       true,
 }
 
+// successfulEvents represents list of Events considered successful result of process.
+var successfulEvents = map[event.Event]bool{
+	event.HostNeedsReplacement: true,
+	event.HostNeedsDeploy:      true,
+}
+
 // convertDUTStateToEvent converts DUT state to the Event.
 //
 // The Event has to be present specialEvents set.
@@ -54,4 +60,16 @@ func convertDUTStateToEvent(state string) event.Event {
 	}
 	log.Printf("unexpected DUT state: %q", state)
 	return ""
+}
+
+// IsSuccessState checks if the state is successful state.
+//
+// Only for state read from dut_state.repair file.
+func IsSuccessState(e event.Event) bool {
+	if e != "" {
+		if _, ok := successfulEvents[e]; ok {
+			return true
+		}
+	}
+	return false
 }
