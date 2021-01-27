@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a849978_4108d0b1",
+        "filename": "go/src/infra/cros/cmd/lucifer/admintaskcmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-27T05:56:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efda3746_27cbbd9c",
+      "revId": "3d323626cdee4e07fdb77bc5c93c127ef8333fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00f4e143_0f1a8e33",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-01-21T22:26:16Z",
       "side": 1,
       "message": "Don\u0027t overload the meaning like this.\n\nIt\u0027s better to make a separate map called successfulEvents, or use an info struct\n\n var events \u003d map[event.Event]struct{\n  IsDutStateEvent bool\n  IsRepairTaskSuccess bool\n }",
+      "revId": "3d323626cdee4e07fdb77bc5c93c127ef8333fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "518b3ec5_3786e356",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/dutstate/dutstate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-01-27T05:56:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00f4e143_0f1a8e33",
       "revId": "3d323626cdee4e07fdb77bc5c93c127ef8333fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
