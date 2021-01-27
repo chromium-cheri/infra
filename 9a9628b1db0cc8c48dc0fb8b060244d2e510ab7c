@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "585e7f84_f159c53e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-01-27T07:33:57Z",
+      "side": 1,
+      "message": "I\u0027m afraid 500 error for pubsub might cause this...\n\nfailed to put BigQuery: googleapi: Error 404: Not found: Table chromium-build-stats-staging:ninjalog.ninjalog, notFound\n\n?",
+      "parentUuid": "3dd3bd2c_937c47ac",
+      "revId": "9a9628b1db0cc8c48dc0fb8b060244d2e510ab7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a462b286_8cbc3208",
