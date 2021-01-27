@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb468db3_150357e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-27T23:51:17Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "2b122cd8_b785f73c",
+      "revId": "3e3d94feeac84152ce0c50c727f78fb6a7cb8c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65eb4989_7bee6e58",
@@ -89,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5014278_87bbe71c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/chromeos_device_data.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-27T23:51:17Z",
+      "side": 1,
+      "message": "Done. Tested that ignores new fields.",
+      "parentUuid": "e21205cc_c94df074",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 5
+      },
+      "revId": "3e3d94feeac84152ce0c50c727f78fb6a7cb8c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edc4bbdb_bd17b42e",
@@ -102,6 +144,24 @@
       "writtenOn": "2021-01-27T00:32:23Z",
       "side": 1,
       "message": "should be merged with https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/dut.go;l\u003d349?q\u003dCrosInventoryInterfaceFactory\u0026sq\u003dpackage:%5Echromium_infra$",
+      "revId": "3e3d94feeac84152ce0c50c727f78fb6a7cb8c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9939d563_05198f9b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/chromeos_device_data.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-27T23:51:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edc4bbdb_bd17b42e",
       "revId": "3e3d94feeac84152ce0c50c727f78fb6a7cb8c37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
