@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df8335cb_0f2f6dfd",
+        "filename": "go/src/infra/unifiedfleet/app/controller/chromeos_device_data.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-01-27T00:27:17Z",
+      "side": 1,
+      "message": "could we just merge this with dut.go? they\u0027re similar",
+      "revId": "db34d7085aa7ddc21b6553178ffac43ace712723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
