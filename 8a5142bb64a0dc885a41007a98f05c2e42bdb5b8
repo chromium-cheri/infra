@@ -22,6 +22,30 @@
       },
       "revId": "8a5142bb64a0dc885a41007a98f05c2e42bdb5b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a9991d_f9b9f07b",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/bot/internal-print-bot-info.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-28T07:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fb685ee_729847a3",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "8a5142bb64a0dc885a41007a98f05c2e42bdb5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
