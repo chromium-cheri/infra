@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee235d4_86bd31c4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-28T00:56:29Z",
+      "side": 1,
+      "message": "Return err on hostname \u003d\u003d id \u003d\u003d \"\"",
+      "revId": "ed445c339e679505ae612c0701d8458c0ef592b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "947cbeae_a53422a5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-28T00:56:29Z",
+      "side": 1,
+      "message": "Why return incomplete data from here?. Is it better than returning error?",
+      "range": {
+        "startLine": 619,
+        "startChar": 1,
+        "endLine": 625,
+        "endChar": 2
+      },
+      "revId": "ed445c339e679505ae612c0701d8458c0ef592b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04a90a71_8081e752",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-28T00:56:29Z",
+      "side": 1,
+      "message": "Does it work if one of the protos is updated with a new field? If not we should either avoid doing it this way or put a comment on our protos file",
+      "range": {
+        "startLine": 668,
+        "startChar": 0,
+        "endLine": 670,
+        "endChar": 35
+      },
+      "revId": "ed445c339e679505ae612c0701d8458c0ef592b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
