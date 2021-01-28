@@ -69,14 +69,70 @@ var bannedCPPBaseTestFileWords = []string{
 	"runner",
 	"util",
 
-	// These are concrete test file names that have main() function.
-	"api_bindings_system_unittest",
-	"extension_settings_browsertest",
-	"gles2_cmd_decoder_unittest",
-	"media_router_integration_browsertest",
-	"mojo_core_unittest",
-	"site_per_process_browsertest",
-	"vaapi_unittest",
+	// These are concrete test file names that have a main() function or
+	// get included by other test files.
+	"chrome/browser/ash/accessibility/spoken_feedback_browsertest",
+	"chrome/browser/chromeos/extensions/default_keyboard_extension_browser_test",
+	"chrome/browser/download/download_browsertest",
+	"chrome/browser/extensions/extension_prefs_unittest",
+	"chrome/browser/profiles/profile_info_cache_unittest",
+	"chrome/browser/ui/browser_navigator_browsertest",
+	"chrome/browser/ui/exclusive_access/fullscreen_controller_state_tests",
+	"chrome/browser/ui/tab_modal_confirm_dialog_browsertest",
+	"chrome/browser/ui/toolbar/browser_actions_bar_browsertest",
+	"chrome/browser/ui/toolbar/toolbar_actions_bar_unittest",
+	"chrome/browser/ui/views/tabs/tab_drag_controller_interactive_uitest",
+	"chrome/browser/ui/webui/extensions/extension_settings_browsertest",
+	"chrome/browser/ui/webui/identity_internals_ui_browsertest",
+	"chrome/browser/web_applications/system_web_app_manager_browsertest",
+	"chromeos/components/help_app_ui/test/help_app_ui_browsertest",
+	"chromeos/components/media_app_ui/test/media_app_ui_browsertest",
+	"chromeos/components/telemetry_extension_ui/test/telemetry_extension_ui_browsertest",
+	"chromeos/printing/uri_unittest",
+	"chrome/test/data/webui/async_gen",
+	"chrome/test/media_router/media_router_integration_browsertest",
+	"chrome/updater/test/integration_tests",
+	"components/invalidation/impl/invalidation_service_test_template",
+	"components/password_manager/core/browser/password_store_origin_unittest",
+	"components/update_client/component_patcher_unittest",
+	"content/browser/accessibility/hit_testing_browsertest",
+	"content/browser/keyboard_lock_browsertest",
+	"content/browser/media/media_browsertest",
+	"content/browser/net/trust_token_browsertest",
+	"content/browser/pointer_lock_browsertest",
+	"content/browser/site_per_process_browsertest",
+	"extensions/browser/guest_view/web_view/web_view_apitest",
+	"extensions/renderer/bindings/api_bindings_system_unittest",
+	"google_apis/google_api_keys_unittest",
+	"gpu/command_buffer/client/gles2_implementation_unittest_autogen",
+	"gpu/command_buffer/client/raster_implementation_unittest_autogen",
+	"gpu/command_buffer/service/gles2_cmd_decoder_unittest",
+	"gpu/command_buffer/tests/webgpu_test",
+	"gpu/ipc/client/gpu_context_tests",
+	"headless/test/headless_protocol_browsertest",
+	"ipc/ipc_sync_message_unittest",
+	"media/gpu/vaapi/vaapi_unittest",
+	"mojo/core/mojo_core_unittest",
+	"net/cert/internal/cert_issuer_source_sync_unittest",
+	"net/cookies/cookie_store_change_unittest",
+	"net/cookies/cookie_store_unittest",
+	"net/ftp/ftp_directory_listing_parser_unittest",
+	"sandbox/win/src/sync_policy_test",
+	"services/network/public/cpp/is_potentially_trustworthy_unittest",
+	"storage/browser/file_system/file_stream_reader_test",
+	"storage/browser/file_system/file_stream_writer_test",
+	"third_party/blink/renderer/core/paint/paint_and_raster_invalidation_test",
+	"third_party/blink/renderer/core/paint/paint_controller_paint_test",
+	"third_party/blink/renderer/core/paint/paint_property_tree_builder_test",
+	"third_party/blink/renderer/core/workers/dedicated_worker_test",
+	"third_party/blink/renderer/modules/accessibility/testing/accessibility_selection_test",
+	"third_party/blink/renderer/modules/accessibility/testing/accessibility_test",
+	"third_party/blink/renderer/modules/peerconnection/rtc_ice_transport_test",
+	"third_party/blink/renderer/platform/graphics/paint/paint_controller_test",
+	"ui/accessibility/platform/ax_platform_node_win_unittest",
+	"ui/gl/test/gl_image_test_template",
+	"url/gurl_abstract_tests",
+	"url/origin_abstract_tests",
 }
 
 func init() {
@@ -84,9 +140,9 @@ func init() {
 
 	// Ensure bannedTestFileWords contain only alphanumeric runes, otherwise
 	// regexp below won't work correctly.
-	nonAlphanumeric := regexp.MustCompile(`\W`)
+	alphanumeric := regexp.MustCompile(`^[\w/]+$`)
 	for _, w := range bannedCPPBaseTestFileWords {
-		if nonAlphanumeric.MatchString(w) {
+		if !alphanumeric.MatchString(w) {
 			panic("bad word: " + w)
 		}
 	}
