@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "548494e0_f4625ab4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-01-28T23:35:23Z",
+      "side": 1,
+      "message": "good to go once dut is changed to DUT",
+      "revId": "6a0477867b7508dc8a7847e9bf0d73c9259f008d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7659747f_66bb8219",
