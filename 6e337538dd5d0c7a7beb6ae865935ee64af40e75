@@ -39,6 +39,30 @@
       },
       "revId": "6e337538dd5d0c7a7beb6ae865935ee64af40e75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d39bb09b_d1e49670",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/devserverenv.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-01-28T07:21:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e8e2fd1_a061e60c",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "6e337538dd5d0c7a7beb6ae865935ee64af40e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
