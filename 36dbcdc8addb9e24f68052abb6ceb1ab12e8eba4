@@ -16,6 +16,24 @@
       "message": "Why thread is not sorted by numerical order?\nhttps://screenshot.googleplex.com/4ftUNjBt8LQXnCx",
       "revId": "36dbcdc8addb9e24f68052abb6ceb1ab12e8eba4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3475b3a7_6bbe63e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-01-28T04:38:38Z",
+      "side": 1,
+      "message": "I don\u0027t know. It\u0027s totally handled in ui.perfetto.dev.\n\nprimiano should know?",
+      "parentUuid": "b4b916d3_6e48c495",
+      "revId": "36dbcdc8addb9e24f68052abb6ceb1ab12e8eba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
