@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7659747f_66bb8219",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-01-28T23:35:10Z",
+      "side": 1,
+      "message": "it should be capitalized though. https://moma.corp.google.com/glossary/term/11fzf2868b",
+      "range": {
+        "startLine": 81,
+        "startChar": 22,
+        "endLine": 81,
+        "endChar": 25
+      },
+      "revId": "6a0477867b7508dc8a7847e9bf0d73c9259f008d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
