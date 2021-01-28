@@ -57,6 +57,30 @@
       },
       "revId": "36dbcdc8addb9e24f68052abb6ceb1ab12e8eba4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "390f3012_277fd398",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-01-28T06:38:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7958215_9dd1ce71",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 34
+      },
+      "revId": "36dbcdc8addb9e24f68052abb6ceb1ab12e8eba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
