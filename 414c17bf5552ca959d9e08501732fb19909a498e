@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4731547e_9fd807c6",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/device/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-28T03:42:47Z",
+      "side": 1,
+      "message": "Ill do it in a different CL for all the protos under\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/api/v1/models/chromeos/",
+      "parentUuid": "10ba3738_8394761a",
+      "revId": "414c17bf5552ca959d9e08501732fb19909a498e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48a568a9_24e064cd",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2021-01-28T00:40:35Z",
       "side": 1,
       "message": "What is chromeos device id?.",
+      "range": {
+        "startLine": 1854,
+        "startChar": 2,
+        "endLine": 1854,
+        "endChar": 32
+      },
+      "revId": "414c17bf5552ca959d9e08501732fb19909a498e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5641bf59_b1bbaea6",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1854,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-01-28T03:42:47Z",
+      "side": 1,
+      "message": "Its the asset id.\n\nKeeping the name similar to\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto;l\u003d213\n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto;l\u003d221",
+      "parentUuid": "48a568a9_24e064cd",
       "range": {
         "startLine": 1854,
         "startChar": 2,
