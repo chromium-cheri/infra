@@ -57,6 +57,9 @@ _SOURCE_FILE_GS_BUCKET = 'source-files-for-coverage'
 # The regex to extract the luci project name from the url path.
 _LUCI_PROJECT_REGEX = re.compile(r'^/p/(.+)/coverage.*')
 
+# Acceptable level of coverage in a file
+_MIN_ABS_COVERAGE_RATIO = 0.7
+
 
 def _GetAllowedGitilesConfigs():
   """Returns the set of valid gitiles configurations.
@@ -463,7 +466,6 @@ def _GetFileContentFromGitiles(report, file_path,
   repo = CachedGitilesRepository(FinditHttpClient(), dependency.project_url)
   return repo.GetSource(relative_file_path, revision)
 
-
 def _CreateBigqueryRow(commit, commit_timestamp, builder, path, summaries,
                        mimic_builder_name, component, team, actual_data_type):
   """Create a bigquery row containing coverage data.
@@ -497,6 +499,27 @@ def _CreateBigqueryRow(commit, commit_timestamp, builder, path, summaries,
 
   return row
 
+
+def _CreateBigqueryRowForLowCoverage(commit, commit_timestamp, builder,  file_coverage_data):
+  """Create a bigquery row if the 
+  
+  
+  """
+  for metric in file_coverage_data['summaries']:
+    if metric['name'] == 'line':
+      total_lines = metric['total']
+      covered_lines = metric['covered']
+      break
+  if covered_lines / float(total_lines) < _MIN_ABS_COVERAGE_RATIO:
+    return {
+        'project': commit.project,
+        'revision': commit.id,
+        'path': group_data['path'][2:],
+        'total_lines': total_lines,
+        'covered_lines': covered_lines,
+        'commit_timestamp': commit_timestamp,
+        'builder': builder
+    }
 
 def _IsReportSuspicious(report):
   """Returns True if the newly generated report is suspicious to be incorrect.
@@ -580,6 +603,7 @@ class ProcessCodeCoverageData(BaseHandler):
 
   def _ProcessFullRepositoryData(self, commit, data, full_gs_metadata_dir,
                                  builder, build_id, mimic_builder_name):
+    logging.info("coverage data izzzz")
     # Load the commit log first so that we could fail fast before redo all.
     repo_url = 'https://%s/%s.git' % (commit.host, commit.project)
     change_log = CachedGitilesRepository(FinditHttpClient(),
@@ -613,6 +637,7 @@ class ProcessCodeCoverageData(BaseHandler):
 
     component_bq_rows = []
     directory_bq_rows = []
+    files_low_coverage_bq_rows = []
     # Save the file-level, directory-level and line-level coverage data.
     for data_type in ('dirs', 'components', 'files', 'file_shards'):
       sub_data = data.get(data_type)
@@ -663,11 +688,11 @@ class ProcessCodeCoverageData(BaseHandler):
                 'summaries': group_data['summaries'],
             })
 
-          if actual_data_type == 'files' and group_data.get('revision', ''):
-            self._FetchAndSaveFileIfNecessary(report, group_data['path'],
-                                              group_data['revision'])
-
           if actual_data_type == 'files':
+            if group_data.get('revision', ''):
+              self._FetchAndSaveFileIfNecessary(report, group_data['path'],
+                                                group_data['revision'])
+            logging.info(group_data)
             coverage_data = FileCoverageData.Create(
                 server_host=commit.host,
                 project=commit.project,
@@ -677,6 +702,11 @@ class ProcessCodeCoverageData(BaseHandler):
                 bucket=builder.bucket,
                 builder=mimic_builder_name,
                 data=group_data)
+
+            bq_row = _CreateBigqueryRowForLowCoverage(commit, change_log.committer.time,
+                                        mimic_builder_name, group_data)
+            if bq_row:
+              files_low_coverage_bq_rows.append(bq_row)
           else:
             coverage_data = SummaryCoverageData.Create(
                 server_host=commit.host,
@@ -688,7 +718,6 @@ class ProcessCodeCoverageData(BaseHandler):
                 bucket=builder.bucket,
                 builder=mimic_builder_name,
                 data=group_data)
-
             path = group_data['path']
             bq_row = _CreateBigqueryRow(
                 commit, change_log.committer.time, builder, group_data['path'],
@@ -705,6 +734,10 @@ class ProcessCodeCoverageData(BaseHandler):
         del dataset  # Explicitly release memory.
       FlushEntries(entities, total, last=True)
 
+      if files_low_coverage_bq_rows:
+        bq.ReportRowsToBigquery(files_low_coverage_bq_rows, 'find-it-for-me-staging',
+                                'code_coverage_summaries',
+                                'files_low_abs_coverage')
       if directory_bq_rows:
         bq.ReportRowsToBigquery(directory_bq_rows, 'findit-for-me',
                                 'code_coverage_summaries', 'directories')
