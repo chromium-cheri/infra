@@ -331,6 +331,8 @@ export class MrListPage extends connectStore(LitElement) {
 
   /** @override */
   updated(changedProperties) {
+    this._measureIssueListLoadTime(changedProperties);
+
     if (changedProperties.has('_fetchingIssueList')) {
       const wasFetching = changedProperties.get('_fetchingIssueList');
       const isFetching = this._fetchingIssueList;
@@ -356,6 +358,43 @@ export class MrListPage extends connectStore(LitElement) {
 
     const shouldRefresh = this._shouldRefresh(changedProperties);
     if (shouldRefresh) this.refresh();
+  }
+
+  async _measureIssueListLoadTime(changedProperties) {
+    if (!changedProperties.has('issues')) {
+      return;
+    }
+
+    if (!changedProperties.get('issues')) {
+      // Ignore initial initialization from the constructer where
+      // 'issues' is set from undefined to an empty array.
+      return;
+    }
+
+    const fullAppload = ui.navigationCount(store.getState()) == 1;
+    const startMark = fullppLoad ? undefined : 'start load issue list page';
+
+    await Promise.all(_subtreeUpdateComplete(this));
+
+    const endMark = 'finish load list of issues';
+    performance.mark(endMark);
+
+    const measurementType = fullAppLoad ? 'from outside app' : 'within app';
+    const measurementName = `load list of issues (${measurementType})`;
+    performance.measure(measurementName, startMark, endMark);
+
+    const measurememnt = performance.getEntriessByName(measurementName)[0].duration;
+    window.getTSMonClient().recordIssueListLoadTiming(measure, fullAppLoad);
+
+    // Be sure to clear this mark even on full page navigation.
+    performance.clearMarks('start load issue list page');
+    performance.clearMarks(endMark);
+    performance.clearMeasures(measurementName);
+  }
+
+  function _subtreeUpdateComplete(element) {
+    if (!(element.shadowRoot && element.updateComplete)) {
+      return [];
   }
 
   /**
