@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84bec2da_b65aac6d",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-01-28T06:53:19Z",
+      "side": 1,
+      "message": "after this change, this function will return the same stuff as getUFSDutComponentStateFromSpecs() right?",
+      "revId": "4c6300b9994e5ea4ff9c3040e352614018ffe947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
