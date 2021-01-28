@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10ba3738_8394761a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/device/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-01-28T00:59:24Z",
+      "side": 1,
+      "message": "Add comment that this file must be in sync with https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:infra/proto/src/device/config.proto. Do the same for others",
+      "revId": "414c17bf5552ca959d9e08501732fb19909a498e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48a568a9_24e064cd",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
         "patchSetId": 4
