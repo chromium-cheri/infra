@@ -34,6 +34,29 @@
       "parentUuid": "b4b916d3_6e48c495",
       "revId": "36dbcdc8addb9e24f68052abb6ceb1ab12e8eba4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7958215_9dd1ce71",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-01-28T05:43:10Z",
+      "side": 1,
+      "message": "Sorry, my comment may make things complicated.\nThe recursive setupTrace() call may be problematic. So it\u0027s ok to ask users to reload the page, IMO.\n\nMy proposal is something like this.\n\ne.g.\ndocument.AddEventListener(\u0027DOMContentLoaded\u0027, () \u003d\u003e { // wait until the DOM gets ready.\n  const openButton \u003d document.getElementById(\u0027open-button\u0027);  \n\n  loadTrace().then((response) \u003d\u003e {\n    if (!response.ok) {\n      openButton.innerText \u003d \"Failed to fetch trace data. Please reload the page.\" // show error message to user if necessary.\n      throw new Error(\"...\");\n    }\n    ...\n  }).then((trace) \u003d\u003e {\n    // store fetched trace somewhere.\n    window.trace \u003d trace;\n\n    // enable the button.\n    openButton.innerText \u003d \"open trace on ui.perefetto.dev\";\n    openButton.disabled \u003d false; \n  });\n\n  // Register click event independently.\n  openButton.addEventListener(\u0027click\u0027, (e) \u003d\u003e {\n    if (!windows.trace) return; // do nothing until the trace data gets ready.\n    openPerfetto(window.trace);\n  });\n});",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 34
+      },
+      "revId": "36dbcdc8addb9e24f68052abb6ceb1ab12e8eba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
