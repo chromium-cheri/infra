@@ -3,6 +3,109 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c7d628f_7cf4394d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-28T00:33:52Z",
+      "side": 1,
+      "message": "fix typo",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "fde6671a9f1e233276671e53c5d3b72d9093abec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3648157_232734f4",
+        "filename": "go/src/infra/cros/tlslib/metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-28T00:33:52Z",
+      "side": 1,
+      "message": "need something less ambiguous, like cros-tls\n\nAlso may as well inline the constant.",
+      "range": {
+        "startLine": 13,
+        "startChar": 18,
+        "endLine": 13,
+        "endChar": 21
+      },
+      "revId": "fde6671a9f1e233276671e53c5d3b72d9093abec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e7efdaa_ffb691e5",
+        "filename": "go/src/infra/cros/tlslib/metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-28T00:33:52Z",
+      "side": 1,
+      "message": "naming style: newTsmonFlags",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "fde6671a9f1e233276671e53c5d3b72d9093abec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc55f91_89023563",
+        "filename": "go/src/infra/cros/tlslib/metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-28T00:33:52Z",
+      "side": 1,
+      "message": "You probably don\u0027t want manual flush?",
+      "revId": "fde6671a9f1e233276671e53c5d3b72d9093abec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c84ccb30_5f756b68",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-28T00:33:52Z",
+      "side": 1,
+      "message": "This won\u0027t work because the context here is not the same context that was used to initialize tsmon, you need to use s.ctx (and as a TODO pass s.ctx through lroMgr so the longrunning operation cancellation works too).",
+      "revId": "fde6671a9f1e233276671e53c5d3b72d9093abec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aaf99449_85b11970",
         "filename": "go/src/infra/cros/tlslib/server.go",
         "patchSetId": 4
@@ -20,6 +123,47 @@
         "endLine": 54,
         "endChar": 34
       },
+      "revId": "fde6671a9f1e233276671e53c5d3b72d9093abec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "464f92e3_6bf45ac1",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-28T00:33:52Z",
+      "side": 1,
+      "message": "Pass it in as an argument.",
+      "parentUuid": "aaf99449_85b11970",
+      "range": {
+        "startLine": 54,
+        "startChar": 14,
+        "endLine": 54,
+        "endChar": 34
+      },
+      "revId": "fde6671a9f1e233276671e53c5d3b72d9093abec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c754b2_359333d8",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-01-28T00:33:52Z",
+      "side": 1,
+      "message": "shutdown should be after grpc server stop",
       "revId": "fde6671a9f1e233276671e53c5d3b72d9093abec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
