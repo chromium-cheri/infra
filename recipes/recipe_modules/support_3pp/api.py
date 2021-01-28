@@ -680,6 +680,9 @@ class Support3ppApi(recipe_api.RecipeApi):
       * platform (str) - If specified, the CIPD ${platform} to build for.
         If unspecified, this will be the appropriate CIPD ${platform} for the
         current host machine.
+      * force_build (bool) - If True, all applicable packages and their
+        dependencies will be built, regardless of the presence in CIPD. And the
+        their source and built results will not be uploaded to CIPD
 
     Returns (list[(cipd_pkg, cipd_version)], set[str]) of built CIPD packages
     and their tagged versions, as well as a list of unsupported packages.
