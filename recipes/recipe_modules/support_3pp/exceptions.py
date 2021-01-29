@@ -10,3 +10,11 @@ class DuplicatePackage(Exception):
 
 class UnsupportedPackagePlatform(Exception):
   pass
+
+
+class MissingOrEmptySpec(Exception):
+  pass
+
+
+class MissingCpeBaseAddress(Exception):
+  pass

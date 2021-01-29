@@ -309,7 +309,8 @@ from recipe_engine import recipe_api
 from .resolved_spec import (ResolvedSpec, parse_name_version, tool_platform,
                             get_cipd_pkg_name)
 from .resolved_spec import platform_for_host
-from .exceptions import BadParse, DuplicatePackage, UnsupportedPackagePlatform
+from .exceptions import BadParse, DuplicatePackage, MissingCpeBaseAddress
+from .exceptions import MissingOrEmptySpec, UnsupportedPackagePlatform
 
 from . import create
 from . import cipd_spec
@@ -451,6 +452,8 @@ class Support3ppApi(recipe_api.RecipeApi):
 
   BadParse = BadParse
   DuplicatePackage = DuplicatePackage
+  MissingCpeBaseAddress = MissingCpeBaseAddress
+  MissingOrEmptySpec = MissingOrEmptySpec
   UnsupportedPackagePlatform = UnsupportedPackagePlatform
 
   def _resolve_for(self, cipd_pkg_name, platform):
@@ -587,7 +590,7 @@ class Support3ppApi(recipe_api.RecipeApi):
 
     discovered = set()
 
-    with self.m.step.nest('load package specs'):
+    with self.m.step.nest('load package specs') as presentation:
       for spec_path in known_package_specs:
         # For foo/bar/3pp.pb:
         #   * the pkg_name is "bar"
@@ -598,26 +601,8 @@ class Support3ppApi(recipe_api.RecipeApi):
 
         # Relative path to the base_path (splitted in list)
         spec_path_rel = self.m.path.relpath(spec_path, base_path)
-        spec_path_rel_pieces = spec_path_rel.split(self.m.path.sep)
-        pkg_dir = base_path.join(*spec_path_rel_pieces[:-1])
-        try:
-          pkg_name = spec_path_rel_pieces[-2]
-          if pkg_name == '3pp':
-            pkg_name = spec_path_rel_pieces[-3]
-        except IndexError:
-          raise Exception('Fail to get package name from %r. Expecting '
-                          'the spec PB in a deeper folder' % spec_path)
-
-        data = self.m.file.read_text('read %r' % spec_path_rel, spec_path)
-        if not data:
-          self.m.step.active_result.presentation.status = self.m.step.FAILURE
-          raise self.m.step.StepFailure('Bad spec PB for %r' % pkg_name)
-
-        try:
-          pkg_spec = textpb.Merge(data, Spec())
-        except Exception as ex:
-          raise BadParse('While adding %r: %r' % (spec_path_rel, str(ex)))
-
+        pkg_name = self._find_package_name(spec_path_rel)
+        pkg_spec = self._load_spec(spec_path, spec_path_rel, presentation)
         # CIPD package name, excluding the package_prefix and platform suffix
         cipd_pkg_name = get_cipd_pkg_name(
             [pkg_spec.upload.pkg_prefix, pkg_name])
@@ -626,6 +611,7 @@ class Support3ppApi(recipe_api.RecipeApi):
             raise DuplicatePackage(cipd_pkg_name)
         else:
           # Add package hash each time recipe loads a new package
+          pkg_dir = base_path.join(*spec_path_rel.split(self.m.path.sep)[:-1])
           self._infra_3pp_hash.update(self.m.file.compute_hash(
               'Compute hash for %r' % cipd_pkg_name, [pkg_dir],
               self.m.path['start_dir'], 'deadbeef'))
@@ -711,3 +697,59 @@ class Support3ppApi(recipe_api.RecipeApi):
       for spec, version in sorted(expanded_build_plan):
         ret.append(self._build_resolved_spec(spec, version, force_build))
     return ret, unsupported
+
+  def _load_spec(self, spec_path, display_path, presentation):
+    """Loads and parses a 3pp spec file.
+
+    Args:
+      * spec_path (Path) - A spec file to load.
+      * display_path (str) - A human-friendly name for the spec path.
+      * presentation (step_data.Presentation) - To update with status.
+
+    On success, returns a Spec proto. On failure, sets presentation.status
+    to FAILURE and raises an appropriate exception.
+    """
+    data = self.m.file.read_text('read %r' % display_path, spec_path)
+    if not data:
+      presentation.status = self.m.step.FAILURE
+      raise MissingOrEmptySpec('%r' % display_path)
+
+    try:
+      parsed_spec = textpb.Merge(data, Spec())
+    except Exception as ex:
+      presentation.status = self.m.step.FAILURE
+      raise BadParse('While parsing %r: %r' % (display_path, str(ex)))
+    return parsed_spec
+
+  def _find_package_name(self, spec_path):
+    """Given a spec file path, extracts the leaf package name.
+
+    Args:
+      * spec_path (Path) - A spec file path
+
+    Returns: the package name (str).
+    """
+    spec_path_pieces = spec_path.split(self.m.path.sep)
+    try:
+      pkg_name = spec_path_pieces[-2]
+      if pkg_name == '3pp':
+        pkg_name = spec_path_pieces[-3]
+    except IndexError:
+      raise Exception('Fail to get package name from %r. Expecting '
+                      'the spec PB in a deeper folder' % spec_path)
+    return pkg_name
+
+  def validate_specs(self, spec_paths=()):
+    """Validates a list of 3pp specs, for example as a presubmit test.
+
+      Args:
+        * spec_paths (seq[Path]) - A sequence of spec files to validate.
+      """
+    with self.m.step.nest('Validate 3pp specs') as presentation:
+      for spec_path in spec_paths:
+        parsed_spec = self._load_spec(spec_path,
+                                      self._find_package_name(str(spec_path)),
+                                      presentation)
+        for spec_create in parsed_spec.create:
+          if not spec_create.source.cpe_base_address:
+            raise MissingCpeBaseAddress('%r' % spec_path)
