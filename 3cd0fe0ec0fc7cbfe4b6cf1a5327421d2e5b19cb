@@ -33,6 +33,41 @@
       "message": "https://chromium-build-stats-staging.appspot.com/ninja_log/2021/01/27/luci-chromium-ci-goma-rbe-xenial-0-nkwx/ninja_log.luci-chromium-ci-goma-rbe-xenial-0-nkwx.chrome-bot.20210126-161420.5228.gz\nfor example",
       "revId": "3cd0fe0ec0fc7cbfe4b6cf1a5327421d2e5b19cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6075bb93_f81a2e09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-01-29T04:10:08Z",
+      "side": 1,
+      "message": "Is it possible to disable loading question in perfetto?",
+      "parentUuid": "5f88a088_4241b1ad",
+      "revId": "3cd0fe0ec0fc7cbfe4b6cf1a5327421d2e5b19cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "430c10ef_71148b89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-01-29T04:10:08Z",
+      "side": 1,
+      "message": "Can we wait until when existing vewer actually stop working?",
+      "revId": "3cd0fe0ec0fc7cbfe4b6cf1a5327421d2e5b19cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
