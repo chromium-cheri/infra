@@ -68,6 +68,46 @@
       "message": "Can we wait until when existing vewer actually stop working?",
       "revId": "3cd0fe0ec0fc7cbfe4b6cf1a5327421d2e5b19cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc682b7a_2921f5db",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-01-29T04:10:58Z",
+      "side": 1,
+      "message": "Add \"(sort by end)\" to the button text.",
+      "range": {
+        "startLine": 155,
+        "startChar": 79,
+        "endLine": 155,
+        "endChar": 80
+      },
+      "revId": "3cd0fe0ec0fc7cbfe4b6cf1a5327421d2e5b19cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9960855_30e2ae8e",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-01-29T04:10:58Z",
+      "side": 1,
+      "message": "nit: define this template close to other templates.",
+      "revId": "3cd0fe0ec0fc7cbfe4b6cf1a5327421d2e5b19cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
