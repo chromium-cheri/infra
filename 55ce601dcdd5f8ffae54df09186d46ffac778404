@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f67e3d1a_263f3ff8",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-29T22:22:33Z",
+      "side": 1,
+      "message": "Should work, but skipping in this CL to avoid unrelated logic changes.\n\n(this is just moved from below).",
+      "parentUuid": "0392aa87_0e123aab",
+      "range": {
+        "startLine": 275,
+        "startChar": 18,
+        "endLine": 275,
+        "endChar": 29
+      },
+      "revId": "55ce601dcdd5f8ffae54df09186d46ffac778404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d26d979_b4d6f7c2",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob_test.go",
         "patchSetId": 2
@@ -54,6 +78,24 @@
       "writtenOn": "2021-01-29T01:12:41Z",
       "side": 1,
       "message": "extra newline",
+      "revId": "55ce601dcdd5f8ffae54df09186d46ffac778404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a48451bb_f7e0f651",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-29T22:22:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d26d979_b4d6f7c2",
       "revId": "55ce601dcdd5f8ffae54df09186d46ffac778404",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
