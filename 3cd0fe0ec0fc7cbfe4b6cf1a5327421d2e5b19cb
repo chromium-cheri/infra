@@ -70,6 +70,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc9553d2_aca30505",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-01-29T04:21:09Z",
+      "side": 1,
+      "message": "primaio said no\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2652185/7#message-b3373fdda3f4b1b6fcdc739a80a98ba3f7d1769f",
+      "parentUuid": "6075bb93_f81a2e09",
+      "revId": "3cd0fe0ec0fc7cbfe4b6cf1a5327421d2e5b19cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67430a9e_8d70da49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-01-29T04:21:09Z",
+      "side": 1,
+      "message": "why?\n\nlegacy UI is available on ui.perfetto.dev.",
+      "parentUuid": "430c10ef_71148b89",
+      "revId": "3cd0fe0ec0fc7cbfe4b6cf1a5327421d2e5b19cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc682b7a_2921f5db",
@@ -93,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baea9461_9214b88f",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-01-29T04:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc682b7a_2921f5db",
+      "range": {
+        "startLine": 155,
+        "startChar": 79,
+        "endLine": 155,
+        "endChar": 80
+      },
+      "revId": "3cd0fe0ec0fc7cbfe4b6cf1a5327421d2e5b19cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9960855_30e2ae8e",
@@ -106,6 +166,24 @@
       "writtenOn": "2021-01-29T04:10:58Z",
       "side": 1,
       "message": "nit: define this template close to other templates.",
+      "revId": "3cd0fe0ec0fc7cbfe4b6cf1a5327421d2e5b19cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99ba538_ee786bbf",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-01-29T04:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9960855_30e2ae8e",
       "revId": "3cd0fe0ec0fc7cbfe4b6cf1a5327421d2e5b19cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
