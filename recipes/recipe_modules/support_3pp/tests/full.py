@@ -439,13 +439,12 @@ def GenTests(api):
       + api.post_process(post_process.DropExpectation)
   )
 
-  yield (api.test('empty-spec')
-      + api.properties(GOOS='linux', GOARCH='amd64')
-      + api.step_data('find package specs',
-                      api.file.glob_paths(['empty/3pp.pb']))
-      + api.post_process(post_process.StatusFailure)
-      + api.post_process(post_process.DropExpectation)
-  )
+  yield (api.test('empty-spec') + api.properties(GOOS='linux', GOARCH='amd64') +
+         api.step_data('find package specs',
+                       api.file.glob_paths(['empty/3pp.pb'])) +
+         api.expect_exception('MissingOrEmptySpec') +
+         api.post_process(post_process.StatusException) +
+         api.post_process(post_process.DropExpectation))
 
   yield (api.test('bad-spec')
       + api.properties(GOOS='linux', GOARCH='amd64')
