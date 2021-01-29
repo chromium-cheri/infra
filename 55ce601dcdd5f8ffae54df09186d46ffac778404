@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df57431_f6858929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-01-29T00:11:31Z",
+      "side": 1,
+      "message": "Also a step towards plumbing through lacros provision.\n\nThat\u0027ll use the same SoftwareDependencies argument.",
+      "revId": "55ce601dcdd5f8ffae54df09186d46ffac778404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
