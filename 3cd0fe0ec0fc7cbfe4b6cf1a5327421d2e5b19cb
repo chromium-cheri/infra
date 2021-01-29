@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e55c7111_fcae4a98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-01-29T04:43:11Z",
+      "side": 1,
+      "message": "because perfetto doesn\u0027t sort the trace correctly now.\nI still want to see existing trace while it is working.",
+      "parentUuid": "67430a9e_8d70da49",
+      "revId": "3cd0fe0ec0fc7cbfe4b6cf1a5327421d2e5b19cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc682b7a_2921f5db",
