@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c53d5041_89c56516",
+        "filename": "appengine/findit/services/code_coverage/files_with_low_coverage.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-01-29T19:59:32Z",
+      "side": 1,
+      "message": "nit: Might worth to mention it would return None if the file isn\u0027t with low coverage.",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "d9f2a1ac5c3a502040db9a7b4e1425488c1af065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9c90eb2_b5983d4f",
         "filename": "appengine/findit/services/code_coverage/files_with_low_coverage.py",
         "patchSetId": 6
