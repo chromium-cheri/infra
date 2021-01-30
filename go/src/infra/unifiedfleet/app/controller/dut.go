@@ -451,6 +451,19 @@ func validateUpdateMachineLSEDUTMask(mask *field_mask.FieldMask, machinelse *ufs
 		case "dut.servo.setup":
 		case "dut.servo.type":
 		case "dut.servo.topology":
+		case "dut.chameleon.type":
+		case "dut.chameleon.audioboard":
+		case "dut.camera.type":
+		case "dut.cable.type":
+		case "dut.wifi.antennaconn":
+		case "dut.wifi.wificell":
+		case "dut.wifi.router":
+		case "dut.touch.mimo":
+		case "dut.carrier":
+		case "dut.chaos":
+		case "dut.camerabox.facing":
+		case "dut.camerabox.light":
+		case "dut.usb.smarthub":
 			// valid fields, nothing to validate.
 		default:
 			return status.Errorf(codes.InvalidArgument, "validateUpdateMachineLSEDUTUpdateMask - unsupported update mask path %q", path)
@@ -529,11 +542,15 @@ func processUpdateMachineLSEUpdateMask(ctx context.Context, oldMachineLse, newMa
 			if strings.HasPrefix(path, "dut") {
 				if strings.HasPrefix(path, "dut.servo") {
 					processUpdateMachineLSEServoMask(oldServo, newServo, path)
+					continue
 				}
 				if strings.HasPrefix(path, "dut.rpm") {
 					processUpdateMachineLSERPMMask(oldRPM, newRPM, path)
+					continue
 				}
-				processUpdateMachineLSEDUTMask(oldDut, newDut, path)
+				if err := processUpdateMachineLSEDUTMask(oldDut, newDut, path); err != nil {
+					return nil, err
+				}
 			}
 		}
 	}
@@ -552,7 +569,7 @@ func processUpdateMachineLSEUpdateMask(ctx context.Context, oldMachineLse, newMa
 }
 
 // processUpdateMachineLSEUDTMask returns updated dut with the new parameters from the mask.
-func processUpdateMachineLSEDUTMask(oldDut, newDut *ufslab.DeviceUnderTest, path string) {
+func processUpdateMachineLSEDUTMask(oldDut, newDut *ufslab.DeviceUnderTest, path string) error {
 	switch path {
 	case "dut.pools":
 		if pools := newDut.GetPools(); pools != nil && len(pools) > 0 {
@@ -561,7 +578,76 @@ func processUpdateMachineLSEDUTMask(oldDut, newDut *ufslab.DeviceUnderTest, path
 			// Assign default pools if nothing is given.
 			oldDut.Pools = defaultPools
 		}
+	case "dut.carrier":
+		oldDut.GetPeripherals().Carrier = newDut.GetPeripherals().GetCarrier()
+	case "dut.chaos":
+		oldDut.GetPeripherals().Chaos = newDut.GetPeripherals().GetChaos()
+	case "dut.usb.smarthub":
+		oldDut.GetPeripherals().SmartUsbhub = newDut.GetPeripherals().GetSmartUsbhub()
+	case "dut.camera.type":
+		// Copy the cameras list to oldDut.
+		oldDut.GetPeripherals().ConnectedCamera = newDut.GetPeripherals().GetConnectedCamera()
+	case "dut.cable.type":
+		// Copy the cable list to oldDut.
+		oldDut.GetPeripherals().Cable = newDut.GetPeripherals().GetCable()
+	case "dut.touch.mimo":
+		oldDut.GetPeripherals().Touch = newDut.GetPeripherals().GetTouch()
+	case "dut.chameleon.type":
+		if oldDut.GetPeripherals().GetChameleon() == nil {
+			oldDut.GetPeripherals().Chameleon = &ufslab.Chameleon{}
+		}
+		if newDut.GetPeripherals().GetChameleon() != nil {
+			// Copy the chameleon peripherals if it isn't empty
+			oldDut.GetPeripherals().GetChameleon().ChameleonPeripherals = newDut.GetPeripherals().GetChameleon().GetChameleonPeripherals()
+		} else {
+			// Deleting chameleon
+			oldDut.GetPeripherals().Chameleon = nil
+		}
+	case "dut.chameleon.audioboard":
+		if oldDut.GetPeripherals().GetChameleon() == nil {
+			oldDut.GetPeripherals().Chameleon = &ufslab.Chameleon{}
+		}
+		if newDut.GetPeripherals().GetChameleon() != nil {
+			oldDut.GetPeripherals().GetChameleon().AudioBoard = newDut.GetPeripherals().GetChameleon().GetAudioBoard()
+		} else {
+			// Deleting chameleon
+			oldDut.GetPeripherals().Chameleon = nil
+		}
+	case "dut.wifi.antennaconn":
+		if oldDut.GetPeripherals().GetWifi() == nil {
+			oldDut.GetPeripherals().Wifi = &ufslab.Wifi{}
+		}
+		// If newDut doesn't have wifi. Ignore the assignment
+		if newDut.GetPeripherals().GetWifi() != nil {
+			oldDut.GetPeripherals().GetWifi().AntennaConn = newDut.GetPeripherals().GetWifi().GetAntennaConn()
+		} else {
+			// Deleting wifi
+			oldDut.GetPeripherals().Wifi = nil
+		}
+	case "dut.wifi.wificell":
+		if oldDut.GetPeripherals().GetWifi() == nil {
+			oldDut.GetPeripherals().Wifi = &ufslab.Wifi{}
+		}
+		// If newDut doesn't have wifi. Ignore the assignment
+		if newDut.GetPeripherals().GetWifi() != nil {
+			oldDut.GetPeripherals().GetWifi().Wificell = newDut.GetPeripherals().GetWifi().GetWificell()
+		} else {
+			// Deleting wifi
+			oldDut.GetPeripherals().Wifi = nil
+		}
+	case "dut.wifi.router":
+		if oldDut.GetPeripherals().GetWifi() == nil {
+			oldDut.GetPeripherals().Wifi = &ufslab.Wifi{}
+		}
+		// If newDut doesn't have wifi. Ignore the assignment
+		if newDut.GetPeripherals().GetWifi() != nil {
+			oldDut.GetPeripherals().GetWifi().Router = newDut.GetPeripherals().GetWifi().GetRouter()
+		} else {
+			// Deleting wifi
+			oldDut.GetPeripherals().Wifi = nil
+		}
 	}
+	return nil
 }
 
 // processUpdateMachineLSEServoMask returns servo with new updated params from the mask.
