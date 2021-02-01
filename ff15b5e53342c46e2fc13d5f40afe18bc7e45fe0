@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce0b1609_6b1f8f9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-01T22:26:31Z",
+      "side": 1,
+      "message": "Okay I guess, but the goal is to not have a TLW separate from session server.  Tests will need a session to start using TLW so we can track metrics and control timeouts",
+      "revId": "ff15b5e53342c46e2fc13d5f40afe18bc7e45fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd223d26_deecaa74",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/session.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-01T22:26:31Z",
+      "side": 1,
+      "message": "Comment that this is for testing or whatever",
+      "revId": "ff15b5e53342c46e2fc13d5f40afe18bc7e45fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
