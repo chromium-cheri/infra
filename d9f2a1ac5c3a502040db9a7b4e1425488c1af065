@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "affe9afd_c60e9eaf",
+        "filename": "appengine/findit/services/code_coverage/files_with_low_coverage.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-02-01T17:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0c1a60e_a8199b5b",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "d9f2a1ac5c3a502040db9a7b4e1425488c1af065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c53d5041_89c56516",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-01-29T19:59:32Z",
       "side": 1,
       "message": "nit: Might worth to mention it would return None if the file isn\u0027t with low coverage.",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "d9f2a1ac5c3a502040db9a7b4e1425488c1af065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40ac484f_6597e843",
+        "filename": "appengine/findit/services/code_coverage/files_with_low_coverage.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-02-01T17:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c53d5041_89c56516",
       "range": {
         "startLine": 71,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba758431_565a76f0",
+        "filename": "appengine/findit/services/code_coverage/files_with_low_coverage.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-02-01T17:32:37Z",
+      "side": 1,
+      "message": "Do you mean checking if they exist as keys?\nIf so, I\u0027d expect them to be present. If they are not preset, I\u0027d let the pipeline fail to debug further.",
+      "parentUuid": "d9c90eb2_b5983d4f",
+      "range": {
+        "startLine": 84,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 18
+      },
+      "revId": "d9f2a1ac5c3a502040db9a7b4e1425488c1af065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17ece6e9_40264e03",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-01-29T19:58:03Z",
       "side": 1,
       "message": "ditto.",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "d9f2a1ac5c3a502040db9a7b4e1425488c1af065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1e5a3b6_a844b4df",
+        "filename": "appengine/findit/services/code_coverage/test/files_with_low_coverage_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-02-01T17:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17ece6e9_40264e03",
       "range": {
         "startLine": 1,
         "startChar": 12,
