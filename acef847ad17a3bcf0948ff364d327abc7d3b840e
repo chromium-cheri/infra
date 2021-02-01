@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe236c1_82a43e7d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/change.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-01T20:19:21Z",
+      "side": 1,
+      "message": "Missing:\nAtrus(bool)\nAudio Box(bool)\nAudioCable(bool)\nCamerabox(bool)\nCamerabox Info(enum)\nFacing(enum)\nLight(enum)\n\n\nEgs:\n\"dut\":  {\n\t\t\t\t\"hostname\":  \"test-acs-dut-1\",\n\t\t\t\t\"peripherals\":  {\n\t\t\t\t\t\"servo\":  {\n\t\t\t\t\t\t\"servoHostname\":  \"\",\n\t\t\t\t\t\t\"servoPort\":  0,\n\t\t\t\t\t\t\"servoSerial\":  \"\",\n\t\t\t\t\t\t\"servoType\":  \"\",\n\t\t\t\t\t\t\"servoSetup\":  \"SERVO_SETUP_REGULAR\",\n\t\t\t\t\t\t\"servoTopology\":  null\n\t\t\t\t\t},\n\t\t\t\t\t\"chameleon\":  {\n\t\t\t\t\t\t\"chameleonPeripherals\":  [\n\t\t\t\t\t\t\t\"CHAMELEON_TYPE_VGA\",\n\t\t\t\t\t\t\t\"CHAMELEON_TYPE_HDMI\"\n\t\t\t\t\t\t],\n\t\t\t\t\t\t\"audioBoard\":  true\n\t\t\t\t\t},\n\t\t\t\t\t\"rpm\":  {\n\t\t\t\t\t\t\"powerunitName\":  \"\",\n\t\t\t\t\t\t\"powerunitOutlet\":  \"\"\n\t\t\t\t\t},\n\t\t\t\t\t\"connectedCamera\":  [\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\t\"cameraType\":  \"CAMERA_HUDDLY\"\n\t\t\t\t\t\t}\n\t\t\t\t\t],\n\t\t\t\t\t\"audio\":  {\n\t\t\t\t\t\t\"audioBox\":  true,\n\t\t\t\t\t\t\"atrus\":  true,\n\t\t\t\t\t\t\"audioCable\":  true\n\t\t\t\t\t},\n\t\t\t\t\t\"wifi\":  {\n\t\t\t\t\t\t\"wificell\":  true,\n\t\t\t\t\t\t\"antennaConn\":  \"CONN_OTA\",\n\t\t\t\t\t\t\"router\":  \"ROUTER_802_11AX\"\n\t\t\t\t\t},\n\t\t\t\t\t\"touch\":  {\n\t\t\t\t\t\t\"mimo\":  true\n\t\t\t\t\t},\n\t\t\t\t\t\"carrier\":  \"verizon\",\n\t\t\t\t\t\"camerabox\":  true,\n\t\t\t\t\t\"chaos\":  true,\n\t\t\t\t\t\"cable\":  [\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\t\"type\":  \"CABLE_AUDIOJACK\"\n\t\t\t\t\t\t},\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\t\"type\":  \"CABLE_HDMIAUDIO\"\n\t\t\t\t\t\t}\n\t\t\t\t\t],\n\t\t\t\t\t\"cameraboxInfo\":  {\n\t\t\t\t\t\t\"facing\":  \"FACING_FRONT\",\n\t\t\t\t\t\t\"light\":  \"LIGHT_LED\"\n\t\t\t\t\t},\n\t\t\t\t\t\"smartUsbhub\":  true\n\t\t\t\t},\n\t\t\t\t\"criticalPools\":  [],\n\t\t\t\t\"pools\":  [\n\t\t\t\t\t\"DUT_POOL_QUOTA\"\n\t\t\t\t],\n\t\t\t\t\"licenses\":  []\n\t\t\t}",
+      "revId": "acef847ad17a3bcf0948ff364d327abc7d3b840e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "434d0bd8_87158086",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-01T20:19:21Z",
+      "side": 1,
+      "message": "Missing:\nAudio Box(bool)\nAtrus(bool)\nCamerabox(bool)\nAudioCable(bool)",
+      "revId": "acef847ad17a3bcf0948ff364d327abc7d3b840e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
