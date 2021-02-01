@@ -45,9 +45,14 @@ def ExportFilesWithLowCoverage():
     report = entities[0]
     latest_revision = report.gitiles_commit.revision
     # Process File Coverage reports for the latest revision
+    logging.info("server_host = %s", server_host)
+    logging.info("project = %s", project)
+    logging.info("revision = %s", latest_revision)
+    logging.info("builder = %s", builder)
+    logging.info('Querying filecoveragedata')
     query = FileCoverageData.query(
-        FileCoverageData.gitiles_commit.server_host == server_host,
         FileCoverageData.gitiles_commit.project == project,
+        FileCoverageData.gitiles_commit.server_host == server_host,
         FileCoverageData.gitiles_commit.ref == "refs/heads/master",
         FileCoverageData.gitiles_commit.revision == latest_revision,
         FileCoverageData.bucket == "ci", FileCoverageData.builder == builder)
@@ -58,7 +63,9 @@ def ExportFilesWithLowCoverage():
       for result in results:
         bq_row = _CreateBigqueryRow(result)
         if bq_row:
-          bigquery_helper.ReportRowsToBigquery([bq_row], 'findit-for-me',
+          logging.info('total_rows = %d', total_rows)
+          bigquery_helper.ReportRowsToBigquery([bq_row],
+                                               'findit-for-me-staging',
                                                'code_coverage_summaries',
                                                'files_with_low_coverage')
           total_rows += 1

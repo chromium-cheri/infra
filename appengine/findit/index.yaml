@@ -474,6 +474,15 @@ indexes:
   - name: cl_patchset.change
   - name: based_on
 
+- kind: FileCoverageData
+  properties:
+  - name: gitiles_commit.project
+  - name: gitiles_commit.server_host
+  - name: gitiles_commit.ref
+  - name: gitiles_commit.revision
+  - name: bucket
+  - name: builder
+
 # For Flake report
 - kind: ComponentFlakinessReport
   properties:
