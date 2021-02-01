@@ -50,6 +50,24 @@
       "message": "+bpastene to stampify.",
       "revId": "efb4a86b7b1f7317b5a98f6da364ded4d8a52be6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "295e7a94_4c2d71c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2021-02-01T21:48:05Z",
+      "side": 1,
+      "message": "Hm, the builders are happy with this CL, but vpython is still complaining about not being able to find ppft with this. I nuked my .cipd directory (Chromium src\u0027s parent directory) and re-synced in case there was a caching issue, but no luck.\n\nCollecting ppft\u003e\u003d1.6.6.3 (from pathos\u003d\u003d0.2.7-\u003e-r /tmp/vpython_bootstrap415431893/requirements.txt (line 30))                                \n  Could not find a version that satisfies the requirement ppft\u003e\u003d1.6.6.3 (from pathos\u003d\u003d0.2.7-\u003e-r /tmp/vpython_bootstrap415431893/requirements.txt (line 30)) (from versions: )\nNo matching distribution found for ppft\u003e\u003d1.6.6.3 (from pathos\u003d\u003d0.2.7-\u003e-r /tmp/vpython_bootstrap415431893/requirements.txt (line 30))",
+      "parentUuid": "e5706b29_8f05dcb6",
+      "revId": "efb4a86b7b1f7317b5a98f6da364ded4d8a52be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
