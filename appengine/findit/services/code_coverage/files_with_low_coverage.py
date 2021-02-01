@@ -44,10 +44,15 @@ def ExportFilesWithLowCoverage():
     entities = query.fetch(limit=1)
     report = entities[0]
     latest_revision = report.gitiles_commit.revision
+    commit_timestamp = report.commit_timestamp
     # Process File Coverage reports for the latest revision
+    logging.info("server_host = %s", server_host)
+    logging.info("project = %s", project)
+    logging.info("revision = %s", latest_revision)
+    logging.info("builder = %s", builder)
     query = FileCoverageData.query(
-        FileCoverageData.gitiles_commit.server_host == server_host,
         FileCoverageData.gitiles_commit.project == project,
+        FileCoverageData.gitiles_commit.server_host == server_host,
         FileCoverageData.gitiles_commit.ref == "refs/heads/master",
         FileCoverageData.gitiles_commit.revision == latest_revision,
         FileCoverageData.bucket == "ci", FileCoverageData.builder == builder)
@@ -56,7 +61,7 @@ def ExportFilesWithLowCoverage():
     while more:
       results, cursor, more = query.fetch_page(_PAGE_SIZE, start_cursor=cursor)
       for result in results:
-        bq_row = _CreateBigqueryRow(result)
+        bq_row = _CreateBigqueryRow(result, commit_timestamp)
         if bq_row:
           bigquery_helper.ReportRowsToBigquery([bq_row], 'findit-for-me',
                                                'code_coverage_summaries',
@@ -65,7 +70,7 @@ def ExportFilesWithLowCoverage():
   logging.info('Total rows appended = %d', total_rows)
 
 
-def _CreateBigqueryRow(file_coverage_data):
+def _CreateBigqueryRow(file_coverage_data, commit_timestamp):
   """Create a bigquery row for a file with low coverage.
 
   Returns a dict whose keys are column names and values are column values
@@ -75,6 +80,8 @@ def _CreateBigqueryRow(file_coverage_data):
   Args:
     file_coverage_data (FileCoverageData): Coverage report for the
       corresponding file.
+    commit_timestamp (ndb.DateTimeProperty): Commit timestamp of the 
+      revision for which coverage report was generated.  
   """
   data = file_coverage_data.data
   for metric in data['summaries']:
@@ -89,6 +96,7 @@ def _CreateBigqueryRow(file_coverage_data):
         'path': data['path'][2:],
         'total_lines': total_lines,
         'covered_lines': covered_lines,
-        'insert_timestamp': time_util.GetUTCNow().isoformat(),
-        'builder': file_coverage_data.builder
+        'commit_timestamp': commit_timestamp.isoformat(),
+        'builder': file_coverage_data.builder,
+        'insert_timestamp': time_util.GetUTCNow().isoformat()
     }
