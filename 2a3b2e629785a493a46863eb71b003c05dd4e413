@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d334924_3a3b64b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-02-01T00:38:44Z",
+      "side": 1,
+      "message": "Why do all the updated test expectations show removing the source upload command?\n",
+      "revId": "2a3b2e629785a493a46863eb71b003c05dd4e413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b54fb3fa_d8dc3fe3",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-02-01T00:38:44Z",
+      "side": 1,
+      "message": "outside",
+      "range": {
+        "startLine": 182,
+        "startChar": 69,
+        "endLine": 182,
+        "endChar": 77
+      },
+      "revId": "2a3b2e629785a493a46863eb71b003c05dd4e413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99da06a1_ac1166a7",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-02-01T00:38:44Z",
+      "side": 1,
+      "message": "Suggested rephrasing:\n\n.... regardless of the presence in CIPD. The source and built packages will not be uploaded to CIPD.",
+      "range": {
+        "startLine": 692,
+        "startChar": 72,
+        "endLine": 693,
+        "endChar": 68
+      },
+      "revId": "2a3b2e629785a493a46863eb71b003c05dd4e413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
