@@ -39,6 +39,30 @@
       },
       "revId": "9b5e5aa35706c651d71d1e73ba91eb5586a79d9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e505fc84_918937fe",
+        "filename": "appengine/findit/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-02-01T23:41:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33c6a0ec_8a951c8a",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "9b5e5aa35706c651d71d1e73ba91eb5586a79d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
