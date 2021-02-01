@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1bc8f21_1ba68e92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-02-01T17:43:52Z",
+      "side": 1,
+      "message": "It is because I moved the call \"source_cipd_spec.build\" from the method \"_source_upload\" to \"_source_checkout\" and deleted an unnecessary call to \"source_cipd_spec.check()\" in the method \"_source_upload\".\nThe \"upload\" command is still called. See https://chromium-review.googlesource.com/c/infra/infra/+/2657980/5/recipes/recipe_modules/support_3pp/tests/full.expected/building-package-failed.json#1378 for an example.",
+      "parentUuid": "5d334924_3a3b64b3",
+      "revId": "2a3b2e629785a493a46863eb71b003c05dd4e413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b54fb3fa_d8dc3fe3",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "630b5510_d61f40d7",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-02-01T17:43:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b54fb3fa_d8dc3fe3",
+      "range": {
+        "startLine": 182,
+        "startChar": 69,
+        "endLine": 182,
+        "endChar": 77
+      },
+      "revId": "2a3b2e629785a493a46863eb71b003c05dd4e413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99da06a1_ac1166a7",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-02-01T00:38:44Z",
       "side": 1,
       "message": "Suggested rephrasing:\n\n.... regardless of the presence in CIPD. The source and built packages will not be uploaded to CIPD.",
+      "range": {
+        "startLine": 692,
+        "startChar": 72,
+        "endLine": 693,
+        "endChar": 68
+      },
+      "revId": "2a3b2e629785a493a46863eb71b003c05dd4e413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db5c1f15_85abd6c0",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-02-01T17:43:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99da06a1_ac1166a7",
       "range": {
         "startLine": 692,
         "startChar": 72,
