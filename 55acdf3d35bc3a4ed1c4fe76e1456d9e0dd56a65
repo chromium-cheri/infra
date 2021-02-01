@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d6f004b_18887cf7",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-01T22:03:18Z",
+      "side": 1,
+      "message": "move close to where it\u0027s used",
+      "range": {
+        "startLine": 1065,
+        "startChar": 2,
+        "endLine": 1065,
+        "endChar": 21
+      },
+      "revId": "55acdf3d35bc3a4ed1c4fe76e1456d9e0dd56a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "157488b3_0707521e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-01T22:03:18Z",
+      "side": 1,
+      "message": "you can directly use r.Hostname as it\u0027s inline change",
+      "range": {
+        "startLine": 1066,
+        "startChar": 2,
+        "endLine": 1066,
+        "endChar": 24
+      },
+      "revId": "55acdf3d35bc3a4ed1c4fe76e1456d9e0dd56a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a5404f_ca807323",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-01T22:03:18Z",
+      "side": 1,
+      "message": "need a helper function\n\nr, err :\u003d parse***(ctx, hostname)\nif err !\u003d nil {\n    ***.ErrorMsg \u003d ...\n} else {\n    newRecord.RepairRecord \u003d r\n    toAddRecords \u003d append(toAddRecords, r)\n}",
+      "revId": "55acdf3d35bc3a4ed1c4fe76e1456d9e0dd56a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a926942_17c86426",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-01T22:03:18Z",
+      "side": 1,
+      "message": "are you sure this won\u0027t cause non-existence panic?",
+      "range": {
+        "startLine": 1086,
+        "startChar": 12,
+        "endLine": 1086,
+        "endChar": 22
+      },
+      "revId": "55acdf3d35bc3a4ed1c4fe76e1456d9e0dd56a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62849cba_82d82b5c",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-01T22:03:18Z",
+      "side": 1,
+      "message": "it\u0027s pretty weird to inject a datastore.AddDeviceManualRepairRecords func into a split***() func as it\u0027s not a user-expected behaviour.\n\nit should just be:\n\nnewRecordRes \u003d \u0026api.ManualRepairRecordResult{...}\nallRecordRes[hostname] \u003d newRecordRes\nr, err :\u003d parse***(ctx, hostname)\nif err !\u003d nil {\n    newRecordRes.ErrorMsg \u003d ...\n} else {\n    newRecordRes.RepairRecord \u003d r\n    toAddRecords \u003d append(toAddRecords, r)\n    allRecordRes[hostname] \u003d newRecordRes\n}\n\nresp, err :\u003d datastore.AddDeviceManualRepairRecords(ctx, toAddRecords)\nif err !\u003d nil {\n    return ...\n}\n\nfor _, r :\u003d range resp... {\n    if r.Err !\u003d nil {\n        allRecordRes[r.hostname].ErrorMsg \u003d ...\n    }\n}\n\nreturn allRecordRes # all covert this to a list\n\nReturn 2 lists of passed/failed sounds no-need as errorMsg already clearly states if it\u0027s passed or failed.",
+      "range": {
+        "startLine": 1106,
+        "startChar": 36,
+        "endLine": 1106,
+        "endChar": 66
+      },
+      "revId": "55acdf3d35bc3a4ed1c4fe76e1456d9e0dd56a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "065be5b5_5771b2f6",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-01T22:03:18Z",
+      "side": 1,
+      "message": "no need to have this, it\u0027s just a one-line setting api.ManualRepairRecordResult{Hostname: h}",
+      "range": {
+        "startLine": 1117,
+        "startChar": 5,
+        "endLine": 1117,
+        "endChar": 29
+      },
+      "revId": "55acdf3d35bc3a4ed1c4fe76e1456d9e0dd56a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
