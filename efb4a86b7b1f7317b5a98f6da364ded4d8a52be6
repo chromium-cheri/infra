@@ -68,6 +68,24 @@
       "parentUuid": "e5706b29_8f05dcb6",
       "revId": "efb4a86b7b1f7317b5a98f6da364ded4d8a52be6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36dccf1b_12966b88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2021-02-01T23:07:22Z",
+      "side": 1,
+      "message": "Turns out CIPD doesn\u0027t allow you to overwrite existing package data, so I\u0027ll need to adjust the version for it to actually pick up this change.",
+      "parentUuid": "295e7a94_4c2d71c8",
+      "revId": "efb4a86b7b1f7317b5a98f6da364ded4d8a52be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
