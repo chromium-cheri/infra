@@ -1006,11 +1006,7 @@ func (is *InventoryServerImpl) BatchGetManualRepairRecords(ctx context.Context, 
 	repairRecords := make([]*api.ManualRepairRecordResult, 0, len(hostnames))
 
 	for _, h := range hostnames {
-		recordRes := new(api.ManualRepairRecordResult)
-		recordRes.Id = ""
-		recordRes.RepairRecord = nil
-		recordRes.ErrorMsg = ""
-		recordRes.Hostname = h
+		recordRes := getNewRepairRecordResult(h)
 
 		propFilter := map[string]string{
 			"hostname":     h,
@@ -1052,11 +1048,111 @@ func (is *InventoryServerImpl) BatchGetManualRepairRecords(ctx context.Context, 
 }
 
 // BatchCreateManualRepairRecords creates new submitted manual repair records
-// for a batch of given devices.
+// for a batch of given devices. All records will have the same CreatedTime.
 func (is *InventoryServerImpl) BatchCreateManualRepairRecords(ctx context.Context, req *api.BatchCreateManualRepairRecordsRequest) (rsp *api.BatchCreateManualRepairRecordsResponse, err error) {
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
 
-	return &api.BatchCreateManualRepairRecordsResponse{}, nil
+	requestRecords := req.RepairRecords
+	createdTime := timestamppb.Now()
+	allRecords := make([]*api.ManualRepairRecordResult, 0, len(requestRecords))
+
+	for _, r := range requestRecords {
+		newRecord := getNewRepairRecordResult(r.Hostname)
+
+		// Query asset info using hostname and create records
+		var assetTag string
+		hostname := r.Hostname
+
+		// Check if an open record already exists for this hostname. Save error msg
+		// if there is an open record.
+		getRes, err := queryInProgressMRHost(ctx, hostname)
+		if err != nil {
+			newRecord.ErrorMsg = "Error encountered for get request " + hostname
+			allRecords = append(allRecords, newRecord)
+			continue
+		}
+
+		if len(getRes) >= 1 {
+			newRecord.ErrorMsg = "A record already exists for host " + hostname + "; Please complete the existing record"
+			allRecords = append(allRecords, newRecord)
+			continue
+		}
+
+		// The ID should either be an asset tag or a uuid. Checking if it equals
+		// hostname is to prevent datastore errors.
+		devices := datastore.GetDevicesByHostnames(ctx, []string{hostname})
+		if err := devices[0].Err; err != nil {
+			logging.Warningf(ctx, "DeviceEntity not queryable; setting asset tag to n/a")
+			assetTag = "n/a"
+		} else {
+			assetTag = string(devices[0].Entity.ID)
+		}
+
+		// Fill in the asset tag field for the records and write to datastore.
+		r.AssetTag = assetTag
+		r.CreatedTime = createdTime
+		r.UpdatedTime = r.CreatedTime
+
+		if r.RepairState == invlibs.DeviceManualRepairRecord_STATE_COMPLETED {
+			r.CompletedTime = r.CreatedTime
+		}
+
+		newRecord.RepairRecord = r
+		allRecords = append(allRecords, newRecord)
+	}
+
+	passedResult, failedResult, err := splitCreateRepairRecordResults(ctx, allRecords)
+	if err != nil {
+		return nil, err
+	}
+
+	return &api.BatchCreateManualRepairRecordsResponse{
+		Passed: passedResult,
+		Failed: failedResult,
+	}, nil
+}
+
+func getNewRepairRecordResult(hostname string) *api.ManualRepairRecordResult {
+	recordRes := new(api.ManualRepairRecordResult)
+	recordRes.Id = ""
+	recordRes.RepairRecord = nil
+	recordRes.ErrorMsg = ""
+	recordRes.Hostname = hostname
+
+	return recordRes
+}
+
+func splitCreateRepairRecordResults(ctx context.Context, recordResults []*api.ManualRepairRecordResult) (passedResult []*api.ManualRepairRecordResult, failedResult []*api.ManualRepairRecordResult, err error) {
+	createRecords := make([]*invlibs.DeviceManualRepairRecord, 0, len(recordResults))
+	failedResult = make([]*api.ManualRepairRecordResult, 0, len(recordResults))
+	for _, r := range recordResults {
+		if r.RepairRecord == nil {
+			failedResult = append(failedResult, r)
+		} else {
+			createRecords = append(createRecords, r.RepairRecord)
+		}
+	}
+
+	resp, err := datastore.AddDeviceManualRepairRecords(ctx, createRecords)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	passedResult = make([]*api.ManualRepairRecordResult, 0, len(recordResults))
+	for _, r := range resp {
+		recordRes := getNewRepairRecordResult(r.Record.Hostname)
+
+		if r.Err != nil {
+			recordRes.ErrorMsg = r.Err.Error()
+			failedResult = append(failedResult, recordRes)
+		} else {
+			recordRes.Id = r.Entity.ID
+			recordRes.RepairRecord = r.Record
+			passedResult = append(passedResult, recordRes)
+		}
+	}
+
+	return passedResult, failedResult, nil
 }
