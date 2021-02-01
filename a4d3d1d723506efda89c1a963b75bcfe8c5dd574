@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f854310_b8ca47ef",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-01T21:47:06Z",
+      "side": 1,
+      "message": "UUID already has a standard string form. Why not use that?",
+      "range": {
+        "startLine": 338,
+        "startChar": 9,
+        "endLine": 338,
+        "endChar": 38
+      },
+      "revId": "a4d3d1d723506efda89c1a963b75bcfe8c5dd574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf2cb11_0606e44e",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-01T21:47:06Z",
+      "side": 1,
+      "message": "nit: join two lines?",
+      "range": {
+        "startLine": 46,
+        "startChar": 7,
+        "endLine": 47,
+        "endChar": 9
+      },
+      "revId": "a4d3d1d723506efda89c1a963b75bcfe8c5dd574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a53e234d_6c21fcfd",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-01T21:47:06Z",
+      "side": 1,
+      "message": "that\u0027s not what regexp says, there is \"legacy-\" prefix there. \nI recommend putting the regexp itself into the error message, so it is clear what exactly it must match",
+      "range": {
+        "startLine": 149,
+        "startChar": 23,
+        "endLine": 149,
+        "endChar": 62
+      },
+      "revId": "a4d3d1d723506efda89c1a963b75bcfe8c5dd574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0673cff_d338e4a3",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-01T21:47:06Z",
+      "side": 1,
+      "message": "FindStringSubmatch(r.Name)",
+      "range": {
+        "startLine": 151,
+        "startChar": 22,
+        "endLine": 151,
+        "endChar": 50
+      },
+      "revId": "a4d3d1d723506efda89c1a963b75bcfe8c5dd574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e391fd94_28c4d36b",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-01T21:47:06Z",
+      "side": 1,
+      "message": "this code is dead because regexp requires at least one character",
+      "range": {
+        "startLine": 153,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 0
+      },
+      "revId": "a4d3d1d723506efda89c1a963b75bcfe8c5dd574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a7526f_68516f89",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-01T21:47:06Z",
+      "side": 1,
+      "message": "nit: join two lines?",
+      "range": {
+        "startLine": 158,
+        "startChar": 1,
+        "endLine": 159,
+        "endChar": 4
+      },
+      "revId": "a4d3d1d723506efda89c1a963b75bcfe8c5dd574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33269183_18bee15f",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-01T21:47:06Z",
+      "side": 1,
+      "message": "simpler:\n\n  var l struct {\n    ID string `json:\"job_id\"`\n  }",
+      "range": {
+        "startLine": 178,
+        "startChar": 1,
+        "endLine": 181,
+        "endChar": 26
+      },
+      "revId": "a4d3d1d723506efda89c1a963b75bcfe8c5dd574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f751d5f6_810597cf",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-01T21:47:06Z",
+      "side": 1,
+      "message": "which precondition failed?\ni feel like internal error might be more appropriate",
+      "range": {
+        "startLine": 184,
+        "startChar": 9,
+        "endLine": 184,
+        "endChar": 27
+      },
+      "revId": "a4d3d1d723506efda89c1a963b75bcfe8c5dd574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
