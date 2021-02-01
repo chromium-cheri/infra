@@ -81,6 +81,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2afdc44_4969fd72",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-01T12:41:45Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s a bug. We should be checking that the flag was set to be a valid HTTP URL.\n\nWe should be checking the response from the HTTP request to the legacy service.",
+      "parentUuid": "6d48370a_d232fd5a",
+      "range": {
+        "startLine": 140,
+        "startChar": 15,
+        "endLine": 140,
+        "endChar": 20
+      },
+      "revId": "dba04fc0ffd6c7893b3bb53e2fa25a25889b2159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd54fcc_1158120d",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-01T12:41:45Z",
+      "side": 1,
+      "message": "Good catch, added validation here.",
+      "parentUuid": "001625c0_1b6a0e9c",
+      "range": {
+        "startLine": 140,
+        "startChar": 82,
+        "endLine": 140,
+        "endChar": 86
+      },
+      "revId": "dba04fc0ffd6c7893b3bb53e2fa25a25889b2159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f578e31_734cdc2b",
@@ -100,6 +148,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bcd668ce_389cfeac",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-01T12:41:45Z",
+      "side": 1,
+      "message": "Not yet. I had a look at luci/server and it seems to not support native gRPC yet?",
+      "parentUuid": "9f578e31_734cdc2b",
+      "revId": "dba04fc0ffd6c7893b3bb53e2fa25a25889b2159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd6d12f7_aa6bfcc5",
         "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
         "patchSetId": 1
@@ -111,6 +177,30 @@
       "writtenOn": "2021-01-15T06:11:36Z",
       "side": 1,
       "message": "http.StatusNotFound\n\nsame below",
+      "range": {
+        "startLine": 152,
+        "startChar": 6,
+        "endLine": 152,
+        "endChar": 9
+      },
+      "revId": "dba04fc0ffd6c7893b3bb53e2fa25a25889b2159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda667ad_086f7025",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-01T12:41:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd6d12f7_aa6bfcc5",
       "range": {
         "startLine": 152,
         "startChar": 6,
