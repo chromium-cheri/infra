@@ -166,7 +166,6 @@ func (s *Server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 	}
 
 	var wg sync.WaitGroup
-	defer wg.Wait()
 
 	// Reading stdout of session and stream to client.
 	stdoutReader, stdoutReaderErr := session.StdoutPipe()
@@ -222,6 +221,7 @@ func (s *Server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 		err = session.Run(req.GetCommand() + " " + strings.Join(args, " "))
 	}
 
+	wg.Wait()
 	resp.ExitInfo.Started = true
 
 	switch err := err.(type) {
