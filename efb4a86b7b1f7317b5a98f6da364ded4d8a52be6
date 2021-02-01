@@ -33,6 +33,23 @@
       "message": "Probably in the future we should make sure to add all dependencies up-front, since the CIPD package may be cached and we aren\u0027t changing the version. Still, this is new enough that it\u0027s unlikely we\u0027ll run into problems.",
       "revId": "efb4a86b7b1f7317b5a98f6da364ded4d8a52be6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c1ed667_99d864e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2021-02-01T18:17:50Z",
+      "side": 1,
+      "message": "+bpastene to stampify.",
+      "revId": "efb4a86b7b1f7317b5a98f6da364ded4d8a52be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
