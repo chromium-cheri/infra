@@ -1002,7 +1002,53 @@ func (is *InventoryServerImpl) BatchGetManualRepairRecords(ctx context.Context, 
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
 
-	return &api.BatchGetManualRepairRecordsResponse{}, nil
+	hostnames := req.Hostnames
+	repairRecords := make([]*api.ManualRepairRecordResult, 0, len(hostnames))
+
+	for _, h := range hostnames {
+		recordRes := new(api.ManualRepairRecordResult)
+		recordRes.Id = ""
+		recordRes.RepairRecord = nil
+		recordRes.ErrorMsg = ""
+		recordRes.Hostname = h
+
+		propFilter := map[string]string{
+			"hostname":     h,
+			"repair_state": "STATE_IN_PROGRESS",
+		}
+		getRes, err := datastore.GetRepairRecordByPropertyName(ctx, propFilter, -1, 0, []string{})
+		if err != nil {
+			recordRes.ErrorMsg = "Error encountered for get request " + h
+			repairRecords = append(repairRecords, recordRes)
+			continue
+		}
+
+		// There should only be one record in progress per hostname at a time. User
+		// should complete the record returned.
+		if len(getRes) == 0 {
+			recordRes.ErrorMsg = "No record found"
+			repairRecords = append(repairRecords, recordRes)
+			continue
+		} else if len(getRes) > 1 {
+			recordRes.ErrorMsg = "More than one active record found; returning first record"
+		}
+
+		// Return first active record found.
+		r := getRes[0]
+		if e := r.Err; e != nil {
+			recordRes.ErrorMsg = "Error encountered for record " + r.Entity.ID
+			repairRecords = append(repairRecords, recordRes)
+			continue
+		}
+
+		recordRes.Id = r.Entity.ID
+		recordRes.RepairRecord = r.Record
+		repairRecords = append(repairRecords, recordRes)
+	}
+
+	return &api.BatchGetManualRepairRecordsResponse{
+		RepairRecords: repairRecords,
+	}, nil
 }
 
 // BatchCreateManualRepairRecords creates new submitted manual repair records
