@@ -16,6 +16,23 @@
       "message": "Hello my dear reviewers, thank you for volunteering to review my work. I am still in the process of adding documentation and then cleaning up the code for efficiency purposes but any and all feedback will be appreciated. \nThank you, \nBriana ",
       "revId": "f65ae087cf5d2585fbb449be01d1b3a1cb677dcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9581c041_d78773e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2021-02-01T05:46:10Z",
+      "side": 1,
+      "message": "I think chromeperf/ml_experiments/ML/.ipynb_checkpoints/* can be dropped from this CL, and this CL should add a .gitignore entry added for chromeperf/ml_experiments/ML/.ipynb_checkpoints so that git doesn\u0027t try to re-add them from people\u0027s checkouts later.\n\n\n",
+      "revId": "f65ae087cf5d2585fbb449be01d1b3a1cb677dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
