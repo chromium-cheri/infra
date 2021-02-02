@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd76f62e_24f2012f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-02-02T06:25:01Z",
+      "side": 1,
+      "message": "Yeah, I remember we had this discussion, at the time we only started doing this for git and there was no straightforward way to not check the source package twice.\n\nI am glad you fixed it now, I had it in my todo list but got lost somehow, thank you 😊",
+      "parentUuid": "fd28afbf_24035836",
+      "revId": "2a3b2e629785a493a46863eb71b003c05dd4e413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b54fb3fa_d8dc3fe3",
