@@ -18,6 +18,74 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37de28d3_3b49e5f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-02T19:28:20Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "8a54cfd68da60b0d77a58dc1c7291046fbe129f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "774c1989_1eefdd7b",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/stableversion/get_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-02T19:28:20Z",
+      "side": 1,
+      "message": "extra line",
+      "revId": "8a54cfd68da60b0d77a58dc1c7291046fbe129f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e945ad_2922c629",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/stableversion/get_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-02T19:28:20Z",
+      "side": 1,
+      "message": "extra line",
+      "revId": "8a54cfd68da60b0d77a58dc1c7291046fbe129f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13869355_6e0db6a5",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/stableversion/get_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-02T19:28:20Z",
+      "side": 1,
+      "message": "nit: Get stable version details for DUT/labstation/model",
+      "revId": "8a54cfd68da60b0d77a58dc1c7291046fbe129f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0914e8f6_a1210fa6",
