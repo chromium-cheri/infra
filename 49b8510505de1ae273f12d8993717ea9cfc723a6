@@ -16,6 +16,23 @@
       "message": "Do we have plan to remove previous place of HWID?",
       "revId": "49b8510505de1ae273f12d8993717ea9cfc723a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70ea927e_08342418",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-02T18:29:22Z",
+      "side": 1,
+      "message": "We have HWID here in the labels. Can this be used to populate swarming dimension?",
+      "revId": "49b8510505de1ae273f12d8993717ea9cfc723a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
