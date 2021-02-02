@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61342fd6_963d6300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-02T20:17:39Z",
+      "side": 1,
+      "message": "no, I just want to skip parsing the attributes as there\u0027s already a field hwid which can be used",
+      "parentUuid": "dea02be4_fe95efb2",
+      "revId": "49b8510505de1ae273f12d8993717ea9cfc723a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70ea927e_08342418",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-02T18:29:22Z",
       "side": 1,
       "message": "We have HWID here in the labels. Can this be used to populate swarming dimension?",
+      "revId": "49b8510505de1ae273f12d8993717ea9cfc723a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5563a29a_b9671e3b",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-02T20:17:39Z",
+      "side": 1,
+      "message": "yes I just want to skip parsing the attributes in skylab-print-bot-info as there\u0027s already a field hwid which can be used",
+      "parentUuid": "70ea927e_08342418",
       "revId": "49b8510505de1ae273f12d8993717ea9cfc723a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
