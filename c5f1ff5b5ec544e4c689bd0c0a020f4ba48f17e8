@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "373b17be_f9cc54a6",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-02T02:02:41Z",
+      "side": 1,
+      "message": "You should set up both stdout, stderr pipes before starting the goroutines or making the wg, so that we get the error checking and early returns done first.\n\nWhat if session.StderrPipe() returned an error below?  We would leak the stdout goroutine.  This is a bug in this CL.\n\nThe other cleanup comments would make it easier to see this bug so I recommend doing them before fixing this CL.",
+      "revId": "c5f1ff5b5ec544e4c689bd0c0a020f4ba48f17e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c32bdd4_cbdd7679",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-02T02:02:41Z",
+      "side": 1,
+      "message": "Can you make this into a helper function, to make this function shorter and easier to read:\n\n go sendStdoutResponses(wg, stream, stdoutReader)\n\nCan be separate CL *before* this CL so it\u0027s easier to read and verify that the fix works",
+      "revId": "c5f1ff5b5ec544e4c689bd0c0a020f4ba48f17e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faa11f24_65331f3f",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-02T02:02:41Z",
+      "side": 1,
+      "message": "same, helper function\n\nCan be separate CL *before* this CL so it\u0027s easier to read and verify that the fix works",
+      "revId": "c5f1ff5b5ec544e4c689bd0c0a020f4ba48f17e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47b9e0e_97a4f7c7",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-02T02:02:41Z",
+      "side": 1,
+      "message": "This defer should be moved up under where session was first created\n\nCan be separate CL *before* this CL so it\u0027s easier to read and verify that the fix works",
+      "revId": "c5f1ff5b5ec544e4c689bd0c0a020f4ba48f17e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
