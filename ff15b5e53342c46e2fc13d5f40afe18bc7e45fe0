@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1820b9c8_c33230e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-02T01:38:13Z",
+      "side": 1,
+      "message": "Sorry for the confusing. I changed the Summary of the CL to clarify that the goal is just allow we can create a fake TLW for unit test purpose.",
+      "parentUuid": "ce0b1609_6b1f8f9d",
+      "revId": "ff15b5e53342c46e2fc13d5f40afe18bc7e45fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd223d26_deecaa74",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-01T22:26:31Z",
       "side": 1,
       "message": "Comment that this is for testing or whatever",
+      "revId": "ff15b5e53342c46e2fc13d5f40afe18bc7e45fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6870fd73_a7700bdd",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/session.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-02T01:38:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd223d26_deecaa74",
       "revId": "ff15b5e53342c46e2fc13d5f40afe18bc7e45fe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
