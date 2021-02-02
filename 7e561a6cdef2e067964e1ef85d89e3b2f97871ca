@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9269cfa1_d29fd89a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-02T23:19:55Z",
+      "side": 1,
+      "message": "I am sad to see we need to make so much changes in session server just because we add some new code to TLW server. In my opinion, they should be independent, especially in unit tests. Shall we use an interface to decouple them completely?\n\nFor now, +1 to stop bleeding.",
+      "revId": "7e561a6cdef2e067964e1ef85d89e3b2f97871ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cc1a37a0_51816c31",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/session_test.go",
         "patchSetId": 1
@@ -14,6 +31,23 @@
       "writtenOn": "2021-02-02T20:23:20Z",
       "side": 1,
       "message": "comment: This is why you should test via public API, even for internal functions.  Should use the public API constructor so you don\u0027t forget to initialize something.",
+      "revId": "7e561a6cdef2e067964e1ef85d89e3b2f97871ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "875e04dd_8301e8a8",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/session_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-02T23:19:55Z",
+      "side": 1,
+      "message": "Why we need this line?",
       "revId": "7e561a6cdef2e067964e1ef85d89e3b2f97871ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
