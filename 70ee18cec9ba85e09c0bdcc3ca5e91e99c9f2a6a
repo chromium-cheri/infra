@@ -45,6 +45,30 @@
       },
       "revId": "70ee18cec9ba85e09c0bdcc3ca5e91e99c9f2a6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3373c06f_17b4903c",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-02-02T03:39:46Z",
+      "side": 1,
+      "message": "I think I will need to rethink the APIs in terms of this guide at a future point. There are lots of consolidation and optimizations to make for this service that I didn\u0027t consider in the beginning. I will open a bug for this and tackle this later if necessary. At the moment, I also don\u0027t think this is too important for our purposes. WDYT?\n\nhttps://bugs.chromium.org/p/chromium/issues/detail?id\u003d1173347",
+      "parentUuid": "64b05c01_657c29a2",
+      "range": {
+        "startLine": 350,
+        "startChar": 8,
+        "endLine": 350,
+        "endChar": 32
+      },
+      "revId": "70ee18cec9ba85e09c0bdcc3ca5e91e99c9f2a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
