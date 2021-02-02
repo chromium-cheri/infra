@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11d360c2_1bc827ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-02-02T23:51:36Z",
+      "side": 1,
+      "message": "I checked with Xixuan whether recommending `shivas get -dut -host-info-store` is acceptable. We concluded that it is. It shows inventory information and the stable version info only.",
+      "revId": "a9d5b03a4858df87a92e351249f08a3d347949a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
