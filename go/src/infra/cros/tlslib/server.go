@@ -32,6 +32,9 @@ import (
 	"infra/libs/sshpool"
 )
 
+var STDOUT =  1
+var STDERR = 2
+
 // A Server is an implementation of a common TLS server.
 type Server struct {
 	tls.UnimplementedCommonServer
@@ -129,10 +132,10 @@ func (s *Server) ProvisionDut(ctx context.Context, req *tls.ProvisionDutRequest)
 	return op, status.Error(codes.OK, "ProvisionDut started")
 }
 
+const messageSize = 5000
 // ExecDutCommand implements TLS ExecDutCommand API.
 func (s *Server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Common_ExecDutCommandServer) error {
 	// Batch size of stdout, stderr.
-	const messageSize = 5000
 
 	ctx := stream.Context()
 
@@ -165,55 +168,27 @@ func (s *Server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), err))
 	}
 
-	var wg sync.WaitGroup
-	defer wg.Wait()
+	defer session.Close()
 
-	// Reading stdout of session and stream to client.
+	var wg sync.WaitGroup
+
+	// Create the Stdout and StdErr readers.
 	stdoutReader, stdoutReaderErr := session.StdoutPipe()
 	if stdoutReaderErr != nil {
 		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), stdoutReaderErr))
 	}
-
-	wg.Add(1)
-	go func() {
-		defer wg.Done()
-		stdout := make([]byte, messageSize)
-		stdoutResp := &tls.ExecDutCommandResponse{}
-		for {
-			stdoutN, stdoutReaderErr := stdoutReader.Read(stdout)
-			if stdoutN > 0 {
-				stdoutResp.Stdout = stdout[:stdoutN]
-				_ = stream.Send(stdoutResp)
-			}
-			if stdoutReaderErr != nil {
-				break
-			}
-		}
-	}()
-
-	// Reading stderr of session and stream to client.
 	stderrReader, stderrReaderErr := session.StderrPipe()
 	if stderrReaderErr != nil {
 		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), stderrReaderErr))
 	}
-	wg.Add(1)
-	go func() {
-		defer wg.Done()
-		stderr := make([]byte, messageSize)
-		stderrResp := &tls.ExecDutCommandResponse{}
-		for {
-			stderrN, stderrReaderErr := stderrReader.Read(stderr)
-			if stderrN > 0 {
-				stderrResp.Stderr = stderr[:stderrN]
-				_ = stream.Send(stderrResp)
-			}
-			if stderrReaderErr != nil {
-				break
-			}
-		}
-	}()
 
-	defer session.Close()
+	// Reading stdout of session and stream to client.
+	wg.Add(1)
+    go s.streamResponses(&wg, stream, stdoutReader, STDOUT)
+
+	// Reading stderr of session and stream to client.
+    wg.Add(1)
+    go s.streamResponses(&wg, stream, stderrReader, STDERR)
 
 	args := req.GetArgs()
 	if len(args) == 0 {
@@ -222,6 +197,7 @@ func (s *Server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 		err = session.Run(req.GetCommand() + " " + strings.Join(args, " "))
 	}
 
+	wg.Wait()
 	resp.ExitInfo.Started = true
 
 	switch err := err.(type) {
@@ -243,6 +219,27 @@ func (s *Server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 
 	return nil
 }
+
+func (s *Server) streamResponses(wg *sync.WaitGroup, stream tls.Common_ExecDutCommandServer, reader io.Reader, streamType int){
+    defer wg.Done()
+    buf := make([]byte, messageSize)
+    resp := &tls.ExecDutCommandResponse{}
+    for {
+        bufN, readerErr := reader.Read(buf)
+        if bufN > 0 {
+            if streamType == STDOUT {
+                resp.Stdout = buf[:bufN]
+            } else {
+                resp.Stderr = buf[:bufN]
+            }
+            _ = stream.Send(resp)
+        }
+        if readerErr != nil {
+            break
+        }
+    }
+}
+
 
 // getSSHAddr returns the SSH address to use for the DUT, through the wiring service.
 func (s *Server) getSSHAddr(ctx context.Context, name string) (string, error) {
