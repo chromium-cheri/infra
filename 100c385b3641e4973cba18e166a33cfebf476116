@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a082deb2_67373a1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-02T09:33:05Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "100c385b3641e4973cba18e166a33cfebf476116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c80534_73438cdb",
+        "filename": "go/src/infra/libs/skylab/autotest/hostinfo/getter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-02T09:33:05Z",
+      "side": 1,
+      "message": "move this to the CL that is actually using it",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 1
+      },
+      "revId": "100c385b3641e4973cba18e166a33cfebf476116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
