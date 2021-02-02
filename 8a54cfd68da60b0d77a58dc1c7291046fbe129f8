@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80cf4da2_af2413d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-02-02T18:14:29Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "8a54cfd68da60b0d77a58dc1c7291046fbe129f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0914e8f6_a1210fa6",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/stableversion/get_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-02-02T18:14:29Z",
+      "side": 1,
+      "message": "Consider moving this to cmdhelp/description.go",
+      "range": {
+        "startLine": 31,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 63
+      },
+      "revId": "8a54cfd68da60b0d77a58dc1c7291046fbe129f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af0a51e_c7d6c375",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/stableversion/get_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-02-02T18:14:29Z",
+      "side": 1,
+      "message": "Is this buffer required here. You can directly use \"tabwriter.NewWriter(a.GetOut(), ....\" I believe.",
+      "range": {
+        "startLine": 137,
+        "startChar": 1,
+        "endLine": 137,
+        "endChar": 34
+      },
+      "revId": "8a54cfd68da60b0d77a58dc1c7291046fbe129f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
