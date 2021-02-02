@@ -16,6 +16,24 @@
       "message": "Looks like this broke all the wheel builders, see https://ci.chromium.org/p/infra-internal/g/wheel_builders/builders\n",
       "revId": "b97fb1f9fc5bcca9e36cc1f28df7a8af6d060ff4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dcb5b74_8a1d33a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2021-02-02T18:24:13Z",
+      "side": 1,
+      "message": "Bleh, how are compilation errors for wheels like this typically resolved? Looks like it\u0027s missing at least one header file (mpi.h). There are prebuilts available on PyPI, but you said we want to move away from those.",
+      "parentUuid": "278effd6_87077323",
+      "revId": "b97fb1f9fc5bcca9e36cc1f28df7a8af6d060ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
