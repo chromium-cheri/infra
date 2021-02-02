@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd28afbf_24035836",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-02-02T04:34:52Z",
+      "side": 1,
+      "message": "Ah, I see. And I agree that extra check was unnecessary; ensure_uploaded() already does this.",
+      "parentUuid": "f1bc8f21_1ba68e92",
+      "revId": "2a3b2e629785a493a46863eb71b003c05dd4e413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b54fb3fa_d8dc3fe3",
