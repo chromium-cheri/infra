@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f02c2de_8dabf865",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/client_factory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-02T06:57:38Z",
+      "side": 1,
+      "message": "sorry, I didn\u0027t understand your reply.\nI am currently struggling to understand why any of getFactorySettings is needed. Why can\u0027t we call https://pkg.go.dev/google.golang.org/grpc/credentials#NewTLS with nil argument?",
+      "parentUuid": "db79c344_caf25230",
+      "range": {
+        "startLine": 57,
+        "startChar": 32,
+        "endLine": 57,
+        "endChar": 48
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c254fbfe_e8d7c2a2",
         "filename": "go/src/infra/chromeperf/pinpoint-cli/client_factory.go",
         "patchSetId": 9
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "I looked at this and unfortunately since luci-auth only uses OAuth access tokens for now, we\u0027ve had to create JWT credentials using identity tokens. I did try using the luci-auth authenticator to reuse things, but unfortunately that doesn\u0027t quite work.\n\nThe alternative is to teach luci-auth to also store/use the token ID provided when requesting the \u0027openid\u0027 scope. I\u0027m not sure it invalidates the existing tokens and will require folks to sign in once (and whether that\u0027s something that can be used \"headless\" from service accounts).",
       "parentUuid": "c254fbfe_e8d7c2a2",
+      "range": {
+        "startLine": 58,
+        "startChar": 29,
+        "endLine": 58,
+        "endChar": 59
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a9a93a9_a7db565f",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/client_factory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-02T06:57:38Z",
+      "side": 1,
+      "message": "did you reach out to Vadim about this?",
+      "parentUuid": "9ae272da_d70579d6",
       "range": {
         "startLine": 58,
         "startChar": 29,
@@ -295,6 +343,30 @@
       "side": 1,
       "message": "There\u0027s one subcommand to experiment and are further subcommands that I expect to implement later (`experiment watch`, `experiment download`, etc.) which I thought would need access to the parent initialiser. Is there a better way to do this?",
       "parentUuid": "ab034216_5e670296",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 8
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f362bb49_03dbfb9a",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/experiment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-02T06:57:38Z",
+      "side": 1,
+      "message": "got it",
+      "parentUuid": "567afc26_71cc7c35",
       "range": {
         "startLine": 41,
         "startChar": 4,
@@ -493,6 +565,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0fdbdac_e9567b42",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/experiment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-02T06:57:38Z",
+      "side": 1,
+      "message": "yeah, i didn\u0027t mean something sophisticated like dynamically displaying the list of available bots. I meant just a pointer for a human, e.g. a URL to a page where all values are displayed, or to a config file",
+      "parentUuid": "7afb3016_4cf3e332",
+      "range": {
+        "startLine": 68,
+        "startChar": 59,
+        "endLine": 68,
+        "endChar": 77
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09cc94d0_05dab253",
@@ -530,6 +626,30 @@
       "side": 1,
       "message": "This one\u0027s a Pinpoint convention. Similar to `configuration` which is a set of values that\u0027s managed by Pinpoint in some database/configuration system. 😞",
       "parentUuid": "09cc94d0_05dab253",
+      "range": {
+        "startLine": 69,
+        "startChar": 61,
+        "endLine": 69,
+        "endChar": 75
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d26577d_d78aa5de",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/experiment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-02T06:57:38Z",
+      "side": 1,
+      "message": "does it make sense to add a link to the configuration system?",
+      "parentUuid": "71aa7ce8_17cce217",
       "range": {
         "startLine": 69,
         "startChar": 61,
@@ -1088,6 +1208,24 @@
       "side": 1,
       "message": "Yes, this is intended to look generic. It\u0027s 100% caused by OpenID.\n\nI tried (and failed) to update the luci-auth libs to support openid connect (oidc) because the token storage and token refresh logic is different. The JWT embedding in the gRPC requests are also different from when using an OAuth access tokens.\n\nI\u0027m positive that extending luci-auth to support ID tokens would be a good thing to do, so that all luci libraries can not only use but also verify identity JWTs. But that seemed like a larger effort to me -- this is used by the Pinpoint client to support \"login once, refresh forever\" functionality like luci-auth does but using a different path for refresh (using a different flow too).\n\nIs there a different place where this should live?",
       "parentUuid": "09f45a14_6df30d9d",
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4912564_0e182977",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/token_cache.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-02T06:57:38Z",
+      "side": 1,
+      "message": "\u003e I tried (and failed) to update the luci-auth libs \n\nDid you talk to Vadim?\n\nAlso, above I asked to extract this part of the code to a separate CL. It need to be reviewed by Vadim and potentially Jason, while they don\u0027t need to review everything else. I didn\u0027t review the code here either because I expected it to be extracted, and because I am not qualified.\n\nplease either split it out or add Vadim to review.\n\nsame applies to getUserToken.",
+      "parentUuid": "37a77177_066e6fb6",
       "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

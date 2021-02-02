@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da5f8a6_1e63ae93",
+        "filename": "go/src/infra/chromeperf/cmd/pinpoint/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-02T06:57:38Z",
+      "side": 1,
+      "message": "nit: a more typical order of import blocks that I have seen in ChOps is\n\n  - standard library, like os\n  - third-party stuff, like protobuf\n  - first-party stuff, like LUCI\n  - your application, like pinpoint\n  - dot imports (only in tests)",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 49
+      },
+      "revId": "e0358db697c129f4a3a1181b142001c9de7b95d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d15b8d8_9d182a09",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/app.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-02T06:57:38Z",
+      "side": 1,
+      "message": "unused",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "e0358db697c129f4a3a1181b142001c9de7b95d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f12949c4_916306e3",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-02T06:57:38Z",
+      "side": 1,
+      "message": "this won\u0027t work on Windows? https://pkg.go.dev/io/ioutil#TempDir maybe?",
+      "range": {
+        "startLine": 41,
+        "startChar": 13,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "e0358db697c129f4a3a1181b142001c9de7b95d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8fd9133_386f5b03",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-02T06:57:38Z",
+      "side": 1,
+      "message": "why is this public? reads must be protected by mutex, which is internal.\nalso it is nil until NewClient is called, but this isn\u0027t obvious without reading the impl",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "e0358db697c129f4a3a1181b142001c9de7b95d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "693d5d6e_a0b3e804",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-02T06:57:38Z",
+      "side": 1,
+      "message": "same comment as before: an error should be handled only once.\ni recommend annotating and returning",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "e0358db697c129f4a3a1181b142001c9de7b95d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7a78d74_5ec1a58b",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-02T06:57:38Z",
+      "side": 1,
+      "message": "should we maybe return the error returned by ClientConn.Close()?",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 22
+      },
+      "revId": "e0358db697c129f4a3a1181b142001c9de7b95d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d6f1d2b_64ce134e",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-02T06:57:38Z",
+      "side": 1,
+      "message": "nit: in Go, comments for symbols must start with the symbol name, e.g.\n\n  // getUserToken returns the token string",
+      "revId": "e0358db697c129f4a3a1181b142001c9de7b95d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc3f2395_096a9254",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-02T06:57:38Z",
+      "side": 1,
+      "message": "nit: dedent? same below",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 4
+      },
+      "revId": "e0358db697c129f4a3a1181b142001c9de7b95d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d994d0cf_3b44aba3",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-02T06:57:38Z",
+      "side": 1,
+      "message": "did you consider accepting positional arguments instead? they aren\u0027t used right now (actually, they are ignored right now - there is validation code that checks that len(args) \u003d\u003d 0), and this more typical when accepting variadic arguments in CLI",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 7
+      },
+      "revId": "e0358db697c129f4a3a1181b142001c9de7b95d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62f17129_72742f2d",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-02T06:57:38Z",
+      "side": 1,
+      "message": "similar to below, consider a more concise form, which is also already used by Gerrit:\n  -bug\u003d123\n  -bug\u003dfuchsia:123\n\nI think good CLIs should be concise.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 5
+      },
+      "revId": "e0358db697c129f4a3a1181b142001c9de7b95d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5af70e37_1bbfd62f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-02T06:57:38Z",
+      "side": 1,
+      "message": "number\n\nChange ID has a different meaning",
+      "range": {
+        "startLine": 54,
+        "startChar": 16,
+        "endLine": 54,
+        "endChar": 18
+      },
+      "revId": "e0358db697c129f4a3a1181b142001c9de7b95d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "736db2d1_28a2efa4",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-02T06:57:38Z",
+      "side": 1,
+      "message": "a couple of concerns\n- in ChOps, \"patch\" is sometimes used interchangeably with patchset, which has a different meaning that CL or change number. \n- here you mean Change number, not Change ID. The latter has a different meaning\n- it is a bit long to type `-base-patch 1233 -base-patch-set 1`.\n\nHow about\n* `-base-cl 123` for latest patchset of change 123\n* `-base-cl 123/4` for 4th patchset of change 123\n\nit would be shorter (better CLI), and the optional patchset is incorporated.\n\nsame for -exp",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 68
+      },
+      "revId": "e0358db697c129f4a3a1181b142001c9de7b95d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
