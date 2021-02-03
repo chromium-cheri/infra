@@ -1,0 +1,41 @@
+// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package unifiedfleet.api.v1.models;
+
+option go_package = "infra/unifiedfleet/api/v1/models;ufspb";
+
+import "google/protobuf/timestamp.proto";
+import "go.chromium.org/luci/grpc/proto/google/api/resource.proto";
+import "go.chromium.org/luci/grpc/proto/google/api/field_behavior.proto";
+import "infra/unifiedfleet/api/v1/models/state.proto";
+
+// CachingService refers to caching service information in the chromeos lab
+//
+// A lab can have multiple caching services running. Each caching service has a primary node
+// and a secondary node and serve a particular subnet.
+// UFS stores the information of all caching services available in the labs. 
+message CachingService {
+  option (google.api.resource) = {
+        type: "unified-fleet-system.appspot.com/CachingService"
+        pattern: "cachingservices/{ip}:{port}"
+  };
+  // caching service name. Format will be cachingservices/{ip}:{port}
+  string name = 1;
+  // particular subnet which the caching service servers/supports
+  string serving_subnet = 2;
+  // ip address of the primary node of the caching service
+  string primary_node = 3;
+  // ip address of the secondary node of the caching service
+  string secodary_node = 4;
+  // state of the caching service
+  State state = 5;
+  // description of the caching service
+  string description = 6;
+  // record the last update timestamp of this caching service (In UTC timezone)
+  google.protobuf.Timestamp update_time = 7 [
+        (google.api.field_behavior) = OUTPUT_ONLY];
+}
