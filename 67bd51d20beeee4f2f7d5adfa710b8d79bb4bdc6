@@ -22,6 +22,30 @@
       },
       "revId": "67bd51d20beeee4f2f7d5adfa710b8d79bb4bdc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44514127_d3eb8472",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-02-03T23:34:46Z",
+      "side": 1,
+      "message": "Ah thanks for the link. Done.",
+      "parentUuid": "d7926a39_cd3a4f32",
+      "range": {
+        "startLine": 1050,
+        "startChar": 0,
+        "endLine": 1052,
+        "endChar": 19
+      },
+      "revId": "67bd51d20beeee4f2f7d5adfa710b8d79bb4bdc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
