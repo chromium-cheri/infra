@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71a0321d_e2471f54",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-02-03T23:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8f80df5_03a0fdeb",
+      "range": {
+        "startLine": 1009,
+        "startChar": 2,
+        "endLine": 1013,
+        "endChar": 24
+      },
+      "revId": "1793cacca2819c777fde8621d244cf85f781ecb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b079748c_4b99e84c",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "540d24d5_29478d3e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-02-03T23:12:41Z",
+      "side": 1,
+      "message": "Should have been a warning message. Done.",
+      "parentUuid": "b079748c_4b99e84c",
+      "range": {
+        "startLine": 1033,
+        "startChar": 13,
+        "endLine": 1033,
+        "endChar": 21
+      },
+      "revId": "1793cacca2819c777fde8621d244cf85f781ecb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0d86f3d_ab577ae5",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-02-01T21:48:00Z",
       "side": 1,
       "message": "should be in a helper func like \"parseManualRepairRecordResult\", to parse (ManualRepairRecordResult, error) from the return of GetRepairRecordByPropertyName()\n\ne.g.\n\nif res, err :\u003d parseManualRepairRecordResult(getRes, getErr); err !\u003d nil {\n    continue\n} else {\n    repairRecords \u003d append(repairRecords, res)\n}",
+      "range": {
+        "startLine": 1020,
+        "startChar": 2,
+        "endLine": 1045,
+        "endChar": 35
+      },
+      "revId": "1793cacca2819c777fde8621d244cf85f781ecb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a10ef7_f8450f08",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-02-03T23:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0d86f3d_ab577ae5",
       "range": {
         "startLine": 1020,
         "startChar": 2,
