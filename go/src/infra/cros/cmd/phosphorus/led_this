@@ -41,4 +41,4 @@ jq --arg ft "${future_time}" '.buildbucket.bbagent_args.build.input.properties.r
 jq ".buildbucket.bbagent_args.build.input.properties.\"\$chromeos/phosphorus\".version.cipd_label = \"${ref_name}\"" "${build_json}" | sponge "${build_json}"
 
 
-cat "${build_json}" | led launch
+cat "${build_json}"
