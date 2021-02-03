@@ -22,6 +22,30 @@
       },
       "revId": "1c8c00926c5168fa12ec5a420f1e02989621a728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d38a710_76f8aa73",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/caching_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-03T22:30:30Z",
+      "side": 1,
+      "message": "I had a chat with Congbin. They are not storing anything as a server.\nThis is just a service(with 2 node ips and subnet info). The service name is ip:port.\n\nWe came to a conclusion that ChromeOSServerLSE can be used for others purpose and not this one.",
+      "parentUuid": "7c251336_e4b4cb0e",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 22
+      },
+      "revId": "1c8c00926c5168fa12ec5a420f1e02989621a728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
