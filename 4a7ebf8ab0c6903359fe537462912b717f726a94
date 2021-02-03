@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be2aa51_90f0cbc8",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-03T22:39:06Z",
+      "side": 1,
+      "message": "please add comment that the criterial of deciding if a repair_record_result is success or not is whether the error_msg is empty or not.",
+      "range": {
+        "startLine": 352,
+        "startChar": 2,
+        "endLine": 352,
+        "endChar": 23
+      },
+      "revId": "4a7ebf8ab0c6903359fe537462912b717f726a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
