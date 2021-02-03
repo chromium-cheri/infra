@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62b16afa_a0687ae0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-03T18:01:18Z",
+      "side": 1,
+      "message": "they can be passed as input to a built test binary. The binary would skip tests based on the filter file.",
+      "parentUuid": "8e4a86f7_6e0867db",
+      "revId": "92d4433fb59b23a2a8fdbfe599674ca5ce99c0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6ea0459_af936d61",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-03T10:26:26Z",
       "side": 1,
       "message": "Can this end up with \u003e100 files and eventually hit open file limit?",
+      "revId": "92d4433fb59b23a2a8fdbfe599674ca5ce99c0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5296151_24cbbf22",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/select.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-03T18:01:18Z",
+      "side": 1,
+      "message": "it is 188 today. the limit seems to be at least 1024, but... i am not fond of changing code that I wrote long time ago, so I\u0027ve changed it to write files in the end. Code got simpler too.",
+      "parentUuid": "f6ea0459_af936d61",
       "revId": "92d4433fb59b23a2a8fdbfe599674ca5ce99c0e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
