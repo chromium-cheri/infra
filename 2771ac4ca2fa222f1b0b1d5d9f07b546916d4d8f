@@ -16,6 +16,24 @@
       "message": "InvV2 sends back 500 Internal server error when data is not found.\nDefaultprpc options has a retry strategy count of 5 at intervals(1s, 2s, 4s, 8s, 16s).\n\nUFS keeps calling(5 times) InvV2 even though data is not found. The call latency increases substantially as we call 3 apis from InvV2.\n\nThis takes care of only NotFound error. Retry will 5 times for other errors. ",
       "revId": "2771ac4ca2fa222f1b0b1d5d9f07b546916d4d8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbeaac55_50038ec7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-03T08:56:20Z",
+      "side": 1,
+      "message": "could you add these to commit msg?",
+      "parentUuid": "68dc6c54_4255b8ae",
+      "revId": "2771ac4ca2fa222f1b0b1d5d9f07b546916d4d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
