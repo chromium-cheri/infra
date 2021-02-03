@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94e43af5_7ce7f001",
+        "filename": "appengine/findit/services/code_coverage/files_with_low_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-02-03T18:07:16Z",
+      "side": 1,
+      "message": "This is created in try block and exception might happen at |file_coverage_data.data|. Does it make sense to just log input |file_coverage_data|?",
+      "range": {
+        "startLine": 99,
+        "startChar": 64,
+        "endLine": 99,
+        "endChar": 68
+      },
+      "revId": "9e26332ecc2363ef59cf2dfede323661b4d5d0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
