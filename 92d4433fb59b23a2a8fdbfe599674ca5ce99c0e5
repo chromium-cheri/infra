@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e4a86f7_6e0867db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-02-03T10:26:26Z",
+      "side": 1,
+      "message": "lgtm code-wise. I really lack of knowledge of how .filter files are used in Chrome build process.",
+      "revId": "92d4433fb59b23a2a8fdbfe599674ca5ce99c0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ea0459_af936d61",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/select.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-02-03T10:26:26Z",
+      "side": 1,
+      "message": "Can this end up with \u003e100 files and eventually hit open file limit?",
+      "revId": "92d4433fb59b23a2a8fdbfe599674ca5ce99c0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
