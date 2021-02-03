@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6ba47a9_339b7eec",
+        "filename": "go/src/infra/cros/cmd/phosphorus/led_this",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-02-03T23:51:06Z",
+      "side": 1,
+      "message": "Leaked, but I\u0027ll keep this. I find myself wanting to make this change very often. Allows further modifications before piping to `led launch`.",
+      "revId": "a5b9a851a2baa98385793f8d6a11c6be9d4b918b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
