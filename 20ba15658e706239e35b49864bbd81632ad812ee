@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5229a4da_5c150bc5",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/select.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-02-03T18:42:51Z",
+      "side": 1,
+      "message": "nit: do you want to annotate here? (easier then inside writeFilterFile, and almost as useful)",
+      "range": {
+        "startLine": 142,
+        "startChar": 3,
+        "endLine": 142,
+        "endChar": 13
+      },
+      "revId": "20ba15658e706239e35b49864bbd81632ad812ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
