@@ -16,6 +16,24 @@
       "message": "Looks good but I\u0027m time-gating myself from reviewing as thoroughly as I\u0027d like. I will say the callback structure does make it a bit harder for me to read than it could be with batch operations / Python style generators. I\u0027ll gradually get better too as I review more Go.",
       "revId": "b5010e3789ab799c3bf4c79cceeefb33d72cf029",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f953237_c55ceb3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-03T23:02:27Z",
+      "side": 1,
+      "message": "yeah, I wish Go had generators.",
+      "parentUuid": "2ca6cabd_84fecb45",
+      "revId": "b5010e3789ab799c3bf4c79cceeefb33d72cf029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
