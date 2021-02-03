@@ -34,6 +34,7 @@ var (
 	MachineNameFormat             string = "Invalid input - Entity Name pattern should be machines/{machine}."
 	RackNameFormat                string = "Invalid input - Entity Name pattern should be racks/{rack}."
 	ChromePlatformNameFormat      string = "Invalid input - Entity Name pattern should be chromeplatforms/{chromeplatform}."
+	CachingServiceNameFormat      string = "Invalid input - Entity Name pattern should be cachingservices/{ipv4}:{port}."
 	MachineLSENameFormat          string = "Invalid input - Entity Name pattern should be machineLSEs/{machineLSE}."
 	VMNameFormat                  string = "Invalid input - Entity Name pattern should be vms/{vm}."
 	RackLSENameFormat             string = "Invalid input - Entity Name pattern should be rackLSEs/{rackLSE}."
@@ -51,6 +52,7 @@ var (
 	EmptyRackName                 string = "Invalid input - Rack name cannot be empty."
 	FilterFormat                  string = "Filter format Egs:\n" + "'machine=mac-1'\n" + "'machine=mac-1,mac-2'\n" + "'machine=mac-1 & nic=nic-1'\n" + "'machine=mac-1 & nic=nic-1 & kvm=kvm-1,kvm-2'"
 	InvalidFilterFormat           string = fmt.Sprintf("%s%s", "Invalid input - ", FilterFormat)
+	CachingServiceIDFormat        string = "Invalid input - ID pattern should be {ipv4}:{port}."
 )
 
 var (
@@ -77,6 +79,12 @@ var vlanRegex = regexp.MustCompile(`vlans\.*`)
 var machineLSEPrototypeRegex = regexp.MustCompile(`machineLSEPrototypes\.*`)
 var rackLSEPrototypeRegex = regexp.MustCompile(`rackLSEPrototypes\.*`)
 var assetRegex = regexp.MustCompile(`assets\.*`)
+
+// matches "cachingservices\{ipv4}:{port}"
+var cachingServiceRegex = regexp.MustCompile(`cachingservices\\(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?):[0-9]*`)
+
+// matches "{ipv4}:{port}"
+var cachingServiceIDRegex = regexp.MustCompile(`(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?):[0-9]*`)
 
 // It's used to validate a host or vm in resource_name
 var hostRegex = regexp.MustCompile(`hosts\.*`)
@@ -1116,6 +1124,47 @@ func (r *GetChromeOSDeviceDataRequest) Validate() error {
 		return status.Errorf(codes.InvalidArgument, "Both Id and hostname are empty")
 	}
 	return nil
+}
+
+// Validate validates input requests of CreateCachingService.
+func (r *CreateCachingServiceRequest) Validate() error {
+	if r.CachingService == nil {
+		return status.Errorf(codes.InvalidArgument, NilEntity)
+	}
+	id := strings.TrimSpace(r.CachingServiceId)
+	if id == "" {
+		return status.Errorf(codes.InvalidArgument, EmptyID)
+	}
+	if !cachingServiceIDRegex.MatchString(id) {
+		return status.Errorf(codes.InvalidArgument, CachingServiceIDFormat)
+	}
+	return nil
+}
+
+// Validate validates input requests of UpdateCachingService.
+func (r *UpdateCachingServiceRequest) Validate() error {
+	if r.CachingService == nil {
+		return status.Errorf(codes.InvalidArgument, NilEntity)
+	}
+	return validateResourceName(cachingServiceRegex, CachingServiceNameFormat, r.CachingService.GetName())
+}
+
+// Validate validates input requests of GetCachingService.
+func (r *GetCachingServiceRequest) Validate() error {
+	return validateResourceName(cachingServiceRegex, CachingServiceNameFormat, r.Name)
+}
+
+// Validate validates input requests of ListCachingServices.
+func (r *ListCachingServicesRequest) Validate() error {
+	if err := ValidateFilter(r.Filter); err != nil {
+		return err
+	}
+	return validatePageSize(r.PageSize)
+}
+
+// Validate validates input requests of DeleteCachingService.
+func (r *DeleteCachingServiceRequest) Validate() error {
+	return validateResourceName(cachingServiceRegex, CachingServiceNameFormat, r.Name)
 }
 
 func validateResourceName(resourceRegex *regexp.Regexp, resourceNameFormat, name string) error {
