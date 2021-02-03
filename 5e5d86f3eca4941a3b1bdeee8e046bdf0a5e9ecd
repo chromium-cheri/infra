@@ -118,6 +118,23 @@
       "message": "Ready to submit?",
       "revId": "5e5d86f3eca4941a3b1bdeee8e046bdf0a5e9ecd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a087626b_d2d363a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-02-03T07:06:29Z",
+      "side": 1,
+      "message": "Abandoning because I won\u0027t have time to land this.\n\nThe CL is the trivial part. Testing, rolling out is the hard work, which I don\u0027t have time left for.",
+      "revId": "5e5d86f3eca4941a3b1bdeee8e046bdf0a5e9ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
