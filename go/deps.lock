@@ -1,8 +1,8 @@
 hash: ea8ac36b684aac4aa3b594680db707798726770567a398e14cd8ee913da52e79
-updated: 2021-01-28T11:28:05.211123949-05:00
+updated: 2021-02-01T23:43:23.331459035+11:00
 imports:
 - name: cloud.google.com/go
-  version: d5e5549213290dce6fd78251f7efd1362061ba19
+  version: c7ecf0f3f454606b124e52d20af2545b2c68646f
   repo: https://code.googlesource.com/gocloud.git
   subpackages:
   - bigtable
@@ -18,7 +18,7 @@ imports:
   version: 46815e48bfe0107e4b791f12e9ea50f5b4a875b0
   repo: https://chromium.googlesource.com/external/github.com/andygrunwald/go-gerrit.git
 - name: github.com/antlr/antlr4
-  version: 62a0b02bf4608a225f803068774f1aa3881dd4a0
+  version: e50ecf49615887b1914e50a069a6f9c7eb92f7cd
   repo: https://chromium.googlesource.com/external/github.com/antlr/antlr4.git
   subpackages:
   - runtime/Go/antlr
@@ -29,7 +29,7 @@ imports:
   version: 1edb62f3185db2bf621d84de5fcfbd12fdc8796f
   repo: https://chromium.googlesource.com/external/github.com/aws/aws-sdk-go.git
 - name: github.com/bazelbuild/buildtools
-  version: 574fa3330a3dffd8c4d45fc1e75f0b085faf8921
+  version: d841f091616e23209cef3efb98ce04016bf425ec
   repo: https://chromium.googlesource.com/external/github.com/bazelbuild/buildtools.git
 - name: github.com/bazelbuild/remote-apis
   version: 9e72daff42c941baaf43a4c370e2607a984c58a7
@@ -207,7 +207,7 @@ imports:
   version: e6f2d537f900a90b015c8931d6d3971a48dd7b95
   repo: https://chromium.googlesource.com/external/github.com/jcgregorio/slog.git
 - name: github.com/jmoiron/sqlx
-  version: 75a7ebf246fd757c9c7742da7dc4d26c6fdb6b5b
+  version: a1d5e64734233358bc4e0a54beddc18509071a95
   repo: https://chromium.googlesource.com/external/github.com/jmoiron/sqlx.git
 - name: github.com/jtolds/gls
   version: b4936e06046bbecbb94cae9c18127ebe510a2cb9
@@ -316,7 +316,7 @@ imports:
   version: 970db520ece77730c7e4724c61121037378659d9
   repo: https://chromium.googlesource.com/external/github.com/op/go-logging.git
 - name: github.com/pborman/uuid
-  version: 5b6091a6a160ee5ce12917b21ab96acec2a4fdc0
+  version: c2e21a1aec88d4908d60709d4b435ef4af514011
   repo: https://chromium.googlesource.com/external/github.com/pborman/uuid.git
 - name: github.com/pelletier/go-buffruneio
   version: fc38418f1eaed754d59c16ab585450d8f8aa33ff
@@ -494,7 +494,7 @@ imports:
   version: 7e3f01d253248a0a5694eb5b7376dfea18b6397e
   repo: https://go.googlesource.com/time.git
 - name: golang.org/x/tools
-  version: db4c57db23ae595a757c609d3640fa4ee9718272
+  version: 0cef57b5b5846319a5054b082e36a54d41fba82b
   repo: https://go.googlesource.com/tools.git
   subpackages:
   - cmd/callgraph
@@ -546,7 +546,7 @@ imports:
   - googleapis/...
   - protobuf/...
 - name: google.golang.org/grpc
-  version: e526a29227471c90813ef4d5c1b2df98e627bb28
+  version: 0bc741730b8171fc51cdaf826caea5119c411009
   repo: https://chromium.googlesource.com/external/github.com/grpc/grpc-go.git
   subpackages:
   - codes
