@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6af253f7_b6617629",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-02-04T23:29:26Z",
+      "side": 1,
+      "message": "Ya, fair enough. Done",
+      "parentUuid": "7e8248b5_c8526769",
+      "range": {
+        "startLine": 7,
+        "startChar": 22,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "937d6076f23822d8484f411ca07092588b264aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6e4d2be1_6bae43a7",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
