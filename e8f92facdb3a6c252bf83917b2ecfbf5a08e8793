@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e50c62ed_6d798553",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-02-04T01:45:53Z",
+      "side": 1,
+      "message": "This change depends on deploying crrev.com/c/2658978 to ResultDB production.",
+      "revId": "e8f92facdb3a6c252bf83917b2ecfbf5a08e8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
