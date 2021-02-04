@@ -41,6 +41,87 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e0e0523_1091f490",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-04T04:46:40Z",
+      "side": 1,
+      "message": "builds without numbers have it zero",
+      "parentUuid": "f6df8926_e0088998",
+      "range": {
+        "startLine": 75,
+        "startChar": 50,
+        "endLine": 75,
+        "endChar": 52
+      },
+      "revId": "e8f92facdb3a6c252bf83917b2ecfbf5a08e8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a777882_8b143824",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-04T04:46:40Z",
+      "side": 1,
+      "message": "this part seems redundant?\n\nit cannot be None because it is a int64 protobuf field",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 32
+      },
+      "revId": "e8f92facdb3a6c252bf83917b2ecfbf5a08e8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cea43dc_690c95cd",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-04T04:46:40Z",
+      "side": 1,
+      "message": "producer_resource too\n\nto avoid introduce yet another variable, consider creating variable for the id-based creation request\n\n  inv_req \u003d req.requests.add(...)\n\nand then use its fields for the number-based req, e.g. inv_req.invocation_id, inv_req.invocation.producer_resource",
+      "revId": "e8f92facdb3a6c252bf83917b2ecfbf5a08e8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a15bba32_6b7d3d74",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-04T04:46:40Z",
+      "side": 1,
+      "message": "nit: consider moving the if statement after L92, since this build-number-based invocation is kind of secondary, while build-id-based is primary",
+      "revId": "e8f92facdb3a6c252bf83917b2ecfbf5a08e8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2df89239_c50ccfbf",
@@ -54,6 +135,30 @@
       "writtenOn": "2021-02-04T02:07:31Z",
       "side": 1,
       "message": "To make this invocation valid, I think we need to update https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/resultdb/pbutil/invocation.go;l\u003d21 to accept slashes.\n\nUnless there\u0027s a reason that we reject slashes in invocation ids, then we\u0027ll need to update here instead.",
+      "range": {
+        "startLine": 120,
+        "startChar": 20,
+        "endLine": 120,
+        "endChar": 63
+      },
+      "revId": "e8f92facdb3a6c252bf83917b2ecfbf5a08e8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59fa85a9_27fd77f9",
+        "filename": "appengine/cr-buildbucket/test/resultdb_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-04T04:46:40Z",
+      "side": 1,
+      "message": "yeah, slashes are kind of prohibited: https://screenshot.googleplex.com/fzSLBcp2gc2VTMR\n\nthat\u0027s why https://crbug.com/1056007#c2 suggests to use colons",
+      "parentUuid": "2df89239_c50ccfbf",
       "range": {
         "startLine": 120,
         "startChar": 20,
