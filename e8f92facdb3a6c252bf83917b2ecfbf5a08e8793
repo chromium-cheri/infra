@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b9afeb5_a1828555",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-02-04T23:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a777882_8b143824",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 32
+      },
+      "revId": "e8f92facdb3a6c252bf83917b2ecfbf5a08e8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cea43dc_690c95cd",
@@ -105,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53920e45_82d446d6",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-02-04T23:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cea43dc_690c95cd",
+      "revId": "e8f92facdb3a6c252bf83917b2ecfbf5a08e8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a15bba32_6b7d3d74",
@@ -118,6 +160,24 @@
       "writtenOn": "2021-02-04T04:46:40Z",
       "side": 1,
       "message": "nit: consider moving the if statement after L92, since this build-number-based invocation is kind of secondary, while build-id-based is primary",
+      "revId": "e8f92facdb3a6c252bf83917b2ecfbf5a08e8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7828eee8_3bbb0df5",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-02-04T23:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a15bba32_6b7d3d74",
       "revId": "e8f92facdb3a6c252bf83917b2ecfbf5a08e8793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -159,6 +219,30 @@
       "side": 1,
       "message": "yeah, slashes are kind of prohibited: https://screenshot.googleplex.com/fzSLBcp2gc2VTMR\n\nthat\u0027s why https://crbug.com/1056007#c2 suggests to use colons",
       "parentUuid": "2df89239_c50ccfbf",
+      "range": {
+        "startLine": 120,
+        "startChar": 20,
+        "endLine": 120,
+        "endChar": 63
+      },
+      "revId": "e8f92facdb3a6c252bf83917b2ecfbf5a08e8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "209eb75a_cea83533",
+        "filename": "appengine/cr-buildbucket/test/resultdb_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-02-04T23:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59fa85a9_27fd77f9",
       "range": {
         "startLine": 120,
         "startChar": 20,
