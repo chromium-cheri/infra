@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "389bb0ed_557b58ec",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/caching_service.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-04T21:40:40Z",
+      "side": 1,
+      "message": "int?",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 8
+      },
+      "revId": "6424ab83e8a9f38e5b2331d3b1435535d72cd1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
