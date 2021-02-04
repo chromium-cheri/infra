@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a721b2_64d997d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-04T22:57:55Z",
+      "side": 1,
+      "message": "Merge this with the next CL, there\u0027s no advantage to reviewing just this CL since I need to review the implementation to see whether it makes sense for it to be like this anyway.",
+      "revId": "7ea7fb842bea237743a6a877f39cbd82726cfa0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
