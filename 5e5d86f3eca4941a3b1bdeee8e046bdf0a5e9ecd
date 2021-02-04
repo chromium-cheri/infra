@@ -152,6 +152,23 @@
       "message": "Also b/179299147",
       "revId": "5e5d86f3eca4941a3b1bdeee8e046bdf0a5e9ecd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa122294_9b716525",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-04T23:52:05Z",
+      "side": 1,
+      "message": "Sorry for -1 now.\n\nI have a concern regarding the storage since each SSP container need GB+ storage. I suggest we hold this CL for a few days until we have a good drone images rolled to Prod. ",
+      "revId": "5e5d86f3eca4941a3b1bdeee8e046bdf0a5e9ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
