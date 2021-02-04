@@ -22,6 +22,30 @@
       },
       "revId": "6424ab83e8a9f38e5b2331d3b1435535d72cd1f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0645d264_d4992fdf",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/caching_service.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-04T22:55:59Z",
+      "side": 1,
+      "message": "Done.\n\nThought of this and went with string initially.\n\nAll browser protos in UFS use string to represent port. Initially it was int32 but we changed it to string. I dont remember why we did that(mostly the browser lab team had a specific use case).\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/api/v1/models/peripherals.proto;l\u003d127\n\nBut now i feel its better to make it int32 here. Validation will be easy.",
+      "parentUuid": "389bb0ed_557b58ec",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 8
+      },
+      "revId": "6424ab83e8a9f38e5b2331d3b1435535d72cd1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
