@@ -34,8 +34,7 @@ var defaultExcludePrefixes = []string{
 // macExcludePrefixes excludes parts of Xcode.app not required for building
 // Chrome on Mac OS.
 var macExcludePrefixes = []string{
-	"Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/CoreSimulator",
-	// For Xcode 8.
+	"Contents/Developer/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator",
 	"Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs",
 }
 
@@ -82,6 +81,7 @@ func makePackages(xcodeAppPath string, cipdPackagePrefix string, excludeAll, exc
 	ios.Data = []cipd.PackageChunkDef{
 		{VersionFile: ".xcode_versions/ios.cipd_version"},
 	}
+
 
 	err = filepath.Walk(absXcodeAppPath, func(path string, info os.FileInfo, err error) error {
 		if err != nil {
