@@ -409,6 +409,7 @@ class TaskDefTest(BaseTest):
         number=1,
         scheduling_timeout=dict(seconds=3600),
         execution_timeout=dict(seconds=3600),
+        grace_period=dict(seconds=45),
         builder=builder_pb2.BuilderID(
             project='chromium', bucket='try', builder='linux'
         ),
@@ -485,6 +486,7 @@ class TaskDefTest(BaseTest):
             },
         ],
         'execution_timeout_secs': '3600',
+        'grace_period_secs': '45',
         'command': [
             'bbagent${EXECUTABLE_SUFFIX}',
             swarming._cli_encode_proto(expected_args),

@@ -269,6 +269,8 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
             ),
         'execution_timeout_secs':
             '10800',
+        'grace_period_secs':
+            '30',
         'cipd_input': {
             'packages': [
                 {

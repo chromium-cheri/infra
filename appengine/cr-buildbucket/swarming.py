@@ -219,6 +219,7 @@ def _compute_task_slices(build, settings):
       'properties': {
           'cipd_input': _compute_cipd_input(build, settings),
           'execution_timeout_secs': str(build.proto.execution_timeout.seconds),
+          'grace_period_secs': str(build.proto.grace_period.seconds),
           'caches': [{
               'path': posixpath.join(_CACHE_DIR, c.path), 'name': c.name
           } for c in build.proto.infra.swarming.caches],
