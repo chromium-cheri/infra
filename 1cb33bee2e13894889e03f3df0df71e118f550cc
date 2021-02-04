@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1f36226_b477a830",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-04T03:07:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "07149689_6da7d5df",
+      "revId": "1cb33bee2e13894889e03f3df0df71e118f550cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fe97ddb_faf4cb81",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Good question; I think right now bbagent attempts to reserve 1% of the execution timeout (to a max of 2 minutes) for itself, and .5s of grace_period (https://chromium.googlesource.com/infra/luci/luci-go/+/master/buildbucket/cmd/bbagent/main.go#190).\n\nShould I boost execution_timeout and grace_period accordingly?",
       "parentUuid": "7fe97ddb_faf4cb81",
+      "revId": "1cb33bee2e13894889e03f3df0df71e118f550cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ebd4b48_f7f807c1",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-04T03:07:20Z",
+      "side": 1,
+      "message": "I\u0027d increase a constant number of seconds to the grace period. \nI assume the amount of time bbagent needs to finish its business doesn\u0027t depend on the amount of time the luciexe needs.\n\nwhy do we need to increase executoin timeout?",
+      "parentUuid": "7512942f_771fee3b",
       "revId": "1cb33bee2e13894889e03f3df0df71e118f550cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
