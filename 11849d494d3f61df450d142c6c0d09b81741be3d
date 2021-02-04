@@ -16,6 +16,195 @@
       "message": "This is now ready for review. Thank you!",
       "revId": "11849d494d3f61df450d142c6c0d09b81741be3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f96894_d332d59e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-04T00:44:22Z",
+      "side": 1,
+      "message": "This looks like a good start. There\u0027s more for us to do here to clean up the python code for style purposes. Please treat the comments below to apply to all the .py files.",
+      "revId": "11849d494d3f61df450d142c6c0d09b81741be3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28079aff_e68ffc6a",
+        "filename": "chromeperf/ml_experiments/ML/k-means_v2.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-04T00:44:22Z",
+      "side": 1,
+      "message": "We need a copyright header. Something like this:\n\n```\n# Copyright 2020 The Chromium Authors. All rights reserved.\n# Use of this source code is governed by a BSD-style license that can be\n# found in the LICENSE file.\n```",
+      "revId": "11849d494d3f61df450d142c6c0d09b81741be3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65175c95_9139d0c4",
+        "filename": "chromeperf/ml_experiments/ML/k-means_v2.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-04T00:44:22Z",
+      "side": 1,
+      "message": "This is not valid Python, unfortunately -- please turn this into comments.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "11849d494d3f61df450d142c6c0d09b81741be3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "133099db_f175c869",
+        "filename": "chromeperf/ml_experiments/ML/k-means_v2.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-04T00:44:22Z",
+      "side": 1,
+      "message": "These should be comments instead of strings.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 3
+      },
+      "revId": "11849d494d3f61df450d142c6c0d09b81741be3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c1e9de_d3afd548",
+        "filename": "chromeperf/ml_experiments/ML/k-means_v2.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-04T00:44:22Z",
+      "side": 1,
+      "message": "Please remove all trailing whitespace in the file.",
+      "range": {
+        "startLine": 25,
+        "startChar": 121,
+        "endLine": 25,
+        "endChar": 122
+      },
+      "revId": "11849d494d3f61df450d142c6c0d09b81741be3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d163f57b_5f8a07b9",
+        "filename": "chromeperf/ml_experiments/ML/k-means_v2.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-04T00:44:22Z",
+      "side": 1,
+      "message": "Please reformat to 80 columns. 😊",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 97
+      },
+      "revId": "11849d494d3f61df450d142c6c0d09b81741be3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18eccbc8_62710ec2",
+        "filename": "chromeperf/ml_experiments/ML/k-means_v2.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-04T00:44:22Z",
+      "side": 1,
+      "message": "This empty line seems unnecessary.",
+      "revId": "11849d494d3f61df450d142c6c0d09b81741be3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e041e4_b74c741d",
+        "filename": "chromeperf/ml_experiments/ML/k-means_v2.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-04T00:44:22Z",
+      "side": 1,
+      "message": "A single breaking line is enough.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 4
+      },
+      "revId": "11849d494d3f61df450d142c6c0d09b81741be3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9484c1f_42263e97",
+        "filename": "chromeperf/ml_experiments/ML/k-means_v2.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-04T00:44:22Z",
+      "side": 1,
+      "message": "Using the `yapf` tool should format this better.",
+      "range": {
+        "startLine": 142,
+        "startChar": 12,
+        "endLine": 144,
+        "endChar": 34
+      },
+      "revId": "11849d494d3f61df450d142c6c0d09b81741be3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
