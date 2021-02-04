@@ -33,6 +33,24 @@
       "message": "oh wait, it should be \ngoogle.golang.org/protobuf/cmd/protoc-gen-go\n\nrather than\ngithub.com/golang/protobuf/protoc-gen-go\n\nthe github repo contains the older version of this package",
       "revId": "2718cb12c6aa423a060be83f421da3eb33550d39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00f9f4ac_8e7059d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-02-04T21:51:36Z",
+      "side": 1,
+      "message": "typo in this...read the other comment instead",
+      "parentUuid": "98c6bb6b_08c11410",
+      "revId": "2718cb12c6aa423a060be83f421da3eb33550d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
