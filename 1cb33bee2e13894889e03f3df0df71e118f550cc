@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07149689_6da7d5df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-02-04T01:48:25Z",
+      "side": 1,
+      "message": "I don\u0027t think that we need to validate that it doesn\u0027t have nanoseconds; when we add backend api it will be up to the backend api what resolution it wants to sample these fields at.",
+      "parentUuid": "58978057_2ae8b552",
+      "revId": "1cb33bee2e13894889e03f3df0df71e118f550cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fe97ddb_faf4cb81",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "writtenOn": "2021-02-04T01:34:24Z",
       "side": 1,
       "message": "should we reserve a couple of seconds for ourselves? \nI don\u0027t think the user has to think about bbagent\u0027s grace period.",
+      "revId": "1cb33bee2e13894889e03f3df0df71e118f550cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7512942f_771fee3b",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-02-04T01:48:25Z",
+      "side": 1,
+      "message": "Good question; I think right now bbagent attempts to reserve 1% of the execution timeout (to a max of 2 minutes) for itself, and .5s of grace_period (https://chromium.googlesource.com/infra/luci/luci-go/+/master/buildbucket/cmd/bbagent/main.go#190).\n\nShould I boost execution_timeout and grace_period accordingly?",
+      "parentUuid": "7fe97ddb_faf4cb81",
       "revId": "1cb33bee2e13894889e03f3df0df71e118f550cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
