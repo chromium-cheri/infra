@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98c6bb6b_08c11410",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-02-04T21:50:23Z",
+      "side": 1,
+      "message": "oh wait, it should be \ngoogle.golang.org/protobuf/cmd/protoc-gen-go\n\nrather than\ngithub.com/golang/protobuf/protoc-gen-go-grpc\n\nthe github repo contains the older version of this package",
+      "revId": "2718cb12c6aa423a060be83f421da3eb33550d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
