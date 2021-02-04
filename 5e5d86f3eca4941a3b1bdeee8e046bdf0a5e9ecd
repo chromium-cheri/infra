@@ -169,6 +169,24 @@
       "message": "Sorry for -1 now.\n\nI have a concern regarding the storage since each SSP container need GB+ storage. I suggest we hold this CL for a few days until we have a good drone images rolled to Prod. ",
       "revId": "5e5d86f3eca4941a3b1bdeee8e046bdf0a5e9ecd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cedfa23_a9e727c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-02-04T23:58:00Z",
+      "side": 1,
+      "message": "No hurry in landing this. I\u0027ll just validate in the meantime.\n\nBy storage, I assume you mean disk space on the drones? This will increase the number of running containers, so increase the memory / CPU / kernel lxc related resource pressure on the drones.",
+      "parentUuid": "aa122294_9b716525",
+      "revId": "5e5d86f3eca4941a3b1bdeee8e046bdf0a5e9ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
