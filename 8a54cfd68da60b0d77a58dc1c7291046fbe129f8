@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd2e042_628bcd1e",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/stableversion/get_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-02-04T20:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "774c1989_1eefdd7b",
+      "revId": "8a54cfd68da60b0d77a58dc1c7291046fbe129f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90e945ad_2922c629",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9041b7b_5e352657",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/stableversion/get_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-02-04T20:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90e945ad_2922c629",
+      "revId": "8a54cfd68da60b0d77a58dc1c7291046fbe129f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13869355_6e0db6a5",
@@ -82,6 +118,24 @@
       "writtenOn": "2021-02-02T19:28:20Z",
       "side": 1,
       "message": "nit: Get stable version details for DUT/labstation/model",
+      "revId": "8a54cfd68da60b0d77a58dc1c7291046fbe129f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad4448c9_3f77f821",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/stableversion/get_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-02-04T20:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13869355_6e0db6a5",
       "revId": "8a54cfd68da60b0d77a58dc1c7291046fbe129f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +163,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4150aec8_ecdf4168",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/stableversion/get_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-02-04T20:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0914e8f6_a1210fa6",
+      "range": {
+        "startLine": 31,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 63
+      },
+      "revId": "8a54cfd68da60b0d77a58dc1c7291046fbe129f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9af0a51e_c7d6c375",
@@ -122,6 +200,30 @@
       "writtenOn": "2021-02-02T18:14:29Z",
       "side": 1,
       "message": "Is this buffer required here. You can directly use \"tabwriter.NewWriter(a.GetOut(), ....\" I believe.",
+      "range": {
+        "startLine": 137,
+        "startChar": 1,
+        "endLine": 137,
+        "endChar": 34
+      },
+      "revId": "8a54cfd68da60b0d77a58dc1c7291046fbe129f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68de3e3c_0b0116a0",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/stableversion/get_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-02-04T20:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9af0a51e_c7d6c375",
       "range": {
         "startLine": 137,
         "startChar": 1,
