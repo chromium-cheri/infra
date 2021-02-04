@@ -16,6 +16,52 @@
       "message": "This change depends on deploying crrev.com/c/2658978 to ResultDB production.",
       "revId": "e8f92facdb3a6c252bf83917b2ecfbf5a08e8793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6df8926_e0088998",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-02-04T02:07:31Z",
+      "side": 1,
+      "message": "Should this be \u003e\u003d?",
+      "range": {
+        "startLine": 75,
+        "startChar": 50,
+        "endLine": 75,
+        "endChar": 52
+      },
+      "revId": "e8f92facdb3a6c252bf83917b2ecfbf5a08e8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2df89239_c50ccfbf",
+        "filename": "appengine/cr-buildbucket/test/resultdb_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-02-04T02:07:31Z",
+      "side": 1,
+      "message": "To make this invocation valid, I think we need to update https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/resultdb/pbutil/invocation.go;l\u003d21 to accept slashes.\n\nUnless there\u0027s a reason that we reject slashes in invocation ids, then we\u0027ll need to update here instead.",
+      "range": {
+        "startLine": 120,
+        "startChar": 20,
+        "endLine": 120,
+        "endChar": 63
+      },
+      "revId": "e8f92facdb3a6c252bf83917b2ecfbf5a08e8793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
