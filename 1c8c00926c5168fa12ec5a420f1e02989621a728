@@ -93,6 +93,69 @@
       },
       "revId": "1c8c00926c5168fa12ec5a420f1e02989621a728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b421cc4_29236d93",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/caching_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-04T01:01:55Z",
+      "side": 1,
+      "message": "I am sorry that after some consideration, I suggest we only use the \u0027ip\u0027 here. Please put port number as a separate field.\n\nThe reason is, in our case, it makes no sense to run two caching services on same IP but different port. Thus using IP only as the key may be better.",
+      "range": {
+        "startLine": 26,
+        "startChar": 58,
+        "endLine": 26,
+        "endChar": 69
+      },
+      "revId": "1c8c00926c5168fa12ec5a420f1e02989621a728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55173918_ffed215d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-04T01:01:55Z",
+      "side": 1,
+      "message": "Please punctuate.",
+      "revId": "1c8c00926c5168fa12ec5a420f1e02989621a728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d80763f_b0a20474",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-04T01:01:55Z",
+      "side": 1,
+      "message": "Please see my another comment.",
+      "range": {
+        "startLine": 1883,
+        "startChar": 16,
+        "endLine": 1883,
+        "endChar": 27
+      },
+      "revId": "1c8c00926c5168fa12ec5a420f1e02989621a728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
