@@ -117,6 +117,13 @@ class ResultDBTest(testing.AppengineTestCase):
             request_id='build-4+0',
             requests=[
                 dict(
+                    invocation_id='build-chromium/try/linux/1',
+                    invocation=dict(
+                        included_invocations='invocations/build-4',
+                        realm='chromium:try',
+                    ),
+                ),
+                dict(
                     invocation_id='build-4',
                     invocation=dict(
                         bigquery_exports=[

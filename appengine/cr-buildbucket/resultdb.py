@@ -71,8 +71,18 @@ def create_invocations_async(builds_and_configs):
       history_options.use_invocation_timestamp = (
           cfg.resultdb.history_options.use_invocation_timestamp
       )
+      build_id_invocation = 'build-%d' % build.proto.id
+      if build.proto.number and build.proto.number > 0:
+        req.requests.add(
+            invocation_id='build-%s/%d' %
+            (build.builder_id, build.proto.number),
+            invocation=invocation_pb2.Invocation(
+                realm=build.realm,
+                included_invocations=['invocations/%s' % build_id_invocation],
+            ),
+        )
       req.requests.add(
-          invocation_id='build-%d' % build.proto.id,
+          invocation_id=build_id_invocation,
           invocation=invocation_pb2.Invocation(
               realm=build.realm,
               bigquery_exports=cfg.resultdb.bq_exports,
