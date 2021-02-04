@@ -16,6 +16,40 @@
       "message": "+smut FYI",
       "revId": "1cb33bee2e13894889e03f3df0df71e118f550cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d30e7db_802d1532",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-04T01:34:24Z",
+      "side": 1,
+      "message": "missing validation that ScheduleBuildRequest.grace_period does not have nanoseconds\n",
+      "revId": "1cb33bee2e13894889e03f3df0df71e118f550cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fe97ddb_faf4cb81",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-04T01:34:24Z",
+      "side": 1,
+      "message": "should we reserve a couple of seconds for ourselves? \nI don\u0027t think the user has to think about bbagent\u0027s grace period.",
+      "revId": "1cb33bee2e13894889e03f3df0df71e118f550cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
