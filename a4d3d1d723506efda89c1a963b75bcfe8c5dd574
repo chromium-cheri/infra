@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e7881c_0faa5568",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-04T04:29:21Z",
+      "side": 1,
+      "message": "Good question. I was trying to save bytes, since the canonical form is 36 characters (32 plus 4 hyphens). Probably not a huge issue since we\u0027re not really storing the strings directly.",
+      "parentUuid": "4f854310_b8ca47ef",
+      "range": {
+        "startLine": 338,
+        "startChar": 9,
+        "endLine": 338,
+        "endChar": 38
+      },
+      "revId": "a4d3d1d723506efda89c1a963b75bcfe8c5dd574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cf2cb11_0606e44e",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-01T21:47:06Z",
       "side": 1,
       "message": "nit: join two lines?",
+      "range": {
+        "startLine": 46,
+        "startChar": 7,
+        "endLine": 47,
+        "endChar": 9
+      },
+      "revId": "a4d3d1d723506efda89c1a963b75bcfe8c5dd574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5da8db9_e2e413ac",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-04T04:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cf2cb11_0606e44e",
       "range": {
         "startLine": 46,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf318a73_6eb2ac0d",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-04T04:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a53e234d_6c21fcfd",
+      "range": {
+        "startLine": 149,
+        "startChar": 23,
+        "endLine": 149,
+        "endChar": 62
+      },
+      "revId": "a4d3d1d723506efda89c1a963b75bcfe8c5dd574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0673cff_d338e4a3",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-02-01T21:47:06Z",
       "side": 1,
       "message": "FindStringSubmatch(r.Name)",
+      "range": {
+        "startLine": 151,
+        "startChar": 22,
+        "endLine": 151,
+        "endChar": 50
+      },
+      "revId": "a4d3d1d723506efda89c1a963b75bcfe8c5dd574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a2b883b_ce5a688e",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-04T04:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0673cff_d338e4a3",
       "range": {
         "startLine": 151,
         "startChar": 22,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81521be7_a6e507f3",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-04T04:29:21Z",
+      "side": 1,
+      "message": "Ah, good point!",
+      "parentUuid": "e391fd94_28c4d36b",
+      "range": {
+        "startLine": 153,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 0
+      },
+      "revId": "a4d3d1d723506efda89c1a963b75bcfe8c5dd574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91a7526f_68516f89",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-02-01T21:47:06Z",
       "side": 1,
       "message": "nit: join two lines?",
+      "range": {
+        "startLine": 158,
+        "startChar": 1,
+        "endLine": 159,
+        "endChar": 4
+      },
+      "revId": "a4d3d1d723506efda89c1a963b75bcfe8c5dd574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "453ffc42_4888848a",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-04T04:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91a7526f_68516f89",
       "range": {
         "startLine": 158,
         "startChar": 1,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c6cc267_43650756",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-04T04:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33269183_18bee15f",
+      "range": {
+        "startLine": 178,
+        "startChar": 1,
+        "endLine": 181,
+        "endChar": 26
+      },
+      "revId": "a4d3d1d723506efda89c1a963b75bcfe8c5dd574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f751d5f6_810597cf",
@@ -175,6 +343,30 @@
       "writtenOn": "2021-02-01T21:47:06Z",
       "side": 1,
       "message": "which precondition failed?\ni feel like internal error might be more appropriate",
+      "range": {
+        "startLine": 184,
+        "startChar": 9,
+        "endLine": 184,
+        "endChar": 27
+      },
+      "revId": "a4d3d1d723506efda89c1a963b75bcfe8c5dd574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44bba7f4_10c2b0f8",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-04T04:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f751d5f6_810597cf",
       "range": {
         "startLine": 184,
         "startChar": 9,
