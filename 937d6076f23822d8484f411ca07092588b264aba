@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e4d2be1_6bae43a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-02-04T23:05:52Z",
+      "side": 1,
+      "message": "I did some led runs with this and it went fine.\n\nA core change here is that it no longer wants input and output json files. It reads (writes) the input (output) properties directly.",
+      "revId": "937d6076f23822d8484f411ca07092588b264aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
