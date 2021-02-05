@@ -154,6 +154,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0503f97_f23fc5ae",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/client_factory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-05T18:02:00Z",
+      "side": 1,
+      "message": "sorry, what test? I don\u0027t see tests in this CL.\n\nmy point is that a dependency is injected without using it. Seems premature. If even if had tests, why not just\n\n  creds :\u003d p.TLSCredentials\n  if creds \u003d\u003d nil {\n     creds \u003d credentials.NewTLS(nil)\n  }\n\n\nand then we can remove:\n- x509.SystemCertPool() calls\n- serviceDomain param in getFactorySettings\n\nbesides, not sure why need encryption during tests.",
+      "parentUuid": "737d971a_72ac4978",
+      "range": {
+        "startLine": 57,
+        "startChar": 32,
+        "endLine": 57,
+        "endChar": 48
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c254fbfe_e8d7c2a2",

@@ -182,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "997dd211_9e34f006",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-05T18:02:00Z",
+      "side": 1,
+      "message": "yeah, i was talking about [\\d] specifically. It can be \\d.\nSame with \\w\n\nso `^(\\w+):([1-9]\\d*)$`",
+      "parentUuid": "d18c0681_57cc0247",
+      "range": {
+        "startLine": 44,
+        "startChar": 47,
+        "endLine": 44,
+        "endChar": 51
+      },
+      "revId": "dc34faae008edf444c2483b19ea6992367b5493a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3aace690_75dd1090",
