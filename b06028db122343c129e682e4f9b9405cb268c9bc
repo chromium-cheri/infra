@@ -16,6 +16,29 @@
       "message": "+1, LGTM (can\u0027t CR)",
       "revId": "b06028db122343c129e682e4f9b9405cb268c9bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76457d5f_a473c4e4",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/devserverenv.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-02-05T18:15:46Z",
+      "side": 1,
+      "message": "nit: `/check_health?` can be used in the check and parse the json for certain field that are helpful in determining a \"Healthier\" server",
+      "range": {
+        "startLine": 114,
+        "startChar": 42,
+        "endLine": 114,
+        "endChar": 43
+      },
+      "revId": "b06028db122343c129e682e4f9b9405cb268c9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
