@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "5581671fe79f5d3a03ef921d5f614f0664e620e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbba16e1_100ececf",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/stableversion/get_stable_version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-05T18:35:23Z",
+      "side": 1,
+      "message": "seems we support use case like `shivas get stable-version -model model1 host1 host 2`?",
+      "revId": "5581671fe79f5d3a03ef921d5f614f0664e620e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
