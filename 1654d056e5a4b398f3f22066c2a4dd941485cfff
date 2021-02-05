@@ -118,6 +118,30 @@
       },
       "revId": "1654d056e5a4b398f3f22066c2a4dd941485cfff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edffc366_3fd3ed8a",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-05T19:32:49Z",
+      "side": 1,
+      "message": "you are right.\n\nMaybe \":\" is the lesser evil. Yes, UI wouldn\u0027t work, but hash wouldn\u0027t usable for UI either.\nBut then the main problem is the limit.\n\nas for the char limit: I think a conditional would be cause extra complexity. It means Milo would have to duplicate that logic as well: generate an ID with delimiters, then measure its size, and then conditionally switch to hash. \nSo I\u0027d prefer it to be unconditional.\n\nI would be OK with either of\n- increase the limit and use colons.\n- use hash\n\nWDYT?",
+      "parentUuid": "773c396e_9a0dff8f",
+      "range": {
+        "startLine": 85,
+        "startChar": 32,
+        "endLine": 85,
+        "endChar": 33
+      },
+      "revId": "1654d056e5a4b398f3f22066c2a4dd941485cfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
