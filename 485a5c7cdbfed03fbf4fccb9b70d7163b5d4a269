@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a12660ff_4d891a45",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/client_factory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-05T03:23:25Z",
+      "side": 1,
+      "message": "Because when setting up the factory, the caller (in this case a test, or main()) will decide whether they\u0027re using the system certificate store, or get it somewhere else. We\u0027re just injecting the dependency, so that we don\u0027t hard-code the decision at this level.",
+      "parentUuid": "8f02c2de_8dabf865",
+      "range": {
+        "startLine": 57,
+        "startChar": 32,
+        "endLine": 57,
+        "endChar": 48
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c254fbfe_e8d7c2a2",
         "filename": "go/src/infra/chromeperf/pinpoint-cli/client_factory.go",
         "patchSetId": 9
@@ -167,6 +191,30 @@
       "side": 1,
       "message": "did you reach out to Vadim about this?",
       "parentUuid": "9ae272da_d70579d6",
+      "range": {
+        "startLine": 58,
+        "startChar": 29,
+        "endLine": 58,
+        "endChar": 59
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8d7848a_74237f00",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/client_factory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-05T03:23:25Z",
+      "side": 1,
+      "message": "There was a conversation in luci-eng@ about this late November. I can pull up the thread about what we\u0027re doing and why.\n\nEssentially, it\u0027s the difference between OAuth access tokens and OpenID id tokens.\n\nVadim\u0027s response was:\n\n\"But, as I mentioned, if pinpoint is going to use ID tokens (not OAuth2 access tokens) this argument is moot since \"luci-auth login\" doesn\u0027t support ID tokens yet. (It also implies pinpoint CLI will not automagically work on bots).\"\n\nI\u0027m not sure what the timeline on \"yet\" is.",
+      "parentUuid": "7a9a93a9_a7db565f",
       "range": {
         "startLine": 58,
         "startChar": 29,
@@ -650,6 +698,30 @@
       "side": 1,
       "message": "does it make sense to add a link to the configuration system?",
       "parentUuid": "71aa7ce8_17cce217",
+      "range": {
+        "startLine": 69,
+        "startChar": 61,
+        "endLine": 69,
+        "endChar": 75
+      },
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cddf1673_85ebcccd",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/experiment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-05T03:23:25Z",
+      "side": 1,
+      "message": "It\u0027s... complicated. 😐\n\nThe configuration system is hidden in an admin-only UI from the Chromeperf Dashboard and uses an un(der)documented JSON structure to define a mapping between repository short-hand and a URL. It really ought to be in a git-hosted configuration somewhere, but... there\u0027s too many of these configurations to migrate at once safely while the system is running.",
+      "parentUuid": "3d26577d_d78aa5de",
       "range": {
         "startLine": 69,
         "startChar": 61,
@@ -1226,6 +1298,24 @@
       "side": 1,
       "message": "\u003e I tried (and failed) to update the luci-auth libs \n\nDid you talk to Vadim?\n\nAlso, above I asked to extract this part of the code to a separate CL. It need to be reviewed by Vadim and potentially Jason, while they don\u0027t need to review everything else. I didn\u0027t review the code here either because I expected it to be extracted, and because I am not qualified.\n\nplease either split it out or add Vadim to review.\n\nsame applies to getUserToken.",
       "parentUuid": "37a77177_066e6fb6",
+      "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c5fcc4_3a4368c6",
+        "filename": "go/src/infra/chromeperf/pinpoint-cli/token_cache.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-05T03:23:25Z",
+      "side": 1,
+      "message": "Ah, got it. I\u0027ll add Vadim to the review now.",
+      "parentUuid": "d4912564_0e182977",
       "revId": "485a5c7cdbfed03fbf4fccb9b70d7163b5d4a269",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
