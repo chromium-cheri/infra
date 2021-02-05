@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b44ced31_bd943903",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-02-05T03:10:22Z",
+      "side": 1,
+      "message": "ignore this comment.",
+      "parentUuid": "d33ad187_7490ad4f",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 5
+      },
+      "revId": "0c01dfbb990d93233e50e022751b248e63f37c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7680ee9_54d5f62e",
@@ -71,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14342fe4_1477989e",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-02-05T03:10:22Z",
+      "side": 1,
+      "message": "Oh, I see. This page loads trace only when the buttons get clicked.",
+      "parentUuid": "1a9e4340_ddc62b44",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 29
+      },
+      "revId": "0c01dfbb990d93233e50e022751b248e63f37c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "637f8115_6b703a4c",
@@ -108,6 +156,30 @@
       "side": 1,
       "message": "ditto.",
       "parentUuid": "637f8115_6b703a4c",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 32
+      },
+      "revId": "0c01dfbb990d93233e50e022751b248e63f37c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e0ff658_daca197b",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-02-05T03:10:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "83a368be_8d80724b",
       "range": {
         "startLine": 157,
         "startChar": 0,
