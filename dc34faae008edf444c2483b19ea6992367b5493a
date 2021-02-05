@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc0a340_99a2cc3c",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-05T08:25:25Z",
+      "side": 1,
+      "message": "Oops. Done.",
+      "parentUuid": "4be6cd15_8a9a5307",
+      "revId": "dc34faae008edf444c2483b19ea6992367b5493a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d16f838c_250234c9",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-02-05T05:54:15Z",
       "side": 1,
       "message": "%q",
+      "range": {
+        "startLine": 100,
+        "startChar": 60,
+        "endLine": 100,
+        "endChar": 64
+      },
+      "revId": "dc34faae008edf444c2483b19ea6992367b5493a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41868224_af2f4cd2",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-05T08:25:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d16f838c_250234c9",
       "range": {
         "startLine": 100,
         "startChar": 60,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1341c5ce_a8dff343",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-05T08:25:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da8b94e8_bf1e55c3",
+      "revId": "dc34faae008edf444c2483b19ea6992367b5493a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "718e3e43_9a97ce59",
@@ -88,6 +148,30 @@
       "writtenOn": "2021-02-05T05:54:15Z",
       "side": 1,
       "message": "just \\d ?\nsame below",
+      "range": {
+        "startLine": 44,
+        "startChar": 47,
+        "endLine": 44,
+        "endChar": 51
+      },
+      "revId": "dc34faae008edf444c2483b19ea6992367b5493a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d18c0681_57cc0247",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-05T08:25:25Z",
+      "side": 1,
+      "message": "\\d will match just \u00270\u0027 -- this pattern ensures we\u0027re matching numbers that don\u0027t start with 0.",
+      "parentUuid": "718e3e43_9a97ce59",
       "range": {
         "startLine": 44,
         "startChar": 47,
@@ -121,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d12532e_f389245a",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-05T08:25:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aace690_75dd1090",
+      "range": {
+        "startLine": 49,
+        "startChar": 49,
+        "endLine": 49,
+        "endChar": 58
+      },
+      "revId": "dc34faae008edf444c2483b19ea6992367b5493a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66da4d3a_60b00b93",
@@ -134,6 +242,30 @@
       "writtenOn": "2021-02-05T05:54:15Z",
       "side": 1,
       "message": "something is missing here",
+      "range": {
+        "startLine": 85,
+        "startChar": 39,
+        "endLine": 85,
+        "endChar": 40
+      },
+      "revId": "dc34faae008edf444c2483b19ea6992367b5493a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "484a8641_a70a3e4c",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-05T08:25:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66da4d3a_60b00b93",
       "range": {
         "startLine": 85,
         "startChar": 39,

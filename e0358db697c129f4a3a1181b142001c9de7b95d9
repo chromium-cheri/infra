@@ -599,6 +599,30 @@
       },
       "revId": "e0358db697c129f4a3a1181b142001c9de7b95d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd9acff_88740007",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-05T08:25:25Z",
+      "side": 1,
+      "message": "Cool -- I\u0027ll do a follow-up after this lands, as there might be ordering issues with dependencies making it in.\n\nhttps://crbug.com/1174964",
+      "parentUuid": "bd7aed94_5863427f",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 68
+      },
+      "revId": "e0358db697c129f4a3a1181b142001c9de7b95d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
