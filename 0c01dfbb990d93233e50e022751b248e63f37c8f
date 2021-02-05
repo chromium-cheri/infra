@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a9e4340_ddc62b44",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-02-05T03:02:12Z",
+      "side": 1,
+      "message": "I think we don\u0027t want to initiate loading trace on this page.",
+      "parentUuid": "b7680ee9_54d5f62e",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 29
+      },
+      "revId": "0c01dfbb990d93233e50e022751b248e63f37c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "637f8115_6b703a4c",
         "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
         "patchSetId": 3
@@ -60,6 +84,30 @@
       "writtenOn": "2021-02-05T02:53:19Z",
       "side": 1,
       "message": "Why not \"openTraceView(traceViewSBE, window.location + \u0027/trace_sort_by_end.json\u0027)\"?",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 32
+      },
+      "revId": "0c01dfbb990d93233e50e022751b248e63f37c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a368be_8d80724b",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-02-05T03:02:12Z",
+      "side": 1,
+      "message": "ditto.",
+      "parentUuid": "637f8115_6b703a4c",
       "range": {
         "startLine": 157,
         "startChar": 0,
