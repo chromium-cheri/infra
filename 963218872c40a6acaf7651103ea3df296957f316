@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "405b8b48_28b6b44a",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-02-05T01:39:12Z",
+      "side": 1,
+      "message": "IIUC, traceView button have two click event listeners which do the same thing? (calling openPrefetto() twice?)",
+      "revId": "963218872c40a6acaf7651103ea3df296957f316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
