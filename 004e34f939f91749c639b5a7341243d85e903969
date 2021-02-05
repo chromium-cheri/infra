@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a89584_702b81e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-02-05T23:50:43Z",
+      "side": 1,
+      "message": "lgtm ONLY IF this works for all googlesource.com repos.\n\ne.g. This autoroller is run against ChromeOS repos, too, so please ensure they can correctly set the Bot-Commit label before landing this.",
+      "revId": "004e34f939f91749c639b5a7341243d85e903969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
