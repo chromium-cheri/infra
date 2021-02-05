@@ -66,7 +66,7 @@ func queryAll(ctx context.Context) ([]ufsds.FleetEntity, error) {
 	return fe, nil
 }
 
-// CreateCachingService creates a new chromePlatform in datastore.
+// CreateCachingService creates a new CachingService in datastore.
 func CreateCachingService(ctx context.Context, cs *ufspb.CachingService) (*ufspb.CachingService, error) {
 	return putCachingService(ctx, cs, false)
 }
@@ -87,6 +87,11 @@ func GetCachingService(ctx context.Context, name string) (*ufspb.CachingService,
 		return pm.(*ufspb.CachingService), err
 	}
 	return nil, err
+}
+
+// DeleteCachingService deletes the CachingService in datastore.
+func DeleteCachingService(ctx context.Context, name string) error {
+	return ufsds.Delete(ctx, &ufspb.CachingService{Name: name}, newCSEntity)
 }
 
 func putCachingService(ctx context.Context, cs *ufspb.CachingService, update bool) (*ufspb.CachingService, error) {
