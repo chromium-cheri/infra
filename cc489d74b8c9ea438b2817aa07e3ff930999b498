@@ -16,6 +16,23 @@
       "message": "Ok, I think this is ready for review.",
       "revId": "cc489d74b8c9ea438b2817aa07e3ff930999b498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4f7e8e_08d835e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-02-05T04:32:03Z",
+      "side": 1,
+      "message": "I\u0027m going to abandon this for the moment in favor of what\u0027s described in bug 1174891 .\n",
+      "revId": "cc489d74b8c9ea438b2817aa07e3ff930999b498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
