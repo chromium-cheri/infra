@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "729638cd_a5fcd19d",
+        "filename": "go/src/infra/chromeperf/cmd/pinpoint/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-05T05:54:15Z",
+      "side": 1,
+      "message": "i am not aware of such a tool, but have been thinking of writing for years",
+      "parentUuid": "7504b772_95664b0b",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 49
+      },
+      "revId": "e0358db697c129f4a3a1181b142001c9de7b95d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d15b8d8_9d182a09",
@@ -543,6 +567,30 @@
       "side": 1,
       "message": "Great idea -- I\u0027ve created some local value parsers here.\n\nIs there a centralised type which I can reuse instead for supporting these flags common in chops CLIs?",
       "parentUuid": "736db2d1_28a2efa4",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 68
+      },
+      "revId": "e0358db697c129f4a3a1181b142001c9de7b95d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd7aed94_5863427f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-05T05:54:15Z",
+      "side": 1,
+      "message": "yeah, you could put those flag implementations in https://pkg.go.dev/go.chromium.org/luci/common/flag\nalso note the style: the user of the package is not forced to use custom structs, but only provide pointers.",
+      "parentUuid": "30a4136d_7734a451",
       "range": {
         "startLine": 53,
         "startChar": 0,
