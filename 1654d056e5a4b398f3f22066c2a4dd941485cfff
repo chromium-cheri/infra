@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98116b12_4ab603af",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-05T02:40:40Z",
+      "side": 1,
+      "message": "ah, https://crbug.com/1056007#c2 was written at the time when we used \":\" as the separator,\nand then we switched to \"-\" because \":\" requires URL escaping (%3A).\n\nnot sure what to do. We cannot really use \"-\" as a separator because it is used in projects and buckets.\nUsing \":\" won\u0027t work in all cases, e.g. milo\u0027s /u/inv/ pages won\u0027t work.\n\nAnother problem is that currently invocation ID is limited to 100 characters\nhttps://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/resultdb/pbutil/invocation.go;l\u003d21?q\u003dpbutil%2Finvo\nwhile project + bucket + builder might exceed that.\nBut we could also increase the limit.\n\none idea is to just use a hash of the builder_id. It won\u0027t be meaningful for users, but at least we would be able to resolve the build number quickly.",
+      "range": {
+        "startLine": 85,
+        "startChar": 32,
+        "endLine": 85,
+        "endChar": 33
+      },
+      "revId": "1654d056e5a4b398f3f22066c2a4dd941485cfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
