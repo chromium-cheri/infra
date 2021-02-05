@@ -34,6 +34,24 @@
       "parentUuid": "e90905fa_eeafab41",
       "revId": "13ece4ace5e92726bf4b5cc9f8ebc437c6458322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e7f063e_a52a6e92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-05T04:07:48Z",
+      "side": 1,
+      "message": "Oh, cool -- thanks!\n\n\u003e Actually, how github.com/coreos/go-oidc/oidc is better than https://pkg.go.dev/google.golang.org/api/idtoken which is already imported?\n\nIt\u0027s different because go-oidc supports non-Google issuers. This way folks don\u0027t need to rely on Google to provide an id token.",
+      "parentUuid": "8686afcd_009666fc",
+      "revId": "13ece4ace5e92726bf4b5cc9f8ebc437c6458322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
