@@ -22,6 +22,30 @@
       },
       "revId": "1654d056e5a4b398f3f22066c2a4dd941485cfff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f53e91b_13e1db10",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-02-05T18:35:10Z",
+      "side": 1,
+      "message": "Could we use \u0027-\u0027 and allow the ambiguity? We don\u0027t have to parse project/bucket/builder out of the invocation id in any of the use cases AFAIK\nAnd if we needed to find out what the project/bucket/builder is then we can get the included invocation and check on buildbucket.",
+      "parentUuid": "98116b12_4ab603af",
+      "range": {
+        "startLine": 85,
+        "startChar": 32,
+        "endLine": 85,
+        "endChar": 33
+      },
+      "revId": "1654d056e5a4b398f3f22066c2a4dd941485cfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
