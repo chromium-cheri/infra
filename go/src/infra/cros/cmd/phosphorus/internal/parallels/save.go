@@ -60,7 +60,7 @@ func (c *saveRun) innerRun(ctx context.Context, env subcommands.Env) error {
 	if err := cmd.ReadJSONPB(c.InputPath, &r); err != nil {
 		return err
 	}
-	if err := validateSaveRequest(r); err != nil {
+	if err := validateSaveRequest(&r); err != nil {
 		return err
 	}
 	if err := ufs.SafeUpdateUFSDUTState(ctx, &c.AuthFlags, r.DutName, r.DutState, r.Config.CrosUfsService); err != nil {
@@ -69,7 +69,7 @@ func (c *saveRun) innerRun(ctx context.Context, env subcommands.Env) error {
 	return nil
 }
 
-func validateSaveRequest(r build_parallels_image.SaveRequest) error {
+func validateSaveRequest(r *build_parallels_image.SaveRequest) error {
 	missingArgs := validateConfig(r.GetConfig())
 
 	if r.DutName == "" {

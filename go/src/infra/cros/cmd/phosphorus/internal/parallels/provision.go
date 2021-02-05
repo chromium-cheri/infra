@@ -69,7 +69,7 @@ func (c *provisionRun) innerRun(ctx context.Context, env subcommands.Env) error 
 	if err := cmd.ReadJSONPB(c.InputPath, &r); err != nil {
 		return err
 	}
-	if err := validateProvisionRequest(r); err != nil {
+	if err := validateProvisionRequest(&r); err != nil {
 		return err
 	}
 
@@ -83,7 +83,7 @@ func (c *provisionRun) innerRun(ctx context.Context, env subcommands.Env) error 
 	return runTLSProvision(ctx, r.DutName, r.ImageGsPath)
 }
 
-func validateProvisionRequest(r bpipb.ProvisionRequest) error {
+func validateProvisionRequest(r *bpipb.ProvisionRequest) error {
 	missingArgs := validateConfig(r.GetConfig())
 
 	if r.DutName == "" {
