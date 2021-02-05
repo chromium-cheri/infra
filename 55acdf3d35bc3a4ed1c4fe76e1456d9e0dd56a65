@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59a1c2d2_aa3d0828",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-02-05T00:35:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d6f004b_18887cf7",
+      "range": {
+        "startLine": 1065,
+        "startChar": 2,
+        "endLine": 1065,
+        "endChar": 21
+      },
+      "revId": "55acdf3d35bc3a4ed1c4fe76e1456d9e0dd56a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "157488b3_0707521e",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-01T22:03:18Z",
       "side": 1,
       "message": "you can directly use r.Hostname as it\u0027s inline change",
+      "range": {
+        "startLine": 1066,
+        "startChar": 2,
+        "endLine": 1066,
+        "endChar": 24
+      },
+      "revId": "55acdf3d35bc3a4ed1c4fe76e1456d9e0dd56a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b341ac32_1a694ed0",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-02-05T00:35:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "157488b3_0707521e",
       "range": {
         "startLine": 1066,
         "startChar": 2,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc1df4a_9222c057",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-02-05T00:35:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47a5404f_ca807323",
+      "revId": "55acdf3d35bc3a4ed1c4fe76e1456d9e0dd56a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a926942_17c86426",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-02-01T22:03:18Z",
       "side": 1,
       "message": "are you sure this won\u0027t cause non-existence panic?",
+      "range": {
+        "startLine": 1086,
+        "startChar": 12,
+        "endLine": 1086,
+        "endChar": 22
+      },
+      "revId": "55acdf3d35bc3a4ed1c4fe76e1456d9e0dd56a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5beb51c0_9ac57849",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-02-05T00:35:31Z",
+      "side": 1,
+      "message": "As long as a hostname is passed into the GetDevicesByHostnames call, I believe this will not cause a non-existence panic. When making the datastore call, the return result is always the length of the hostnames list. So in this case, it will always be 1.",
+      "parentUuid": "0a926942_17c86426",
       "range": {
         "startLine": 1086,
         "startChar": 12,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b33f6b8_11b409b4",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-02-05T00:35:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62849cba_82d82b5c",
+      "range": {
+        "startLine": 1106,
+        "startChar": 36,
+        "endLine": 1106,
+        "endChar": 66
+      },
+      "revId": "55acdf3d35bc3a4ed1c4fe76e1456d9e0dd56a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "065be5b5_5771b2f6",
@@ -123,6 +237,30 @@
       "writtenOn": "2021-02-01T22:03:18Z",
       "side": 1,
       "message": "no need to have this, it\u0027s just a one-line setting api.ManualRepairRecordResult{Hostname: h}",
+      "range": {
+        "startLine": 1117,
+        "startChar": 5,
+        "endLine": 1117,
+        "endChar": 29
+      },
+      "revId": "55acdf3d35bc3a4ed1c4fe76e1456d9e0dd56a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a25a41a_0594e2f7",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-02-05T00:35:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "065be5b5_5771b2f6",
       "range": {
         "startLine": 1117,
         "startChar": 5,
