@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d33ad187_7490ad4f",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-02-05T02:54:15Z",
+      "side": 1,
+      "message": "I think you can remove L84-L90 if you keep L72-L75 in the previous patch.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 5
+      },
+      "revId": "0c01dfbb990d93233e50e022751b248e63f37c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7680ee9_54d5f62e",
         "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
         "patchSetId": 3
