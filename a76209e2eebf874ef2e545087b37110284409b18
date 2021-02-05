@@ -16,6 +16,24 @@
       "message": "link to staging instance?",
       "revId": "a76209e2eebf874ef2e545087b37110284409b18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe8c3dfe_0cad5f85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-02-05T01:16:25Z",
+      "side": 1,
+      "message": "https://chromium-build-stats-staging.appspot.com/ninja_log/2021/02/04/luci-chromium-ci-xenial-32-18-zq5d/ninja_log.luci-chromium-ci-xenial-32-18-zq5d.chrome-bot.20210204-000610.9273.gz\n(-staging link for reported in http://b/179320200)\n\nonly if popup is blocked?",
+      "parentUuid": "d8cf555b_4cf77bc2",
+      "revId": "a76209e2eebf874ef2e545087b37110284409b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
