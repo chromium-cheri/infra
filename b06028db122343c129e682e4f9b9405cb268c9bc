@@ -39,6 +39,30 @@
       },
       "revId": "b06028db122343c129e682e4f9b9405cb268c9bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b3c21b7_bbc0cdc3",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/devserverenv.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-06T00:45:29Z",
+      "side": 1,
+      "message": "Actually in lab, the `/check_health` has been deprecated and we keep it just for backward compatibility. If you try, you will see that most of values returned are \u00270\u0027 except free disk.\n\nAfter we deprecating devservers, the new caching servers can always be supposed healthy.",
+      "parentUuid": "76457d5f_a473c4e4",
+      "range": {
+        "startLine": 114,
+        "startChar": 42,
+        "endLine": 114,
+        "endChar": 43
+      },
+      "revId": "b06028db122343c129e682e4f9b9405cb268c9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
