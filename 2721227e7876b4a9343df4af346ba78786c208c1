@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75116854_429267ba",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/cachingservice/add_caching_service.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-06T01:31:31Z",
+      "side": 1,
+      "message": "Suggest to use 8082 as the default port.",
+      "range": {
+        "startLine": 39,
+        "startChar": 34,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "revId": "2721227e7876b4a9343df4af346ba78786c208c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe1fc96c_09987614",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/cachingservice/add_caching_service.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-06T01:31:31Z",
+      "side": 1,
+      "message": "For now, we can start from IP addresses. But in the long term, we should also support a DNS name.",
+      "range": {
+        "startLine": 218,
+        "startChar": 69,
+        "endLine": 218,
+        "endChar": 92
+      },
+      "revId": "2721227e7876b4a9343df4af346ba78786c208c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
