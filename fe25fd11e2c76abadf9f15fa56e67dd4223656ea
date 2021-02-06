@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17033ee1_1bb2f59a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-02-06T14:54:36Z",
+      "side": 1,
+      "message": "Please start building up unittests sooner than later.",
+      "revId": "fe25fd11e2c76abadf9f15fa56e67dd4223656ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e55deccf_582ab59e",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-02-06T14:54:36Z",
+      "side": 1,
+      "message": "On MILO, this might read confusingly - esp. because \"collect tests\" in orchestrator refers to waiting for test execution to finish.\n\nHow about \"marshal input\"?",
+      "range": {
+        "startLine": 37,
+        "startChar": 36,
+        "endLine": 37,
+        "endChar": 49
+      },
+      "revId": "fe25fd11e2c76abadf9f15fa56e67dd4223656ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f29f5f_32c6d08b",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-02-06T14:54:36Z",
+      "side": 1,
+      "message": "Use errors.Reason(...).Err() to start building a stack trace.",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 91
+      },
+      "revId": "fe25fd11e2c76abadf9f15fa56e67dd4223656ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c526a0fe_9325057a",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-02-06T14:54:36Z",
+      "side": 1,
+      "message": "nit: Again, on milo UI, this might be confusing (read from where?).\n\nHow about \"parse environment information\"",
+      "range": {
+        "startLine": 53,
+        "startChar": 36,
+        "endLine": 53,
+        "endChar": 53
+      },
+      "revId": "fe25fd11e2c76abadf9f15fa56e67dd4223656ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d82fce3_be183b23",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-02-06T14:54:36Z",
+      "side": 1,
+      "message": "Use errors.Reason()",
+      "range": {
+        "startLine": 58,
+        "startChar": 13,
+        "endLine": 58,
+        "endChar": 95
+      },
+      "revId": "fe25fd11e2c76abadf9f15fa56e67dd4223656ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a230ed0d_9b8dc87a",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-02-06T14:54:36Z",
+      "side": 1,
+      "message": "nit: TODO(crbug.com/XXX): Publish to result flow.\n\nRight now it reads as if the code below publishes to result flow.",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 11
+      },
+      "revId": "fe25fd11e2c76abadf9f15fa56e67dd4223656ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "200bca8e_a00fc841",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-02-06T14:54:36Z",
+      "side": 1,
+      "message": "I\u0027m guessing you\u0027re just trying to keep the same structure as the test_runner recipe here?\n\nOtherwise, I don\u0027t see why this should be part of executionSteps, but not readTests.\nWe really need to read DUT hostname only once...",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "fe25fd11e2c76abadf9f15fa56e67dd4223656ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
