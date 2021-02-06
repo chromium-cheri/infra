@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff227a18_f572a607",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/cachingservice/update_caching_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-06T01:35:45Z",
+      "side": 1,
+      "message": "Correct me if my understanding was wrong. We can change the port, but never clear it.",
+      "range": {
+        "startLine": 38,
+        "startChar": 76,
+        "endLine": 38,
+        "endChar": 109
+      },
+      "revId": "f6ef9e0081da4187aacb8fc9e597644b39d4fd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
