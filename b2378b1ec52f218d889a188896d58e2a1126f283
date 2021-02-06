@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15060a00_ecd1f8ff",
+        "filename": "go/src/infra/unifiedfleet/app/controller/caching_service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-06T01:18:22Z",
+      "side": 1,
+      "message": "Move it to where it will be used.",
+      "revId": "b2378b1ec52f218d889a188896d58e2a1126f283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1717567_c0522d41",
+        "filename": "go/src/infra/unifiedfleet/app/controller/caching_service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-06T01:18:22Z",
+      "side": 1,
+      "message": "Same. Copy operation may be costly.",
+      "revId": "b2378b1ec52f218d889a188896d58e2a1126f283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dfe11ed_dc620373",
+        "filename": "go/src/infra/unifiedfleet/app/controller/caching_service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-06T01:18:22Z",
+      "side": 1,
+      "message": "No need the if statement.",
+      "revId": "b2378b1ec52f218d889a188896d58e2a1126f283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
