@@ -92,6 +92,16 @@ func UpdateCachingService(ctx context.Context, cs *ufspb.CachingService, mask *f
 	return cs, nil
 }
 
+// GetCachingService returns CachingService for the given id from datastore.
+func GetCachingService(ctx context.Context, id string) (*ufspb.CachingService, error) {
+	return caching.GetCachingService(ctx, id)
+}
+
+// DeleteCachingService deletes the given CachingService in datastore.
+func DeleteCachingService(ctx context.Context, id string) error {
+	return caching.DeleteCachingService(ctx, id)
+}
+
 // processCachingServiceUpdateMask processes update field mask to get only specific update
 // fields and return a complete CachingService object with updated and existing fields.
 func processCachingServiceUpdateMask(ctx context.Context, oldCs *ufspb.CachingService, cs *ufspb.CachingService, mask *field_mask.FieldMask) (*ufspb.CachingService, error) {

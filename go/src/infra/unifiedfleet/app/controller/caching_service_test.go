@@ -146,3 +146,49 @@ func TestUpdateCachingService(t *testing.T) {
 		})
 	})
 }
+
+func TestGetCachingService(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	cs, _ := caching.CreateCachingService(ctx, &ufspb.CachingService{
+		Name: "127.0.0.1",
+	})
+	Convey("GetCachingService", t, func() {
+		Convey("Get CachingService by existing ID - happy path", func() {
+			resp, _ := GetCachingService(ctx, "127.0.0.1")
+			So(resp, ShouldNotBeNil)
+			So(resp, ShouldResembleProto, cs)
+		})
+
+		Convey("Get CachingService by non-existing ID", func() {
+			_, err := GetCachingService(ctx, "128.0.0.1")
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, NotFound)
+		})
+	})
+}
+
+func TestDeleteCachingService(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	caching.CreateCachingService(ctx, &ufspb.CachingService{
+		Name: "127.0.0.1",
+	})
+	Convey("DeleteCachingService", t, func() {
+		Convey("Delete CachingService by existing ID - happy path", func() {
+			err := DeleteCachingService(ctx, "127.0.0.1")
+			So(err, ShouldBeNil)
+
+			res, err := caching.GetCachingService(ctx, "127.0.0.1")
+			So(res, ShouldBeNil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, NotFound)
+		})
+
+		Convey("Delete CachingService by non-existing ID", func() {
+			err := DeleteCachingService(ctx, "128.0.0.1")
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, NotFound)
+		})
+	})
+}
