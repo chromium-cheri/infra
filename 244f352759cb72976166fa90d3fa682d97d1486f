@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd455482_26548339",
+        "filename": "go/src/infra/unifiedfleet/app/controller/caching_service.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-06T01:06:22Z",
+      "side": 1,
+      "message": "Move this line below the error checks so it is closer to where it will be used.",
+      "revId": "244f352759cb72976166fa90d3fa682d97d1486f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4cc6e20_fc56cacc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/caching_service.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-06T01:06:22Z",
+      "side": 1,
+      "message": "No need of the \"if\" statement\n  return resourceAlreadyExists(...)",
+      "revId": "244f352759cb72976166fa90d3fa682d97d1486f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c541eea0_520e89f2",
+        "filename": "go/src/infra/unifiedfleet/app/model/caching/caching_service.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-06T01:06:22Z",
+      "side": 1,
+      "message": "Not very useful to create a new helper function.",
+      "revId": "244f352759cb72976166fa90d3fa682d97d1486f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65783c94_e318338b",
+        "filename": "go/src/infra/unifiedfleet/app/model/caching/caching_service.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-06T01:06:22Z",
+      "side": 1,
+      "message": "The same. Not very useful I think.",
+      "revId": "244f352759cb72976166fa90d3fa682d97d1486f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
