@@ -57,52 +57,51 @@ def ExportFilesWithLowCoverage():
     cursor = None
     while more:
       results, cursor, more = query.fetch_page(_PAGE_SIZE, start_cursor=cursor)
-      bq_rows = []
-      for result in results:
-        bq_row = _CreateBigqueryRow(result, commit_timestamp)
-        if bq_row:
-          bq_rows.append(bq_row)
-          total_rows += 1
-      bigquery_helper.ReportRowsToBigquery(bq_rows, 'findit-for-me',
-                                           'code_coverage_summaries',
-                                           'files_with_low_coverage')
 
+      bq_rows = _CreateBigqueryRows(results, commit_timestamp)
+      if bq_rows:
+        bigquery_helper.ReportRowsToBigquery(bq_rows, 'findit-for-me',
+                                             'code_coverage_summaries',
+                                             'files_with_low_coverage')
+        total_rows += len(bq_rows)
       logging.info('Total rows added so far = %d', total_rows)
 
 
-def _CreateBigqueryRow(file_coverage_data, commit_timestamp):
-  """Create a bigquery row for a file with low coverage.
+def _CreateBigqueryRows(file_coverage_results, commit_timestamp):
+  """Create bigquery rows for the files with low coverage.
 
-  Returns a dict whose keys are column names and values are column values
-  corresponding to the schema of the bigquery table. Returns None if
-  file's coverage is above the bar.
+  Returns a list of dict whose keys are column names and values are column 
+  values corresponding to the schema of the bigquery table.
 
   Args:
-    file_coverage_data (FileCoverageData): Coverage report for the
-      corresponding file.
+    file_coverage_results (list): List of FileCoverageData
     commit_timestamp (ndb.DateTimeProperty): Commit timestamp of the
-      revision for which coverage report was generated.
+      revision for which coverage reports were generated.
   """
-  try:
-    data = file_coverage_data.data
-    for metric in data['summaries']:
-      if metric['name'] == 'line':
-        total_lines = metric['total']
-        covered_lines = metric['covered']
-        break
 
-    if covered_lines / float(total_lines) < _MIN_ABS_COVERAGE_RATIO:
-      return {
-          'project': file_coverage_data.gitiles_commit.project,
-          'revision': file_coverage_data.gitiles_commit.revision,
-          'path': data['path'][2:],
-          'total_lines': total_lines,
-          'covered_lines': covered_lines,
-          'commit_timestamp': commit_timestamp.isoformat(),
-          'insert_timestamp': time_util.GetUTCNow().isoformat(),
-          'builder': file_coverage_data.builder
-      }
-  except Exception as e:
-    logging.warning("Encounted exception for file coverage %s",
-                    file_coverage_data)
-    logging.warning(e.message)
+  bq_rows = []
+  for file_coverage_result in file_coverage_results:
+    try:
+      data = file_coverage_result.data
+      for metric in data['summaries']:
+        if metric['name'] == 'line':
+          total_lines = metric['total']
+          covered_lines = metric['covered']
+        break
+      if total_lines > 0 and covered_lines / float(
+          total_lines) < _MIN_ABS_COVERAGE_RATIO:
+        bq_rows.append({
+            'project': file_coverage_result.gitiles_commit.project,
+            'revision': file_coverage_result.gitiles_commit.revision,
+            'path': data['path'][2:],
+            'total_lines': total_lines,
+            'covered_lines': covered_lines,
+            'commit_timestamp': commit_timestamp.isoformat(),
+            'insert_timestamp': time_util.GetUTCNow().isoformat(),
+            'builder': file_coverage_result.builder
+        })
+    except Exception as e:
+      logging.info("Encounted exception for file coverage %s",
+                   file_coverage_result)
+      logging.info(e.message)
+  return bq_rows
