@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddfb9920_86fef5fb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/caching_service.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-08T19:25:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd455482_26548339",
+      "revId": "244f352759cb72976166fa90d3fa682d97d1486f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4cc6e20_fc56cacc",
@@ -119,6 +137,24 @@
       "writtenOn": "2021-02-06T01:06:22Z",
       "side": 1,
       "message": "No need of the \"if\" statement\n  return resourceAlreadyExists(...)",
+      "revId": "244f352759cb72976166fa90d3fa682d97d1486f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "368ccfa7_c6b7ad67",
+        "filename": "go/src/infra/unifiedfleet/app/controller/caching_service.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-08T19:25:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4cc6e20_fc56cacc",
       "revId": "244f352759cb72976166fa90d3fa682d97d1486f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -142,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9534838_35669cf5",
+        "filename": "go/src/infra/unifiedfleet/app/model/caching/caching_service.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-08T19:25:15Z",
+      "side": 1,
+      "message": "Created this as it can be used in (future)UpdateCachingService with the 3rd argument for update.",
+      "parentUuid": "c541eea0_520e89f2",
+      "revId": "244f352759cb72976166fa90d3fa682d97d1486f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65783c94_e318338b",
         "filename": "go/src/infra/unifiedfleet/app/model/caching/caching_service.go",
         "patchSetId": 6
@@ -153,6 +207,24 @@
       "writtenOn": "2021-02-06T01:06:22Z",
       "side": 1,
       "message": "The same. Not very useful I think.",
+      "revId": "244f352759cb72976166fa90d3fa682d97d1486f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc68e03_0af65d2c",
+        "filename": "go/src/infra/unifiedfleet/app/model/caching/caching_service.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-08T19:25:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65783c94_e318338b",
       "revId": "244f352759cb72976166fa90d3fa682d97d1486f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
