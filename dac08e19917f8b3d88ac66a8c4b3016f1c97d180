@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c07e45c3_662b1cc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-08T22:01:00Z",
+      "side": 1,
+      "message": "PTAL.\n\nI am not completely sure about this. The other way to deal with this is to use max non-infinity distance instead of +inf. It will replace 100% change recall, with something like 99.9%, but with savings much higher than 0%. I can prepare a CL and evaluate it.",
+      "revId": "dac08e19917f8b3d88ac66a8c4b3016f1c97d180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
