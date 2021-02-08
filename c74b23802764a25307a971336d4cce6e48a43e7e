@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dc0ff6e_b00cb4b7",
+        "filename": "go/src/infra/rts/presubmit/eval/eval.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-08T18:00:45Z",
+      "side": 1,
+      "message": "oh nice, thanks, til",
+      "parentUuid": "9970bb81_913c6d90",
+      "revId": "c74b23802764a25307a971336d4cce6e48a43e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56630ecf_91974931",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-02-08T13:14:21Z",
       "side": 1,
       "message": "1",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "c74b23802764a25307a971336d4cce6e48a43e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "536c6d77_1371121a",
+        "filename": "go/src/infra/rts/presubmit/eval/proto/results.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-08T18:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56630ecf_91974931",
       "range": {
         "startLine": 1,
         "startChar": 16,
