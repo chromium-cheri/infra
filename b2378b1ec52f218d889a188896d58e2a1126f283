@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b61b9b3_378ebc1f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/caching_service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-08T19:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15060a00_ecd1f8ff",
+      "revId": "b2378b1ec52f218d889a188896d58e2a1126f283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1717567_c0522d41",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b90332_0a36bdc7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/caching_service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-08T19:38:30Z",
+      "side": 1,
+      "message": "Done.\n\nNeed the oldCsCopy before we processCachingServiceUpdateMask. The oldCs will be modified and updated with new values in this call.\n\nMoved the cloning part inside if block near to processCachingServiceUpdateMask. Clone will only be called if there is a partial update.",
+      "parentUuid": "f1717567_c0522d41",
+      "revId": "b2378b1ec52f218d889a188896d58e2a1126f283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dfe11ed_dc620373",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-02-06T01:18:22Z",
       "side": 1,
       "message": "No need the if statement.",
+      "revId": "b2378b1ec52f218d889a188896d58e2a1126f283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceb7f22e_f096ce05",
+        "filename": "go/src/infra/unifiedfleet/app/controller/caching_service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-08T19:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dfe11ed_dc620373",
       "revId": "b2378b1ec52f218d889a188896d58e2a1126f283",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
