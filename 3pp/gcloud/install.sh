@@ -27,7 +27,8 @@ fi
     app-engine-python \
     app-engine-python-extras \
     docker-credential-gcr \
-    kubectl
+    kubectl \
+    cloud-spanner-emulator
 
 # This is just a dead weight in the package, we won't rollback.
 rm -rf ./google-cloud-sdk/.install/.backup
