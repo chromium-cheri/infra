@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ece2334_3eb8553a",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-08T08:20:46Z",
+      "side": 1,
+      "message": "this is duplicated in your new function parseToCreateRequest()",
+      "range": {
+        "startLine": 770,
+        "startChar": 1,
+        "endLine": 792,
+        "endChar": 2
+      },
+      "revId": "65cd8f62b3a3c2b3f499764a016539a1ad2fe203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0eaf422_bbc157f5",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-08T08:20:46Z",
+      "side": 1,
+      "message": "you\u0027re creating a new res to overwrite the res that you already created in line 1056? why not just modify allRecordsMap[r.Record.Hostname] in place?",
+      "range": {
+        "startLine": 1076,
+        "startChar": 2,
+        "endLine": 1076,
+        "endChar": 46
+      },
+      "revId": "65cd8f62b3a3c2b3f499764a016539a1ad2fe203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44417a03_33be28cc",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-08T08:20:46Z",
+      "side": 1,
+      "message": "is this needed?",
+      "range": {
+        "startLine": 1079,
+        "startChar": 1,
+        "endLine": 1084,
+        "endChar": 19
+      },
+      "revId": "65cd8f62b3a3c2b3f499764a016539a1ad2fe203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
