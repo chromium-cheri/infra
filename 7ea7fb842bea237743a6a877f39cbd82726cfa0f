@@ -39,6 +39,30 @@
       },
       "revId": "7ea7fb842bea237743a6a877f39cbd82726cfa0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbb43baf_f3aa9cf1",
+        "filename": "go/src/infra/cros/tlslib/fake_omaha.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-08T09:40:30Z",
+      "side": 1,
+      "message": "The name of `getCacheURL` doesn\u0027t mean to \"get the URL of cache\". It means \"cache something and get its URL\", or \"get cache URL for something\". In this case, we call \"getCacheURL\" to cache payloads.",
+      "parentUuid": "dd12086f_1e51dad0",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 12
+      },
+      "revId": "7ea7fb842bea237743a6a877f39cbd82726cfa0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
