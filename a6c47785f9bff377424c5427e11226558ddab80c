@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ea12fe8_137339d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-08T03:27:06Z",
+      "side": 1,
+      "message": "\u003e I have two general concerns:\n\u003e \n\u003e 1. Supporting multiple identity providers doesn\u0027t come for free. It requires support from the backend. Doing it in a secure way is non-trivial. And I strongly feel we will never actually need it.\n\u003e \n\nThat\u0027s fair. I\u0027ll note that this is already supported by ESPv2 which we\u0027re relying on to do the token validation. This means we never implement it ourselves, but rather rely on Cloud Endpoints to do the validation. We\u0027re just using it on the client side to let non-Googlers use their identity token provider. This is all a matter of configuration too.\n\nhttps://cloud.google.com/endpoints/docs/grpc-service-config/reference/rpc/google.api#authentication\n\nhttps://cloud.google.com/endpoints/docs/grpc-service-config/reference/rpc/google.api#google.api.AuthProvider\n\n\u003e 2. There are subtleties in implementing a correct and robust token cache. They are already handled in https://go.chromium.org/luci/auth. If you can wait for a couple days, I can add a preliminary ID tokens support there which would be functionally equivalent to code in your CL, except reusing existing stuff and hardcoding Google ID provider.\n\nI\u0027d be happy to wait to get luci/auth support for identity tokens so that we can just use that! 😊",
+      "parentUuid": "599a7a25_c9af86f7",
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87f2b55b_5a1d774f",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-02-06T01:19:32Z",
       "side": 1,
       "message": "Why not use the standard config StdConfig? Showing timestamps and logging locations is useful when debugging stuff.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cb9b22e_f1cbe49e",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/app.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-08T03:27:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87f2b55b_5a1d774f",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed944ba_23e58163",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-08T03:27:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a886d450_90185334",
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b52dfc2_ffe30068",
@@ -71,6 +131,30 @@
       "writtenOn": "2021-02-06T01:19:32Z",
       "side": 1,
       "message": "Mixing two logging libraries in a single process is not great. Please pick one.",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 6
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f64fa9f5_ab8634fe",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-08T03:27:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b52dfc2_ffe30068",
       "range": {
         "startLine": 35,
         "startChar": 2,
@@ -104,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5223703b_5ec7a9f4",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-08T03:27:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f4a2be3_95275cdd",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 40
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "650a8942_f8d26b6b",
@@ -117,6 +225,30 @@
       "writtenOn": "2021-02-06T01:19:32Z",
       "side": 1,
       "message": "why not use `nil` and let grpc library pick it itself?",
+      "range": {
+        "startLine": 49,
+        "startChar": 32,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ef1b296_621c435f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-08T03:27:06Z",
+      "side": 1,
+      "message": "Is there an advantage to that as opposed to being able to configure it this way?",
+      "parentUuid": "650a8942_f8d26b6b",
       "range": {
         "startLine": 49,
         "startChar": 32,
@@ -175,6 +307,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05348c79_8b7ea0d1",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-08T03:27:06Z",
+      "side": 1,
+      "message": "\u003e ClientID and ClientSecret are used to identify an OAuth client in the identity provider configs. Hardcoding client ID and secret of a google OAuth client, while not hardcoding the provider itself, makes no sense. Either hardcode the provider URL, or make client ID and secret configurable.\n\u003e \n\u003e But what\u0027s the point of making the provider configurable if the backend supports only the Google provider? Supporting multiple identity providers on the backend side is tricky (identities from different providers should be in a separate namespaces, otherwise a user registered in provider A can be impersonated by someone who registered the same email in the provider B).\n\nThat\u0027s as currently configured. We could be using any one of the supported identity providers:\n\nhttps://cloud.google.com/endpoints/docs/grpc/authenticating-users\n\nThis supports the use-case of allowing non-Googlers to start Pinpoint jobs.\n\n\u003e \n\u003e Consider applying YAGNI principle. Just because OpenID allows multiple providers, doesn\u0027t mean it is a good idea to expose it without thinking through implications. Once someone *actually* needs to use a non-Google provider, then it can be changed.\n\nHow do folks with emails that are not Google-hosted able to use services today? Pinpoint is special that folks with non-Google identities should be able to use the UI and the service. I must be missing something but I\u0027d be guessing they don\u0027t use the Google identity provider for it to work (e.g. @microsoft.com)?",
+      "parentUuid": "328cd994_b78c1672",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 43
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2517f7eb_8216589f",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
         "patchSetId": 15
@@ -186,6 +342,30 @@
       "writtenOn": "2021-02-06T01:19:32Z",
       "side": 1,
       "message": "nit: \"offline usage\" in OAuth2 specs is something else. \"offline usage\" \u003d\u003d \"request refresh token\".\n\n\"urn:ietf:wg:oauth:2.0:oob\" means \"pass authorization code Out-Of-Band, i.e. not via a redirect\". Out-Of-Band in Google\u0027s case is \"ask users to copy-paste it\". It has no relation to offline usage.",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 22
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5272aa52_9e3275ff",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-08T03:27:06Z",
+      "side": 1,
+      "message": "Ah, thanks -- updated the comment to say \"getting a token out-of-band\".",
+      "parentUuid": "2517f7eb_8216589f",
       "range": {
         "startLine": 114,
         "startChar": 9,
@@ -209,6 +389,30 @@
       "writtenOn": "2021-02-06T01:19:32Z",
       "side": 1,
       "message": "This is unused and unnecessary and can be \"\".\n\nIt is needed when doing a flow based on browser redirects to protect against XSS. It is worthless when doing OOB flow.",
+      "range": {
+        "startLine": 135,
+        "startChar": 22,
+        "endLine": 135,
+        "endChar": 27
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d6e2eb0_fa65fd17",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-08T03:27:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e03f9d3_24392ff0",
       "range": {
         "startLine": 135,
         "startChar": 22,
@@ -244,6 +448,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a9955e3_d154a7e5",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-08T03:27:06Z",
+      "side": 1,
+      "message": "It\u0027s not that we don\u0027t trust it, but we\u0027d still want to verify it anyway (this is trust+verify as opposed to implicitly trust, because a token returned by the provider might actually be invalid because of bugs).",
+      "parentUuid": "687887b7_f0396d90",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 27
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c51861ec_357e55b9",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
         "patchSetId": 15
@@ -255,6 +483,30 @@
       "writtenOn": "2021-02-06T01:19:32Z",
       "side": 1,
       "message": "where?",
+      "range": {
+        "startLine": 160,
+        "startChar": 51,
+        "endLine": 160,
+        "endChar": 65
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edb61882_e04c6756",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-08T03:27:06Z",
+      "side": 1,
+      "message": "Great catch -- added the logging using the context provided.",
+      "parentUuid": "c51861ec_357e55b9",
       "range": {
         "startLine": 160,
         "startChar": 51,
@@ -288,6 +540,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a88f8ac_b79dabcf",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/token_cache.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-08T03:27:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98e5a75d_2c68707b",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "889ec0a6_02068aec",
@@ -301,6 +577,30 @@
       "writtenOn": "2021-02-06T01:19:32Z",
       "side": 1,
       "message": "Ignoring Close errors when writing to a file is a mistake. Close() is where the disk flush happens. If the disk has issues, it\u0027s where errors are often reported.",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 16
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60e687d5_ce7002d5",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/token_cache.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-08T03:27:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "889ec0a6_02068aec",
       "range": {
         "startLine": 46,
         "startChar": 1,
@@ -336,6 +636,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d6800c2_a764f95e",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/token_cache.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-08T03:27:06Z",
+      "side": 1,
+      "message": "It\u0027s meant to support multiple client invocations to use the same cache. There can be a race between two different processes attempting to create a token cache, so we\u0027ll use a file lock to ensure atomicity on the attempt to use a token cache.",
+      "parentUuid": "a432a4e0_2812d206",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6efe1c9d_94f6e5bc",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/token_cache.go",
         "patchSetId": 15
@@ -347,6 +671,30 @@
       "writtenOn": "2021-02-06T01:19:32Z",
       "side": 1,
       "message": "nit: json.Unmarshal(contents, \u0026...)",
+      "range": {
+        "startLine": 99,
+        "startChar": 12,
+        "endLine": 99,
+        "endChar": 61
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a12f87d_8a0a19e4",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/token_cache.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-08T03:27:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6efe1c9d_94f6e5bc",
       "range": {
         "startLine": 99,
         "startChar": 12,
@@ -403,6 +751,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1410c816_1885faea",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/token_cache.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-08T03:27:06Z",
+      "side": 1,
+      "message": "Same reason -- the provided token can be invalid due to bugs or \"revoked\". Note that the verification doesn\u0027t actually make an RPC call:\n\nhttps://github.com/coreos/go-oidc/blob/v2.2.1/verify.go#L208",
+      "parentUuid": "3282f20b_fce5e509",
+      "range": {
+        "startLine": 145,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 54
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7c5f96f_508c9ab3",
@@ -426,6 +798,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a7ea7ef_92af3e8c",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/token_cache.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-08T03:27:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7c5f96f_508c9ab3",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 11
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "228adad1_700ec6ed",
@@ -439,6 +835,30 @@
       "writtenOn": "2021-02-06T01:19:32Z",
       "side": 1,
       "message": "this is not used",
+      "range": {
+        "startLine": 167,
+        "startChar": 52,
+        "endLine": 167,
+        "endChar": 84
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8faeee9_d7b7c1d8",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/token_cache.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-08T03:27:06Z",
+      "side": 1,
+      "message": "Ah, yes, good catch. Actually we do need to verify/parse the token so we can use the parsed object when checking for expiration, etc.",
+      "parentUuid": "228adad1_700ec6ed",
       "range": {
         "startLine": 167,
         "startChar": 52,
