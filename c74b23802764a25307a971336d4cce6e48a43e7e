@@ -20,6 +20,63 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b7fd52ca_2a1cd7be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-02-08T13:14:21Z",
+      "side": 1,
+      "message": "lgtm % suggestion to newer proto lib",
+      "revId": "c74b23802764a25307a971336d4cce6e48a43e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9970bb81_913c6d90",
+        "filename": "go/src/infra/rts/presubmit/eval/eval.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-02-08T13:14:21Z",
+      "side": 1,
+      "message": "how about https://pkg.go.dev/google.golang.org/protobuf \nand specifically durationpb.New(...) ?",
+      "revId": "c74b23802764a25307a971336d4cce6e48a43e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56630ecf_91974931",
+        "filename": "go/src/infra/rts/presubmit/eval/proto/results.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-02-08T13:14:21Z",
+      "side": 1,
+      "message": "1",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "c74b23802764a25307a971336d4cce6e48a43e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a5f19744_de40d7a4",
         "filename": "go/src/infra/rts/presubmit/eval/util.go",
         "patchSetId": 3
