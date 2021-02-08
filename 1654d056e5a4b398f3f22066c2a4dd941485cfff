@@ -214,6 +214,30 @@
       },
       "revId": "1654d056e5a4b398f3f22066c2a4dd941485cfff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0473ac9_4fba1f6f",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-02-08T20:27:20Z",
+      "side": 1,
+      "message": "Checking the max lengths for each of the fields I found that the longest project is 24 chars long, bucket: 53, builder: 107. So 256 should be enough for any existing such build id. len(`build-\u003c24\u003e--\u003c53\u003e--\u003c107\u003e-123456`) \u003d 201\n\nOne question I have is how to constrain these strings to the allowed character set for invocation id, namely [a-z0-9_\\-:.] is there a canonical way defined somewhere? Else, we can do uppercase lowercase, everything else not allowed becomes an underscore.",
+      "parentUuid": "9d4bfccb_f0a12081",
+      "range": {
+        "startLine": 85,
+        "startChar": 32,
+        "endLine": 85,
+        "endChar": 33
+      },
+      "revId": "1654d056e5a4b398f3f22066c2a4dd941485cfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
