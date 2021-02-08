@@ -238,6 +238,30 @@
       },
       "revId": "1654d056e5a4b398f3f22066c2a4dd941485cfff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff052e34_6ec70434",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-08T22:23:13Z",
+      "side": 1,
+      "message": "re length: we should be thinking about the future names, not only the past, so we should be looking at the validation logic in buildbucket.\nGiven that project, bucket and builder names are controlled by different services (luci-config and buildbucket), and we really care about is the sum of their names, I recommend add a constraint to builder validation logic to check for the total builder id length (you can\u0027t have a long builder name in a long bucket in a long project): https://source.chromium.org/chromium/infra/infra/+/master:appengine/cr-buildbucket/swarmingcfg.py;l\u003d236\n\nre alphabet: \nproject id: https://source.chromium.org/chromium/infra/infra/+/master:luci/appengine/components/components/config/common.py;l\u003d38\nbucket id: https://source.chromium.org/chromium/infra/infra/+/master:appengine/cr-buildbucket/errors.py;l\u003d14?q\u003dcr-buildbucket%2Ferrors.py\nbuilder id:  https://source.chromium.org/chromium/infra/infra/+/master:appengine/cr-buildbucket/errors.py;l\u003d18?q\u003dvalidate_builder_name\u0026ss\u003dchromium%2Finfra%2Finfra\n\nI think it will be hard to fit builders into this constraint because we already have weird builder names (see bq). \nNot sure what to do about this. Maybe harvest ideas in our chat room, but otherwise we might have to go back to the hash, which has none of the problems above.",
+      "parentUuid": "e0473ac9_4fba1f6f",
+      "range": {
+        "startLine": 85,
+        "startChar": 32,
+        "endLine": 85,
+        "endChar": 33
+      },
+      "revId": "1654d056e5a4b398f3f22066c2a4dd941485cfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
