@@ -39,6 +39,30 @@
       },
       "revId": "1319996482c9345ce2d427be536eda8bb3b8a150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c08019e8_03ccb991",
+        "filename": "3pp/gcloud/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-08T20:15:52Z",
+      "side": 1,
+      "message": "Also it doesn\u0027t modify the package. It modifies ~/.gcloud/... on the bot that builds the package.",
+      "parentUuid": "29e7e1de_b495e72c",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "1319996482c9345ce2d427be536eda8bb3b8a150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
