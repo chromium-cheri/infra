@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7ee6e7b_70eb57a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-08T07:22:32Z",
+      "side": 1,
+      "message": "PTAL. Mostly mechanical change.",
+      "revId": "c74b23802764a25307a971336d4cce6e48a43e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5f19744_de40d7a4",
+        "filename": "go/src/infra/rts/presubmit/eval/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-08T07:22:32Z",
+      "side": 1,
+      "message": "this part is new",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 2
+      },
+      "revId": "c74b23802764a25307a971336d4cce6e48a43e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95e7859b_2aa0b29b",
+        "filename": "go/src/infra/rts/presubmit/eval/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-08T07:22:32Z",
+      "side": 1,
+      "message": "this part is new",
+      "range": {
+        "startLine": 72,
+        "startChar": 23,
+        "endLine": 72,
+        "endChar": 30
+      },
+      "revId": "c74b23802764a25307a971336d4cce6e48a43e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "671ea820_7d95391e",
+        "filename": "go/src/infra/rts/presubmit/eval/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-08T07:22:32Z",
+      "side": 1,
+      "message": "this part is new",
+      "range": {
+        "startLine": 75,
+        "startChar": 17,
+        "endLine": 75,
+        "endChar": 24
+      },
+      "revId": "c74b23802764a25307a971336d4cce6e48a43e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e959cf2_c33a3eef",
+        "filename": "go/src/infra/rts/presubmit/eval/util_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-08T07:22:32Z",
+      "side": 1,
+      "message": "this part is new",
+      "range": {
+        "startLine": 39,
+        "startChar": 22,
+        "endLine": 39,
+        "endChar": 54
+      },
+      "revId": "c74b23802764a25307a971336d4cce6e48a43e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
