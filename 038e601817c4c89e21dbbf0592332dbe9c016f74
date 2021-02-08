@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92357014_9dfd315b",
+        "filename": "go/src/infra/unifiedfleet/app/model/caching/caching_service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-08T08:26:32Z",
+      "side": 1,
+      "message": "probably a question for guocb@, any other filters needed for getting caching service, like location/subnet/...?",
+      "range": {
+        "startLine": 168,
+        "startChar": 5,
+        "endLine": 168,
+        "endChar": 38
+      },
+      "revId": "038e601817c4c89e21dbbf0592332dbe9c016f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
