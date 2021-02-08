@@ -22,6 +22,30 @@
       },
       "revId": "038e601817c4c89e21dbbf0592332dbe9c016f74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c559d42b_4df5ebf7",
+        "filename": "go/src/infra/unifiedfleet/app/model/caching/caching_service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-08T23:30:11Z",
+      "side": 1,
+      "message": "Has a chat with @guocb. subnet is one filter that will be useful. I will add it.\n\nThough the number of caching service entries will be limited to 20-30 rightnow.",
+      "parentUuid": "92357014_9dfd315b",
+      "range": {
+        "startLine": 168,
+        "startChar": 5,
+        "endLine": 168,
+        "endChar": 38
+      },
+      "revId": "038e601817c4c89e21dbbf0592332dbe9c016f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
