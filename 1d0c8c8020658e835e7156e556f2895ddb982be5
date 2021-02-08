@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f187b5e4_440acc91",
+        "filename": "go/src/infra/rts/filegraph/git/doc.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-02-08T13:18:55Z",
+      "side": 1,
+      "message": "y.commits if x in c.files",
+      "range": {
+        "startLine": 14,
+        "startChar": 61,
+        "endLine": 14,
+        "endChar": 86
+      },
+      "revId": "1d0c8c8020658e835e7156e556f2895ddb982be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
