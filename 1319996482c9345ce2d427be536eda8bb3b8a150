@@ -87,6 +87,30 @@
       },
       "revId": "1319996482c9345ce2d427be536eda8bb3b8a150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c2ef46e_fc94b8fd",
+        "filename": "3pp/gcloud/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-08T20:31:16Z",
+      "side": 1,
+      "message": "Yes. Ideally tests would also create a new temporary directory for gcloud configs and point CLOUDSDK_CONFIG env var to it. This is needed to make sure it is safe to use \"gcloud\" manually when the test is running or if is it interrupted.",
+      "parentUuid": "c1c29e6e_43d7dccd",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "1319996482c9345ce2d427be536eda8bb3b8a150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
