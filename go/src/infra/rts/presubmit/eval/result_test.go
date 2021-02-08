@@ -9,7 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"infra/rts"
+	"github.com/golang/protobuf/ptypes"
+
+	evalpb "infra/rts/presubmit/eval/proto"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
@@ -18,22 +20,22 @@ func TestResultPrint(t *testing.T) {
 	t.Parallel()
 
 	Convey(`Print`, t, func() {
-		r := Result{
+		r := &evalpb.Results{
 			TotalRejections:   100,
 			TotalTestFailures: 100,
-			TotalDuration:     time.Hour,
-			Thresholds: []*Threshold{
+			TotalDuration:     ptypes.DurationProto(time.Hour),
+			Thresholds: []*evalpb.Threshold{
 				{
 					Savings: 1,
 				},
 				{
-					Value:        rts.Affectedness{Distance: 10},
+					MaxDistance:  10,
 					ChangeRecall: 0.99,
 					TestRecall:   0.99,
 					Savings:      0.25,
 				},
 				{
-					Value:        rts.Affectedness{Distance: 40},
+					MaxDistance:  40,
 					ChangeRecall: 1,
 					TestRecall:   1,
 					Savings:      0.5,
@@ -42,7 +44,7 @@ func TestResultPrint(t *testing.T) {
 		}
 
 		buf := &bytes.Buffer{}
-		r.Print(buf, 0)
+		PrintResults(r, buf, 0)
 		So(buf.String(), ShouldEqual, `
 ChangeRecall | Savings | TestRecall | Distance
 ----------------------------------------------

@@ -8,59 +8,20 @@ import (
 	"fmt"
 	"io"
 	"math"
-	"time"
 
-	"infra/rts"
+	evalpb "infra/rts/presubmit/eval/proto"
+
+	"github.com/golang/protobuf/ptypes"
+	"go.chromium.org/luci/common/errors"
 )
 
-// Result is the result of evaluation of a selection strategy.
-type Result struct {
-	// Thresholds are considered thresholds and their results.
-	// Sorted by ascending ChangeScore.
-	Thresholds []*Threshold
-
-	// TotalRejections is the number of analyzed rejections.
-	TotalRejections int
-	// TotalTestFailures is the number of analyzed test failures.
-	TotalTestFailures int
-	// TotalDuration is the sum of analyzed test durations.
-	TotalDuration time.Duration
-}
-
-// Threshold is distance threshold and its scores.
-type Threshold struct {
-	Value rts.Affectedness
-
-	// PreservedRejections is the number of rejections where at least one failed
-	// test was selected.
-	PreservedRejections int
-
-	// PreservedTestFailures is the number of selected failed tests.
-	PreservedTestFailures int
-
-	// SavedDuration is the sum of test durations for skipped tests.
-	SavedDuration time.Duration
-
-	// ChangeRecall is the fraction of rejections that were preserved.
-	// May be NaN.
-	ChangeRecall float64
-
-	// TestRecall is the fraction of test failures that were preserved.
-	// May return NaN.
-	TestRecall float64
-
-	// Savings is the fraction of test duration that was cut.
-	// May return NaN.
-	Savings float64
-}
-
-// Print prints the results to w.
-func (r *Result) Print(w io.Writer, minChangeRecall float64) error {
+// PrintResults prints the results to w.
+func PrintResults(res *evalpb.Results, w io.Writer, minChangeRecall float32) error {
 	p := newPrinter(w)
 
 	p.printf("ChangeRecall | Savings | TestRecall | Distance\n")
 	p.printf("----------------------------------------------\n")
-	for _, t := range r.Thresholds {
+	for _, t := range res.Thresholds {
 		if t.ChangeRecall < minChangeRecall {
 			continue
 		}
@@ -69,19 +30,22 @@ func (r *Result) Print(w io.Writer, minChangeRecall float64) error {
 			scoreString(t.ChangeRecall),
 			scoreString(t.Savings),
 			scoreString(t.TestRecall),
-			t.Value.Distance,
+			t.MaxDistance,
 		)
 	}
+	dur, err := ptypes.Duration(res.TotalDuration)
+	if err != nil {
+		return errors.Annotate(err, "total duration").Err()
+	}
 
-	p.printf("\nbased on %d rejections, %d test failures, %s testing time\n", r.TotalRejections, r.TotalTestFailures, r.TotalDuration)
-
+	p.printf("\nbased on %d rejections, %d test failures, %s testing time\n", res.TotalRejections, res.TotalTestFailures, dur)
 	return p.err
 }
 
-func scoreString(score float64) string {
+func scoreString(score float32) string {
 	percentage := score * 100
 	switch {
-	case math.IsNaN(percentage):
+	case math.IsNaN(float64(percentage)):
 		return "?"
 	case percentage > 0 && percentage < 0.01:
 		// Do not print it as 0.00%.
