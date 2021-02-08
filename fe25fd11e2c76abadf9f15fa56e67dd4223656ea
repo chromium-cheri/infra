@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b21f069_0a1df89d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-02-08T18:24:07Z",
+      "side": 1,
+      "message": "Will do. Coming in the next few days",
+      "parentUuid": "17033ee1_1bb2f59a",
+      "revId": "fe25fd11e2c76abadf9f15fa56e67dd4223656ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e55deccf_582ab59e",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-02-06T14:54:36Z",
       "side": 1,
       "message": "On MILO, this might read confusingly - esp. because \"collect tests\" in orchestrator refers to waiting for test execution to finish.\n\nHow about \"marshal input\"?",
+      "range": {
+        "startLine": 37,
+        "startChar": 36,
+        "endLine": 37,
+        "endChar": 49
+      },
+      "revId": "fe25fd11e2c76abadf9f15fa56e67dd4223656ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd3a5bcd_9a88745e",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-02-08T18:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e55deccf_582ab59e",
       "range": {
         "startLine": 37,
         "startChar": 36,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d4ce33_6cbc32b7",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-02-08T18:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57f29f5f_32c6d08b",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 91
+      },
+      "revId": "fe25fd11e2c76abadf9f15fa56e67dd4223656ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c526a0fe_9325057a",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e9705f9_751b4f4e",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-02-08T18:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c526a0fe_9325057a",
+      "range": {
+        "startLine": 53,
+        "startChar": 36,
+        "endLine": 53,
+        "endChar": 53
+      },
+      "revId": "fe25fd11e2c76abadf9f15fa56e67dd4223656ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d82fce3_be183b23",
@@ -100,6 +190,30 @@
       "writtenOn": "2021-02-06T14:54:36Z",
       "side": 1,
       "message": "Use errors.Reason()",
+      "range": {
+        "startLine": 58,
+        "startChar": 13,
+        "endLine": 58,
+        "endChar": 95
+      },
+      "revId": "fe25fd11e2c76abadf9f15fa56e67dd4223656ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c13f101f_ce10e4be",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-02-08T18:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d82fce3_be183b23",
       "range": {
         "startLine": 58,
         "startChar": 13,
@@ -135,6 +249,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "87ac8b66_7b37b9b6",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-02-08T18:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a230ed0d_9b8dc87a",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 11
+      },
+      "revId": "fe25fd11e2c76abadf9f15fa56e67dd4223656ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "200bca8e_a00fc841",
         "filename": "go/src/infra/cros/cmd/cros_test_runner/execute/execute.go",
         "patchSetId": 1
@@ -146,6 +284,30 @@
       "writtenOn": "2021-02-06T14:54:36Z",
       "side": 1,
       "message": "I\u0027m guessing you\u0027re just trying to keep the same structure as the test_runner recipe here?\n\nOtherwise, I don\u0027t see why this should be part of executionSteps, but not readTests.\nWe really need to read DUT hostname only once...",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "fe25fd11e2c76abadf9f15fa56e67dd4223656ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb8d8d2e_696ef183",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-02-08T18:24:07Z",
+      "side": 1,
+      "message": "yeah, this is all far from complete. I just wanted to lock in some changes I had locally by end of week",
+      "parentUuid": "200bca8e_a00fc841",
       "range": {
         "startLine": 71,
         "startChar": 10,
