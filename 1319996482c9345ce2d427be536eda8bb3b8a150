@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "1319996482c9345ce2d427be536eda8bb3b8a150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e7e1de_b495e72c",
+        "filename": "3pp/gcloud/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-08T20:15:07Z",
+      "side": 1,
+      "message": "I don\u0027t think it should be here. Definitely not \"set project chops-spanner-testing\" part. It is a generic gcloud package that can be used in many places.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "1319996482c9345ce2d427be536eda8bb3b8a150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
