@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ac9712c_7619ebcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-08T17:39:55Z",
+      "side": 1,
+      "message": "I am probably one CL too late but whatever.\n\nAccording to go/ccc-design, CachingService proto should have a virtualIP field but I don\u0027t see that anywhere? Has that requirement changed?",
+      "revId": "244f352759cb72976166fa90d3fa682d97d1486f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd455482_26548339",
