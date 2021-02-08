@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db933267_66b49ce8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-08T18:07:23Z",
+      "side": 1,
+      "message": "Later it can be changed to DNS name instead of IP. Need to remove some IPv4 validation checks at that time.",
+      "parentUuid": "6f477af8_69893bb6",
+      "revId": "244f352759cb72976166fa90d3fa682d97d1486f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd455482_26548339",
