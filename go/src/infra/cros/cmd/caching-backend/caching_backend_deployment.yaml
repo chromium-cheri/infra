@@ -1,0 +1,112 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: caching-backend
+  namespace: default
+  labels:
+    app: cacheserver
+spec:
+  nodeName: chromeos15-cache-test-server-primary.cros.corp.google.com # schedule pod to specific node
+  containers:
+  - name: gsa-server
+    image: &image gcr.io/chromeos-cacheserver-images/gsa_server:20201030T003034-prasadv
+    imagePullPolicy: Always
+    resources:
+      requests:
+        memory: "20Gi"
+        cpu: "5"
+        ephemeral-storage: "20Gi"
+      limits:
+        memory: "20Gi"
+        cpu: "50"
+        ephemeral-storage: "20Gi"
+    volumeMounts:
+    - name: gsutil-boto
+      mountPath: "/home/chromeos-test/.boto"
+      readOnly: true
+    - name: gsa-logs
+      mountPath: "/var/logs/gsa"
+  - name: nginx
+    image: &image gcr.io/chromeos-cacheserver-images/nginx:20201030T003034-prasadv
+    imagePullPolicy: Always
+    ports:
+    - containerPort: 8082
+      hostPort: 8082
+    resources:
+      requests:
+        memory: "20Gi"
+        cpu: "5"
+        ephemeral-storage: "20Gi"
+      limits:
+        memory: "20Gi"
+        cpu: "20"
+        ephemeral-storage: "20Gi"
+    volumeMounts:
+    - name: nginx-conf
+      mountPath: "/etc/nginx/nginx.conf"
+      readOnly: true
+    - name: nginx-cache
+      mountPath: "/var/cache/nginx"
+    - name: nginx-logs
+      mountPath: "/var/logs/nginx"
+  initContainers:
+  - name: init-nginx-primary
+    image: busybox:1.28
+    command: ["/tmp/bin/caching-backend"]
+    env:
+      - name: NODE_NAME
+        valueFrom:
+          fieldRef:
+            fieldPath: spec.nodeName
+      - name: CACHE_SIZE_IN_GB
+        valueFrom:
+          configMapKeyRef:
+              name: caching-backend-config
+              key: NGINX_CACHE_SIZE_GB
+    volumeMounts:
+    - name: go-bin
+      mountPath: "/tmp/bin"
+    - name: prep-conf
+      mountPath: "/tmp/nginx_conf_storage"
+  volumes:
+  - name: nginx-cache
+    hostPath:
+      path: "/mnt/nginx/cache"
+      type: Directory
+  - name: nginx-conf
+    hostPath:
+      path: "/mnt/nginx/configs/nginx.conf"
+  - name: prep-conf
+    hostPath:
+      path: "/mnt/nginx/configs"
+  - name: nginx-logs
+    hostPath:
+      path: "/mnt/nginx/logs"
+      type: Directory
+  - name: gsutil-boto
+    hostPath:
+      path: "/mnt/boto/config.boto"
+  - name: gsa-logs
+    hostPath:
+      path: "/mnt/gsa/logs"
+      type: Directory
+  - name: go-bin
+    hostPath:
+      path: "/mnt/bin"
+      type: Directory
+  dnsPolicy: "None"
+  dnsConfig:
+    nameservers:
+      - 172.16.255.1
+      - 172.16.255.53
+      - 172.16.255.153
+    searches:
+        - corp.google.com
+        - cros.corp.google.com
+        - mtv.corp.google.com
+        - nyc.corp.google.com
+        - prod.corp.google.com
+        - prodz.corp.google.com
+  imagePullSecrets:
+  - name: gcr-auth-key
+  terminationGracePeriodSeconds: 300

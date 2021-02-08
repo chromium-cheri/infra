@@ -1,0 +1,80 @@
+#!/bin/bash
+# Apply caching backend k8s config
+# set -eu
+
+helpFunction()
+{
+   echo ""
+   echo "Usage: $0 -l [atl|acs|all]"
+   echo -e "\t-l Lab for which the configuration must be applied."
+   exit 1 # Exit script after printing help
+}
+
+while getopts "l:" opt
+do
+   case "${opt}" in
+      l ) lab="${OPTARG}" ;;
+      ? ) helpFunction ;; 
+   esac
+done
+
+# Print helpFunction in case parameters are empty
+if [ -z "${lab}" ]
+then
+   echo "Parameters are empty. Exiting.";
+   helpFunction
+fi
+
+readonly config=caching_backend_deployment.yaml
+
+ready()
+{
+    go build
+}
+
+cleanUp()
+{
+    rm ./caching-backend
+}
+
+applyConfigToACS()
+{
+    ready
+    readonly master=chromeos15-cache-test-server-primary.cros.corp.google.com
+    ssh "${master}" echo "Testing SSH to master"
+    scp ./caching-backend "${master}":/mnt/bin/
+    ssh "${master}" kubectl apply -f - <"${config}"
+    cleanUp
+}
+
+applyConfigToATL()
+{
+    echo "Deployment on ATL is yet to be configured."
+    # Create Go binaries.
+    # set master node name.
+    # Test SSH connection to master node.
+    # SCP go binaries.
+    # Create/update configmap
+    # Apply K8s config
+    # Clean up.
+    exit 1
+}
+
+case "${lab}" in
+   "acs")
+      echo "Applying K8s config to ACS Lab."
+      applyConfigToACS
+      ;;
+   "atl")
+      echo "Applying K8s config to ATL Lab."
+      applyConfigToATL
+      ;;
+   "all")
+      echo "Applying K8s config to ACS and ATL Labs."
+      applyConfigToACS
+      applyConfigToATL
+      ;;
+   *)
+     echo "Lab parameter must be one of {acs, atl, all}"
+     ;;
+esac

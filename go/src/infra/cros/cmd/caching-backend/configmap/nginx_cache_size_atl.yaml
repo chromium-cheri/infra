@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: caching-backend-config
+  namespace: default
+data:
+  nginx.cache.size.gb: 750
