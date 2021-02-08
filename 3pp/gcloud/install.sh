@@ -16,7 +16,7 @@ if python -c 'import sys; sys.real_prefix' ; then
   VIRTUAL_ENV=1
   export VIRTUAL_ENV
 fi
-
+google-cloud-sdk
 # Install additional components. This will also install their dependencies.
 #
 # We assume here that "overall" gcloud SDK version is bumped whenever some of
@@ -27,7 +27,8 @@ fi
     app-engine-python \
     app-engine-python-extras \
     docker-credential-gcr \
-    kubectl
+    kubectl \
+    cloud-spanner-emulator
 
 # This is just a dead weight in the package, we won't rollback.
 rm -rf ./google-cloud-sdk/.install/.backup
@@ -43,6 +44,12 @@ rm -rf ./google-cloud-sdk/.install/.backup
 # No need to survey bots.
 ./google-cloud-sdk/bin/gcloud config set --installation \
     survey/disable_prompts true
+
+# Set up Cloud Spanner Emulator configuration.
+./google-cloud-sdk/bin/gcloud config configurations create spanner-emulator
+./google-cloud-sdk/bin/gcloud config set auth/disable_credentials true
+./google-cloud-sdk/bin/gcloud config set project chops-spanner-testing
+./google-cloud-sdk/bin/gcloud config set api_endpoint_overrides/spanner http://localhost:9020/
 
 # No need to ~= double number of files in the package.
 find ./google-cloud-sdk -name "*.pyc" -delete
