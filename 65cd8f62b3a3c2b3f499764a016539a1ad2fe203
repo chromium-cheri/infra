@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab1b44a_fe6d43d2",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-02-08T20:02:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ece2334_3eb8553a",
+      "range": {
+        "startLine": 770,
+        "startChar": 1,
+        "endLine": 792,
+        "endChar": 2
+      },
+      "revId": "65cd8f62b3a3c2b3f499764a016539a1ad2fe203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0eaf422_bbc157f5",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "245061b4_e0d82baf",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-02-08T20:02:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0eaf422_bbc157f5",
+      "range": {
+        "startLine": 1076,
+        "startChar": 2,
+        "endLine": 1076,
+        "endChar": 46
+      },
+      "revId": "65cd8f62b3a3c2b3f499764a016539a1ad2fe203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44417a03_33be28cc",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-02-08T08:20:46Z",
       "side": 1,
       "message": "is this needed?",
+      "range": {
+        "startLine": 1079,
+        "startChar": 1,
+        "endLine": 1084,
+        "endChar": 19
+      },
+      "revId": "65cd8f62b3a3c2b3f499764a016539a1ad2fe203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f529b04_0d343419",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-02-08T20:02:01Z",
+      "side": 1,
+      "message": "This makes our return response be sorted by hostname every time. Helps with consistency as the datastore response does not guarantee any order.",
+      "parentUuid": "44417a03_33be28cc",
       "range": {
         "startLine": 1079,
         "startChar": 1,
