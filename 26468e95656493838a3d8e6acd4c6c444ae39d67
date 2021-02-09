@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b40c71ab_75d45655",
+        "filename": "go/src/infra/rts/filegraph/git/graph.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2021-02-09T02:36:40Z",
+      "side": 1,
+      "message": "s/ndoePath/nodePath/\nAlso I\u0027m a bit confused where nodePath is.",
+      "revId": "26468e95656493838a3d8e6acd4c6c444ae39d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
