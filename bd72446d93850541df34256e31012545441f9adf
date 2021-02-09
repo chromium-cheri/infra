@@ -16,6 +16,24 @@
       "message": "What\u0027s the plan for reenable auto revert? Do you plan to switch to Bot-Commit like the bug suggested?",
       "revId": "bd72446d93850541df34256e31012545441f9adf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f85e6d_10f66f87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-02-09T01:01:09Z",
+      "side": 1,
+      "message": "This requires converting Findit deployment to a verifiable pipeline. I think this should be the long term plan, but I don\u0027t think we will do it in short-medium term, because:\n1. TFS has very limited bandwidth for next few quarters\n2. Findit currently has very little impact and has low priority. There is also possibility that we will rewrite Findit as well.",
+      "parentUuid": "4d7322fb_56554780",
+      "revId": "bd72446d93850541df34256e31012545441f9adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
