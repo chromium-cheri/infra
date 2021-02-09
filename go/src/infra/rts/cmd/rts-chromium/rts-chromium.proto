@@ -17,11 +17,14 @@ message TestFile {
   // "//chrome/renderer/autofill/password_autofill_agent_browsertest.cc".
   string path = 1;
 
-  // Names of tests known to be defined in the the file.
-  // The names are native to the test framework, e.g.
-  // "PasswordAutofillAgentTest.NoMayUsePlaceholderAndPlaceholderOnForm".
-  repeated string test_names = 2;
+  // Tests known to be defined in the the file.
+  repeated Test tests = 2;
+}
 
-  // Test suites where the test file was observed, e.g. "browser_tests".
-  repeated string test_suites = 3;
+message Test {
+  // Name of the test target, e.g. "browser_tests".
+  string target = 1;
+
+  // Name of the test, e.g. PasswordAutofillAgentTest.NoMayUsePlaceholderAndPlaceholderOnForm.
+  string name = 2;
 }

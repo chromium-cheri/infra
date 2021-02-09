@@ -9,6 +9,7 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"strings"
 
 	"cloud.google.com/go/bigquery"
 	"google.golang.org/api/iterator"
@@ -23,8 +24,14 @@ func writeTestFiles(ctx context.Context, bqClient *bigquery.Client, w io.Writer)
 	q := bqClient.Query(`
 		SELECT
 			tr.test_metadata.location.file_name as Path,
-			ARRAY_AGG(DISTINCT tr.test_metadata.name) as TestNames,
-			ARRAY_AGG(DISTINCT (SELECT value FROM tr.variant WHERE key = 'test_suite') IGNORE NULLS) TestSuites
+			ARRAY_AGG(DISTINCT FORMAT(
+				"%s/%s",
+				tr.test_metadata.name,
+				# Extract the test target names. Examples:
+				# - "ninja://chrome/test:browser_tests/foo/bar" -> "browser_tests"
+				# - "ninja://:blink_web_tests/foo/bar" -> "blink_web_tests"
+				REGEXP_EXTRACT(test_id, "ninja://[^:]*:([^/]+)")
+			)) tests
 		FROM luci-resultdb.chromium.ci_test_results tr
 		WHERE partition_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 DAY)
 			AND tr.test_metadata.location.file_name != ''
@@ -41,22 +48,34 @@ func writeTestFiles(ctx context.Context, bqClient *bigquery.Client, w io.Writer)
 // writeTestFilesFrom writes test files returned by source to w.
 // If source returns iterator.Done, writeTestFilesFrom exits.
 func writeTestFilesFrom(ctx context.Context, w io.Writer, source func(dest interface{}) error) error {
-	testFile := &TestFile{}
 	for {
 		if ctx.Err() != nil {
 			return ctx.Err()
 		}
 		// Read the next row.
-		switch err := source(testFile); {
+		var row struct {
+			Path  string
+			Tests []string
+		}
+		switch err := source(&row); {
 		case err == iterator.Done:
 			return ctx.Err()
 		case err != nil:
 			return err
 
-		case mustAlwaysRunTest(testFile.Path):
+		case mustAlwaysRunTest(row.Path):
 			continue
 		}
 
+		// Write the row in jsonproto format.
+		testFile := &TestFile{
+			Path:  row.Path,
+			Tests: make([]*Test, len(row.Tests)),
+		}
+		for i, t := range row.Tests {
+			parts := strings.SplitN(t, "/", 2)
+			testFile.Tests[i] = &Test{Target: parts[0], Name: parts[1]}
+		}
 		jsonBytes, err := protojson.Marshal(testFile)
 		if err != nil {
 			return err
