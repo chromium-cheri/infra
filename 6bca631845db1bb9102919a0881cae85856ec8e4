@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "023a83aa_0b8ee182",
+        "filename": "3pp/protoc-gen-go-grpc/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-02-09T18:08:39Z",
+      "side": 1,
+      "message": "I think the package path needs to be updated to google.golang.org/grpc/cmd/protoc-gen-go-grpc?\n\nIs this what we are trying ti build: https://pkg.go.dev/google.golang.org/grpc/cmd/protoc-gen-go-grpc?\n\nCurrent package gets an error: https://ci.chromium.org/swarming/task/51a0c58e5288c810?server\u003dchrome-swarming.appspot.com",
+      "range": {
+        "startLine": 12,
+        "startChar": 37,
+        "endLine": 12,
+        "endChar": 95
+      },
+      "revId": "6bca631845db1bb9102919a0881cae85856ec8e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
