@@ -16,6 +16,23 @@
       "message": "Hey Akash, how did you get to the trial builder?",
       "revId": "23283f8877c42bb98d200041e7d58e64b41f7cd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b67645_4c6af889",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-02-09T19:00:17Z",
+      "side": 1,
+      "message": "This one looks like depends on a few other packages like protobuf, checking the go.mod on the source https://github.com/grpc/grpc-go/blob/master/go.mod, we might need to add them as deps to these packages.\n\nIf we read through the error here: https://ci.chromium.org/swarming/task/51a0efd0b559a510?server\u003dchrome-swarming.appspot.com, it is causing because the builder don\u0027t have copies of these deps in its checkout.",
+      "revId": "23283f8877c42bb98d200041e7d58e64b41f7cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
