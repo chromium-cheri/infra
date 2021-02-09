@@ -20,6 +20,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1899fe54_7b871965",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-02-09T17:18:45Z",
+      "side": 1,
+      "message": "this probably needs to still be `--tbrs` in the non-bot_commit scenario?",
+      "revId": "91a7ea84bfb3a424cdee7f0fee908b3f93fd4b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff0ef5ac_36ea7eed",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-02-09T17:18:45Z",
+      "side": 1,
+      "message": "same here?",
+      "range": {
+        "startLine": 313,
+        "startChar": 28,
+        "endLine": 313,
+        "endChar": 29
+      },
+      "revId": "91a7ea84bfb3a424cdee7f0fee908b3f93fd4b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9eba5f05_9e682068",
         "filename": "recipes/recipes/recipe_autoroller.expected/trivial_bot_commit.json",
         "patchSetId": 4
