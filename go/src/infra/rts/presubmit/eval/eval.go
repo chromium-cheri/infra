@@ -50,6 +50,10 @@ type Eval struct {
 	//
 	// TODO(nodir): implement this.
 	LogFurthest int
+
+	// ProgressInterval is the number of historical records between logging
+	// progress. If 0, no progress is reported.
+	ProgressInterval int
 }
 
 // RegisterFlags registers flags for the Eval fields.
@@ -144,6 +148,9 @@ func (e *Eval) evaluateSafety(ctx context.Context, strategy Strategy) (*evalpb.R
 			changeAffectedness = append(changeAffectedness, mostAffected)
 			testAffectedness = append(testAffectedness, out.TestVariantAffectedness...)
 			furthest.Consider(affectedRejection{Rejection: rej, MostAffected: mostAffected})
+			if e.ProgressInterval > 0 && len(changeAffectedness)%e.ProgressInterval == 0 {
+				logging.Infof(ctx, "processed %d rejections", len(changeAffectedness))
+			}
 			mu.Unlock()
 		}
 		return nil
@@ -213,6 +220,7 @@ func (e *Eval) evaluateEfficiency(ctx context.Context, strategy Strategy, res *e
 		return errors.Annotate(err, "failed to read test duration records").Err()
 	})
 
+	records := int64(0)
 	e.goMany(eg, func() error {
 		in := Input{}
 		out := &Output{}
@@ -241,6 +249,10 @@ func (e *Eval) evaluateEfficiency(ctx context.Context, strategy Strategy, res *e
 				savedDurations.inc(res.Thresholds, out.TestVariantAffectedness[i], dur)
 			}
 			atomic.AddInt64(&totalDuration, durSum)
+
+			if count := atomic.AddInt64(&records, 1); e.ProgressInterval > 0 && int(count)%e.ProgressInterval == 0 {
+				logging.Infof(ctx, "processed %d test duration records", count)
+			}
 		}
 		return ctx.Err()
 	})
