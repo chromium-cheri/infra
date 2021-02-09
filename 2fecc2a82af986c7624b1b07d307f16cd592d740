@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "792cea2b_2b4031f1",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-02-09T01:42:57Z",
+      "side": 1,
+      "message": "Since it\u0027s going to be a hash anyways, I think hashlib.sha256(\u0027%s/%d\u0027, build.builder_id, build.proto.number) should just work?",
+      "range": {
+        "startLine": 87,
+        "startChar": 17,
+        "endLine": 87,
+        "endChar": 37
+      },
+      "revId": "2fecc2a82af986c7624b1b07d307f16cd592d740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b86ef9e0_68c7c3b9",
         "filename": "appengine/cr-buildbucket/resultdb.py",
         "patchSetId": 5
