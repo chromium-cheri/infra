@@ -34,6 +34,24 @@
       "parentUuid": "4d7322fb_56554780",
       "revId": "bd72446d93850541df34256e31012545441f9adf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36072a8e_2644388e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-02-09T01:07:33Z",
+      "side": 1,
+      "message": "I\u0027m not sure what can be considered as a verifiable pipleine, but FYI Findit\u0027s reverts are monitored by audit-app.\n\nAlso Findit is actually doing pretty well nowadays [1], it reverts daily or even more frequently. I would say it has a larger impact than initially evaluated.\n\n[1]: https://chromium-review.googlesource.com/q/owner:findit-for-me%2540appspot.gserviceaccount.com",
+      "parentUuid": "a7f85e6d_10f66f87",
+      "revId": "bd72446d93850541df34256e31012545441f9adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
