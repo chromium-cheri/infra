@@ -85,6 +85,27 @@ class DockerApi(recipe_api.RecipeApi):
         ],
         **kwargs)
 
+  def pull(self, image, step_name=None, **kwargs):
+    """Pull a docker image from a remote repository.
+
+    Args:
+      image: Name of the image to pull.
+      step_name: Override step name. Default is 'docker pull'.
+    """
+    assert self._config_file, 'Did you forget to call docker.login?'
+    args = [
+        '--config-file',
+        self._config_file,
+        '--image',
+        '%s/%s/%s' % (self._server, self._project, image),
+    ]
+
+    self.m.python(
+        step_name or 'docker pull',
+        self.resource('docker_pull.py'),
+        args=args,
+        **kwargs)
+
   def run(self,
           image,
           step_name=None,
