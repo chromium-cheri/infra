@@ -16,6 +16,75 @@
       "message": "ptal thanks",
       "revId": "50436f074b825333d95f70122c7d84074d647680",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0506f07_fd9f488f",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-02-09T15:00:07Z",
+      "side": 1,
+      "message": "cipd ensure doesn\u0027t actually visit every single file in a package (see `cipd help ensure`).",
+      "range": {
+        "startLine": 37,
+        "startChar": 41,
+        "endLine": 37,
+        "endChar": 67
+      },
+      "revId": "50436f074b825333d95f70122c7d84074d647680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "469cee16_85f5743f",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-02-09T15:00:07Z",
+      "side": 1,
+      "message": "c",
+      "range": {
+        "startLine": 44,
+        "startChar": 69,
+        "endLine": 44,
+        "endChar": 70
+      },
+      "revId": "50436f074b825333d95f70122c7d84074d647680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81fcd16c_d31aefd5",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-02-09T15:00:07Z",
+      "side": 1,
+      "message": "e",
+      "range": {
+        "startLine": 45,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "50436f074b825333d95f70122c7d84074d647680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
