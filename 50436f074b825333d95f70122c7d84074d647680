@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d7a5c9_e2059e2c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1116294
+      },
+      "writtenOn": "2021-02-09T17:20:11Z",
+      "side": 1,
+      "message": "The bug mentions:\n\n xcrun: error: invalid DEVELOPER_DIR path (/b/s/w/ir/cache/xcode_ios_11c29.app/Contents/Developer), missing xcrun at: /b/s/w/ir/cache/xcode_ios_11c29.app/Contents/Developer/usr/bin/xcrun\n\nI think this a general error saying \"Xcode is not installed\". \n I doubt just the bin directory is gone, but probably the whole thing.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "50436f074b825333d95f70122c7d84074d647680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e8895404_93ddea2a",
