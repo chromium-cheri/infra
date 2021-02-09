@@ -7,6 +7,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"math"
 	"path"
 	"regexp"
 	"strings"
@@ -169,7 +170,12 @@ func (r *selectRun) selectTests(skipFile func(*TestFile) error) (err error) {
 }
 
 func (r *createModelRun) evalStrategy(er *git.EdgeReader) eval.Strategy {
-	fgStrategy := r.fg.EvalStrategy(er)
+	gitStrategy := r.fg.EvalStrategy(&git.EdgeReader{
+		ChangeLogDistanceFactor: 1,
+	})
+	fsStrategy := r.fg.EvalStrategy(&git.EdgeReader{
+		FileStructureDistanceFactor: 1,
+	})
 	return func(ctx context.Context, in eval.Input, out *eval.Output) error {
 		for _, f := range in.ChangedFiles {
 			switch {
@@ -180,7 +186,12 @@ func (r *createModelRun) evalStrategy(er *git.EdgeReader) eval.Strategy {
 			}
 		}
 
-		if err := fgStrategy(ctx, in, out); err != nil {
+		if err := gitStrategy(ctx, in, out); err != nil {
+			return err
+		}
+
+		fsOut := &eval.Output{TestVariantAffectedness: make([]rts.Affectedness, len(out.TestVariantAffectedness))}
+		if err := fsStrategy(ctx, in, fsOut); err != nil {
 			return err
 		}
 
@@ -188,6 +199,50 @@ func (r *createModelRun) evalStrategy(er *git.EdgeReader) eval.Strategy {
 		for i, tv := range in.TestVariants {
 			if mustAlwaysRunTest(tv.FileName) {
 				out.TestVariantAffectedness[i] = rts.Affectedness{Distance: 0}
+			} else {
+				dist1 := out.TestVariantAffectedness[i].Distance
+				dist2 := fsOut.TestVariantAffectedness[i].Distance
+				out.TestVariantAffectedness[i].Distance = math.Sqrt(dist1*dist1 + dist2*dist2)
+			}
+		}
+		return nil
+	}
+}
+
+func (r *createModelRun) evalCombinedStrategy(gitFactor, fsFactor float64) eval.Strategy {
+	gitStrategy := r.fg.EvalStrategy(&git.EdgeReader{
+		ChangeLogDistanceFactor: gitFactor,
+	})
+	fsStrategy := r.fg.EvalStrategy(&git.EdgeReader{
+		FileStructureDistanceFactor: fsFactor,
+	})
+	return func(ctx context.Context, in eval.Input, out *eval.Output) error {
+		for _, f := range in.ChangedFiles {
+			switch {
+			case f.Repo != "https://chromium.googlesource.com/chromium/src":
+				return errors.Reason("unexpected repo %q", f.Repo).Err()
+			case requireAllTestsRegexp.MatchString(f.Path):
+				return nil
+			}
+		}
+
+		if err := gitStrategy(ctx, in, out); err != nil {
+			return err
+		}
+
+		fsOut := &eval.Output{TestVariantAffectedness: make([]rts.Affectedness, len(out.TestVariantAffectedness))}
+		if err := fsStrategy(ctx, in, fsOut); err != nil {
+			return err
+		}
+
+		// No matter what filegraph said, never skip certain tests.
+		for i, tv := range in.TestVariants {
+			if mustAlwaysRunTest(tv.FileName) {
+				out.TestVariantAffectedness[i] = rts.Affectedness{Distance: 0}
+			} else {
+				dist1 := out.TestVariantAffectedness[i].Distance
+				dist2 := fsOut.TestVariantAffectedness[i].Distance
+				out.TestVariantAffectedness[i].Distance = math.Sqrt(dist1*dist1 + dist2*dist2)
 			}
 		}
 		return nil

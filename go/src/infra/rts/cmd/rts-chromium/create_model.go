@@ -184,11 +184,11 @@ func (r *createModelRun) writeEvalResults(ctx context.Context, fileName string) 
 
 	// Use both strategies with normalized distances.
 	logging.Infof(ctx, "Evaluating the combined strategy...")
-	res, err := r.ev.Run(ctx, r.evalStrategy(&git.EdgeReader{
+	res, err := r.ev.Run(ctx, r.evalCombinedStrategy(
 		// Normalize distances, but also use the scale [0, 100] for readability.
-		ChangeLogDistanceFactor:     100 / float64(changeLogRes.RejectionClosestDistanceStats.MaxNonInf),
-		FileStructureDistanceFactor: 100 / float64(fsRes.RejectionClosestDistanceStats.MaxNonInf),
-	}))
+		100/float64(changeLogRes.RejectionClosestDistanceStats.MaxNonInf),
+		100/float64(fsRes.RejectionClosestDistanceStats.MaxNonInf),
+	))
 	if err != nil {
 		return err
 	}
