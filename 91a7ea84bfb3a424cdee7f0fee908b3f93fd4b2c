@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43c2540f_96c4a5b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2021-02-09T17:16:49Z",
+      "side": 1,
+      "message": "PTAL :) ",
+      "revId": "91a7ea84bfb3a424cdee7f0fee908b3f93fd4b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eba5f05_9e682068",
+        "filename": "recipes/recipes/recipe_autoroller.expected/trivial_bot_commit.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2021-02-09T17:16:49Z",
+      "side": 1,
+      "message": "This is what\u0027s interesting.",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 25
+      },
+      "revId": "91a7ea84bfb3a424cdee7f0fee908b3f93fd4b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
