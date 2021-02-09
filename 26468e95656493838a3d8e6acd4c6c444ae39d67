@@ -34,6 +34,24 @@
       "parentUuid": "b40c71ab_75d45655",
       "revId": "26468e95656493838a3d8e6acd4c6c444ae39d67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5556650_a4e8af75",
+        "filename": "go/src/infra/rts/filegraph/git/graph.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2021-02-09T19:40:00Z",
+      "side": 1,
+      "message": "I can\u0027t find a variable called nodePath or node.path or anything. Also if nodePath referring to the full file name, it\u0027s confusing because we\u0027re also using the word path in the context of distance between nodes.",
+      "parentUuid": "d5a5b4fe_52e9da65",
+      "revId": "26468e95656493838a3d8e6acd4c6c444ae39d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
