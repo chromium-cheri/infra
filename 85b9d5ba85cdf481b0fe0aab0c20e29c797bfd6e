@@ -16,6 +16,201 @@
       "message": "Vadim/Json -- when you have the time, your reviews would be appreciated.",
       "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7287310b_3c121dbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2021-02-09T06:51:35Z",
+      "side": 1,
+      "message": "Overall: this could have been split into 5 CLs to make it easier to review.",
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "866ae735_91a3d30f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2021-02-09T06:51:35Z",
+      "side": 1,
+      "message": "This method can be tested in a functional test.",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d217de06_80d2e321",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2021-02-09T06:51:35Z",
+      "side": 1,
+      "message": "functional test with a mock oauth service or break it up into something that puts the remote call into a method by itself so the rest of this code can be tested.",
+      "range": {
+        "startLine": 97,
+        "startChar": 5,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d19e319_86b6daae",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2021-02-09T06:51:35Z",
+      "side": 1,
+      "message": "It\u0027s not an error if you continue on. Debugf?",
+      "range": {
+        "startLine": 126,
+        "startChar": 19,
+        "endLine": 126,
+        "endChar": 25
+      },
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c176f7b4_37ea2423",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2021-02-09T06:51:35Z",
+      "side": 1,
+      "message": "more descriptive for the person try to debug this",
+      "range": {
+        "startLine": 139,
+        "startChar": 50,
+        "endLine": 139,
+        "endChar": 54
+      },
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae273f0_0016fb9d",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2021-02-09T06:51:35Z",
+      "side": 1,
+      "message": "Test",
+      "range": {
+        "startLine": 48,
+        "startChar": 19,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f9b197f_eb2a18bc",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2021-02-09T06:51:35Z",
+      "side": 1,
+      "message": "test",
+      "range": {
+        "startLine": 75,
+        "startChar": 18,
+        "endLine": 75,
+        "endChar": 21
+      },
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f7007f6_9ae85274",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/token_cache.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2021-02-09T06:51:35Z",
+      "side": 1,
+      "message": "functional tests for everything in this file",
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "912b8d0c_a7fbc7f1",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/token_cache.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2021-02-09T06:51:35Z",
+      "side": 1,
+      "message": "disambiguate these error messages",
+      "range": {
+        "startLine": 51,
+        "startChar": 35,
+        "endLine": 57,
+        "endChar": 55
+      },
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
