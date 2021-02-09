@@ -52,6 +52,24 @@
       "parentUuid": "d5a5b4fe_52e9da65",
       "revId": "26468e95656493838a3d8e6acd4c6c444ae39d67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa55bc2b_3ea51481",
+        "filename": "go/src/infra/rts/filegraph/git/graph.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-09T20:14:24Z",
+      "side": 1,
+      "message": "clarified, PTAL",
+      "parentUuid": "a5556650_a4e8af75",
+      "revId": "26468e95656493838a3d8e6acd4c6c444ae39d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
