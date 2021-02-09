@@ -52,6 +52,24 @@
       "parentUuid": "a7f85e6d_10f66f87",
       "revId": "bd72446d93850541df34256e31012545441f9adf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47ede900_6eecc045",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-02-09T02:33:28Z",
+      "side": 1,
+      "message": "According to jclinton@, it should be migrated to Luci-deploy or Spinnaker.\n\nI added a TODO for this (https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1176056)",
+      "parentUuid": "36072a8e_2644388e",
+      "revId": "bd72446d93850541df34256e31012545441f9adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
