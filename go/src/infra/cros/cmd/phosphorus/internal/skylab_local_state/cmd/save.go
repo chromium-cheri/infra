@@ -100,12 +100,6 @@ func (c *saveRun) innerRun(a subcommands.Application, env subcommands.Env) error
 		Name:     request.DutName,
 	}
 	bcs.Save(s)
-	// TODO(crbug.com/994404): Stop saving the DUT ID-based state file.
-	bcs = botcache.Store{
-		CacheDir: request.Config.AutotestDir,
-		Name:     request.DutId,
-	}
-	bcs.Save(s)
 
 	if request.GetSealResultsDir() {
 		if err := sealResultsDir(request.ResultsDir); err != nil {
