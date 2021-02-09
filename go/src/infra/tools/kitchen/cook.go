@@ -977,7 +977,10 @@ func (c *cookRun) syncResultDBInfo(ctx context.Context) context.Context {
 				panic("Impossible marshaling error")
 			}
 			buildProto := &buildbucketpb.Build{}
-			if err := jsonpb.Unmarshal(bytes.NewReader(buildJSON), buildProto); err != nil {
+			err = (&jsonpb.Unmarshaler{
+				AllowUnknownFields: true,
+			}).Unmarshal(bytes.NewReader(buildJSON), buildProto)
+			if err != nil {
 				panic("Impossible unmarshaling error")
 			}
 
