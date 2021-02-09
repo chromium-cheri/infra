@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "461f90db_8935c641",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-02-09T23:30:47Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "1777751c1b0c94a9edda6e926b79ab2e230deecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f4ddcbb_34c8b4ae",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-02-09T23:30:47Z",
+      "side": 1,
+      "message": "Q: Wouldn\u0027t this break if there are tests that uninstall lacros in certain paths?",
+      "range": {
+        "startLine": 411,
+        "startChar": 1,
+        "endLine": 411,
+        "endChar": 41
+      },
+      "revId": "1777751c1b0c94a9edda6e926b79ab2e230deecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
