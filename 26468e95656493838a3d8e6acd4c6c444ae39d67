@@ -16,6 +16,24 @@
       "message": "s/ndoePath/nodePath/\nAlso I\u0027m a bit confused where nodePath is.",
       "revId": "26468e95656493838a3d8e6acd4c6c444ae39d67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a5b4fe_52e9da65",
+        "filename": "go/src/infra/rts/filegraph/git/graph.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-09T03:43:36Z",
+      "side": 1,
+      "message": "fixed the typo.\nnodePath is defined in the line below?",
+      "parentUuid": "b40c71ab_75d45655",
+      "revId": "26468e95656493838a3d8e6acd4c6c444ae39d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
