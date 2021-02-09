@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1357cdb_a44c3089",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-02-09T01:50:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44c7ddd6_86638d30",
+      "range": {
+        "startLine": 86,
+        "startChar": 27,
+        "endLine": 86,
+        "endChar": 34
+      },
+      "revId": "2fecc2a82af986c7624b1b07d307f16cd592d740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cac60e05_420c5edf",
@@ -70,6 +94,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d6bbfbc_4cf4cf68",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-02-09T01:50:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cac60e05_420c5edf",
+      "range": {
+        "startLine": 87,
+        "startChar": 17,
+        "endLine": 87,
+        "endChar": 26
+      },
+      "revId": "2fecc2a82af986c7624b1b07d307f16cd592d740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf506b4_f5e306ea",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-02-09T01:50:59Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "792cea2b_2b4031f1",
+      "range": {
+        "startLine": 87,
+        "startChar": 17,
+        "endLine": 87,
+        "endChar": 37
+      },
+      "revId": "2fecc2a82af986c7624b1b07d307f16cd592d740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b86ef9e0_68c7c3b9",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-02-09T01:40:19Z",
       "side": 1,
       "message": "i think this is better to be left in the invocation ID *unhashed*: numbers don\u0027t cause the problem that hashing solves, and it is still nice to see the build number",
+      "range": {
+        "startLine": 89,
+        "startChar": 49,
+        "endLine": 89,
+        "endChar": 67
+      },
+      "revId": "2fecc2a82af986c7624b1b07d307f16cd592d740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1309f04_5917758a",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-02-09T01:50:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b86ef9e0_68c7c3b9",
       "range": {
         "startLine": 89,
         "startChar": 49,
