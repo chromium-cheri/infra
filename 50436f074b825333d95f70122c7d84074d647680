@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "99523701_dacf3346",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-02-09T19:05:01Z",
+      "side": 1,
+      "message": "I went into some machines where this happened recently, and they lost \"Contents/Developer/usr\", while other folders in \"\"Contents/Developer/\" were still there.\n\nThe reason isn\u0027t clear to me, and my sampling might not cover all situations, but this solution will also work when more than this is lost :)",
+      "parentUuid": "b0d7a5c9_e2059e2c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "50436f074b825333d95f70122c7d84074d647680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e8895404_93ddea2a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6af42f2_99a7d322",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-02-09T19:05:01Z",
+      "side": 1,
+      "message": "Thanks for pointing! Changed language so folks will know this is expected.",
+      "parentUuid": "c0506f07_fd9f488f",
+      "range": {
+        "startLine": 37,
+        "startChar": 41,
+        "endLine": 37,
+        "endChar": 67
+      },
+      "revId": "50436f074b825333d95f70122c7d84074d647680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "469cee16_85f5743f",
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2891d30_804d1387",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-02-09T19:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "469cee16_85f5743f",
+      "range": {
+        "startLine": 44,
+        "startChar": 69,
+        "endLine": 44,
+        "endChar": 70
+      },
+      "revId": "50436f074b825333d95f70122c7d84074d647680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81fcd16c_d31aefd5",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-02-09T15:00:07Z",
       "side": 1,
       "message": "e",
+      "range": {
+        "startLine": 45,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "50436f074b825333d95f70122c7d84074d647680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee59055_968bde27",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-02-09T19:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81fcd16c_d31aefd5",
       "range": {
         "startLine": 45,
         "startChar": 21,
