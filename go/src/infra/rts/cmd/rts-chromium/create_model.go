@@ -164,30 +164,30 @@ func (r *createModelRun) writeFileGraph(ctx context.Context, fileName string) er
 // writeEvalResults evaluates the selection strategy, prints results and writes
 // them to the file.
 func (r *createModelRun) writeEvalResults(ctx context.Context, fileName string) error {
-	// Compute max distance for change-log-based strategy.
-	logging.Infof(ctx, "Computing stats for the change-log-based strategy...")
-	changeLogRes, err := r.ev.EvaluateSafety(ctx, r.evalStrategy(&git.EdgeReader{
-		ChangeLogDistanceFactor: 1,
-	}))
-	if err != nil {
-		return err
-	}
+	// // Compute max distance for change-log-based strategy.
+	// logging.Infof(ctx, "Computing stats for the change-log-based strategy...")
+	// changeLogRes, err := r.ev.EvaluateSafety(ctx, r.evalStrategy(&git.EdgeReader{
+	// 	ChangeLogDistanceFactor: 1,
+	// }))
+	// if err != nil {
+	// 	return err
+	// }
 
-	// Compute max distance for file-structured-based strategy.
-	logging.Infof(ctx, "Computing stats for the file-structure-based strategy...")
-	fsRes, err := r.ev.EvaluateSafety(ctx, r.evalStrategy(&git.EdgeReader{
-		FileStructureDistanceFactor: 1,
-	}))
-	if err != nil {
-		return err
-	}
+	// // Compute max distance for file-structured-based strategy.
+	// logging.Infof(ctx, "Computing stats for the file-structure-based strategy...")
+	// fsRes, err := r.ev.EvaluateSafety(ctx, r.evalStrategy(&git.EdgeReader{
+	// 	FileStructureDistanceFactor: 1,
+	// }))
+	// if err != nil {
+	// 	return err
+	// }
 
 	// Use both strategies with normalized distances.
 	logging.Infof(ctx, "Evaluating the combined strategy...")
 	res, err := r.ev.Run(ctx, r.evalStrategy(&git.EdgeReader{
-		// Normalize distances, but also use the scale [0, 100] for readability.
-		ChangeLogDistanceFactor:     100 / float64(changeLogRes.RejectionClosestDistanceStats.MaxNonInf),
-		FileStructureDistanceFactor: 100 / float64(fsRes.RejectionClosestDistanceStats.MaxNonInf),
+		// // Normalize distances, but also use the scale [0, 100] for readability.
+		// ChangeLogDistanceFactor:     100 / float64(changeLogRes.RejectionClosestDistanceStats.MaxNonInf),
+		// FileStructureDistanceFactor: 100 / float64(fsRes.RejectionClosestDistanceStats.MaxNonInf),
 	}))
 	if err != nil {
 		return err
