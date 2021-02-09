@@ -16,6 +16,298 @@
       "message": "New patch ready for review, pipeline files are still in the works. Formatting fixes have been made for the LSTM and kmeans python files. \nThank you!",
       "revId": "fd3ee444fa0d69d3412c86b093d07b646d821171",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "789ec0c8_269e0230",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-09T01:24:07Z",
+      "side": 1,
+      "message": "General suggestion: let\u0027s break this CL up into smaller CLs with a bit of re-organisation:\n\n- Move the k_means implementations/notebooks into a directory named \u0027chromeperf/ml/experiments/k_means\u0027 which can then have all the k-means specific code/documents in there.\n- Move the LSTM implementations/notebooks into a directory named \u0027chromeperf/ml/experiments/lstm\u0027 which can then have all the LSTM specific code/documents in there\n- a CL to add the pipelines, components, and how we break up the modules into reusable components (like the data extraction and transformation)\n\nIdeally this would look like this in the end:\n\nchromeperf/\n  ml/\n    components/\n      extract/\n        src/\n          bigquery_rows.py\n          anomalies.py\n        doc/\n          bigquery_rows.md\n          anomalies.md\n       transform/\n         src/\n           label_groups.py\n         doc/\n           label_groups.md\n    experiments/\n      k_means/\n        src/\n          k_means.py\n        doc/\n          index.md\n        docker/\n          Dockerfile\n      lstm/\n        src/\n          lstm.py\n        doc/\n          index.md\n        docker/\n          Dockerfile\n\nDoing it with smaller CLs makes it easier for us to make incremental progress, and get this in an organised fashion in the git repository.",
+      "revId": "fd3ee444fa0d69d3412c86b093d07b646d821171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1bdfe35_5e35b9a4",
+        "filename": "chromeperf/ml_experiments/ML/LSTM_v2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-09T01:24:07Z",
+      "side": 1,
+      "message": "Please remove _v2 and lowercase `LSTM` so that this is `lstm.py`.\n\nWe also need a copyright header:\n\n\n# Copyright 2021 The Chromium Authors. All rights reserved.\n# Use of this source code is governed by a BSD-style license that can be\n# found in the LICENSE file.",
+      "revId": "fd3ee444fa0d69d3412c86b093d07b646d821171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6117132_f0c362f4",
+        "filename": "chromeperf/ml_experiments/ML/LSTM_v2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-09T01:24:07Z",
+      "side": 1,
+      "message": "Same comment applies here of saving the figure instead of plotting -- show() works in the notebook, but not when you run this file.",
+      "range": {
+        "startLine": 183,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 9
+      },
+      "revId": "fd3ee444fa0d69d3412c86b093d07b646d821171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec2d481_89797323",
+        "filename": "chromeperf/ml_experiments/ML/LSTMpipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-09T01:24:07Z",
+      "side": 1,
+      "message": "Lower-case LSTM and add an underscore: `lstm_pipeline.py`\n\nAlso a copyright header.",
+      "revId": "fd3ee444fa0d69d3412c86b093d07b646d821171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fbd7178_fafe96ab",
+        "filename": "chromeperf/ml_experiments/ML/LSTMpipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-09T01:24:07Z",
+      "side": 1,
+      "message": "Is this necessary to import?",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 10
+      },
+      "revId": "fd3ee444fa0d69d3412c86b093d07b646d821171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9770e8d_be9b0beb",
+        "filename": "chromeperf/ml_experiments/ML/LSTMpipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-09T01:24:07Z",
+      "side": 1,
+      "message": "Consider importing the \u0027components\u0027 module instead and qualify all usage instead of importing specific names. Instead of using just `func_to_container_op` use `components.func_to_container_op`.\n\n```\nfrom kfp import dsl\nfrom kfp import components\n```",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 70
+      },
+      "revId": "fd3ee444fa0d69d3412c86b093d07b646d821171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f12d227_79a9cc73",
+        "filename": "chromeperf/ml_experiments/ML/LSTMpipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-09T01:24:07Z",
+      "side": 1,
+      "message": "Please move this comment at the top, before the imports, and use full English sentences. 😊\n\nIf you can also add URLs to provide more context to the reader, that would be good.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 42
+      },
+      "revId": "fd3ee444fa0d69d3412c86b093d07b646d821171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17c9e07e_e9a3eaf6",
+        "filename": "chromeperf/ml_experiments/ML/LSTMpipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-09T01:24:07Z",
+      "side": 1,
+      "message": "Probably not the right image reference.",
+      "range": {
+        "startLine": 14,
+        "startChar": 14,
+        "endLine": 14,
+        "endChar": 69
+      },
+      "revId": "fd3ee444fa0d69d3412c86b093d07b646d821171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcd74a22_31c397c8",
+        "filename": "chromeperf/ml_experiments/ML/LSTMpipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-09T01:24:07Z",
+      "side": 1,
+      "message": "This is running the pipeline. I suspect we don\u0027t need to run it directly here if we\u0027re uploading it to Kubeflow instead?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 52
+      },
+      "revId": "fd3ee444fa0d69d3412c86b093d07b646d821171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c668a6b_f5b4d4f5",
+        "filename": "chromeperf/ml_experiments/ML/k-means_v2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-09T01:24:07Z",
+      "side": 1,
+      "message": "Can we remove the v2 from the filename? That applies to the LSTM model too.\n\nAdditionally, \u0027-\u0027 is not a valid character for Python modules. This should be named `k_means.py`.",
+      "revId": "fd3ee444fa0d69d3412c86b093d07b646d821171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b523513_43ab743a",
+        "filename": "chromeperf/ml_experiments/ML/k-means_v2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-09T01:24:07Z",
+      "side": 1,
+      "message": "These seem really hard to read. Can we do better in making these comments:\n\n- Fit within 80 columns\n- Be structured to be more readable.\n\nAn alternative is to place the documentation in a markdown file (e.g. k-means.md) and refer to that in this file instead.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 65
+      },
+      "revId": "fd3ee444fa0d69d3412c86b093d07b646d821171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e93407_e7f97bac",
+        "filename": "chromeperf/ml_experiments/ML/k-means_v2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-09T01:24:07Z",
+      "side": 1,
+      "message": "Wrap to 80 cols?",
+      "range": {
+        "startLine": 183,
+        "startChar": 8,
+        "endLine": 183,
+        "endChar": 87
+      },
+      "revId": "fd3ee444fa0d69d3412c86b093d07b646d821171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a97a50b4_0f9f0da0",
+        "filename": "chromeperf/ml_experiments/ML/k-means_v2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-09T01:24:07Z",
+      "side": 1,
+      "message": "These don\u0027t actually work when executed as a script, does it?\n\nI\u0027d suggest making `plt` output these plots to files instead.\n\nhttps://matplotlib.org/3.3.3/api/_as_gen/matplotlib.pyplot.savefig.html",
+      "range": {
+        "startLine": 229,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 14
+      },
+      "revId": "fd3ee444fa0d69d3412c86b093d07b646d821171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e63b7fb6_417552ae",
+        "filename": "chromeperf/ml_experiments/ML/scaler_data",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-09T01:24:07Z",
+      "side": 1,
+      "message": "Please remove, this seems unnecessary.",
+      "revId": "fd3ee444fa0d69d3412c86b093d07b646d821171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
