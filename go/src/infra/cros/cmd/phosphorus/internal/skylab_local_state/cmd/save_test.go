@@ -30,7 +30,13 @@ func TestNewDutStateFromHostInfo(t *testing.T) {
 			SerializerVersion: 1,
 		}
 
-		state := newDutStateFromHostInfo(i)
+		state := updateDutStateFromHostInfo(
+			&lab_platform.DutState{
+				ProvisionableLabels:     map[string]string{},
+				ProvisionableAttributes: map[string]string{},
+			},
+			i,
+		)
 
 		want := &lab_platform.DutState{
 			ProvisionableAttributes: map[string]string{

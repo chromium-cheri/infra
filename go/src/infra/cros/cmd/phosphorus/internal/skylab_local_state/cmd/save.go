@@ -88,17 +88,24 @@ func (c *saveRun) innerRun(a subcommands.Application, env subcommands.Env) error
 		return err
 	}
 
-	i, err := getHostInfo(request.ResultsDir, request.DutName)
-	if err != nil {
-		return err
-	}
-	s := newDutStateFromHostInfo(i)
-
 	bcs := botcache.Store{
 		CacheDir: request.Config.AutotestDir,
 		Name:     request.DutName,
 	}
-	bcs.Save(s)
+	s, err := bcs.Load()
+	if err != nil {
+		return err
+	}
+
+	i, err := getHostInfo(request.ResultsDir, request.DutName)
+	if err != nil {
+		return err
+	}
+	s = updateDutStateFromHostInfo(s, i)
+
+	if err := bcs.Save(s); err != nil {
+		return err
+	}
 
 	if request.GetSealResultsDir() {
 		if err := sealResultsDir(request.ResultsDir); err != nil {
@@ -171,13 +178,7 @@ var provisionableAttributes = map[string]bool{
 	"outlet_changed": true,
 }
 
-// newDutStateFromHostInfo creates new structure with populates provisionable labels and provisionable
-// attributes inside with whitelisted labels and attributes from the host info.
-func newDutStateFromHostInfo(i *skylab_local_state.AutotestHostInfo) *lab_platform.DutState {
-	s := &lab_platform.DutState{}
-
-	s.ProvisionableLabels = map[string]string{}
-
+func updateDutStateFromHostInfo(s *lab_platform.DutState, i *skylab_local_state.AutotestHostInfo) *lab_platform.DutState {
 	for _, label := range i.GetLabels() {
 		parts := strings.SplitN(label, ":", 2)
 		if len(parts) != 2 {
