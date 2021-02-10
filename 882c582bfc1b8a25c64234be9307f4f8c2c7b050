@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43ceb09a_10f0a73f",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-02-10T18:36:19Z",
+      "side": 1,
+      "message": "Re-added an empty desired test.\n\nWithout this, we try to call ProvisionLacros, failing with Unimplemented TLS error.\n\nSkipping when no version was requested makes sense. User didn\u0027t specify a specific version \u003d\u003d give us whatever is on the DUT.",
+      "range": {
+        "startLine": 332,
+        "startChar": 4,
+        "endLine": 332,
+        "endChar": 19
+      },
+      "revId": "882c582bfc1b8a25c64234be9307f4f8c2c7b050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
