@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f314378f_bb2a4199",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-10T21:41:20Z",
+      "side": 1,
+      "message": "This CL hasn\u0027t been fully tested on ACS master node. I am working on creating needed hostPaths for all nodes and testing this deployment out better.",
+      "revId": "33385603f3b0d9123db34cc19e4429684bb3f0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6e93cb0_7db42c30",
+        "filename": "go/src/infra/cros/cmd/caching-backend/caching_backend_deployment.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-10T21:41:20Z",
+      "side": 1,
+      "message": "Probably need better values for memory/cpu/ephemeral-storage. Working on obtaining those.",
+      "revId": "33385603f3b0d9123db34cc19e4429684bb3f0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3536cc45_bb4465ea",
+        "filename": "go/src/infra/cros/cmd/caching-backend/ufs_hook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-10T21:41:20Z",
+      "side": 1,
+      "message": "Working on getting the dev UFS inventory to contain slightly valid data so that this can be updated.",
+      "revId": "33385603f3b0d9123db34cc19e4429684bb3f0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
