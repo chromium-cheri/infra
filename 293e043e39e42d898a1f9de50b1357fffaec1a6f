@@ -16,6 +16,23 @@
       "message": "model.Build.pubsub_callback is a structured property, but defined as a separate ndb.Model.\nThere is no datastore kind for model.PubSubCallback, but I guess it maintains own memcached entries?\n\nThis CL doesn\u0027t disable memcached for model.PubSubCallback, because UpdateBuild() doesn\u0027t change PubSubCallback. It feels a bit unsafe that memcached for Build is disabled, but enabled for Build.pubsub_callback, though.\n\nLMK if I miss anything\n\n",
       "revId": "293e043e39e42d898a1f9de50b1357fffaec1a6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5835f2da_07a61769",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-02-10T18:30:08Z",
+      "side": 1,
+      "message": "My read of main.py is that all memcache is currently disabled for everything?",
+      "revId": "293e043e39e42d898a1f9de50b1357fffaec1a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
