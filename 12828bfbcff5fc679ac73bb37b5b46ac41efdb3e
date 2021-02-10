@@ -16,6 +16,24 @@
       "message": "PTAL. luci-go appears to be still working % 2 tests which apparently work in MTV timezone only (trying to fix at the moment)",
       "revId": "12828bfbcff5fc679ac73bb37b5b46ac41efdb3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "558291d1_2b6107ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-02-10T01:29:23Z",
+      "side": 1,
+      "message": "yuck",
+      "parentUuid": "8fa96b69_703eb5fa",
+      "revId": "12828bfbcff5fc679ac73bb37b5b46ac41efdb3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
