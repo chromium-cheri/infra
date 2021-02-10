@@ -106,6 +106,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3d7fa44_ceef3c8d",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-10T00:41:27Z",
+      "side": 1,
+      "message": "nit: use logging.Errorf(ctx, ...) etc everywhere instead of logging.Get(ctx). logging.Get(...) is for advanced usage of \"capturing\" a context-bound logger.",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 25
+      },
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c176f7b4_37ea2423",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
         "patchSetId": 17
@@ -208,6 +231,29 @@
         "startChar": 35,
         "endLine": 57,
         "endChar": 55
+      },
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e482d5e_a9b7a27a",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/token_cache.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-10T00:41:27Z",
+      "side": 1,
+      "message": "the usual pattern is \n\n  f, err :\u003d os.Open(...)\n  ...\n  defer f.Close()\n  ...\n  if err :\u003d f.Close();  err !\u003d nil {\n    // handle error\n  }\n  return nil\n\nThe `defer f.Close()` is used to make sure no resources leak no matter what (e.g. even if panic happen), but the actual closure is done explicitly, with error handling.",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 62
       },
       "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

@@ -261,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9fdef8e_a46964df",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-10T00:41:27Z",
+      "side": 1,
+      "message": "`nil` does the exact same thing, but with less code to read and understand.",
+      "parentUuid": "5ef1b296_621c435f",
+      "range": {
+        "startLine": 49,
+        "startChar": 32,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a778a69f_1669b7fa",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
         "patchSetId": 15
@@ -319,6 +343,30 @@
       "side": 1,
       "message": "\u003e ClientID and ClientSecret are used to identify an OAuth client in the identity provider configs. Hardcoding client ID and secret of a google OAuth client, while not hardcoding the provider itself, makes no sense. Either hardcode the provider URL, or make client ID and secret configurable.\n\u003e \n\u003e But what\u0027s the point of making the provider configurable if the backend supports only the Google provider? Supporting multiple identity providers on the backend side is tricky (identities from different providers should be in a separate namespaces, otherwise a user registered in provider A can be impersonated by someone who registered the same email in the provider B).\n\nThat\u0027s as currently configured. We could be using any one of the supported identity providers:\n\nhttps://cloud.google.com/endpoints/docs/grpc/authenticating-users\n\nThis supports the use-case of allowing non-Googlers to start Pinpoint jobs.\n\n\u003e \n\u003e Consider applying YAGNI principle. Just because OpenID allows multiple providers, doesn\u0027t mean it is a good idea to expose it without thinking through implications. Once someone *actually* needs to use a non-Google provider, then it can be changed.\n\nHow do folks with emails that are not Google-hosted able to use services today? Pinpoint is special that folks with non-Google identities should be able to use the UI and the service. I must be missing something but I\u0027d be guessing they don\u0027t use the Google identity provider for it to work (e.g. @microsoft.com)?",
       "parentUuid": "328cd994_b78c1672",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 43
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30c6b03a_8943e6d9",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-10T00:41:27Z",
+      "side": 1,
+      "message": "\u003e Either hardcode the provider URL, or make client ID and secret configurable.\n\nThis is unanswered. Allowing to override the ID provider, but hardcoding ClientID and ClientSecret makes no sense. ClientID and ClientSecret are associated with a *concrete* provider (Google in this case, you clicked button in Pantheon to create the OAuth client). The hardcoded ClientID and ClientSecret will be valid only for the Google provider. Exposing -oidc-issuer alone is useless, any value other than accounts.google.com will result in an error.\n\n\u003e How do folks with emails that are not Google-hosted able to use services today?\n\nThey create Google accounts using existing emails: https://screenshot.googleplex.com/58Bp8oR3wZihXfd A Google account doesn\u0027t require you to use @gmail.com or GSuite emails. They can be attached to any email you own.\n\nA Google account is a hard requirement to do Chromium development. Using Gerrit requires a google account, using LUCI requires a google account.",
+      "parentUuid": "05348c79_8b7ea0d1",
       "range": {
         "startLine": 109,
         "startChar": 0,
@@ -460,6 +508,30 @@
       "side": 1,
       "message": "It\u0027s not that we don\u0027t trust it, but we\u0027d still want to verify it anyway (this is trust+verify as opposed to implicitly trust, because a token returned by the provider might actually be invalid because of bugs).",
       "parentUuid": "687887b7_f0396d90",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 27
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ca05cc_2034acac",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-10T00:41:27Z",
+      "side": 1,
+      "message": "Ok.",
+      "parentUuid": "5a9955e3_d154a7e5",
       "range": {
         "startLine": 155,
         "startChar": 1,
@@ -648,6 +720,30 @@
       "side": 1,
       "message": "It\u0027s meant to support multiple client invocations to use the same cache. There can be a race between two different processes attempting to create a token cache, so we\u0027ll use a file lock to ensure atomicity on the attempt to use a token cache.",
       "parentUuid": "a432a4e0_2812d206",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1283f7a_9642fb85",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/token_cache.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-10T00:41:27Z",
+      "side": 1,
+      "message": "There\u0027s no locking here. os.O_CREATE means \"open a file, creating it if necessary\". If it already exists, the call succeeds anyway. Thus this code does nothing useful.",
+      "parentUuid": "7d6800c2_a764f95e",
       "range": {
         "startLine": 80,
         "startChar": 1,
