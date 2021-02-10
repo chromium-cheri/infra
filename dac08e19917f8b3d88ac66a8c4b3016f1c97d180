@@ -88,6 +88,24 @@
       "parentUuid": "aacf5e4a_8777f6bd",
       "revId": "dac08e19917f8b3d88ac66a8c4b3016f1c97d180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660afc4a_318ebfb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-10T20:31:23Z",
+      "side": 1,
+      "message": "the distance thresholds increased because they were rescaled, see \"This scales both distances to the range [0, 100].\"\n\nmsFSDistance is ~16\n\n\u003e Also have you tried doubling the fsFactor? 10xing it?\n\nDo you mean fsFactor\u003d10, changeLogFactor\u003d1? \n\nI tried changeLogFactor\u003d1, fsFactor\u003d1. It results in a decent performance, because maxFSDistance and maxChangeLogDistance are 16 and 20 respectively. If we choose changeLogFactor\u003d1 and fsFactor\u003d10, then fs distances would end up being simply ignored because they would be very large and min() would always choose changeLog distances. Same for 100x.",
+      "parentUuid": "4a785608_2eab13e9",
+      "revId": "dac08e19917f8b3d88ac66a8c4b3016f1c97d180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
