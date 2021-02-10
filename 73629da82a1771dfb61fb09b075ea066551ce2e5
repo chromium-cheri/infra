@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7d93585_8ac108ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-02-10T23:06:30Z",
+      "side": 1,
+      "message": "Graphs still look green after memcached turned off.\nI\u0027d like to roll out this CL and https://crrev.com/c/2688445 today, and then\nstart rolling out the following CLs gradually. WDYT?\n\n-  20% by GoBB: https://crrev.com/c/2688450\n-  50% by GoBB: https://crrev.com/c/2688451\n- 100% by GoBB: https://crrev.com/c/2688452\n\n",
+      "revId": "73629da82a1771dfb61fb09b075ea066551ce2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
