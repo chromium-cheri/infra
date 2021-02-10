@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ebab11_2ab9f4ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2021-02-10T18:53:44Z",
+      "side": 1,
+      "message": "This is a follow-up to b/178917430.\n\nExpungeUsersInSpam() fails if there are duplicate user_ids provided. This can happen when, for example, a single user_id matches several email addresses.\n\nI verified all tests are passing with `make test`.",
+      "revId": "633875844db52cab388c4ae9aed19b0bcafe1b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
