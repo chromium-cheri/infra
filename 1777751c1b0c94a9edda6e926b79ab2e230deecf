@@ -63,6 +63,30 @@
       },
       "revId": "1777751c1b0c94a9edda6e926b79ab2e230deecf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3628165a_7c43be93",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-02-10T00:11:50Z",
+      "side": 1,
+      "message": "(1) I have no plans for, but potentially lacros developers might?\n(2) Agree, the ProvisionDut already is quick in no-op cases. Not many instructions run if the Os already has the requested version.\n\nProvisionLacros impl to be implemented, but will follow the same pattern.",
+      "parentUuid": "163be1d0_e1d22199",
+      "range": {
+        "startLine": 411,
+        "startChar": 1,
+        "endLine": 411,
+        "endChar": 41
+      },
+      "revId": "1777751c1b0c94a9edda6e926b79ab2e230deecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
