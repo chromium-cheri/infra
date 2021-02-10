@@ -39,6 +39,30 @@
       },
       "revId": "1777751c1b0c94a9edda6e926b79ab2e230deecf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "163be1d0_e1d22199",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2021-02-10T00:07:58Z",
+      "side": 1,
+      "message": "That is true in general - if a test corrupts the installed Chrome OS component in any way, we don\u0027t notice.\n\nThere have been discussions of having the test specify they\u0027re destructive to installed components in the test metadata, but we haven\u0027t made a lot of progress in that regard.\n\nTwo questions:\n\n(1) Are you thinking of such tests in the near term for LaCrOS?\n(2) A good solution would be to always run provision (here, as well as for Chrome OS build), as long as the no-op case is fast -- the actual component on OS is verified against the requested one and this takes very little time.\n\nI think we actually want (2) here.\nLet\u0027s discuss offline if we\u0027re ready to do that for ProvisionDut.",
+      "parentUuid": "1f4ddcbb_34c8b4ae",
+      "range": {
+        "startLine": 411,
+        "startChar": 1,
+        "endLine": 411,
+        "endChar": 41
+      },
+      "revId": "1777751c1b0c94a9edda6e926b79ab2e230deecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
