@@ -33,6 +33,24 @@
       "message": "Comment shouldn\u0027t repeat what code says. So the comment in this function basically is not very useful.\n\nConsider either change or delete.",
       "revId": "26e4ba6795f19b84a9cc891d37ec0ac7c9a33222",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7998d359_2332f542",
+        "filename": "go/src/infra/unifiedfleet/app/controller/caching_service.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-10T18:13:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14fad59e_1fe71b17",
+      "revId": "26e4ba6795f19b84a9cc891d37ec0ac7c9a33222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
