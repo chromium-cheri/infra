@@ -81,6 +81,9 @@ def create_invocations_async(builds_and_configs):
               history_options=history_options,
           ),
       )
+      build.proto.infra.resultdb.invocation = (
+          'invocations/build-%d' % build.proto.id
+      )
       if build.proto.number:
         req.requests.add(
             invocation_id='build-%s-%d' %
@@ -106,11 +109,21 @@ def create_invocations_async(builds_and_configs):
   ]
 
   for batch, res in zip(batches, resps):
-    assert len(res.invocations) == len(res.update_tokens) == len(batch)
-    # Populate the builds' name and token from the rpc response.
-    for inv, tok, (build, _) in zip(res.invocations, res.update_tokens, batch):
-      build.proto.infra.resultdb.invocation = inv.name
-      build.resultdb_update_token = tok
+    assert len(res.invocations) == len(res.update_tokens)
+    # There may be more invocations in the response than there are builds in
+    # the batch, because for some builds we create two invocations.
+    # However, there are exactly as many update_tokens as there are invocations,
+    # and their indices are expected to match.
+    # We create a mapping between invocation name and update token, and later
+    # save the appropriate update token to the build based on the name of its
+    # corresponding invocation.
+    tokens = {}
+    for i in range(len(res.invocations)):
+      tokens[res.invocations[i].name] = res.update_tokens[i]
+    for build, _ in batch:
+      assert build.proto.infra.resultdb.invocation in tokens
+      build.resultdb_update_token = tokens[build.proto.infra.resultdb.invocation
+                                          ]
 
 
 def enqueue_invocation_finalization_async(build):
