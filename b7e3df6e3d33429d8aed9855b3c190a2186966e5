@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4684ae7_0fb1e24f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-10T06:18:19Z",
+      "side": 1,
+      "message": "Hmmm... why does this CL have changes to the k-means files as well?\n\nPlease move those changes to the other CL so that we can review them in isolation.",
+      "revId": "b7e3df6e3d33429d8aed9855b3c190a2186966e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
