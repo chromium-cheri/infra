@@ -134,6 +134,24 @@
       "parentUuid": "8cfdd2f8_ab5517c7",
       "revId": "aca2b4a94d997d38abca0cb322e31ab42330efe3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2826c70_8497bb3b",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-02-10T22:34:58Z",
+      "side": 1,
+      "message": "Could we finalize the build_number invocation right after creation/inclusion? IIUC it will stay in \"finalizing\" state throughout the lifetime of the build_id invocation, and will succeed in finalizing once this one does.\n\nLogically it also makes sense, the build_number invocation is only ever going to contain the build_id invocation, as it is a straight-up alias of it, so there\u0027s no point in keeping it active if it\u0027s never going to be updated/\n\nWDYT?",
+      "parentUuid": "f574c26c_7a1d7323",
+      "revId": "aca2b4a94d997d38abca0cb322e31ab42330efe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
