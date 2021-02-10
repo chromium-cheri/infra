@@ -23,65 +23,7 @@ from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import StandardScaler
 from sklearn import preprocessing
 
-#The approach: We approach the data with the aim of understanding the underlying
-#distribution of the sample values for each label within a metric. To do so, we
-#wish to understand where natural clusters form within the data in order to
-#identify potential shifts in the distribution of data over time. We decided to
-#employ the use of k-means clustering because. 1. It is relatively
-#straightforward to implement, 2. It scales well with large datasets, 3. It can
-#deal with clusters of varying shapes and sizes, 4. Provides clear visual
-#indicators of movement
-#
-#K-means Clustering:The K-means clustering approach takes unlabelled data and
-#splits it into a set number of (k) clusters. For each label dataset we will
-#find the optimal number of clusters by using the elbow and silhoutte methods.
-#
-#Elbow method: This is a heuristic used in determining the number of clusters in
-#a data set. The method consists of plotting the explained variation as a
-#function of the number of clusters, and picking the elbow of the curve as the
-#number of clusters to use. The elbow is the cutoff point of the curve after
-#which any increase in clusters doesn't make a significant impact. The idea is
-#that the first few clusters provide the bulk of the information (explain a lot
-#of variation), since the data naturally forms these set groups (so these
-#clusters are necessary), but once the number of clusters exceeds the natural
-#groupings, the added information will drop sharply, because it is just
-#subdividing the actual groups. At this point there will appear a sharp elbow in
-#the graph and this point returns the optimal k value for our k-means clustering.
-#
-#Silhoutte method:We use the Silhoutte score to find out the quality of
-#clustering for a set of data. It is used to measure how dense and well
-#separated the clusters are. The value of the Silhouette score varies from -1 to
-#1. 1 indicates dense clustering with well separated clusters. 0 indicates
-#overlapping clusters with unclear cluster distinction and samples very close to
-#the decision boundary of the neighboring clusters. A negative score suggests the
-#data may have been assigned to incorrect clusters.
-#
-#For this notebook, we find the silhoutte score for a range of differnt k values.
-#Our aim is to find which k value (number of clusters) results in the highest
-#silhoutte score. This then becomes the k value that we use in the k-means
-#clustering.
-#
-#Literature claims the silhoutte method to be more reliable than the Elbow method
-#so we rely on the value from the silhoutte method to inform our k value decision.
-#
-#Sliding windows:To increase our sample size and reduce the effects of noise at an
-#individual revision, we create sliding windows. A window spans 50 revisions. We
-#agregate all the sample values within each window. Then we can track how the
-#centroid of each cluster shifts over multiple revision windows.
-#
-#The data we will be working with is currently being stored in the
-#chromeperf-datalab bigquery project.The raw data is structured in the following
-#way: [revision:INTEGER]--> This is the unique revision number for the build,
-#[value:FLOAT] -->This is generally the mean of sample_values,[std_error:FLOAT]
-#--> Standard error for value, [timestamp:TIMESTAMP] --> This is the time the
-# data was uploaded to the dashboard,[master:STRING] --> Project,[bot:STRING]
-#--> Platform,[test: STRING] -->Measurement data with the added information
-#about the platform and the project --> Project/platform/measurement,
-#[properties:STRING] --> Properties of the test, [sample_values:FLOAT]-->An
-#array of values from multiple iterations of the specific story,
-#[measurement:STRING]--> The exact metric being measured. The structure of the
-#measurement usually is:benchmark/metric/label/story.Metrics have several label
-#groups and each of those labels have individual stories to test.
+#See readme for more information about the k-means approach
 
 bigquery_client = bigquery.Client(project='chromeperf-datalab')
 #can change this later to be arrays so we can loop through them for multiple
@@ -171,19 +113,18 @@ for label in label_names:
         }
 
         # A list holds the SSE values for each k
-        sse = []
-        """
-        ELBOW METHOD
-        """
-        for k in range(1, 11):  #Testing the different k values
-            kmeans = KMeans(n_clusters=k, **kmeans_kwargs)
-            kmeans.fit(scaled_features)
-            sse.append(kmeans.inertia_)
+        # sse = []
+        # """
+        # ELBOW METHOD
+        # """
+        # for k in range(1, 11):  #Testing the different k values
+        #     kmeans = KMeans(n_clusters=k, **kmeans_kwargs)
+        #     kmeans.fit(scaled_features)
+        #     sse.append(kmeans.inertia_)
 
-        #TODO: insert action item here for k value from elbow so we can do a comparison
-        """
-        SILHOUTTE METHOD
-        """
+        # #TODO: insert action item here for k value from elbow so we can do a comparison
+
+        #SILHOUTTE METHOD
         # A list holds the silhouette coefficients for each k
         silhouette_coefficients = []
 
@@ -228,5 +169,9 @@ for key in centroid_dictionary:
 
     plt.figure()
     plt.scatter(x_axis, y_axis, color='black')
+    plt.xlabel("window number")
+    plt.ylabel("centroid values")
+    plt.xticks(numpy.arange(0, max(x_axis) + 1, 1.0))
     plt.title(key)
     plt.show()
+    plt.savefig(key + "_centroid_plot.png")
