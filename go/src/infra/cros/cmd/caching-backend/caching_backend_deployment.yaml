@@ -1,0 +1,131 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: caching.backend
+  namespace: skylab
+  labels:
+    k8s-app: cacheserver
+spec:
+  selector:
+    matchLabels:
+      name: caching.backend
+  template:
+    metadata:
+      labels:
+        name: caching.backend
+    spec:
+      tolerations:
+      - key: node-role.kubernetes.io/master
+        effect: NoSchedule
+      containers:
+      - name: gsa-server
+        image: &image gcr.io/chromeos-cacheserver-images/gsa_server:20210210T025031-sanikak
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8888
+          hostPort: 8888
+        resources:
+          requests:
+            memory: "20Gi"
+            cpu: "5"
+            ephemeral-storage: "20Gi"
+          limits:
+            memory: "20Gi"
+            cpu: "50"
+            ephemeral-storage: "20Gi"
+        volumeMounts:
+        - name: gsutil-boto
+          mountPath: "/home/chromeos-test/.boto"
+        - name: gsa-logs
+          mountPath: "/var/logs/gsa"
+      - name: nginx
+        image: &image gcr.io/chromeos-cacheserver-images/nginx:20210210T025031-sanikak
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8082
+          hostPort: 8082
+        resources:
+          requests:
+            memory: "20Gi"
+            cpu: "5"
+            ephemeral-storage: "20Gi"
+          limits:
+            memory: "20Gi"
+            cpu: "20"
+            ephemeral-storage: "20Gi"
+        volumeMounts:
+        - name: nginx-conf
+          mountPath: "/etc/nginx/nginx.conf"
+        - name: nginx-cache
+          mountPath: "/var/cache/nginx"
+        - name: nginx-logs
+          mountPath: "/var/logs/nginx"
+      initContainers:
+      - name: caching-backend-init-container
+        image: &image gcr.io/chromeos-cacheserver-images/gsa_server:20210210T025031-sanikak
+        imagePullPolicy: Always
+        env:
+          - name: NODE_NAME
+            valueFrom:
+              fieldRef:
+                fieldPath: spec.nodeName
+          - name: CACHE_SIZE_IN_GB
+            valueFrom:
+              configMapKeyRef:
+                  name: caching-backend-config
+                  key: NGINX_CACHE_SIZE_GB
+          - name: SERVICE_ACCOUNT_JSON_PATH
+            valueFrom:
+              configMapKeyRef:
+                  name: caching-backend-config
+                  key: SERVICE_ACCOUNT_JSON_PATH
+          - name: NGINX_CONFIG_FILE_PATH
+            value: "/tmp/nginx_conf_storage/nginx"
+        volumeMounts:
+        - name: prep-conf
+          mountPath: "/tmp/nginx_conf_storage"
+        - name: accounts
+          mountPath: "/creds/service_accounts"
+      volumes:
+      - name: nginx-cache
+        hostPath:
+          path: "/mnt/nginx/cache"
+          type: Directory
+      - name: nginx-conf
+        hostPath:
+          path: "/mnt/nginx/configs/nginx.conf"
+      - name: prep-conf
+        hostPath:
+          path: "/mnt/nginx/configs"
+          type: Directory
+      - name: nginx-logs
+        hostPath:
+          path: "/mnt/nginx/logs"
+          type: Directory
+      - name: gsutil-boto
+        hostPath:
+          path: "/mnt/boto/config.boto"
+      - name: gsa-logs
+        hostPath:
+          path: "/mnt/gsa/logs"
+          type: Directory
+      - name: accounts
+        hostPath:
+          path: "/creds/service_accounts"
+          type: Directory
+      dnsPolicy: "None"
+      dnsConfig:
+        nameservers:
+          - 172.16.255.1
+          - 172.16.255.53
+          - 172.16.255.153
+        searches:
+            - corp.google.com
+            - cros.corp.google.com
+            - mtv.corp.google.com
+            - nyc.corp.google.com
+            - prod.corp.google.com
+            - prodz.corp.google.com
+      imagePullSecrets:
+      - name: gcr-auth-key
+      terminationGracePeriodSeconds: 300
