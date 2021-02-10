@@ -170,6 +170,24 @@
       "parentUuid": "f2826c70_8497bb3b",
       "revId": "aca2b4a94d997d38abca0cb322e31ab42330efe3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59962396_eeb6e7fe",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-02-10T22:41:35Z",
+      "side": 1,
+      "message": "I think that\u0027s OK. The only difference of doing that vs calling FinalizeInvocation is that the latter will schedule a finalizer task which will be dropped anyways.",
+      "parentUuid": "9c8faf54_df1ee48e",
+      "revId": "aca2b4a94d997d38abca0cb322e31ab42330efe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
