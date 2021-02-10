@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bbd29ac_a78f9f35",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-02-10T02:10:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80bdbf63_7fcff605",
+      "revId": "aca2b4a94d997d38abca0cb322e31ab42330efe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a1b34e4_c69ece8b",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0b6747_34f3f6e9",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-02-10T02:10:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a1b34e4_c69ece8b",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 60
+      },
+      "revId": "aca2b4a94d997d38abca0cb322e31ab42330efe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b3b9ed7_0777741f",
@@ -54,6 +96,24 @@
       "writtenOn": "2021-02-10T01:07:06Z",
       "side": 1,
       "message": "so, do we ever finalize the build-number-based invocation?\n\nwithout finalization, certain caching on the resultdb backend doesn\u0027t kick in.\n\nwe probably need to save both invocation names, and both tokens",
+      "revId": "aca2b4a94d997d38abca0cb322e31ab42330efe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cfdd2f8_ab5517c7",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-02-10T02:10:06Z",
+      "side": 1,
+      "message": "\u003e so, do we ever finalize the build-number-based invocation?\nNo, should this be done by crbug.com/1033745 ? \n\n\u003e we probably need to save both invocation names, and both tokens\nDo you mean adding new fields to the buildbucket build proto?\n\nThe build_number invocation name can be computed after the fact, and the update token doesn\u0027t seem useful as we don\u0027t need to change it after it\u0027s created and the build_id invocation included.",
+      "parentUuid": "1b3b9ed7_0777741f",
       "revId": "aca2b4a94d997d38abca0cb322e31ab42330efe3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
