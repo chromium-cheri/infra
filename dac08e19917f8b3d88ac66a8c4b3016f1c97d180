@@ -178,6 +178,24 @@
       "parentUuid": "f0d82880_9b5f530c",
       "revId": "dac08e19917f8b3d88ac66a8c4b3016f1c97d180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e39d257_5effd19d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2021-02-11T23:30:48Z",
+      "side": 1,
+      "message": "2 reasons\n\nMainly by the principle of careful iteration: add the new variable little by little to observe its effect.\nAlso, I assumed the max fsDistance to be lower on average, so giving it the same factor didn\u0027t make sense to me -- it probably deserves a lower factor. The lower savings scores, but higher recall scores make sense in light of this.",
+      "parentUuid": "05cf9c5c_b5829d77",
+      "revId": "dac08e19917f8b3d88ac66a8c4b3016f1c97d180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
