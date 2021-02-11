@@ -142,6 +142,24 @@
       "parentUuid": "6650dbc9_e3f38ffc",
       "revId": "dac08e19917f8b3d88ac66a8c4b3016f1c97d180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0d82880_9b5f530c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2021-02-11T19:25:04Z",
+      "side": 1,
+      "message": "What you did there I\u0027d describe as halving the fsFactor. I meant to try the opposite (Max / 2), to increase the normalized distance, in an attempt to reduce the influence of fsFactor, the new unproven variable.",
+      "parentUuid": "a602fbe1_4d9c3f5f",
+      "revId": "dac08e19917f8b3d88ac66a8c4b3016f1c97d180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
