@@ -160,6 +160,24 @@
       "parentUuid": "a602fbe1_4d9c3f5f",
       "revId": "dac08e19917f8b3d88ac66a8c4b3016f1c97d180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05cf9c5c_b5829d77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-11T23:13:01Z",
+      "side": 1,
+      "message": "ah, right. With 2x, the results are\n\nChangeRecall | Savings | TestRecall | Distance\n----------------------------------------------\n 97.02%      |  67.61% |  51.00%    | 40.359\n 98.03%      |  61.04% |  61.94%    | 45.278\n 99.04%      |  45.32% |  81.74%    | 54.632\n100.00%      |   7.88% |  98.35%    | 90.447\n\n\ninterestingly, they are better for most change recalls except fro 100%. I am not sure what to do. Does that mean we need to try different factors? How did you come up with this idea?\n\nin the meantime, running create-model with 10x.",
+      "parentUuid": "f0d82880_9b5f530c",
+      "revId": "dac08e19917f8b3d88ac66a8c4b3016f1c97d180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
