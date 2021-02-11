@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa31959f_61d4566a",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-11T11:54:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "866ae735_91a3d30f",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d217de06_80d2e321",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-02-09T06:51:35Z",
       "side": 1,
       "message": "functional test with a mock oauth service or break it up into something that puts the remote call into a method by itself so the rest of this code can be tested.",
+      "range": {
+        "startLine": 97,
+        "startChar": 5,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e41b6005_b05eb015",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-11T11:54:57Z",
+      "side": 1,
+      "message": "Good idea, I\u0027m going to follow-up on this in a later patch set.",
+      "parentUuid": "d217de06_80d2e321",
       "range": {
         "startLine": 97,
         "startChar": 5,
@@ -127,6 +175,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b9447f2_56e13d93",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-11T11:54:57Z",
+      "side": 1,
+      "message": "Oh cool -- is logging.Get(...) useful then in a service when using things like a context-bound logger for say Stackdriver in services?",
+      "parentUuid": "b3d7fa44_ceef3c8d",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 25
+      },
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "480de98f_98097cc1",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-11T11:54:57Z",
+      "side": 1,
+      "message": "We handle the logging elsewhere, I just thought, so removed all this logging for now.",
+      "parentUuid": "7d19e319_86b6daae",
+      "range": {
+        "startLine": 126,
+        "startChar": 19,
+        "endLine": 126,
+        "endChar": 25
+      },
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c176f7b4_37ea2423",
@@ -140,6 +236,30 @@
       "writtenOn": "2021-02-09T06:51:35Z",
       "side": 1,
       "message": "more descriptive for the person try to debug this",
+      "range": {
+        "startLine": 139,
+        "startChar": 50,
+        "endLine": 139,
+        "endChar": 54
+      },
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f60ead21_b646caaf",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-11T11:54:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c176f7b4_37ea2423",
       "range": {
         "startLine": 139,
         "startChar": 50,
@@ -173,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8b6a53_38e23a75",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-11T11:54:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dae273f0_0016fb9d",
+      "range": {
+        "startLine": 48,
+        "startChar": 19,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f9b197f_eb2a18bc",
@@ -196,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c5e8bb7_0ed8e531",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-11T11:54:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f9b197f_eb2a18bc",
+      "range": {
+        "startLine": 75,
+        "startChar": 18,
+        "endLine": 75,
+        "endChar": 21
+      },
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f7007f6_9ae85274",
@@ -209,6 +377,24 @@
       "writtenOn": "2021-02-09T06:51:35Z",
       "side": 1,
       "message": "functional tests for everything in this file",
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a67f678_bdf6d3c3",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/token_cache.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-11T11:54:57Z",
+      "side": 1,
+      "message": "Done -- not quite \"all\" but doing it from the higher level interface (i.e. we don\u0027t test the individual file operations, but we test it from the higher level of creating a token cache).",
+      "parentUuid": "0f7007f6_9ae85274",
       "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -249,6 +435,54 @@
       "writtenOn": "2021-02-10T00:41:27Z",
       "side": 1,
       "message": "the usual pattern is \n\n  f, err :\u003d os.Open(...)\n  ...\n  defer f.Close()\n  ...\n  if err :\u003d f.Close();  err !\u003d nil {\n    // handle error\n  }\n  return nil\n\nThe `defer f.Close()` is used to make sure no resources leak no matter what (e.g. even if panic happen), but the actual closure is done explicitly, with error handling.",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 62
+      },
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aff3e066_f025ff30",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/token_cache.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-11T11:54:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "912b8d0c_a7fbc7f1",
+      "range": {
+        "startLine": 51,
+        "startChar": 35,
+        "endLine": 57,
+        "endChar": 55
+      },
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53fed567_49b6544c",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/token_cache.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-11T11:54:57Z",
+      "side": 1,
+      "message": "Oh, cool, thanks! #TIL",
+      "parentUuid": "8e482d5e_a9b7a27a",
       "range": {
         "startLine": 49,
         "startChar": 1,

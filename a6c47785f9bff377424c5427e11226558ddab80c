@@ -283,6 +283,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fcc40f4_49f4957e",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-11T11:54:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9fdef8e_a46964df",
+      "range": {
+        "startLine": 49,
+        "startChar": 32,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a778a69f_1669b7fa",
@@ -296,6 +320,30 @@
       "writtenOn": "2021-02-06T01:19:32Z",
       "side": 1,
       "message": "This token has an expiration time which can be very short (since the token can be fetched from the cache right before it expires). Nothing is refreshing this token after the client is constructed. Thus the client also has expiration time (potentially very short). It will result in users occasionally seeing HTTP 401s once an hour. It especially affects long-running commands (like polling loops or something).",
+      "range": {
+        "startLine": 59,
+        "startChar": 47,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af46ba53_008a758c",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-11T11:54:57Z",
+      "side": 1,
+      "message": "Great catch. Fixed.",
+      "parentUuid": "a778a69f_1669b7fa",
       "range": {
         "startLine": 59,
         "startChar": 47,
@@ -367,6 +415,30 @@
       "side": 1,
       "message": "\u003e Either hardcode the provider URL, or make client ID and secret configurable.\n\nThis is unanswered. Allowing to override the ID provider, but hardcoding ClientID and ClientSecret makes no sense. ClientID and ClientSecret are associated with a *concrete* provider (Google in this case, you clicked button in Pantheon to create the OAuth client). The hardcoded ClientID and ClientSecret will be valid only for the Google provider. Exposing -oidc-issuer alone is useless, any value other than accounts.google.com will result in an error.\n\n\u003e How do folks with emails that are not Google-hosted able to use services today?\n\nThey create Google accounts using existing emails: https://screenshot.googleplex.com/58Bp8oR3wZihXfd A Google account doesn\u0027t require you to use @gmail.com or GSuite emails. They can be attached to any email you own.\n\nA Google account is a hard requirement to do Chromium development. Using Gerrit requires a google account, using LUCI requires a google account.",
       "parentUuid": "05348c79_8b7ea0d1",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 43
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25ad64cc_ba4b936f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-11T11:54:57Z",
+      "side": 1,
+      "message": "\u003e \u003e Either hardcode the provider URL, or make client ID and secret configurable.\n\u003e \n\u003e This is unanswered. Allowing to override the ID provider, but hardcoding ClientID and ClientSecret makes no sense. ClientID and ClientSecret are associated with a *concrete* provider (Google in this case, you clicked button in Pantheon to create the OAuth client). The hardcoded ClientID and ClientSecret will be valid only for the Google provider. Exposing -oidc-issuer alone is useless, any value other than accounts.google.com will result in an error.\n\u003e \n\nRight. Making it configurable for now doesn\u0027t make sense, you\u0027re right, because unless folks start deploying their own Pinpoint service and hosting it outside of Google.\n\nFixed this by hard-coding everything.\n\n\u003e \u003e How do folks with emails that are not Google-hosted able to use services today?\n\u003e \n\u003e They create Google accounts using existing emails: https://screenshot.googleplex.com/58Bp8oR3wZihXfd A Google account doesn\u0027t require you to use @gmail.com or GSuite emails. They can be attached to any email you own.\n\u003e \n\u003e A Google account is a hard requirement to do Chromium development. Using Gerrit requires a google account, using LUCI requires a google account.\n\nAh, okay. #TIL",
+      "parentUuid": "30c6b03a_8943e6d9",
       "range": {
         "startLine": 109,
         "startChar": 0,
@@ -754,6 +826,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "118c1410_92d2da5a",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/token_cache.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-11T11:54:57Z",
+      "side": 1,
+      "message": "Ah, I was missing O_EXCL.",
+      "parentUuid": "d1283f7a_9642fb85",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6efe1c9d_94f6e5bc",
@@ -814,6 +910,30 @@
       "writtenOn": "2021-02-06T01:19:32Z",
       "side": 1,
       "message": "This line assumes the access token and ID token have the exact same expiration, since it checks the expiration of an access token to refresh the ID token. I\u0027m not sure this is true for arbitrary identity providers.\n\nID token has its own expiration time. Strictly speaking it should be used here instead of the access token\u0027s one. Or when caching the token, check that ID token expires no sooner than the access token.",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 51
+      },
+      "revId": "a6c47785f9bff377424c5427e11226558ddab80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "940857d6_27c08feb",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/token_cache.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-11T11:54:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c47f52c5_b56825fb",
       "range": {
         "startLine": 122,
         "startChar": 4,
