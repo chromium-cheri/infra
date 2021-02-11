@@ -196,6 +196,24 @@
       "parentUuid": "05cf9c5c_b5829d77",
       "revId": "dac08e19917f8b3d88ac66a8c4b3016f1c97d180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e80fd40d_c8f0a13c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-11T23:58:11Z",
+      "side": 1,
+      "message": "if your reasoning is based on the average, should we divide by average then? currently 2x seems magical / arbitrary.\n\nwith 10x\n\nChangeRecall | Savings | TestRecall | Distance\n----------------------------------------------\n 97.02%      |  65.75% |  52.64%    | 44.193\n 98.03%      |  54.30% |  69.22%    | 52.632\n 99.04%      |  31.19% |  87.20%    | 69.638\n100.00%      |  13.75% |  93.26%    | 159.246\n\nwhich basically undoes the effects of this CL (savings are same as before this CL, see the CL description), except for the 100% ChangeRecall. But the latter could be achieved by using max non-inf instead of inf.",
+      "parentUuid": "3e39d257_5effd19d",
+      "revId": "dac08e19917f8b3d88ac66a8c4b3016f1c97d180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
