@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee2a28c7_2ef211ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360101
+      },
+      "writtenOn": "2021-02-11T00:52:53Z",
+      "side": 1,
+      "message": "Hi Ben,\n\nThis CL is part of migrating the Chrome-Fuchsia arm64 test bots from QEMU to FEMU/AEMU.\n\nIt updates the arm64 docker images to Ubuntu 20.04 (required for FEMU) and adds some\nother required packages.  It leaves the x64 docker images unchanged.\n\nPTAL\n\nSteve",
+      "revId": "8470c209eb221729baf15bb19bc3a6e4d15f8446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
