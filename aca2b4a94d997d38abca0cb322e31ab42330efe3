@@ -188,6 +188,24 @@
       "parentUuid": "9c8faf54_df1ee48e",
       "revId": "aca2b4a94d997d38abca0cb322e31ab42330efe3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26061aa8_a2518c36",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-02-11T01:27:15Z",
+      "side": 1,
+      "message": "This change now depends on crrev.com/c/2689442",
+      "parentUuid": "59962396_eeb6e7fe",
+      "revId": "aca2b4a94d997d38abca0cb322e31ab42330efe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
