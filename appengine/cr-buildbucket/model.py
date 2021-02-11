@@ -296,7 +296,7 @@ class Build(ndb.Model):
     is_leased = self.lease_key is not None
     assert not (is_ended and is_leased)
     assert (self.lease_expiration_date is not None) == is_leased
-    assert (self.leasee is not None) == is_leased
+    # assert (self.leasee is not None) == is_leased
 
     tag_delm = buildtags.DELIMITER
     assert not self.tags or all(tag_delm in t for t in self.tags)
