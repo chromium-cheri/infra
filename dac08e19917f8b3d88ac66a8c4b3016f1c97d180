@@ -124,6 +124,24 @@
       "parentUuid": "660afc4a_318ebfb9",
       "revId": "dac08e19917f8b3d88ac66a8c4b3016f1c97d180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a602fbe1_4d9c3f5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-11T05:26:53Z",
+      "side": 1,
+      "message": "i wasn\u0027t sure where exactly do you mean to double fsFactor, so I made this edit:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2690004/\n\nresults:\n\nChangeRecall | Savings | TestRecall | Distance\n----------------------------------------------\n 97.25%      |  51.84% |  75.13%    | 18.750\n 97.25%      |  51.84% |  75.13%    | 18.750\n 98.09%      |  48.16% |  80.93%    | 20.935\n 99.04%      |  39.69% |  86.65%    | 21.875\n100.00%      |   7.77% |  99.36%    | 32.150\n\n\nnot surprising that results are worse because min() is applied to values of different scale.",
+      "parentUuid": "6650dbc9_e3f38ffc",
+      "revId": "dac08e19917f8b3d88ac66a8c4b3016f1c97d180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
