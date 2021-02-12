@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8620eb8c_3d7a2889",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-12T11:42:07Z",
+      "side": 1,
+      "message": "Yeah... I\u0027m sorry for the size, this evolved from a prototype/proof-of-concept and now has grown into something that\u0027s worth continuing with (and functional!).\n\nI\u0027ve broken it up into two though, this one specific to the auth-related code, and the following (dependent CL) the command-line bits.\n\nThanks for taking the time to review, though, I appreciate the suggestions for testing.",
+      "parentUuid": "7287310b_3c121dbd",
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "866ae735_91a3d30f",
@@ -119,6 +137,30 @@
       "side": 1,
       "message": "Good idea, I\u0027m going to follow-up on this in a later patch set.",
       "parentUuid": "d217de06_80d2e321",
+      "range": {
+        "startLine": 97,
+        "startChar": 5,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "85b9d5ba85cdf481b0fe0aab0c20e29c797bfd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc410062_68e8d7ec",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/client_factory.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-12T11:42:07Z",
+      "side": 1,
+      "message": "This is done now. Unfortunately, we only have negative tests for the case where we\u0027re getting an invalidly formed JWT from a provider. Getting a valid JWT from accounts.google.com and putting it in the test would be a _bad idea_ so I only have tests for the negative cases.",
+      "parentUuid": "e41b6005_b05eb015",
       "range": {
         "startLine": 97,
         "startChar": 5,
