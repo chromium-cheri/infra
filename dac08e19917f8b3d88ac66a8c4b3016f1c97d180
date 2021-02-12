@@ -214,6 +214,24 @@
       "parentUuid": "3e39d257_5effd19d",
       "revId": "dac08e19917f8b3d88ac66a8c4b3016f1c97d180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "026c5ec2_3f5919e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2021-02-12T01:17:23Z",
+      "side": 1,
+      "message": "No, we\u0027re just guessing coefficients. Let me think a sec on how I\u0027d set this optimization problem up.",
+      "parentUuid": "e80fd40d_c8f0a13c",
+      "revId": "dac08e19917f8b3d88ac66a8c4b3016f1c97d180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

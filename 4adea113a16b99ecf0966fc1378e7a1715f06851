@@ -16,6 +16,23 @@
       "message": "I\u0027m +1 on this. I think it\u0027s useful. The fsFactor can be optimized further to produce better results.",
       "revId": "4adea113a16b99ecf0966fc1378e7a1715f06851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63601653_7f4ecc38",
+        "filename": "go/src/infra/rts/filegraph/git/graph.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2021-02-12T01:17:23Z",
+      "side": 1,
+      "message": "Wait shouldn\u0027t we be multiplying fsFactor by a distance here too?",
+      "revId": "4adea113a16b99ecf0966fc1378e7a1715f06851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
