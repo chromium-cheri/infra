@@ -248,9 +248,6 @@ SPECS.update({
                 'manylinux-x64',
                 'windows-x64',
             ),
-            skip_plat=[
-                'windows-x86',
-            ],
             pyversions=['py2'],
         ),
         SourceOrPrebuilt(
