@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2080b92_d2076969",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-12T17:41:54Z",
+      "side": 1,
+      "message": "oh, and I most assume this code is identical to the one I already reviewed. If not, please LMK.",
+      "revId": "fc9e84a4c922d4c8ecfeeb5faa1da3c8b4e8acb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a4d6d12_173b96c5",
