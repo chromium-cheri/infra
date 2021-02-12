@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ab944e_3cbaeddd",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-02-12T19:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d250854_a9da02c3",
+      "revId": "f41d132b961eb5caa23ac2128449a82b8441759e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5923d4c_42198910",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-02-12T18:45:19Z",
       "side": 1,
       "message": "Do \u0027stdout\u003dapi.json.output())\u0027 instead, then step_result.stdout will be a dict obj auto-generated from the json, meaning you could get rid of lines 56-59 below",
+      "range": {
+        "startLine": 50,
+        "startChar": 10,
+        "endLine": 51,
+        "endChar": 37
+      },
+      "revId": "f41d132b961eb5caa23ac2128449a82b8441759e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8d6883e_fdefab56",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-02-12T19:52:55Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b5923d4c_42198910",
       "range": {
         "startLine": 50,
         "startChar": 10,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9530161_ad45dd19",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-02-12T19:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a535d69b_dfd0af2b",
+      "revId": "f41d132b961eb5caa23ac2128449a82b8441759e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bad42be_fd89f7aa",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4614f123_35ed8019",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-02-12T19:52:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8bad42be_fd89f7aa",
+      "revId": "f41d132b961eb5caa23ac2128449a82b8441759e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cb10d60_487742dd",
@@ -88,6 +166,30 @@
       "writtenOn": "2021-02-12T18:45:19Z",
       "side": 1,
       "message": "We\u0027re generally trying to shift away from checking in json expectation files. Fortunately most of their behavior can now be ensured via post_process.\n\nSo for these three tests (you can leave the json expectation for the first test if you\u0027d like, I find just a single json expectation for a full run to be generally useful):\n - add api.post_process(post_process.StatusFailure)\n - add api.post_process(post_process.DropExpectation)\n(make sure in that order)\n\nThat\u0027ll stop their json files from getting generated, and ensure the builds fails in the tests.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 3
+      },
+      "revId": "f41d132b961eb5caa23ac2128449a82b8441759e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb64132_026d8071",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-02-12T19:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cb10d60_487742dd",
       "range": {
         "startLine": 156,
         "startChar": 0,
