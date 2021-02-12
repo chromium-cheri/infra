@@ -33,6 +33,24 @@
       "message": "Wait shouldn\u0027t we be multiplying fsFactor by a distance here too?",
       "revId": "4adea113a16b99ecf0966fc1378e7a1715f06851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d163c583_052ddfe4",
+        "filename": "go/src/infra/rts/filegraph/git/graph.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-12T01:24:15Z",
+      "side": 1,
+      "message": "added a comment to explain. Suggestions welcome.",
+      "parentUuid": "63601653_7f4ecc38",
+      "revId": "4adea113a16b99ecf0966fc1378e7a1715f06851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -232,6 +232,24 @@
       "parentUuid": "e80fd40d_c8f0a13c",
       "revId": "dac08e19917f8b3d88ac66a8c4b3016f1c97d180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c220fdcd_e0e892fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-12T01:24:15Z",
+      "side": 1,
+      "message": "here are results with 100/avg:\n\nChangeRecall | Savings | TestRecall | Distance\n----------------------------------------------\n 97.92%      |  34.72% |  84.76%    | 384.200\n 99.61%      |  23.13% |  92.42%    | 422.620\n 99.61%      |  23.13% |  92.42%    | 422.620\n100.00%      |   0.30% | \u003e99.99%    | 614.721\n\nlet me resolve this thread. We can tune the it in another CL.",
+      "parentUuid": "026c5ec2_3f5919e2",
+      "revId": "dac08e19917f8b3d88ac66a8c4b3016f1c97d180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
