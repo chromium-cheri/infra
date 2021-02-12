@@ -16,6 +16,47 @@
       "message": "Andrii, I\u0027d love your take as well.",
       "revId": "a816aff47b8d621fb124eed9bfa600687b9a3525",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2706a1d_b9eab876",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-02-12T18:35:51Z",
+      "side": 1,
+      "message": "Very interesting CL, +1 for observation, superb description, and really good discussion.\n\nI don\u0027t have any recent experience with optimizing stuff and very little ML experience, so I can\u0027t recommend anything.\n\nIf I were in your shoes, I\u0027d probably give up on trying to optimize with understanding, and instead resort to brute force of machine learning. But this would probably delay the launch. Btw, what\u0027s acceptable ChangeRecall? Does it have to be 99+%? Or can it be 95 but with more hardware dedicated to post-commit testing \u0026 bisection, and hence quick auto-reverts?",
+      "parentUuid": "fafa5340_c6004ebe",
+      "revId": "a816aff47b8d621fb124eed9bfa600687b9a3525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "270722d5_6864d58e",
+        "filename": "go/src/infra/rts/filegraph/git/graph.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-02-12T18:35:51Z",
+      "side": 1,
+      "message": "backwards compatible -- yes, but feels like tech debt. Why not always require at least one non-0 arg?",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 39,
+        "endChar": 57
+      },
+      "revId": "a816aff47b8d621fb124eed9bfa600687b9a3525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
