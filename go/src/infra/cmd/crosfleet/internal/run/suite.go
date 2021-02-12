@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
+	common "infra/cmd/crosfleet/internal"
 	"infra/cmd/crosfleet/internal/site"
 )
 
@@ -31,7 +32,10 @@ Do not build automation around this subcommand.`,
 
 type suiteRun struct {
 	subcommands.CommandRunBase
+	testCommonFlags
 	authFlags authcli.Flags
+	envFlags common.EnvFlags
+
 }
 
 func (c *suiteRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {

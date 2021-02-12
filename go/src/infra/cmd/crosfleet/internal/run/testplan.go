@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
+	common "infra/cmd/crosfleet/internal"
 	"infra/cmd/crosfleet/internal/site"
 )
 
@@ -28,14 +29,20 @@ This command's behavior is subject to change without notice.
 Do not build automation around this subcommand.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &planRun{}
+		c.envFlags.Register(&c.Flags)
+		c.testCommonFlags.Register(&c.Flags)
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.Flags.StringVar(&c.testplanPath, "plan-file", "", "Path to jsonpb-encoded test plan.")
 		return c
 	},
 }
 
 type planRun struct {
 	subcommands.CommandRunBase
+	testCommonFlags
 	authFlags authcli.Flags
+	envFlags common.EnvFlags
+	testplanPath string
 }
 
 func (c *planRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
