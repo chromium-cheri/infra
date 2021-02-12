@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a160f9b6_59e65cca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-12T19:26:12Z",
+      "side": 1,
+      "message": "ML would indeed delay the launch. We can launch it later if the additional complexity is worth the gain.\n\nThe target ChangeRecall is up to users of Chrome developers. The model includes a table of thresholds with various change recalls and the threshold is picked based on the ChangeRecall *they* choose. See go/browser-rts with the latest figures.\n\nWe can start this discussion once we have something working.",
+      "parentUuid": "e2706a1d_b9eab876",
+      "revId": "a816aff47b8d621fb124eed9bfa600687b9a3525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "270722d5_6864d58e",
@@ -49,6 +67,30 @@
       "writtenOn": "2021-02-12T18:35:51Z",
       "side": 1,
       "message": "backwards compatible -- yes, but feels like tech debt. Why not always require at least one non-0 arg?",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 39,
+        "endChar": 57
+      },
+      "revId": "a816aff47b8d621fb124eed9bfa600687b9a3525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f65c0c56_d65a0732",
+        "filename": "go/src/infra/rts/filegraph/git/graph.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-12T19:26:12Z",
+      "side": 1,
+      "message": "it is less about backward compatibility, and more about zero value (of EdgeReader) being useful.\ni.e. this is a reasonable default",
+      "parentUuid": "270722d5_6864d58e",
       "range": {
         "startLine": 38,
         "startChar": 13,
