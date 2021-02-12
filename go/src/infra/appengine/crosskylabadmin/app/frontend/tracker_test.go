@@ -153,8 +153,8 @@ func TestPushBotsForAdminTasks(t *testing.T) {
 			So(res, ShouldNotBeNil)
 
 			tasks := tqt.GetScheduledTasks()
-			validateTasksInQueue(tasks, repairQ, "cros_repair", []string{})
-			validateTasksInQueue(tasks, resetQ, "reset", []string{"id3"})
+			validateTasksInQueue(tasks, repairQ, "cros_repair", []string{"id3"})
+			validateTasksInQueue(tasks, resetQ, "reset", []string{})
 		})
 		Convey("run only for repair_failed status", func() {
 			tqt.ResetTasks()
