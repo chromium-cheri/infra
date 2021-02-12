@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "102b0099_aadc245c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-02-12T01:49:35Z",
+      "side": 1,
+      "message": "A few things have changed since last we built + rolled a new image forward. I think the instructions at https://chromium.googlesource.com/infra/infra/+/master/docker/swarm_docker/README.md#automatic-image-building are still correct though. LMK if anything breaks",
+      "revId": "a43cc51d5be9f54dcd4677b03ffe7d045a4416d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
