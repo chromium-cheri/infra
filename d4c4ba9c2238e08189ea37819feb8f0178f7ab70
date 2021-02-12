@@ -16,6 +16,23 @@
       "message": "It looks like needs_reset state will be redundant after this change, why don\u0027t we just consolidate needs_reset into needs_repair as well?",
       "revId": "d4c4ba9c2238e08189ea37819feb8f0178f7ab70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1677b4bd_9c880017",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-12T23:39:43Z",
+      "side": 1,
+      "message": "Why are we repairing DUTs in needs_reset?",
+      "revId": "d4c4ba9c2238e08189ea37819feb8f0178f7ab70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
