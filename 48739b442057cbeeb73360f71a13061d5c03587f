@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7343faa_2c23bc07",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-02-12T20:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac112832_e14e5d3d",
+      "revId": "48739b442057cbeeb73360f71a13061d5c03587f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02cd7141_7a304d5e",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-02-12T19:59:37Z",
       "side": 1,
       "message": "You should be able to pass infra_step\u003dTrue to the api.step() call above, and any non-zero exit code will cause it to raise InfraFailure instead of StepFailure. Would let you get rid of the try-catch bit",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 58
+      },
+      "revId": "48739b442057cbeeb73360f71a13061d5c03587f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1249b87_75118e0b",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-02-12T20:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02cd7141_7a304d5e",
       "range": {
         "startLine": 48,
         "startChar": 4,
