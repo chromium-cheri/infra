@@ -16,6 +16,24 @@
       "message": "There are still DUTs with needs_reset state.",
       "revId": "6a1c355e10aed0f5b6e4ebb784e65ca9e0155850",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d7de16_cfa38ec3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-02-12T23:50:11Z",
+      "side": 1,
+      "message": "Yes, we will schedule AdminRepair for them.",
+      "parentUuid": "0b6dccaa_df000dab",
+      "revId": "6a1c355e10aed0f5b6e4ebb784e65ca9e0155850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
