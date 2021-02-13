@@ -39,6 +39,30 @@
       },
       "revId": "080513c084790188ea4b5e98ef1e1da5e431b49b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb552cd_c9489fc7",
+        "filename": "docker/docker_devices/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-02-13T01:36:12Z",
+      "side": 1,
+      "message": "Whoops. Done.",
+      "parentUuid": "540625ea_fdb12df0",
+      "range": {
+        "startLine": 18,
+        "startChar": 39,
+        "endLine": 18,
+        "endChar": 56
+      },
+      "revId": "080513c084790188ea4b5e98ef1e1da5e431b49b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
