@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af9383b0_17255c9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-02-13T00:54:52Z",
+      "side": 1,
+      "message": "LGTM with one question.",
+      "revId": "080513c084790188ea4b5e98ef1e1da5e431b49b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "540625ea_fdb12df0",
+        "filename": "docker/docker_devices/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-02-13T00:54:52Z",
+      "side": 1,
+      "message": "This URL gives me NOT_FOUND error. I think the right one should be crrev.com/c/2660219",
+      "range": {
+        "startLine": 18,
+        "startChar": 39,
+        "endLine": 18,
+        "endChar": 56
+      },
+      "revId": "080513c084790188ea4b5e98ef1e1da5e431b49b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
