@@ -1,0 +1,46 @@
+package run
+
+import (
+	"flag"
+	"infra/cmd/crosfleet/internal/common"
+	"infra/cmd/crosfleet/internal/flagx"
+)
+
+// testCommonFlags contains parameters common to the "run
+// test", "run suite", and "run testplan" subcommands.
+type testCommonFlags struct {
+	board string
+	model string
+	pool string
+	image string
+	qsAccount string
+	maxRetries int
+	priority int
+	timeoutMins int
+	dimensions map[string]string
+	provisionLabels map[string]string
+	tags map[string]string
+	keyvals map[string]string
+	json bool
+}
+
+// Registers run command-specific flags
+func (c *testCommonFlags) Register(f *flag.FlagSet) {
+	f.StringVar(&c.image, "image", "", "Fully specified image name to run test against, e.g. octopus-release/R89-13609.0.0.")
+	f.StringVar(&c.board, "board", "", "Board to run test on.")
+	f.StringVar(&c.model, "model", "", "Model to run test on.")
+	f.StringVar(&c.pool, "pool", "", "Device pool to run test on.")
+	f.StringVar(&c.qsAccount, "qs-account", "", "Quota Scheduler account to use for this task; optional.")
+	f.IntVar(&c.maxRetries, "max-retries", 0, "Maximum retries allowed in total for all child tests of this suite. No retry if set to 0.")
+	f.IntVar(&c.priority, "priority", common.DefaultTaskPriority, "Specify the priority of the test, between 50 and 255. A lower value means a higher priority. If the tasks runs in a Quota Scheduler-controlled pool, this value will be ignored.")
+	f.IntVar(&c.timeoutMins, "timeout-mins", 30, "Test run timeout.")
+	f.Var(flagx.KeyVals(&c.dimensions), "dim", "Additional scheduling dimension in format key=val or key:val; may be specified multiple times.")
+	f.Var(flagx.KeyVals(&c.dimensions), "dims", "Comma-separated additional scheduling dimensions in same format as -dim.")
+	f.Var(flagx.KeyVals(&c.provisionLabels), "provision-label", "Additional provisionable label in format key=val or key:val; may be specified multiple times.")
+	f.Var(flagx.KeyVals(&c.provisionLabels), "provision-labels", "Comma-separated additional provisionable labels in same format as -provision-label.")
+	f.Var(flagx.KeyVals(&c.tags), "tag", "Swarming tag in format key=val or key:val; may be specified multiple times.")
+	f.Var(flagx.KeyVals(&c.tags), "tags", "Comma-separated Swarming tags in same format as -tag.")
+	f.Var(flagx.KeyVals(&c.keyvals), "autotest-keyval", "Autotest keyval in format key=val or key:val; may be specified multiple times.")
+	f.Var(flagx.KeyVals(&c.keyvals), "autotest-keyvals", "Comma-separated Autotest keyvals in same format as -keyval.")
+	f.BoolVar(&c.json, "json", false, "Format output as JSON.")
+}
