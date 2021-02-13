@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be4caf5_f5187444",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2021-02-13T00:37:22Z",
+      "side": 1,
+      "message": "Whoops forgot this.",
+      "revId": "238d7b86e9b4146d34f6255029e19356cdb50fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3264d480_b8893582",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/select.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2021-02-13T00:37:22Z",
+      "side": 1,
+      "message": "s/skip-test-files/out/",
+      "revId": "238d7b86e9b4146d34f6255029e19356cdb50fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
