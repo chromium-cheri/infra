@@ -35,7 +35,7 @@ const GitilesHost = "chrome-internal.googlesource.com"
 const Project = "chromeos/infra/config"
 
 // Branch is the name of the branch that we're modifying.
-const Branch = "master"
+const Branch = "main"
 
 // StableVersionConfigPath is the path to the stable version config file relative to the repo root.
 const StableVersionConfigPath = "lab_platform/stable_version_data/stable_versions.cfg"
