@@ -33,6 +33,24 @@
       "message": "s/skip-test-files/out/",
       "revId": "238d7b86e9b4146d34f6255029e19356cdb50fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da56778_6d601d6a",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/select.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-13T02:40:05Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/2693925/",
+      "parentUuid": "3264d480_b8893582",
+      "revId": "238d7b86e9b4146d34f6255029e19356cdb50fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
