@@ -6,7 +6,7 @@ create {
       version: "3.4.1"
     }
     unpack_archive: true
-    patch_version: "chromium.1"
+    patch_version: "chromium.2"
   }
   build {}
 }

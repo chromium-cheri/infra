@@ -13,4 +13,4 @@ PREFIX="$1"
   --with-device=ch3 --disable-fortran --disable-weak-symbols \
   --prefix="$PREFIX" \
   --host="$CROSS_TRIPLE"
-make install -j $(nproc)
+make bin_PROGRAMS= PROGRAMS= install -j $(nproc)
