@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2882397f_65ae992f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-15T02:08:13Z",
+      "side": 1,
+      "message": "A few requests:\n\n- Please rebase this on top of the latest k-means CL\n- Let\u0027s move the Docker-specific changes to a different CL (makes it easier to focus the review on code here)\n- Let\u0027s use the comments in the other CL review and apply the suggestions/changes to this one\n\nThanks!",
+      "revId": "2ccf30e599ad1f206b643008c4bbb46b7210a7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
