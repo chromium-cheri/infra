@@ -1,0 +1,382 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "296d42f7_d1391b02",
+        "filename": "chromeperf/ml/experiments/k_means/doc/k_means.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-15T01:54:25Z",
+      "side": 1,
+      "message": "Please use a formatter for this. At the very least wrap the lines to 80 columns?\n\nAlso, this is HTML, not markdown. Markdown format will be easier to read as plain text files (e.g. folks don\u0027t have to use a browser to see the structure).",
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61b2b7a0_a086c3c9",
+        "filename": "chromeperf/ml/experiments/k_means/k-means.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-15T01:54:25Z",
+      "side": 1,
+      "message": "Is this file still required, or should this be superseded by the file in src/ ? If this is no longer required, please `git rm` this file then upload a new patchset without it.",
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ab1679e_e8115bbb",
+        "filename": "chromeperf/ml/experiments/k_means/src/k_means.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-15T01:54:25Z",
+      "side": 1,
+      "message": "I\u0027d encourage you to add a `#TODO(dberris): move these to requirements.txt instead` at the start of this block.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "019704aa_4abbffda",
+        "filename": "chromeperf/ml/experiments/k_means/src/k_means.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-15T01:54:25Z",
+      "side": 1,
+      "message": "Can you provide a reference to the \u0027README\u0027? If you know the filename, consider putting the path relative to the root of the repository instead. I think it\u0027s `infra/chromeperf/ml/experiments/k_means/docs/k_means.md`?",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 11
+      },
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "331bdebd_8b5aa68d",
+        "filename": "chromeperf/ml/experiments/k_means/src/k_means.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-15T01:54:25Z",
+      "side": 1,
+      "message": "Please use `\u0027` instead of `\"` to be consistent with the rest of the Python code in `chromeperf/`.",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 8
+      },
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf8c9bd_b234312d",
+        "filename": "chromeperf/ml/experiments/k_means/src/k_means.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-15T01:54:25Z",
+      "side": 1,
+      "message": "Line longer than 80 cols -- consider using an auto-formatter (if you\u0027re using VSCode the Python plugin should allow you to use yapf and the configuration that\u0027s defined in the repository).\n\nAlso, since this is a tuple, it\u0027s clearer if you put parentheses around it:\n\n```\ncase \u003d (\u0027ChromiumPerf\u0027, \u0027linux-perf\u0027, \u0027system_health.common_desktop/...\u0027,)\n```",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 88
+      },
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d6ef5d6_3b7c68a1",
+        "filename": "chromeperf/ml/experiments/k_means/src/k_means.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-15T01:54:25Z",
+      "side": 1,
+      "message": "yapf should format this better...",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 71
+      },
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "344ad3fc_cbc66f9d",
+        "filename": "chromeperf/ml/experiments/k_means/src/k_means.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-15T01:54:25Z",
+      "side": 1,
+      "message": "Consider naming this without `dictionary` -- if it\u0027s mapping label groups to centroids, then a more descriptive name is `group_centroids` or `group_means`.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 19
+      },
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c7204a7_25f0624c",
+        "filename": "chromeperf/ml/experiments/k_means/src/k_means.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-15T01:54:25Z",
+      "side": 1,
+      "message": "Please remove unnecessary empty line here.",
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6e5f345_30864e45",
+        "filename": "chromeperf/ml/experiments/k_means/src/k_means.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-15T01:54:25Z",
+      "side": 1,
+      "message": "Please document why `window_size` is 50?",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 9
+      },
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a53ef385_d2d9f045",
+        "filename": "chromeperf/ml/experiments/k_means/src/k_means.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-15T01:54:25Z",
+      "side": 1,
+      "message": "Consider naming this something else too, without `_dictionary` with something more descriptive, like `window_centroids` or `window_means`.",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 26
+      },
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adcc69a4_1393caed",
+        "filename": "chromeperf/ml/experiments/k_means/src/k_means.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-15T01:54:25Z",
+      "side": 1,
+      "message": "Finding -\u003e Find ?",
+      "range": {
+        "startLine": 80,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 12
+      },
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93d092d2_948d2f5d",
+        "filename": "chromeperf/ml/experiments/k_means/src/k_means.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-15T01:54:25Z",
+      "side": 1,
+      "message": "Please reduce empty lines in between statements (i.e. remove unnecessary empty lines). If you\u0027d like to document the \"stages\" better, then put comments to break it up instead of using empty lines.",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 9
+      },
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1baa2f49_4a6cf517",
+        "filename": "chromeperf/ml/experiments/k_means/src/k_means.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-15T01:54:25Z",
+      "side": 1,
+      "message": "Do these need to be here, or can the comments be safely removed? i.e. what value are these comments adding to the reader of the code?",
+      "range": {
+        "startLine": 115,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 61
+      },
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1592dc24_b95ea6a2",
+        "filename": "chromeperf/ml/experiments/k_means/src/k_means.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-15T01:54:25Z",
+      "side": 1,
+      "message": "Empty line seems unnecessary",
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48863ed8_66b72316",
+        "filename": "chromeperf/ml/experiments/k_means/src/k_means.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-15T01:54:25Z",
+      "side": 1,
+      "message": "Empty line seems unnecessary",
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "617e1992_dacf32c8",
+        "filename": "chromeperf/ml/experiments/k_means/src/k_means.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-15T01:54:25Z",
+      "side": 1,
+      "message": "Empty line seems unnecessary",
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49f5cf2a_6cebf9f7",
+        "filename": "chromeperf/ml/experiments/k_means/src/k_means.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-15T01:54:25Z",
+      "side": 1,
+      "message": "Do you still need to `.show()` if you\u0027re saving the figure anyway?",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 14
+      },
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
