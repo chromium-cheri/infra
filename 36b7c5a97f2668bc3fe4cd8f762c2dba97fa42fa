@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ef8469f_dfb5e145",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-02-16T06:02:16Z",
+      "side": 1,
+      "message": "Tested successfully on Linux x64/ARM + py2/3, Windows py2/3.\n\nI\u0027m not quite able to get the Mac wheel to build successfully locally, it complains about an ABI tag mismatch:\n\nDEBUG:dockerbuild:STDOUT: \"  File \"/Users/bryner/src/infra/ENV/lib/python2.7/site-packages/wheel/bdist_wheel.py\", line 213, in run\"\nDEBUG:dockerbuild:STDOUT: \"    archive_basename \u003d self.get_archive_basename()\"\nDEBUG:dockerbuild:STDOUT: \"  File \"/Users/bryner/src/infra/ENV/lib/python2.7/site-packages/wheel/bdist_wheel.py\", line 161, in get_archive_basename\"\nDEBUG:dockerbuild:STDOUT: \"    impl_tag, abi_tag, plat_tag \u003d self.get_tag()\"\nDEBUG:dockerbuild:STDOUT: \"  File \"/Users/bryner/src/infra/ENV/lib/python2.7/site-packages/wheel/bdist_wheel.py\", line 155, in get_tag\"\nDEBUG:dockerbuild:STDOUT: \"    assert tag \u003d\u003d supported_tags[0], \"expected %s\u003d%s\" % (tag, supported_tags[0])\"\nDEBUG:dockerbuild:STDOUT: \"AssertionError: expected (\u0027cp27\u0027, \u0027none\u0027, \u0027macosx_10_6_intel\u0027)\u003d(\u0027cp27\u0027, \u0027none\u0027, \u0027macosx_10_15_x86_64\u0027)\"\n\nI think this may be because my infra/ENV python is using the system Python on my 10.15 machine, which targets 10.15? Not sure how to fix this, though I think it may be configured properly on the builder since we don\u0027t hit this problem on other wheels. It has successfully compiled everything by the point where it fails.\n",
+      "revId": "36b7c5a97f2668bc3fe4cd8f762c2dba97fa42fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
