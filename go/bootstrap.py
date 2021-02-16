@@ -49,7 +49,7 @@ EXE_SFX = '.exe' if sys.platform == 'win32' else ''
 GIT_EXE = 'git.bat' if sys.platform == 'win32' else 'git'
 
 # Version of Go CIPD package (infra/3pp/tools/go/${platform}) to install.
-TOOLSET_VERSION = '1.15.8'
+TOOLSET_VERSION = '1.16'
 
 # Describes how to fetch 'glide'.
 GLIDE_SOURCE = {
@@ -544,7 +544,7 @@ def bootstrap(layout, logging_level, args=None):
   # make sure cross-compilation mode is disabled during bootstrap. Restore it
   # back once bootstrap is finished.
   prev_environ = {}
-  for k in ('GOOS', 'GOARCH', 'GOARM', 'GO111MODULE'):
+  for k in ('GOOS', 'GOARCH', 'GOARM'):
     prev_environ[k] = os.environ.pop(k, None)
 
   try:
