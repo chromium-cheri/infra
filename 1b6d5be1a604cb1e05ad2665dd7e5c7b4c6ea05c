@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f997493_20887dc7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/audit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-16T21:35:07Z",
+      "side": 1,
+      "message": "This command \"is\" deprecated.\n\nsame for other commands.",
+      "revId": "1b6d5be1a604cb1e05ad2665dd7e5c7b4c6ea05c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
