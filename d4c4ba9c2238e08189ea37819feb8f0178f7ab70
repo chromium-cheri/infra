@@ -51,6 +51,24 @@
       "parentUuid": "1677b4bd_9c880017",
       "revId": "d4c4ba9c2238e08189ea37819feb8f0178f7ab70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b80c8b_e545820d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-02-16T08:16:11Z",
+      "side": 1,
+      "message": "I like idea to remove the state. Just because this state can be set by TAST/TAUTO it will required sync up with them.\n\nThis change will show us if we right about decomm the state.",
+      "parentUuid": "0d694842_b5f6ed77",
+      "revId": "d4c4ba9c2238e08189ea37819feb8f0178f7ab70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
