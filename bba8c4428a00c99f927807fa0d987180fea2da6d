@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc6c0011_5958aea3",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-16T21:46:36Z",
+      "side": 0,
+      "message": "I\u0027m not sure why it was popped. It defaults to something else now, causing \"deps.py install\" to fail with module-related errors. Keeping it results in GO111MODULE\u003doff, which we want.",
+      "range": {
+        "startLine": 547,
+        "startChar": 40,
+        "endLine": 547,
+        "endChar": 51
+      },
+      "revId": "bba8c4428a00c99f927807fa0d987180fea2da6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
