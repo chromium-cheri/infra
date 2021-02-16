@@ -69,6 +69,24 @@
       "parentUuid": "0d694842_b5f6ed77",
       "revId": "d4c4ba9c2238e08189ea37819feb8f0178f7ab70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e773bb_635c0663",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-16T18:49:08Z",
+      "side": 1,
+      "message": "Agree with remove needs_reset, but I think we should sync with test platform to get rid of needs_reset, monitor for any DUTs in needs_reset state, then remove this code.  There\u0027s no need to do needs_reset -\u003e repair during the transition.",
+      "parentUuid": "29b80c8b_e545820d",
+      "revId": "d4c4ba9c2238e08189ea37819feb8f0178f7ab70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
