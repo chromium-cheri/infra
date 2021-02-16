@@ -33,6 +33,24 @@
       "message": "Why are we repairing DUTs in needs_reset?",
       "revId": "d4c4ba9c2238e08189ea37819feb8f0178f7ab70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b386a8b_5a9042f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-02-16T08:01:49Z",
+      "side": 1,
+      "message": "First it is part of road map to replace Reset by Repair. (https://docs.google.com/document/d/1WvomEgaeDW5uOnADW09HgVvZcbd6UvVYH3FQwaUJ6Tg/edit#heading\u003dh.pymb8kq34keo)\n\nI think AdminReset is mostly target to reset UI which is part of cros-verifier.\nBy running AdminRepair we make single approach to run verifier to update the states of the DUT and fix them if any of them fail.",
+      "parentUuid": "1677b4bd_9c880017",
+      "revId": "d4c4ba9c2238e08189ea37819feb8f0178f7ab70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
