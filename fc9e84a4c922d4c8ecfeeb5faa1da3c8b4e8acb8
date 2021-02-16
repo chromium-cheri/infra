@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c345ac_f0f426ae",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-16T19:29:41Z",
+      "side": 1,
+      "message": "8 common lines of code:\n\n\n\tConvey(\"TestFactorySettingFallbackCasese\", t, func() {\n\t\tctx :\u003d context.Background()\n\t\ttd, err :\u003d ioutil.TempDir(os.TempDir(), \"pinpoint-test-*\")\n\t\tSo(err, ShouldBeNil)\n\t\tdefer os.RemoveAll(td)\n\t\tos.Setenv(\"PINPOINT_CACHE_DIR\", td)\n\t\tdefer os.Unsetenv(\"PINPOINT_CACHE_DIR\")\n\t\ttc, err :\u003d newTokenCache(ctx, td)\n\t\tSo(err, ShouldBeNil)\n\t\tSo(tc, ShouldNotBeNil)\n\n\t\tConvey(\"Given a custom PINPOINT_CACHE_DIR\", t, func() {\n\t\t\ttc, creds, err :\u003d getFactorySettings(ctx, \"pinpoint-stable.endpoints.chromeperf.cloud.goog\")\n\t\t\tSo(err, ShouldBeNil)\n\t\t\tSo(tc, ShouldNotBeNil)\n\t\t\tSo(tc.cacheFile, ShouldEqual, filepath.Join(td, \"cached-token\"))\n\t\t\tSo(creds, ShouldNotBeNil)\n\t\t})\n\t\tConvey(\"Valid domain provided\", t, func() {\n\t\t\ttc, creds, err :\u003d getFactorySettings(ctx, \"undefined\")\n\t\t\tSo(err, ShouldBeNil)\n\t\t\tSo(tc, ShouldNotBeNil)\n\t\t\tSo(tc.cacheFile, ShouldEqual, filepath.Join(td, \"cached-token\"))\n\t\t\tSo(creds, ShouldNotBeNil)\n\t\t})\n\t})",
+      "parentUuid": "de5c7daf_2bbb5726",
+      "revId": "fc9e84a4c922d4c8ecfeeb5faa1da3c8b4e8acb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "607f5213_38283600",
