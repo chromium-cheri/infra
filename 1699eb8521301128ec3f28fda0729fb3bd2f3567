@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2255e50_4c6c17a6",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-17T20:29:36Z",
+      "side": 1,
+      "message": "it shouldn\u0027t happen, this table should be automatically fulfilled when user run `shivas add host`. If they only run `shivas add machine`, this machine is actually not under deployment (no vlan info at least), so there should be no deployment record for it?\n\nUpdated the commments",
+      "parentUuid": "e41489f3_271d33bc",
+      "revId": "1699eb8521301128ec3f28fda0729fb3bd2f3567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "109e5154_a1c9feb5",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2021-02-17T19:46:28Z",
       "side": 1,
       "message": "s/it\u0027s/it is/\n\nOn this line and the next.",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "1699eb8521301128ec3f28fda0729fb3bd2f3567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "606c3aa2_d8ce33b6",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-17T20:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "109e5154_a1c9feb5",
       "range": {
         "startLine": 22,
         "startChar": 15,
@@ -54,6 +96,30 @@
       "writtenOn": "2021-02-17T19:46:28Z",
       "side": 1,
       "message": "Missing period at the end of the sentence.",
+      "range": {
+        "startLine": 23,
+        "startChar": 90,
+        "endLine": 23,
+        "endChar": 97
+      },
+      "revId": "1699eb8521301128ec3f28fda0729fb3bd2f3567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f632cc_508e7c04",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-17T20:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50b1dc66_20b81038",
       "range": {
         "startLine": 23,
         "startChar": 90,
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef2ec7d9_a67c5994",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-17T20:29:36Z",
+      "side": 1,
+      "message": "I mean to use Swarming server address. Is it needed for now? just removed it temporarily as it\u0027s not directly used.",
+      "parentUuid": "a2e874f9_28cd3d1b",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "1699eb8521301128ec3f28fda0729fb3bd2f3567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9eb26c23_0c3045d6",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
         "patchSetId": 3
@@ -106,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ad310e7_f6a8ab57",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-17T20:29:36Z",
+      "side": 1,
+      "message": "the list would be some profiles (including specialized) + a package? using enum instead of string or a general mobile config profile will regulate what we have in monitoring \u0026 analysis. we could easily see which host needs which 4 types of profiles? Plus the same PushConfig will be used in the user-generated to-be-pushed criterials: \n\nhttps://docs.google.com/document/d/197LZWRnJNo3Y4OrnohSuBjqvddwVTrBVs6U2zv0xqFs/edit#heading\u003dh.uadt91frze4p\n\nWe could align them together.\n\nIt\u0027s probably too general if other hosts than macs want to use this. Probably \nPushConfig {\n   oneof {\n       MacConfig\n       ...\n   }\n}\n\nMacConfig {\n   profile1\n   profile2\n   profile3\n   ...\n}\n\nthoughts?",
+      "parentUuid": "9eb26c23_0c3045d6",
+      "revId": "1699eb8521301128ec3f28fda0729fb3bd2f3567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "092991d4_343aec5a",
         "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse_deployment.go",
         "patchSetId": 3
@@ -117,6 +225,24 @@
       "writtenOn": "2021-02-17T19:20:10Z",
       "side": 1,
       "message": "`gae:\"$kind,MachineLSEDeployment\"` ??",
+      "revId": "1699eb8521301128ec3f28fda0729fb3bd2f3567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "432375be_707102c4",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse_deployment.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-17T20:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "092991d4_343aec5a",
       "revId": "1699eb8521301128ec3f28fda0729fb3bd2f3567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
