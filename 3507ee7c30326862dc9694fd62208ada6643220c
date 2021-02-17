@@ -41,6 +41,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed8b1e8f_f2838b39",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/conf-templates.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-17T19:02:58Z",
+      "side": 1,
+      "message": "Haha! Done.",
+      "parentUuid": "e92df524_e97ee146",
+      "revId": "3507ee7c30326862dc9694fd62208ada6643220c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fad5769_9e31fcc5",
@@ -54,6 +72,30 @@
       "writtenOn": "2021-02-17T03:45:48Z",
       "side": 1,
       "message": "A general pattern we use is:\n\n  func main(){\n    if err:\u003d innerMain(); err!\u003dnil{\n       log.Fatal(err)\n    }\n  }\n\nIn innerMain, you could raise errors, other than using panic.",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 9
+      },
+      "revId": "3507ee7c30326862dc9694fd62208ada6643220c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20193f79_d7cd8f61",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-17T19:02:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fad5769_9e31fcc5",
       "range": {
         "startLine": 22,
         "startChar": 5,
@@ -87,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53952018_a3e5e705",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-17T19:02:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a08d24e3_250f3948",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "3507ee7c30326862dc9694fd62208ada6643220c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "decdaa95_4f8c8458",
@@ -100,6 +166,30 @@
       "writtenOn": "2021-02-17T03:45:48Z",
       "side": 1,
       "message": "Why do you choose \"3.0.0\"?",
+      "range": {
+        "startLine": 37,
+        "startChar": 31,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "3507ee7c30326862dc9694fd62208ada6643220c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7bf5ecb_407aeba8",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/ufs-hook.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-17T19:02:58Z",
+      "side": 1,
+      "message": "UFS uses this version number to control which clients can access the service. In future, if anything changes in UFS that induces some backward incompatibility on the server side API and then the service wants to block older clients, it uses the useragent version to do so.\n\nI synced with eshwarn@ who recommended I use 3.0.0 (anything below gets blocked by UFS).\n\nAdded a comment for future reference.",
+      "parentUuid": "decdaa95_4f8c8458",
       "range": {
         "startLine": 37,
         "startChar": 31,
