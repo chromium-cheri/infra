@@ -10,3 +10,22 @@ Code for existing services for the Chromeperf project are currently hosted in
 the
 [catapult](https://source.chromium.org/chromium/chromium/src/+/master:third_party/catapult/)
 repository.
+
+## Onboarding Steps
+
+There are some manual steps to take in order to set up your workstation to compile pinpoint:
+
+* Set GOPATH environment variable to the root of Go code in the infra project,
+  e.g. add to your .bashrc:
+
+      $ GOPATH+=:/path/to/chrome_infra/infra/go
+
+* Download dependencies, e.g. with `go get`:
+
+      $ cd /path/to/chrome_infra/infra/go/src/infra/chromeperf
+      $ go get -t ./...
+
+* Double-check that everything compiles:
+
+      $ make all
+      $ make test
