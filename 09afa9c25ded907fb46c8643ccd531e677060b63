@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e0e3c44_06665655",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-17T23:31:25Z",
+      "side": 1,
+      "message": "added more to the comments. rename identifier to \"name\" \u0026 number 1 as it\u0027s the name for a payload.",
+      "parentUuid": "24f7153b_8b9662c8",
+      "revId": "09afa9c25ded907fb46c8643ccd531e677060b63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33504582_ad6cc299",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-02-17T23:16:28Z",
       "side": 1,
       "message": "There is an extra O in COONFIG. But also mobileconfig is the file extension. So maybe...\n\ns/PUSH_CONFIG_TYPE_MOBILE_COONFIG_PROFILE/PUSH_CONFIG_TYPE_MOBILECONFIG/",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 43
+      },
+      "revId": "09afa9c25ded907fb46c8643ccd531e677060b63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "231ade78_6b518950",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-17T23:31:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33504582_ad6cc299",
       "range": {
         "startLine": 71,
         "startChar": 4,
