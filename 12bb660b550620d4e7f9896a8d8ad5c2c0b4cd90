@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b17c094_54c47afb",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-17T21:22:07Z",
+      "side": 1,
+      "message": "update comment",
+      "range": {
+        "startLine": 158,
+        "startChar": 70,
+        "endLine": 158,
+        "endChar": 82
+      },
+      "revId": "12bb660b550620d4e7f9896a8d8ad5c2c0b4cd90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "247a07c7_8786d005",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-17T21:22:07Z",
+      "side": 1,
+      "message": "better to use fmt.Errorf now\n\nhttps://blog.golang.org/go1.13-errors",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 20
+      },
+      "revId": "12bb660b550620d4e7f9896a8d8ad5c2c0b4cd90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
