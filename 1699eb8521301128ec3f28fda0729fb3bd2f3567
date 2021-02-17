@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc530335_f55ac8f7",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-17T22:39:48Z",
+      "side": 1,
+      "message": "I see, make sense, updated the comment to reflect the workflow to update this deployment record and the corresponding hostname.",
+      "parentUuid": "064f267c_e4c29a26",
+      "revId": "1699eb8521301128ec3f28fda0729fb3bd2f3567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "109e5154_a1c9feb5",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
         "patchSetId": 3
@@ -219,6 +237,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db959696_7b4cb614",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-17T22:39:48Z",
+      "side": 1,
+      "message": "we probably could add it later, currently no auto-backfilling to ensure it\u0027s 100% correct.",
+      "parentUuid": "796e8c0d_a6b49666",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "1699eb8521301128ec3f28fda0729fb3bd2f3567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9eb26c23_0c3045d6",
@@ -268,6 +310,24 @@
       "side": 1,
       "message": "The list of profiles will probably grow over time. And some teams will have custom profiles created for varying use cases. So tracking them by type, path, and an identifier might be better than storing an enum or message for each profile. That would require someone to modify the proto every time a new profile gets created.\n\nThe same is true for packages. Right now we plan on pushing just puppet, but as I look more into it, we may need another one to enable SSH before puppet gets setup. Another scenario is pushing a custom generated package that will place a unique token on a machine to verify it with the puppet server so puppet can auto sign the certificate request.\n\nSo, while some of the basic ones will be consistent (e.g. energy saver, disable gatekeeper, disable screensaver, etc), there will be others that come and go over time.",
       "parentUuid": "0ad310e7_f6a8ab57",
+      "revId": "1699eb8521301128ec3f28fda0729fb3bd2f3567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdc05e3f_4a33f108",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-17T22:39:48Z",
+      "side": 1,
+      "message": "oh I see, got your point, updated correspondingly.",
+      "parentUuid": "ff37d5cf_03f22ef0",
       "revId": "1699eb8521301128ec3f28fda0729fb3bd2f3567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
