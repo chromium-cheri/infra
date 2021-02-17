@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "092991d4_343aec5a",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse_deployment.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-17T19:20:10Z",
+      "side": 1,
+      "message": "`gae:\"$kind,MachineLSEDeployment\"` ??",
+      "revId": "1699eb8521301128ec3f28fda0729fb3bd2f3567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
