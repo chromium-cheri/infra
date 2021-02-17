@@ -7,12 +7,12 @@ package tlslib
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"log"
 	"regexp"
 	"time"
 
+	"github.com/pkg/errors"
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 	"golang.org/x/crypto/ssh"
 	"google.golang.org/genproto/googleapis/rpc/errdetails"
@@ -162,11 +162,8 @@ func runCmdOutput(c *ssh.Client, cmd string) (string, error) {
 		return "", err
 	}
 	defer s.Close()
-	b, err := s.Output(cmd)
-	if err != nil {
-		return "", err
-	}
-	return string(b), nil
+	b, err := s.CombinedOutput(cmd)
+	return string(b), err
 }
 
 // newOperationError is a helper in creating Operation_Error and marshals ErrorInfo.

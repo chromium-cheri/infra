@@ -7,13 +7,13 @@ package tlslib
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"log"
 	"net/url"
 	"path"
 	"strings"
 
+	"github.com/pkg/errors"
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 	"golang.org/x/crypto/ssh"
 )
@@ -131,7 +131,11 @@ func (p *provisionState) installKernel(ctx context.Context, pi partitionInfo) er
 	if err != nil {
 		return fmt.Errorf("install kernel: failed to get GS Cache URL, %s", err)
 	}
-	return runCmd(p.c, fmt.Sprintf(fetchUngzipConvertCmd, url, pi.inactiveKernel))
+	output, err := runCmdOutput(p.c, fmt.Sprintf(fetchUngzipConvertCmd, url, pi.inactiveKernel))
+	if err != nil {
+		err = errors.Wrapf(err, "install kernel: %s", output)
+	}
+	return err
 }
 
 // installRoot updates rootPartition on disk.
@@ -140,7 +144,11 @@ func (p *provisionState) installRoot(ctx context.Context, pi partitionInfo) erro
 	if err != nil {
 		return fmt.Errorf("install root: failed to get GS Cache URL, %s", err)
 	}
-	return runCmd(p.c, fmt.Sprintf(fetchUngzipConvertCmd, url, pi.inactiveRoot))
+	output, err := runCmdOutput(p.c, fmt.Sprintf(fetchUngzipConvertCmd, url, pi.inactiveRoot))
+	if err != nil {
+		err = errors.Wrapf(err, "install root: %s", output)
+	}
+	return err
 }
 
 const (
@@ -154,11 +162,15 @@ func (p *provisionState) installStateful(ctx context.Context) error {
 	if err != nil {
 		return fmt.Errorf("install stateful: failed to get GS Cache URL, %s", err)
 	}
-	return runCmd(p.c, strings.Join([]string{
+	output, err := runCmdOutput(p.c, strings.Join([]string{
 		fmt.Sprintf("rm -rf %[1]s %[2]s/var_new %[2]s/dev_image_new", updateStatefulFilePath, statefulPath),
 		fmt.Sprintf("curl %s | tar --ignore-command-error --overwrite --directory=%s -xzf -", url, statefulPath),
 		fmt.Sprintf("echo -n clobber > %s", updateStatefulFilePath),
 	}, " && "))
+	if err != nil {
+		err = errors.Wrapf(err, "install stateful: %s", output)
+	}
+	return err
 }
 
 func (p *provisionState) installPartitions(ctx context.Context, pi partitionInfo) []error {
@@ -190,13 +202,17 @@ func (p *provisionState) installPartitions(ctx context.Context, pi partitionInfo
 }
 
 func (p *provisionState) postInstall(pi partitionInfo) error {
-	return runCmd(p.c, strings.Join([]string{
+	output, err := runCmdOutput(p.c, strings.Join([]string{
 		"tmpmnt=$(mktemp -d)",
 		fmt.Sprintf("mount -o ro %s ${tmpmnt}", pi.inactiveRoot),
 		fmt.Sprintf("${tmpmnt}/postinst %s", pi.inactiveRoot),
 		"{ umount ${tmpmnt} || true; }",
 		"{ rmdir ${tmpmnt} || true; }",
 	}, " && "))
+	if err != nil {
+		err = errors.Wrapf(err, "post install: %s", output)
+	}
+	return err
 }
 
 func (p *provisionState) revertProvisionOS(pi partitionInfo) {
@@ -293,8 +309,10 @@ func (p *provisionState) installDLC(ctx context.Context, spec *tls.ProvisionDutR
 	dlcOutputSlotDir := path.Join(dlcOutputDir, string(slot))
 	dlcOutputImage := path.Join(dlcOutputSlotDir, dlcImage)
 	dlcCmd := fmt.Sprintf("mkdir -p %s && curl --output %s %s", dlcOutputSlotDir, dlcOutputImage, url)
-	if err := runCmd(p.c, dlcCmd); err != nil {
-		return fmt.Errorf("provision DLC: failed to provision DLC %s, %s", dlcID, err)
+	output, err := runCmdOutput(p.c, dlcCmd)
+	if err != nil {
+		return fmt.Errorf("provision DLC: failed to provision DLC %s, %s", dlcID,
+			errors.Wrap(err, output))
 	}
 	return nil
 }
