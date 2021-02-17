@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f29546b9_41b921d7",
+        "filename": "go/src/infra/chromeperf/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-17T02:44:31Z",
+      "side": 1,
+      "message": "Oh, interesting. I think we failed to refer to documentation in https://chromium.googlesource.com/infra/infra/+/c385456cdc777a3e25d555920b0912948d6ba3f0/go which has... special scripting. This should look instead like:\n\n```\n$ eval (../../../env.py)\n```\n\nDoes that work for you?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 62
+      },
+      "revId": "b87875904e6f1e1a6d4a2c56cab6425f7dcb718d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
