@@ -34,7 +34,7 @@ Run 'crosfleet dut' to see list of all subcommands.`,
 }
 
 type dutCmdRun struct {
-	common.CommonFlags
+	common.Flags
 }
 
 func (c *dutCmdRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
