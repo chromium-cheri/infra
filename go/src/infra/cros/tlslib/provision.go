@@ -155,18 +155,15 @@ func runCmd(c *ssh.Client, cmd string) error {
 	return err
 }
 
-// runCmdOutput interprets the given string command in a shell and returns stdout and error if any.
+// runCmdOutput interprets the given string command in a shell and returns stdout and stderr if any.
 func runCmdOutput(c *ssh.Client, cmd string) (string, error) {
 	s, err := c.NewSession()
 	if err != nil {
 		return "", err
 	}
 	defer s.Close()
-	b, err := s.Output(cmd)
-	if err != nil {
-		return "", err
-	}
-	return string(b), nil
+	b, err := s.CombinedOutput(cmd)
+	return string(b), err
 }
 
 // newOperationError is a helper in creating Operation_Error and marshals ErrorInfo.
