@@ -3,6 +3,109 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e41489f3_271d33bc",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2021-02-17T19:46:28Z",
+      "side": 1,
+      "message": "Is there an expectation that hostname will be empty in the case of a newly deployed machine that has not been assigned to a proper hostname in UFS? If so, that should be documented.\n\nIn my head hostname will only be present if the machine has a UFS host record associated with it.",
+      "revId": "1699eb8521301128ec3f28fda0729fb3bd2f3567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "109e5154_a1c9feb5",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2021-02-17T19:46:28Z",
+      "side": 1,
+      "message": "s/it\u0027s/it is/\n\nOn this line and the next.",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "1699eb8521301128ec3f28fda0729fb3bd2f3567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b1dc66_20b81038",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2021-02-17T19:46:28Z",
+      "side": 1,
+      "message": "Missing period at the end of the sentence.",
+      "range": {
+        "startLine": 23,
+        "startChar": 90,
+        "endLine": 23,
+        "endChar": 97
+      },
+      "revId": "1699eb8521301128ec3f28fda0729fb3bd2f3567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e874f9_28cd3d1b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2021-02-17T19:46:28Z",
+      "side": 1,
+      "message": "Is this intended to be a:\n\n1. Swarming server address\n2. Swarming pool\n3. Swarming server and pool designation\n4. Swarming bot URL\n5. Something else entirely?",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "1699eb8521301128ec3f28fda0729fb3bd2f3567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb26c23_0c3045d6",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2021-02-17T19:46:28Z",
+      "side": 1,
+      "message": "Doing it this way means this enum will get really long in time. We might have 2 things right now, but this will grow a good bit.\n\nI would think this would be mobileconfig profile vs package vs other kinds of things that correspond to the request types we see in the MDM spec.",
+      "revId": "1699eb8521301128ec3f28fda0729fb3bd2f3567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "092991d4_343aec5a",
         "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse_deployment.go",
         "patchSetId": 3
