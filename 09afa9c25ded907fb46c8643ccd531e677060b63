@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24f7153b_8b9662c8",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2021-02-17T23:16:28Z",
+      "side": 1,
+      "message": "I feel like we need to think about this a bit more. I do want to have an identifier that maps to a pairing of a PushConfigType and a path reference.\n\nThe Payload message could just be the config and the path. And depending on what the config type is, the path type will correspond in some way. For example:\n\nFor a MobileConfig, the path might be a depot path in google3.\nFor a Package, the path will be a URL to a manifest file.\n\nSomewhere else in UFS, we could keep a mapping of the \"identifier\" or common name for a Payload. So energy_saver_common_v1 might be a name or identifier. And that would map to a PushConfigType and a path. I suppose it does not hurt to have that identifier live here though.",
+      "revId": "09afa9c25ded907fb46c8643ccd531e677060b63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33504582_ad6cc299",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2021-02-17T23:16:28Z",
+      "side": 1,
+      "message": "There is an extra O in COONFIG. But also mobileconfig is the file extension. So maybe...\n\ns/PUSH_CONFIG_TYPE_MOBILE_COONFIG_PROFILE/PUSH_CONFIG_TYPE_MOBILECONFIG/",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 43
+      },
+      "revId": "09afa9c25ded907fb46c8643ccd531e677060b63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
