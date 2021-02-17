@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "064f267c_e4c29a26",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2021-02-17T21:42:00Z",
+      "side": 1,
+      "message": "In the current state of the world, I will manually assign machines IPs in DHCP and give them hostnames that match the machine name when I do this. This is what I do as a part of initial deployment so that we can verify the machines are good after HwOps does the physical deployment (and before they get assigned a host name for deployment to swarming).\n\nThough maybe in a future where UFS is generating DHCP/DNS configs, I would switch to doing this in UFS anyway.\n\nThere is also the possibility that a new machine will automatically connect to the Google Guest WiFi network in the DC even if we have not touched it yet. Someone in HwOps recently experienced this. My thought here is that for a variety of reasons we may very well see machines without assigned hostnames phone home and attempt to go through enrollment. So it is possible to see a machine in that state. And even in that state, we might want to assign a few profiles and an admin account, but not much more. We should keep track of those situations somewhere.",
+      "parentUuid": "f2255e50_4c6c17a6",
+      "revId": "1699eb8521301128ec3f28fda0729fb3bd2f3567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "109e5154_a1c9feb5",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
         "patchSetId": 3
@@ -179,6 +197,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "796e8c0d_a6b49666",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2021-02-17T21:42:00Z",
+      "side": 1,
+      "message": "It would be really nice to store this data in UFS as authoritative, but I do not know if this is the right place for it. Swarming server, pool, etc should generally be associated with a host/vm, not necessarily a machine.",
+      "parentUuid": "ef2ec7d9_a67c5994",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "1699eb8521301128ec3f28fda0729fb3bd2f3567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9eb26c23_0c3045d6",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
         "patchSetId": 3
@@ -208,6 +250,24 @@
       "side": 1,
       "message": "the list would be some profiles (including specialized) + a package? using enum instead of string or a general mobile config profile will regulate what we have in monitoring \u0026 analysis. we could easily see which host needs which 4 types of profiles? Plus the same PushConfig will be used in the user-generated to-be-pushed criterials: \n\nhttps://docs.google.com/document/d/197LZWRnJNo3Y4OrnohSuBjqvddwVTrBVs6U2zv0xqFs/edit#heading\u003dh.uadt91frze4p\n\nWe could align them together.\n\nIt\u0027s probably too general if other hosts than macs want to use this. Probably \nPushConfig {\n   oneof {\n       MacConfig\n       ...\n   }\n}\n\nMacConfig {\n   profile1\n   profile2\n   profile3\n   ...\n}\n\nthoughts?",
       "parentUuid": "9eb26c23_0c3045d6",
+      "revId": "1699eb8521301128ec3f28fda0729fb3bd2f3567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff37d5cf_03f22ef0",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2021-02-17T21:42:00Z",
+      "side": 1,
+      "message": "The list of profiles will probably grow over time. And some teams will have custom profiles created for varying use cases. So tracking them by type, path, and an identifier might be better than storing an enum or message for each profile. That would require someone to modify the proto every time a new profile gets created.\n\nThe same is true for packages. Right now we plan on pushing just puppet, but as I look more into it, we may need another one to enable SSH before puppet gets setup. Another scenario is pushing a custom generated package that will place a unique token on a machine to verify it with the puppet server so puppet can auto sign the certificate request.\n\nSo, while some of the basic ones will be consistent (e.g. energy saver, disable gatekeeper, disable screensaver, etc), there will be others that come and go over time.",
+      "parentUuid": "0ad310e7_f6a8ab57",
       "revId": "1699eb8521301128ec3f28fda0729fb3bd2f3567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
