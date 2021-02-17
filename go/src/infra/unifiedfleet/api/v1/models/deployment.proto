@@ -1,0 +1,29 @@
+// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// This proto definition describes some basic units in deployment. 
+
+syntax = "proto3";
+
+package unifiedfleet.api.v1.models;
+
+option go_package = "infra/unifiedfleet/api/v1/models;ufspb";
+
+// Payload describes the payload needed in deployment.
+//
+// Next tag: 3
+message Payload {
+    // e.g. PUSH_CONFIG_ENERGY_SAVER_PROFILE
+    PushConfig config = 1;
+    // e.g. energy_saver.mobileconfig
+    string path = 2;
+}
+
+// Next tag: 4
+enum PushConfig {
+    PUSH_CONFIG_UNSPECIFIED = 0;
+    PUSH_CONFIG_ENERGY_SAVER_PROFILE = 1;
+    PUSH_CONFIG_PROD_PROFILE = 2;
+    PUSH_CONFIG_PUPPET3_PACKAGE = 3;
+}
