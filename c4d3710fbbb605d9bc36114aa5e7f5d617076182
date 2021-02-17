@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28e3b542_ca8b8b73",
+        "filename": "go/src/infra/cros/cmd/caching-backend/caching_backend_deployment.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-17T09:03:16Z",
+      "side": 1,
+      "message": "This is not a deployment, so the file name cannot end with \u0027_deployment\u0027.",
+      "revId": "c4d3710fbbb605d9bc36114aa5e7f5d617076182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d74a371_dd4f947e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/caching_backend_deployment.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-17T09:03:16Z",
+      "side": 1,
+      "message": "I prefer to fully utilize our resource, i.e. also run the daemonset on master node.",
+      "revId": "c4d3710fbbb605d9bc36114aa5e7f5d617076182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ef0a51_315a3197",
+        "filename": "go/src/infra/cros/cmd/caching-backend/caching_backend_deployment.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-17T09:03:16Z",
+      "side": 1,
+      "message": "This is not a very good name. We can follow the name of the go binary, i.e. something like \u0027conf-creator\u0027.",
+      "range": {
+        "startLine": 88,
+        "startChar": 50,
+        "endLine": 88,
+        "endChar": 64
+      },
+      "revId": "c4d3710fbbb605d9bc36114aa5e7f5d617076182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fabbce19_7096d434",
+        "filename": "go/src/infra/cros/cmd/caching-backend/caching_backend_deployment.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-17T09:03:16Z",
+      "side": 1,
+      "message": "The volume of accounts actually is not a \u0027hostPath\u0027. Please refer the drone deployment yaml file, i.e.\n\n      volumes:\n      - name: accounts\n        secret:\n          secretName: service-accounts-prod\n\nIt\u0027s a \"secret\" of k8s. i.e.\n  skylab@chromeos6-drone1:~$ kubectl get secrets service-accounts-prod\n  NAME                    TYPE     DATA   AGE\n  service-accounts-prod   Opaque   5      545d",
+      "revId": "c4d3710fbbb605d9bc36114aa5e7f5d617076182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
