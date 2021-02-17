@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b404fc1f_ce9a0c09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-17T00:37:14Z",
+      "side": 1,
+      "message": "PTAL\n\nI\u0027m also considering just hardcoding `CGO_ENABLED: 0` for everything and removing this set of hacks. Unfortunately the original error was flaky and not really reproducible (required some particular combination of a DNS server and a phase of the moon). So I\u0027m kind of afraid of switching amd64 binaries to CGO_ENABLED: 0 too right away. But we will (in theory) do careful rollout of arm64 binaries anyway, so it\u0027s fine if they have potential issues. (Or so I tell myself).",
+      "revId": "b7d6a9ccb53be1fa261bfe1ca064601e7b16ec96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
