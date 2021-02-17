@@ -34,6 +34,24 @@
       "parentUuid": "cea65762_e8e515d5",
       "revId": "d21cc497f90991152aabad68a15199f7773f9898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ae6950c_247cf722",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-02-17T20:17:25Z",
+      "side": 1,
+      "message": "Added the following to the description @12:09 \"The issue that caused the revert is addressed in crrev.com/c/2685271\"",
+      "parentUuid": "e48e3c67_d40852f6",
+      "revId": "d21cc497f90991152aabad68a15199f7773f9898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
