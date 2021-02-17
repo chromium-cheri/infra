@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4f998d_89862a16",
+        "filename": "go/src/infra/cros/cmd/caching-backend/caching_backend_deployment.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-17T02:13:55Z",
+      "side": 1,
+      "message": "Addressed in http://crrev.com/c/2698880",
+      "parentUuid": "c9066902_c24b5f24",
+      "range": {
+        "startLine": 22,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "601677452f688f09eaddb4489831fff434f33d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99fcf18c_a3e4e955",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2648cc8d_22fcfe73",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build-configs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-17T02:13:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99fcf18c_a3e4e955",
+      "revId": "601677452f688f09eaddb4489831fff434f33d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c73f6733_f0e6eb3b",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-02-16T09:22:31Z",
       "side": 1,
       "message": "Please add a comment to explain why we use this non-inclusive word.",
+      "range": {
+        "startLine": 74,
+        "startChar": 11,
+        "endLine": 74,
+        "endChar": 17
+      },
+      "revId": "601677452f688f09eaddb4489831fff434f33d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a7d84b_3df8a459",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build-configs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-17T02:13:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c73f6733_f0e6eb3b",
       "range": {
         "startLine": 74,
         "startChar": 11,
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f819f61_0f79df37",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build-configs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-17T02:13:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3813f7e_31b78268",
+      "range": {
+        "startLine": 89,
+        "startChar": 74,
+        "endLine": 89,
+        "endChar": 78
+      },
+      "revId": "601677452f688f09eaddb4489831fff434f33d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0d71e1a_22a1a61e",
@@ -104,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "362851fe_00ff19c9",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-17T02:13:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0d71e1a_22a1a61e",
+      "revId": "601677452f688f09eaddb4489831fff434f33d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0188f52b_501f3a83",
@@ -117,6 +225,30 @@
       "writtenOn": "2021-02-16T09:22:31Z",
       "side": 1,
       "message": "Generally, we should raise the \u0027err\u0027 to \u0027main\u0027 and exit the program there.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "601677452f688f09eaddb4489831fff434f33d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d294152_5d302abf",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/ufs-hook.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-17T02:13:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0188f52b_501f3a83",
       "range": {
         "startLine": 30,
         "startChar": 2,
@@ -150,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c383108_df576de5",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/ufs-hook.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-17T02:13:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85526593_369a48ff",
+      "range": {
+        "startLine": 36,
+        "startChar": 15,
+        "endLine": 36,
+        "endChar": 45
+      },
+      "revId": "601677452f688f09eaddb4489831fff434f33d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f15178d4_64e50b00",
@@ -163,6 +319,24 @@
       "writtenOn": "2021-02-16T09:22:31Z",
       "side": 1,
       "message": "It\u0027s a normal case that a node has not been registered in UFS as a part of caching backend. In this case, generate a no-op config files for nginx and keepalived.",
+      "revId": "601677452f688f09eaddb4489831fff434f33d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f7103b_8f1e20ce",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/ufs-hook.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-17T02:13:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f15178d4_64e50b00",
       "revId": "601677452f688f09eaddb4489831fff434f33d16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

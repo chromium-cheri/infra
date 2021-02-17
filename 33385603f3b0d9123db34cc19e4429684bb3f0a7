@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "436ab5ac_2381dac1",
+        "filename": "go/src/infra/cros/cmd/caching-backend/caching_backend_deployment.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-17T02:13:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "84aae14b_a5bc3cc9",
+      "revId": "33385603f3b0d9123db34cc19e4429684bb3f0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3536cc45_bb4465ea",
         "filename": "go/src/infra/cros/cmd/caching-backend/ufs_hook.go",
         "patchSetId": 3
@@ -84,6 +102,24 @@
       "writtenOn": "2021-02-10T21:41:20Z",
       "side": 1,
       "message": "Working on getting the dev UFS inventory to contain slightly valid data so that this can be updated.",
+      "revId": "33385603f3b0d9123db34cc19e4429684bb3f0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec121853_38d8bd74",
+        "filename": "go/src/infra/cros/cmd/caching-backend/ufs_hook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-17T02:13:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3536cc45_bb4465ea",
       "revId": "33385603f3b0d9123db34cc19e4429684bb3f0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
