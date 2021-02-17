@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b4e94d3_9bf30c67",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-17T22:02:52Z",
+      "side": 1,
+      "message": "The wording is weird, why stderr \"if any\"?  Suggest\n\n returns the output (stdout+stderr).",
+      "range": {
+        "startLine": 158,
+        "startChar": 86,
+        "endLine": 158,
+        "endChar": 99
+      },
+      "revId": "578c21efeddd4c67a6113e8744639adc3b0a2536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb1f3d20_b4092b77",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-17T22:02:52Z",
+      "side": 1,
+      "message": "You\u0027re using this function to do two different things.  In some places you\u0027re using runCmdOutput to actually get the stdout and use it, like for getting the root device.  In other places, you\u0027re getting both the stdout and stderr for logging purposes.  By adding stderr, you risk breaking the first use case.  Commands may print logging or warnings to stderr in addition to regular stdout output.  For example, rootdev -s *could hypothetically* print the following:\n\n/dev/sda3 # stdout\nrootdev: unexpected permissions on some file # stderr\n\nThen, you would get the root device as \"/dev/sda3\\nrootdev: unexpected permissions on some file\"\n\nFor the second use case, having to manually include the output is awkward.\n\nI recommend returning only stdout for the output string and returning a custom error that includes the stderr already (and also the stdout if useful) so callers can just return the error.\n\nYou probably also want to return the new custom error from runCmd.",
+      "revId": "578c21efeddd4c67a6113e8744639adc3b0a2536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
