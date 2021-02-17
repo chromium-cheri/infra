@@ -35,7 +35,7 @@ Run 'crosfleet run' to see list of all subcommands.`,
 }
 
 type runCmd struct {
-	common.CommonFlags
+	common.Flags
 }
 
 func (c *runCmd) Run(a subcommands.Application, args []string, env subcommands.Env) int {
