@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c91af37_556bf365",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/conf-templates.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-17T03:45:48Z",
+      "side": 1,
+      "message": "Can you define a func like\n\n  func (c ConfigurableData) IsCoordinator() bool {\n    return c.role \u003d\u003d coordinator\n  }\n\nSo here it will be \n  state {{ if .IsCoordinator }} MASTER {{ else }} BACKUP {{ end }}",
+      "range": {
+        "startLine": 8,
+        "startChar": 14,
+        "endLine": 8,
+        "endChar": 26
+      },
+      "revId": "3507ee7c30326862dc9694fd62208ada6643220c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92df524_e97ee146",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/conf-templates.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-17T03:45:48Z",
+      "side": 1,
+      "message": "No need of this. Yeah!",
+      "revId": "3507ee7c30326862dc9694fd62208ada6643220c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fad5769_9e31fcc5",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-17T03:45:48Z",
+      "side": 1,
+      "message": "A general pattern we use is:\n\n  func main(){\n    if err:\u003d innerMain(); err!\u003dnil{\n       log.Fatal(err)\n    }\n  }\n\nIn innerMain, you could raise errors, other than using panic.",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 9
+      },
+      "revId": "3507ee7c30326862dc9694fd62208ada6643220c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a08d24e3_250f3948",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-17T03:45:48Z",
+      "side": 1,
+      "message": "why don\u0027t use \u0027if‘？\n  if service {\n    // generate real config.\n  } else {\n    // generate noop config.\n  }",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "3507ee7c30326862dc9694fd62208ada6643220c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "decdaa95_4f8c8458",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/ufs-hook.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-17T03:45:48Z",
+      "side": 1,
+      "message": "Why do you choose \"3.0.0\"?",
+      "range": {
+        "startLine": 37,
+        "startChar": 31,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "3507ee7c30326862dc9694fd62208ada6643220c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
