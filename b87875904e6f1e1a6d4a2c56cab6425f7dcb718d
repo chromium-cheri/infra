@@ -22,6 +22,30 @@
       },
       "revId": "b87875904e6f1e1a6d4a2c56cab6425f7dcb718d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47f1099_d5e0ef5a",
+        "filename": "go/src/infra/chromeperf/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-17T21:23:26Z",
+      "side": 1,
+      "message": "Yep, good call! I tested from scratch and it seems to work; I just referenced the other docs instead of duplicating them, though. ptal.",
+      "parentUuid": "f29546b9_41b921d7",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 62
+      },
+      "revId": "b87875904e6f1e1a6d4a2c56cab6425f7dcb718d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
