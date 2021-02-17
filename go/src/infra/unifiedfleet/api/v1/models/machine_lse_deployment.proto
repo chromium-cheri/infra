@@ -12,6 +12,7 @@ option go_package = "infra/unifiedfleet/api/v1/models;ufspb";
 
 import "google/protobuf/timestamp.proto";
 import "go.chromium.org/luci/grpc/proto/google/api/field_behavior.proto";
+import "infra/unifiedfleet/api/v1/models/deployment.proto";
 
 // MachineLSEDeployment includes all info related to deployment of a machine LSE (host).
 //
@@ -32,22 +33,4 @@ message MachineLSEDeployment {
      // Record the last update timestamp of this host deployment (In UTC timezone)
     google.protobuf.Timestamp update_time = 5 [
         (google.api.field_behavior) = OUTPUT_ONLY];
-}
-
-// Payload describes the payload needed in deployment.
-//
-// Next tag: 3
-message Payload {
-    // e.g. PUSH_CONFIG_ENERGY_SAVER_PROFILE
-    PushConfig config = 1;
-    // e.g. energy_saver.mobileconfig
-    string path = 2;
-}
-
-// Next tag: 4
-enum PushConfig {
-    PUSH_CONFIG_UNSPECIFIED = 0;
-    PUSH_CONFIG_ENERGY_SAVER_PROFILE = 1;
-    PUSH_CONFIG_PROD_PROFILE = 2;
-    PUSH_CONFIG_PUPPET3_PACKAGE = 3;
 }
