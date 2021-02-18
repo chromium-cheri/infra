@@ -659,6 +659,12 @@ func getDeviceConfig(ctx context.Context, inv2Client external.CrosInventoryClien
 	if err != nil {
 		return nil, err
 	}
+	sku := strings.ToLower(machine.GetChromeosMachine().GetSku())
+	if sku != "" {
+		devConfigID.VariantId = &device.VariantId{
+			Value: sku,
+		}
+	}
 	resp, err := inv2Client.GetDeviceConfig(ctx, &iv2api.GetDeviceConfigRequest{
 		ConfigId: devConfigID,
 	})
