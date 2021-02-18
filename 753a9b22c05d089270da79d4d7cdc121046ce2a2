@@ -34,6 +34,24 @@
       "parentUuid": "759c9382_ad576b93",
       "revId": "753a9b22c05d089270da79d4d7cdc121046ce2a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74373d2d_3d110f9a",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-02-18T00:32:32Z",
+      "side": 1,
+      "message": "Ok. I think you could move it into the MultiWheel if you\u0027d like, you would probably need to pull the skip_plat up to the MultiWheel level. I\u0027ll leave it up to you, I\u0027m mostly interested to see if it all works.",
+      "parentUuid": "7c7a7a63_6a38ef6e",
+      "revId": "753a9b22c05d089270da79d4d7cdc121046ce2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
