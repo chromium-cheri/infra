@@ -16,6 +16,24 @@
       "message": "Unfortunately looks like the wheel version is hardcoded into some expected test output.",
       "revId": "bd9ffb212ae7341ff2499a76224518d7463a57df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d854ac90_2e53e05e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-02-18T05:55:15Z",
+      "side": 1,
+      "message": "yep I\u0027ve fixed it now",
+      "parentUuid": "b574a279_884a7a1c",
+      "revId": "bd9ffb212ae7341ff2499a76224518d7463a57df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
