@@ -16,6 +16,29 @@
       "message": "please wait other approval",
       "revId": "6053684a58eaecb6cf8e2f6fa5c69f3cfc172e87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "113b296e_f45b110d",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/botcache/botcache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-02-18T20:50:45Z",
+      "side": 1,
+      "message": "are e sure that we want to stop vs just skip set the empty value?",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 95
+      },
+      "revId": "6053684a58eaecb6cf8e2f6fa5c69f3cfc172e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
