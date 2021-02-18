@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "d20ac0da36c0506927d06514b916e8ae61f384d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e526b14_7c9e3468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2021-02-18T01:24:16Z",
+      "side": 1,
+      "message": "The trybot failures seem unrelated to this CL, and appear to be happening to other CLs too.",
+      "revId": "d20ac0da36c0506927d06514b916e8ae61f384d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
