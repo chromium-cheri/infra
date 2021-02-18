@@ -17,6 +17,19 @@ option go_package = "infra/tools/dirmd/proto;dirmdpb";
 // Note: this semantics can be extended to opt-out individual fields from
 // inheritance.
 message Metadata {
+  // The directory to inherit results from. Defaults to the parent directory
+  // if one exists.
+  // If specified, must be a path relative to the root.
+  // For example, "components/autofill" for
+  // https://source.chromium.org/chromium/chromium/src/+/master:components/autofill/
+  //
+  // This field is useful when very related code is scattered in different
+  // directories, for example in Java, implementation and tests of the same
+  // feature live in different directories. This field can be used to
+  // 1) In the impl directory: define the feature-specific metadata.
+  // 2) In the test directory: refer to the impl directory.
+  string inherit_from = 8;
+
   // Monorail metadata. Its component field should always map to the same
   // team_email field (see below) for every directory that it is listed in.
   Monorail monorail = 1;
