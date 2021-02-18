@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "736d8fd4_8159f162",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-18T19:55:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eb8baf7_9eaa381c",
+      "range": {
+        "startLine": 9,
+        "startChar": 19,
+        "endLine": 9,
+        "endChar": 22
+      },
+      "revId": "5ceba91b70f0a952a3e391b54ce226a2ae939553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "569d3c68_4849f485",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-02-18T09:18:57Z",
       "side": 1,
       "message": "Please add a real comment.",
+      "revId": "5ceba91b70f0a952a3e391b54ce226a2ae939553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee592056_a9e261ac",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build-configs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-18T19:55:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "569d3c68_4849f485",
       "revId": "5ceba91b70f0a952a3e391b54ce226a2ae939553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be8511cc_c221595e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build-configs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-18T19:55:38Z",
+      "side": 1,
+      "message": "looks like in future UFS can contain the hostname or the IP of the node in question in its data (even though today it supports IP only AFAIK). This is basically covering that case.",
+      "parentUuid": "96581a84_443b2f38",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "5ceba91b70f0a952a3e391b54ce226a2ae939553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1078b330_d91f4f25",
         "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build-configs.go",
         "patchSetId": 8
@@ -77,6 +143,24 @@
       "writtenOn": "2021-02-18T09:18:57Z",
       "side": 1,
       "message": "The comment is not true.",
+      "revId": "5ceba91b70f0a952a3e391b54ce226a2ae939553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21da989a_01b5e853",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build-configs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-18T19:55:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1078b330_d91f4f25",
       "revId": "5ceba91b70f0a952a3e391b54ce226a2ae939553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f0faf97_b6caae82",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build-configs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-18T19:55:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e36fb2f0_f8e7cd51",
+      "range": {
+        "startLine": 85,
+        "startChar": 21,
+        "endLine": 85,
+        "endChar": 25
+      },
+      "revId": "5ceba91b70f0a952a3e391b54ce226a2ae939553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96a185ca_5eb9a435",
@@ -117,6 +225,24 @@
       "writtenOn": "2021-02-18T09:18:57Z",
       "side": 1,
       "message": "This line is useless. We don\u0027t use a domain socket.",
+      "revId": "5ceba91b70f0a952a3e391b54ce226a2ae939553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c40dbf9f_b6196238",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/conf-templates.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-18T19:55:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96a185ca_5eb9a435",
       "revId": "5ceba91b70f0a952a3e391b54ce226a2ae939553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +264,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e93e14a7_e9504b52",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-18T19:55:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c0d619a_b0399ecc",
+      "revId": "5ceba91b70f0a952a3e391b54ce226a2ae939553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e89df7fc_13ce08cc",
@@ -151,6 +295,24 @@
       "writtenOn": "2021-02-18T09:18:57Z",
       "side": 1,
       "message": "Please raise error if neither nodeIP nor NodeName is set.",
+      "revId": "5ceba91b70f0a952a3e391b54ce226a2ae939553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58247fd0_58fc462a",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-18T19:55:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e89df7fc_13ce08cc",
       "revId": "5ceba91b70f0a952a3e391b54ce226a2ae939553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -172,6 +334,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6e2cc39_4327d74b",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-18T19:55:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e54bf57f_822ecaa1",
+      "revId": "5ceba91b70f0a952a3e391b54ce226a2ae939553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "497b8093_f962507b",
@@ -185,6 +365,24 @@
       "writtenOn": "2021-02-18T09:18:57Z",
       "side": 1,
       "message": "Suggest to add a comment that explains we need these no-op configuration for nodes which not configured as backend in UFS yet.",
+      "revId": "5ceba91b70f0a952a3e391b54ce226a2ae939553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd9d272d_5df369ca",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-18T19:55:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "497b8093_f962507b",
       "revId": "5ceba91b70f0a952a3e391b54ce226a2ae939553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -214,6 +412,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "504eab68_3bd368cf",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/ufs-hook.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-18T19:55:38Z",
+      "side": 1,
+      "message": "Er...it seems to be something internal to UFS: https://g3doc.corp.google.com/company/teams/chrome/ops/fleet/software/unified-fleet-system/service/apis.md?cl\u003dhead.",
+      "parentUuid": "61361609_577aa14a",
+      "range": {
+        "startLine": 37,
+        "startChar": 42,
+        "endLine": 37,
+        "endChar": 103
+      },
+      "revId": "5ceba91b70f0a952a3e391b54ce226a2ae939553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f88cf44_d4400af9",
         "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/ufs-hook.go",
         "patchSetId": 8
@@ -225,6 +447,24 @@
       "writtenOn": "2021-02-18T09:18:57Z",
       "side": 1,
       "message": "Use \n  if nodeIP \u003d\u003d service.GetPrimaryNode() || nodeIP \u003d\u003d service.GetSecondaryNode() {\n    return service, nil\n  }",
+      "revId": "5ceba91b70f0a952a3e391b54ce226a2ae939553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98fa2fe0_a524bbc4",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/ufs-hook.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-18T19:55:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f88cf44_d4400af9",
       "revId": "5ceba91b70f0a952a3e391b54ce226a2ae939553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
