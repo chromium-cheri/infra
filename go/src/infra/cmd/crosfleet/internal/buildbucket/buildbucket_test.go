@@ -20,8 +20,7 @@ func TestAddServiceVersion(t *testing.T) {
 		"$chromeos/service_version": `{"version":"{\"crosfleetTool\":\"1\"}"}`,
 	}
 	gotProps := addServiceVersion(startingProps)
-	diff := cmp.Diff(wantProps, gotProps)
-	if diff != "" {
+	if diff := cmp.Diff(wantProps, gotProps); diff != "" {
 		t.Errorf("unexpected diff (%s)", diff)
 	}
 }
