@@ -78,6 +78,7 @@ func MachineRegistration(ctx context.Context, machine *ufspb.Machine) (*ufspb.Ma
 			machine.GetChromeBrowserMachine().NicObjects = nics
 			machine.GetChromeBrowserMachine().DracObject = drac
 		}
+
 		hc.LogAddMachineChanges(machine, nics, drac)
 		hc.stUdt.updateStateHelper(ctx, ufspb.State_STATE_REGISTERED)
 		return hc.SaveChangeEvents(ctx)
