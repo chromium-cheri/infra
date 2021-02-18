@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "637540c7_50797c8c",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-18T07:08:56Z",
+      "side": 1,
+      "message": "the common code will execute for each convey individually. Conveys won\u0027t share their state with each other.",
+      "parentUuid": "23cef8c6_2a3ea576",
+      "revId": "fc9e84a4c922d4c8ecfeeb5faa1da3c8b4e8acb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "607f5213_38283600",
