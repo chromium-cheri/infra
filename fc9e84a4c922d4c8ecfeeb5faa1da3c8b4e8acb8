@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23cef8c6_2a3ea576",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-18T06:56:11Z",
+      "side": 1,
+      "message": "I may be confused by how Convey works, but it seems to me that the common code parts will be executed only once, which means it will be re-using the same cache directory? That kind-of defeats the purpose of testing that we\u0027re able to recreate the cache directory just fine even if the provided domains are invalid?",
+      "parentUuid": "c6c345ac_f0f426ae",
+      "revId": "fc9e84a4c922d4c8ecfeeb5faa1da3c8b4e8acb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "607f5213_38283600",
