@@ -118,7 +118,14 @@ func (r *selectRun) Run(a subcommands.Application, args []string, env subcommand
 	r.logChangedFiles(ctx)
 
 	logging.Infof(ctx, "chosen threshold: %f", r.strategy.MaxDistance)
-	return r.done(r.writeFilterFiles())
+
+	// Select the tests and write .filter files.
+	err := r.writeFilterFiles()
+	if disableRTS.In(err) {
+		logging.Warningf(ctx, "disabling RTS: %s", err)
+		err = nil
+	}
+	return r.done(err)
 }
 
 // writeFilterFiles writes filter files in r.filterFilesDir directory.
