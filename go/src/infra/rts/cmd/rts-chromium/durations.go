@@ -106,7 +106,12 @@ WITH
 			-- Skip patchsets that modified >100 files, because we don't have the full
 			-- list. This also skips builds that don't have affected flies, e.g. CI builds,
 			-- because the value is NULL.
-			AND CAST(JSON_EXTRACT(b.output.properties, "$.affected_files.total_count") as FLOAT64) <= 100
+			-- For some reason, sometimes affected_files are reported as empty when
+			-- a lot of filfes are modified, e.g. in
+			-- https://ci.chromium.org/ui/p/chromium/builders/try/linux-rel/598767/overview.
+			-- Ideally it is fixed at the source, but we need to protect model
+			-- creation from future bugs as well.
+			AND CAST(JSON_EXTRACT(b.output.properties, "$.affected_files.total_count") as FLOAT64) BETWEEN 1 AND 100
 
 			-- Ignore any builds that modified non-src.git files.
 			AND NOT EXISTS (
