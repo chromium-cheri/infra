@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4b1e46_558ac995",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-18T22:02:56Z",
+      "side": 1,
+      "message": "\"BatchUpdateMachineLSEDeployment\"",
+      "range": {
+        "startLine": 378,
+        "startChar": 5,
+        "endLine": 378,
+        "endChar": 37
+      },
+      "revId": "c2446277adea3850d078246256c2eb4ee63ba9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
