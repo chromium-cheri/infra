@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c991257b_a7cbf29e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-02-19T20:23:02Z",
+      "side": 1,
+      "message": "Almost finished a separate CL that enables the launching of CTP builds from `crosfleet run test`. However, I realized that simply marshaling protos to JSON won\u0027t get them recognized by Buildbucket, which can only read the (extremely cumbersome) *structpb.Struct format. This CL allows us to deeply convert protos to structpb.Struct.",
+      "revId": "f788d44946bfa41f41c6a3d71d020a7122553194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
