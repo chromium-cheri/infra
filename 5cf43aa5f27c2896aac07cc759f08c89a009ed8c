@@ -1,0 +1,308 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e93e7f_331b635a",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build-configs.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-19T10:07:22Z",
+      "side": 1,
+      "message": "Please add a comments to explain what they are.",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 7
+      },
+      "revId": "5cf43aa5f27c2896aac07cc759f08c89a009ed8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc566692_05051c99",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build-configs.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-19T10:07:22Z",
+      "side": 1,
+      "message": "Although we use one binary to generate two conf files, we can use two struct to apply to the templates. Here, this struct includes data needed by both nginx and keepalived. It\u0027s a little bit confusing for readers.",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "5cf43aa5f27c2896aac07cc759f08c89a009ed8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61b7e4bc_ce3d1b13",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build-configs.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-19T10:07:22Z",
+      "side": 1,
+      "message": "Please pass it as a func parameter. Otherwise we have to find the declaration in another file.\n\nThe general guideline is keep a variable close to where it declared.",
+      "range": {
+        "startLine": 47,
+        "startChar": 41,
+        "endLine": 47,
+        "endChar": 60
+      },
+      "revId": "5cf43aa5f27c2896aac07cc759f08c89a009ed8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a672c77_3ae025fa",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build-configs.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-19T10:07:22Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 60,
+        "startChar": 41,
+        "endLine": 60,
+        "endChar": 65
+      },
+      "revId": "5cf43aa5f27c2896aac07cc759f08c89a009ed8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fd74d9a_aca06584",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build-configs.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-19T10:07:22Z",
+      "side": 1,
+      "message": "template.Execute accepts `interface{}` as a parameter, you could also use the same type. So you don\u0027t have to merge data for nginx and keepalived in one struct.",
+      "range": {
+        "startLine": 67,
+        "startChar": 28,
+        "endLine": 67,
+        "endChar": 45
+      },
+      "revId": "5cf43aa5f27c2896aac07cc759f08c89a009ed8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6411c5f4_f7997c78",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/conf-templates.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-19T10:07:22Z",
+      "side": 1,
+      "message": "According to my simple test, seems nginx container can work with a empty conf file. If that\u0027s true, we don\u0027t need this no-op conf any more.\n\nCan you please also verify if keepalived can work with a empty conf?",
+      "revId": "5cf43aa5f27c2896aac07cc759f08c89a009ed8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53c339a1_ff3541b3",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-19T10:07:22Z",
+      "side": 1,
+      "message": "Don\u0027t suggest use \"/tmp\" as the default here. We mount a volume to the init container for output. If it is mounted to \"/tmp\", other processes may also write to it.\n\nSuggest to change it to something like \"/mnt/conf/keepalived/keepalived.conf\".",
+      "range": {
+        "startLine": 15,
+        "startChar": 54,
+        "endLine": 15,
+        "endChar": 57
+      },
+      "revId": "5cf43aa5f27c2896aac07cc759f08c89a009ed8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aabdbf38_7a9af521",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-19T10:07:22Z",
+      "side": 1,
+      "message": "ditto. Suggest \"/mnt/conf/nginx/nginx.conf\".",
+      "range": {
+        "startLine": 16,
+        "startChar": 55,
+        "endLine": 16,
+        "endChar": 89
+      },
+      "revId": "5cf43aa5f27c2896aac07cc759f08c89a009ed8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5920b69_6179d1b9",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-19T10:07:22Z",
+      "side": 1,
+      "message": "use Uint?",
+      "range": {
+        "startLine": 19,
+        "startChar": 33,
+        "endLine": 19,
+        "endChar": 39
+      },
+      "revId": "5cf43aa5f27c2896aac07cc759f08c89a009ed8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1745df47_4515a826",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-19T10:07:22Z",
+      "side": 1,
+      "message": "Suggest \u0027nginx-cache-size-GB\u0027, so we don\u0027t need to check the help message to know the unit.",
+      "range": {
+        "startLine": 19,
+        "startChar": 41,
+        "endLine": 19,
+        "endChar": 57
+      },
+      "revId": "5cf43aa5f27c2896aac07cc759f08c89a009ed8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83c99509_a6eb6e06",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-19T10:07:22Z",
+      "side": 1,
+      "message": "We don\u0027t need a env var for this. We can pass command line options to the init container. For example:\n\n  initContainers:\n  - name: conf-creator\n    image: gcr.io/.../conf-creator:lastest\n    command: [\u0027/path/to/conf-creator\u0027, ..., \u0027-nginx-cache-size\u003d100\u0027]",
+      "revId": "5cf43aa5f27c2896aac07cc759f08c89a009ed8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba482ee7_fc85e92f",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-19T10:07:22Z",
+      "side": 1,
+      "message": "No need of this. Just use the flag.",
+      "revId": "5cf43aa5f27c2896aac07cc759f08c89a009ed8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb4e4ff9_a5a02ecb",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-19T10:07:22Z",
+      "side": 1,
+      "message": "Pass the conf file path as a parameter.",
+      "range": {
+        "startLine": 58,
+        "startChar": 11,
+        "endLine": 58,
+        "endChar": 27
+      },
+      "revId": "5cf43aa5f27c2896aac07cc759f08c89a009ed8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a58a076_0fa7ce8d",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-19T10:07:22Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 62,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 32
+      },
+      "revId": "5cf43aa5f27c2896aac07cc759f08c89a009ed8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

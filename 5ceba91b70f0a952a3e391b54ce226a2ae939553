@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b0e92d5_e5db4219",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build-configs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-19T10:07:22Z",
+      "side": 1,
+      "message": "Can we add them later when UFS done? Right now it\u0027s just cause some confusing.",
+      "parentUuid": "be8511cc_c221595e",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "5ceba91b70f0a952a3e391b54ce226a2ae939553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1078b330_d91f4f25",
         "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build-configs.go",
         "patchSetId": 8
@@ -424,6 +448,30 @@
       "side": 1,
       "message": "Er...it seems to be something internal to UFS: https://g3doc.corp.google.com/company/teams/chrome/ops/fleet/software/unified-fleet-system/service/apis.md?cl\u003dhead.",
       "parentUuid": "61361609_577aa14a",
+      "range": {
+        "startLine": 37,
+        "startChar": 42,
+        "endLine": 37,
+        "endChar": 103
+      },
+      "revId": "5ceba91b70f0a952a3e391b54ce226a2ae939553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca3015ff_783b655c",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/ufs-hook.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-19T10:07:22Z",
+      "side": 1,
+      "message": "Ack. Seems there\u0027s different understanding of user agent.",
+      "parentUuid": "504eab68_3bd368cf",
       "range": {
         "startLine": 37,
         "startChar": 42,
