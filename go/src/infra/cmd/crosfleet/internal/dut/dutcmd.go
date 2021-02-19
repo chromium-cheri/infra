@@ -38,6 +38,8 @@ type dutCmdRun struct {
 	common.Flags
 }
 
-func (c *dutCmdRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
-	return subcommands.Run(dutApplication, args)
+func (c *dutCmdRun) Run(a subcommands.Application, args []string, _ subcommands.Env) int {
+	status := subcommands.Run(dutApplication, args)
+	common.CrosfleetUIPrompt(a)
+	return status
 }
