@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a5afcb6_d6e5f996",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-19T22:00:19Z",
+      "side": 1,
+      "message": "now checking if the basename includes \"autogen\". It is the main offender in spamming the log, e.g. https://logs.chromium.org/logs/chromium/buildbucket/cr-buildbucket.appspot.com/8854967018501261888/+/u/create-model/stdout?format\u003draw",
+      "parentUuid": "8cb98b02_22dbe356",
+      "revId": "97948e41e6764f9e9ceb7f75c7a309a1a789c817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f25d837_ae7fa9f2",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-19T20:53:17Z",
       "side": 1,
       "message": "Could just make this callback mandatory and get rid of this else.",
+      "revId": "97948e41e6764f9e9ceb7f75c7a309a1a789c817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e470e4_5fdf4d1a",
+        "filename": "go/src/infra/rts/filegraph/git/rts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-19T22:00:19Z",
+      "side": 1,
+      "message": "but then I need to update other places where OnTestNotFound is not specified, which would be more code.\nI think just logging is a good default, and that\u0027s what this code is doing.",
+      "parentUuid": "2f25d837_ae7fa9f2",
       "revId": "97948e41e6764f9e9ceb7f75c7a309a1a789c817",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
