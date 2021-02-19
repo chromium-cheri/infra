@@ -163,6 +163,14 @@ func (e *experimentTelemetryRun) Run(a subcommands.Application, args []string, e
 		log.Printf("ERROR: Failed: %s", err)
 		return 1
 	}
-	fmt.Fprintf(a.GetOut(), "Job: %s", prototext.Format(j))
+	jobURL, err := legacyJobURL(legacyServiceURLBase, j)
+	var out string
+	if err != nil {
+		log.Printf("ERROR: %s", err)
+		out = prototext.Format(j)
+	} else {
+		out = jobURL
+	}
+	fmt.Fprintf(a.GetOut(), "Pinpoint job scheduled: %s\n", out)
 	return 0
 }
