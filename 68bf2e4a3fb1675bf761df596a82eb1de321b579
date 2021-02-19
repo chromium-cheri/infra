@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fcb31a3_9d8e6e41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-19T22:12:27Z",
+      "side": 1,
+      "message": "Just some small/optional comments",
+      "revId": "68bf2e4a3fb1675bf761df596a82eb1de321b579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9448cd5b_8e29f869",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-19T22:12:27Z",
+      "side": 1,
+      "message": "Optional: if you\u0027re hard-coding the legacyServiceURLBase constant in two places, why not just hardcode it in the file in which it\u0027s needed rather than plumbing it around everywhere?\n\nCould be personal preference, but if it isn\u0027t coming from a flag in the first place or could possibly be multiple values, I guess I don\u0027t see the need to plumb it through different layers at all.",
+      "revId": "68bf2e4a3fb1675bf761df596a82eb1de321b579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd00d7bb_665bfedf",
@@ -20,6 +54,64 @@
         "endLine": 169,
         "endChar": 24
       },
+      "revId": "68bf2e4a3fb1675bf761df596a82eb1de321b579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2a14f8_2fd8f7cf",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-19T22:12:27Z",
+      "side": 1,
+      "message": "The log package should append a newline automatically, no need to include it in the format string.",
+      "parentUuid": "fd00d7bb_665bfedf",
+      "range": {
+        "startLine": 169,
+        "startChar": 23,
+        "endLine": 169,
+        "endChar": 24
+      },
+      "revId": "68bf2e4a3fb1675bf761df596a82eb1de321b579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06aef537_0da7bb13",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_format.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-19T22:12:27Z",
+      "side": 1,
+      "message": "I know this is used already throughout the codebase, but: why not just fmt.Errorf?\n\nDo you actually like the stack traces? I personally prefer to lean on high quality errors being bubbled up the stack manually, but you\u0027re allowed to like staring at stack traces and guessing what they imply ;)\n\nI suppose I should remember to use these nonstandard helpers instead, to stay consistent?",
+      "revId": "68bf2e4a3fb1675bf761df596a82eb1de321b579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "125aae73_0e34ab34",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_format.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-19T22:12:27Z",
+      "side": 1,
+      "message": "As per go/tott/607, consider including the job ID value that was invalid so that people can more quickly figure out what value is incorrect.",
       "revId": "68bf2e4a3fb1675bf761df596a82eb1de321b579",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -60,6 +152,23 @@
       "writtenOn": "2021-02-19T16:41:21Z",
       "side": 1,
       "message": "i am sort of curious why this whole function isn\u0027t just\n\n  m :\u003d legacyJobRe.FindStringSubmatch(j.Name)\n  if m \u003d\u003d nil {\n    return \"\", errors.Reason(\"unsupported job id format\").Err()\n  }\n  return fmt.Sprintf(\"https://pinpoint-dot-chromeperf.appspot.com/jobs/%s\", m[legacyJobIDIdx])\n\ndo we plan to launch new instances of the legacy service? why the \"legacyService\" layer of indirection?",
+      "revId": "68bf2e4a3fb1675bf761df596a82eb1de321b579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c167dc9_b2cb263c",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_format_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-19T22:12:27Z",
+      "side": 1,
+      "message": "Have you all heard of table-driven tests? (https://github.com/golang/go/wiki/TableDrivenTests)\n\nThey make these tests much less copy-pasta during writing, and a lot easier to maintain and organize in the future.\n\n(not for this CL, but something I hope you all consider at some point.)",
       "revId": "68bf2e4a3fb1675bf761df596a82eb1de321b579",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
