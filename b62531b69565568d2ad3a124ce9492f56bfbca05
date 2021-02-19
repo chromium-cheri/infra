@@ -1,0 +1,221 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de6850e4_e065ae26",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-19T10:06:08Z",
+      "side": 1,
+      "message": "lstm-readme doesn\u0027t exist? Maybe refer to the actual .md file?\n\nAlso, space after the #",
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3737ec06_bb9e3424",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-19T10:06:08Z",
+      "side": 1,
+      "message": "Probably want to document that the values here are initial approximations, that we haven\u0027t done any tuning yet.",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 21
+      },
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37eed21b_f37c61df",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-19T10:06:08Z",
+      "side": 1,
+      "message": "Probably want to split this up, one field/column per line.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 81
+      },
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96de7a4a_60b83e10",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-19T10:06:08Z",
+      "side": 1,
+      "message": "Remove unnecessary empty line?",
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baff7895_0d8f7010",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-19T10:06:08Z",
+      "side": 1,
+      "message": "Remove unnecessary empty line?",
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "632e1d51_561c4f47",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-19T10:06:08Z",
+      "side": 1,
+      "message": "Maybe use `np.sum(...)` instead?",
+      "range": {
+        "startLine": 92,
+        "startChar": 21,
+        "endLine": 92,
+        "endChar": 24
+      },
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7753e4f6_d1369d79",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-19T10:06:08Z",
+      "side": 1,
+      "message": "Remove unnecessary empty line?",
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da12f37_0ed3711b",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-19T10:06:08Z",
+      "side": 1,
+      "message": "Please reflow?",
+      "range": {
+        "startLine": 255,
+        "startChar": 1,
+        "endLine": 261,
+        "endChar": 65
+      },
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e9d102_82c0764b",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-19T10:06:08Z",
+      "side": 1,
+      "message": "Remove unnecessary empty line?",
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee7ad77_d1548292",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-19T10:06:08Z",
+      "side": 1,
+      "message": "Remove unnecessary empty line?",
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb80d951_aaa4842f",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-19T10:06:08Z",
+      "side": 1,
+      "message": "This is probably worth a comment, and that the bucket is currently hard-coded which ought to be a parameter. Maybe a `# TODO(dberris)` to make that happen?",
+      "range": {
+        "startLine": 341,
+        "startChar": 4,
+        "endLine": 342,
+        "endChar": 21
+      },
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
