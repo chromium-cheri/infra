@@ -80,6 +80,30 @@
       },
       "revId": "249b5ee9cd9496b6d3e05c80b153e20bd64891fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d6a85bf_841c6245",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-02-19T21:50:22Z",
+      "side": 1,
+      "message": "We do this to allow the lease task to be tagged with the model. That allows us to rate-limit the number of leases for a given model M by checking for leases with the lease-model:M tag.",
+      "parentUuid": "6787faf0_e5141db5",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 167,
+        "endChar": 45
+      },
+      "revId": "249b5ee9cd9496b6d3e05c80b153e20bd64891fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
