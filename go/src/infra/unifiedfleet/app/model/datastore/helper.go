@@ -17,6 +17,11 @@ func GetServoID(servoHostname string, servoPort int32) string {
 	return ""
 }
 
+// GetRPMID returns the rpm_id for searching
+func GetRPMID(powerunitName string, powerunitOutlet string) string {
+	return powerunitName + powerunitOutlet
+}
+
 // GetOSIndex returns a slics of strings for a given string
 func GetOSIndex(osversion string) []string {
 	lowerStr := strings.ToLower(osversion)

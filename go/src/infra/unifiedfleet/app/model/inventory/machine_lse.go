@@ -68,12 +68,20 @@ func newMachineLSEEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEnti
 	}
 	servo := p.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
 	servoID := ufsds.GetServoID(servo.GetServoHostname(), servo.GetServoPort())
+	var rpmID string
+	if p.GetChromeosMachineLse().GetDeviceLse().GetDut() != nil {
+		rpmID = ufsds.GetRPMID(p.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetRpm().GetPowerunitName(),
+			p.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetRpm().GetPowerunitOutlet())
+	} else if p.GetChromeosMachineLse().GetDeviceLse().GetLabstation() != nil {
+		rpmID = ufsds.GetRPMID(p.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetRpm().GetPowerunitName(),
+			p.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetRpm().GetPowerunitOutlet())
+	}
 	return &MachineLSEEntity{
 		ID:                    p.GetName(),
 		MachineIDs:            p.GetMachines(),
 		MachineLSEProtoTypeID: p.GetMachineLsePrototype(),
 		SwitchID:              p.GetChromeosMachineLse().GetDeviceLse().GetNetworkDeviceInterface().GetSwitch(),
-		RPMID:                 p.GetChromeosMachineLse().GetDeviceLse().GetRpmInterface().GetRpm(),
+		RPMID:                 rpmID,
 		VlanID:                p.GetVlan(),
 		ServoID:               servoID,
 		ServoType:             servo.GetServoType(),
