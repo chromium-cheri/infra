@@ -249,6 +249,76 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ed7200a_a312a079",
+        "filename": "chromeperf/ml_experiments/ML/k-means_v2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1372184
+      },
+      "writtenOn": "2021-02-19T03:52:45Z",
+      "side": 1,
+      "message": "+1 to moving into a md file",
+      "parentUuid": "6b523513_43ab743a",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 65
+      },
+      "revId": "fd3ee444fa0d69d3412c86b093d07b646d821171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56cd5f4e_6471ae16",
+        "filename": "chromeperf/ml_experiments/ML/k-means_v2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1372184
+      },
+      "writtenOn": "2021-02-19T03:52:45Z",
+      "side": 1,
+      "message": "I wonder if this function was called something like create_dict_of_centroid_clusters whether you may not need a comment at all?",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 19
+      },
+      "revId": "fd3ee444fa0d69d3412c86b093d07b646d821171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdd07b67_b10ae147",
+        "filename": "chromeperf/ml_experiments/ML/k-means_v2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1372184
+      },
+      "writtenOn": "2021-02-19T03:52:45Z",
+      "side": 1,
+      "message": "Consider extracting these two methods (elbow and silhoutte) into separate functions to make this code more readable.",
+      "range": {
+        "startLine": 176,
+        "startChar": 8,
+        "endLine": 176,
+        "endChar": 20
+      },
+      "revId": "fd3ee444fa0d69d3412c86b093d07b646d821171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52e93407_e7f97bac",
         "filename": "chromeperf/ml_experiments/ML/k-means_v2.py",
         "patchSetId": 8
