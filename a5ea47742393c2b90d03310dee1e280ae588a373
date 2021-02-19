@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "822f219b_b6374fcf",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-19T21:07:47Z",
+      "side": 1,
+      "message": "You should use path library for this.",
+      "revId": "a5ea47742393c2b90d03310dee1e280ae588a373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
