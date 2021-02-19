@@ -13,7 +13,7 @@ platforms:
   - windows-386
   - windows-amd64
 go_packages:
-  - infra/tools/git
+  - go.chromium.org/infra/tools/git
 root: ../../go/bin
 data:
   - file: git${exe_suffix}

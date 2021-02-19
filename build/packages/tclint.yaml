@@ -3,7 +3,7 @@ description: Linter for Chrome OS integration test configuration payload
 platforms:
   - linux-amd64
 go_packages:
-  - infra/cros/cmd/tclint
+  - go.chromium.org/infra/cros/cmd/tclint
 root: ../../go/bin
 data:
   - file: tclint${exe_suffix}

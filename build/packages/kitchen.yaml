@@ -13,7 +13,7 @@ platforms:
   - windows-386
   - windows-amd64
 go_packages:
-  - infra/tools/kitchen
+  - go.chromium.org/infra/tools/kitchen
 root: ../../go/bin
 data:
   - file: kitchen${exe_suffix}

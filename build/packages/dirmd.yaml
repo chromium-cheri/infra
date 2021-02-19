@@ -16,7 +16,7 @@ platforms:
   - windows-386
   - windows-amd64
 go_packages:
-  - infra/tools/dirmd/cmd/dirmd
+  - go.chromium.org/infra/tools/dirmd/cmd/dirmd
 install_mode: copy
 root: ../../go/bin
 data:

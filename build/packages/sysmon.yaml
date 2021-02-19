@@ -10,7 +10,7 @@ platforms:
   - windows-386
   - windows-amd64
 go_packages:
-  - infra/monitoring/sysmon/cmd/sysmon
+  - go.chromium.org/infra/monitoring/sysmon/cmd/sysmon
 root: ../../go/bin
 data:
   - file: sysmon${exe_suffix}

@@ -6,7 +6,7 @@ platforms:
   - mac-arm64
   - windows-amd64
 go_packages:
-  - infra/tools/logdog
+  - go.chromium.org/infra/tools/logdog
 root: ../../go/bin
 data:
   - file: logdog${exe_suffix}

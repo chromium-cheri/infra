@@ -16,7 +16,7 @@ platforms:
   - windows-386
   - windows-amd64
 go_packages:
-  - infra/tools/result_adapter
+  - go.chromium.org/infra/tools/result_adapter
 root: ../../go/bin
 data:
   - file: result_adapter${exe_suffix}

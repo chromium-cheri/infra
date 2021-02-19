@@ -10,7 +10,7 @@ platforms:
 uses_python_env: true
 
 go_packages:
-  - infra/tools/cloudtail/cmd/cloudtail
+  - go.chromium.org/infra/tools/cloudtail/cmd/cloudtail
 
 root: ../../
 data:

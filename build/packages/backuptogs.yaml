@@ -10,7 +10,7 @@ platforms:
   - windows-386
   - windows-amd64
 go_packages:
-  - infra/tools/backuptogs
+  - go.chromium.org/infra/tools/backuptogs
 root: ../../go/bin
 data:
   - file: backuptogs${exe_suffix}
