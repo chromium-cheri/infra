@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "367a9f25_dc415e9b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-19T09:43:14Z",
+      "side": 1,
+      "message": "helper function? it\u0027s duplicated",
+      "range": {
+        "startLine": 1052,
+        "startChar": 2,
+        "endLine": 1059,
+        "endChar": 3
+      },
+      "revId": "469b4df08be2c24b379b7ed4fdcb99a7a7a8f23a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "add0caf2_403f452b",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 2
@@ -36,6 +59,29 @@
         "startChar": 23,
         "endLine": 1295,
         "endChar": 60
+      },
+      "revId": "469b4df08be2c24b379b7ed4fdcb99a7a7a8f23a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "584ee831_04906b51",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-19T09:43:14Z",
+      "side": 1,
+      "message": "after this change, you cannot search lse by RPM name anymore? e.g. what are the hosts associated in a rpm",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 31
       },
       "revId": "469b4df08be2c24b379b7ed4fdcb99a7a7a8f23a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
