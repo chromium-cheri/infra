@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca0e3568_ffd33275",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-02-19T20:42:41Z",
+      "side": 1,
+      "message": "Nit: spelling",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "75c213e1a0241fac71b391f73a4d10cd141a1799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f95cee2d_76be6f8f",
@@ -14,6 +37,120 @@
       "writtenOn": "2021-02-19T01:29:04Z",
       "side": 1,
       "message": "This would be a backup in case the AyeAye analyzer change in https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1179446 doesn\u0027t work out for some reason.\n",
+      "revId": "75c213e1a0241fac71b391f73a4d10cd141a1799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6cd4bf2_7e954884",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-02-19T20:42:41Z",
+      "side": 1,
+      "message": "Thanks Sean! LGTM with a few nits and suggested improvements.",
+      "revId": "75c213e1a0241fac71b391f73a4d10cd141a1799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8770cef4_b0d2b237",
+        "filename": "go/src/infra/tricium/functions/inclusive/inclusive.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-02-19T20:42:41Z",
+      "side": 1,
+      "message": "2021 (here and in other new files)",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "75c213e1a0241fac71b391f73a4d10cd141a1799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8767c214_a40adfe2",
+        "filename": "go/src/infra/tricium/functions/inclusive/inclusive.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-02-19T20:42:41Z",
+      "side": 1,
+      "message": "Suggestion: If we use individualized comments per flagged words, then the comments would be more direct and concise.\n\nFor example: Please avoid \"blacklist\". Suggested replacements include \"ignorelist\", and \"denylist\". See go/allowlist. Contact community@chromium.org if you have questions.\n\nAnother possible improvement: Tricium and Gerrit support suggested replacements as part of robot comments. So if you could map words to suggested replacements, e.g. \"master\" -\u003e [\"main\"], \"blacklist\" -\u003e [\"denylist\", \"ignorelist\"] then you could add replacements in the comments.\n\nSee https://source.chromium.org/chromium/infra/infra/+/master:recipes-py/recipe_proto/tricium/data.proto;l\u003d193 for what is in a Replacement. The spellchecker is an analyzer that uses replacements now.",
+      "revId": "75c213e1a0241fac71b391f73a4d10cd141a1799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6323d919_8f061c98",
+        "filename": "go/src/infra/tricium/functions/inclusive/inclusive.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-02-19T20:42:41Z",
+      "side": 1,
+      "message": "So we\u0027re only checking markdown and text files for now, but we may want to consider expanding to all files, esp. since we\u0027ll want to avoid using these terms even in variable names.\n\nI think there are relatively few circumstances where we\u0027ll want to include the substrings \"blacklist\", \"whitelist\", \"master\", \"slave\" even in source code. So checking all files is probably low risk.\n\nBut I guess this will be a later expansion after initial enabling?",
+      "revId": "75c213e1a0241fac71b391f73a4d10cd141a1799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc3ff217_9067c335",
+        "filename": "go/src/infra/tricium/functions/inclusive/inclusive.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-02-19T20:42:41Z",
+      "side": 1,
+      "message": "I wonder if there will be other subcategories in the future besides Warning?\n\nAnyway, not a big deal, this is easy to change later.",
+      "range": {
+        "startLine": 115,
+        "startChar": 45,
+        "endLine": 115,
+        "endChar": 52
+      },
+      "revId": "75c213e1a0241fac71b391f73a4d10cd141a1799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3bbd226_15afd41e",
+        "filename": "go/src/infra/tricium/functions/inclusive/test/src/go_links.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-02-19T20:42:41Z",
+      "side": 1,
+      "message": "(You probably want to update this example)",
       "revId": "75c213e1a0241fac71b391f73a4d10cd141a1799",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
