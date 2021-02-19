@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e1df60a_46522693",
+        "filename": ".gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-02-19T18:10:46Z",
+      "side": 1,
+      "message": "We\u0027re adding `infra` under go.chromium.org here so yes :D",
+      "parentUuid": "a4da7079_2a86c255",
+      "revId": "33b76391d5e381ed2eeb00c538be153a7d00ee2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39588dfc_9e93fe5c",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-19T18:00:46Z",
       "side": 1,
       "message": "For completeness, another option that I slightly prefer* is:\n- create a new dedicated infra-go repo\n- TELL EVERYONE TO STOP DOING MODIFICATIONS\n- git subtree into the new repo\n- Map it via gclient as go/src/go.chromium.org/infra\n- Delete the code here instead of moving and Update the yaml refs as you did.\n- Resume modifications\n\n* I AM NOT A STAKEHOLDER, feel free to ignore me.",
+      "revId": "33b76391d5e381ed2eeb00c538be153a7d00ee2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6041aa9_48270e69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-02-19T18:10:46Z",
+      "side": 1,
+      "message": "\u003e For completeness, another option that I slightly prefer* is:\n\u003e - create a new dedicated infra-go repo\n\u003e - TELL EVERYONE TO STOP DOING MODIFICATIONS\n\u003e - git subtree into the new repo\n\u003e - Map it via gclient as go/src/go.chromium.org/infra\n\u003e - Delete the code here instead of moving and Update the yaml refs as you did.\n\u003e - Resume modifications\n\u003e \n\u003e * I AM NOT A STAKEHOLDER, feel free to ignore me.\n\nI think the thing holding us back from this is that multi-repo development is already a bit uncomfortable; Adding more repos seems like it would make it worse?\n\nIn particular, all the bootstrapping and pins for the infra Go code live in the infra repo. Since we moved the \u0027gae\u0027 repo into luci-go, we now only have 2 repos to worry about, and this was a marked improvement over having 3 repos to worry about.\n\nI was hoping to make an incremental change here; This wouldn\u0027t preclude us from moving the code to another repo later.",
+      "parentUuid": "39588dfc_9e93fe5c",
       "revId": "33b76391d5e381ed2eeb00c538be153a7d00ee2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
