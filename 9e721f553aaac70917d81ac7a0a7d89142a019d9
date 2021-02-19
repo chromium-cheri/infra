@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c68eb265_d54c027c",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-19T21:14:34Z",
+      "side": 1,
+      "message": "Recommend %q instead of %s.\n\nRecommend putting the error first since it\u0027s likely to be shorter.  Also label which one is the error or output, e.g.\n\nfmt.Sprintf(\"%v, output: %q\", e.err, e.output)",
+      "range": {
+        "startLine": 158,
+        "startChar": 28,
+        "endLine": 158,
+        "endChar": 31
+      },
+      "revId": "9e721f553aaac70917d81ac7a0a7d89142a019d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
