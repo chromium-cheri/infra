@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1c66d8e_77d797fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-02-19T21:48:32Z",
+      "side": 1,
+      "message": "% comment",
+      "revId": "0941fb1fbf9bccf0d43a5bf8d9df22d753464c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59cbb6df_0795bbc4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-02-19T21:48:32Z",
+      "side": 1,
+      "message": "if we have duplicate we will have \u003e1 where first can be updated one. Maybe filter the list by removing the updating the machine and if we have which is another one then fail?",
+      "range": {
+        "startLine": 1277,
+        "startChar": 5,
+        "endLine": 1277,
+        "endChar": 59
+      },
+      "revId": "0941fb1fbf9bccf0d43a5bf8d9df22d753464c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
