@@ -16,6 +16,24 @@
       "message": "You should use path library for this.",
       "revId": "a5ea47742393c2b90d03310dee1e280ae588a373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc27833e_56e8d880",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-19T21:47:42Z",
+      "side": 1,
+      "message": "\u0027path\u0027 library may trim \u0027http://abc.com\u0027 to \u0027http:/abc.com\u0027 which is pretty annoying.\n\nIdeally, we should use \u0027url\u0027, but that will result in some more changes. Will add a TODO.",
+      "parentUuid": "822f219b_b6374fcf",
+      "revId": "a5ea47742393c2b90d03310dee1e280ae588a373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
