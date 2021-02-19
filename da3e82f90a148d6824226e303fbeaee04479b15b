@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6827fb64_e7a2da2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-02-19T18:22:57Z",
+      "side": 1,
+      "message": "Oh awesome, I did not know about that style guide. Interestingly, for commits in the google3 world, I believe the first line is typically punctuated. Odd. I\u0027ll start leaving the ending period off for Gerrit CLs going forward.",
+      "parentUuid": "8a5e3228_0d632c40",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "da3e82f90a148d6824226e303fbeaee04479b15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "76f5c419_05f77cdc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 8
@@ -37,6 +61,24 @@
       "writtenOn": "2021-02-19T18:15:12Z",
       "side": 1,
       "message": "Looks great. I definitely like the code flow tweaks, like the order of compare and the declaration within the if statement. I noticed your commits start with \"crosfleet:\", is that a team standard?",
+      "revId": "da3e82f90a148d6824226e303fbeaee04479b15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f161479f_38d81b50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-02-19T18:22:57Z",
+      "side": 1,
+      "message": "Thanks! I don\u0027t think it\u0027s an official standard, but it helps people know what my commit is doing when it shows up in `git log` for the entire infra/infra repo.",
+      "parentUuid": "76f5c419_05f77cdc",
       "revId": "da3e82f90a148d6824226e303fbeaee04479b15b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
