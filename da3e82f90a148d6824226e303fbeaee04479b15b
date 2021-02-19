@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a5e3228_0d632c40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1478595
+      },
+      "writtenOn": "2021-02-19T18:15:12Z",
+      "side": 1,
+      "message": "I got some great feedback from Xinan that my comments should follow this guidance: https://chris.beams.io/posts/git-commit/\n\nBased on that guidance, I\u0027d suggest going with something like this to open your commit message: (\u003c50 char first line, capitalization, no punctuation)\n\n\nCrosfleet: Build tag and CTP requests generation\n\nAdd functionality to testcommon to construct full build tags. Also allows creation of a CTP request from `crosfleet run test/suite/testplan` flags.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "da3e82f90a148d6824226e303fbeaee04479b15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f5c419_05f77cdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1478595
+      },
+      "writtenOn": "2021-02-19T18:15:12Z",
+      "side": 1,
+      "message": "Looks great. I definitely like the code flow tweaks, like the order of compare and the declaration within the if statement. I noticed your commits start with \"crosfleet:\", is that a team standard?",
+      "revId": "da3e82f90a148d6824226e303fbeaee04479b15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
