@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b207d5_4064ca09",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1487194
+      },
+      "writtenOn": "2021-02-19T10:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de6850e4_e065ae26",
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3737ec06_bb9e3424",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-02-19T10:06:08Z",
       "side": 1,
       "message": "Probably want to document that the values here are initial approximations, that we haven\u0027t done any tuning yet.",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 21
+      },
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a534bb_146bb881",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1487194
+      },
+      "writtenOn": "2021-02-19T10:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3737ec06_bb9e3424",
       "range": {
         "startLine": 26,
         "startChar": 4,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3915a654_040917d9",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1487194
+      },
+      "writtenOn": "2021-02-19T10:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37eed21b_f37c61df",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 81
+      },
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96de7a4a_60b83e10",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23784fa3_39722181",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1487194
+      },
+      "writtenOn": "2021-02-19T10:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96de7a4a_60b83e10",
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baff7895_0d8f7010",
@@ -94,6 +178,24 @@
       "writtenOn": "2021-02-19T10:06:08Z",
       "side": 1,
       "message": "Remove unnecessary empty line?",
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "754f6bf7_808b1bb4",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1487194
+      },
+      "writtenOn": "2021-02-19T10:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baff7895_0d8f7010",
       "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33d043ae_74ff709f",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1487194
+      },
+      "writtenOn": "2021-02-19T10:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "632e1d51_561c4f47",
+      "range": {
+        "startLine": 92,
+        "startChar": 21,
+        "endLine": 92,
+        "endChar": 24
+      },
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7753e4f6_d1369d79",
@@ -134,6 +260,24 @@
       "writtenOn": "2021-02-19T10:06:08Z",
       "side": 1,
       "message": "Remove unnecessary empty line?",
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e583ac3_2bf1e386",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1487194
+      },
+      "writtenOn": "2021-02-19T10:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7753e4f6_d1369d79",
       "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -161,6 +305,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6c65a33_59d42e42",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1487194
+      },
+      "writtenOn": "2021-02-19T10:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3da12f37_0ed3711b",
+      "range": {
+        "startLine": 255,
+        "startChar": 1,
+        "endLine": 261,
+        "endChar": 65
+      },
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5e9d102_82c0764b",
@@ -174,6 +342,24 @@
       "writtenOn": "2021-02-19T10:06:08Z",
       "side": 1,
       "message": "Remove unnecessary empty line?",
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93974405_86cba674",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1487194
+      },
+      "writtenOn": "2021-02-19T10:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5e9d102_82c0764b",
       "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -195,6 +381,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf88baf_f729846a",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1487194
+      },
+      "writtenOn": "2021-02-19T10:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aee7ad77_d1548292",
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb80d951_aaa4842f",
@@ -208,6 +412,30 @@
       "writtenOn": "2021-02-19T10:06:08Z",
       "side": 1,
       "message": "This is probably worth a comment, and that the bucket is currently hard-coded which ought to be a parameter. Maybe a `# TODO(dberris)` to make that happen?",
+      "range": {
+        "startLine": 341,
+        "startChar": 4,
+        "endLine": 342,
+        "endChar": 21
+      },
+      "revId": "b62531b69565568d2ad3a124ce9492f56bfbca05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da6f2ee_8c8543f9",
+        "filename": "chromeperf/ml/experiments/lstm/docker/lstm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1487194
+      },
+      "writtenOn": "2021-02-19T10:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb80d951_aaa4842f",
       "range": {
         "startLine": 341,
         "startChar": 4,
