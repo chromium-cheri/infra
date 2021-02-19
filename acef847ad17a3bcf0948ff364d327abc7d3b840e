@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7dcd2ac_2510e8fa",
+        "filename": "go/src/infra/unifiedfleet/app/controller/change.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-02-19T02:06:49Z",
+      "side": 1,
+      "message": "Done. Assuming Camerabox_info(enum) was a mistake",
+      "parentUuid": "bbe236c1_82a43e7d",
+      "revId": "acef847ad17a3bcf0948ff364d327abc7d3b840e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "434d0bd8_87158086",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-02-01T20:19:21Z",
       "side": 1,
       "message": "Missing:\nAudio Box(bool)\nAtrus(bool)\nCamerabox(bool)\nAudioCable(bool)",
+      "revId": "acef847ad17a3bcf0948ff364d327abc7d3b840e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb1da98b_47f048d6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-02-19T02:06:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "434d0bd8_87158086",
       "revId": "acef847ad17a3bcf0948ff364d327abc7d3b840e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
