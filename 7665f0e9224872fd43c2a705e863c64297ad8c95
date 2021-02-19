@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d4f0a45_9e66a150",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-02-19T22:06:16Z",
+      "side": 1,
+      "message": "nit: can we add test fro this case?",
+      "revId": "7665f0e9224872fd43c2a705e863c64297ad8c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
