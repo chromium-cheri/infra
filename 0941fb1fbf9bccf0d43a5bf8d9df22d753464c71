@@ -39,6 +39,30 @@
       },
       "revId": "0941fb1fbf9bccf0d43a5bf8d9df22d753464c71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a170bf2_1bdb88cf",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-19T22:04:50Z",
+      "side": 1,
+      "message": "Addressed in the CL https://chromium-review.googlesource.com/c/infra/infra/+/2707712",
+      "parentUuid": "59cbb6df_0795bbc4",
+      "range": {
+        "startLine": 1277,
+        "startChar": 5,
+        "endLine": 1277,
+        "endChar": 59
+      },
+      "revId": "0941fb1fbf9bccf0d43a5bf8d9df22d753464c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
