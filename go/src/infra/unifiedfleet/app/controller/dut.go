@@ -643,14 +643,20 @@ func GetChromeOSDeviceData(ctx context.Context, id, hostname string) (*ufspb.Chr
 	if err != nil {
 		logging.Warningf(ctx, "Hwid data for %s not found. Error: %s", hwid, err)
 	}
-	return &ufspb.ChromeOSDeviceData{
+	data := &ufspb.ChromeOSDeviceData{
 		LabConfig:           lse,
 		Machine:             machine,
 		DeviceConfig:        devConfig,
 		ManufacturingConfig: mfgConfig,
 		HwidData:            hwidData,
 		DutState:            dutState,
-	}, nil
+	}
+	dutV1, err := ufsOSUtil.AdaptToV1DutSpec(data)
+	if err != nil {
+		return err
+	}
+	data.DutV1 = dutV1
+	return data, nil
 }
 
 // getDeviceConfig get device config form InvV2

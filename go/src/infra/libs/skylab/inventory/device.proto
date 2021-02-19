@@ -12,7 +12,7 @@ option go_package = ".;inventory";
 // whenever strict checking is desired, and the proto definition can change
 // relatively freely in the future.
 
-import "common.proto";
+import "infra/libs/skylab/inventory/common.proto";
 
 // NEXT TAG: 4
 message Device {
