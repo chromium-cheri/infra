@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "059ab109_73e184bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-19T20:21:59Z",
+      "side": 1,
+      "message": "i started doing what you describe in this CL, but then reduced it to this because it was getting complicated (two if statements). The goal of this CL is only to fix \"Please check stack_track...\" problem.\n\nhopefully batch uploads are fixed soon, and then we would have only one if statement",
+      "parentUuid": "9b735746_e3ca76e8",
+      "revId": "573a8c38a85eebe2858f84c73d99c24a647bd562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "350b720b_0d1e6293",
         "filename": "go/src/infra/tools/result_adapter/gtest.go",
         "patchSetId": 2
