@@ -8,32 +8,13 @@ import (
 	"flag"
 	"fmt"
 	"github.com/golang/protobuf/ptypes"
-	"github.com/golang/protobuf/ptypes/duration"
 	"github.com/google/go-cmp/cmp"
-	"github.com/google/go-cmp/cmp/cmpopts"
 	"go.chromium.org/chromiumos/infra/proto/go/chromiumos"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"infra/cmd/crosfleet/internal/common"
 	"testing"
 	"time"
 )
-
-// Enables comparisons of protos with unexported fields.
-var diffOpts = cmpopts.IgnoreUnexported(
-	chromiumos.BuildTarget{},
-	duration.Duration{},
-	test_platform.Request{},
-	test_platform.Request_TestPlan{},
-	test_platform.Request_Params{},
-	test_platform.Request_Params_HardwareAttributes{},
-	test_platform.Request_Params_SoftwareAttributes{},
-	test_platform.Request_Params_SoftwareDependency{},
-	test_platform.Request_Params_FreeformAttributes{},
-	test_platform.Request_Params_Scheduling{},
-	test_platform.Request_Params_Decorations{},
-	test_platform.Request_Params_Retry{},
-	test_platform.Request_Params_Metadata{},
-	test_platform.Request_Params_Time{})
 
 var testValidateArgsData = []struct {
 	testCommonFlags
@@ -212,7 +193,7 @@ func TestSoftwareDependencies(t *testing.T) {
 		t.Run(fmt.Sprintf("(%s)", tt.wantDeps), func(t *testing.T) {
 			t.Parallel()
 			gotDeps, gotErr := tt.testCommonFlags.softwareDependencies()
-			if diff := cmp.Diff(tt.wantDeps, gotDeps, diffOpts); diff != "" {
+			if diff := cmp.Diff(tt.wantDeps, gotDeps, common.CmpOpts); diff != "" {
 				t.Errorf("unexpected diff (%s)", diff)
 			}
 			gotErrString := common.ErrToString(gotErr)
@@ -267,7 +248,7 @@ func TestSchedulingParams(t *testing.T) {
 		t.Run(fmt.Sprintf("(%s)", tt.wantParams), func(t *testing.T) {
 			t.Parallel()
 			gotParams := tt.testCommonFlags.schedulingParams()
-			if diff := cmp.Diff(tt.wantParams, gotParams, diffOpts); diff != "" {
+			if diff := cmp.Diff(tt.wantParams, gotParams, common.CmpOpts); diff != "" {
 				t.Errorf("unexpected diff (%s)", diff)
 			}
 		})
@@ -296,7 +277,7 @@ func TestRetryParams(t *testing.T) {
 			t.Parallel()
 			fs := testCommonFlags{maxRetries: tt.maxRetries}
 			gotParams := fs.retryParams()
-			if diff := cmp.Diff(tt.wantParams, gotParams, diffOpts); diff != "" {
+			if diff := cmp.Diff(tt.wantParams, gotParams, common.CmpOpts); diff != "" {
 				t.Errorf("unexpected diff (%s)", diff)
 			}
 		})
@@ -361,7 +342,7 @@ func TestTestPlatformRequest(t *testing.T) {
 	if err != nil {
 		t.Fatalf("unexpected error constructing Test Platform request: %v", err)
 	}
-	if diff := cmp.Diff(wantRequest, gotRequest, diffOpts); diff != "" {
+	if diff := cmp.Diff(wantRequest, gotRequest, common.CmpOpts); diff != "" {
 		t.Errorf("unexpected diff (%s)", diff)
 	}
 }
