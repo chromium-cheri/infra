@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4db6f467_d6653047",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment_requirement.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2021-02-19T23:57:42Z",
+      "side": 1,
+      "message": "My only hesitation with hard coding swarming right now is that I have heard we will be getting off of swarming in the next year or two and switching to RBE. But \"all\" and \"hostnames\" will be around even after that.\n\nIt might be good to reverse the order here.\n\nall\nhostnames\n\u003cswarming_and_other_use_cases\u003e",
+      "range": {
+        "startLine": 37,
+        "startChar": 63,
+        "endLine": 37,
+        "endChar": 73
+      },
+      "revId": "adbbe6efaa937f983f7c3e4f05ec97142bbc5c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5d115d_eec683c0",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment_requirement.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2021-02-19T23:57:42Z",
+      "side": 1,
+      "message": "Missing a space between swarming_criterials and \u003d",
+      "revId": "adbbe6efaa937f983f7c3e4f05ec97142bbc5c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6a9c14f_0ce7c8c0",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment_requirement.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2021-02-19T23:57:42Z",
+      "side": 1,
+      "message": "I am not sure if this should be just strings or if it should be represented as a map with the dimension name as the key and the dimension\u0027s value as the value. I think a map might be safer, but maybe it does not matter?",
+      "revId": "adbbe6efaa937f983f7c3e4f05ec97142bbc5c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
