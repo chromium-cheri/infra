@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb98b02_22dbe356",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2021-02-19T20:53:17Z",
+      "side": 1,
+      "message": "Could be worth including the files here: https://source.chromium.org/search?q\u003dtarget_gen_dir.*test.*cc\u0026sq\u003d\nSadly, only half of them half contain the string \"autogen\" :/",
+      "revId": "97948e41e6764f9e9ceb7f75c7a309a1a789c817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f25d837_ae7fa9f2",
+        "filename": "go/src/infra/rts/filegraph/git/rts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2021-02-19T20:53:17Z",
+      "side": 1,
+      "message": "Could just make this callback mandatory and get rid of this else.",
+      "revId": "97948e41e6764f9e9ceb7f75c7a309a1a789c817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
