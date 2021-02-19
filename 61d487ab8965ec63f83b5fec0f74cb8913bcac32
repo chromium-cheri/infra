@@ -261,6 +261,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de3911dd_3dee1b43",
+        "filename": "chromeperf/ml/experiments/k_means/src/k_means.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1372184
+      },
+      "writtenOn": "2021-02-19T03:53:31Z",
+      "side": 1,
+      "message": "Comment says 50 revisions, code says  window_size \u003d 50\nProblem comes in the future when the code changes... usually the comment then gets out of date.\nSuggest removing \"50\" from the comment, and let the code speak more clearly.",
+      "range": {
+        "startLine": 80,
+        "startChar": 56,
+        "endLine": 80,
+        "endChar": 72
+      },
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93d092d2_948d2f5d",
         "filename": "chromeperf/ml/experiments/k_means/src/k_means.py",
         "patchSetId": 3
