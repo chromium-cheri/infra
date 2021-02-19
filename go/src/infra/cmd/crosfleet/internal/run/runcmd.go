@@ -5,6 +5,8 @@
 package run
 
 import (
+	"fmt"
+
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/cli"
 	"infra/cmd/crosfleet/internal/common"
@@ -39,6 +41,8 @@ type runCmd struct {
 	common.Flags
 }
 
-func (c *runCmd) Run(a subcommands.Application, args []string, env subcommands.Env) int {
-	return subcommands.Run(testApplication, args)
+func (c *runCmd) Run(a subcommands.Application, args []string, _ subcommands.Env) int {
+	status := subcommands.Run(testApplication, args)
+	fmt.Fprintf(a.GetOut(), "Visit http://go/my-crosfleet to view all of your crosfleet-launched tasks.\n")
+	return status
 }

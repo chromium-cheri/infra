@@ -5,6 +5,8 @@
 package dut
 
 import (
+	"fmt"
+
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/cli"
 	"infra/cmd/crosfleet/internal/common"
@@ -38,6 +40,8 @@ type dutCmdRun struct {
 	common.Flags
 }
 
-func (c *dutCmdRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
-	return subcommands.Run(dutApplication, args)
+func (c *dutCmdRun) Run(a subcommands.Application, args []string, _ subcommands.Env) int {
+	status := subcommands.Run(dutApplication, args)
+	fmt.Fprintf(a.GetOut(), "Visit http://go/my-crosfleet to view all of your crosfleet-launched tasks.\n")
+	return status
 }

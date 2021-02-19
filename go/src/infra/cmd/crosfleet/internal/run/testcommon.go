@@ -5,17 +5,20 @@
 package run
 
 import (
+	"context"
 	"flag"
 	"fmt"
+	"strings"
+	"time"
+
 	"github.com/golang/protobuf/ptypes"
 	"go.chromium.org/chromiumos/infra/proto/go/chromiumos"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/luci/common/errors"
+	"infra/cmd/crosfleet/internal/buildbucket"
 	"infra/cmd/crosfleet/internal/common"
 	"infra/cmd/crosfleet/internal/flagx"
 	"infra/cmdsupport/cmdlib"
-	"strings"
-	"time"
 )
 
 var (
@@ -135,6 +138,29 @@ func (c *testCommonFlags) buildTags(crosfleetTool string) map[string]string {
 	}
 
 	return tags
+}
+
+// launchCTPBuild uses the given Buildbucket client to launch a
+// cros_test_platform Buildbucket build for the given test plan, build tags,
+// and command line flags, and returns the ID of the launched build.
+func launchCTPBuild(ctx context.Context, bbClient *buildbucket.Client, testPlan *test_platform.Request_TestPlan, buildTags map[string]string, cliFlags *testCommonFlags) (int64, error) {
+	ctpRequest, err := testPlatformRequest(testPlan, buildTags, cliFlags)
+	if err != nil {
+		return 0, err
+	}
+	buildProps := map[string]interface{}{
+		"requests": map[string]interface{}{
+			// Convert to protoreflect.ProtoMessage for easier type comparison.
+			"default": ctpRequest.ProtoReflect().Interface(),
+		},
+	}
+	// Parent cros_test_platform builds run on generic GCE bots at the default
+	// priority, so we pass zero values for the dimensions and priority of the
+	// parent build.
+	//
+	// buildProps contains separate dimensions and priority values to apply to
+	// the child test_runner builds that will be launched by the parent build.
+	return bbClient.ScheduleBuild(ctx, buildProps, nil, buildTags, 0)
 }
 
 // testPlatformRequest constructs a cros_test_platform.Request from the given
