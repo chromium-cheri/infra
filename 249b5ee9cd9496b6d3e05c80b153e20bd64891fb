@@ -128,6 +128,30 @@
       },
       "revId": "249b5ee9cd9496b6d3e05c80b153e20bd64891fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "101335ba_7eace6af",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-19T23:05:45Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "09efdfa8_ef89cf7f",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 167,
+        "endChar": 45
+      },
+      "revId": "249b5ee9cd9496b6d3e05c80b153e20bd64891fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
