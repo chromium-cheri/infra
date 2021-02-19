@@ -2,7 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-#TODO(dberris): move these to requirements.txt instead
 #Required Installations
 #!pip3 install --upgrade 'google-cloud-bigquery[pandas]' --user
 #!pip3 install --upgrade pip --user
@@ -73,11 +72,11 @@ label_names = numpy.unique(groups)
 group_centroids = {}
 
 for label in label_names:
+
     centroid_x = []
     centroid_y = []
     revisions_dictionary = label_group[label]
     revisions = list(revisions_dictionary.keys())
-
     window_size = 50
     # This is the initial window size approximation. Small window size allows
     # for enough data be studied at any one time without introducing additional
@@ -85,7 +84,7 @@ for label in label_names:
     # to be tweaked further after testing to determine optimal sizings.
     window_number = 0
     i = 0
-    window_centroids = {}
+    window_dictionary = {}
 
     # Here we will find the k-means clustering over each window.
     while i in range(0, len(revisions) - (window_size + 1)):
@@ -100,17 +99,21 @@ for label in label_names:
                 'Values': sample_values[0:]
             })
             frames.append(dataset)
+
         result = pd.concat(frames)
         numpy_result = result.to_numpy()
+
         scaler = StandardScaler()
         scaled_features = scaler.fit_transform([(y, y)
                                                 for _, y in numpy_result])
+
         kmeans = KMeans(init="random",
                         n_clusters=3,
                         n_init=10,
                         max_iter=300,
                         random_state=42)
         kmeans.fit(scaled_features)
+
         kmeans_kwargs = {
             "init": "random",
             "n_init": 10,
@@ -130,34 +133,40 @@ for label in label_names:
             silhouette_coefficients.append(score)
         # From the silhoutte method, we get the k_value.
         k_value = numpy.argmax(silhouette_coefficients) + 2
+
         kmeans_optimised = KMeans(n_clusters=k_value).fit(numpy_result)
         centers = numpy.array(kmeans_optimised.cluster_centers_)
         x, y = zip(*centers)
         centroid_x = centroid_x + ([window_number] * k_value)
         centroid_y = centroid_y + list(y)
-        window_centroids[window_number] = list(y)
+
+        window_dictionary[window_number] = list(y)
         i += (window_size - 10)
         window_number += 1
-    group_centroids[label] = window_centroids
+    centroid_dictionary[label] = window_dictionary
 
 # Centroid plots for each label.
 for key in group_centroids:
     label_dict = group_centroids[key].copy()
     x_axis = []
     y_axis = []
+
     for window in label_dict:
         values = label_dict[window]
         window_array = [window] * len(values)
+
         if len(x_axis) == 0:
             x_axis = window_array
             y_axis = values
         else:
             x_axis = x_axis + window_array
             y_axis = y_axis + values
+
     plt.figure()
     plt.scatter(x_axis, y_axis, color='black')
     plt.xlabel("window number")
     plt.ylabel("centroid values")
     plt.xticks(numpy.arange(0, max(x_axis) + 1, 1.0))
     plt.title(key)
+    plt.show()
     plt.savefig(key + "_centroid_plot.png")
