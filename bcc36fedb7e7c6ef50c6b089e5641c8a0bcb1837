@@ -16,6 +16,29 @@
       "message": "LGTM",
       "revId": "bcc36fedb7e7c6ef50c6b089e5641c8a0bcb1837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f17578_c73ed8b1",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-19T09:49:37Z",
+      "side": 1,
+      "message": "this could be in extractDeviceConfigID(machine)?",
+      "range": {
+        "startLine": 662,
+        "startChar": 1,
+        "endLine": 667,
+        "endChar": 2
+      },
+      "revId": "bcc36fedb7e7c6ef50c6b089e5641c8a0bcb1837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
