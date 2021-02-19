@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9b735746_e3ca76e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-02-19T20:15:15Z",
+      "side": 1,
+      "message": "Probably revive https://chromium-review.googlesource.com/c/infra/infra/+/2543002 but only upload long stacktraces as artifacts?\n\nAnd when crbug.com/1149662 is fixed, upload all stacktraces as artifacts.",
+      "revId": "573a8c38a85eebe2858f84c73d99c24a647bd562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "350b720b_0d1e6293",
         "filename": "go/src/infra/tools/result_adapter/gtest.go",
         "patchSetId": 2
