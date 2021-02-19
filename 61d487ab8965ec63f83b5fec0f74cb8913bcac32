@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bc049f0_8d1697cf",
+        "filename": "chromeperf/ml/experiments/k_means/doc/k_means.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487194
+      },
+      "writtenOn": "2021-02-19T09:04:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "296d42f7_d1391b02",
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61b2b7a0_a086c3c9",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-15T01:54:25Z",
       "side": 1,
       "message": "Is this file still required, or should this be superseded by the file in src/ ? If this is no longer required, please `git rm` this file then upload a new patchset without it.",
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50af9eb1_d8e24758",
+        "filename": "chromeperf/ml/experiments/k_means/k-means.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487194
+      },
+      "writtenOn": "2021-02-19T09:04:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61b2b7a0_a086c3c9",
       "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -199,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8021d8b1_056b9109",
+        "filename": "chromeperf/ml/experiments/k_means/src/k_means.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1487194
+      },
+      "writtenOn": "2021-02-19T09:04:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf8c9bd_b234312d",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 88
+      },
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d6ef5d6_3b7c68a1",
@@ -212,6 +272,30 @@
       "writtenOn": "2021-02-15T01:54:25Z",
       "side": 1,
       "message": "yapf should format this better...",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 71
+      },
+      "revId": "61d487ab8965ec63f83b5fec0f74cb8913bcac32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da96588c_29ba1372",
+        "filename": "chromeperf/ml/experiments/k_means/src/k_means.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1487194
+      },
+      "writtenOn": "2021-02-19T09:04:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d6ef5d6_3b7c68a1",
       "range": {
         "startLine": 59,
         "startChar": 0,
