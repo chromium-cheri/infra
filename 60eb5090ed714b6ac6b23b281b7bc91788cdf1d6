@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ceb90ac_eec55feb",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/durations.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-20T01:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a997c53_870d3349",
+      "range": {
+        "startLine": 140,
+        "startChar": 1,
+        "endLine": 140,
+        "endChar": 11
+      },
+      "revId": "60eb5090ed714b6ac6b23b281b7bc91788cdf1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e22700e0_69663183",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f14d2d9d_40f946f9",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/durations.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-20T01:35:12Z",
+      "side": 1,
+      "message": "BQ has only completed builds",
+      "parentUuid": "e22700e0_69663183",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 113
+      },
+      "revId": "60eb5090ed714b6ac6b23b281b7bc91788cdf1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ffc1080_a6c2c0c8",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-02-20T00:39:43Z",
       "side": 1,
       "message": "If a build is canceled, should it be included or not?\n\nI assume only the failed builds matter here, so check t.status \u003d \u0027FAILURE\u0027 explicitly?",
+      "range": {
+        "startLine": 82,
+        "startChar": 45,
+        "endLine": 82,
+        "endChar": 66
+      },
+      "revId": "60eb5090ed714b6ac6b23b281b7bc91788cdf1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bbb7664_b1414767",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/rejections.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-20T01:35:12Z",
+      "side": 1,
+      "message": "CQ often cancels builds because the developer uploaded a new patchset, so excluding cancelled builds will reduce amount of data. For example, if I change this to t.status \u003d \u0027FAILURE\u0027, then the number of rejections goes from 1771 to 1639.\n\nwhat is the harm in having eventually-canceled builds here? The situation I am trying to prevent is the builder for a patchset is green is green, but we treat it as something has failed (which is obviously wrong)",
+      "parentUuid": "1ffc1080_a6c2c0c8",
       "range": {
         "startLine": 82,
         "startChar": 45,
