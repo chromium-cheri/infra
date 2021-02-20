@@ -87,6 +87,30 @@
       },
       "revId": "c6ed91189ee0c438b25b44a938f5810047c18113",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d76fe4f3_9ea22614",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-20T01:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa72be7a_33dbdc72",
+      "range": {
+        "startLine": 113,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 45
+      },
+      "revId": "c6ed91189ee0c438b25b44a938f5810047c18113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
