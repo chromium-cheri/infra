@@ -34,6 +34,24 @@
       "parentUuid": "068009ac_94ea920f",
       "revId": "996a1b24cdbd2cb4412730928c1831bc22cea2fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "442aade2_5b0cbaf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-02-20T03:46:59Z",
+      "side": 1,
+      "message": "If this package depends on another package instead of building it here, we need to pass it as deps.\n\nEach spec should have a single create message for an OS.",
+      "parentUuid": "d352feb2_b7b290a4",
+      "revId": "996a1b24cdbd2cb4412730928c1831bc22cea2fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
