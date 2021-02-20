@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60e2a80a_857702d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-20T02:13:14Z",
+      "side": 1,
+      "message": "Missed these 2\n\t\tcase \"dut.camerabox.facing\":\n\t\tcase \"dut.camerabox.light\":",
+      "revId": "78ea26a5d58ec48d6da9c03656aa1e5150b02449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec0fb1d1_0b51fe29",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-20T02:13:14Z",
+      "side": 1,
+      "message": "case \"dut.camerabox.facing\":\n\t\tcase \"dut.camerabox.light\":",
+      "revId": "78ea26a5d58ec48d6da9c03656aa1e5150b02449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
