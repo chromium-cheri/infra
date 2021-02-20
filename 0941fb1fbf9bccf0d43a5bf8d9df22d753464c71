@@ -63,6 +63,30 @@
       },
       "revId": "0941fb1fbf9bccf0d43a5bf8d9df22d753464c71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce5cebb_bbdccd2b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-02-20T03:16:35Z",
+      "side": 1,
+      "message": "Chat offline and Eshwar will create another CL for patch it:\n\nfor ls :\u003d range lses {\n   if ls.GetName() !\u003d machinelse.Name {\n       here error\n   }\n}",
+      "parentUuid": "59cbb6df_0795bbc4",
+      "range": {
+        "startLine": 1277,
+        "startChar": 5,
+        "endLine": 1277,
+        "endChar": 59
+      },
+      "revId": "0941fb1fbf9bccf0d43a5bf8d9df22d753464c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
