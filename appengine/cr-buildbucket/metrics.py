@@ -262,7 +262,7 @@ def set_build_count_metric_async(
   q = model.Build.query(
       model.Build.bucket_id == bucket_id,
       model.Build.tags == 'builder:%s' % builder,
-      model.Build.status_legacy == status,
+      model.Build.status == status,
       model.Build.experimental == experimental,
   )
   try:
@@ -285,7 +285,7 @@ def set_build_latency(bucket_id, bucket_field, builder, must_be_never_leased):
   q = model.Build.query(
       model.Build.bucket_id == bucket_id,
       model.Build.tags == 'builder:%s' % builder,
-      model.Build.status_legacy == model.BuildStatus.SCHEDULED,
+      model.Build.status == model.BuildStatus.SCHEDULED,
       model.Build.experimental == False,
   )
   if must_be_never_leased:
