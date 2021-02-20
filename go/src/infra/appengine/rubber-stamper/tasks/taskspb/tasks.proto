@@ -29,6 +29,9 @@ message ChangeReviewTask {
   int64 cherry_pick_of_change = 7;
   // The number of revisions.
   int64 revisions_count = 8;
+  // The initial revision of the change. This is provided only when the CL is a
+  // cherry-pick.
+  string initial_revision = 9;
   // Timestamp of when the change was created.
   google.protobuf.Timestamp created = 11;
 }

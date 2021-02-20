@@ -53,6 +53,16 @@ func EnqueueChangeReviewTask(ctx context.Context, host string, cl *gerritpb.Chan
 	}
 	dedupKey := fmt.Sprintf("change(%s,%d,%s)", t.Host, t.Number, t.Revision)
 
+	// Cherry-pick cls preprocessing: get the first revision id of cherry-picks.
+	if cl.CherryPickOfChange != 0 {
+		for rev := range cl.Revisions {
+			if cl.Revisions[rev].Number == 1 {
+				t.InitialRevision = rev
+			}
+		}
+	}
+
+	// Add task to queue.
 	return tq.AddTask(ctx, &tq.Task{
 		Payload:          t,
 		Title:            dedupKey,
