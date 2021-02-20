@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a475195e_33033567",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build-configs.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-20T03:34:12Z",
+      "side": 1,
+      "message": "Can you add a comment to show what\u0027s the format of `service.GetName()`?",
+      "revId": "18e3f97ba6b19968909cb2f3502976fa5b8be2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "179d1d6c_523a024c",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build-configs.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-20T03:34:12Z",
+      "side": 1,
+      "message": "I added a comment in below that we can use a function to return the \u0027role\u0027 and \u0027peer\u0027, then we pass them to two functions to generate nginx and keepalived conf respectively.",
+      "revId": "18e3f97ba6b19968909cb2f3502976fa5b8be2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d464a47c_a68078a6",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-20T03:34:12Z",
+      "side": 1,
+      "message": "How about this?\n  services, err:\u003d getCachingServices() // get all caching services, not just for current node.\n  if err!\u003dnil {\n    return err\n  }\n  svc, ok :\u003d findSvcForNode(services, nodeIP)\n  if ok {\n    role, peer :\u003d getNodeRole(svc, nodeIP)\n    genKeepalivedConf(role, peer, svc.Vip)\n    genNginxConf(role, peer, svc.Port, *cacheSizeGB)\n    \n  } else {\n    // Generate no-op conf here.\n  }\n  // Write content to file here.",
+      "revId": "18e3f97ba6b19968909cb2f3502976fa5b8be2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dfd114c_39543e7e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/ufs-hook.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-20T03:34:12Z",
+      "side": 1,
+      "message": "Pass the node IP via a parameter. We should reduce the cross file reference of a package level var.",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 11
+      },
+      "revId": "18e3f97ba6b19968909cb2f3502976fa5b8be2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

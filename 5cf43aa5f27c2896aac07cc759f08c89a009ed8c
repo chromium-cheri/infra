@@ -496,6 +496,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52fe08e7_72b797da",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-02-20T03:34:12Z",
+      "side": 1,
+      "message": "In either way, we need two sets of yaml files: either configmap + daemonset, or two dasemonsets.\n\nIf we use configmap, when we change the cache size, we need to apply the configmap first, then still need to restart PODs. (init containers will only run when we start a POD). \n\nWe can resolve the duplication issue in two similar daemonsets by using starlark to generate them from a \u0027.star\u0027 file.",
+      "parentUuid": "61cdbd8d_4af6fd3e",
+      "revId": "5cf43aa5f27c2896aac07cc759f08c89a009ed8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba482ee7_fc85e92f",
         "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
         "patchSetId": 13
