@@ -1,10 +1,10 @@
-// Copyright 2018 The Chromium OS Authors. All rights reserved.
+// Copyright 2019 The Chromium OS Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 syntax = "proto2";
 
 package chrome.chromeos_infra.skylab.proto.inventory;
-option go_package = ".;inventory";
+option go_package = "infra/libs/skylab/inventory;inventory";
 
 // This proto definition describes the on-disk configuration data describing the
 // ChromeOS skylab inventory. This is _not_ intended to be used as an API
@@ -12,7 +12,7 @@ option go_package = ".;inventory";
 // whenever strict checking is desired, and the proto definition can change
 // relatively freely in the future.
 
-import "common.proto";
+import "infra/libs/skylab/inventory/common.proto";
 
 // NEXT TAG: 4
 message Device {
