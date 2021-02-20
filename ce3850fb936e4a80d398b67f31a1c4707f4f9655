@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "566d72a9_2886be70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-02-20T07:45:35Z",
+      "side": 1,
+      "message": "The current metric is broken.\n\nIt affects all projects, but here is a view for Fuchsia.\nhttps://viceroy.corp.google.com/geo/alert?condition\u003dHighBuildStartLatency\u0026module\u003dturquoise-infra-platform-alerts\u0026user\u003dturquoise-infra-platform-team\n\nI don\u0027t know if we should push this now or monday? LMK",
+      "revId": "ce3850fb936e4a80d398b67f31a1c4707f4f9655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

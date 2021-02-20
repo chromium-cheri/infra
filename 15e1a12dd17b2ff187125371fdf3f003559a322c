@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e7756f7_ae84ddc9",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-02-20T07:45:35Z",
+      "side": 0,
+      "message": "JFYI, this is kinda backward-incompatible change, but it\u0027s ok to break it due to the hard-coded statuses in the parent call. Here is why.\n\n--------------------------------------------\nThis is to update BUILD_COUNT_EXPERIMENTAL, which is to count # of experimental builds per status.\n\nThis function was already fragile. There is no guarantee that the v2 equivalent of v1 status is always equal. For example,\n- v1[\u0027COMPLETED\u0027] \u003d\u003d v2[\u0027SUCCESS\u0027]\n- v1[\u0027SCHEDULED\u0027] \u003d\u003d v2[\u0027SCHEDULED\u0027]\n\nIf the input status was \u0027SUCCESS\u0027, then this logic will report 0 count with \u0027SUCCESS\u0027.\nNote that, at L277, it uses str(v2_status) not str(v1_status). Therefore, this function should only be used for those statuses, of which values are the same between v1 and v2, like SCHEDULED and STARTED. Fortunately, The parent call hard-coded \u0027SCHEDULED\u0027 and \u0027STARTED\u0027 for this function. (They are such statuses of which v1 and v2 values are the same)\n\nAfter this patch, this function can actually return a correct value. It is not backward-incompatible, as it will report a correct count. However, I don\u0027t think we will ever update the parent call of this function to report this count per v2 statuses other than \u0027SCHEDULED\u0027 and \u0027STARTED\u0027. If we ever want to make this metric more useful, we may do it in go.",
+      "range": {
+        "startLine": 265,
+        "startChar": 6,
+        "endLine": 265,
+        "endChar": 42
+      },
+      "revId": "15e1a12dd17b2ff187125371fdf3f003559a322c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
