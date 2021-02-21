@@ -162,7 +162,7 @@ func doParsingStep(ctx context.Context, c *testCmd, ac *api.Client) (err error) 
 
 func updateHostStatus(ctx context.Context, ac *api.Client, c *testCmd, r *atutil.Result) {
 	if !c.runReset && !r.Success() {
-		sendHostStatus(ctx, ac, c.hosts, event.HostNeedsReset)
+		sendHostStatus(ctx, ac, c.hosts, event.HostNeedsRepair)
 		return
 	}
 	shouldReboot := r.Aborted ||
