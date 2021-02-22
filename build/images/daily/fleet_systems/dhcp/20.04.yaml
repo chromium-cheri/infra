@@ -1,0 +1,7 @@
+name: fleet_systems/dhcp/20.04
+extends: ../../../base.yaml
+
+dockerfile: ../../../../../docker/fleet_systems/dhcp/20.04.Dockerfile
+contextdir: ../../../../../docker/fleet_systems/dhcp/include
+imagepins: ../../../../../docker/fleet_systems/dhcp/pins.yaml
+deterministic: false
