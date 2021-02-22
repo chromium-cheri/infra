@@ -1,0 +1,8 @@
+comment: "12.04's dhcpd doesn't like running as non-root, use 14.04 instead"
+name: fleet_systems/dhcp/14.04
+extends: ../../../base.yaml
+
+dockerfile: ../../../../../docker/fleet_systems/dhcp/14.04.Dockerfile
+contextdir: ../../../../../docker/fleet_systems/dhcp
+imagepins: ../../../../../docker/fleet_systems/dhcp/pins.yaml
+deterministic: false
