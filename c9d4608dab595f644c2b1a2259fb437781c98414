@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "091cad26_5b2417bc",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1438672
+      },
+      "writtenOn": "2021-02-22T19:02:55Z",
+      "side": 1,
+      "message": "The comment is just documenting why/when dev changed from the default replica names.\n\ndb_replica_prefix should match NEW_REPLICA_PREFIX. Fixed.",
+      "parentUuid": "6c4e08ce_026741ed",
+      "range": {
+        "startLine": 340,
+        "startChar": 4,
+        "endLine": 340,
+        "endChar": 76
+      },
+      "revId": "c9d4608dab595f644c2b1a2259fb437781c98414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fcff50f_64291f3e",
@@ -72,6 +96,30 @@
       "writtenOn": "2021-02-20T00:56:56Z",
       "side": 1,
       "message": "dev?",
+      "range": {
+        "startLine": 13,
+        "startChar": 24,
+        "endLine": 13,
+        "endChar": 31
+      },
+      "revId": "c9d4608dab595f644c2b1a2259fb437781c98414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60e9a2b5_bfd8c414",
+        "filename": "appengine/monorail/tools/backups/restore.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1438672
+      },
+      "writtenOn": "2021-02-22T19:02:55Z",
+      "side": 1,
+      "message": "I\u0027ll change that in a local only copy, I was aiming to modify things to more closely match the docs (which have the default as staging) and be ready to use off the bat.",
+      "parentUuid": "2fcff50f_64291f3e",
       "range": {
         "startLine": 13,
         "startChar": 24,
