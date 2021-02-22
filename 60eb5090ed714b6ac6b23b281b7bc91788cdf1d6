@@ -140,6 +140,30 @@
       },
       "revId": "60eb5090ed714b6ac6b23b281b7bc91788cdf1d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21af6acb_555a9edd",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/rejections.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-22T18:32:34Z",
+      "side": 1,
+      "message": "you were right. I\u0027ve documented the reasons. PTAL",
+      "parentUuid": "2bbb7664_b1414767",
+      "range": {
+        "startLine": 82,
+        "startChar": 45,
+        "endLine": 82,
+        "endChar": 66
+      },
+      "revId": "60eb5090ed714b6ac6b23b281b7bc91788cdf1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
