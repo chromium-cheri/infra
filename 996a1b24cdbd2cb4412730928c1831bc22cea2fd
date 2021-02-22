@@ -52,6 +52,24 @@
       "parentUuid": "d352feb2_b7b290a4",
       "revId": "996a1b24cdbd2cb4412730928c1831bc22cea2fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27df05fd_3d76be2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-02-22T16:25:34Z",
+      "side": 1,
+      "message": "could we just build it using Go modules? Then no special work would be needed to get any dependencies\ne.g. this works locally. I don\u0027t know how to achieve this in 3pp\n\ntmp\u003d/some/tmp/dir\nmyrepo\u003dhttps://chromium.googlesource.com/external/github.com/grpc/grpc-go\n\ngit clone ${myrepo} ${tmp}\ncd ${tmp}/grpc-go/cmd/protoc-gen-go-grpc\ngo build\n# then binary exists at ${tmp}/cmd/protoc-gen-go-grpc/cmd/protoc-gen-go-grpc",
+      "parentUuid": "442aade2_5b0cbaf6",
+      "revId": "996a1b24cdbd2cb4412730928c1831bc22cea2fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
