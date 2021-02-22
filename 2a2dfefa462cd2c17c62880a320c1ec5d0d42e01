@@ -16,6 +16,24 @@
       "message": "LGTM, I assume you know the drill of deploying this, right?",
       "revId": "2a2dfefa462cd2c17c62880a320c1ec5d0d42e01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d25f0a14_cf071240",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-02-22T17:40:05Z",
+      "side": 1,
+      "message": "it\u0027s the same as how to deploy dispatch.yaml?\n\nI will deploy python w/o traffic migration. It will still update index.yaml and spin up the new index. After 10 mins, I will check the datastore console to ensure that it started building the index, and then migrate traffic?\n\nIs this correct?",
+      "parentUuid": "54417cf1_415f6f1c",
+      "revId": "2a2dfefa462cd2c17c62880a320c1ec5d0d42e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
