@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3b8fcf2_d488ccfa",
+        "filename": "build/images/daily/fleet_systems/dhcp/12.04.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-02-22T22:11:14Z",
+      "side": 1,
+      "message": "I\u0027ll maintain 14.04 to 20.04 and put logic into the recipe to handle above and below those with the closest targets.",
+      "parentUuid": "21b612f4_f9013ed3",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 76
+      },
+      "revId": "363cea2d69a3b613c05aec47c600b8b2daba5003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fd5dcd9_8af1a939",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-22T21:37:06Z",
       "side": 1,
       "message": "nit: I believe this can be omitted, `contextdir` defaults to the directory with the Dockerfile.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 52
+      },
+      "revId": "363cea2d69a3b613c05aec47c600b8b2daba5003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5640be25_f99ed5e6",
+        "filename": "build/images/daily/fleet_systems/dhcp/12.04.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-02-22T22:11:14Z",
+      "side": 1,
+      "message": "Yep, you\u0027re right.",
+      "parentUuid": "2fd5dcd9_8af1a939",
       "range": {
         "startLine": 6,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c121f2_90de0fe1",
+        "filename": "build/images/daily/fleet_systems/dhcp/12.04.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-02-22T22:11:14Z",
+      "side": 1,
+      "message": "Nice, I was uneasy about maintaining a stagnant pin over time.  Thanks.",
+      "parentUuid": "16d1e245_06b5f08e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "363cea2d69a3b613c05aec47c600b8b2daba5003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "053a76b2_fa9a7a00",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-02-22T21:37:06Z",
       "side": 1,
       "message": "nit: it might be better to do a single RUN with \u0026\u0026:\n\nRUN apt-get update \u0026\u0026 \\\n    apt-get dist-upgrade -y \u0026\u0026 \\\n    ...\n\nEach \"RUN\" in Dockerfile produces a separate image layer. I think in this case it will be just extra overhead.\n\nSee also https://docs.docker.com/develop/develop-images/dockerfile_best-practices/#run",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "363cea2d69a3b613c05aec47c600b8b2daba5003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa25fe8_8d361770",
+        "filename": "docker/fleet_systems/dhcp/14.04.Dockerfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-02-22T22:11:14Z",
+      "side": 1,
+      "message": "Yeah outside work I like to keep them separate so I can tell which part broke.  I use certain techniques to keep the image size down by removing the intermediates.  Since this is automated it doesn\u0027t make much sense to keep this much \"debug\" info.",
+      "parentUuid": "053a76b2_fa9a7a00",
       "range": {
         "startLine": 5,
         "startChar": 0,
