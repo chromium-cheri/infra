@@ -110,6 +110,30 @@
       },
       "revId": "33b76391d5e381ed2eeb00c538be153a7d00ee2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be837c22_43168a97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-02-22T18:10:23Z",
+      "side": 1,
+      "message": "\u003e Just so this is clear to me -- this is how the dependencies will look like in the codebase?\n\u003e \n\nThis would be the \u0027source of truth\u0027 location of the files. The import path (in go code) would just be \"go.chromium.org/infra/blah\", which is what you\u0027d expect.\n\n\"go.chromium.org/infra/blah\" SHOULD redirect to the correct docs location when hit from a browser. Probably.\n\n\u003e If that\u0027s the case then I\u0027m deeply uncomfortable with dependencies that look like this in the codebase. It\u0027s going to be very hard to convince a lot of folks that this would be workable?\n\u003e \n\u003e How hard would it be for us to have a proper proxy in place for this? Maybe something like a reverse proxy that has a static mapping between a module URL and these fully expanded names (so that we don\u0027t have to write those out fully)? Or are we saying these already exist and we just use `go.chromium.org/...` dependencies and they should \"just work\" -- in that case I think we\u0027re fine?\n\u003e \n\u003e I see that this change is pretty large, and that we may need to actually communicate this early, but I\u0027m supportive of this direction if this means we can get away from relying solely on the GOPATH approach in the future.\n\u003e \n\u003e PS. Where is the vanity config for the dependencies?\n\nThis is in a different repo (infra_internal, I think).\n\n\nAnother problem which vadimsh pointed out to me after I uploaded this CL is that even though the go meta import docs claim that subdirectories work for redirection, this is unlikely to work for GOPATH based sources (which this would still be, even in this state). This means that `pkg.go.dev` (aka `godoc.org`) would likely work, but `go get` and `go install` would not. To fix this the repos would have to be converted somehow to use modules.",
+      "parentUuid": "a663471f_5ba21254",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 77
+      },
+      "revId": "33b76391d5e381ed2eeb00c538be153a7d00ee2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
