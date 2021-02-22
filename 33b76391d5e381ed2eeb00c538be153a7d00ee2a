@@ -87,6 +87,29 @@
       "parentUuid": "a6041aa9_48270e69",
       "revId": "33b76391d5e381ed2eeb00c538be153a7d00ee2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a663471f_5ba21254",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-22T09:06:04Z",
+      "side": 1,
+      "message": "Just so this is clear to me -- this is how the dependencies will look like in the codebase?\n\nIf that\u0027s the case then I\u0027m deeply uncomfortable with dependencies that look like this in the codebase. It\u0027s going to be very hard to convince a lot of folks that this would be workable?\n\nHow hard would it be for us to have a proper proxy in place for this? Maybe something like a reverse proxy that has a static mapping between a module URL and these fully expanded names (so that we don\u0027t have to write those out fully)? Or are we saying these already exist and we just use `go.chromium.org/...` dependencies and they should \"just work\" -- in that case I think we\u0027re fine?\n\nI see that this change is pretty large, and that we may need to actually communicate this early, but I\u0027m supportive of this direction if this means we can get away from relying solely on the GOPATH approach in the future.\n\nPS. Where is the vanity config for the dependencies?",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 77
+      },
+      "revId": "33b76391d5e381ed2eeb00c538be153a7d00ee2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
