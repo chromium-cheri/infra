@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c39af281_1ae289dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-22T22:36:35Z",
+      "side": 1,
+      "message": "Seems fine... \n\nThe production image will be built by https://ci.chromium.org/p/infra-internal/builders/prod/infra-docker-images-daily",
+      "revId": "c1475a1a5942e4e68ce56ff81a180238b76986e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
