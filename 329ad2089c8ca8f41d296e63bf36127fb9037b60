@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3184dfe6_0c60758f",
+        "filename": "appengine/cr-buildbucket/fix_legacy_status.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-02-22T22:54:42Z",
+      "side": 1,
+      "message": "nit: 2021",
+      "revId": "329ad2089c8ca8f41d296e63bf36127fb9037b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9092aae4_e068dc8d",
+        "filename": "appengine/cr-buildbucket/fix_legacy_status.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-02-22T22:54:42Z",
+      "side": 1,
+      "message": "this will run over all 1.5 years worth of builds. Can we limit to just builds in the last month?\nbuild.id can definitely be used for this.",
+      "revId": "329ad2089c8ca8f41d296e63bf36127fb9037b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
