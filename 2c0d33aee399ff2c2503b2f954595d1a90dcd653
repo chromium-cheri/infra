@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e1febb7_fa58dcc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-02-22T06:42:54Z",
+      "side": 1,
+      "message": "Sadly this workaround doesn\u0027t work on linux-arm64; that image doesn\u0027t have \"aclocal-1.9\".\n",
+      "revId": "2c0d33aee399ff2c2503b2f954595d1a90dcd653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
