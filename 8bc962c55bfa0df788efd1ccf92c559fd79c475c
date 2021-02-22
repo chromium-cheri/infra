@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ff8b0b_600d7055",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2021-02-22T19:47:41Z",
+      "side": 1,
+      "message": "I removed the calculation of find initial revision\u0027s id because I found out that in `ListFiles` api it supports using patchset number as the `base` parameter.",
+      "revId": "8bc962c55bfa0df788efd1ccf92c559fd79c475c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
