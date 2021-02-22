@@ -512,6 +512,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59fd21ef_426b696f",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-22T20:59:44Z",
+      "side": 1,
+      "message": "I see. I have updated the CL.",
+      "parentUuid": "52fe08e7_72b797da",
+      "revId": "5cf43aa5f27c2896aac07cc759f08c89a009ed8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba482ee7_fc85e92f",
