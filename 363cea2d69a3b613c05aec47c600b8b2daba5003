@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b612f4_f9013ed3",
+        "filename": "build/images/daily/fleet_systems/dhcp/12.04.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-22T21:37:06Z",
+      "side": 1,
+      "message": "This file seems identical to 14.04.yaml, I don\u0027t think it is useful to have it (and conflicting names would be a problem anyway).",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 76
+      },
+      "revId": "363cea2d69a3b613c05aec47c600b8b2daba5003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fd5dcd9_8af1a939",
+        "filename": "build/images/daily/fleet_systems/dhcp/12.04.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-22T21:37:06Z",
+      "side": 1,
+      "message": "nit: I believe this can be omitted, `contextdir` defaults to the directory with the Dockerfile.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 52
+      },
+      "revId": "363cea2d69a3b613c05aec47c600b8b2daba5003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d1e245_06b5f08e",
+        "filename": "build/images/daily/fleet_systems/dhcp/12.04.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-22T21:37:06Z",
+      "side": 1,
+      "message": "Please use https://chromium.googlesource.com/infra/infra/+/refs/heads/master/build/images/pins.yaml and just add missing Ubuntu images there. It is automatically kept up-to-date by https://ci.chromium.org/p/infra-internal/builders/prod/infra-images-pins-roller.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "363cea2d69a3b613c05aec47c600b8b2daba5003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "053a76b2_fa9a7a00",
+        "filename": "docker/fleet_systems/dhcp/14.04.Dockerfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-22T21:37:06Z",
+      "side": 1,
+      "message": "nit: it might be better to do a single RUN with \u0026\u0026:\n\nRUN apt-get update \u0026\u0026 \\\n    apt-get dist-upgrade -y \u0026\u0026 \\\n    ...\n\nEach \"RUN\" in Dockerfile produces a separate image layer. I think in this case it will be just extra overhead.\n\nSee also https://docs.docker.com/develop/develop-images/dockerfile_best-practices/#run",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "363cea2d69a3b613c05aec47c600b8b2daba5003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
