@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f88e47f1_7d072245",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-22T08:54:47Z",
+      "side": 1,
+      "message": "Only because I wanted to be able to test it. I suspect you\u0027re right it\u0027s simpler to also hard-code this in the test. Fixed.",
+      "parentUuid": "9448cd5b_8e29f869",
+      "revId": "68bf2e4a3fb1675bf761df596a82eb1de321b579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd00d7bb_665bfedf",
@@ -84,6 +102,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0e0a3430_8595be08",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-22T08:54:47Z",
+      "side": 1,
+      "message": "Ah, forgot about logging.Errorf(...) -- fixed.\n\nI keep forgetting whether I need to add a \\n when using logging.Errorf(...) -- seems I shouldn\u0027t need to do that anymore.",
+      "parentUuid": "9d2a14f8_2fd8f7cf",
+      "range": {
+        "startLine": 169,
+        "startChar": 23,
+        "endLine": 169,
+        "endChar": 24
+      },
+      "revId": "68bf2e4a3fb1675bf761df596a82eb1de321b579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "06aef537_0da7bb13",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/job_format.go",
         "patchSetId": 1
@@ -95,6 +137,24 @@
       "writtenOn": "2021-02-19T22:12:27Z",
       "side": 1,
       "message": "I know this is used already throughout the codebase, but: why not just fmt.Errorf?\n\nDo you actually like the stack traces? I personally prefer to lean on high quality errors being bubbled up the stack manually, but you\u0027re allowed to like staring at stack traces and guessing what they imply ;)\n\nI suppose I should remember to use these nonstandard helpers instead, to stay consistent?",
+      "revId": "68bf2e4a3fb1675bf761df596a82eb1de321b579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22295498_973843ec",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_format.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-22T08:54:47Z",
+      "side": 1,
+      "message": "I don\u0027t feel strongly either way, but this is consistent with the rest of the tools from the infrastructure team. What\u0027s good with this is the following:\n\n- When getting bug reports, we can ask for the stack traces. That would be helpful for the debugger (us) but might be annoying (for users).\n\n- It makes imbuing additional data consistent. If this is being used in multiple places, it\u0027s easier to determine how it\u0027s being used and what could be happening.\n\nAgain, I don\u0027t feel strongly either way, but slightly preferred being consistent with the rest of the tooling.",
+      "parentUuid": "06aef537_0da7bb13",
       "revId": "68bf2e4a3fb1675bf761df596a82eb1de321b579",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ee440b8_f37633ee",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_format.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-22T08:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "125aae73_0e34ab34",
+      "revId": "68bf2e4a3fb1675bf761df596a82eb1de321b579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "718fea00_d507e954",
@@ -129,6 +207,30 @@
       "writtenOn": "2021-02-19T16:41:21Z",
       "side": 1,
       "message": "simpler, e.g. any of\n- path.Join(\"job\", legacyJobID)\n- fmt.Sprintf(\"job/%s\", legacyJobID)\n- \"job/\" + legacyJobID",
+      "range": {
+        "startLine": 47,
+        "startChar": 11,
+        "endLine": 47,
+        "endChar": 58
+      },
+      "revId": "68bf2e4a3fb1675bf761df596a82eb1de321b579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d250abcb_67898b9d",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_format.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-22T08:54:47Z",
+      "side": 1,
+      "message": "\u003e simpler, e.g. any of\n\u003e - path.Join(\"job\", legacyJobID)\n\u003e - fmt.Sprintf(\"job/%s\", legacyJobID)\n\u003e - \"job/\" + legacyJobID\n\nI like the last one most. 😊",
+      "parentUuid": "718fea00_d507e954",
       "range": {
         "startLine": 47,
         "startChar": 11,
@@ -158,6 +260,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "97e03b2f_58123040",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_format.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-22T08:54:47Z",
+      "side": 1,
+      "message": "Good point. I was overthinking that we\u0027d like to be able to test/configure the legacy service ID. This certainly makes it simpler, thanks!",
+      "parentUuid": "5a44f31e_c7311ce3",
+      "revId": "68bf2e4a3fb1675bf761df596a82eb1de321b579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5c167dc9_b2cb263c",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/job_format_test.go",
         "patchSetId": 1
@@ -169,6 +289,24 @@
       "writtenOn": "2021-02-19T22:12:27Z",
       "side": 1,
       "message": "Have you all heard of table-driven tests? (https://github.com/golang/go/wiki/TableDrivenTests)\n\nThey make these tests much less copy-pasta during writing, and a lot easier to maintain and organize in the future.\n\n(not for this CL, but something I hope you all consider at some point.)",
+      "revId": "68bf2e4a3fb1675bf761df596a82eb1de321b579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7356819f_95531b08",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_format_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-22T08:54:47Z",
+      "side": 1,
+      "message": "Yes, I have. I\u0027m fine either way, though goconvey has some nice features for iterative development that makes me prefer it slightly. I\u0027m also used to the BDD-style development from previous experience, so that when tests fail on assertions, I can see the nesting of the feature being tested.\n\nThis is also consistent with other tooling in the infra repository, so I\u0027m keeping it consistent with the rest of the tooling too.",
+      "parentUuid": "5c167dc9_b2cb263c",
       "revId": "68bf2e4a3fb1675bf761df596a82eb1de321b579",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
