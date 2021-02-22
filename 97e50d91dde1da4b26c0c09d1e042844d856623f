@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40656467_cbd6d5cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-22T18:48:28Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "97e50d91dde1da4b26c0c09d1e042844d856623f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fc0f226_03a6bd20",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-22T18:48:28Z",
+      "side": 1,
+      "message": "don\u0027t need the ok, this is fine\n\nif dutStatesForRepairTask[s] {",
+      "range": {
+        "startLine": 306,
+        "startChar": 5,
+        "endLine": 306,
+        "endChar": 10
+      },
+      "revId": "97e50d91dde1da4b26c0c09d1e042844d856623f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
