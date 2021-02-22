@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d18a4e15_c01e46f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-02-22T18:47:36Z",
+      "side": 1,
+      "message": "You\u0027ve gone beyond my ken. This is vadim\u0027s/foundation\u0027s realm.",
+      "revId": "c95516a2a0f8443d645f99546f20c49a81ef5868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0308bba4_e1b21414",
+        "filename": "docker/fleet_systems/dhcp/include/dhcpd_test.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-02-22T18:47:36Z",
+      "side": 1,
+      "message": "You\u0027re adding references to labs\u0027 network configs to the public infra repo. That seems less than ideal, both from a security PoV and from a maintainability PoV (what sysadmin would think to update a file in infra/infra.git if any of this changed?)\n\nCan you add this file to chrome-golo.git instead, and fetch + invoke it at runtime from the recipe?",
+      "revId": "c95516a2a0f8443d645f99546f20c49a81ef5868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
