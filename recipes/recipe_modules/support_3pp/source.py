@@ -337,30 +337,33 @@ def _generate_download_manifest(api, spec, checkout_dir,
                     checkout_dir, ext=source_method_pb.extension or '.tar.gz')
 
   elif method_name == 'script':
-    # version is already in env as $_3PP_VERSION
     script = spec.pkg_dir.join(source_method_pb.name[0])
-    args = map(str, source_method_pb.name[1:]) + ['get_url']
-    result = run_script(
-        api,
-        script,
-        *args,
-        stdout=api.json.output(),
-        step_test_data=lambda: api.json.test_api.output_stream({
-            'url': ['https://some.internet.example.com/%s' % (
-                spec.cipd_pkg_name,)],
-            'ext': '.test',
-            'name': ['test_source']
-        }))
-    source_uri, ext = result.stdout['url'], result.stdout['ext']
-    # Setting source artifact name is optional, used by `pip_bootstrap`.
-    artifact_names = result.stdout.get('name')
-    # Verify source_uri and artifact_names are equal length, if present.
-    if artifact_names:
-      assert len(source_uri) == len(
-          artifact_names
-      ), 'Number of download URLs should be equal to number of artifacts.'
-    return Manifest(
-        'url', source_uri, checkout_dir, ext=ext, artifact_names=artifact_names)
+    if source_method_pb.use_fetch_raw_workflow:
+      return Manifest('script', script, checkout_dir)
+    else:
+      # version is already in env as $_3PP_VERSION
+      args = map(str, source_method_pb.name[1:]) + ['get_url']
+      result = run_script(
+          api,
+          script,
+          *args,
+          stdout=api.json.output(),
+          step_test_data=lambda: api.json.test_api.output_stream({
+              'url': ['https://some.internet.example.com/%s' % (
+                  spec.cipd_pkg_name,)],
+              'ext': '.test',
+              'name': ['test_source']
+          }))
+      source_uri, ext = result.stdout['url'], result.stdout['ext']
+      # Setting source artifact name is optional, used by `pip_bootstrap`.
+      artifact_names = result.stdout.get('name')
+      # Verify source_uri and artifact_names are equal length, if present.
+      if artifact_names:
+        assert len(source_uri) == len(
+            artifact_names
+        ), 'Number of download URLs should be equal to number of artifacts.'
+      return Manifest(
+          'url', source_uri, checkout_dir, ext=ext, artifact_names=artifact_names)
 
   else:  # pragma: no cover
     assert False, 'Unknown source type %r' % (method_name,)
@@ -385,6 +388,10 @@ def _download_source(api, download_manifest):
       else:  # pragma: no cover
         artifact = download_manifest.artifact_names[i]
       api.url.get_file(uri, api.path.join(download_manifest.path, artifact))
+  elif download_manifest.protocol == 'script':
+    script = download_manifest.source_uri
+    args = map(str, source_method_pb.name[1:]) + ['checkout', download_manifest.path]
+    run_script(api, script, *args)
   else:  # pragma: no cover
     assert False, 'Unknown download protocol  %r' % (protocol,)
 
@@ -524,3 +531,6 @@ def _source_checkout(api,
                               spec.pkg_dir.join(*(patch_dir.split('/'))), '*'))
     with api.context(cwd=checkout_dir):
       api.git('apply', '-v', *patches)
+
+
+def _do_script_checkout()
