@@ -262,8 +262,7 @@ def set_build_count_metric_async(
     bucket_id, bucket_field, builder, status, experimental
 ):
   q = model.Build.query(
-      model.Build.bucket_id == bucket_id,
-      model.Build.tags == 'builder:%s' % builder,
+      model.Build.builder_id == '%s/%s' % (bucket_id, builder),
       model.Build.status == status,
       model.Build.experimental == experimental,
   )
@@ -284,8 +283,7 @@ def set_build_count_metric_async(
 @ndb.tasklet
 def set_build_latency(bucket_id, bucket_field, builder, must_be_never_leased):
   q = model.Build.query(
-      model.Build.bucket_id == bucket_id,
-      model.Build.tags == 'builder:%s' % builder,
+      model.Build.builder_id == '%s/%s' % (bucket_id, builder),
       model.Build.status == common_pb2.SCHEDULED,
       model.Build.experimental == False,
   )

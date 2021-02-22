@@ -47,7 +47,7 @@ indexes:
 # Build lease/start latency monitoring.
 - kind: Build
   properties:
-  - name: bucket_id
+  - name: builder_id
   - name: experimental
   - name: status_v2
   - name: never_leased
@@ -66,9 +66,8 @@ indexes:
 # metrics.set_build_latency needs this index
 - kind: Build
   properties:
-  - name: bucket_id
+  - name: builder_id
   - name: experimental
   - name: never_leased
   - name: status_v2
-  - name: tags
   - name: create_time
