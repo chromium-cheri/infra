@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40d65101_06926e75",
+        "filename": "go/src/infra/cros/cmd/lucifer/testcmd_steps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-22T18:32:17Z",
+      "side": 1,
+      "message": "Do we need to change this at all?  This isn\u0027t being used in the Fleet labs, only in moblab.  We don\u0027t want to affect moblab if possible.\n\nIf we were using this in Fleet lab, we would want to always return HostReady.  We don\u0027t want to repair for test failures.",
+      "range": {
+        "startLine": 163,
+        "startChar": 5,
+        "endLine": 163,
+        "endChar": 21
+      },
+      "revId": "9ecf13009b2092262dc8e82fb1d745aedfb81482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
