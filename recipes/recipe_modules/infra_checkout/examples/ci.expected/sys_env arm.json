@@ -134,17 +134,6 @@
   },
   {
     "cmd": [
-      "vpython",
-      "-u",
-      "[CACHE]/infra_gclient_with_go/infra/go/env.py",
-      "echo",
-      "$GOPATH"
-    ],
-    "cwd": "[CACHE]/infra_gclient_with_go",
-    "name": "echo"
-  },
-  {
-    "cmd": [
       "go",
       "test",
       "infra/..."
