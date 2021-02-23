@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9929845_a6cbbb01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2021-02-23T21:29:35Z",
+      "side": 1,
+      "message": "This was enabled in the first place to support some changes in autotest (As well as enforce a better client/server sync).\n\nIts caused several bugs with the status.log on longer tests, as well as other test stability issues. The original CL that required this (some python3 changes in autotest) will be cherry-picked back several branches instead. This issue will become a main focus for core automation/fleet in the following Q",
+      "revId": "4af4342b95359525ed1e86b403fe9116abfa02af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
