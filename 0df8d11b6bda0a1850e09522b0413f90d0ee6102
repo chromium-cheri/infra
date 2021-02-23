@@ -39,6 +39,30 @@
       },
       "revId": "0df8d11b6bda0a1850e09522b0413f90d0ee6102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ef9d3a_63ddc6c0",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-23T00:41:25Z",
+      "side": 1,
+      "message": "I can just do \"override_go_version \u003d None\" instead (bootstrap.py uses 1.15.8 by default)?",
+      "parentUuid": "73f18081_09d790a5",
+      "range": {
+        "startLine": 155,
+        "startChar": 29,
+        "endLine": 155,
+        "endChar": 35
+      },
+      "revId": "0df8d11b6bda0a1850e09522b0413f90d0ee6102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
