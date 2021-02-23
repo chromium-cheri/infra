@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "557b8f7e_7d36b9af",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-02-23T19:09:15Z",
+      "side": 1,
+      "message": "nit: replace with \nhttps://console.cloud.google.com/gcr/images/chops-public-images-prod/GLOBAL/fleet_systems/dhcp",
+      "revId": "8d3867e3fd7b591604d15673098f11b538ccab3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62a610a4_35294541",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-02-23T19:09:15Z",
+      "side": 1,
+      "message": "nit: replace with either\nhttps://chromium.googlesource.com/infra/infra/+/master/build/images/daily/fleet_systems/dhcp\nor\nhttps://source.chromium.org/chromium/infra/infra/+/master:build/images/daily/fleet_systems/dhcp/",
+      "revId": "8d3867e3fd7b591604d15673098f11b538ccab3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a71286a7_ce54c75e",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-02-23T19:09:15Z",
+      "side": 1,
+      "message": "Insert a api.python.succeeeding_step() call to warn that it\u0027s falling back to 18.04?",
+      "revId": "8d3867e3fd7b591604d15673098f11b538ccab3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
