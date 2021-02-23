@@ -16,6 +16,63 @@
       "message": "https://ci.chromium.org/swarming/task/51e953726f2a7f10?server\u003dchrome-swarming.appspot.com",
       "revId": "ad4a27fbefeada3c6347bd11808890a68c2c2606",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9821ab6f_0897cadc",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-02-23T22:08:03Z",
+      "side": 1,
+      "message": "FWIW, there\u0027s a way of turning a step into a \"warning\" step. eg:\nhttps://source.chromium.org/chromium/chromium/tools/build/+/master:recipes/recipes/v8/auto_tag.py;drc\u003df946f76947daa884a89e3c6ea922be6cedb8bf0f;l\u003d202\n\nBut IDK if it even works. You\u0027re welcome to try it out. lgtm either way tho",
+      "range": {
+        "startLine": 76,
+        "startChar": 15,
+        "endLine": 76,
+        "endChar": 22
+      },
+      "revId": "ad4a27fbefeada3c6347bd11808890a68c2c2606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76ca5ca1_28bf6dad",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-02-23T22:08:03Z",
+      "side": 1,
+      "message": "it\u0027d be a good idea to throw a \"api.post_process(post_process.StatusSuccess),\" at the bottom of this test, just to ensure that it passes",
+      "revId": "ad4a27fbefeada3c6347bd11808890a68c2c2606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58fcec40_4b103b84",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-02-23T22:08:03Z",
+      "side": 1,
+      "message": "Same with \u0027api.post_process(post_process.StatusSuccess),\u0027 here and above (unless these tests are supposed to make the recipe fail. in which case \"api.post_process(post_process.StatusFailure),\u0027 )",
+      "revId": "ad4a27fbefeada3c6347bd11808890a68c2c2606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
