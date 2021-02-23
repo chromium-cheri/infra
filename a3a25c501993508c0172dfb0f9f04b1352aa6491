@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d038c204_53c34637",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-02-23T03:33:54Z",
+      "side": 1,
+      "message": "I think you need to copy() the dict here? Otherwise I believe you\u0027re modifyihng the platform env in-place below.",
+      "revId": "a3a25c501993508c0172dfb0f9f04b1352aa6491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5caab59b_21fd69e4",
+        "filename": "infra/tools/dockerbuild/markdown.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-02-23T03:33:54Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused what\u0027s happening here? This is for wheel-dump, so I assume we still want the platform \u0027name\u0027 instead of dumping the whole object.",
+      "revId": "a3a25c501993508c0172dfb0f9f04b1352aa6491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
