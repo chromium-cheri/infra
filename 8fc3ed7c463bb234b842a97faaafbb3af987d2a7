@@ -16,6 +16,24 @@
       "message": "We could define a \u0027role\u0027 type, i.e.\n\n  type role int\n  const (\n    coordinator role \u003d iota\n    backup\n  )",
       "revId": "8fc3ed7c463bb234b842a97faaafbb3af987d2a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2542f6d_11bd28fd",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build-configs-utils.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-23T20:08:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "430f0f50_82a7f1a0",
+      "revId": "8fc3ed7c463bb234b842a97faaafbb3af987d2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
