@@ -18,7 +18,8 @@ def RunSteps(api):
   co = api.infra_checkout.checkout(
       gclient_config_name='infra',
       patch_root='infra',
-      generate_env_with_system_python=api.properties.get('sys_env', False))
+      generate_env_with_system_python=api.properties.get('sys_env', False),
+      override_go_version=api.properties.get('override_go_version'))
   co.gclient_runhooks()
   co.ensure_go_env()
   _ = co.bot_update_step  # coverage...
@@ -72,6 +73,16 @@ def GenTests(api):
       'sys_env arm',
       api.properties(sys_env=True),
       api.platform('linux', 64, 'arm'),
+      api.buildbucket.ci_build(
+          project='infra',
+          bucket='ci',
+          git_repo='https://chromium.googlesource.com/infra/infra',
+      )
+  )
+
+  yield api.test(
+      'override go version',
+      api.properties(override_go_version='1.16'),
       api.buildbucket.ci_build(
           project='infra',
           bucket='ci',
