@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "0df8d11b6bda0a1850e09522b0413f90d0ee6102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f18081_09d790a5",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-02-23T00:36:02Z",
+      "side": 1,
+      "message": "feels a bit yucky to embed the version all the way over here (vs bootstrap.py)... Would it make sense to define a GO_VERSION_LEGACY in bootstrap.py so this can say \"legacy\" instead (or \"1.15.x\")? Otherwise if we need to go to 1.15.9, we\u0027ll have to remember to bump this, too.",
+      "range": {
+        "startLine": 155,
+        "startChar": 29,
+        "endLine": 155,
+        "endChar": 35
+      },
+      "revId": "0df8d11b6bda0a1850e09522b0413f90d0ee6102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
