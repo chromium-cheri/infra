@@ -16,6 +16,24 @@
       "message": "This was enabled in the first place to support some changes in autotest (As well as enforce a better client/server sync).\n\nIts caused several bugs with the status.log on longer tests, as well as other test stability issues. The original CL that required this (some python3 changes in autotest) will be cherry-picked back several branches instead. This issue will become a main focus for core automation/fleet in the following Q",
       "revId": "4af4342b95359525ed1e86b403fe9116abfa02af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5077662_9c800bbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-02-23T21:44:50Z",
+      "side": 1,
+      "message": "could you please update the commit message to list some of the relevant bugs? e.g. https://crbug.com/1177367\n\nPrathmesh will be working tomorrow, next Wednesday, and that\u0027s it, so if you want his feedback, do it soon :)",
+      "parentUuid": "c9929845_a6cbbb01",
+      "revId": "4af4342b95359525ed1e86b403fe9116abfa02af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
