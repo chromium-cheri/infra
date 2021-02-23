@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2adbe746_717b32da",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-23T00:26:31Z",
+      "side": 1,
+      "message": "I did it this way (instead of builder properties or something) to avoid fracturing this configuration across different files. There\u0027s a TODO to move this stuff to builder properties. It should either all stay here, or all be transferred to properties.",
+      "range": {
+        "startLine": 77,
+        "startChar": 48,
+        "endLine": 77,
+        "endChar": 54
+      },
+      "revId": "35374c74cc56750694f934ddbd5f0f0051596065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "191c193c_91d708a0",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-23T00:26:31Z",
+      "side": 1,
+      "message": "it is not a named constants because we\u0027ll probably never be updating it",
+      "range": {
+        "startLine": 155,
+        "startChar": 28,
+        "endLine": 155,
+        "endChar": 36
+      },
+      "revId": "35374c74cc56750694f934ddbd5f0f0051596065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

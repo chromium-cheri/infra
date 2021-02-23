@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e4f7fc2_a5d5d4f6",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-23T00:26:31Z",
+      "side": 0,
+      "message": "I\u0027m not sure why we are doing it here and then again below...",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "7609c25cfa3e3f4bd9a7458ebc0f4ac9e9107778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
