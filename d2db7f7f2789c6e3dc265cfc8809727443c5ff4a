@@ -33,6 +33,46 @@
       "message": "LGTM\n\nThank you, this looks much better indeed!",
       "revId": "d2db7f7f2789c6e3dc265cfc8809727443c5ff4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4570cb4b_cf44d7fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-23T17:39:22Z",
+      "side": 1,
+      "message": "consider contributing to maruel/subcommands. We use this package actively in Chrome Operations, so such a patch would help everyone.",
+      "revId": "d2db7f7f2789c6e3dc265cfc8809727443c5ff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a66c7fb_39cb97dd",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-23T17:39:22Z",
+      "side": 1,
+      "message": "nit: join two lines?",
+      "range": {
+        "startLine": 119,
+        "startChar": 3,
+        "endLine": 120,
+        "endChar": 4
+      },
+      "revId": "d2db7f7f2789c6e3dc265cfc8809727443c5ff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
