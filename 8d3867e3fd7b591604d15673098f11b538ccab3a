@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc71322_9680bc64",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-02-23T20:12:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "557b8f7e_7d36b9af",
+      "revId": "8d3867e3fd7b591604d15673098f11b538ccab3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62a610a4_35294541",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7de6114_c0eaa31f",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-02-23T20:12:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62a610a4_35294541",
+      "revId": "8d3867e3fd7b591604d15673098f11b538ccab3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a71286a7_ce54c75e",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-02-23T19:09:15Z",
       "side": 1,
       "message": "Insert a api.python.succeeeding_step() call to warn that it\u0027s falling back to 18.04?",
+      "revId": "8d3867e3fd7b591604d15673098f11b538ccab3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a564c3_9f071f3f",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-02-23T20:12:21Z",
+      "side": 1,
+      "message": "Nice.  I looked through the api to find a purple but still allow it to succeed but there isn\u0027t anything.  Green step for now which I think is fine.",
+      "parentUuid": "a71286a7_ce54c75e",
       "revId": "8d3867e3fd7b591604d15673098f11b538ccab3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
