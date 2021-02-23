@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec26fd8d_12a8061c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-23T08:06:02Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "c4464179eef4414a780ad05553765b627fd67ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81fa7b46_fd5e8f1a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-23T08:06:02Z",
+      "side": 1,
+      "message": "this function needs a unittest, it\u0027s complicated enough to be wrong :(",
+      "range": {
+        "startLine": 342,
+        "startChar": 5,
+        "endLine": 342,
+        "endChar": 25
+      },
+      "revId": "c4464179eef4414a780ad05553765b627fd67ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
