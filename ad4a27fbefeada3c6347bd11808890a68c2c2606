@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c461b1e_6e54b201",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-02-23T23:20:53Z",
+      "side": 1,
+      "message": "It didn\u0027t work.\n\n       if os_versions[name] !\u003d os_version:\n          step_result \u003d api.python.succeeding_step(\n              \u0027warning %s: \u0027 % name,\n              \u0027using \\\u0027Ubuntu %s\\\u0027, no compatible image version \\\u0027%s\\\u0027\u0027 %\n              (os_versions[name], os))\n          step_result.presentation.status \u003d api.step.WARNING",
+      "parentUuid": "9821ab6f_0897cadc",
+      "range": {
+        "startLine": 76,
+        "startChar": 15,
+        "endLine": 76,
+        "endChar": 22
+      },
+      "revId": "ad4a27fbefeada3c6347bd11808890a68c2c2606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76ca5ca1_28bf6dad",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "174cdd98_e067c079",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-02-23T23:20:53Z",
+      "side": 1,
+      "message": "Sure.  I assumed it was the default.",
+      "parentUuid": "76ca5ca1_28bf6dad",
+      "revId": "ad4a27fbefeada3c6347bd11808890a68c2c2606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58fcec40_4b103b84",
@@ -71,6 +113,24 @@
       "writtenOn": "2021-02-23T22:08:03Z",
       "side": 1,
       "message": "Same with \u0027api.post_process(post_process.StatusSuccess),\u0027 here and above (unless these tests are supposed to make the recipe fail. in which case \"api.post_process(post_process.StatusFailure),\u0027 )",
+      "revId": "ad4a27fbefeada3c6347bd11808890a68c2c2606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1071f8c5_7efdf7eb",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-02-23T23:20:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58fcec40_4b103b84",
       "revId": "ad4a27fbefeada3c6347bd11808890a68c2c2606",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
