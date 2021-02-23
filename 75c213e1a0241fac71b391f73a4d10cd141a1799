@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "44168665_be9e7095",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-02-23T23:46:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca0e3568_ffd33275",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "75c213e1a0241fac71b391f73a4d10cd141a1799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f95cee2d_76be6f8f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e55a6d4_ec8ccc02",
+        "filename": "go/src/infra/tricium/functions/inclusive/inclusive.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-02-23T23:46:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8770cef4_b0d2b237",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "75c213e1a0241fac71b391f73a4d10cd141a1799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8767c214_a40adfe2",
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab065c3c_e556dd69",
+        "filename": "go/src/infra/tricium/functions/inclusive/inclusive.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-02-23T23:46:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8767c214_a40adfe2",
+      "revId": "75c213e1a0241fac71b391f73a4d10cd141a1799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6323d919_8f061c98",
@@ -111,6 +177,24 @@
       "writtenOn": "2021-02-19T20:42:41Z",
       "side": 1,
       "message": "So we\u0027re only checking markdown and text files for now, but we may want to consider expanding to all files, esp. since we\u0027ll want to avoid using these terms even in variable names.\n\nI think there are relatively few circumstances where we\u0027ll want to include the substrings \"blacklist\", \"whitelist\", \"master\", \"slave\" even in source code. So checking all files is probably low risk.\n\nBut I guess this will be a later expansion after initial enabling?",
+      "revId": "75c213e1a0241fac71b391f73a4d10cd141a1799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7241a897_5695faa0",
+        "filename": "go/src/infra/tricium/functions/inclusive/inclusive.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-02-23T23:46:53Z",
+      "side": 1,
+      "message": "removed the allowlist check from the inclusive blocklist checker ;)",
+      "parentUuid": "6323d919_8f061c98",
       "revId": "75c213e1a0241fac71b391f73a4d10cd141a1799",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb097ff4_0e5132c0",
+        "filename": "go/src/infra/tricium/functions/inclusive/inclusive.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-02-23T23:46:53Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "bc3ff217_9067c335",
+      "range": {
+        "startLine": 115,
+        "startChar": 45,
+        "endLine": 115,
+        "endChar": 52
+      },
+      "revId": "75c213e1a0241fac71b391f73a4d10cd141a1799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3bbd226_15afd41e",
@@ -151,6 +259,24 @@
       "writtenOn": "2021-02-19T20:42:41Z",
       "side": 1,
       "message": "(You probably want to update this example)",
+      "revId": "75c213e1a0241fac71b391f73a4d10cd141a1799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f19aca8_c23e9874",
+        "filename": "go/src/infra/tricium/functions/inclusive/test/src/go_links.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-02-23T23:46:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3bbd226_15afd41e",
       "revId": "75c213e1a0241fac71b391f73a4d10cd141a1799",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
