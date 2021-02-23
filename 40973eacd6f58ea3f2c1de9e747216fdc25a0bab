@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47c9e83_9b767774",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-02-23T18:40:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6d44f30_318f7c55",
+      "range": {
+        "startLine": 27,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 53
+      },
+      "revId": "40973eacd6f58ea3f2c1de9e747216fdc25a0bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "126ab827_868670e7",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-23T17:52:33Z",
       "side": 1,
       "message": "Awful lot of assumptions here about the format of the value.",
+      "range": {
+        "startLine": 61,
+        "startChar": 21,
+        "endLine": 61,
+        "endChar": 45
+      },
+      "revId": "40973eacd6f58ea3f2c1de9e747216fdc25a0bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abaf40f4_235d36b0",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-02-23T18:40:08Z",
+      "side": 1,
+      "message": "These are DHCP servers that we run only on Ubuntu LTS, so it\u0027s relatively safe to assume.  I\u0027ll make it more resilient.",
+      "parentUuid": "126ab827_868670e7",
       "range": {
         "startLine": 61,
         "startChar": 21,
