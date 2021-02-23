@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab59999_06a1feee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-23T18:44:51Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "788886a8ad8af0f1cbc70f3de28caa6c9a462348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5447dfb9_a2768dda",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-23T18:44:51Z",
+      "side": 1,
+      "message": "sorry, you still want the runCmd: for context\n\n \"runCmd: %v, output: %q\"",
+      "range": {
+        "startLine": 158,
+        "startChar": 20,
+        "endLine": 158,
+        "endChar": 23
+      },
+      "revId": "788886a8ad8af0f1cbc70f3de28caa6c9a462348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
