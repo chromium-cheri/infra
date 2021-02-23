@@ -22,16 +22,13 @@ import (
 	"go.chromium.org/luci/common/logging"
 	ds "go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/gae/service/info"
-	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
-	"golang.org/x/oauth2"
 	"google.golang.org/api/iterator"
 
 	apibq "infra/appengine/cros/lab_inventory/api/bigquery"
 	"infra/appengine/cros/lab_inventory/app/config"
 	"infra/appengine/cros/lab_inventory/app/converter"
-	dronequeenapi "infra/appengine/drone-queen/api"
 	bqlib "infra/cros/lab_inventory/bq"
 	"infra/cros/lab_inventory/cfg2datastore"
 	"infra/cros/lab_inventory/changehistory"
@@ -68,8 +65,6 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 	r.GET("/internal/cron/sync-manufacturing-config", mwCron, logAndSetHTTPErr(syncManufacturingConfigHandler))
 
 	r.GET("/internal/cron/changehistory-to-bq", mwCron, logAndSetHTTPErr(dumpChangeHistoryToBQCronHandler))
-
-	r.GET("/internal/cron/push-to-drone-queen", mwCron, logAndSetHTTPErr(pushToDroneQueenCronHandler))
 
 	r.GET("/internal/cron/report-inventory", mwCron, logAndSetHTTPErr(reportInventoryCronHandler))
 
@@ -307,61 +302,6 @@ func dumpInventorySnapshot(c *router.Context) (err error) {
 
 	logging.Debugf(ctx, "successfully uploaded lab inventory to bigquery")
 	return nil
-}
-
-func pushToDroneQueenCronHandler(c *router.Context) error {
-	ctx := c.Context
-	logging.Infof(c.Context, "Start to push inventory to drone queen")
-	queenHostname := config.Get(ctx).QueenService
-	if queenHostname == "" {
-		logging.Infof(ctx, "No drone queen service configured.")
-		return nil
-	}
-
-	droneQueenRecord, err := dronecfg.Get(ctx, dronecfg.QueenDroneName(config.Get(ctx).Environment))
-	if err != nil {
-		return err
-	}
-
-	availableDuts := make([]*dronequeenapi.DeclareDutsRequest_Dut, len(droneQueenRecord.DUTs))
-	for i := range availableDuts {
-		availableDuts[i] = &dronequeenapi.DeclareDutsRequest_Dut{
-			Name: droneQueenRecord.DUTs[i].Hostname,
-			Hive: GetHiveForDut(droneQueenRecord.DUTs[i].Hostname),
-		}
-	}
-
-	ts, err := auth.GetTokenSource(ctx, auth.AsSelf)
-	if err != nil {
-		return err
-	}
-	h := oauth2.NewClient(ctx, ts)
-	client := dronequeenapi.NewInventoryProviderPRPCClient(&prpc.Client{
-		C:    h,
-		Host: queenHostname,
-	})
-	logging.Debugf(ctx, "DUTs to declare: %#v", availableDuts)
-	_, err = client.DeclareDuts(ctx, &dronequeenapi.DeclareDutsRequest{AvailableDuts: availableDuts})
-	if err != nil {
-		return err
-	}
-	return nil
-}
-
-// satlabRegex regular espression to get the hive value from a DUT hostname
-var satlabRegex = regexp.MustCompile(`^satlab-[^-]+`)
-
-// GetHiveForDut returns the hive value for a DUT.
-//
-// hive value is derived from the DUT hostname.
-func GetHiveForDut(d string) string {
-	/* TODO(eshwarn): Add logic to get hive for gTransit DUTs*/
-	// Satlab DUTs.
-	if satlabRegex.MatchString(d) {
-		return satlabRegex.FindString(d)
-	}
-	// Main lab DUTs.
-	return ""
 }
 
 func reportInventoryCronHandler(c *router.Context) error {
