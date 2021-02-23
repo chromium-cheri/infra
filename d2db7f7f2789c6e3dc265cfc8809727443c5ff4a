@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6658459_b7a2f429",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-23T19:29:12Z",
+      "side": 1,
+      "message": "Good suggestion!\n\nThere is already a 4-year-old request for contexts: https://github.com/maruel/subcommands/issues/4\n\nBut I filed a new one about errors (https://github.com/maruel/subcommands/issues/8), and will start a thread on g/chromeos-infra-discuss (and cc maruel@) to drum up some support. (Is there another/a-better place to post that conversation?)",
+      "parentUuid": "4570cb4b_cf44d7fc",
+      "revId": "d2db7f7f2789c6e3dc265cfc8809727443c5ff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a66c7fb_39cb97dd",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-02-23T17:39:22Z",
       "side": 1,
       "message": "nit: join two lines?",
+      "range": {
+        "startLine": 119,
+        "startChar": 3,
+        "endLine": 120,
+        "endChar": 4
+      },
+      "revId": "d2db7f7f2789c6e3dc265cfc8809727443c5ff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53459162_c0f11dc9",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-23T19:29:12Z",
+      "side": 1,
+      "message": "I need access to the \u0027err\u0027 variable outside the \u0027if\u0027 statement, so I can\u0027t join them unless I add an \u0027else\u0027 clause. And at least in my experience in google3, it\u0027s preferred to not add the \u0027else\u0027 clause just to be able to join up the lines (go/tott/553, and it\u0027s sort-of mentioned in go/go-style/decisions#indent-error-flow).\n\nPlease let me know if you feel strongly, and I\u0027ll go ahead and make the change.",
+      "parentUuid": "1a66c7fb_39cb97dd",
       "range": {
         "startLine": 119,
         "startChar": 3,
