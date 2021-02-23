@@ -115,6 +115,30 @@
       },
       "revId": "d2db7f7f2789c6e3dc265cfc8809727443c5ff4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65818305_002641f4",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-23T21:31:14Z",
+      "side": 1,
+      "message": "ah, oops. I guess I am used to see `err !\u003d nil`, instead of `err \u003d\u003d nil`.\nnot important",
+      "parentUuid": "53459162_c0f11dc9",
+      "range": {
+        "startLine": 119,
+        "startChar": 3,
+        "endLine": 120,
+        "endChar": 4
+      },
+      "revId": "d2db7f7f2789c6e3dc265cfc8809727443c5ff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
