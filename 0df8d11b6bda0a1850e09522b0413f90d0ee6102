@@ -87,6 +87,30 @@
       },
       "revId": "0df8d11b6bda0a1850e09522b0413f90d0ee6102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d6d7f2_dbb0d806",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-23T01:12:50Z",
+      "side": 1,
+      "message": "I\u0027ve replaced INFRA_GO_VERSION with INFRA_GO_VERSION_VARIANT which can have values \"legacy\", \"bleeding_edge\" and \"default\". They will be resolved into concrete go versions in bootstrap.py.",
+      "parentUuid": "bdaea2d7_f5e456ac",
+      "range": {
+        "startLine": 155,
+        "startChar": 29,
+        "endLine": 155,
+        "endChar": 35
+      },
+      "revId": "0df8d11b6bda0a1850e09522b0413f90d0ee6102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
