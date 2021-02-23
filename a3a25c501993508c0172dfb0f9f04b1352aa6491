@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a86fb7ed_dc7e9e97",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-02-23T05:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d038c204_53c34637",
+      "revId": "a3a25c501993508c0172dfb0f9f04b1352aa6491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5caab59b_21fd69e4",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-23T03:33:54Z",
       "side": 1,
       "message": "I\u0027m a bit confused what\u0027s happening here? This is for wheel-dump, so I assume we still want the platform \u0027name\u0027 instead of dumping the whole object.",
+      "revId": "a3a25c501993508c0172dfb0f9f04b1352aa6491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c90d0b_62fbc8f0",
+        "filename": "infra/tools/dockerbuild/markdown.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-02-23T05:18:08Z",
+      "side": 1,
+      "message": "Correct, but see the change on line 82 - we now only store the name in the first place. I had to do this because the new Platform.env field is a dict, which is unhashable.",
+      "parentUuid": "5caab59b_21fd69e4",
       "revId": "a3a25c501993508c0172dfb0f9f04b1352aa6491",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
