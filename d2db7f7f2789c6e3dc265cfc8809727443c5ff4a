@@ -16,6 +16,23 @@
       "message": "I couldn\u0027t figure out how to run the experiment-telemetry-start command, Dean: do you have an example invocation I could borrow?",
       "revId": "d2db7f7f2789c6e3dc265cfc8809727443c5ff4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc43e6ae_0a540c68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-23T10:09:29Z",
+      "side": 1,
+      "message": "LGTM\n\nThank you, this looks much better indeed!",
+      "revId": "d2db7f7f2789c6e3dc265cfc8809727443c5ff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
