@@ -20,6 +20,7 @@ class InfraCheckoutApi(recipe_api.RecipeApi):
                internal=False,
                named_cache=None,
                generate_env_with_system_python=False,
+               override_go_version=None,
                **kwargs):
     """Fetches infra gclient checkout into a given path OR named_cache.
 
@@ -47,10 +48,11 @@ class InfraCheckoutApi(recipe_api.RecipeApi):
         the checkout's VirtualEnv inside the package. This, in turn, results in
         the CIPD package containing absolute paths to the Python that was used
         to create it. In order to enable this madness to work, we ensure that
-        the Python is a system Python, which resides at a fixed path.
-
-        No effect on arm64 because the arm64 bots have no such python
-        available.
+        the Python is a system Python, which resides at a fixed path. No effect
+        on arm64 because the arm64 bots have no such python available.
+      * override_go_version can be set go e.g. "1.16" to force the builder to
+        use this specific version of Go instead of the version from
+        bootstrap.py.
       * kwargs - passed as is to bot_update.ensure_checkout.
 
     Returns:
@@ -78,6 +80,10 @@ class InfraCheckoutApi(recipe_api.RecipeApi):
 
       bot_update_step = self.m.bot_update.ensure_checkout(
           patch_root=patch_root, **kwargs)
+
+    env_with_override = {}
+    if override_go_version:
+      env_with_override['INFRA_GO_VERSION'] = override_go_version
 
     class Checkout(object):
       def __init__(self, m):
@@ -136,7 +142,7 @@ class InfraCheckoutApi(recipe_api.RecipeApi):
 
       @staticmethod
       def gclient_runhooks():
-        with self.m.context(cwd=path):
+        with self.m.context(cwd=path, env=env_with_override):
           self.m.gclient.runhooks()
 
       @contextlib.contextmanager
@@ -152,7 +158,7 @@ class InfraCheckoutApi(recipe_api.RecipeApi):
         if self._go_env is not None:
           return  # already did this
 
-        with self.m.context(cwd=self.path):
+        with self.m.context(cwd=self.path, env=env_with_override):
           where = 'infra_internal' if internal else 'infra'
           step = self.m.python(
               'init infra go env',
@@ -177,7 +183,8 @@ class InfraCheckoutApi(recipe_api.RecipeApi):
         out = step.json.output
         step.presentation.step_text += 'Using go %s' % (out.get('go_version'),)
 
-        self._go_env = out['env']
+        self._go_env = env_with_override.copy()
+        self._go_env.update(out['env'])
         self._go_env_prefixes = out['env_prefixes']
 
       # TODO(vadimsh): Get rid of this in favor of using `with go_env()`.
@@ -185,7 +192,7 @@ class InfraCheckoutApi(recipe_api.RecipeApi):
       def go_env_step(*args, **kwargs):
         # name lazily defaults to first two args, like "go test".
         name = kwargs.pop('name', None) or ' '.join(map(str, args[:2]))
-        with self.m.context(cwd=path):
+        with self.m.context(cwd=path, env=env_with_override):
           where = 'infra_internal' if internal else 'infra'
           return self.m.python(name, path.join(where, 'go', 'env.py'),
                                args, venv=True, **kwargs)
