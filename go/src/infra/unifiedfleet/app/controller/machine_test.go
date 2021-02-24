@@ -212,7 +212,8 @@ func TestMachineRegistration(t *testing.T) {
 				Name: "drac-browser-3",
 			}
 			machine := &ufspb.Machine{
-				Name: "machine-browser-3",
+				Name:         "machine-browser-3",
+				SerialNumber: "machine-browser-3-serial-number",
 				Device: &ufspb.Machine_ChromeBrowserMachine{
 					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{
 						NicObjects: nics,
@@ -232,6 +233,11 @@ func TestMachineRegistration(t *testing.T) {
 			s, err := state.GetStateRecord(ctx, "machines/machine-browser-3")
 			So(err, ShouldBeNil)
 			So(s.GetState(), ShouldEqual, ufspb.State_STATE_REGISTERED)
+			dr, err := inventory.GetMachineLSEDeployment(ctx, util.GetHostnameWithNoHostPrefix(m.GetSerialNumber()))
+			So(err, ShouldBeNil)
+			So(dr.GetSerialNumber(), ShouldEqual, m.GetSerialNumber())
+			So(dr.GetDeploymentIdentifier(), ShouldBeEmpty)
+			So(dr.GetConfigsToPush(), ShouldBeNil)
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "machines/machine-browser-3")
 			So(err, ShouldBeNil)
