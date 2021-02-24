@@ -20,6 +20,6 @@ func arcConverter(dims Dimensions, ls *inventory.SchedulableLabels) {
 }
 
 func arcReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
-	d = assignLastBoolValueAndDropKey(d, ls.Arc, "label-arc")
+	d = assignLastBoolValueAndDropKey(d, &ls.Arc, "label-arc")
 	return d
 }

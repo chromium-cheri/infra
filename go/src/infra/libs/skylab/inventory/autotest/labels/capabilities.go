@@ -111,27 +111,27 @@ func boolCapabilitiesReverter(ls *inventory.SchedulableLabels, labels []string) 
 		v := labels[i]
 		switch v {
 		case "atrus":
-			*c.Atrus = true
+			c.Atrus = true
 		case "bluetooth":
-			*c.Bluetooth = true
+			c.Bluetooth = true
 		case "detachablebase":
-			*c.Detachablebase = true
+			c.Detachablebase = true
 		case "fingerprint":
-			*c.Fingerprint = true
+			c.Fingerprint = true
 		case "flashrom":
-			*c.Flashrom = true
+			c.Flashrom = true
 		case "hotwording":
-			*c.Hotwording = true
+			c.Hotwording = true
 		case "internal_display":
-			*c.InternalDisplay = true
+			c.InternalDisplay = true
 		case "lucidsleep":
-			*c.Lucidsleep = true
+			c.Lucidsleep = true
 		case "touchpad":
-			*c.Touchpad = true
+			c.Touchpad = true
 		case "touchscreen":
-			*c.Touchscreen = true
+			c.Touchscreen = true
 		case "webcam":
-			*c.Webcam = true
+			c.Webcam = true
 		default:
 			continue
 		}
@@ -147,17 +147,17 @@ func stringCapabilitiesReverter(ls *inventory.SchedulableLabels, labels []string
 		k, v := splitLabel(labels[i])
 		switch k {
 		case "gpu_family":
-			*c.GpuFamily = v
+			c.GpuFamily = v
 		case "graphics":
-			*c.Graphics = v
+			c.Graphics = v
 		case "modem":
-			*c.Modem = v
+			c.Modem = v
 		case "power":
-			*c.Power = v
+			c.Power = v
 		case "storage":
-			*c.Storage = v
+			c.Storage = v
 		case "telephony":
-			*c.Telephony = v
+			c.Telephony = v
 		default:
 			continue
 		}
@@ -176,7 +176,7 @@ func otherCapabilitiesReverter(ls *inventory.SchedulableLabels, labels []string)
 			vn := "CARRIER_" + strings.ToUpper(v)
 			type t = inventory.HardwareCapabilities_Carrier
 			vals := inventory.HardwareCapabilities_Carrier_value
-			*c.Carrier = t(vals[vn])
+			c.Carrier = t(vals[vn])
 		default:
 			switch {
 			case strings.HasPrefix(k, "hw_video_acc_"):

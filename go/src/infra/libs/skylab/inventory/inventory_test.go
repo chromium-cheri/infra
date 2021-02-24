@@ -22,15 +22,15 @@ func TestWriteAndLoadLab(t *testing.T) {
 		"empty": {},
 		"has_common": {Duts: []*DeviceUnderTest{
 			{Common: &CommonDeviceSpecs{
-				Id:       &id,
-				Hostname: &id,
+				Id:       id,
+				Hostname: id,
 			}},
 		}},
 		"has_labels": {Duts: []*DeviceUnderTest{
 			{Common: &CommonDeviceSpecs{
-				Id:       &id,
-				Hostname: &id,
-				Labels:   &SchedulableLabels{Board: &board},
+				Id:       id,
+				Hostname: id,
+				Labels:   &SchedulableLabels{Board: board},
 			}},
 		}},
 	}
@@ -70,7 +70,7 @@ func TestWriteLabPythonifies(t *testing.T) {
 	id := "some-dut"
 	l := &Lab{
 		Duts: []*DeviceUnderTest{
-			{Common: &CommonDeviceSpecs{Id: &id, Hostname: &id}},
+			{Common: &CommonDeviceSpecs{Id: id, Hostname: id}},
 		},
 	}
 	if err = WriteLab(l, d); err != nil {

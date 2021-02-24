@@ -6,8 +6,5 @@ package inventory
 
 // NewLicense returns a new zero value instance of License.
 func NewLicense() *License {
-	return &License{
-		Type:       new(LicenseType),
-		Identifier: new(string),
-	}
+	return &License{}
 }

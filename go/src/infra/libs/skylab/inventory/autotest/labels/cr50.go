@@ -50,15 +50,15 @@ func cr50Reverter(ls *inventory.SchedulableLabels, labels []string) []string {
 			vn := "CR50_PHASE_" + strings.ToUpper(v)
 			type t = inventory.SchedulableLabels_CR50_Phase
 			vals := inventory.SchedulableLabels_CR50_Phase_value
-			*ls.Cr50Phase = t(vals[vn])
+			ls.Cr50Phase = t(vals[vn])
 		case "cr50-ro-keyid":
-			ls.Cr50RoKeyid = &v
+			ls.Cr50RoKeyid = v
 		case "cr50-ro-version":
-			ls.Cr50RoVersion = &v
+			ls.Cr50RoVersion = v
 		case "cr50-rw-keyid":
-			ls.Cr50RwKeyid = &v
+			ls.Cr50RwKeyid = v
 		case "cr50-rw-version":
-			ls.Cr50RwVersion = &v
+			ls.Cr50RwVersion = v
 		default:
 			continue
 		}

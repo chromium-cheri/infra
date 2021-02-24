@@ -28,10 +28,10 @@ func TestDutInfoToHostInfoConversion(t *testing.T) {
 					keyValue("dummy_key", "dummy_value"),
 				},
 				Labels: &inventory.SchedulableLabels{
-					Board:    &board,
-					OsType:   &osType,
-					Platform: &board,
-					Sku:      &sku,
+					Board:    board,
+					OsType:   osType,
+					Platform: board,
+					Sku:      sku,
 				},
 			},
 		}
@@ -105,7 +105,7 @@ func TestAddBotStateToHostInfo(t *testing.T) {
 
 func keyValue(key string, value string) *inventory.KeyValue {
 	return &inventory.KeyValue{
-		Key:   &key,
-		Value: &value,
+		Key:   key,
+		Value: value,
 	}
 }

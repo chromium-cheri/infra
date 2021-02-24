@@ -23,7 +23,7 @@ func arcReverter(ls *inventory.SchedulableLabels, labels []string) []string {
 		if label != "arc" {
 			continue
 		}
-		*ls.Arc = true
+		ls.Arc = true
 		labels = removeLabel(labels, i)
 		break
 	}

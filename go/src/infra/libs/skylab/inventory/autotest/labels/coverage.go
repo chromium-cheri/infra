@@ -62,29 +62,29 @@ func boolTestCoverageHintsReverter(ls *inventory.SchedulableLabels, labels []str
 		v := labels[i]
 		switch v {
 		case "chaos_dut":
-			*h.ChaosDut = true
+			h.ChaosDut = true
 		case "chaos_nightly":
-			*h.ChaosNightly = true
+			h.ChaosNightly = true
 		case "chromesign":
-			*h.Chromesign = true
+			h.Chromesign = true
 		case "hangout_app":
-			*h.HangoutApp = true
+			h.HangoutApp = true
 		case "meet_app":
-			*h.MeetApp = true
+			h.MeetApp = true
 		case "recovery_test":
-			*h.RecoveryTest = true
+			h.RecoveryTest = true
 		case "test_audiojack":
-			*h.TestAudiojack = true
+			h.TestAudiojack = true
 		case "test_hdmiaudio":
-			*h.TestHdmiaudio = true
+			h.TestHdmiaudio = true
 		case "test_usbaudio":
-			*h.TestUsbaudio = true
+			h.TestUsbaudio = true
 		case "test_usbprinting":
-			*h.TestUsbprinting = true
+			h.TestUsbprinting = true
 		case "usb_detect":
-			*h.UsbDetect = true
+			h.UsbDetect = true
 		case "use_lid":
-			*h.UseLid = true
+			h.UseLid = true
 		default:
 			continue
 		}

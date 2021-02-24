@@ -75,21 +75,21 @@ func basicReverter(ls *inventory.SchedulableLabels, labels []string) []string {
 		k, v := splitLabel(labels[i])
 		switch k {
 		case "board":
-			*ls.Board = v
+			ls.Board = v
 		case "model":
-			*ls.Model = v
+			ls.Model = v
 		case "device-sku":
-			*ls.Sku = v
+			ls.Sku = v
 		case "sku":
-			*ls.HwidSku = v
+			ls.HwidSku = v
 		case "brand-code":
-			*ls.Brand = v
+			ls.Brand = v
 		case "platform":
-			*ls.Platform = v
+			ls.Platform = v
 		case "ec":
 			switch v {
 			case "cros":
-				*ls.EcType = inventory.SchedulableLabels_EC_TYPE_CHROME_OS
+				ls.EcType = inventory.SchedulableLabels_EC_TYPE_CHROME_OS
 			default:
 				continue
 			}
@@ -97,16 +97,16 @@ func basicReverter(ls *inventory.SchedulableLabels, labels []string) []string {
 			vn := "OS_TYPE_" + strings.ToUpper(v)
 			type t = inventory.SchedulableLabels_OSType
 			vals := inventory.SchedulableLabels_OSType_value
-			*ls.OsType = t(vals[vn])
+			ls.OsType = t(vals[vn])
 		case "phase":
 			vn := "PHASE_" + strings.ToUpper(v)
 			type t = inventory.SchedulableLabels_Phase
 			vals := inventory.SchedulableLabels_Phase_value
-			*ls.Phase = t(vals[vn])
+			ls.Phase = t(vals[vn])
 		case "reference_design":
-			*ls.ReferenceDesign = v
+			ls.ReferenceDesign = v
 		case "wifi_chip":
-			*ls.WifiChip = v
+			ls.WifiChip = v
 		case "variant":
 			if v != "" {
 				ls.Variant = append(ls.Variant, v)

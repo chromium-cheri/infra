@@ -72,16 +72,6 @@ func (x Server_Status) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
-// Deprecated: Do not use.
-func (x *Server_Status) UnmarshalJSON(b []byte) error {
-	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
-	if err != nil {
-		return err
-	}
-	*x = Server_Status(num)
-	return nil
-}
-
 // Deprecated: Use Server_Status.Descriptor instead.
 func (Server_Status) EnumDescriptor() ([]byte, []int) {
 	return file_infra_libs_skylab_inventory_server_proto_rawDescGZIP(), []int{0, 0}
@@ -172,16 +162,6 @@ func (x Server_Role) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
-// Deprecated: Do not use.
-func (x *Server_Role) UnmarshalJSON(b []byte) error {
-	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
-	if err != nil {
-		return err
-	}
-	*x = Server_Role(num)
-	return nil
-}
-
 // Deprecated: Use Server_Role.Descriptor instead.
 func (Server_Role) EnumDescriptor() ([]byte, []int) {
 	return file_infra_libs_skylab_inventory_server_proto_rawDescGZIP(), []int{0, 1}
@@ -193,17 +173,17 @@ type Server struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	Hostname    *string        `protobuf:"bytes,1,req,name=hostname" json:"hostname,omitempty"`
-	Cname       *string        `protobuf:"bytes,2,opt,name=cname" json:"cname,omitempty"`
-	Environment *Environment   `protobuf:"varint,3,req,name=environment,enum=chrome.chromeos_infra.skylab.proto.inventory.Environment" json:"environment,omitempty"`
-	Status      *Server_Status `protobuf:"varint,4,req,name=status,enum=chrome.chromeos_infra.skylab.proto.inventory.Server_Status" json:"status,omitempty"`
-	Roles       []Server_Role  `protobuf:"varint,5,rep,name=roles,enum=chrome.chromeos_infra.skylab.proto.inventory.Server_Role" json:"roles,omitempty"`
-	Attributes  *Attributes    `protobuf:"bytes,6,opt,name=attributes" json:"attributes,omitempty"`
-	Notes       *string        `protobuf:"bytes,7,opt,name=notes" json:"notes,omitempty"`
+	Hostname    string        `protobuf:"bytes,1,opt,name=hostname,proto3" json:"hostname,omitempty"`
+	Cname       string        `protobuf:"bytes,2,opt,name=cname,proto3" json:"cname,omitempty"`
+	Environment Environment   `protobuf:"varint,3,opt,name=environment,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.Environment" json:"environment,omitempty"`
+	Status      Server_Status `protobuf:"varint,4,opt,name=status,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.Server_Status" json:"status,omitempty"`
+	Roles       []Server_Role `protobuf:"varint,5,rep,packed,name=roles,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.Server_Role" json:"roles,omitempty"`
+	Attributes  *Attributes   `protobuf:"bytes,6,opt,name=attributes,proto3" json:"attributes,omitempty"`
+	Notes       string        `protobuf:"bytes,7,opt,name=notes,proto3" json:"notes,omitempty"`
 	// List of dut_uids serviced by this server.
 	// This can mean different things for different roles.
 	//   skylab-drone: These are the DUTs owned by the drone.
-	DutUids []string `protobuf:"bytes,8,rep,name=dut_uids,json=dutUids" json:"dut_uids,omitempty"`
+	DutUids []string `protobuf:"bytes,8,rep,name=dut_uids,json=dutUids,proto3" json:"dut_uids,omitempty"`
 }
 
 func (x *Server) Reset() {
@@ -239,29 +219,29 @@ func (*Server) Descriptor() ([]byte, []int) {
 }
 
 func (x *Server) GetHostname() string {
-	if x != nil && x.Hostname != nil {
-		return *x.Hostname
+	if x != nil {
+		return x.Hostname
 	}
 	return ""
 }
 
 func (x *Server) GetCname() string {
-	if x != nil && x.Cname != nil {
-		return *x.Cname
+	if x != nil {
+		return x.Cname
 	}
 	return ""
 }
 
 func (x *Server) GetEnvironment() Environment {
-	if x != nil && x.Environment != nil {
-		return *x.Environment
+	if x != nil {
+		return x.Environment
 	}
 	return Environment_ENVIRONMENT_INVALID
 }
 
 func (x *Server) GetStatus() Server_Status {
-	if x != nil && x.Status != nil {
-		return *x.Status
+	if x != nil {
+		return x.Status
 	}
 	return Server_STATUS_INVALID
 }
@@ -281,8 +261,8 @@ func (x *Server) GetAttributes() *Attributes {
 }
 
 func (x *Server) GetNotes() string {
-	if x != nil && x.Notes != nil {
-		return *x.Notes
+	if x != nil {
+		return x.Notes
 	}
 	return ""
 }
@@ -302,11 +282,11 @@ type Attributes struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	Ip                        *string `protobuf:"bytes,1,opt,name=ip" json:"ip,omitempty"`
-	MaxProcesses              *int32  `protobuf:"varint,2,opt,name=max_processes,json=maxProcesses" json:"max_processes,omitempty"`
-	MysqlServerId             *string `protobuf:"bytes,3,opt,name=mysql_server_id,json=mysqlServerId" json:"mysql_server_id,omitempty"`
-	DevserverRestrictedSubnet *string `protobuf:"bytes,4,opt,name=devserver_restricted_subnet,json=devserverRestrictedSubnet" json:"devserver_restricted_subnet,omitempty"`
-	DevserverPort             *int32  `protobuf:"varint,5,opt,name=devserver_port,json=devserverPort" json:"devserver_port,omitempty"`
+	Ip                        string `protobuf:"bytes,1,opt,name=ip,proto3" json:"ip,omitempty"`
+	MaxProcesses              int32  `protobuf:"varint,2,opt,name=max_processes,json=maxProcesses,proto3" json:"max_processes,omitempty"`
+	MysqlServerId             string `protobuf:"bytes,3,opt,name=mysql_server_id,json=mysqlServerId,proto3" json:"mysql_server_id,omitempty"`
+	DevserverRestrictedSubnet string `protobuf:"bytes,4,opt,name=devserver_restricted_subnet,json=devserverRestrictedSubnet,proto3" json:"devserver_restricted_subnet,omitempty"`
+	DevserverPort             int32  `protobuf:"varint,5,opt,name=devserver_port,json=devserverPort,proto3" json:"devserver_port,omitempty"`
 }
 
 func (x *Attributes) Reset() {
@@ -342,36 +322,36 @@ func (*Attributes) Descriptor() ([]byte, []int) {
 }
 
 func (x *Attributes) GetIp() string {
-	if x != nil && x.Ip != nil {
-		return *x.Ip
+	if x != nil {
+		return x.Ip
 	}
 	return ""
 }
 
 func (x *Attributes) GetMaxProcesses() int32 {
-	if x != nil && x.MaxProcesses != nil {
-		return *x.MaxProcesses
+	if x != nil {
+		return x.MaxProcesses
 	}
 	return 0
 }
 
 func (x *Attributes) GetMysqlServerId() string {
-	if x != nil && x.MysqlServerId != nil {
-		return *x.MysqlServerId
+	if x != nil {
+		return x.MysqlServerId
 	}
 	return ""
 }
 
 func (x *Attributes) GetDevserverRestrictedSubnet() string {
-	if x != nil && x.DevserverRestrictedSubnet != nil {
-		return *x.DevserverRestrictedSubnet
+	if x != nil {
+		return x.DevserverRestrictedSubnet
 	}
 	return ""
 }
 
 func (x *Attributes) GetDevserverPort() int32 {
-	if x != nil && x.DevserverPort != nil {
-		return *x.DevserverPort
+	if x != nil {
+		return x.DevserverPort
 	}
 	return 0
 }
@@ -388,16 +368,16 @@ var file_infra_libs_skylab_inventory_server_proto_rawDesc = []byte{
 	0x6c, 0x69, 0x62, 0x73, 0x2f, 0x73, 0x6b, 0x79, 0x6c, 0x61, 0x62, 0x2f, 0x69, 0x6e, 0x76, 0x65,
 	0x6e, 0x74, 0x6f, 0x72, 0x79, 0x2f, 0x63, 0x6f, 0x6d, 0x6d, 0x6f, 0x6e, 0x2e, 0x70, 0x72, 0x6f,
 	0x74, 0x6f, 0x22, 0x80, 0x07, 0x0a, 0x06, 0x53, 0x65, 0x72, 0x76, 0x65, 0x72, 0x12, 0x1a, 0x0a,
-	0x08, 0x68, 0x6f, 0x73, 0x74, 0x6e, 0x61, 0x6d, 0x65, 0x18, 0x01, 0x20, 0x02, 0x28, 0x09, 0x52,
+	0x08, 0x68, 0x6f, 0x73, 0x74, 0x6e, 0x61, 0x6d, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52,
 	0x08, 0x68, 0x6f, 0x73, 0x74, 0x6e, 0x61, 0x6d, 0x65, 0x12, 0x14, 0x0a, 0x05, 0x63, 0x6e, 0x61,
 	0x6d, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x05, 0x63, 0x6e, 0x61, 0x6d, 0x65, 0x12,
 	0x5b, 0x0a, 0x0b, 0x65, 0x6e, 0x76, 0x69, 0x72, 0x6f, 0x6e, 0x6d, 0x65, 0x6e, 0x74, 0x18, 0x03,
-	0x20, 0x02, 0x28, 0x0e, 0x32, 0x39, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x65, 0x2e, 0x63, 0x68,
+	0x20, 0x01, 0x28, 0x0e, 0x32, 0x39, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x65, 0x2e, 0x63, 0x68,
 	0x72, 0x6f, 0x6d, 0x65, 0x6f, 0x73, 0x5f, 0x69, 0x6e, 0x66, 0x72, 0x61, 0x2e, 0x73, 0x6b, 0x79,
 	0x6c, 0x61, 0x62, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2e, 0x69, 0x6e, 0x76, 0x65, 0x6e, 0x74,
 	0x6f, 0x72, 0x79, 0x2e, 0x45, 0x6e, 0x76, 0x69, 0x72, 0x6f, 0x6e, 0x6d, 0x65, 0x6e, 0x74, 0x52,
 	0x0b, 0x65, 0x6e, 0x76, 0x69, 0x72, 0x6f, 0x6e, 0x6d, 0x65, 0x6e, 0x74, 0x12, 0x53, 0x0a, 0x06,
-	0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x18, 0x04, 0x20, 0x02, 0x28, 0x0e, 0x32, 0x3b, 0x2e, 0x63,
+	0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x18, 0x04, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x3b, 0x2e, 0x63,
 	0x68, 0x72, 0x6f, 0x6d, 0x65, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x65, 0x6f, 0x73, 0x5f, 0x69,
 	0x6e, 0x66, 0x72, 0x61, 0x2e, 0x73, 0x6b, 0x79, 0x6c, 0x61, 0x62, 0x2e, 0x70, 0x72, 0x6f, 0x74,
 	0x6f, 0x2e, 0x69, 0x6e, 0x76, 0x65, 0x6e, 0x74, 0x6f, 0x72, 0x79, 0x2e, 0x53, 0x65, 0x72, 0x76,
@@ -459,7 +439,7 @@ var file_infra_libs_skylab_inventory_server_proto_rawDesc = []byte{
 	0x72, 0x76, 0x65, 0x72, 0x50, 0x6f, 0x72, 0x74, 0x42, 0x27, 0x5a, 0x25, 0x69, 0x6e, 0x66, 0x72,
 	0x61, 0x2f, 0x6c, 0x69, 0x62, 0x73, 0x2f, 0x73, 0x6b, 0x79, 0x6c, 0x61, 0x62, 0x2f, 0x69, 0x6e,
 	0x76, 0x65, 0x6e, 0x74, 0x6f, 0x72, 0x79, 0x3b, 0x69, 0x6e, 0x76, 0x65, 0x6e, 0x74, 0x6f, 0x72,
-	0x79,
+	0x79, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (

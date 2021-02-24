@@ -35,10 +35,10 @@ func licensesReverter(ls *inventory.SchedulableLabels, labels []string) []string
 			ln := "LICENSE_TYPE_" + strings.ToUpper(k[plen:])
 			vals := inventory.LicenseType_value
 			l := inventory.NewLicense()
-			*l.Type = inventory.LicenseType(vals[ln])
+			l.Type = inventory.LicenseType(vals[ln])
 			// Identifier is not tracked in autotest labels, so is lost upon
 			// reversion.
-			*l.Identifier = ""
+			l.Identifier = ""
 			ls.Licenses = append(ls.Licenses, l)
 
 			labels = removeLabel(labels, i)

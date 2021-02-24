@@ -536,10 +536,10 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 			board := "fizz-moblab"
 			osType := inventory.SchedulableLabels_OS_TYPE_MOBLAB
 			d := proto.Clone(&d1).(*inventory.DeviceUnderTest)
-			d.GetCommon().GetLabels().Board = &board
-			d.GetCommon().GetLabels().Platform = &board
-			d.GetCommon().GetLabels().OsType = &osType
-			d.GetCommon().GetLabels().Arc = &falseValue
+			d.GetCommon().GetLabels().Board = board
+			d.GetCommon().GetLabels().Platform = board
+			d.GetCommon().GetLabels().OsType = osType
+			d.GetCommon().GetLabels().Arc = falseValue
 			s1, err := inventory.WriteLabToString(&inventory.Lab{
 				Duts: []*inventory.DeviceUnderTest{d},
 			})
@@ -558,48 +558,48 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 			dataCopy.DutState = &chromeosLab.DutState{}
 			d, err := AdaptToV1DutSpec(dataCopy)
 			So(err, ShouldBeNil)
-			So(*d.GetCommon().GetLabels().GetPeripherals().ServoState, ShouldEqual, inventory.PeripheralState_UNKNOWN)
-			So(*d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldBeFalse)
+			So(d.GetCommon().GetLabels().GetPeripherals().ServoState, ShouldEqual, inventory.PeripheralState_UNKNOWN)
+			So(d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldBeFalse)
 		})
 		Convey("servo_state is broken", func() {
 			dataCopy.DutState = &chromeosLab.DutState{}
 			dataCopy.DutState.Servo = chromeosLab.PeripheralState_BROKEN
 			d, err := AdaptToV1DutSpec(dataCopy)
 			So(err, ShouldBeNil)
-			So(*d.GetCommon().GetLabels().GetPeripherals().ServoState,
+			So(d.GetCommon().GetLabels().GetPeripherals().ServoState,
 				ShouldEqual,
 				inventory.PeripheralState_BROKEN)
-			So(*d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldEqual, true)
+			So(d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldEqual, true)
 		})
 		Convey("servo_state is wrong_config", func() {
 			dataCopy.DutState = &chromeosLab.DutState{}
 			dataCopy.DutState.Servo = chromeosLab.PeripheralState_WRONG_CONFIG
 			d, err := AdaptToV1DutSpec(dataCopy)
 			So(err, ShouldBeNil)
-			So(*d.GetCommon().GetLabels().GetPeripherals().ServoState,
+			So(d.GetCommon().GetLabels().GetPeripherals().ServoState,
 				ShouldEqual,
 				inventory.PeripheralState_WRONG_CONFIG)
-			So(*d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldEqual, true)
+			So(d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldEqual, true)
 		})
 		Convey("servo_state is working", func() {
 			dataCopy.DutState = &chromeosLab.DutState{}
 			dataCopy.DutState.Servo = chromeosLab.PeripheralState_WORKING
 			d, err := AdaptToV1DutSpec(dataCopy)
 			So(err, ShouldBeNil)
-			So(*d.GetCommon().GetLabels().GetPeripherals().ServoState,
+			So(d.GetCommon().GetLabels().GetPeripherals().ServoState,
 				ShouldEqual,
 				inventory.PeripheralState_WORKING)
-			So(*d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldEqual, true)
+			So(d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldEqual, true)
 		})
 		Convey("servo_state is not_connected", func() {
 			dataCopy.DutState = &chromeosLab.DutState{}
 			dataCopy.DutState.Servo = chromeosLab.PeripheralState_NOT_CONNECTED
 			d, err := AdaptToV1DutSpec(dataCopy)
 			So(err, ShouldBeNil)
-			So(*d.GetCommon().GetLabels().GetPeripherals().ServoState,
+			So(d.GetCommon().GetLabels().GetPeripherals().ServoState,
 				ShouldEqual,
 				inventory.PeripheralState_NOT_CONNECTED)
-			So(*d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldEqual, false)
+			So(d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldEqual, false)
 		})
 		Convey("happy path", func() {
 			d, err := AdaptToV1DutSpec(&data)

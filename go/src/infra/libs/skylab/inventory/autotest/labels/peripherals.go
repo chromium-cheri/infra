@@ -147,39 +147,39 @@ func boolPeripheralsReverter(ls *inventory.SchedulableLabels, labels []string) [
 		k, v := splitLabel(labels[i])
 		switch k {
 		case "audio_board":
-			*p.AudioBoard = true
+			p.AudioBoard = true
 		case "audio_box":
-			*p.AudioBox = true
+			p.AudioBox = true
 		case "audio_cable":
-			*p.AudioCable = true
+			p.AudioCable = true
 		case "audio_loopback_dongle":
-			*p.AudioLoopbackDongle = true
+			p.AudioLoopbackDongle = true
 		case "camerabox":
-			*p.Camerabox = true
+			p.Camerabox = true
 		case "chameleon":
 			if v != "" {
 				continue
 			}
-			*p.Chameleon = true
+			p.Chameleon = true
 		case "conductive":
 			// Special case
 			if v == "True" {
-				*p.Conductive = true
+				p.Conductive = true
 			}
 		case "huddly":
-			*p.Huddly = true
+			p.Huddly = true
 		case "mimo":
-			*p.Mimo = true
+			p.Mimo = true
 		case "servo":
-			*p.Servo = true
+			p.Servo = true
 		case "smart_usbhub":
-			*p.SmartUsbhub = true
+			p.SmartUsbhub = true
 		case "stylus":
-			*p.Stylus = true
+			p.Stylus = true
 		case "wificell":
-			*p.Wificell = true
+			p.Wificell = true
 		case "router_802_11ax":
-			*p.Router_802_11Ax = true
+			p.Router_802_11Ax = true
 		default:
 			continue
 		}
@@ -208,25 +208,25 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, labels []string) 
 			}
 			if labSStateVal, ok := lab.PeripheralState_value[strings.ToUpper(v)]; ok {
 				servoState := inventory.PeripheralState(labSStateVal)
-				p.ServoState = &servoState
+				p.ServoState = servoState
 			}
 		case "rpm_state":
 			if labRpmState, ok := lab.PeripheralState_value[strings.ToUpper(v)]; ok {
 				rpmState := inventory.PeripheralState(labRpmState)
-				p.RpmState = &rpmState
+				p.RpmState = rpmState
 			}
 		case "storage_state":
 			if labSStateVal, ok := lab.HardwareState_value["HARDWARE_"+strings.ToUpper(v)]; ok {
 				state := inventory.HardwareState(labSStateVal)
-				p.StorageState = &state
+				p.StorageState = state
 			}
 		case "servo_usb_state":
 			if labSStateVal, ok := lab.HardwareState_value["HARDWARE_"+strings.ToUpper(v)]; ok {
 				state := inventory.HardwareState(labSStateVal)
-				p.ServoUsbState = &state
+				p.ServoUsbState = state
 			}
 		case "servo_type":
-			p.ServoType = &v
+			p.ServoType = v
 		case "servo_topology":
 			var topology *inventory.ServoTopology
 			if v != "" {
@@ -240,20 +240,20 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, labels []string) 
 		case "working_bluetooth_btpeer":
 			i, err := strconv.Atoi(v)
 			if err != nil {
-				*p.WorkingBluetoothBtpeer = 0
+				p.WorkingBluetoothBtpeer = 0
 			}
-			*p.WorkingBluetoothBtpeer = int32(i)
+			p.WorkingBluetoothBtpeer = int32(i)
 		case "camerabox_facing":
 			vn := "CAMERABOX_FACING_" + strings.ToUpper(v)
 			if index, ok := inventory.Peripherals_CameraboxFacing_value[vn]; ok {
 				facing := inventory.Peripherals_CameraboxFacing(index)
-				p.CameraboxFacing = &facing
+				p.CameraboxFacing = facing
 			}
 		case "camerabox_light":
 			vn := "CAMERABOX_LIGHT_" + strings.ToUpper(v)
 			if index, ok := inventory.Peripherals_CameraboxLight_value[vn]; ok {
 				light := inventory.Peripherals_CameraboxLight(index)
-				p.CameraboxLight = &light
+				p.CameraboxLight = light
 			}
 		default:
 			continue

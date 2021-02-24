@@ -607,10 +607,10 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 			board := "fizz-moblab"
 			osType := inventory.SchedulableLabels_OS_TYPE_MOBLAB
 			d := proto.Clone(&d1).(*inventory.DeviceUnderTest)
-			d.GetCommon().GetLabels().Board = &board
-			d.GetCommon().GetLabels().Platform = &board
-			d.GetCommon().GetLabels().OsType = &osType
-			d.GetCommon().GetLabels().Arc = &falseValue
+			d.GetCommon().GetLabels().Board = board
+			d.GetCommon().GetLabels().Platform = board
+			d.GetCommon().GetLabels().OsType = osType
+			d.GetCommon().GetLabels().Arc = falseValue
 			s1, err := inventory.WriteLabToString(&inventory.Lab{
 				Duts: []*inventory.DeviceUnderTest{d},
 			})
@@ -629,48 +629,48 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 			dataCopy.DutState = &lab.DutState{}
 			d, err := AdaptToV1DutSpec(dataCopy)
 			So(err, ShouldBeNil)
-			So(*d.GetCommon().GetLabels().GetPeripherals().ServoState, ShouldEqual, inventory.PeripheralState_UNKNOWN)
-			So(*d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldBeFalse)
+			So(d.GetCommon().GetLabels().GetPeripherals().ServoState, ShouldEqual, inventory.PeripheralState_UNKNOWN)
+			So(d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldBeFalse)
 		})
 		Convey("servo_state is broken", func() {
 			dataCopy.DutState = &lab.DutState{}
 			dataCopy.DutState.Servo = lab.PeripheralState_BROKEN
 			d, err := AdaptToV1DutSpec(dataCopy)
 			So(err, ShouldBeNil)
-			So(*d.GetCommon().GetLabels().GetPeripherals().ServoState,
+			So(d.GetCommon().GetLabels().GetPeripherals().ServoState,
 				ShouldEqual,
 				inventory.PeripheralState_BROKEN)
-			So(*d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldEqual, true)
+			So(d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldEqual, true)
 		})
 		Convey("servo_state is wrong_config", func() {
 			dataCopy.DutState = &lab.DutState{}
 			dataCopy.DutState.Servo = lab.PeripheralState_WRONG_CONFIG
 			d, err := AdaptToV1DutSpec(dataCopy)
 			So(err, ShouldBeNil)
-			So(*d.GetCommon().GetLabels().GetPeripherals().ServoState,
+			So(d.GetCommon().GetLabels().GetPeripherals().ServoState,
 				ShouldEqual,
 				inventory.PeripheralState_WRONG_CONFIG)
-			So(*d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldEqual, true)
+			So(d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldEqual, true)
 		})
 		Convey("servo_state is working", func() {
 			dataCopy.DutState = &lab.DutState{}
 			dataCopy.DutState.Servo = lab.PeripheralState_WORKING
 			d, err := AdaptToV1DutSpec(dataCopy)
 			So(err, ShouldBeNil)
-			So(*d.GetCommon().GetLabels().GetPeripherals().ServoState,
+			So(d.GetCommon().GetLabels().GetPeripherals().ServoState,
 				ShouldEqual,
 				inventory.PeripheralState_WORKING)
-			So(*d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldEqual, true)
+			So(d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldEqual, true)
 		})
 		Convey("servo_state is not_connected", func() {
 			dataCopy.DutState = &lab.DutState{}
 			dataCopy.DutState.Servo = lab.PeripheralState_NOT_CONNECTED
 			d, err := AdaptToV1DutSpec(dataCopy)
 			So(err, ShouldBeNil)
-			So(*d.GetCommon().GetLabels().GetPeripherals().ServoState,
+			So(d.GetCommon().GetLabels().GetPeripherals().ServoState,
 				ShouldEqual,
 				inventory.PeripheralState_NOT_CONNECTED)
-			So(*d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldEqual, false)
+			So(d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldEqual, false)
 		})
 		Convey("happy path", func() {
 			d, err := AdaptToV1DutSpec(&data)
@@ -715,7 +715,7 @@ func TestImportFromV1DutSpecs(t *testing.T) {
 		err := proto.UnmarshalText(dutTextProto, &d1)
 		// Set servo state for testing dutState creation.
 		inventoryServoStateBroken := inventory.PeripheralState_BROKEN
-		d1.GetCommon().GetLabels().GetPeripherals().ServoState = &inventoryServoStateBroken
+		d1.GetCommon().GetLabels().GetPeripherals().ServoState = inventoryServoStateBroken
 		So(err, ShouldBeNil)
 		var l1 inventory.DeviceUnderTest
 		err = proto.UnmarshalText(labstationTextProto, &l1)
@@ -744,8 +744,8 @@ func TestImportFromV1DutSpecs(t *testing.T) {
 		So(proto.Equal(states[0], &devInV2State), ShouldBeTrue)
 
 		Convey("set servo from servo_state", func() {
-			*d1.GetCommon().GetLabels().GetPeripherals().ServoState = inventory.PeripheralState_WORKING
-			d1.GetCommon().GetLabels().GetPeripherals().Servo = &falseValue
+			d1.GetCommon().GetLabels().GetPeripherals().ServoState = inventory.PeripheralState_WORKING
+			d1.GetCommon().GetLabels().GetPeripherals().Servo = falseValue
 			_, _, states, err = ImportFromV1DutSpecs([]*inventory.CommonDeviceSpecs{
 				d1.GetCommon(),
 			})
@@ -753,8 +753,8 @@ func TestImportFromV1DutSpecs(t *testing.T) {
 			So(states[0].GetServo(), ShouldEqual, lab.PeripheralState_WORKING)
 		})
 		Convey("set servo from servo when servo_state is UNKNOWN and servo is true", func() {
-			*d1.GetCommon().GetLabels().GetPeripherals().ServoState = inventory.PeripheralState_UNKNOWN
-			d1.GetCommon().GetLabels().GetPeripherals().Servo = &trueValue
+			d1.GetCommon().GetLabels().GetPeripherals().ServoState = inventory.PeripheralState_UNKNOWN
+			d1.GetCommon().GetLabels().GetPeripherals().Servo = trueValue
 			_, _, states, err = ImportFromV1DutSpecs([]*inventory.CommonDeviceSpecs{
 				d1.GetCommon(),
 			})
@@ -762,8 +762,8 @@ func TestImportFromV1DutSpecs(t *testing.T) {
 			So(states[0].GetServo(), ShouldEqual, lab.PeripheralState_WORKING)
 		})
 		Convey("set servo from servo when servo_state is nil  and servo is true", func() {
-			d1.GetCommon().GetLabels().GetPeripherals().ServoState = nil
-			d1.GetCommon().GetLabels().GetPeripherals().Servo = &trueValue
+			d1.GetCommon().GetLabels().GetPeripherals().ServoState = inventory.PeripheralState_UNKNOWN
+			d1.GetCommon().GetLabels().GetPeripherals().Servo = trueValue
 			_, _, states, err = ImportFromV1DutSpecs([]*inventory.CommonDeviceSpecs{
 				d1.GetCommon(),
 			})
@@ -771,8 +771,8 @@ func TestImportFromV1DutSpecs(t *testing.T) {
 			So(states[0].GetServo(), ShouldEqual, lab.PeripheralState_WORKING)
 		})
 		Convey("set servo from servo when servo_state is nil  and servo is false", func() {
-			d1.GetCommon().GetLabels().GetPeripherals().ServoState = nil
-			d1.GetCommon().GetLabels().GetPeripherals().Servo = &falseValue
+			d1.GetCommon().GetLabels().GetPeripherals().ServoState = inventory.PeripheralState_UNKNOWN
+			d1.GetCommon().GetLabels().GetPeripherals().Servo = falseValue
 			_, _, states, err = ImportFromV1DutSpecs([]*inventory.CommonDeviceSpecs{
 				d1.GetCommon(),
 			})
@@ -780,8 +780,8 @@ func TestImportFromV1DutSpecs(t *testing.T) {
 			So(states[0].GetServo(), ShouldEqual, lab.PeripheralState_NOT_CONNECTED)
 		})
 		Convey("set servo from servo_state 2", func() {
-			*d1.GetCommon().GetLabels().GetPeripherals().ServoState = inventory.PeripheralState_BROKEN
-			d1.GetCommon().GetLabels().GetPeripherals().Servo = &falseValue
+			d1.GetCommon().GetLabels().GetPeripherals().ServoState = inventory.PeripheralState_BROKEN
+			d1.GetCommon().GetLabels().GetPeripherals().Servo = falseValue
 			_, _, states, err = ImportFromV1DutSpecs([]*inventory.CommonDeviceSpecs{
 				d1.GetCommon(),
 			})

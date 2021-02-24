@@ -22,81 +22,67 @@ func ConvertDeviceConfig(dc *device.Config, spec *CommonDeviceSpecs) {
 		p = spec.GetLabels().GetPeripherals()
 	}
 
-	c.GpuFamily = new(string)
-	*c.GpuFamily = dc.GetGpuFamily()
+	c.GpuFamily = dc.GetGpuFamily()
 
-	c.Graphics = new(string)
 	switch dc.GetGraphics() {
 	case device.Config_GRAPHICS_GL:
-		*c.Graphics = "gl"
+		c.Graphics = "gl"
 	case device.Config_GRAPHICS_GLE:
-		*c.Graphics = "gles"
+		c.Graphics = "gles"
 	default:
-		*c.Graphics = ""
+		c.Graphics = ""
 	}
 
 	for _, hf := range dc.GetHardwareFeatures() {
 		switch hf {
 		case device.Config_HARDWARE_FEATURE_BLUETOOTH:
-			c.Bluetooth = new(bool)
-			*c.Bluetooth = true
+			c.Bluetooth = true
 		case device.Config_HARDWARE_FEATURE_FLASHROM:
-			*c.Flashrom = true
+			c.Flashrom = true
 		case device.Config_HARDWARE_FEATURE_HOTWORDING:
-			c.Hotwording = new(bool)
-			*c.Hotwording = true
+			c.Hotwording = true
 		case device.Config_HARDWARE_FEATURE_INTERNAL_DISPLAY:
-			c.InternalDisplay = new(bool)
-			*c.InternalDisplay = true
+			c.InternalDisplay = true
 		case device.Config_HARDWARE_FEATURE_LUCID_SLEEP:
-			c.Lucidsleep = new(bool)
-			*c.Lucidsleep = true
+			c.Lucidsleep = true
 		case device.Config_HARDWARE_FEATURE_WEBCAM:
-			c.Webcam = new(bool)
-			*c.Webcam = true
+			c.Webcam = true
 		case device.Config_HARDWARE_FEATURE_STYLUS:
-			p.Stylus = new(bool)
-			*p.Stylus = true
+			p.Stylus = true
 		case device.Config_HARDWARE_FEATURE_TOUCHPAD:
-			c.Touchpad = new(bool)
-			*c.Touchpad = true
+			c.Touchpad = true
 		case device.Config_HARDWARE_FEATURE_TOUCHSCREEN:
-			c.Touchscreen = new(bool)
-			*c.Touchscreen = true
+			c.Touchscreen = true
 		case device.Config_HARDWARE_FEATURE_DETACHABLE_KEYBOARD:
-			c.Detachablebase = new(bool)
-			*c.Detachablebase = true
+			c.Detachablebase = true
 		case device.Config_HARDWARE_FEATURE_FINGERPRINT:
-			c.Fingerprint = new(bool)
-			*c.Fingerprint = true
+			c.Fingerprint = true
 		default:
 		}
 	}
 
-	c.Power = new(string)
 	switch dc.GetPower() {
 	case device.Config_POWER_SUPPLY_AC_ONLY:
-		*c.Power = "AC_only"
+		c.Power = "AC_only"
 	case device.Config_POWER_SUPPLY_BATTERY:
-		*c.Power = "battery"
+		c.Power = "battery"
 	case device.Config_POWER_SUPPLY_UNSPECIFIED:
-		*c.Power = ""
+		c.Power = ""
 	}
 
-	c.Storage = new(string)
 	switch dc.GetStorage() {
 	case device.Config_STORAGE_HDD:
-		*c.Storage = "hdd"
+		c.Storage = "hdd"
 	case device.Config_STORAGE_MMC:
-		*c.Storage = "mmc"
+		c.Storage = "mmc"
 	case device.Config_STORAGE_NVME:
-		*c.Storage = "nvme"
+		c.Storage = "nvme"
 	case device.Config_STORAGE_SSD:
-		*c.Storage = "ssd"
+		c.Storage = "ssd"
 	case device.Config_STORAGE_UFS:
-		*c.Storage = "ufs"
+		c.Storage = "ufs"
 	case device.Config_STORAGE_UNSPECIFIED:
-		*c.Storage = ""
+		c.Storage = ""
 	}
 
 	c.VideoAcceleration = nil

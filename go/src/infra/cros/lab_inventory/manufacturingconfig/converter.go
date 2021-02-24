@@ -14,8 +14,8 @@ func ConvertMCToV1Labels(m *manufacturing.Config, l *inventory.SchedulableLabels
 	if m == nil || l == nil {
 		return
 	}
-	l.Phase = (*inventory.SchedulableLabels_Phase)(&(m.DevicePhase))
-	l.Cr50Phase = (*inventory.SchedulableLabels_CR50_Phase)(&(m.Cr50Phase))
+	l.Phase = (inventory.SchedulableLabels_Phase)(m.DevicePhase)
+	l.Cr50Phase = (inventory.SchedulableLabels_CR50_Phase)(m.Cr50Phase)
 	cr50Env := ""
 	switch m.Cr50KeyEnv {
 	case manufacturing.Config_CR50_KEYENV_PROD:
@@ -24,11 +24,8 @@ func ConvertMCToV1Labels(m *manufacturing.Config, l *inventory.SchedulableLabels
 		cr50Env = "dev"
 	}
 	if cr50Env != "" {
-		l.Cr50RoKeyid = &cr50Env
+		l.Cr50RoKeyid = cr50Env
 	}
-	if l.WifiChip == nil {
-		l.WifiChip = new(string)
-	}
-	*l.WifiChip = m.GetWifiChip()
+	l.WifiChip = m.GetWifiChip()
 	l.HwidComponent = m.GetHwidComponent()
 }

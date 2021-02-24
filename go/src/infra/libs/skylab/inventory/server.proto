@@ -1,7 +1,7 @@
 // Copyright 2018 The Chromium OS Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-syntax = "proto2";
+syntax = "proto3";
 
 package chrome.chromeos_infra.skylab.proto.inventory;
 option go_package = "infra/libs/skylab/inventory;inventory";
@@ -10,10 +10,10 @@ import "infra/libs/skylab/inventory/common.proto";
 
 // NEXT TAG: 9
 message Server {
-  required string hostname = 1;
-  optional string cname = 2;
+  string hostname = 1;
+  string cname = 2;
 
-  required Environment environment = 3;
+  Environment environment = 3;
 
   // NEXT TAG: 4
   enum Status {
@@ -22,7 +22,7 @@ message Server {
     STATUS_BACKUP = 2;
     STATUS_REPAIR_REQUIRED = 3;
   }
-  required Status status = 4;
+  Status status = 4;
 
   // NEXT TAG: 14
   // Note: Update ROLE_MAP in skylab_inventory/translation_utils.py accordingly
@@ -46,8 +46,8 @@ message Server {
   }
   repeated Role roles = 5;
 
-  optional Attributes attributes = 6;
-  optional string notes = 7;
+  Attributes attributes = 6;
+  string notes = 7;
   // List of dut_uids serviced by this server.
   // This can mean different things for different roles.
   //   skylab-drone: These are the DUTs owned by the drone.
@@ -58,9 +58,9 @@ message Server {
 // skylab_inventory/translation_utils.py accordingly.
 // NEXT TAG: 6
 message Attributes {
-  optional string ip = 1;
-  optional int32 max_processes = 2;
-  optional string mysql_server_id = 3;
-  optional string devserver_restricted_subnet = 4;
-  optional int32 devserver_port = 5;
+  string ip = 1;
+  int32 max_processes = 2;
+  string mysql_server_id = 3;
+  string devserver_restricted_subnet = 4;
+  int32 devserver_port = 5;
 }

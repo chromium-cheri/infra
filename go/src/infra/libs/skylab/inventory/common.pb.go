@@ -73,16 +73,6 @@ func (x Environment) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
-// Deprecated: Do not use.
-func (x *Environment) UnmarshalJSON(b []byte) error {
-	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
-	if err != nil {
-		return err
-	}
-	*x = Environment(num)
-	return nil
-}
-
 // Deprecated: Use Environment.Descriptor instead.
 func (Environment) EnumDescriptor() ([]byte, []int) {
 	return file_infra_libs_skylab_inventory_common_proto_rawDescGZIP(), []int{0}
@@ -93,8 +83,8 @@ type Timestamp struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	Seconds *int64 `protobuf:"varint,1,opt,name=seconds" json:"seconds,omitempty"`
-	Nanos   *int32 `protobuf:"varint,2,opt,name=nanos" json:"nanos,omitempty"`
+	Seconds int64 `protobuf:"varint,1,opt,name=seconds,proto3" json:"seconds,omitempty"`
+	Nanos   int32 `protobuf:"varint,2,opt,name=nanos,proto3" json:"nanos,omitempty"`
 }
 
 func (x *Timestamp) Reset() {
@@ -130,15 +120,15 @@ func (*Timestamp) Descriptor() ([]byte, []int) {
 }
 
 func (x *Timestamp) GetSeconds() int64 {
-	if x != nil && x.Seconds != nil {
-		return *x.Seconds
+	if x != nil {
+		return x.Seconds
 	}
 	return 0
 }
 
 func (x *Timestamp) GetNanos() int32 {
-	if x != nil && x.Nanos != nil {
-		return *x.Nanos
+	if x != nil {
+		return x.Nanos
 	}
 	return 0
 }
@@ -165,7 +155,7 @@ var file_infra_libs_skylab_inventory_common_proto_rawDesc = []byte{
 	0x41, 0x42, 0x10, 0x03, 0x1a, 0x02, 0x08, 0x01, 0x42, 0x27, 0x5a, 0x25, 0x69, 0x6e, 0x66, 0x72,
 	0x61, 0x2f, 0x6c, 0x69, 0x62, 0x73, 0x2f, 0x73, 0x6b, 0x79, 0x6c, 0x61, 0x62, 0x2f, 0x69, 0x6e,
 	0x76, 0x65, 0x6e, 0x74, 0x6f, 0x72, 0x79, 0x3b, 0x69, 0x6e, 0x76, 0x65, 0x6e, 0x74, 0x6f, 0x72,
-	0x79,
+	0x79, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (

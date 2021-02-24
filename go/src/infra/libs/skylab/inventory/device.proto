@@ -1,7 +1,7 @@
 // Copyright 2018 The Chromium OS Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-syntax = "proto2";
+syntax = "proto3";
 
 package chrome.chromeos_infra.skylab.proto.inventory;
 option go_package = "infra/libs/skylab/inventory;inventory";
@@ -29,19 +29,19 @@ message Device {
 
 // NEXT TAG: 2
 message DeviceUnderTest {
-  required CommonDeviceSpecs common = 1;
-  optional RemovalReason removal_reason = 2;
+  CommonDeviceSpecs common = 1;
+  RemovalReason removal_reason = 2;
 }
 
 // NEXT TAG: 2
 message ServoHostDevice {
-  required CommonDeviceSpecs common = 1;
-  optional string version = 2;
+  CommonDeviceSpecs common = 1;
+  string version = 2;
 }
 
 // NEXT TAG: 2
 message ChameleonDevice {
-  required CommonDeviceSpecs common = 1;
+  CommonDeviceSpecs common = 1;
 }
 
 //
@@ -57,62 +57,62 @@ message CommonDeviceSpecs {
   // need to be removed for the device to go back into circulation.
   repeated DeviceLock device_locks = 6;
 
-  optional Environment environment = 10;
+  Environment environment = 10;
 
-  required string hostname = 2;
+  string hostname = 2;
 
   // An invariant property corresponding to the hardware deployed for this
   // device.
-  optional string hwid = 3;
+  string hwid = 3;
 
-  required string id = 1;
+  string id = 1;
 
   // The scheduling system uses these to target jobs at the right kinds of
   // devices.
-  optional SchedulableLabels labels = 8;
+  SchedulableLabels labels = 8;
 
-  optional Location location = 5;
+  Location location = 5;
 
   // Deprecated: This is needed for the master AFE in the autotest infra to
   // forward RPCs to the relevant shard for a device.
   // Not to be used in skylab.
-  optional Shard owner_shard = 7 [deprecated = true];
+  Shard owner_shard = 7 [deprecated = true];
 
   // An invariant about the distros inventory tag associated with the device.
   // For ChromeOS devices, this can be read off of vboot.
-  optional string serial_number = 4;
+  string serial_number = 4;
 
   // Similar to a useless machine, if set to true, automatic inventory
   // updates should set this back to false.  This can be used to test
   // that automated updates are firing correctly.
-  optional bool useless_switch = 11;
+  bool useless_switch = 11;
 }
 
 // RemovalReason describes the reason for a DUT being removed from running
 // tasks. See also go/skylab-dut-removal-reason NEXT TAG: 4
 message RemovalReason {
   // bug is a link to a bug in crbug.com or other bug tracker.  Required.
-  optional string bug = 1;
+  string bug = 1;
   // comment should be a short comment to provide quick context for
   // the removal reason.  This should not be used as a replacement for
   // keeping the bug up to date with context.
-  optional string comment = 2;
+  string comment = 2;
   // expire_time indicates when the reason for removal should be
   // revisited so that DUTs don't get forgotten.  Required.
-  optional Timestamp expire_time = 3;
+  Timestamp expire_time = 3;
 }
 
 // NEXT TAG: 5
 message Location {
-  required PhysicalLab lab = 1;
-  required int32 row = 2;
-  required int32 rack = 3;
-  required int32 host = 4;
+  PhysicalLab lab = 1;
+  int32 row = 2;
+  int32 rack = 3;
+  int32 host = 4;
 }
 
 // NEXT TAG: 2
 message PhysicalLab {
-  required string name = 1;
+  string name = 1;
 }
 
 // A DeviceLock is a generic way of pulling any lab device out of commission
@@ -121,20 +121,20 @@ message PhysicalLab {
 // device and services involved.
 // NEXT TAG: 6
 message DeviceLock {
-  required bool lock = 1 [deprecated = true];
+  bool lock = 1 [deprecated = true];
   // This field is informational only. Do not assume this as a real user
   // identity in any auth domain.
-  required string locked_by = 2;
-  required string lock_reason = 3;
-  required Timestamp begin_time = 4;
-  required Timestamp expire_time = 5;
-  required int32 lock_id = 6 [deprecated = true];
-  required string id = 7;
+  string locked_by = 2;
+  string lock_reason = 3;
+  Timestamp begin_time = 4;
+  Timestamp expire_time = 5;
+  int32 lock_id = 6 [deprecated = true];
+  string id = 7;
 }
 
 // NEXT TAG: 2
 message Shard {
-  required string hostname = 1;
+  string hostname = 1;
 }
 
 // These labels are used for scheduling decisions in skylab. They should be
@@ -146,16 +146,16 @@ message Shard {
 // NEXT TAG: 35
 message SchedulableLabels {
   // Whether this device supports ARC execution environment.
-  optional bool arc = 20;
+  bool arc = 20;
 
   // TODO(pprabhu) This should be an enum shared with stable_versions.proto
   // But there are 171 of them...
-  optional string board = 2;
+  string board = 2;
 
   // This matches the brand id in chromiumos/infra/proto/src/device/brand_id.proto
-  optional string brand = 26;
+  string brand = 26;
 
-  optional HardwareCapabilities capabilities = 5;
+  HardwareCapabilities capabilities = 5;
 
   // Similar to device phases, but for the cr50 module onboard.
   //
@@ -165,21 +165,21 @@ message SchedulableLabels {
     CR50_PHASE_PREPVT = 1;
     CR50_PHASE_PVT = 2;
   }
-  optional CR50_Phase cr50_phase = 22;
+  CR50_Phase cr50_phase = 22;
 
   // Example: cr50-ro-keyid:prod
   // Example: cr50-ro-keyid:0xaa66150f
-  optional string cr50_ro_keyid = 28;
+  string cr50_ro_keyid = 28;
 
   // Example: cr50-ro-version:0.0.10
-  optional string cr50_ro_version = 29;
+  string cr50_ro_version = 29;
 
   // Example: cr50-rw-keyid:prod
   // Example: cr50-rw-keyid:0xde88588d
-  optional string cr50_rw_keyid = 30;
+  string cr50_rw_keyid = 30;
 
   // Example:cr50-rw-version:0.3.20
-  optional string cr50_rw_version = 31;
+  string cr50_rw_version = 31;
 
   // critical_pools are pool labels that the builders are dependent on, and that
   // the cros-infra team is responsible for managing explicitly. All other pool
@@ -220,19 +220,19 @@ message SchedulableLabels {
     EC_TYPE_INVALID = 0;
     EC_TYPE_CHROME_OS = 1;
   }
-  optional ECType ec_type = 10;
+  ECType ec_type = 10;
 
   repeated string hwid_component = 33;
 
   // crbug.com/994200: this matches to label "sku" in autotest.
-  optional string hwid_sku = 27;
+  string hwid_sku = 27;
 
   // The set of software licenses assigned to the device.
   repeated License licenses = 34;
 
-  optional string model = 13;
+  string model = 13;
 
-  optional string sku = 25;
+  string sku = 25;
 
   // NEXT TAG: 6
   enum OSType {
@@ -243,9 +243,9 @@ message SchedulableLabels {
     OS_TYPE_MOBLAB = 4;
     OS_TYPE_LABSTATION = 5;
   }
-  optional OSType os_type = 15;
+  OSType os_type = 15;
 
-  optional Peripherals peripherals = 19;
+  Peripherals peripherals = 19;
 
   // Devices go through the phases EVT -> DVT -> PVT during early development.
   // Post launch devices are in the MP phase.
@@ -264,36 +264,36 @@ message SchedulableLabels {
     PHASE_PVT3 = 7;
     PHASE_MP = 8;
   }
-  optional Phase phase = 16;
+  Phase phase = 16;
 
   // TODO(pprabhu) This should be an enum shared with stable_versions.proto
   // But there are 171 of them...
-  optional string platform = 1;
+  string platform = 1;
 
-  optional string reference_design = 24;
+  string reference_design = 24;
 
   repeated string self_serve_pools = 4;
 
-  optional TestCoverageHints test_coverage_hints = 18;
+  TestCoverageHints test_coverage_hints = 18;
 
   // useless_switch does nothing.  Like a useless machine, if set to
   // true, automatic label updates should set this back to false.
   // This can be used to test that automated updates are firing
   // correctly.
-  optional bool useless_switch = 23;
+  bool useless_switch = 23;
 
   repeated string variant = 17;
 
   // Come from manufacturing config: crbug.com/1046971
-  optional string wifi_chip = 32;
+  string wifi_chip = 32;
 }
 
 // Keep sorted by field name.
 //
 // NEXT TAG: 20
 message HardwareCapabilities {
-  optional bool atrus = 17;
-  optional bool bluetooth = 7;
+  bool atrus = 17;
+  bool bluetooth = 7;
 
   // NEXT TAG: 7
   enum Carrier {
@@ -305,24 +305,24 @@ message HardwareCapabilities {
     CARRIER_TESTESIM = 5;
     CARRIER_ESIM = 6;
   }
-  optional Carrier carrier = 16;
+  Carrier carrier = 16;
 
-  optional bool detachablebase = 12;
+  bool detachablebase = 12;
   // Indicating if the device has fingerprint sensor.
-  optional bool fingerprint = 19;
-  optional bool flashrom = 14;
-  optional string gpu_family = 3;
-  optional string graphics = 4;
-  optional bool hotwording = 15;
-  optional bool internal_display = 8;
-  optional bool lucidsleep = 13;
-  optional string modem = 1;
-  optional string power = 6;
-  optional string storage = 5;
-  optional string telephony = 2;
-  optional bool webcam = 9;
-  optional bool touchpad = 10;
-  optional bool touchscreen = 18;
+  bool fingerprint = 19;
+  bool flashrom = 14;
+  string gpu_family = 3;
+  string graphics = 4;
+  bool hotwording = 15;
+  bool internal_display = 8;
+  bool lucidsleep = 13;
+  string modem = 1;
+  string power = 6;
+  string storage = 5;
+  string telephony = 2;
+  bool webcam = 9;
+  bool touchpad = 10;
+  bool touchscreen = 18;
 
   // NEXT TAG: 13
   enum VideoAcceleration {
@@ -353,15 +353,15 @@ message HardwareCapabilities {
 //
 // NEXT TAG: 26
 message Peripherals {
-  optional bool audio_board = 6;
+  bool audio_board = 6;
   // The DUT is housed in an audio box to record / replay audio for audio
   // testing.
-  optional bool audio_box = 7;
+  bool audio_box = 7;
   // Is the DUT connected with a static 3.5mm audio cable.
-  optional bool audio_cable = 23;
-  optional bool audio_loopback_dongle = 1;
+  bool audio_cable = 23;
+  bool audio_loopback_dongle = 1;
   // Is this device connected to a chameleon (GVC head).
-  optional bool chameleon = 5;
+  bool chameleon = 5;
 
   // NEXT TAG: 9
   enum ChameleonType {
@@ -378,27 +378,27 @@ message Peripherals {
   repeated ChameleonType chameleon_type = 10;
 
   // Whether DUT WiFi antenna is connected conductively or OTA.
-  optional bool conductive = 11;
-  optional bool huddly = 9;
-  optional bool mimo = 8;
+  bool conductive = 11;
+  bool huddly = 9;
+  bool mimo = 8;
   // Whether a DUT has a special camera (Logitech PTZ Pro 2) connected to it.
-  optional bool ptzpro2 = 12;
-  optional bool servo = 2;
-  optional PeripheralState servo_state = 15;
-  optional string servo_type = 17;
-  optional ServoTopology servo_topology = 24;
-  optional bool smart_usbhub = 21;
-  optional bool stylus = 3;
-  optional bool camerabox = 13;
+  bool ptzpro2 = 12;
+  bool servo = 2;
+  PeripheralState servo_state = 15;
+  string servo_type = 17;
+  ServoTopology servo_topology = 24;
+  bool smart_usbhub = 21;
+  bool stylus = 3;
+  bool camerabox = 13;
   // Is this device inside a hermetic wifi cell.
-  optional bool wificell = 4;
+  bool wificell = 4;
 
   // Indicate if the device is in a pre-setup environment with 802.11ax routers.
   // crbug.com/1044786
-  optional bool router_802_11ax = 14;
+  bool router_802_11ax = 14;
 
   // Indicate how many working btpeers for this device: crbug.com/1052511
-  optional int32 working_bluetooth_btpeer = 16;
+  int32 working_bluetooth_btpeer = 16;
 
   // Facing of DUT's camera to be tested whose FOV should cover chart tablet's
   // screen in camerabox setup.
@@ -408,7 +408,7 @@ message Peripherals {
     CAMERABOX_FACING_BACK = 1;
     CAMERABOX_FACING_FRONT = 2;
   }
-  optional CameraboxFacing camerabox_facing = 18;
+  CameraboxFacing camerabox_facing = 18;
 
   // External light source in the camerabox, LED or NOLED.
   // NEXT TAG: 3
@@ -417,11 +417,11 @@ message Peripherals {
     CAMERABOX_LIGHT_LED = 1;
     CAMERABOX_LIGHT_NOLED = 2;
   }
-  optional CameraboxLight camerabox_light = 22;
+  CameraboxLight camerabox_light = 22;
 
-  optional HardwareState storage_state = 19;
-  optional HardwareState servo_usb_state = 20;
-  optional PeripheralState rpm_state = 25;
+  HardwareState storage_state = 19;
+  HardwareState servo_usb_state = 20;
+  PeripheralState rpm_state = 25;
 }
 
 // copy of enum from dut_state.proto
@@ -489,7 +489,7 @@ enum HardwareState {
 // Servo Topology describe connected servo devices on DUT set-up to provide Servo functionality.
 // Next Tag : 3
 message ServoTopology  {
-  optional ServoTopologyItem main = 1;
+  ServoTopologyItem main = 1;
   repeated ServoTopologyItem children = 2;
 }
 
@@ -497,18 +497,18 @@ message ServoTopology  {
 // Next Tag : 5
 message ServoTopologyItem  {
   // type provides the type of servo device. Keeping as String to avoid issue with introduce new type.
-  optional string type = 1;
+  string type = 1;
   // sysfs_product providess the product name of the device recorded in File System.
-  optional string sysfs_product = 2;
+  string sysfs_product = 2;
   // serial providess the serilal number of the device.
-  optional string serial = 3;
+  string serial = 3;
   // usb_hub_port providess the port connection to the device.
   // e.g. '1-6.2.2' where
   //   '1-6'  - port on the labstation
   //   '2'    - port on smart-hub connected to the labstation
   //   '2'    - port on servo hub (part of servo_v4 or servo_v4.1) connected to the smart-hub
   // The same path will look '1-6.2' if connected servo_v4 directly to the labstation.
-  optional string usb_hub_port = 4;
+  string usb_hub_port = 4;
 }
 
 // These labels are used by the CI system to provide test coverage hints to
@@ -522,9 +522,9 @@ message ServoTopologyItem  {
 //
 // NEXT TAG: 14
 message TestCoverageHints {
-  optional bool chaos_dut = 7;
-  optional bool chaos_nightly = 13;
-  optional bool chromesign = 11;
+  bool chaos_dut = 7;
+  bool chaos_nightly = 13;
+  bool chromesign = 11;
 
   // Related to sparse CTS testing. See b/70309087
   // NEXT TAG: 4
@@ -540,36 +540,36 @@ message TestCoverageHints {
   // This is a software feature of the DUT that is not provisioned as part of
   // the test setup, hence the DUT must be labelled explicitly as supporting
   // this feature.  Should probably be a SoftwareFeature for the DUT.
-  optional bool hangout_app = 9;
+  bool hangout_app = 9;
   // Whether the DUT has the meet app installed.
   // This is a software feature of the DUT that is not provisioned as part of
   // the test setup, hence the DUT must be labelled explicitly as supporting
   // this feature.  Should probably be a SoftwareFeature for the DUT.
-  optional bool meet_app = 10;
-  optional bool recovery_test = 8;
-  optional bool test_audiojack = 3;
-  optional bool test_hdmiaudio = 2;
-  optional bool test_usbaudio = 4;
-  optional bool test_usbprinting = 5;
-  optional bool usb_detect = 6;
-  optional bool use_lid = 12;
+  bool meet_app = 10;
+  bool recovery_test = 8;
+  bool test_audiojack = 3;
+  bool test_hdmiaudio = 2;
+  bool test_usbaudio = 4;
+  bool test_usbprinting = 5;
+  bool usb_detect = 6;
+  bool use_lid = 12;
 }
 
 // NEXT TAG: 3
 message KeyValue {
-  required string key = 1;
-  optional string value = 2;
+  string key = 1;
+  string value = 2;
 }
 
 // Represents a Software License assigned to a device.
 // Next Tag: 2
 message License {
   // The type of licenses (e.g. Windows)
-  optional LicenseType type = 1;
+  LicenseType type = 1;
 
-  // An optional string to uniquely identify the license that was assigned,
+  // An string to uniquely identify the license that was assigned,
   // for tracking purposes.
-  optional string identifier = 2;
+  string identifier = 2;
 }
 
 // Next Tag: 3

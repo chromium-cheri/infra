@@ -57,17 +57,17 @@ func boolCapabilitiesConverter(dims Dimensions, ls *inventory.SchedulableLabels)
 
 func boolCapabilitiesReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
 	c := ls.Capabilities
-	d = assignLastBoolValueAndDropKey(d, c.Atrus, "label-atrus")
-	d = assignLastBoolValueAndDropKey(d, c.Bluetooth, "label-bluetooth")
-	d = assignLastBoolValueAndDropKey(d, c.Detachablebase, "label-detachablebase")
-	d = assignLastBoolValueAndDropKey(d, c.Fingerprint, "label-fingerprint")
-	d = assignLastBoolValueAndDropKey(d, c.Flashrom, "label-flashrom")
-	d = assignLastBoolValueAndDropKey(d, c.Hotwording, "label-hotwording")
-	d = assignLastBoolValueAndDropKey(d, c.InternalDisplay, "label-internal_display")
-	d = assignLastBoolValueAndDropKey(d, c.Lucidsleep, "label-lucidsleep")
-	d = assignLastBoolValueAndDropKey(d, c.Touchpad, "label-touchpad")
-	d = assignLastBoolValueAndDropKey(d, c.Touchscreen, "label-touchscreen")
-	d = assignLastBoolValueAndDropKey(d, c.Webcam, "label-webcam")
+	d = assignLastBoolValueAndDropKey(d, &c.Atrus, "label-atrus")
+	d = assignLastBoolValueAndDropKey(d, &c.Bluetooth, "label-bluetooth")
+	d = assignLastBoolValueAndDropKey(d, &c.Detachablebase, "label-detachablebase")
+	d = assignLastBoolValueAndDropKey(d, &c.Fingerprint, "label-fingerprint")
+	d = assignLastBoolValueAndDropKey(d, &c.Flashrom, "label-flashrom")
+	d = assignLastBoolValueAndDropKey(d, &c.Hotwording, "label-hotwording")
+	d = assignLastBoolValueAndDropKey(d, &c.InternalDisplay, "label-internal_display")
+	d = assignLastBoolValueAndDropKey(d, &c.Lucidsleep, "label-lucidsleep")
+	d = assignLastBoolValueAndDropKey(d, &c.Touchpad, "label-touchpad")
+	d = assignLastBoolValueAndDropKey(d, &c.Touchscreen, "label-touchscreen")
+	d = assignLastBoolValueAndDropKey(d, &c.Webcam, "label-webcam")
 	return d
 }
 
@@ -95,12 +95,12 @@ func stringCapabilitiesConverter(dims Dimensions, ls *inventory.SchedulableLabel
 
 func stringCapabilitiesReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
 	c := ls.Capabilities
-	d = assignLastStringValueAndDropKey(d, c.GpuFamily, "label-gpu_family")
-	d = assignLastStringValueAndDropKey(d, c.Graphics, "label-graphics")
-	d = assignLastStringValueAndDropKey(d, c.Modem, "label-modem")
-	d = assignLastStringValueAndDropKey(d, c.Power, "label-power")
-	d = assignLastStringValueAndDropKey(d, c.Storage, "label-storage")
-	d = assignLastStringValueAndDropKey(d, c.Telephony, "label-telephony")
+	d = assignLastStringValueAndDropKey(d, &c.GpuFamily, "label-gpu_family")
+	d = assignLastStringValueAndDropKey(d, &c.Graphics, "label-graphics")
+	d = assignLastStringValueAndDropKey(d, &c.Modem, "label-modem")
+	d = assignLastStringValueAndDropKey(d, &c.Power, "label-power")
+	d = assignLastStringValueAndDropKey(d, &c.Storage, "label-storage")
+	d = assignLastStringValueAndDropKey(d, &c.Telephony, "label-telephony")
 	return d
 }
 
@@ -118,7 +118,7 @@ func otherCapabilitiesReverter(ls *inventory.SchedulableLabels, d Dimensions) Di
 	c := ls.Capabilities
 	if v, ok := getLastStringValue(d, "label-carrier"); ok {
 		if p, ok := inventory.HardwareCapabilities_Carrier_value[v]; ok {
-			*c.Carrier = inventory.HardwareCapabilities_Carrier(p)
+			c.Carrier = inventory.HardwareCapabilities_Carrier(p)
 		}
 		delete(d, "label-carrier")
 	}

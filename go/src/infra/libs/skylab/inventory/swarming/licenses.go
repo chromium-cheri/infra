@@ -25,10 +25,10 @@ func licensesReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions 
 	for i, v := range d["label-license"] {
 		l := inventory.NewLicense()
 		if p, ok := inventory.LicenseType_value[v]; ok {
-			*l.Type = inventory.LicenseType(p)
+			l.Type = inventory.LicenseType(p)
 			// Identifier is not tracked in swarming tags, so is lost upon
 			// reversion.
-			*l.Identifier = ""
+			l.Identifier = ""
 		}
 		ls.Licenses[i] = l
 	}

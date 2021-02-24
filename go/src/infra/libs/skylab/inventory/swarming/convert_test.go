@@ -286,7 +286,7 @@ func TestRevertServoStateInCaseEffect(t *testing.T) {
 	for _, testCase := range servoStateRevertCaseTests {
 		t.Run(testCase.labelValue, func(t *testing.T) {
 			want := inventory.NewSchedulableLabels()
-			*want.Peripherals.ServoState = testCase.expectState
+			want.Peripherals.ServoState = testCase.expectState
 			dims := Dimensions{
 				"label-servo_state": {testCase.labelValue},
 			}

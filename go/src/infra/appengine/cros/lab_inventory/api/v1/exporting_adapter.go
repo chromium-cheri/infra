@@ -80,8 +80,8 @@ func (a *attributes) append(key string, value string) *attributes {
 		return a
 	}
 	*a = append(*a, &inventory.KeyValue{
-		Key:   &key,
-		Value: &value,
+		Key:   key,
+		Value: value,
 	})
 	return a
 }
@@ -95,89 +95,89 @@ func setDutPeripherals(labels *inventory.SchedulableLabels, d *lab.Peripherals) 
 	c := labels.Capabilities
 	hint := labels.TestCoverageHints
 
-	p.AudioBoard = &falseValue
+	p.AudioBoard = falseValue
 	if chameleon := d.GetChameleon(); chameleon != nil {
 		for _, c := range chameleon.GetChameleonPeripherals() {
 			cType := inventory.Peripherals_ChameleonType(c)
 			if cType != inventory.Peripherals_CHAMELEON_TYPE_INVALID {
-				p.Chameleon = &trueValue
+				p.Chameleon = trueValue
 				p.ChameleonType = append(p.ChameleonType, cType)
 			}
 		}
-		p.AudioBoard = &chameleon.AudioBoard
+		p.AudioBoard = chameleon.AudioBoard
 	}
 
-	p.Huddly = &falseValue
+	p.Huddly = falseValue
 	if cameras := d.GetConnectedCamera(); cameras != nil {
 		for _, c := range cameras {
 			switch c.GetCameraType() {
 			case lab.CameraType_CAMERA_HUDDLY:
-				p.Huddly = &trueValue
+				p.Huddly = trueValue
 			case lab.CameraType_CAMERA_PTZPRO2:
-				p.Ptzpro2 = &trueValue
+				p.Ptzpro2 = trueValue
 			}
 		}
 	}
 
 	if audio := d.GetAudio(); audio != nil {
-		p.AudioBox = &(audio.AudioBox)
-		p.AudioCable = &(audio.AudioCable)
-		c.Atrus = &(audio.Atrus)
+		p.AudioBox = audio.AudioBox
+		p.AudioCable = audio.AudioCable
+		c.Atrus = audio.Atrus
 	}
 
 	if wifi := d.GetWifi(); wifi != nil {
-		p.Wificell = &(wifi.Wificell)
+		p.Wificell = wifi.Wificell
 		if wifi.GetAntennaConn() == lab.Wifi_CONN_CONDUCTIVE {
-			p.Conductive = &trueValue
+			p.Conductive = trueValue
 		} else {
-			p.Conductive = &falseValue
+			p.Conductive = falseValue
 		}
 		if wifi.GetRouter() == lab.Wifi_ROUTER_802_11AX {
-			p.Router_802_11Ax = &trueValue
+			p.Router_802_11Ax = trueValue
 		} else {
-			p.Router_802_11Ax = &falseValue
+			p.Router_802_11Ax = falseValue
 		}
 	}
 
 	if touch := d.GetTouch(); touch != nil {
-		p.Mimo = &(touch.Mimo)
+		p.Mimo = touch.Mimo
 	}
 
 	carrierKey := fmt.Sprintf("CARRIER_%s", strings.ToUpper(d.GetCarrier()))
 	carrier := inventory.HardwareCapabilities_Carrier(inventory.HardwareCapabilities_Carrier_value[carrierKey])
-	c.Carrier = &carrier
-	p.Camerabox = &(d.Camerabox)
+	c.Carrier = carrier
+	p.Camerabox = d.Camerabox
 
-	hint.ChaosDut = &(d.Chaos)
+	hint.ChaosDut = d.Chaos
 	for _, c := range d.GetCable() {
 		switch c.GetType() {
 		case lab.CableType_CABLE_AUDIOJACK:
-			hint.TestAudiojack = &trueValue
+			hint.TestAudiojack = trueValue
 		case lab.CableType_CABLE_USBAUDIO:
-			hint.TestUsbaudio = &trueValue
+			hint.TestUsbaudio = trueValue
 		case lab.CableType_CABLE_USBPRINTING:
-			hint.TestUsbprinting = &trueValue
+			hint.TestUsbprinting = trueValue
 		case lab.CableType_CABLE_HDMIAUDIO:
-			hint.TestHdmiaudio = &trueValue
+			hint.TestHdmiaudio = trueValue
 		}
 	}
 
 	if servo := d.GetServo(); servo != nil {
 		servoType := servo.GetServoType()
-		p.ServoType = &servoType
+		p.ServoType = servoType
 		setServoTopology(p, servo.GetServoTopology())
 	}
 
 	if facing := d.GetCameraboxInfo().GetFacing(); facing != lab.Camerabox_FACING_UNKNOWN {
 		v1Facing := inventory.Peripherals_CameraboxFacing(facing)
-		p.CameraboxFacing = &v1Facing
+		p.CameraboxFacing = v1Facing
 	}
 	if light := d.GetCameraboxInfo().GetLight(); light != lab.Camerabox_LIGHT_UNKNOWN {
 		v1Light := inventory.Peripherals_CameraboxLight(light)
-		p.CameraboxLight = &v1Light
+		p.CameraboxLight = v1Light
 	}
 
-	p.SmartUsbhub = &(d.SmartUsbhub)
+	p.SmartUsbhub = d.SmartUsbhub
 }
 
 func setServoTopology(p *inventory.Peripherals, st *lab.ServoTopology) {
@@ -200,8 +200,8 @@ func setDutPools(labels *inventory.SchedulableLabels, inputPools []string) {
 		}
 
 		if _, ok := appMap[p]; ok {
-			labels.TestCoverageHints.HangoutApp = &trueValue
-			labels.TestCoverageHints.MeetApp = &trueValue
+			labels.TestCoverageHints.HangoutApp = trueValue
+			labels.TestCoverageHints.MeetApp = trueValue
 		}
 	}
 }
@@ -210,9 +210,9 @@ func setManufacturingConfig(l *inventory.SchedulableLabels, m *manufacturing.Con
 	if m == nil {
 		return
 	}
-	l.Phase = (*inventory.SchedulableLabels_Phase)(&(m.DevicePhase))
+	l.Phase = (inventory.SchedulableLabels_Phase)(m.DevicePhase)
 	wifiChip := m.GetWifiChip()
-	l.WifiChip = &wifiChip
+	l.WifiChip = wifiChip
 	hwidComponent := m.GetHwidComponent()
 	l.HwidComponent = hwidComponent
 }
@@ -223,7 +223,7 @@ func setDeviceConfig(labels *inventory.SchedulableLabels, d *device.Config) {
 	if d == nil {
 		return
 	}
-	c.GpuFamily = &(d.GpuFamily)
+	c.GpuFamily = d.GpuFamily
 	var graphics string
 	switch d.Graphics {
 	case device.Config_GRAPHICS_GL:
@@ -231,32 +231,32 @@ func setDeviceConfig(labels *inventory.SchedulableLabels, d *device.Config) {
 	case device.Config_GRAPHICS_GLE:
 		graphics = "gles"
 	}
-	c.Graphics = &graphics
+	c.Graphics = graphics
 
 	for _, f := range d.GetHardwareFeatures() {
 		switch f {
 		case device.Config_HARDWARE_FEATURE_DETACHABLE_KEYBOARD:
-			c.Detachablebase = &trueValue
+			c.Detachablebase = trueValue
 		case device.Config_HARDWARE_FEATURE_BLUETOOTH:
-			c.Bluetooth = &trueValue
+			c.Bluetooth = trueValue
 		case device.Config_HARDWARE_FEATURE_FINGERPRINT:
-			c.Fingerprint = &trueValue
+			c.Fingerprint = trueValue
 		case device.Config_HARDWARE_FEATURE_FLASHROM:
-			c.Flashrom = &trueValue
+			c.Flashrom = trueValue
 		case device.Config_HARDWARE_FEATURE_HOTWORDING:
-			c.Hotwording = &trueValue
+			c.Hotwording = trueValue
 		case device.Config_HARDWARE_FEATURE_INTERNAL_DISPLAY:
-			c.InternalDisplay = &trueValue
+			c.InternalDisplay = trueValue
 		case device.Config_HARDWARE_FEATURE_LUCID_SLEEP:
-			c.Lucidsleep = &trueValue
+			c.Lucidsleep = trueValue
 		case device.Config_HARDWARE_FEATURE_WEBCAM:
-			c.Webcam = &trueValue
+			c.Webcam = trueValue
 		case device.Config_HARDWARE_FEATURE_STYLUS:
-			p.Stylus = &trueValue
+			p.Stylus = trueValue
 		case device.Config_HARDWARE_FEATURE_TOUCHPAD:
-			c.Touchpad = &trueValue
+			c.Touchpad = trueValue
 		case device.Config_HARDWARE_FEATURE_TOUCHSCREEN:
-			c.Touchscreen = &trueValue
+			c.Touchscreen = trueValue
 		}
 	}
 	var power string
@@ -266,12 +266,12 @@ func setDeviceConfig(labels *inventory.SchedulableLabels, d *device.Config) {
 	case device.Config_POWER_SUPPLY_BATTERY:
 		power = "battery"
 	}
-	c.Power = &power
+	c.Power = power
 
 	if st := d.GetStorage(); st != device.Config_STORAGE_UNSPECIFIED {
 		// Extract the storge type, e.g. "STORAGE_SSD" -> "ssd".
 		storage := strings.ToLower(strings.SplitAfterN(st.String(), "_", 2)[1])
-		c.Storage = &storage
+		c.Storage = storage
 	}
 
 	if videoAcc := d.GetVideoAccelerationSupports(); videoAcc != nil {
@@ -303,7 +303,7 @@ func setDeviceConfig(labels *inventory.SchedulableLabels, d *device.Config) {
 
 func setHwidData(l *inventory.SchedulableLabels, h *HwidData) {
 	sku := h.GetSku()
-	l.HwidSku = &sku
+	l.HwidSku = sku
 	l.Variant = []string{
 		h.GetVariant(),
 	}
@@ -322,38 +322,38 @@ func setLicenses(l *inventory.SchedulableLabels, lic []*lab.License) {
 			t = inventory.LicenseType_LICENSE_TYPE_UNSPECIFIED
 		}
 		l.Licenses[i] = &inventory.License{
-			Type:       &t,
-			Identifier: &v.Identifier,
+			Type:       t,
+			Identifier: v.Identifier,
 		}
 	}
 }
 
-func setDutStateHelper(s lab.PeripheralState) *bool {
+func setDutStateHelper(s lab.PeripheralState) bool {
 	var val bool
 	if s == lab.PeripheralState_UNKNOWN || s == lab.PeripheralState_NOT_CONNECTED {
 		val = false
 	} else {
 		val = true
 	}
-	return &val
+	return val
 }
 
-func setPeripheralState(s lab.PeripheralState) *inventory.PeripheralState {
+func setPeripheralState(s lab.PeripheralState) inventory.PeripheralState {
 	target := inventory.PeripheralState_UNKNOWN
 	if s != lab.PeripheralState_UNKNOWN {
 		target = inventory.PeripheralState(s)
 	}
-	return &target
+	return target
 }
 
 func setCr50Configs(l *inventory.SchedulableLabels, s *lab.DutState) {
 	switch s.GetCr50Phase() {
 	case lab.DutState_CR50_PHASE_PVT:
-		l.Cr50Phase = inventory.SchedulableLabels_CR50_PHASE_PVT.Enum()
+		l.Cr50Phase = inventory.SchedulableLabels_CR50_PHASE_PVT
 	case lab.DutState_CR50_PHASE_PREPVT:
-		l.Cr50Phase = inventory.SchedulableLabels_CR50_PHASE_PREPVT.Enum()
+		l.Cr50Phase = inventory.SchedulableLabels_CR50_PHASE_PREPVT
 	default:
-		l.Cr50Phase = inventory.SchedulableLabels_CR50_PHASE_INVALID.Enum()
+		l.Cr50Phase = inventory.SchedulableLabels_CR50_PHASE_INVALID
 	}
 
 	cr50Env := ""
@@ -363,15 +363,15 @@ func setCr50Configs(l *inventory.SchedulableLabels, s *lab.DutState) {
 	case lab.DutState_CR50_KEYENV_DEV:
 		cr50Env = "dev"
 	}
-	l.Cr50RoKeyid = &cr50Env
+	l.Cr50RoKeyid = cr50Env
 }
 
-func setHardwareState(s lab.HardwareState) *inventory.HardwareState {
+func setHardwareState(s lab.HardwareState) inventory.HardwareState {
 	target := inventory.HardwareState_HARDWARE_UNKNOWN
 	if s != lab.HardwareState_HARDWARE_UNKNOWN {
 		target = inventory.HardwareState(s)
 	}
-	return &target
+	return target
 }
 
 func setDutState(l *inventory.SchedulableLabels, s *lab.DutState) {
@@ -385,7 +385,7 @@ func setDutState(l *inventory.SchedulableLabels, s *lab.DutState) {
 	p.RpmState = setPeripheralState(s.GetRpmState())
 
 	if n := s.GetWorkingBluetoothBtpeer(); n > 0 {
-		p.WorkingBluetoothBtpeer = &n
+		p.WorkingBluetoothBtpeer = n
 	}
 	setCr50Configs(l, s)
 }
@@ -401,13 +401,13 @@ func createDutLabels(lc *lab.ChromeOSDevice, osType *inventory.SchedulableLabels
 	variant := devcfgID.GetVariantId().GetValue()
 
 	labels := inventory.SchedulableLabels{
-		Arc:               &arc,
-		OsType:            osType,
-		Platform:          &platform,
-		Board:             &platform,
-		Brand:             &brand,
-		Model:             &model,
-		Sku:               &variant,
+		Arc:               arc,
+		OsType:            *osType,
+		Platform:          platform,
+		Board:             platform,
+		Brand:             brand,
+		Model:             model,
+		Sku:               variant,
 		Capabilities:      &inventory.HardwareCapabilities{},
 		Peripherals:       &inventory.Peripherals{},
 		TestCoverageHints: &inventory.TestCoverageHints{},
@@ -418,7 +418,7 @@ func createDutLabels(lc *lab.ChromeOSDevice, osType *inventory.SchedulableLabels
 
 	boardsHasCrosEc := stringset.NewFromSlice(crosEcTypeBoards...)
 	if boardsHasCrosEc.Has(platform) || boardsHasCrosEc.Has(mappedPlatform) {
-		labels.EcType = &ecTypeCros
+		labels.EcType = ecTypeCros
 	}
 	return &labels
 }
@@ -484,13 +484,13 @@ func adaptV2DutToV1DutSpec(data *ExtendedDeviceData) (*inventory.DeviceUnderTest
 	hwid := lc.GetManufacturingId().GetValue()
 	dut := &inventory.DeviceUnderTest{
 		Common: &inventory.CommonDeviceSpecs{
-			Id:           &id,
-			SerialNumber: &sn,
-			Hostname:     &hostname,
+			Id:           id,
+			SerialNumber: sn,
+			Hostname:     hostname,
 			Attributes:   attrs,
 			Labels:       labels,
 			// Duplicating hwid here for populating hwid to swarming dimensions in internal-print-bot-info
-			Hwid: &hwid,
+			Hwid: hwid,
 		},
 	}
 	return dut, nil
@@ -510,71 +510,58 @@ func adaptV2LabstationToV1DutSpec(data *ExtendedDeviceData) (*inventory.DeviceUn
 	osType := inventory.SchedulableLabels_OS_TYPE_LABSTATION
 	labels := createDutLabels(lc, &osType)
 	// Hardcode labstation labels.
-	labels.Platform = &emptyString
+	labels.Platform = emptyString
 	acOnly := "AC_only"
 	carrierInvalid := inventory.HardwareCapabilities_CARRIER_INVALID
 	labels.Capabilities = &inventory.HardwareCapabilities{
-		Atrus:           &falseValue,
-		Bluetooth:       &falseValue,
-		Carrier:         &carrierInvalid,
-		Detachablebase:  &falseValue,
-		Fingerprint:     &falseValue,
-		Flashrom:        &falseValue,
-		GpuFamily:       &emptyString,
-		Graphics:        &emptyString,
-		Hotwording:      &falseValue,
-		InternalDisplay: &falseValue,
-		Lucidsleep:      &falseValue,
-		Modem:           &emptyString,
-		Power:           &acOnly,
-		Storage:         &emptyString,
-		Telephony:       &emptyString,
-		Webcam:          &falseValue,
-		Touchpad:        &falseValue,
-		Touchscreen:     &falseValue,
+		Atrus:           falseValue,
+		Bluetooth:       falseValue,
+		Carrier:         carrierInvalid,
+		Detachablebase:  falseValue,
+		Fingerprint:     falseValue,
+		Flashrom:        falseValue,
+		GpuFamily:       emptyString,
+		Graphics:        emptyString,
+		Hotwording:      falseValue,
+		InternalDisplay: falseValue,
+		Lucidsleep:      falseValue,
+		Modem:           emptyString,
+		Power:           acOnly,
+		Storage:         emptyString,
+		Telephony:       emptyString,
+		Webcam:          falseValue,
+		Touchpad:        falseValue,
+		Touchscreen:     falseValue,
 	}
 	cr50PhaseInvalid := inventory.SchedulableLabels_CR50_PHASE_INVALID
-	labels.Cr50Phase = &cr50PhaseInvalid
-	labels.Cr50RoKeyid = &emptyString
-	labels.Cr50RoVersion = &emptyString
-	labels.Cr50RwKeyid = &emptyString
-	labels.Cr50RwVersion = &emptyString
+	labels.Cr50Phase = cr50PhaseInvalid
+	labels.Cr50RoKeyid = emptyString
+	labels.Cr50RoVersion = emptyString
+	labels.Cr50RwKeyid = emptyString
+	labels.Cr50RwVersion = emptyString
 	ecTypeInvalid := inventory.SchedulableLabels_EC_TYPE_INVALID
-	labels.EcType = &ecTypeInvalid
-	labels.WifiChip = &emptyString
+	labels.EcType = ecTypeInvalid
+	labels.WifiChip = emptyString
 
 	labels.Peripherals = &inventory.Peripherals{
-		AudioBoard:          &falseValue,
-		AudioBox:            &falseValue,
-		AudioLoopbackDongle: &falseValue,
-		Chameleon:           &falseValue,
+		AudioBoard:          falseValue,
+		AudioBox:            falseValue,
+		AudioLoopbackDongle: falseValue,
+		Chameleon:           falseValue,
 		ChameleonType:       []inventory.Peripherals_ChameleonType{inventory.Peripherals_CHAMELEON_TYPE_INVALID},
-		Conductive:          &falseValue,
-		Huddly:              &falseValue,
-		Mimo:                &falseValue,
-		Servo:               &falseValue,
-		ServoState:          &invServoStateUnknown,
-		SmartUsbhub:         &falseValue,
-		Stylus:              &falseValue,
-		Camerabox:           &falseValue,
-		Wificell:            &falseValue,
-		Router_802_11Ax:     &falseValue,
+		Conductive:          falseValue,
+		Huddly:              falseValue,
+		Mimo:                falseValue,
+		Servo:               falseValue,
+		ServoState:          invServoStateUnknown,
+		SmartUsbhub:         falseValue,
+		Stylus:              falseValue,
+		Camerabox:           falseValue,
+		Wificell:            falseValue,
+		Router_802_11Ax:     falseValue,
 	}
 
-	labels.TestCoverageHints = &inventory.TestCoverageHints{
-		ChaosDut:        &falseValue,
-		ChaosNightly:    &falseValue,
-		Chromesign:      &falseValue,
-		HangoutApp:      &falseValue,
-		MeetApp:         &falseValue,
-		RecoveryTest:    &falseValue,
-		TestAudiojack:   &falseValue,
-		TestHdmiaudio:   &falseValue,
-		TestUsbaudio:    &falseValue,
-		TestUsbprinting: &falseValue,
-		UsbDetect:       &falseValue,
-		UseLid:          &falseValue,
-	}
+	labels.TestCoverageHints = &inventory.TestCoverageHints{}
 	setHwidData(labels, data.GetHwidData())
 	labels.Variant = nil
 	setDutPools(labels, l.GetPools())
@@ -582,9 +569,9 @@ func adaptV2LabstationToV1DutSpec(data *ExtendedDeviceData) (*inventory.DeviceUn
 	hostname := l.GetHostname()
 	dut := &inventory.DeviceUnderTest{
 		Common: &inventory.CommonDeviceSpecs{
-			Id:           &id,
-			SerialNumber: &sn,
-			Hostname:     &hostname,
+			Id:           id,
+			SerialNumber: sn,
+			Hostname:     hostname,
 			Attributes:   attrs,
 			Labels:       labels,
 		},

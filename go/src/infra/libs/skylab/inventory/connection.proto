@@ -1,7 +1,7 @@
 // Copyright 2018 The Chromium OS Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-syntax = "proto2";
+syntax = "proto3";
 
 package chrome.chromeos_infra.skylab.proto.inventory;
 option go_package = "infra/libs/skylab/inventory;inventory";
@@ -16,17 +16,17 @@ import "infra/libs/skylab/inventory/device.proto";
 
 // NEXT TAG: 6
 message ServoHostConnection {
-  required string servo_host_id = 1;
-  required string dut_id = 2;
-  required int32 servo_port = 3;
-  optional string servo_serial = 4;
-  optional string servo_type = 5;
+  string servo_host_id = 1;
+  string dut_id = 2;
+  int32 servo_port = 3;
+  string servo_serial = 4;
+  string servo_type = 5;
 }
 
 // NEXT TAG: 3
 message ChameleonConnection {
-  required chrome.chromeos_infra.skylab.proto.inventory.ChameleonDevice
+  chrome.chromeos_infra.skylab.proto.inventory.ChameleonDevice
       chameleon = 1;
-  required chrome.chromeos_infra.skylab.proto.inventory.Device
+  chrome.chromeos_infra.skylab.proto.inventory.Device
       controlled_device = 2;
 }

@@ -66,19 +66,19 @@ func boolPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels) 
 
 func boolPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
 	p := ls.Peripherals
-	d = assignLastBoolValueAndDropKey(d, p.AudioBoard, "label-audio_board")
-	d = assignLastBoolValueAndDropKey(d, p.AudioBox, "label-audio_box")
-	d = assignLastBoolValueAndDropKey(d, p.AudioCable, "label-audio_cable")
-	d = assignLastBoolValueAndDropKey(d, p.AudioLoopbackDongle, "label-audio_loopback_dongle")
-	d = assignLastBoolValueAndDropKey(d, p.Camerabox, "label-camerabox")
-	d = assignLastBoolValueAndDropKey(d, p.Chameleon, "label-chameleon")
-	d = assignLastBoolValueAndDropKey(d, p.Conductive, "label-conductive")
-	d = assignLastBoolValueAndDropKey(d, p.Huddly, "label-huddly")
-	d = assignLastBoolValueAndDropKey(d, p.Mimo, "label-mimo")
-	d = assignLastBoolValueAndDropKey(d, p.Servo, "label-servo")
-	d = assignLastBoolValueAndDropKey(d, p.Stylus, "label-stylus")
-	d = assignLastBoolValueAndDropKey(d, p.Wificell, "label-wificell")
-	d = assignLastBoolValueAndDropKey(d, p.Router_802_11Ax, "label-router_802_11ax")
+	d = assignLastBoolValueAndDropKey(d, &p.AudioBoard, "label-audio_board")
+	d = assignLastBoolValueAndDropKey(d, &p.AudioBox, "label-audio_box")
+	d = assignLastBoolValueAndDropKey(d, &p.AudioCable, "label-audio_cable")
+	d = assignLastBoolValueAndDropKey(d, &p.AudioLoopbackDongle, "label-audio_loopback_dongle")
+	d = assignLastBoolValueAndDropKey(d, &p.Camerabox, "label-camerabox")
+	d = assignLastBoolValueAndDropKey(d, &p.Chameleon, "label-chameleon")
+	d = assignLastBoolValueAndDropKey(d, &p.Conductive, "label-conductive")
+	d = assignLastBoolValueAndDropKey(d, &p.Huddly, "label-huddly")
+	d = assignLastBoolValueAndDropKey(d, &p.Mimo, "label-mimo")
+	d = assignLastBoolValueAndDropKey(d, &p.Servo, "label-servo")
+	d = assignLastBoolValueAndDropKey(d, &p.Stylus, "label-stylus")
+	d = assignLastBoolValueAndDropKey(d, &p.Wificell, "label-wificell")
+	d = assignLastBoolValueAndDropKey(d, &p.Router_802_11Ax, "label-router_802_11ax")
 	return d
 }
 
@@ -129,7 +129,7 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dim
 		if ssIndex, ok := lab.PeripheralState_value[strings.ToUpper(labSStateName)]; ok {
 			servoState = inventory.PeripheralState(ssIndex)
 		}
-		p.ServoState = &servoState
+		p.ServoState = servoState
 		delete(d, "label-servo_state")
 	}
 
@@ -140,21 +140,19 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dim
 			max = i
 		}
 	}
-	*p.WorkingBluetoothBtpeer = int32(max)
+	p.WorkingBluetoothBtpeer = int32(max)
 	delete(d, "label-working_bluetooth_btpeer")
 
 	if facingName, ok := getLastStringValue(d, "label-camerabox_facing"); ok {
 		if index, ok := inventory.Peripherals_CameraboxFacing_value[strings.ToUpper(facingName)]; ok {
-			facing := inventory.Peripherals_CameraboxFacing(index)
-			p.CameraboxFacing = &facing
+			p.CameraboxFacing = inventory.Peripherals_CameraboxFacing(index)
 		}
 		delete(d, "label-camerabox_facing")
 	}
 
 	if lightName, ok := getLastStringValue(d, "label-camerabox_light"); ok {
 		if index, ok := inventory.Peripherals_CameraboxLight_value[strings.ToUpper(lightName)]; ok {
-			light := inventory.Peripherals_CameraboxLight(index)
-			p.CameraboxLight = &light
+			p.CameraboxLight = inventory.Peripherals_CameraboxLight(index)
 		}
 		delete(d, "label-camerabox_light")
 	}

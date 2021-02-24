@@ -115,22 +115,22 @@ func TestReportServerMetrics(t *testing.T) {
 		Convey("Happy path", func() {
 			ReportServerMetrics(ctx, []*inventory.Server{
 				{
-					Hostname:    strPtr("devserver1"),
-					Environment: inventory.Environment_ENVIRONMENT_PROD.Enum(),
+					Hostname:    "devserver1",
+					Environment: inventory.Environment_ENVIRONMENT_PROD,
 					Roles:       []inventory.Server_Role{inventory.Server_ROLE_DEVSERVER, inventory.Server_ROLE_SKYLAB_DRONE},
-					Status:      inventory.Server_STATUS_PRIMARY.Enum(),
+					Status:      inventory.Server_STATUS_PRIMARY,
 				},
 				{
-					Hostname:    strPtr("devserver2"),
-					Environment: inventory.Environment_ENVIRONMENT_PROD.Enum(),
+					Hostname:    "devserver2",
+					Environment: inventory.Environment_ENVIRONMENT_PROD,
 					Roles:       []inventory.Server_Role{inventory.Server_ROLE_DEVSERVER},
-					Status:      inventory.Server_STATUS_PRIMARY.Enum(),
+					Status:      inventory.Server_STATUS_PRIMARY,
 				},
 				{
-					Hostname:    strPtr("skylab_drone1"),
-					Environment: inventory.Environment_ENVIRONMENT_PROD.Enum(),
+					Hostname:    "skylab_drone1",
+					Environment: inventory.Environment_ENVIRONMENT_PROD,
 					Roles:       []inventory.Server_Role{inventory.Server_ROLE_SKYLAB_DRONE},
-					Status:      inventory.Server_STATUS_PRIMARY.Enum(),
+					Status:      inventory.Server_STATUS_PRIMARY,
 				},
 			})
 
@@ -140,5 +140,3 @@ func TestReportServerMetrics(t *testing.T) {
 		})
 	})
 }
-
-func strPtr(s string) *string { return &s }

@@ -134,16 +134,6 @@ func (x PeripheralState) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
-// Deprecated: Do not use.
-func (x *PeripheralState) UnmarshalJSON(b []byte) error {
-	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
-	if err != nil {
-		return err
-	}
-	*x = PeripheralState(num)
-	return nil
-}
-
 // Deprecated: Use PeripheralState.Descriptor instead.
 func (PeripheralState) EnumDescriptor() ([]byte, []int) {
 	return file_infra_libs_skylab_inventory_device_proto_rawDescGZIP(), []int{0}
@@ -209,16 +199,6 @@ func (x HardwareState) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
-// Deprecated: Do not use.
-func (x *HardwareState) UnmarshalJSON(b []byte) error {
-	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
-	if err != nil {
-		return err
-	}
-	*x = HardwareState(num)
-	return nil
-}
-
 // Deprecated: Use HardwareState.Descriptor instead.
 func (HardwareState) EnumDescriptor() ([]byte, []int) {
 	return file_infra_libs_skylab_inventory_device_proto_rawDescGZIP(), []int{1}
@@ -273,16 +253,6 @@ func (x LicenseType) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
-// Deprecated: Do not use.
-func (x *LicenseType) UnmarshalJSON(b []byte) error {
-	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
-	if err != nil {
-		return err
-	}
-	*x = LicenseType(num)
-	return nil
-}
-
 // Deprecated: Use LicenseType.Descriptor instead.
 func (LicenseType) EnumDescriptor() ([]byte, []int) {
 	return file_infra_libs_skylab_inventory_device_proto_rawDescGZIP(), []int{2}
@@ -333,16 +303,6 @@ func (SchedulableLabels_CR50_Phase) Type() protoreflect.EnumType {
 
 func (x SchedulableLabels_CR50_Phase) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Do not use.
-func (x *SchedulableLabels_CR50_Phase) UnmarshalJSON(b []byte) error {
-	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
-	if err != nil {
-		return err
-	}
-	*x = SchedulableLabels_CR50_Phase(num)
-	return nil
 }
 
 // Deprecated: Use SchedulableLabels_CR50_Phase.Descriptor instead.
@@ -417,16 +377,6 @@ func (x SchedulableLabels_DUTPool) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
-// Deprecated: Do not use.
-func (x *SchedulableLabels_DUTPool) UnmarshalJSON(b []byte) error {
-	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
-	if err != nil {
-		return err
-	}
-	*x = SchedulableLabels_DUTPool(num)
-	return nil
-}
-
 // Deprecated: Use SchedulableLabels_DUTPool.Descriptor instead.
 func (SchedulableLabels_DUTPool) EnumDescriptor() ([]byte, []int) {
 	return file_infra_libs_skylab_inventory_device_proto_rawDescGZIP(), []int{10, 1}
@@ -475,16 +425,6 @@ func (SchedulableLabels_CTSABI) Type() protoreflect.EnumType {
 
 func (x SchedulableLabels_CTSABI) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Do not use.
-func (x *SchedulableLabels_CTSABI) UnmarshalJSON(b []byte) error {
-	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
-	if err != nil {
-		return err
-	}
-	*x = SchedulableLabels_CTSABI(num)
-	return nil
 }
 
 // Deprecated: Use SchedulableLabels_CTSABI.Descriptor instead.
@@ -537,16 +477,6 @@ func (x SchedulableLabels_CTSCPU) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
-// Deprecated: Do not use.
-func (x *SchedulableLabels_CTSCPU) UnmarshalJSON(b []byte) error {
-	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
-	if err != nil {
-		return err
-	}
-	*x = SchedulableLabels_CTSCPU(num)
-	return nil
-}
-
 // Deprecated: Use SchedulableLabels_CTSCPU.Descriptor instead.
 func (SchedulableLabels_CTSCPU) EnumDescriptor() ([]byte, []int) {
 	return file_infra_libs_skylab_inventory_device_proto_rawDescGZIP(), []int{10, 3}
@@ -592,16 +522,6 @@ func (SchedulableLabels_ECType) Type() protoreflect.EnumType {
 
 func (x SchedulableLabels_ECType) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Do not use.
-func (x *SchedulableLabels_ECType) UnmarshalJSON(b []byte) error {
-	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
-	if err != nil {
-		return err
-	}
-	*x = SchedulableLabels_ECType(num)
-	return nil
 }
 
 // Deprecated: Use SchedulableLabels_ECType.Descriptor instead.
@@ -661,16 +581,6 @@ func (SchedulableLabels_OSType) Type() protoreflect.EnumType {
 
 func (x SchedulableLabels_OSType) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Do not use.
-func (x *SchedulableLabels_OSType) UnmarshalJSON(b []byte) error {
-	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
-	if err != nil {
-		return err
-	}
-	*x = SchedulableLabels_OSType(num)
-	return nil
 }
 
 // Deprecated: Use SchedulableLabels_OSType.Descriptor instead.
@@ -746,16 +656,6 @@ func (x SchedulableLabels_Phase) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
-// Deprecated: Do not use.
-func (x *SchedulableLabels_Phase) UnmarshalJSON(b []byte) error {
-	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
-	if err != nil {
-		return err
-	}
-	*x = SchedulableLabels_Phase(num)
-	return nil
-}
-
 // Deprecated: Use SchedulableLabels_Phase.Descriptor instead.
 func (SchedulableLabels_Phase) EnumDescriptor() ([]byte, []int) {
 	return file_infra_libs_skylab_inventory_device_proto_rawDescGZIP(), []int{10, 6}
@@ -816,16 +716,6 @@ func (HardwareCapabilities_Carrier) Type() protoreflect.EnumType {
 
 func (x HardwareCapabilities_Carrier) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Do not use.
-func (x *HardwareCapabilities_Carrier) UnmarshalJSON(b []byte) error {
-	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
-	if err != nil {
-		return err
-	}
-	*x = HardwareCapabilities_Carrier(num)
-	return nil
 }
 
 // Deprecated: Use HardwareCapabilities_Carrier.Descriptor instead.
@@ -908,16 +798,6 @@ func (x HardwareCapabilities_VideoAcceleration) Number() protoreflect.EnumNumber
 	return protoreflect.EnumNumber(x)
 }
 
-// Deprecated: Do not use.
-func (x *HardwareCapabilities_VideoAcceleration) UnmarshalJSON(b []byte) error {
-	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
-	if err != nil {
-		return err
-	}
-	*x = HardwareCapabilities_VideoAcceleration(num)
-	return nil
-}
-
 // Deprecated: Use HardwareCapabilities_VideoAcceleration.Descriptor instead.
 func (HardwareCapabilities_VideoAcceleration) EnumDescriptor() ([]byte, []int) {
 	return file_infra_libs_skylab_inventory_device_proto_rawDescGZIP(), []int{11, 1}
@@ -986,16 +866,6 @@ func (x Peripherals_ChameleonType) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
-// Deprecated: Do not use.
-func (x *Peripherals_ChameleonType) UnmarshalJSON(b []byte) error {
-	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
-	if err != nil {
-		return err
-	}
-	*x = Peripherals_ChameleonType(num)
-	return nil
-}
-
 // Deprecated: Use Peripherals_ChameleonType.Descriptor instead.
 func (Peripherals_ChameleonType) EnumDescriptor() ([]byte, []int) {
 	return file_infra_libs_skylab_inventory_device_proto_rawDescGZIP(), []int{12, 0}
@@ -1048,16 +918,6 @@ func (x Peripherals_CameraboxFacing) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
-// Deprecated: Do not use.
-func (x *Peripherals_CameraboxFacing) UnmarshalJSON(b []byte) error {
-	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
-	if err != nil {
-		return err
-	}
-	*x = Peripherals_CameraboxFacing(num)
-	return nil
-}
-
 // Deprecated: Use Peripherals_CameraboxFacing.Descriptor instead.
 func (Peripherals_CameraboxFacing) EnumDescriptor() ([]byte, []int) {
 	return file_infra_libs_skylab_inventory_device_proto_rawDescGZIP(), []int{12, 1}
@@ -1107,16 +967,6 @@ func (Peripherals_CameraboxLight) Type() protoreflect.EnumType {
 
 func (x Peripherals_CameraboxLight) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Do not use.
-func (x *Peripherals_CameraboxLight) UnmarshalJSON(b []byte) error {
-	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
-	if err != nil {
-		return err
-	}
-	*x = Peripherals_CameraboxLight(num)
-	return nil
 }
 
 // Deprecated: Use Peripherals_CameraboxLight.Descriptor instead.
@@ -1171,16 +1021,6 @@ func (TestCoverageHints_CTSSparse) Type() protoreflect.EnumType {
 
 func (x TestCoverageHints_CTSSparse) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Do not use.
-func (x *TestCoverageHints_CTSSparse) UnmarshalJSON(b []byte) error {
-	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
-	if err != nil {
-		return err
-	}
-	*x = TestCoverageHints_CTSSparse(num)
-	return nil
 }
 
 // Deprecated: Use TestCoverageHints_CTSSparse.Descriptor instead.
@@ -1271,15 +1111,15 @@ type isDevice_Device interface {
 }
 
 type Device_Dut struct {
-	Dut *DeviceUnderTest `protobuf:"bytes,1,opt,name=dut,oneof"`
+	Dut *DeviceUnderTest `protobuf:"bytes,1,opt,name=dut,proto3,oneof"`
 }
 
 type Device_ServoHost struct {
-	ServoHost *ServoHostDevice `protobuf:"bytes,2,opt,name=servo_host,json=servoHost,oneof"`
+	ServoHost *ServoHostDevice `protobuf:"bytes,2,opt,name=servo_host,json=servoHost,proto3,oneof"`
 }
 
 type Device_Chameleon struct {
-	Chameleon *ChameleonDevice `protobuf:"bytes,3,opt,name=chameleon,oneof"`
+	Chameleon *ChameleonDevice `protobuf:"bytes,3,opt,name=chameleon,proto3,oneof"`
 }
 
 func (*Device_Dut) isDevice_Device() {}
@@ -1294,8 +1134,8 @@ type DeviceUnderTest struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	Common        *CommonDeviceSpecs `protobuf:"bytes,1,req,name=common" json:"common,omitempty"`
-	RemovalReason *RemovalReason     `protobuf:"bytes,2,opt,name=removal_reason,json=removalReason" json:"removal_reason,omitempty"`
+	Common        *CommonDeviceSpecs `protobuf:"bytes,1,opt,name=common,proto3" json:"common,omitempty"`
+	RemovalReason *RemovalReason     `protobuf:"bytes,2,opt,name=removal_reason,json=removalReason,proto3" json:"removal_reason,omitempty"`
 }
 
 func (x *DeviceUnderTest) Reset() {
@@ -1350,8 +1190,8 @@ type ServoHostDevice struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	Common  *CommonDeviceSpecs `protobuf:"bytes,1,req,name=common" json:"common,omitempty"`
-	Version *string            `protobuf:"bytes,2,opt,name=version" json:"version,omitempty"`
+	Common  *CommonDeviceSpecs `protobuf:"bytes,1,opt,name=common,proto3" json:"common,omitempty"`
+	Version string             `protobuf:"bytes,2,opt,name=version,proto3" json:"version,omitempty"`
 }
 
 func (x *ServoHostDevice) Reset() {
@@ -1394,8 +1234,8 @@ func (x *ServoHostDevice) GetCommon() *CommonDeviceSpecs {
 }
 
 func (x *ServoHostDevice) GetVersion() string {
-	if x != nil && x.Version != nil {
-		return *x.Version
+	if x != nil {
+		return x.Version
 	}
 	return ""
 }
@@ -1406,7 +1246,7 @@ type ChameleonDevice struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	Common *CommonDeviceSpecs `protobuf:"bytes,1,req,name=common" json:"common,omitempty"`
+	Common *CommonDeviceSpecs `protobuf:"bytes,1,opt,name=common,proto3" json:"common,omitempty"`
 }
 
 func (x *ChameleonDevice) Reset() {
@@ -1459,33 +1299,33 @@ type CommonDeviceSpecs struct {
 
 	// These are opaque keyvals for skylab services. Devices may arbitrarily
 	// define any attributes they want.
-	Attributes []*KeyValue `protobuf:"bytes,9,rep,name=attributes" json:"attributes,omitempty"`
+	Attributes []*KeyValue `protobuf:"bytes,9,rep,name=attributes,proto3" json:"attributes,omitempty"`
 	// A device may be locked for multiple reasons by multiple people. All locks
 	// need to be removed for the device to go back into circulation.
-	DeviceLocks []*DeviceLock `protobuf:"bytes,6,rep,name=device_locks,json=deviceLocks" json:"device_locks,omitempty"`
-	Environment *Environment  `protobuf:"varint,10,opt,name=environment,enum=chrome.chromeos_infra.skylab.proto.inventory.Environment" json:"environment,omitempty"`
-	Hostname    *string       `protobuf:"bytes,2,req,name=hostname" json:"hostname,omitempty"`
+	DeviceLocks []*DeviceLock `protobuf:"bytes,6,rep,name=device_locks,json=deviceLocks,proto3" json:"device_locks,omitempty"`
+	Environment Environment   `protobuf:"varint,10,opt,name=environment,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.Environment" json:"environment,omitempty"`
+	Hostname    string        `protobuf:"bytes,2,opt,name=hostname,proto3" json:"hostname,omitempty"`
 	// An invariant property corresponding to the hardware deployed for this
 	// device.
-	Hwid *string `protobuf:"bytes,3,opt,name=hwid" json:"hwid,omitempty"`
-	Id   *string `protobuf:"bytes,1,req,name=id" json:"id,omitempty"`
+	Hwid string `protobuf:"bytes,3,opt,name=hwid,proto3" json:"hwid,omitempty"`
+	Id   string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// The scheduling system uses these to target jobs at the right kinds of
 	// devices.
-	Labels   *SchedulableLabels `protobuf:"bytes,8,opt,name=labels" json:"labels,omitempty"`
-	Location *Location          `protobuf:"bytes,5,opt,name=location" json:"location,omitempty"`
+	Labels   *SchedulableLabels `protobuf:"bytes,8,opt,name=labels,proto3" json:"labels,omitempty"`
+	Location *Location          `protobuf:"bytes,5,opt,name=location,proto3" json:"location,omitempty"`
 	// Deprecated: This is needed for the master AFE in the autotest infra to
 	// forward RPCs to the relevant shard for a device.
 	// Not to be used in skylab.
 	//
 	// Deprecated: Do not use.
-	OwnerShard *Shard `protobuf:"bytes,7,opt,name=owner_shard,json=ownerShard" json:"owner_shard,omitempty"`
+	OwnerShard *Shard `protobuf:"bytes,7,opt,name=owner_shard,json=ownerShard,proto3" json:"owner_shard,omitempty"`
 	// An invariant about the distros inventory tag associated with the device.
 	// For ChromeOS devices, this can be read off of vboot.
-	SerialNumber *string `protobuf:"bytes,4,opt,name=serial_number,json=serialNumber" json:"serial_number,omitempty"`
+	SerialNumber string `protobuf:"bytes,4,opt,name=serial_number,json=serialNumber,proto3" json:"serial_number,omitempty"`
 	// Similar to a useless machine, if set to true, automatic inventory
 	// updates should set this back to false.  This can be used to test
 	// that automated updates are firing correctly.
-	UselessSwitch *bool `protobuf:"varint,11,opt,name=useless_switch,json=uselessSwitch" json:"useless_switch,omitempty"`
+	UselessSwitch bool `protobuf:"varint,11,opt,name=useless_switch,json=uselessSwitch,proto3" json:"useless_switch,omitempty"`
 }
 
 func (x *CommonDeviceSpecs) Reset() {
@@ -1535,29 +1375,29 @@ func (x *CommonDeviceSpecs) GetDeviceLocks() []*DeviceLock {
 }
 
 func (x *CommonDeviceSpecs) GetEnvironment() Environment {
-	if x != nil && x.Environment != nil {
-		return *x.Environment
+	if x != nil {
+		return x.Environment
 	}
 	return Environment_ENVIRONMENT_INVALID
 }
 
 func (x *CommonDeviceSpecs) GetHostname() string {
-	if x != nil && x.Hostname != nil {
-		return *x.Hostname
+	if x != nil {
+		return x.Hostname
 	}
 	return ""
 }
 
 func (x *CommonDeviceSpecs) GetHwid() string {
-	if x != nil && x.Hwid != nil {
-		return *x.Hwid
+	if x != nil {
+		return x.Hwid
 	}
 	return ""
 }
 
 func (x *CommonDeviceSpecs) GetId() string {
-	if x != nil && x.Id != nil {
-		return *x.Id
+	if x != nil {
+		return x.Id
 	}
 	return ""
 }
@@ -1585,15 +1425,15 @@ func (x *CommonDeviceSpecs) GetOwnerShard() *Shard {
 }
 
 func (x *CommonDeviceSpecs) GetSerialNumber() string {
-	if x != nil && x.SerialNumber != nil {
-		return *x.SerialNumber
+	if x != nil {
+		return x.SerialNumber
 	}
 	return ""
 }
 
 func (x *CommonDeviceSpecs) GetUselessSwitch() bool {
-	if x != nil && x.UselessSwitch != nil {
-		return *x.UselessSwitch
+	if x != nil {
+		return x.UselessSwitch
 	}
 	return false
 }
@@ -1606,14 +1446,14 @@ type RemovalReason struct {
 	unknownFields protoimpl.UnknownFields
 
 	// bug is a link to a bug in crbug.com or other bug tracker.  Required.
-	Bug *string `protobuf:"bytes,1,opt,name=bug" json:"bug,omitempty"`
+	Bug string `protobuf:"bytes,1,opt,name=bug,proto3" json:"bug,omitempty"`
 	// comment should be a short comment to provide quick context for
 	// the removal reason.  This should not be used as a replacement for
 	// keeping the bug up to date with context.
-	Comment *string `protobuf:"bytes,2,opt,name=comment" json:"comment,omitempty"`
+	Comment string `protobuf:"bytes,2,opt,name=comment,proto3" json:"comment,omitempty"`
 	// expire_time indicates when the reason for removal should be
 	// revisited so that DUTs don't get forgotten.  Required.
-	ExpireTime *Timestamp `protobuf:"bytes,3,opt,name=expire_time,json=expireTime" json:"expire_time,omitempty"`
+	ExpireTime *Timestamp `protobuf:"bytes,3,opt,name=expire_time,json=expireTime,proto3" json:"expire_time,omitempty"`
 }
 
 func (x *RemovalReason) Reset() {
@@ -1649,15 +1489,15 @@ func (*RemovalReason) Descriptor() ([]byte, []int) {
 }
 
 func (x *RemovalReason) GetBug() string {
-	if x != nil && x.Bug != nil {
-		return *x.Bug
+	if x != nil {
+		return x.Bug
 	}
 	return ""
 }
 
 func (x *RemovalReason) GetComment() string {
-	if x != nil && x.Comment != nil {
-		return *x.Comment
+	if x != nil {
+		return x.Comment
 	}
 	return ""
 }
@@ -1675,10 +1515,10 @@ type Location struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	Lab  *PhysicalLab `protobuf:"bytes,1,req,name=lab" json:"lab,omitempty"`
-	Row  *int32       `protobuf:"varint,2,req,name=row" json:"row,omitempty"`
-	Rack *int32       `protobuf:"varint,3,req,name=rack" json:"rack,omitempty"`
-	Host *int32       `protobuf:"varint,4,req,name=host" json:"host,omitempty"`
+	Lab  *PhysicalLab `protobuf:"bytes,1,opt,name=lab,proto3" json:"lab,omitempty"`
+	Row  int32        `protobuf:"varint,2,opt,name=row,proto3" json:"row,omitempty"`
+	Rack int32        `protobuf:"varint,3,opt,name=rack,proto3" json:"rack,omitempty"`
+	Host int32        `protobuf:"varint,4,opt,name=host,proto3" json:"host,omitempty"`
 }
 
 func (x *Location) Reset() {
@@ -1721,22 +1561,22 @@ func (x *Location) GetLab() *PhysicalLab {
 }
 
 func (x *Location) GetRow() int32 {
-	if x != nil && x.Row != nil {
-		return *x.Row
+	if x != nil {
+		return x.Row
 	}
 	return 0
 }
 
 func (x *Location) GetRack() int32 {
-	if x != nil && x.Rack != nil {
-		return *x.Rack
+	if x != nil {
+		return x.Rack
 	}
 	return 0
 }
 
 func (x *Location) GetHost() int32 {
-	if x != nil && x.Host != nil {
-		return *x.Host
+	if x != nil {
+		return x.Host
 	}
 	return 0
 }
@@ -1747,7 +1587,7 @@ type PhysicalLab struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	Name *string `protobuf:"bytes,1,req,name=name" json:"name,omitempty"`
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 }
 
 func (x *PhysicalLab) Reset() {
@@ -1783,8 +1623,8 @@ func (*PhysicalLab) Descriptor() ([]byte, []int) {
 }
 
 func (x *PhysicalLab) GetName() string {
-	if x != nil && x.Name != nil {
-		return *x.Name
+	if x != nil {
+		return x.Name
 	}
 	return ""
 }
@@ -1800,16 +1640,16 @@ type DeviceLock struct {
 	unknownFields protoimpl.UnknownFields
 
 	// Deprecated: Do not use.
-	Lock *bool `protobuf:"varint,1,req,name=lock" json:"lock,omitempty"`
+	Lock bool `protobuf:"varint,1,opt,name=lock,proto3" json:"lock,omitempty"`
 	// This field is informational only. Do not assume this as a real user
 	// identity in any auth domain.
-	LockedBy   *string    `protobuf:"bytes,2,req,name=locked_by,json=lockedBy" json:"locked_by,omitempty"`
-	LockReason *string    `protobuf:"bytes,3,req,name=lock_reason,json=lockReason" json:"lock_reason,omitempty"`
-	BeginTime  *Timestamp `protobuf:"bytes,4,req,name=begin_time,json=beginTime" json:"begin_time,omitempty"`
-	ExpireTime *Timestamp `protobuf:"bytes,5,req,name=expire_time,json=expireTime" json:"expire_time,omitempty"`
+	LockedBy   string     `protobuf:"bytes,2,opt,name=locked_by,json=lockedBy,proto3" json:"locked_by,omitempty"`
+	LockReason string     `protobuf:"bytes,3,opt,name=lock_reason,json=lockReason,proto3" json:"lock_reason,omitempty"`
+	BeginTime  *Timestamp `protobuf:"bytes,4,opt,name=begin_time,json=beginTime,proto3" json:"begin_time,omitempty"`
+	ExpireTime *Timestamp `protobuf:"bytes,5,opt,name=expire_time,json=expireTime,proto3" json:"expire_time,omitempty"`
 	// Deprecated: Do not use.
-	LockId *int32  `protobuf:"varint,6,req,name=lock_id,json=lockId" json:"lock_id,omitempty"`
-	Id     *string `protobuf:"bytes,7,req,name=id" json:"id,omitempty"`
+	LockId int32  `protobuf:"varint,6,opt,name=lock_id,json=lockId,proto3" json:"lock_id,omitempty"`
+	Id     string `protobuf:"bytes,7,opt,name=id,proto3" json:"id,omitempty"`
 }
 
 func (x *DeviceLock) Reset() {
@@ -1846,22 +1686,22 @@ func (*DeviceLock) Descriptor() ([]byte, []int) {
 
 // Deprecated: Do not use.
 func (x *DeviceLock) GetLock() bool {
-	if x != nil && x.Lock != nil {
-		return *x.Lock
+	if x != nil {
+		return x.Lock
 	}
 	return false
 }
 
 func (x *DeviceLock) GetLockedBy() string {
-	if x != nil && x.LockedBy != nil {
-		return *x.LockedBy
+	if x != nil {
+		return x.LockedBy
 	}
 	return ""
 }
 
 func (x *DeviceLock) GetLockReason() string {
-	if x != nil && x.LockReason != nil {
-		return *x.LockReason
+	if x != nil {
+		return x.LockReason
 	}
 	return ""
 }
@@ -1882,15 +1722,15 @@ func (x *DeviceLock) GetExpireTime() *Timestamp {
 
 // Deprecated: Do not use.
 func (x *DeviceLock) GetLockId() int32 {
-	if x != nil && x.LockId != nil {
-		return *x.LockId
+	if x != nil {
+		return x.LockId
 	}
 	return 0
 }
 
 func (x *DeviceLock) GetId() string {
-	if x != nil && x.Id != nil {
-		return *x.Id
+	if x != nil {
+		return x.Id
 	}
 	return ""
 }
@@ -1901,7 +1741,7 @@ type Shard struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	Hostname *string `protobuf:"bytes,1,req,name=hostname" json:"hostname,omitempty"`
+	Hostname string `protobuf:"bytes,1,opt,name=hostname,proto3" json:"hostname,omitempty"`
 }
 
 func (x *Shard) Reset() {
@@ -1937,8 +1777,8 @@ func (*Shard) Descriptor() ([]byte, []int) {
 }
 
 func (x *Shard) GetHostname() string {
-	if x != nil && x.Hostname != nil {
-		return *x.Hostname
+	if x != nil {
+		return x.Hostname
 	}
 	return ""
 }
@@ -1956,52 +1796,52 @@ type SchedulableLabels struct {
 	unknownFields protoimpl.UnknownFields
 
 	// Whether this device supports ARC execution environment.
-	Arc *bool `protobuf:"varint,20,opt,name=arc" json:"arc,omitempty"`
+	Arc bool `protobuf:"varint,20,opt,name=arc,proto3" json:"arc,omitempty"`
 	// TODO(pprabhu) This should be an enum shared with stable_versions.proto
 	// But there are 171 of them...
-	Board *string `protobuf:"bytes,2,opt,name=board" json:"board,omitempty"`
+	Board string `protobuf:"bytes,2,opt,name=board,proto3" json:"board,omitempty"`
 	// This matches the brand id in chromiumos/infra/proto/src/device/brand_id.proto
-	Brand        *string                       `protobuf:"bytes,26,opt,name=brand" json:"brand,omitempty"`
-	Capabilities *HardwareCapabilities         `protobuf:"bytes,5,opt,name=capabilities" json:"capabilities,omitempty"`
-	Cr50Phase    *SchedulableLabels_CR50_Phase `protobuf:"varint,22,opt,name=cr50_phase,json=cr50Phase,enum=chrome.chromeos_infra.skylab.proto.inventory.SchedulableLabels_CR50_Phase" json:"cr50_phase,omitempty"`
+	Brand        string                       `protobuf:"bytes,26,opt,name=brand,proto3" json:"brand,omitempty"`
+	Capabilities *HardwareCapabilities        `protobuf:"bytes,5,opt,name=capabilities,proto3" json:"capabilities,omitempty"`
+	Cr50Phase    SchedulableLabels_CR50_Phase `protobuf:"varint,22,opt,name=cr50_phase,json=cr50Phase,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.SchedulableLabels_CR50_Phase" json:"cr50_phase,omitempty"`
 	// Example: cr50-ro-keyid:prod
 	// Example: cr50-ro-keyid:0xaa66150f
-	Cr50RoKeyid *string `protobuf:"bytes,28,opt,name=cr50_ro_keyid,json=cr50RoKeyid" json:"cr50_ro_keyid,omitempty"`
+	Cr50RoKeyid string `protobuf:"bytes,28,opt,name=cr50_ro_keyid,json=cr50RoKeyid,proto3" json:"cr50_ro_keyid,omitempty"`
 	// Example: cr50-ro-version:0.0.10
-	Cr50RoVersion *string `protobuf:"bytes,29,opt,name=cr50_ro_version,json=cr50RoVersion" json:"cr50_ro_version,omitempty"`
+	Cr50RoVersion string `protobuf:"bytes,29,opt,name=cr50_ro_version,json=cr50RoVersion,proto3" json:"cr50_ro_version,omitempty"`
 	// Example: cr50-rw-keyid:prod
 	// Example: cr50-rw-keyid:0xde88588d
-	Cr50RwKeyid *string `protobuf:"bytes,30,opt,name=cr50_rw_keyid,json=cr50RwKeyid" json:"cr50_rw_keyid,omitempty"`
+	Cr50RwKeyid string `protobuf:"bytes,30,opt,name=cr50_rw_keyid,json=cr50RwKeyid,proto3" json:"cr50_rw_keyid,omitempty"`
 	// Example:cr50-rw-version:0.3.20
-	Cr50RwVersion *string                     `protobuf:"bytes,31,opt,name=cr50_rw_version,json=cr50RwVersion" json:"cr50_rw_version,omitempty"`
-	CriticalPools []SchedulableLabels_DUTPool `protobuf:"varint,3,rep,name=critical_pools,json=criticalPools,enum=chrome.chromeos_infra.skylab.proto.inventory.SchedulableLabels_DUTPool" json:"critical_pools,omitempty"`
-	CtsAbi        []SchedulableLabels_CTSABI  `protobuf:"varint,14,rep,name=cts_abi,json=ctsAbi,enum=chrome.chromeos_infra.skylab.proto.inventory.SchedulableLabels_CTSABI" json:"cts_abi,omitempty"`
-	CtsCpu        []SchedulableLabels_CTSCPU  `protobuf:"varint,21,rep,name=cts_cpu,json=ctsCpu,enum=chrome.chromeos_infra.skylab.proto.inventory.SchedulableLabels_CTSCPU" json:"cts_cpu,omitempty"`
-	EcType        *SchedulableLabels_ECType   `protobuf:"varint,10,opt,name=ec_type,json=ecType,enum=chrome.chromeos_infra.skylab.proto.inventory.SchedulableLabels_ECType" json:"ec_type,omitempty"`
-	HwidComponent []string                    `protobuf:"bytes,33,rep,name=hwid_component,json=hwidComponent" json:"hwid_component,omitempty"`
+	Cr50RwVersion string                      `protobuf:"bytes,31,opt,name=cr50_rw_version,json=cr50RwVersion,proto3" json:"cr50_rw_version,omitempty"`
+	CriticalPools []SchedulableLabels_DUTPool `protobuf:"varint,3,rep,packed,name=critical_pools,json=criticalPools,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.SchedulableLabels_DUTPool" json:"critical_pools,omitempty"`
+	CtsAbi        []SchedulableLabels_CTSABI  `protobuf:"varint,14,rep,packed,name=cts_abi,json=ctsAbi,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.SchedulableLabels_CTSABI" json:"cts_abi,omitempty"`
+	CtsCpu        []SchedulableLabels_CTSCPU  `protobuf:"varint,21,rep,packed,name=cts_cpu,json=ctsCpu,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.SchedulableLabels_CTSCPU" json:"cts_cpu,omitempty"`
+	EcType        SchedulableLabels_ECType    `protobuf:"varint,10,opt,name=ec_type,json=ecType,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.SchedulableLabels_ECType" json:"ec_type,omitempty"`
+	HwidComponent []string                    `protobuf:"bytes,33,rep,name=hwid_component,json=hwidComponent,proto3" json:"hwid_component,omitempty"`
 	// crbug.com/994200: this matches to label "sku" in autotest.
-	HwidSku *string `protobuf:"bytes,27,opt,name=hwid_sku,json=hwidSku" json:"hwid_sku,omitempty"`
+	HwidSku string `protobuf:"bytes,27,opt,name=hwid_sku,json=hwidSku,proto3" json:"hwid_sku,omitempty"`
 	// The set of software licenses assigned to the device.
-	Licenses    []*License                `protobuf:"bytes,34,rep,name=licenses" json:"licenses,omitempty"`
-	Model       *string                   `protobuf:"bytes,13,opt,name=model" json:"model,omitempty"`
-	Sku         *string                   `protobuf:"bytes,25,opt,name=sku" json:"sku,omitempty"`
-	OsType      *SchedulableLabels_OSType `protobuf:"varint,15,opt,name=os_type,json=osType,enum=chrome.chromeos_infra.skylab.proto.inventory.SchedulableLabels_OSType" json:"os_type,omitempty"`
-	Peripherals *Peripherals              `protobuf:"bytes,19,opt,name=peripherals" json:"peripherals,omitempty"`
-	Phase       *SchedulableLabels_Phase  `protobuf:"varint,16,opt,name=phase,enum=chrome.chromeos_infra.skylab.proto.inventory.SchedulableLabels_Phase" json:"phase,omitempty"`
+	Licenses    []*License               `protobuf:"bytes,34,rep,name=licenses,proto3" json:"licenses,omitempty"`
+	Model       string                   `protobuf:"bytes,13,opt,name=model,proto3" json:"model,omitempty"`
+	Sku         string                   `protobuf:"bytes,25,opt,name=sku,proto3" json:"sku,omitempty"`
+	OsType      SchedulableLabels_OSType `protobuf:"varint,15,opt,name=os_type,json=osType,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.SchedulableLabels_OSType" json:"os_type,omitempty"`
+	Peripherals *Peripherals             `protobuf:"bytes,19,opt,name=peripherals,proto3" json:"peripherals,omitempty"`
+	Phase       SchedulableLabels_Phase  `protobuf:"varint,16,opt,name=phase,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.SchedulableLabels_Phase" json:"phase,omitempty"`
 	// TODO(pprabhu) This should be an enum shared with stable_versions.proto
 	// But there are 171 of them...
-	Platform          *string            `protobuf:"bytes,1,opt,name=platform" json:"platform,omitempty"`
-	ReferenceDesign   *string            `protobuf:"bytes,24,opt,name=reference_design,json=referenceDesign" json:"reference_design,omitempty"`
-	SelfServePools    []string           `protobuf:"bytes,4,rep,name=self_serve_pools,json=selfServePools" json:"self_serve_pools,omitempty"`
-	TestCoverageHints *TestCoverageHints `protobuf:"bytes,18,opt,name=test_coverage_hints,json=testCoverageHints" json:"test_coverage_hints,omitempty"`
+	Platform          string             `protobuf:"bytes,1,opt,name=platform,proto3" json:"platform,omitempty"`
+	ReferenceDesign   string             `protobuf:"bytes,24,opt,name=reference_design,json=referenceDesign,proto3" json:"reference_design,omitempty"`
+	SelfServePools    []string           `protobuf:"bytes,4,rep,name=self_serve_pools,json=selfServePools,proto3" json:"self_serve_pools,omitempty"`
+	TestCoverageHints *TestCoverageHints `protobuf:"bytes,18,opt,name=test_coverage_hints,json=testCoverageHints,proto3" json:"test_coverage_hints,omitempty"`
 	// useless_switch does nothing.  Like a useless machine, if set to
 	// true, automatic label updates should set this back to false.
 	// This can be used to test that automated updates are firing
 	// correctly.
-	UselessSwitch *bool    `protobuf:"varint,23,opt,name=useless_switch,json=uselessSwitch" json:"useless_switch,omitempty"`
-	Variant       []string `protobuf:"bytes,17,rep,name=variant" json:"variant,omitempty"`
+	UselessSwitch bool     `protobuf:"varint,23,opt,name=useless_switch,json=uselessSwitch,proto3" json:"useless_switch,omitempty"`
+	Variant       []string `protobuf:"bytes,17,rep,name=variant,proto3" json:"variant,omitempty"`
 	// Come from manufacturing config: crbug.com/1046971
-	WifiChip *string `protobuf:"bytes,32,opt,name=wifi_chip,json=wifiChip" json:"wifi_chip,omitempty"`
+	WifiChip string `protobuf:"bytes,32,opt,name=wifi_chip,json=wifiChip,proto3" json:"wifi_chip,omitempty"`
 }
 
 func (x *SchedulableLabels) Reset() {
@@ -2037,22 +1877,22 @@ func (*SchedulableLabels) Descriptor() ([]byte, []int) {
 }
 
 func (x *SchedulableLabels) GetArc() bool {
-	if x != nil && x.Arc != nil {
-		return *x.Arc
+	if x != nil {
+		return x.Arc
 	}
 	return false
 }
 
 func (x *SchedulableLabels) GetBoard() string {
-	if x != nil && x.Board != nil {
-		return *x.Board
+	if x != nil {
+		return x.Board
 	}
 	return ""
 }
 
 func (x *SchedulableLabels) GetBrand() string {
-	if x != nil && x.Brand != nil {
-		return *x.Brand
+	if x != nil {
+		return x.Brand
 	}
 	return ""
 }
@@ -2065,36 +1905,36 @@ func (x *SchedulableLabels) GetCapabilities() *HardwareCapabilities {
 }
 
 func (x *SchedulableLabels) GetCr50Phase() SchedulableLabels_CR50_Phase {
-	if x != nil && x.Cr50Phase != nil {
-		return *x.Cr50Phase
+	if x != nil {
+		return x.Cr50Phase
 	}
 	return SchedulableLabels_CR50_PHASE_INVALID
 }
 
 func (x *SchedulableLabels) GetCr50RoKeyid() string {
-	if x != nil && x.Cr50RoKeyid != nil {
-		return *x.Cr50RoKeyid
+	if x != nil {
+		return x.Cr50RoKeyid
 	}
 	return ""
 }
 
 func (x *SchedulableLabels) GetCr50RoVersion() string {
-	if x != nil && x.Cr50RoVersion != nil {
-		return *x.Cr50RoVersion
+	if x != nil {
+		return x.Cr50RoVersion
 	}
 	return ""
 }
 
 func (x *SchedulableLabels) GetCr50RwKeyid() string {
-	if x != nil && x.Cr50RwKeyid != nil {
-		return *x.Cr50RwKeyid
+	if x != nil {
+		return x.Cr50RwKeyid
 	}
 	return ""
 }
 
 func (x *SchedulableLabels) GetCr50RwVersion() string {
-	if x != nil && x.Cr50RwVersion != nil {
-		return *x.Cr50RwVersion
+	if x != nil {
+		return x.Cr50RwVersion
 	}
 	return ""
 }
@@ -2121,8 +1961,8 @@ func (x *SchedulableLabels) GetCtsCpu() []SchedulableLabels_CTSCPU {
 }
 
 func (x *SchedulableLabels) GetEcType() SchedulableLabels_ECType {
-	if x != nil && x.EcType != nil {
-		return *x.EcType
+	if x != nil {
+		return x.EcType
 	}
 	return SchedulableLabels_EC_TYPE_INVALID
 }
@@ -2135,8 +1975,8 @@ func (x *SchedulableLabels) GetHwidComponent() []string {
 }
 
 func (x *SchedulableLabels) GetHwidSku() string {
-	if x != nil && x.HwidSku != nil {
-		return *x.HwidSku
+	if x != nil {
+		return x.HwidSku
 	}
 	return ""
 }
@@ -2149,22 +1989,22 @@ func (x *SchedulableLabels) GetLicenses() []*License {
 }
 
 func (x *SchedulableLabels) GetModel() string {
-	if x != nil && x.Model != nil {
-		return *x.Model
+	if x != nil {
+		return x.Model
 	}
 	return ""
 }
 
 func (x *SchedulableLabels) GetSku() string {
-	if x != nil && x.Sku != nil {
-		return *x.Sku
+	if x != nil {
+		return x.Sku
 	}
 	return ""
 }
 
 func (x *SchedulableLabels) GetOsType() SchedulableLabels_OSType {
-	if x != nil && x.OsType != nil {
-		return *x.OsType
+	if x != nil {
+		return x.OsType
 	}
 	return SchedulableLabels_OS_TYPE_INVALID
 }
@@ -2177,22 +2017,22 @@ func (x *SchedulableLabels) GetPeripherals() *Peripherals {
 }
 
 func (x *SchedulableLabels) GetPhase() SchedulableLabels_Phase {
-	if x != nil && x.Phase != nil {
-		return *x.Phase
+	if x != nil {
+		return x.Phase
 	}
 	return SchedulableLabels_PHASE_INVALID
 }
 
 func (x *SchedulableLabels) GetPlatform() string {
-	if x != nil && x.Platform != nil {
-		return *x.Platform
+	if x != nil {
+		return x.Platform
 	}
 	return ""
 }
 
 func (x *SchedulableLabels) GetReferenceDesign() string {
-	if x != nil && x.ReferenceDesign != nil {
-		return *x.ReferenceDesign
+	if x != nil {
+		return x.ReferenceDesign
 	}
 	return ""
 }
@@ -2212,8 +2052,8 @@ func (x *SchedulableLabels) GetTestCoverageHints() *TestCoverageHints {
 }
 
 func (x *SchedulableLabels) GetUselessSwitch() bool {
-	if x != nil && x.UselessSwitch != nil {
-		return *x.UselessSwitch
+	if x != nil {
+		return x.UselessSwitch
 	}
 	return false
 }
@@ -2226,8 +2066,8 @@ func (x *SchedulableLabels) GetVariant() []string {
 }
 
 func (x *SchedulableLabels) GetWifiChip() string {
-	if x != nil && x.WifiChip != nil {
-		return *x.WifiChip
+	if x != nil {
+		return x.WifiChip
 	}
 	return ""
 }
@@ -2240,26 +2080,26 @@ type HardwareCapabilities struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	Atrus          *bool                         `protobuf:"varint,17,opt,name=atrus" json:"atrus,omitempty"`
-	Bluetooth      *bool                         `protobuf:"varint,7,opt,name=bluetooth" json:"bluetooth,omitempty"`
-	Carrier        *HardwareCapabilities_Carrier `protobuf:"varint,16,opt,name=carrier,enum=chrome.chromeos_infra.skylab.proto.inventory.HardwareCapabilities_Carrier" json:"carrier,omitempty"`
-	Detachablebase *bool                         `protobuf:"varint,12,opt,name=detachablebase" json:"detachablebase,omitempty"`
+	Atrus          bool                         `protobuf:"varint,17,opt,name=atrus,proto3" json:"atrus,omitempty"`
+	Bluetooth      bool                         `protobuf:"varint,7,opt,name=bluetooth,proto3" json:"bluetooth,omitempty"`
+	Carrier        HardwareCapabilities_Carrier `protobuf:"varint,16,opt,name=carrier,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.HardwareCapabilities_Carrier" json:"carrier,omitempty"`
+	Detachablebase bool                         `protobuf:"varint,12,opt,name=detachablebase,proto3" json:"detachablebase,omitempty"`
 	// Indicating if the device has fingerprint sensor.
-	Fingerprint       *bool                                    `protobuf:"varint,19,opt,name=fingerprint" json:"fingerprint,omitempty"`
-	Flashrom          *bool                                    `protobuf:"varint,14,opt,name=flashrom" json:"flashrom,omitempty"`
-	GpuFamily         *string                                  `protobuf:"bytes,3,opt,name=gpu_family,json=gpuFamily" json:"gpu_family,omitempty"`
-	Graphics          *string                                  `protobuf:"bytes,4,opt,name=graphics" json:"graphics,omitempty"`
-	Hotwording        *bool                                    `protobuf:"varint,15,opt,name=hotwording" json:"hotwording,omitempty"`
-	InternalDisplay   *bool                                    `protobuf:"varint,8,opt,name=internal_display,json=internalDisplay" json:"internal_display,omitempty"`
-	Lucidsleep        *bool                                    `protobuf:"varint,13,opt,name=lucidsleep" json:"lucidsleep,omitempty"`
-	Modem             *string                                  `protobuf:"bytes,1,opt,name=modem" json:"modem,omitempty"`
-	Power             *string                                  `protobuf:"bytes,6,opt,name=power" json:"power,omitempty"`
-	Storage           *string                                  `protobuf:"bytes,5,opt,name=storage" json:"storage,omitempty"`
-	Telephony         *string                                  `protobuf:"bytes,2,opt,name=telephony" json:"telephony,omitempty"`
-	Webcam            *bool                                    `protobuf:"varint,9,opt,name=webcam" json:"webcam,omitempty"`
-	Touchpad          *bool                                    `protobuf:"varint,10,opt,name=touchpad" json:"touchpad,omitempty"`
-	Touchscreen       *bool                                    `protobuf:"varint,18,opt,name=touchscreen" json:"touchscreen,omitempty"`
-	VideoAcceleration []HardwareCapabilities_VideoAcceleration `protobuf:"varint,11,rep,name=video_acceleration,json=videoAcceleration,enum=chrome.chromeos_infra.skylab.proto.inventory.HardwareCapabilities_VideoAcceleration" json:"video_acceleration,omitempty"`
+	Fingerprint       bool                                     `protobuf:"varint,19,opt,name=fingerprint,proto3" json:"fingerprint,omitempty"`
+	Flashrom          bool                                     `protobuf:"varint,14,opt,name=flashrom,proto3" json:"flashrom,omitempty"`
+	GpuFamily         string                                   `protobuf:"bytes,3,opt,name=gpu_family,json=gpuFamily,proto3" json:"gpu_family,omitempty"`
+	Graphics          string                                   `protobuf:"bytes,4,opt,name=graphics,proto3" json:"graphics,omitempty"`
+	Hotwording        bool                                     `protobuf:"varint,15,opt,name=hotwording,proto3" json:"hotwording,omitempty"`
+	InternalDisplay   bool                                     `protobuf:"varint,8,opt,name=internal_display,json=internalDisplay,proto3" json:"internal_display,omitempty"`
+	Lucidsleep        bool                                     `protobuf:"varint,13,opt,name=lucidsleep,proto3" json:"lucidsleep,omitempty"`
+	Modem             string                                   `protobuf:"bytes,1,opt,name=modem,proto3" json:"modem,omitempty"`
+	Power             string                                   `protobuf:"bytes,6,opt,name=power,proto3" json:"power,omitempty"`
+	Storage           string                                   `protobuf:"bytes,5,opt,name=storage,proto3" json:"storage,omitempty"`
+	Telephony         string                                   `protobuf:"bytes,2,opt,name=telephony,proto3" json:"telephony,omitempty"`
+	Webcam            bool                                     `protobuf:"varint,9,opt,name=webcam,proto3" json:"webcam,omitempty"`
+	Touchpad          bool                                     `protobuf:"varint,10,opt,name=touchpad,proto3" json:"touchpad,omitempty"`
+	Touchscreen       bool                                     `protobuf:"varint,18,opt,name=touchscreen,proto3" json:"touchscreen,omitempty"`
+	VideoAcceleration []HardwareCapabilities_VideoAcceleration `protobuf:"varint,11,rep,packed,name=video_acceleration,json=videoAcceleration,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.HardwareCapabilities_VideoAcceleration" json:"video_acceleration,omitempty"`
 }
 
 func (x *HardwareCapabilities) Reset() {
@@ -2295,127 +2135,127 @@ func (*HardwareCapabilities) Descriptor() ([]byte, []int) {
 }
 
 func (x *HardwareCapabilities) GetAtrus() bool {
-	if x != nil && x.Atrus != nil {
-		return *x.Atrus
+	if x != nil {
+		return x.Atrus
 	}
 	return false
 }
 
 func (x *HardwareCapabilities) GetBluetooth() bool {
-	if x != nil && x.Bluetooth != nil {
-		return *x.Bluetooth
+	if x != nil {
+		return x.Bluetooth
 	}
 	return false
 }
 
 func (x *HardwareCapabilities) GetCarrier() HardwareCapabilities_Carrier {
-	if x != nil && x.Carrier != nil {
-		return *x.Carrier
+	if x != nil {
+		return x.Carrier
 	}
 	return HardwareCapabilities_CARRIER_INVALID
 }
 
 func (x *HardwareCapabilities) GetDetachablebase() bool {
-	if x != nil && x.Detachablebase != nil {
-		return *x.Detachablebase
+	if x != nil {
+		return x.Detachablebase
 	}
 	return false
 }
 
 func (x *HardwareCapabilities) GetFingerprint() bool {
-	if x != nil && x.Fingerprint != nil {
-		return *x.Fingerprint
+	if x != nil {
+		return x.Fingerprint
 	}
 	return false
 }
 
 func (x *HardwareCapabilities) GetFlashrom() bool {
-	if x != nil && x.Flashrom != nil {
-		return *x.Flashrom
+	if x != nil {
+		return x.Flashrom
 	}
 	return false
 }
 
 func (x *HardwareCapabilities) GetGpuFamily() string {
-	if x != nil && x.GpuFamily != nil {
-		return *x.GpuFamily
+	if x != nil {
+		return x.GpuFamily
 	}
 	return ""
 }
 
 func (x *HardwareCapabilities) GetGraphics() string {
-	if x != nil && x.Graphics != nil {
-		return *x.Graphics
+	if x != nil {
+		return x.Graphics
 	}
 	return ""
 }
 
 func (x *HardwareCapabilities) GetHotwording() bool {
-	if x != nil && x.Hotwording != nil {
-		return *x.Hotwording
+	if x != nil {
+		return x.Hotwording
 	}
 	return false
 }
 
 func (x *HardwareCapabilities) GetInternalDisplay() bool {
-	if x != nil && x.InternalDisplay != nil {
-		return *x.InternalDisplay
+	if x != nil {
+		return x.InternalDisplay
 	}
 	return false
 }
 
 func (x *HardwareCapabilities) GetLucidsleep() bool {
-	if x != nil && x.Lucidsleep != nil {
-		return *x.Lucidsleep
+	if x != nil {
+		return x.Lucidsleep
 	}
 	return false
 }
 
 func (x *HardwareCapabilities) GetModem() string {
-	if x != nil && x.Modem != nil {
-		return *x.Modem
+	if x != nil {
+		return x.Modem
 	}
 	return ""
 }
 
 func (x *HardwareCapabilities) GetPower() string {
-	if x != nil && x.Power != nil {
-		return *x.Power
+	if x != nil {
+		return x.Power
 	}
 	return ""
 }
 
 func (x *HardwareCapabilities) GetStorage() string {
-	if x != nil && x.Storage != nil {
-		return *x.Storage
+	if x != nil {
+		return x.Storage
 	}
 	return ""
 }
 
 func (x *HardwareCapabilities) GetTelephony() string {
-	if x != nil && x.Telephony != nil {
-		return *x.Telephony
+	if x != nil {
+		return x.Telephony
 	}
 	return ""
 }
 
 func (x *HardwareCapabilities) GetWebcam() bool {
-	if x != nil && x.Webcam != nil {
-		return *x.Webcam
+	if x != nil {
+		return x.Webcam
 	}
 	return false
 }
 
 func (x *HardwareCapabilities) GetTouchpad() bool {
-	if x != nil && x.Touchpad != nil {
-		return *x.Touchpad
+	if x != nil {
+		return x.Touchpad
 	}
 	return false
 }
 
 func (x *HardwareCapabilities) GetTouchscreen() bool {
-	if x != nil && x.Touchscreen != nil {
-		return *x.Touchscreen
+	if x != nil {
+		return x.Touchscreen
 	}
 	return false
 }
@@ -2441,41 +2281,41 @@ type Peripherals struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	AudioBoard *bool `protobuf:"varint,6,opt,name=audio_board,json=audioBoard" json:"audio_board,omitempty"`
+	AudioBoard bool `protobuf:"varint,6,opt,name=audio_board,json=audioBoard,proto3" json:"audio_board,omitempty"`
 	// The DUT is housed in an audio box to record / replay audio for audio
 	// testing.
-	AudioBox *bool `protobuf:"varint,7,opt,name=audio_box,json=audioBox" json:"audio_box,omitempty"`
+	AudioBox bool `protobuf:"varint,7,opt,name=audio_box,json=audioBox,proto3" json:"audio_box,omitempty"`
 	// Is the DUT connected with a static 3.5mm audio cable.
-	AudioCable          *bool `protobuf:"varint,23,opt,name=audio_cable,json=audioCable" json:"audio_cable,omitempty"`
-	AudioLoopbackDongle *bool `protobuf:"varint,1,opt,name=audio_loopback_dongle,json=audioLoopbackDongle" json:"audio_loopback_dongle,omitempty"`
+	AudioCable          bool `protobuf:"varint,23,opt,name=audio_cable,json=audioCable,proto3" json:"audio_cable,omitempty"`
+	AudioLoopbackDongle bool `protobuf:"varint,1,opt,name=audio_loopback_dongle,json=audioLoopbackDongle,proto3" json:"audio_loopback_dongle,omitempty"`
 	// Is this device connected to a chameleon (GVC head).
-	Chameleon     *bool                       `protobuf:"varint,5,opt,name=chameleon" json:"chameleon,omitempty"`
-	ChameleonType []Peripherals_ChameleonType `protobuf:"varint,10,rep,name=chameleon_type,json=chameleonType,enum=chrome.chromeos_infra.skylab.proto.inventory.Peripherals_ChameleonType" json:"chameleon_type,omitempty"`
+	Chameleon     bool                        `protobuf:"varint,5,opt,name=chameleon,proto3" json:"chameleon,omitempty"`
+	ChameleonType []Peripherals_ChameleonType `protobuf:"varint,10,rep,packed,name=chameleon_type,json=chameleonType,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.Peripherals_ChameleonType" json:"chameleon_type,omitempty"`
 	// Whether DUT WiFi antenna is connected conductively or OTA.
-	Conductive *bool `protobuf:"varint,11,opt,name=conductive" json:"conductive,omitempty"`
-	Huddly     *bool `protobuf:"varint,9,opt,name=huddly" json:"huddly,omitempty"`
-	Mimo       *bool `protobuf:"varint,8,opt,name=mimo" json:"mimo,omitempty"`
+	Conductive bool `protobuf:"varint,11,opt,name=conductive,proto3" json:"conductive,omitempty"`
+	Huddly     bool `protobuf:"varint,9,opt,name=huddly,proto3" json:"huddly,omitempty"`
+	Mimo       bool `protobuf:"varint,8,opt,name=mimo,proto3" json:"mimo,omitempty"`
 	// Whether a DUT has a special camera (Logitech PTZ Pro 2) connected to it.
-	Ptzpro2       *bool            `protobuf:"varint,12,opt,name=ptzpro2" json:"ptzpro2,omitempty"`
-	Servo         *bool            `protobuf:"varint,2,opt,name=servo" json:"servo,omitempty"`
-	ServoState    *PeripheralState `protobuf:"varint,15,opt,name=servo_state,json=servoState,enum=chrome.chromeos_infra.skylab.proto.inventory.PeripheralState" json:"servo_state,omitempty"`
-	ServoType     *string          `protobuf:"bytes,17,opt,name=servo_type,json=servoType" json:"servo_type,omitempty"`
-	ServoTopology *ServoTopology   `protobuf:"bytes,24,opt,name=servo_topology,json=servoTopology" json:"servo_topology,omitempty"`
-	SmartUsbhub   *bool            `protobuf:"varint,21,opt,name=smart_usbhub,json=smartUsbhub" json:"smart_usbhub,omitempty"`
-	Stylus        *bool            `protobuf:"varint,3,opt,name=stylus" json:"stylus,omitempty"`
-	Camerabox     *bool            `protobuf:"varint,13,opt,name=camerabox" json:"camerabox,omitempty"`
+	Ptzpro2       bool            `protobuf:"varint,12,opt,name=ptzpro2,proto3" json:"ptzpro2,omitempty"`
+	Servo         bool            `protobuf:"varint,2,opt,name=servo,proto3" json:"servo,omitempty"`
+	ServoState    PeripheralState `protobuf:"varint,15,opt,name=servo_state,json=servoState,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.PeripheralState" json:"servo_state,omitempty"`
+	ServoType     string          `protobuf:"bytes,17,opt,name=servo_type,json=servoType,proto3" json:"servo_type,omitempty"`
+	ServoTopology *ServoTopology  `protobuf:"bytes,24,opt,name=servo_topology,json=servoTopology,proto3" json:"servo_topology,omitempty"`
+	SmartUsbhub   bool            `protobuf:"varint,21,opt,name=smart_usbhub,json=smartUsbhub,proto3" json:"smart_usbhub,omitempty"`
+	Stylus        bool            `protobuf:"varint,3,opt,name=stylus,proto3" json:"stylus,omitempty"`
+	Camerabox     bool            `protobuf:"varint,13,opt,name=camerabox,proto3" json:"camerabox,omitempty"`
 	// Is this device inside a hermetic wifi cell.
-	Wificell *bool `protobuf:"varint,4,opt,name=wificell" json:"wificell,omitempty"`
+	Wificell bool `protobuf:"varint,4,opt,name=wificell,proto3" json:"wificell,omitempty"`
 	// Indicate if the device is in a pre-setup environment with 802.11ax routers.
 	// crbug.com/1044786
-	Router_802_11Ax *bool `protobuf:"varint,14,opt,name=router_802_11ax,json=router80211ax" json:"router_802_11ax,omitempty"`
+	Router_802_11Ax bool `protobuf:"varint,14,opt,name=router_802_11ax,json=router80211ax,proto3" json:"router_802_11ax,omitempty"`
 	// Indicate how many working btpeers for this device: crbug.com/1052511
-	WorkingBluetoothBtpeer *int32                       `protobuf:"varint,16,opt,name=working_bluetooth_btpeer,json=workingBluetoothBtpeer" json:"working_bluetooth_btpeer,omitempty"`
-	CameraboxFacing        *Peripherals_CameraboxFacing `protobuf:"varint,18,opt,name=camerabox_facing,json=cameraboxFacing,enum=chrome.chromeos_infra.skylab.proto.inventory.Peripherals_CameraboxFacing" json:"camerabox_facing,omitempty"`
-	CameraboxLight         *Peripherals_CameraboxLight  `protobuf:"varint,22,opt,name=camerabox_light,json=cameraboxLight,enum=chrome.chromeos_infra.skylab.proto.inventory.Peripherals_CameraboxLight" json:"camerabox_light,omitempty"`
-	StorageState           *HardwareState               `protobuf:"varint,19,opt,name=storage_state,json=storageState,enum=chrome.chromeos_infra.skylab.proto.inventory.HardwareState" json:"storage_state,omitempty"`
-	ServoUsbState          *HardwareState               `protobuf:"varint,20,opt,name=servo_usb_state,json=servoUsbState,enum=chrome.chromeos_infra.skylab.proto.inventory.HardwareState" json:"servo_usb_state,omitempty"`
-	RpmState               *PeripheralState             `protobuf:"varint,25,opt,name=rpm_state,json=rpmState,enum=chrome.chromeos_infra.skylab.proto.inventory.PeripheralState" json:"rpm_state,omitempty"`
+	WorkingBluetoothBtpeer int32                       `protobuf:"varint,16,opt,name=working_bluetooth_btpeer,json=workingBluetoothBtpeer,proto3" json:"working_bluetooth_btpeer,omitempty"`
+	CameraboxFacing        Peripherals_CameraboxFacing `protobuf:"varint,18,opt,name=camerabox_facing,json=cameraboxFacing,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.Peripherals_CameraboxFacing" json:"camerabox_facing,omitempty"`
+	CameraboxLight         Peripherals_CameraboxLight  `protobuf:"varint,22,opt,name=camerabox_light,json=cameraboxLight,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.Peripherals_CameraboxLight" json:"camerabox_light,omitempty"`
+	StorageState           HardwareState               `protobuf:"varint,19,opt,name=storage_state,json=storageState,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.HardwareState" json:"storage_state,omitempty"`
+	ServoUsbState          HardwareState               `protobuf:"varint,20,opt,name=servo_usb_state,json=servoUsbState,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.HardwareState" json:"servo_usb_state,omitempty"`
+	RpmState               PeripheralState             `protobuf:"varint,25,opt,name=rpm_state,json=rpmState,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.PeripheralState" json:"rpm_state,omitempty"`
 }
 
 func (x *Peripherals) Reset() {
@@ -2511,36 +2351,36 @@ func (*Peripherals) Descriptor() ([]byte, []int) {
 }
 
 func (x *Peripherals) GetAudioBoard() bool {
-	if x != nil && x.AudioBoard != nil {
-		return *x.AudioBoard
+	if x != nil {
+		return x.AudioBoard
 	}
 	return false
 }
 
 func (x *Peripherals) GetAudioBox() bool {
-	if x != nil && x.AudioBox != nil {
-		return *x.AudioBox
+	if x != nil {
+		return x.AudioBox
 	}
 	return false
 }
 
 func (x *Peripherals) GetAudioCable() bool {
-	if x != nil && x.AudioCable != nil {
-		return *x.AudioCable
+	if x != nil {
+		return x.AudioCable
 	}
 	return false
 }
 
 func (x *Peripherals) GetAudioLoopbackDongle() bool {
-	if x != nil && x.AudioLoopbackDongle != nil {
-		return *x.AudioLoopbackDongle
+	if x != nil {
+		return x.AudioLoopbackDongle
 	}
 	return false
 }
 
 func (x *Peripherals) GetChameleon() bool {
-	if x != nil && x.Chameleon != nil {
-		return *x.Chameleon
+	if x != nil {
+		return x.Chameleon
 	}
 	return false
 }
@@ -2553,50 +2393,50 @@ func (x *Peripherals) GetChameleonType() []Peripherals_ChameleonType {
 }
 
 func (x *Peripherals) GetConductive() bool {
-	if x != nil && x.Conductive != nil {
-		return *x.Conductive
+	if x != nil {
+		return x.Conductive
 	}
 	return false
 }
 
 func (x *Peripherals) GetHuddly() bool {
-	if x != nil && x.Huddly != nil {
-		return *x.Huddly
+	if x != nil {
+		return x.Huddly
 	}
 	return false
 }
 
 func (x *Peripherals) GetMimo() bool {
-	if x != nil && x.Mimo != nil {
-		return *x.Mimo
+	if x != nil {
+		return x.Mimo
 	}
 	return false
 }
 
 func (x *Peripherals) GetPtzpro2() bool {
-	if x != nil && x.Ptzpro2 != nil {
-		return *x.Ptzpro2
+	if x != nil {
+		return x.Ptzpro2
 	}
 	return false
 }
 
 func (x *Peripherals) GetServo() bool {
-	if x != nil && x.Servo != nil {
-		return *x.Servo
+	if x != nil {
+		return x.Servo
 	}
 	return false
 }
 
 func (x *Peripherals) GetServoState() PeripheralState {
-	if x != nil && x.ServoState != nil {
-		return *x.ServoState
+	if x != nil {
+		return x.ServoState
 	}
 	return PeripheralState_UNKNOWN
 }
 
 func (x *Peripherals) GetServoType() string {
-	if x != nil && x.ServoType != nil {
-		return *x.ServoType
+	if x != nil {
+		return x.ServoType
 	}
 	return ""
 }
@@ -2609,78 +2449,78 @@ func (x *Peripherals) GetServoTopology() *ServoTopology {
 }
 
 func (x *Peripherals) GetSmartUsbhub() bool {
-	if x != nil && x.SmartUsbhub != nil {
-		return *x.SmartUsbhub
+	if x != nil {
+		return x.SmartUsbhub
 	}
 	return false
 }
 
 func (x *Peripherals) GetStylus() bool {
-	if x != nil && x.Stylus != nil {
-		return *x.Stylus
+	if x != nil {
+		return x.Stylus
 	}
 	return false
 }
 
 func (x *Peripherals) GetCamerabox() bool {
-	if x != nil && x.Camerabox != nil {
-		return *x.Camerabox
+	if x != nil {
+		return x.Camerabox
 	}
 	return false
 }
 
 func (x *Peripherals) GetWificell() bool {
-	if x != nil && x.Wificell != nil {
-		return *x.Wificell
+	if x != nil {
+		return x.Wificell
 	}
 	return false
 }
 
 func (x *Peripherals) GetRouter_802_11Ax() bool {
-	if x != nil && x.Router_802_11Ax != nil {
-		return *x.Router_802_11Ax
+	if x != nil {
+		return x.Router_802_11Ax
 	}
 	return false
 }
 
 func (x *Peripherals) GetWorkingBluetoothBtpeer() int32 {
-	if x != nil && x.WorkingBluetoothBtpeer != nil {
-		return *x.WorkingBluetoothBtpeer
+	if x != nil {
+		return x.WorkingBluetoothBtpeer
 	}
 	return 0
 }
 
 func (x *Peripherals) GetCameraboxFacing() Peripherals_CameraboxFacing {
-	if x != nil && x.CameraboxFacing != nil {
-		return *x.CameraboxFacing
+	if x != nil {
+		return x.CameraboxFacing
 	}
 	return Peripherals_CAMERABOX_FACING_UNKNOWN
 }
 
 func (x *Peripherals) GetCameraboxLight() Peripherals_CameraboxLight {
-	if x != nil && x.CameraboxLight != nil {
-		return *x.CameraboxLight
+	if x != nil {
+		return x.CameraboxLight
 	}
 	return Peripherals_CAMERABOX_LIGHT_UNKNOWN
 }
 
 func (x *Peripherals) GetStorageState() HardwareState {
-	if x != nil && x.StorageState != nil {
-		return *x.StorageState
+	if x != nil {
+		return x.StorageState
 	}
 	return HardwareState_HARDWARE_UNKNOWN
 }
 
 func (x *Peripherals) GetServoUsbState() HardwareState {
-	if x != nil && x.ServoUsbState != nil {
-		return *x.ServoUsbState
+	if x != nil {
+		return x.ServoUsbState
 	}
 	return HardwareState_HARDWARE_UNKNOWN
 }
 
 func (x *Peripherals) GetRpmState() PeripheralState {
-	if x != nil && x.RpmState != nil {
-		return *x.RpmState
+	if x != nil {
+		return x.RpmState
 	}
 	return PeripheralState_UNKNOWN
 }
@@ -2693,8 +2533,8 @@ type ServoTopology struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	Main     *ServoTopologyItem   `protobuf:"bytes,1,opt,name=main" json:"main,omitempty"`
-	Children []*ServoTopologyItem `protobuf:"bytes,2,rep,name=children" json:"children,omitempty"`
+	Main     *ServoTopologyItem   `protobuf:"bytes,1,opt,name=main,proto3" json:"main,omitempty"`
+	Children []*ServoTopologyItem `protobuf:"bytes,2,rep,name=children,proto3" json:"children,omitempty"`
 }
 
 func (x *ServoTopology) Reset() {
@@ -2751,18 +2591,18 @@ type ServoTopologyItem struct {
 	unknownFields protoimpl.UnknownFields
 
 	// type provides the type of servo device. Keeping as String to avoid issue with introduce new type.
-	Type *string `protobuf:"bytes,1,opt,name=type" json:"type,omitempty"`
+	Type string `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
 	// sysfs_product providess the product name of the device recorded in File System.
-	SysfsProduct *string `protobuf:"bytes,2,opt,name=sysfs_product,json=sysfsProduct" json:"sysfs_product,omitempty"`
+	SysfsProduct string `protobuf:"bytes,2,opt,name=sysfs_product,json=sysfsProduct,proto3" json:"sysfs_product,omitempty"`
 	// serial providess the serilal number of the device.
-	Serial *string `protobuf:"bytes,3,opt,name=serial" json:"serial,omitempty"`
+	Serial string `protobuf:"bytes,3,opt,name=serial,proto3" json:"serial,omitempty"`
 	// usb_hub_port providess the port connection to the device.
 	// e.g. '1-6.2.2' where
 	//   '1-6'  - port on the labstation
 	//   '2'    - port on smart-hub connected to the labstation
 	//   '2'    - port on servo hub (part of servo_v4 or servo_v4.1) connected to the smart-hub
 	// The same path will look '1-6.2' if connected servo_v4 directly to the labstation.
-	UsbHubPort *string `protobuf:"bytes,4,opt,name=usb_hub_port,json=usbHubPort" json:"usb_hub_port,omitempty"`
+	UsbHubPort string `protobuf:"bytes,4,opt,name=usb_hub_port,json=usbHubPort,proto3" json:"usb_hub_port,omitempty"`
 }
 
 func (x *ServoTopologyItem) Reset() {
@@ -2798,29 +2638,29 @@ func (*ServoTopologyItem) Descriptor() ([]byte, []int) {
 }
 
 func (x *ServoTopologyItem) GetType() string {
-	if x != nil && x.Type != nil {
-		return *x.Type
+	if x != nil {
+		return x.Type
 	}
 	return ""
 }
 
 func (x *ServoTopologyItem) GetSysfsProduct() string {
-	if x != nil && x.SysfsProduct != nil {
-		return *x.SysfsProduct
+	if x != nil {
+		return x.SysfsProduct
 	}
 	return ""
 }
 
 func (x *ServoTopologyItem) GetSerial() string {
-	if x != nil && x.Serial != nil {
-		return *x.Serial
+	if x != nil {
+		return x.Serial
 	}
 	return ""
 }
 
 func (x *ServoTopologyItem) GetUsbHubPort() string {
-	if x != nil && x.UsbHubPort != nil {
-		return *x.UsbHubPort
+	if x != nil {
+		return x.UsbHubPort
 	}
 	return ""
 }
@@ -2840,27 +2680,27 @@ type TestCoverageHints struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	ChaosDut     *bool                         `protobuf:"varint,7,opt,name=chaos_dut,json=chaosDut" json:"chaos_dut,omitempty"`
-	ChaosNightly *bool                         `protobuf:"varint,13,opt,name=chaos_nightly,json=chaosNightly" json:"chaos_nightly,omitempty"`
-	Chromesign   *bool                         `protobuf:"varint,11,opt,name=chromesign" json:"chromesign,omitempty"`
-	CtsSparse    []TestCoverageHints_CTSSparse `protobuf:"varint,1,rep,name=cts_sparse,json=ctsSparse,enum=chrome.chromeos_infra.skylab.proto.inventory.TestCoverageHints_CTSSparse" json:"cts_sparse,omitempty"`
+	ChaosDut     bool                          `protobuf:"varint,7,opt,name=chaos_dut,json=chaosDut,proto3" json:"chaos_dut,omitempty"`
+	ChaosNightly bool                          `protobuf:"varint,13,opt,name=chaos_nightly,json=chaosNightly,proto3" json:"chaos_nightly,omitempty"`
+	Chromesign   bool                          `protobuf:"varint,11,opt,name=chromesign,proto3" json:"chromesign,omitempty"`
+	CtsSparse    []TestCoverageHints_CTSSparse `protobuf:"varint,1,rep,packed,name=cts_sparse,json=ctsSparse,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.TestCoverageHints_CTSSparse" json:"cts_sparse,omitempty"`
 	// Whether the DUT has the hangout app installed.
 	// This is a software feature of the DUT that is not provisioned as part of
 	// the test setup, hence the DUT must be labelled explicitly as supporting
 	// this feature.  Should probably be a SoftwareFeature for the DUT.
-	HangoutApp *bool `protobuf:"varint,9,opt,name=hangout_app,json=hangoutApp" json:"hangout_app,omitempty"`
+	HangoutApp bool `protobuf:"varint,9,opt,name=hangout_app,json=hangoutApp,proto3" json:"hangout_app,omitempty"`
 	// Whether the DUT has the meet app installed.
 	// This is a software feature of the DUT that is not provisioned as part of
 	// the test setup, hence the DUT must be labelled explicitly as supporting
 	// this feature.  Should probably be a SoftwareFeature for the DUT.
-	MeetApp         *bool `protobuf:"varint,10,opt,name=meet_app,json=meetApp" json:"meet_app,omitempty"`
-	RecoveryTest    *bool `protobuf:"varint,8,opt,name=recovery_test,json=recoveryTest" json:"recovery_test,omitempty"`
-	TestAudiojack   *bool `protobuf:"varint,3,opt,name=test_audiojack,json=testAudiojack" json:"test_audiojack,omitempty"`
-	TestHdmiaudio   *bool `protobuf:"varint,2,opt,name=test_hdmiaudio,json=testHdmiaudio" json:"test_hdmiaudio,omitempty"`
-	TestUsbaudio    *bool `protobuf:"varint,4,opt,name=test_usbaudio,json=testUsbaudio" json:"test_usbaudio,omitempty"`
-	TestUsbprinting *bool `protobuf:"varint,5,opt,name=test_usbprinting,json=testUsbprinting" json:"test_usbprinting,omitempty"`
-	UsbDetect       *bool `protobuf:"varint,6,opt,name=usb_detect,json=usbDetect" json:"usb_detect,omitempty"`
-	UseLid          *bool `protobuf:"varint,12,opt,name=use_lid,json=useLid" json:"use_lid,omitempty"`
+	MeetApp         bool `protobuf:"varint,10,opt,name=meet_app,json=meetApp,proto3" json:"meet_app,omitempty"`
+	RecoveryTest    bool `protobuf:"varint,8,opt,name=recovery_test,json=recoveryTest,proto3" json:"recovery_test,omitempty"`
+	TestAudiojack   bool `protobuf:"varint,3,opt,name=test_audiojack,json=testAudiojack,proto3" json:"test_audiojack,omitempty"`
+	TestHdmiaudio   bool `protobuf:"varint,2,opt,name=test_hdmiaudio,json=testHdmiaudio,proto3" json:"test_hdmiaudio,omitempty"`
+	TestUsbaudio    bool `protobuf:"varint,4,opt,name=test_usbaudio,json=testUsbaudio,proto3" json:"test_usbaudio,omitempty"`
+	TestUsbprinting bool `protobuf:"varint,5,opt,name=test_usbprinting,json=testUsbprinting,proto3" json:"test_usbprinting,omitempty"`
+	UsbDetect       bool `protobuf:"varint,6,opt,name=usb_detect,json=usbDetect,proto3" json:"usb_detect,omitempty"`
+	UseLid          bool `protobuf:"varint,12,opt,name=use_lid,json=useLid,proto3" json:"use_lid,omitempty"`
 }
 
 func (x *TestCoverageHints) Reset() {
@@ -2896,22 +2736,22 @@ func (*TestCoverageHints) Descriptor() ([]byte, []int) {
 }
 
 func (x *TestCoverageHints) GetChaosDut() bool {
-	if x != nil && x.ChaosDut != nil {
-		return *x.ChaosDut
+	if x != nil {
+		return x.ChaosDut
 	}
 	return false
 }
 
 func (x *TestCoverageHints) GetChaosNightly() bool {
-	if x != nil && x.ChaosNightly != nil {
-		return *x.ChaosNightly
+	if x != nil {
+		return x.ChaosNightly
 	}
 	return false
 }
 
 func (x *TestCoverageHints) GetChromesign() bool {
-	if x != nil && x.Chromesign != nil {
-		return *x.Chromesign
+	if x != nil {
+		return x.Chromesign
 	}
 	return false
 }
@@ -2924,64 +2764,64 @@ func (x *TestCoverageHints) GetCtsSparse() []TestCoverageHints_CTSSparse {
 }
 
 func (x *TestCoverageHints) GetHangoutApp() bool {
-	if x != nil && x.HangoutApp != nil {
-		return *x.HangoutApp
+	if x != nil {
+		return x.HangoutApp
 	}
 	return false
 }
 
 func (x *TestCoverageHints) GetMeetApp() bool {
-	if x != nil && x.MeetApp != nil {
-		return *x.MeetApp
+	if x != nil {
+		return x.MeetApp
 	}
 	return false
 }
 
 func (x *TestCoverageHints) GetRecoveryTest() bool {
-	if x != nil && x.RecoveryTest != nil {
-		return *x.RecoveryTest
+	if x != nil {
+		return x.RecoveryTest
 	}
 	return false
 }
 
 func (x *TestCoverageHints) GetTestAudiojack() bool {
-	if x != nil && x.TestAudiojack != nil {
-		return *x.TestAudiojack
+	if x != nil {
+		return x.TestAudiojack
 	}
 	return false
 }
 
 func (x *TestCoverageHints) GetTestHdmiaudio() bool {
-	if x != nil && x.TestHdmiaudio != nil {
-		return *x.TestHdmiaudio
+	if x != nil {
+		return x.TestHdmiaudio
 	}
 	return false
 }
 
 func (x *TestCoverageHints) GetTestUsbaudio() bool {
-	if x != nil && x.TestUsbaudio != nil {
-		return *x.TestUsbaudio
+	if x != nil {
+		return x.TestUsbaudio
 	}
 	return false
 }
 
 func (x *TestCoverageHints) GetTestUsbprinting() bool {
-	if x != nil && x.TestUsbprinting != nil {
-		return *x.TestUsbprinting
+	if x != nil {
+		return x.TestUsbprinting
 	}
 	return false
 }
 
 func (x *TestCoverageHints) GetUsbDetect() bool {
-	if x != nil && x.UsbDetect != nil {
-		return *x.UsbDetect
+	if x != nil {
+		return x.UsbDetect
 	}
 	return false
 }
 
 func (x *TestCoverageHints) GetUseLid() bool {
-	if x != nil && x.UseLid != nil {
-		return *x.UseLid
+	if x != nil {
+		return x.UseLid
 	}
 	return false
 }
@@ -2992,8 +2832,8 @@ type KeyValue struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	Key   *string `protobuf:"bytes,1,req,name=key" json:"key,omitempty"`
-	Value *string `protobuf:"bytes,2,opt,name=value" json:"value,omitempty"`
+	Key   string `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Value string `protobuf:"bytes,2,opt,name=value,proto3" json:"value,omitempty"`
 }
 
 func (x *KeyValue) Reset() {
@@ -3029,15 +2869,15 @@ func (*KeyValue) Descriptor() ([]byte, []int) {
 }
 
 func (x *KeyValue) GetKey() string {
-	if x != nil && x.Key != nil {
-		return *x.Key
+	if x != nil {
+		return x.Key
 	}
 	return ""
 }
 
 func (x *KeyValue) GetValue() string {
-	if x != nil && x.Value != nil {
-		return *x.Value
+	if x != nil {
+		return x.Value
 	}
 	return ""
 }
@@ -3050,10 +2890,10 @@ type License struct {
 	unknownFields protoimpl.UnknownFields
 
 	// The type of licenses (e.g. Windows)
-	Type *LicenseType `protobuf:"varint,1,opt,name=type,enum=chrome.chromeos_infra.skylab.proto.inventory.LicenseType" json:"type,omitempty"`
-	// An optional string to uniquely identify the license that was assigned,
+	Type LicenseType `protobuf:"varint,1,opt,name=type,proto3,enum=chrome.chromeos_infra.skylab.proto.inventory.LicenseType" json:"type,omitempty"`
+	// An string to uniquely identify the license that was assigned,
 	// for tracking purposes.
-	Identifier *string `protobuf:"bytes,2,opt,name=identifier" json:"identifier,omitempty"`
+	Identifier string `protobuf:"bytes,2,opt,name=identifier,proto3" json:"identifier,omitempty"`
 }
 
 func (x *License) Reset() {
@@ -3089,15 +2929,15 @@ func (*License) Descriptor() ([]byte, []int) {
 }
 
 func (x *License) GetType() LicenseType {
-	if x != nil && x.Type != nil {
-		return *x.Type
+	if x != nil {
+		return x.Type
 	}
 	return LicenseType_LICENSE_TYPE_UNSPECIFIED
 }
 
 func (x *License) GetIdentifier() string {
-	if x != nil && x.Identifier != nil {
-		return *x.Identifier
+	if x != nil {
+		return x.Identifier
 	}
 	return ""
 }
@@ -3133,7 +2973,7 @@ var file_infra_libs_skylab_inventory_device_proto_rawDesc = []byte{
 	0x63, 0x65, 0x48, 0x00, 0x52, 0x09, 0x63, 0x68, 0x61, 0x6d, 0x65, 0x6c, 0x65, 0x6f, 0x6e, 0x42,
 	0x08, 0x0a, 0x06, 0x64, 0x65, 0x76, 0x69, 0x63, 0x65, 0x22, 0xce, 0x01, 0x0a, 0x0f, 0x44, 0x65,
 	0x76, 0x69, 0x63, 0x65, 0x55, 0x6e, 0x64, 0x65, 0x72, 0x54, 0x65, 0x73, 0x74, 0x12, 0x57, 0x0a,
-	0x06, 0x63, 0x6f, 0x6d, 0x6d, 0x6f, 0x6e, 0x18, 0x01, 0x20, 0x02, 0x28, 0x0b, 0x32, 0x3f, 0x2e,
+	0x06, 0x63, 0x6f, 0x6d, 0x6d, 0x6f, 0x6e, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x3f, 0x2e,
 	0x63, 0x68, 0x72, 0x6f, 0x6d, 0x65, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x65, 0x6f, 0x73, 0x5f,
 	0x69, 0x6e, 0x66, 0x72, 0x61, 0x2e, 0x73, 0x6b, 0x79, 0x6c, 0x61, 0x62, 0x2e, 0x70, 0x72, 0x6f,
 	0x74, 0x6f, 0x2e, 0x69, 0x6e, 0x76, 0x65, 0x6e, 0x74, 0x6f, 0x72, 0x79, 0x2e, 0x43, 0x6f, 0x6d,
@@ -3146,7 +2986,7 @@ var file_infra_libs_skylab_inventory_device_proto_rawDesc = []byte{
 	0x6d, 0x6f, 0x76, 0x61, 0x6c, 0x52, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x52, 0x0d, 0x72, 0x65, 0x6d,
 	0x6f, 0x76, 0x61, 0x6c, 0x52, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x22, 0x84, 0x01, 0x0a, 0x0f, 0x53,
 	0x65, 0x72, 0x76, 0x6f, 0x48, 0x6f, 0x73, 0x74, 0x44, 0x65, 0x76, 0x69, 0x63, 0x65, 0x12, 0x57,
-	0x0a, 0x06, 0x63, 0x6f, 0x6d, 0x6d, 0x6f, 0x6e, 0x18, 0x01, 0x20, 0x02, 0x28, 0x0b, 0x32, 0x3f,
+	0x0a, 0x06, 0x63, 0x6f, 0x6d, 0x6d, 0x6f, 0x6e, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x3f,
 	0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x65, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x65, 0x6f, 0x73,
 	0x5f, 0x69, 0x6e, 0x66, 0x72, 0x61, 0x2e, 0x73, 0x6b, 0x79, 0x6c, 0x61, 0x62, 0x2e, 0x70, 0x72,
 	0x6f, 0x74, 0x6f, 0x2e, 0x69, 0x6e, 0x76, 0x65, 0x6e, 0x74, 0x6f, 0x72, 0x79, 0x2e, 0x43, 0x6f,
@@ -3155,7 +2995,7 @@ var file_infra_libs_skylab_inventory_device_proto_rawDesc = []byte{
 	0x6f, 0x6e, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x76, 0x65, 0x72, 0x73, 0x69, 0x6f,
 	0x6e, 0x22, 0x6a, 0x0a, 0x0f, 0x43, 0x68, 0x61, 0x6d, 0x65, 0x6c, 0x65, 0x6f, 0x6e, 0x44, 0x65,
 	0x76, 0x69, 0x63, 0x65, 0x12, 0x57, 0x0a, 0x06, 0x63, 0x6f, 0x6d, 0x6d, 0x6f, 0x6e, 0x18, 0x01,
-	0x20, 0x02, 0x28, 0x0b, 0x32, 0x3f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x65, 0x2e, 0x63, 0x68,
+	0x20, 0x01, 0x28, 0x0b, 0x32, 0x3f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x65, 0x2e, 0x63, 0x68,
 	0x72, 0x6f, 0x6d, 0x65, 0x6f, 0x73, 0x5f, 0x69, 0x6e, 0x66, 0x72, 0x61, 0x2e, 0x73, 0x6b, 0x79,
 	0x6c, 0x61, 0x62, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2e, 0x69, 0x6e, 0x76, 0x65, 0x6e, 0x74,
 	0x6f, 0x72, 0x79, 0x2e, 0x43, 0x6f, 0x6d, 0x6d, 0x6f, 0x6e, 0x44, 0x65, 0x76, 0x69, 0x63, 0x65,
@@ -3179,9 +3019,9 @@ var file_infra_libs_skylab_inventory_device_proto_rawDesc = []byte{
 	0x74, 0x6f, 0x2e, 0x69, 0x6e, 0x76, 0x65, 0x6e, 0x74, 0x6f, 0x72, 0x79, 0x2e, 0x45, 0x6e, 0x76,
 	0x69, 0x72, 0x6f, 0x6e, 0x6d, 0x65, 0x6e, 0x74, 0x52, 0x0b, 0x65, 0x6e, 0x76, 0x69, 0x72, 0x6f,
 	0x6e, 0x6d, 0x65, 0x6e, 0x74, 0x12, 0x1a, 0x0a, 0x08, 0x68, 0x6f, 0x73, 0x74, 0x6e, 0x61, 0x6d,
-	0x65, 0x18, 0x02, 0x20, 0x02, 0x28, 0x09, 0x52, 0x08, 0x68, 0x6f, 0x73, 0x74, 0x6e, 0x61, 0x6d,
+	0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x08, 0x68, 0x6f, 0x73, 0x74, 0x6e, 0x61, 0x6d,
 	0x65, 0x12, 0x12, 0x0a, 0x04, 0x68, 0x77, 0x69, 0x64, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x52,
-	0x04, 0x68, 0x77, 0x69, 0x64, 0x12, 0x0e, 0x0a, 0x02, 0x69, 0x64, 0x18, 0x01, 0x20, 0x02, 0x28,
+	0x04, 0x68, 0x77, 0x69, 0x64, 0x12, 0x0e, 0x0a, 0x02, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28,
 	0x09, 0x52, 0x02, 0x69, 0x64, 0x12, 0x57, 0x0a, 0x06, 0x6c, 0x61, 0x62, 0x65, 0x6c, 0x73, 0x18,
 	0x08, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x3f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x65, 0x2e, 0x63,
 	0x68, 0x72, 0x6f, 0x6d, 0x65, 0x6f, 0x73, 0x5f, 0x69, 0x6e, 0x66, 0x72, 0x61, 0x2e, 0x73, 0x6b,
@@ -3214,39 +3054,39 @@ var file_infra_libs_skylab_inventory_device_proto_rawDesc = []byte{
 	0x2e, 0x69, 0x6e, 0x76, 0x65, 0x6e, 0x74, 0x6f, 0x72, 0x79, 0x2e, 0x54, 0x69, 0x6d, 0x65, 0x73,
 	0x74, 0x61, 0x6d, 0x70, 0x52, 0x0a, 0x65, 0x78, 0x70, 0x69, 0x72, 0x65, 0x54, 0x69, 0x6d, 0x65,
 	0x22, 0x91, 0x01, 0x0a, 0x08, 0x4c, 0x6f, 0x63, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x12, 0x4b, 0x0a,
-	0x03, 0x6c, 0x61, 0x62, 0x18, 0x01, 0x20, 0x02, 0x28, 0x0b, 0x32, 0x39, 0x2e, 0x63, 0x68, 0x72,
+	0x03, 0x6c, 0x61, 0x62, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x39, 0x2e, 0x63, 0x68, 0x72,
 	0x6f, 0x6d, 0x65, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x65, 0x6f, 0x73, 0x5f, 0x69, 0x6e, 0x66,
 	0x72, 0x61, 0x2e, 0x73, 0x6b, 0x79, 0x6c, 0x61, 0x62, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2e,
 	0x69, 0x6e, 0x76, 0x65, 0x6e, 0x74, 0x6f, 0x72, 0x79, 0x2e, 0x50, 0x68, 0x79, 0x73, 0x69, 0x63,
 	0x61, 0x6c, 0x4c, 0x61, 0x62, 0x52, 0x03, 0x6c, 0x61, 0x62, 0x12, 0x10, 0x0a, 0x03, 0x72, 0x6f,
-	0x77, 0x18, 0x02, 0x20, 0x02, 0x28, 0x05, 0x52, 0x03, 0x72, 0x6f, 0x77, 0x12, 0x12, 0x0a, 0x04,
-	0x72, 0x61, 0x63, 0x6b, 0x18, 0x03, 0x20, 0x02, 0x28, 0x05, 0x52, 0x04, 0x72, 0x61, 0x63, 0x6b,
-	0x12, 0x12, 0x0a, 0x04, 0x68, 0x6f, 0x73, 0x74, 0x18, 0x04, 0x20, 0x02, 0x28, 0x05, 0x52, 0x04,
+	0x77, 0x18, 0x02, 0x20, 0x01, 0x28, 0x05, 0x52, 0x03, 0x72, 0x6f, 0x77, 0x12, 0x12, 0x0a, 0x04,
+	0x72, 0x61, 0x63, 0x6b, 0x18, 0x03, 0x20, 0x01, 0x28, 0x05, 0x52, 0x04, 0x72, 0x61, 0x63, 0x6b,
+	0x12, 0x12, 0x0a, 0x04, 0x68, 0x6f, 0x73, 0x74, 0x18, 0x04, 0x20, 0x01, 0x28, 0x05, 0x52, 0x04,
 	0x68, 0x6f, 0x73, 0x74, 0x22, 0x21, 0x0a, 0x0b, 0x50, 0x68, 0x79, 0x73, 0x69, 0x63, 0x61, 0x6c,
-	0x4c, 0x61, 0x62, 0x12, 0x12, 0x0a, 0x04, 0x6e, 0x61, 0x6d, 0x65, 0x18, 0x01, 0x20, 0x02, 0x28,
+	0x4c, 0x61, 0x62, 0x12, 0x12, 0x0a, 0x04, 0x6e, 0x61, 0x6d, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28,
 	0x09, 0x52, 0x04, 0x6e, 0x61, 0x6d, 0x65, 0x22, 0xc1, 0x02, 0x0a, 0x0a, 0x44, 0x65, 0x76, 0x69,
 	0x63, 0x65, 0x4c, 0x6f, 0x63, 0x6b, 0x12, 0x16, 0x0a, 0x04, 0x6c, 0x6f, 0x63, 0x6b, 0x18, 0x01,
-	0x20, 0x02, 0x28, 0x08, 0x42, 0x02, 0x18, 0x01, 0x52, 0x04, 0x6c, 0x6f, 0x63, 0x6b, 0x12, 0x1b,
-	0x0a, 0x09, 0x6c, 0x6f, 0x63, 0x6b, 0x65, 0x64, 0x5f, 0x62, 0x79, 0x18, 0x02, 0x20, 0x02, 0x28,
+	0x20, 0x01, 0x28, 0x08, 0x42, 0x02, 0x18, 0x01, 0x52, 0x04, 0x6c, 0x6f, 0x63, 0x6b, 0x12, 0x1b,
+	0x0a, 0x09, 0x6c, 0x6f, 0x63, 0x6b, 0x65, 0x64, 0x5f, 0x62, 0x79, 0x18, 0x02, 0x20, 0x01, 0x28,
 	0x09, 0x52, 0x08, 0x6c, 0x6f, 0x63, 0x6b, 0x65, 0x64, 0x42, 0x79, 0x12, 0x1f, 0x0a, 0x0b, 0x6c,
-	0x6f, 0x63, 0x6b, 0x5f, 0x72, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x18, 0x03, 0x20, 0x02, 0x28, 0x09,
+	0x6f, 0x63, 0x6b, 0x5f, 0x72, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09,
 	0x52, 0x0a, 0x6c, 0x6f, 0x63, 0x6b, 0x52, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x12, 0x56, 0x0a, 0x0a,
-	0x62, 0x65, 0x67, 0x69, 0x6e, 0x5f, 0x74, 0x69, 0x6d, 0x65, 0x18, 0x04, 0x20, 0x02, 0x28, 0x0b,
+	0x62, 0x65, 0x67, 0x69, 0x6e, 0x5f, 0x74, 0x69, 0x6d, 0x65, 0x18, 0x04, 0x20, 0x01, 0x28, 0x0b,
 	0x32, 0x37, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x65, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x65,
 	0x6f, 0x73, 0x5f, 0x69, 0x6e, 0x66, 0x72, 0x61, 0x2e, 0x73, 0x6b, 0x79, 0x6c, 0x61, 0x62, 0x2e,
 	0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2e, 0x69, 0x6e, 0x76, 0x65, 0x6e, 0x74, 0x6f, 0x72, 0x79, 0x2e,
 	0x54, 0x69, 0x6d, 0x65, 0x73, 0x74, 0x61, 0x6d, 0x70, 0x52, 0x09, 0x62, 0x65, 0x67, 0x69, 0x6e,
 	0x54, 0x69, 0x6d, 0x65, 0x12, 0x58, 0x0a, 0x0b, 0x65, 0x78, 0x70, 0x69, 0x72, 0x65, 0x5f, 0x74,
-	0x69, 0x6d, 0x65, 0x18, 0x05, 0x20, 0x02, 0x28, 0x0b, 0x32, 0x37, 0x2e, 0x63, 0x68, 0x72, 0x6f,
+	0x69, 0x6d, 0x65, 0x18, 0x05, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x37, 0x2e, 0x63, 0x68, 0x72, 0x6f,
 	0x6d, 0x65, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x65, 0x6f, 0x73, 0x5f, 0x69, 0x6e, 0x66, 0x72,
 	0x61, 0x2e, 0x73, 0x6b, 0x79, 0x6c, 0x61, 0x62, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2e, 0x69,
 	0x6e, 0x76, 0x65, 0x6e, 0x74, 0x6f, 0x72, 0x79, 0x2e, 0x54, 0x69, 0x6d, 0x65, 0x73, 0x74, 0x61,
 	0x6d, 0x70, 0x52, 0x0a, 0x65, 0x78, 0x70, 0x69, 0x72, 0x65, 0x54, 0x69, 0x6d, 0x65, 0x12, 0x1b,
-	0x0a, 0x07, 0x6c, 0x6f, 0x63, 0x6b, 0x5f, 0x69, 0x64, 0x18, 0x06, 0x20, 0x02, 0x28, 0x05, 0x42,
+	0x0a, 0x07, 0x6c, 0x6f, 0x63, 0x6b, 0x5f, 0x69, 0x64, 0x18, 0x06, 0x20, 0x01, 0x28, 0x05, 0x42,
 	0x02, 0x18, 0x01, 0x52, 0x06, 0x6c, 0x6f, 0x63, 0x6b, 0x49, 0x64, 0x12, 0x0e, 0x0a, 0x02, 0x69,
-	0x64, 0x18, 0x07, 0x20, 0x02, 0x28, 0x09, 0x52, 0x02, 0x69, 0x64, 0x22, 0x23, 0x0a, 0x05, 0x53,
+	0x64, 0x18, 0x07, 0x20, 0x01, 0x28, 0x09, 0x52, 0x02, 0x69, 0x64, 0x22, 0x23, 0x0a, 0x05, 0x53,
 	0x68, 0x61, 0x72, 0x64, 0x12, 0x1a, 0x0a, 0x08, 0x68, 0x6f, 0x73, 0x74, 0x6e, 0x61, 0x6d, 0x65,
-	0x18, 0x01, 0x20, 0x02, 0x28, 0x09, 0x52, 0x08, 0x68, 0x6f, 0x73, 0x74, 0x6e, 0x61, 0x6d, 0x65,
+	0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x08, 0x68, 0x6f, 0x73, 0x74, 0x6e, 0x61, 0x6d, 0x65,
 	0x22, 0xe2, 0x12, 0x0a, 0x11, 0x53, 0x63, 0x68, 0x65, 0x64, 0x75, 0x6c, 0x61, 0x62, 0x6c, 0x65,
 	0x4c, 0x61, 0x62, 0x65, 0x6c, 0x73, 0x12, 0x10, 0x0a, 0x03, 0x61, 0x72, 0x63, 0x18, 0x14, 0x20,
 	0x01, 0x28, 0x08, 0x52, 0x03, 0x61, 0x72, 0x63, 0x12, 0x14, 0x0a, 0x05, 0x62, 0x6f, 0x61, 0x72,
@@ -3659,7 +3499,7 @@ var file_infra_libs_skylab_inventory_device_proto_rawDesc = []byte{
 	0x53, 0x50, 0x41, 0x52, 0x53, 0x45, 0x5f, 0x33, 0x10, 0x02, 0x12, 0x10, 0x0a, 0x0c, 0x43, 0x54,
 	0x53, 0x5f, 0x53, 0x50, 0x41, 0x52, 0x53, 0x45, 0x5f, 0x35, 0x10, 0x03, 0x22, 0x32, 0x0a, 0x08,
 	0x4b, 0x65, 0x79, 0x56, 0x61, 0x6c, 0x75, 0x65, 0x12, 0x10, 0x0a, 0x03, 0x6b, 0x65, 0x79, 0x18,
-	0x01, 0x20, 0x02, 0x28, 0x09, 0x52, 0x03, 0x6b, 0x65, 0x79, 0x12, 0x14, 0x0a, 0x05, 0x76, 0x61,
+	0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x03, 0x6b, 0x65, 0x79, 0x12, 0x14, 0x0a, 0x05, 0x76, 0x61,
 	0x6c, 0x75, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x05, 0x76, 0x61, 0x6c, 0x75, 0x65,
 	0x22, 0x78, 0x0a, 0x07, 0x4c, 0x69, 0x63, 0x65, 0x6e, 0x73, 0x65, 0x12, 0x4d, 0x0a, 0x04, 0x74,
 	0x79, 0x70, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x39, 0x2e, 0x63, 0x68, 0x72, 0x6f,
@@ -3710,7 +3550,7 @@ var file_infra_libs_skylab_inventory_device_proto_rawDesc = []byte{
 	0x41, 0x4e, 0x44, 0x41, 0x52, 0x44, 0x10, 0x02, 0x42, 0x27, 0x5a, 0x25, 0x69, 0x6e, 0x66, 0x72,
 	0x61, 0x2f, 0x6c, 0x69, 0x62, 0x73, 0x2f, 0x73, 0x6b, 0x79, 0x6c, 0x61, 0x62, 0x2f, 0x69, 0x6e,
 	0x76, 0x65, 0x6e, 0x74, 0x6f, 0x72, 0x79, 0x3b, 0x69, 0x6e, 0x76, 0x65, 0x6e, 0x74, 0x6f, 0x72,
-	0x79,
+	0x79, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (

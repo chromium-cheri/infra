@@ -382,7 +382,7 @@ func TestRevertEmpty(t *testing.T) {
 func TestRevertServoStateWithWrongCase(t *testing.T) {
 	t.Parallel()
 	want := inventory.NewSchedulableLabels()
-	*want.Peripherals.ServoState = inventory.PeripheralState_NOT_CONNECTED
+	want.Peripherals.ServoState = inventory.PeripheralState_NOT_CONNECTED
 	labels := []string{"servo_state:Not_Connected"}
 	got := Revert(labels)
 	if diff := prettyConfig.Compare(&want, got); diff != "" {
@@ -411,7 +411,7 @@ func TestRevertServoStateWithWrongValue(t *testing.T) {
 	for _, testCase := range servoStateRevertCaseTests {
 		t.Run(testCase.labelValue, func(t *testing.T) {
 			want := inventory.NewSchedulableLabels()
-			*want.Peripherals.ServoState = testCase.expectState
+			want.Peripherals.ServoState = testCase.expectState
 			labels := []string{fmt.Sprintf("servo_state:%s", testCase.labelValue)}
 			got := Revert(labels)
 			if diff := prettyConfig.Compare(&want, got); diff != "" {
@@ -439,7 +439,7 @@ func TestRevertServoTypeValues(t *testing.T) {
 	for _, testCase := range servoTypeRevertCaseTests {
 		t.Run(testCase.labelValue, func(t *testing.T) {
 			want := inventory.NewSchedulableLabels()
-			*want.Peripherals.ServoType = testCase.expectState
+			want.Peripherals.ServoType = testCase.expectState
 			var labels []string
 			if testCase.isNil {
 				labels = []string{}

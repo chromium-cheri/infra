@@ -34,24 +34,24 @@ func cr50Converter(dims Dimensions, ls *inventory.SchedulableLabels) {
 func cr50Reverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
 	if v, ok := getLastStringValue(d, "label-cr50_phase"); ok {
 		if cr50, ok := inventory.SchedulableLabels_CR50_Phase_value[v]; ok {
-			*ls.Cr50Phase = inventory.SchedulableLabels_CR50_Phase(cr50)
+			ls.Cr50Phase = inventory.SchedulableLabels_CR50_Phase(cr50)
 		}
 		delete(d, "label-cr50_phase")
 	}
 	if v, ok := getLastStringValue(d, "label-cr50_ro_keyid"); ok {
-		*ls.Cr50RoKeyid = v
+		ls.Cr50RoKeyid = v
 		delete(d, "label-cr50_ro_keyid")
 	}
 	if v, ok := getLastStringValue(d, "label-cr50_ro_version"); ok {
-		*ls.Cr50RoVersion = v
+		ls.Cr50RoVersion = v
 		delete(d, "label-cr50_ro_version")
 	}
 	if v, ok := getLastStringValue(d, "label-cr50_rw_keyid"); ok {
-		*ls.Cr50RwKeyid = v
+		ls.Cr50RwKeyid = v
 		delete(d, "label-cr50_rw_keyid")
 	}
 	if v, ok := getLastStringValue(d, "label-cr50_rw_version"); ok {
-		*ls.Cr50RwVersion = v
+		ls.Cr50RwVersion = v
 		delete(d, "label-cr50_rw_version")
 	}
 	return d

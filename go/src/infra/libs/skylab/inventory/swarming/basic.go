@@ -65,14 +65,14 @@ func basicConverter(dims Dimensions, ls *inventory.SchedulableLabels) {
 }
 
 func basicReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
-	d = assignLastStringValueAndDropKey(d, ls.Board, "label-board")
-	d = assignLastStringValueAndDropKey(d, ls.Model, "label-model")
-	d = assignLastStringValueAndDropKey(d, ls.Sku, "label-sku")
-	d = assignLastStringValueAndDropKey(d, ls.HwidSku, "label-hwid_sku")
-	d = assignLastStringValueAndDropKey(d, ls.Brand, "label-brand")
-	d = assignLastStringValueAndDropKey(d, ls.Platform, "label-platform")
-	d = assignLastStringValueAndDropKey(d, ls.ReferenceDesign, "label-reference_design")
-	d = assignLastStringValueAndDropKey(d, ls.WifiChip, "label-wifi_chip")
+	d = assignLastStringValueAndDropKey(d, &ls.Board, "label-board")
+	d = assignLastStringValueAndDropKey(d, &ls.Model, "label-model")
+	d = assignLastStringValueAndDropKey(d, &ls.Sku, "label-sku")
+	d = assignLastStringValueAndDropKey(d, &ls.HwidSku, "label-hwid_sku")
+	d = assignLastStringValueAndDropKey(d, &ls.Brand, "label-brand")
+	d = assignLastStringValueAndDropKey(d, &ls.Platform, "label-platform")
+	d = assignLastStringValueAndDropKey(d, &ls.ReferenceDesign, "label-reference_design")
+	d = assignLastStringValueAndDropKey(d, &ls.WifiChip, "label-wifi_chip")
 	if v, ok := getLastStringValue(d, "label-cellular_modem"); ok {
 		ls.HwidComponent = append(ls.HwidComponent, fmt.Sprintf("cellular/%s", v))
 		delete(d, "label-cellular_modem")
@@ -80,19 +80,19 @@ func basicReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
 
 	if v, ok := getLastStringValue(d, "label-ec_type"); ok {
 		if ec, ok := inventory.SchedulableLabels_ECType_value[v]; ok {
-			*ls.EcType = inventory.SchedulableLabels_ECType(ec)
+			ls.EcType = inventory.SchedulableLabels_ECType(ec)
 		}
 		delete(d, "label-ec_type")
 	}
 	if v, ok := getLastStringValue(d, "label-os_type"); ok {
 		if ot, ok := inventory.SchedulableLabels_OSType_value[v]; ok {
-			*ls.OsType = inventory.SchedulableLabels_OSType(ot)
+			ls.OsType = inventory.SchedulableLabels_OSType(ot)
 		}
 		delete(d, "label-os_type")
 	}
 	if v, ok := getLastStringValue(d, "label-phase"); ok {
 		if p, ok := inventory.SchedulableLabels_Phase_value[v]; ok {
-			*ls.Phase = inventory.SchedulableLabels_Phase(p)
+			ls.Phase = inventory.SchedulableLabels_Phase(p)
 		}
 		delete(d, "label-phase")
 	}
