@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccee8a8e_6de9681e",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-02-24T18:33:59Z",
+      "side": 1,
+      "message": "Let\u0027s see what Brian thinks. IMO reusing this field for completely opposite purpose gets the work done, but will make the code complex?\n\nBut it may be okay, as we discussed this is only going to be a temp solution as we should not download anything with the fetch scripts.",
+      "parentUuid": "8b58d203_864c7339",
+      "range": {
+        "startLine": 344,
+        "startChar": 24,
+        "endLine": 344,
+        "endChar": 46
+      },
+      "revId": "59baa1b020db2f107ac87302f3391104837b1c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c880d30a_86b08640",
         "filename": "recipes/recipe_modules/support_3pp/spec.proto",
         "patchSetId": 3
@@ -189,6 +213,30 @@
       "side": 1,
       "message": "Hmm, I don\u0027t know. This is auto-generated after updating the full.py",
       "parentUuid": "379e33d3_e2741f04",
+      "range": {
+        "startLine": 372,
+        "startChar": 6,
+        "endLine": 372,
+        "endChar": 15
+      },
+      "revId": "59baa1b020db2f107ac87302f3391104837b1c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "074dee5b_d25436f1",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.expected/building-package-failed.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-02-24T18:33:59Z",
+      "side": 1,
+      "message": "I am a bit worried since it replaced the word `hash` which was a test value for calculating hash.",
+      "parentUuid": "6601a365_cf3ea14c",
       "range": {
         "startLine": 372,
         "startChar": 6,
