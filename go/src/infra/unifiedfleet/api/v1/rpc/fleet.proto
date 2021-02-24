@@ -383,6 +383,9 @@ service Fleet {
 
   // ListMachineLSEDeployments lists all deployment records which fulfill the requirements
   rpc ListMachineLSEDeployments(ListMachineLSEDeploymentsRequest) returns (ListMachineLSEDeploymentsResponse);
+
+  // GetDutState retrieves requested Chrome OS device DutState from UFS.
+  rpc GetDutState(GetDutStateRequest) returns (models.chromeos.lab.DutState);
 }
 
 message UpdateMachineLSEDeploymentRequest {
@@ -1649,6 +1652,11 @@ message GetStateRequest {
   ];
 }
 
+message GetDutStateRequest {
+  // Machine/Asset id.
+  string name = 1;
+}
+
 message UpdateStateRequest {
   // The state record to update.
   models.StateRecord state = 1 [(google.api.field_behavior) = REQUIRED];
@@ -1940,7 +1948,9 @@ message BatchGetRackLSEPrototypesResponse {
 }
 
 message GetChromeOSDeviceDataRequest {
+  // Machine/Asset id.
   string chromeos_device_id = 1;
+  // Hostname of the DUT/MachineLSE.
   string hostname = 2;
 }
 

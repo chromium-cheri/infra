@@ -735,6 +735,17 @@ func (r *UpdateDutStateRequest) Validate() error {
 	return nil
 }
 
+// Validate validates input requests of GetDutStateRequest.
+func (r *GetDutStateRequest) Validate() error {
+	if r == nil {
+		return status.Errorf(codes.InvalidArgument, "Empty Request")
+	}
+	if r.GetName() == "" {
+		return status.Errorf(codes.InvalidArgument, "Empty name")
+	}
+	return nil
+}
+
 // Validate validates input requests of UpdateNic.
 func (r *UpdateNicRequest) Validate() error {
 	if r.Nic == nil {
