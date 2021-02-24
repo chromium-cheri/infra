@@ -35,7 +35,7 @@ var (
 		field.Bool("success"),
 	)
 	dumpCrosInventoryTick = metric.NewCounter(
-		"chromeos/ufs/dumper/import_cros_inventory",
+		"chromeos/ufs/dumper/compare_cros_inventory",
 		"import cros inventory attempt",
 		nil,
 		field.Bool("success"),
