@@ -2016,3 +2016,20 @@ func (s *DecoratedFleet) ListMachineLSEDeployments(ctx context.Context, req *Lis
 	}
 	return
 }
+
+func (s *DecoratedFleet) GetDutState(ctx context.Context, req *GetDutStateRequest) (rsp *lab.DutState, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "GetDutState", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.GetDutState(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "GetDutState", rsp, err)
+	}
+	return
+}
