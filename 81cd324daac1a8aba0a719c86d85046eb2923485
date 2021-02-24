@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e39f10f8_6132e7cb",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest_status_parser/cmd/parse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-02-24T19:56:42Z",
+      "side": 1,
+      "message": "Can you run `go fmt cros/cmd/phosphorus/internal/autotest_status_parser/cmd/...` to fix the spacing here?",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "81cd324daac1a8aba0a719c86d85046eb2923485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
