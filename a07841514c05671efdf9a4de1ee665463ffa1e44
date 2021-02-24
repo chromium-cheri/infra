@@ -1,0 +1,215 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87bc18e7_1975e688",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build_configs.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-24T20:27:34Z",
+      "side": 1,
+      "message": "This function is really not needed, just inline",
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "931a838e_87acb101",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build_configs.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-24T20:27:34Z",
+      "side": 1,
+      "message": "conventional to use \n\n var buf bytes.Buffer\n blah.Write(\u0026buf)",
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8faa492c_3a7e5e11",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build_configs.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-24T20:27:34Z",
+      "side": 1,
+      "message": "Write (_ *models.CachingService, ok bool) to make it clearer what the bool is",
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12296d1e_3d7ef778",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build_configs.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-24T20:27:34Z",
+      "side": 1,
+      "message": "drop the current from the names, it\u0027s long and isn\u0027t necessary for the function.  The function works fine even if the values aren\u0027t for the current node",
+      "range": {
+        "startLine": 60,
+        "startChar": 52,
+        "endLine": 60,
+        "endChar": 65
+      },
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "006df4ec_6e0ef463",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/conf_templates.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-24T20:27:34Z",
+      "side": 1,
+      "message": "Better to use a state field for this and keep the logic out of the template, in the conf function do\n\n if role \u003d\u003d coordinator {\n   d.State \u003d master\n } else {\n   d.State \u003d backup\n }",
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5feb2dcc_a984922d",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/conf_templates.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-24T20:27:34Z",
+      "side": 1,
+      "message": "Better to use a priority field and keep the logic out of the template.",
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "512ad235_9a33fcf1",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/conf_templates.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-24T20:27:34Z",
+      "side": 1,
+      "message": "Better: VIP\nBetter: VirtualIP (VIP is very important person?)",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab5cc172_8d78e395",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/conf_templates.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-24T20:27:34Z",
+      "side": 1,
+      "message": "Similar comment as above about keeping logic out of templates.  For this, you might want something like\n\n  upstream gs_archive_servers {\n    {{ if .UpstreamHost }}\n    server {{ .UpstreamHost }} fail_timeout\u003d10s;\n    server 127.0.0.1:8000 backup;\n    {{ else }}\n    server 127.0.0.1:8000 fail_timeout\u003d10s;\n    {{ end }}\n  }\n\n(You can keep the separate UpstreamPort field if you want, there\u0027s the net.JoinHostPort function too)",
+      "range": {
+        "startLine": 54,
+        "startChar": 15,
+        "endLine": 54,
+        "endChar": 27
+      },
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b83e6c7_74063eb3",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/conf_templates.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-24T20:27:34Z",
+      "side": 1,
+      "message": "Add something like # This file is intentionally empty",
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7bebb3f_d9bf4580",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-24T20:27:34Z",
+      "side": 1,
+      "message": "s/service/host/, services are usually URLs too, or at least hostname+port, e.g. https://blah:1234/ could be a gRPC service, foo:123 could be an NTP service",
+      "range": {
+        "startLine": 29,
+        "startChar": 45,
+        "endLine": 29,
+        "endChar": 52
+      },
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a6079e2_c9b62b28",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-24T20:27:34Z",
+      "side": 1,
+      "message": "Sorry, my previous comment was wrong.  This log belongs better in main rather than innerMain(), but it\u0027s better to rewords things a bit to be more consistent between the exit logs\n\n func main() {\n        log.SetPrefix(\"conf-creator: \")\n\tif err :\u003d innerMain(); err !\u003d nil {\n\t\tlog.Fatalf(\"Exiting due to an error: %s\", err)\n\t}\n\tlog.Printf(\"Exiting successfully\")\n }",
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
