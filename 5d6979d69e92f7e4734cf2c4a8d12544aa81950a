@@ -16,6 +16,24 @@
       "message": "these won\u0027t be pushed until next Monday right?",
       "revId": "5d6979d69e92f7e4734cf2c4a8d12544aa81950a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f7b059_ade3279a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-24T23:49:13Z",
+      "side": 1,
+      "message": "Yes.\nSequence of Push for Monday:\n1. Push UFS to prod\n2. Push InvV2 to prod.\n3. Send out a mail for UFS/Shivas production",
+      "parentUuid": "e068a803_dcbc99bf",
+      "revId": "5d6979d69e92f7e4734cf2c4a8d12544aa81950a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
