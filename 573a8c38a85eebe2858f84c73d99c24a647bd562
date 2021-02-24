@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb39ce6f_a99049a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-24T07:08:06Z",
+      "side": 1,
+      "message": "alternatively, feel free to restore your CL.\n\nTo be clear: there is a very-low-hanging fruit here: we tell the user to look into the artifact instead of just using \u003ctext-artifact\u003e.",
+      "parentUuid": "059ab109_73e184bc",
+      "revId": "573a8c38a85eebe2858f84c73d99c24a647bd562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "350b720b_0d1e6293",
