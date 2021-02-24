@@ -91,6 +91,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "199f6273_bb577342",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-24T19:40:44Z",
+      "side": 1,
+      "message": "yes. I meant that \"we tell the user to look into the artifact instead of just using \u003ctext-artifact\u003e\" is a problem with a very simple solution that we can deliver quickly while getting ready for a long-term solution 😊",
+      "parentUuid": "fb22a897_5d7aa85e",
+      "revId": "573a8c38a85eebe2858f84c73d99c24a647bd562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "350b720b_0d1e6293",
         "filename": "go/src/infra/tools/result_adapter/gtest.go",
         "patchSetId": 2
