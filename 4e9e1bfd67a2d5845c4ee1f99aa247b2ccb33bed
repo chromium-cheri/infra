@@ -124,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d395168_57d3c8b2",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-24T23:46:01Z",
+      "side": 1,
+      "message": "Ah, you\u0027re looking at the results of a bisection job. /results2 is a relative URL for pinpoint-dot-chromeperf.appspot.com -- which in this case seems to have failed to be generated (that\u0027s a different problem).\n\nFor experiments these results will have a specific form, and we can always update the legacy API to add more details in the JSON response (even if the UI doesn\u0027t need it).",
+      "parentUuid": "649b5eeb_91cbaaf5",
+      "range": {
+        "startLine": 19,
+        "startChar": 43,
+        "endLine": 19,
+        "endChar": 89
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "15eb7110_8184df26",
