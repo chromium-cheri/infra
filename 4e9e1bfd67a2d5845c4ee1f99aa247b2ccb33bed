@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f7d85f_71d68b3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-24T09:27:42Z",
+      "side": 1,
+      "message": "This is a great start -- I suggest breaking this into two CLs though:\n\n- Make a change on the service side first, wait for that to land and make it available.\n- Make the change on the client side to handle the new data.\n\nThis allows us to roll back the client and the service independently with proto support for unknown fields.",
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c339dab_2a211406",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-02-24T08:53:16Z",
       "side": 1,
       "message": "I\u0027m not certain this is the only format... I\u0027m looking for some advice from anyone who knows what other formats are supported.\n\nIn particular, I found a (currently-running) job 13b94d76d20000 which has its results_url as `/results2/13b94d76d20000`. I will check back tomorrow to see if its URL is updated to the more-full version I see for some other jobs which have finished.",
+      "range": {
+        "startLine": 19,
+        "startChar": 43,
+        "endLine": 19,
+        "endChar": 89
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f17b819_d2df2d58",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-24T09:27:42Z",
+      "side": 1,
+      "message": "I suspect we want to always provide whatever the service responds with -- are we not getting a full URL from the legacy service, which makes us need to validate it here?\n\nOne option is to do the translation/destructuring of the URL at the service side to provide the pertinent information (bucket, etc.) to use for the cloud storage client.",
+      "parentUuid": "5c339dab_2a211406",
       "range": {
         "startLine": 19,
         "startChar": 43,
@@ -42,6 +83,53 @@
         "startChar": 5,
         "endLine": 57,
         "endChar": 25
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fea5c7e_39ed9cc6",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-24T09:27:42Z",
+      "side": 1,
+      "message": "I like it, and when we do bisections we\u0027ll start needing to reuse the story/benchmark/configuration settings as a mixin to produce the ScheduleJobRequest proto as well.",
+      "parentUuid": "15eb7110_8184df26",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19646197_cd6cdc89",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-24T09:27:42Z",
+      "side": 1,
+      "message": "This is a good start, though typically we\u0027ll follow the AIP guidelines here and add documentation on what this could contain. For all the cases:\n\n* This points to a summary of the results of a Pinpoint job.\n* This is only populated if the job completed successfully.\n\nHaving seen how this would be used, I think we can do better with a more structured type that actually provides the useful information -- like name of the bucket, the name of the blob, so that the clients can perform the lookup using a cloud storage client appropriately.",
+      "range": {
+        "startLine": 369,
+        "startChar": 2,
+        "endLine": 369,
+        "endChar": 26
       },
       "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
