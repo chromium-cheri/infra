@@ -33,6 +33,98 @@
       "message": "Hey Brian and Akash,\n\nCan you take a look the CL and let me know your thoughts?",
       "revId": "59baa1b020db2f107ac87302f3391104837b1c17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e7f00e_175f47a6",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-02-24T02:25:48Z",
+      "side": 1,
+      "message": "Did you mean protocol?\n\nBelow as well.",
+      "range": {
+        "startLine": 290,
+        "startChar": 6,
+        "endLine": 290,
+        "endChar": 14
+      },
+      "revId": "59baa1b020db2f107ac87302f3391104837b1c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d42ba3_79a0b1c1",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-02-24T02:25:48Z",
+      "side": 1,
+      "message": "This can easily confuse people, \"fetch_raw_workflow\" is the new workflow where custom scripts don\u0027t do any downloads.\n\nI\u0027d advise you to use it as false when you\u0027re trying to use checkout.",
+      "range": {
+        "startLine": 344,
+        "startChar": 24,
+        "endLine": 344,
+        "endChar": 46
+      },
+      "revId": "59baa1b020db2f107ac87302f3391104837b1c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c880d30a_86b08640",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-02-24T02:25:48Z",
+      "side": 1,
+      "message": "Update the docstring according to suggestion above, `use_fetch_raw_workflow` is new secure way, reusing it to do exactly opposite can be counter intuitive 😊",
+      "range": {
+        "startLine": 434,
+        "startChar": 5,
+        "endLine": 435,
+        "endChar": 35
+      },
+      "revId": "59baa1b020db2f107ac87302f3391104837b1c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "379e33d3_e2741f04",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.expected/building-package-failed.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-02-24T02:25:48Z",
+      "side": 1,
+      "message": "Where is this change coming from?",
+      "range": {
+        "startLine": 372,
+        "startChar": 6,
+        "endLine": 372,
+        "endChar": 15
+      },
+      "revId": "59baa1b020db2f107ac87302f3391104837b1c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
