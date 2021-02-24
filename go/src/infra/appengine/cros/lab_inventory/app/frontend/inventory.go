@@ -25,6 +25,7 @@ import (
 
 	api "infra/appengine/cros/lab_inventory/api/v1"
 	"infra/appengine/cros/lab_inventory/app/config"
+	"infra/appengine/cros/lab_inventory/app/external"
 	"infra/cros/lab_inventory/changehistory"
 	"infra/cros/lab_inventory/datastore"
 	"infra/cros/lab_inventory/deviceconfig"
@@ -33,6 +34,10 @@ import (
 	"infra/cros/lab_inventory/manufacturingconfig"
 	invlibs "infra/cros/lab_inventory/protos"
 	"infra/cros/lab_inventory/utils"
+	ufspb "infra/unifiedfleet/api/v1/models"
+	ufschromeoslab "infra/unifiedfleet/api/v1/models/chromeos/lab"
+	ufsapi "infra/unifiedfleet/api/v1/rpc"
+	ufsutil "infra/unifiedfleet/app/util"
 )
 
 // InventoryServerImpl implements service interfaces.
@@ -280,34 +285,8 @@ func getManufacturingConfigData(ctx context.Context, extendedData []*api.Extende
 
 // GetExtendedDeviceData gets the lab data joined with device config,
 // manufacturing config, etc.
-func GetExtendedDeviceData(ctx context.Context, devices []datastore.DeviceOpResult) ([]*api.ExtendedDeviceData, []*api.DeviceOpResult) {
-	logging.Debugf(ctx, "Get exteneded data for %d devcies", len(devices))
-	extendedData := make([]*api.ExtendedDeviceData, 0, len(devices))
-	failedDevices := make([]*api.DeviceOpResult, 0, len(devices))
-	for _, r := range devices {
-		var labData lab.ChromeOSDevice
-		logging.Debugf(ctx, "get ext data for %v", r.Entity.Hostname)
-		if err := r.Entity.GetCrosDeviceProto(&labData); err != nil {
-			logging.Errorf(ctx, "Wrong lab config data of device entity %s", r.Entity)
-			failedDevices = append(failedDevices, &api.DeviceOpResult{
-				Id:       string(r.Entity.ID),
-				Hostname: r.Entity.Hostname,
-				ErrorMsg: err.Error(),
-			})
-			continue
-		}
-		var dutState lab.DutState
-		if err := r.Entity.GetDutStateProto(&dutState); err != nil {
-			addFailedDevice(ctx, &failedDevices, &labData, err, "unmarshal dut state data")
-			continue
-		}
-
-		data := api.ExtendedDeviceData{
-			LabConfig: &labData,
-			DutState:  &dutState,
-		}
-		extendedData = append(extendedData, &data)
-	}
+func GetExtendedDeviceData(ctx context.Context, extendedData []*api.ExtendedDeviceData) ([]*api.ExtendedDeviceData, []*api.DeviceOpResult) {
+	failedDevices := make([]*api.DeviceOpResult, 0, len(extendedData))
 	// Get HWID data in a batch.
 	extendedData, moreFailedDevices := getHwidDataInBatch(ctx, extendedData)
 	failedDevices = append(failedDevices, moreFailedDevices...)
@@ -355,19 +334,35 @@ func (is *InventoryServerImpl) GetCrosDevices(ctx context.Context, req *api.GetC
 	}
 
 	hostnames, devIds := extractHostnamesAndDeviceIDs(ctx, req)
-	result := ([]datastore.DeviceOpResult)(datastore.GetDevicesByIds(ctx, devIds))
-	logging.Debugf(ctx, "Get %d devices by ID", len(result))
-	result = append(result, datastore.GetDevicesByHostnames(ctx, hostnames)...)
-	logging.Debugf(ctx, "Get %d more devices by hostname", len(result))
-	byModels, err := datastore.GetDevicesByModels(ctx, req.GetModels())
+	ufsClient, err := getUFSClient(ctx)
 	if err != nil {
-		return nil, errors.Annotate(err, "get devices by models").Err()
+		return nil, err
 	}
-	result = append(result, byModels...)
-	logging.Debugf(ctx, "Get %d more devices by models", len(result))
+	osctx, err := ufsutil.SetupDatastoreNamespace(ctx, ufsutil.OSNamespace)
+	if err != nil {
+		return nil, err
+	}
+	var failedDevices []*api.DeviceOpResult
+	var devices []*lab.ChromeOSDevice
+	crosDevices, failed := getUFSDeviceByIds(osctx, ufsClient, devIds)
+	logging.Debugf(ctx, "Get %d devices by ID(UFS)", len(devices))
+	devices = append(devices, crosDevices...)
+	failedDevices = append(failedDevices, failed...)
 
-	extendedData, moreFailedDevices := GetExtendedDeviceData(ctx, datastore.DeviceOpResults(result).Passed())
-	failedDevices := getFailedResults(ctx, result, false)
+	crosDevices, failed = getUFSDevicesByHostnames(osctx, ufsClient, hostnames)
+	logging.Debugf(ctx, "Get %d more devices by hostname(UFS)", len(devices))
+	devices = append(devices, crosDevices...)
+	failedDevices = append(failedDevices, failed...)
+
+	crosDevices, failed = getUFSDevicesByModels(osctx, ufsClient, req.GetModels())
+	logging.Debugf(ctx, "Get %d more devices by model(UFS)", len(devices))
+	devices = append(devices, crosDevices...)
+	failedDevices = append(failedDevices, failed...)
+
+	extendedData, moreFailedDevices := getUFSDutStateForDevices(osctx, ufsClient, devices)
+	failedDevices = append(failedDevices, moreFailedDevices...)
+
+	extendedData, moreFailedDevices = GetExtendedDeviceData(ctx, extendedData)
 	failedDevices = append(failedDevices, moreFailedDevices...)
 
 	resp = &api.GetCrosDevicesResponse{
@@ -1144,4 +1139,223 @@ func parseToCreateRequest(ctx context.Context, r *invlibs.DeviceManualRepairReco
 	}
 
 	return r
+}
+
+func getUFSDeviceByIds(ctx context.Context, ufsClient external.UFSClient, ids []string) ([]*lab.ChromeOSDevice, []*api.DeviceOpResult) {
+	failedDevices := make([]*api.DeviceOpResult, 0, len(ids))
+	var devices []*lab.ChromeOSDevice
+	for _, id := range ids {
+		machine, err := ufsClient.GetMachine(ctx, &ufsapi.GetMachineRequest{
+			Name: ufsutil.AddPrefix(ufsutil.MachineCollection, id),
+		})
+		if err != nil {
+			logging.Errorf(ctx, "Machine not found for machine ID %s", id)
+			failedDevices = append(failedDevices, &api.DeviceOpResult{
+				Id:       id,
+				ErrorMsg: err.Error(),
+			})
+			continue
+		}
+		machine.Name = ufsutil.RemovePrefix(machine.Name)
+		req := &ufsapi.ListMachineLSEsRequest{
+			PageSize: 1,
+			Filter:   fmt.Sprintf("machine=%s", id),
+		}
+		res, err := ufsClient.ListMachineLSEs(ctx, req)
+		if err != nil || len(res.GetMachineLSEs()) == 0 {
+			logging.Errorf(ctx, "MachineLSE not found for machine ID %s", id)
+			failedDevices = append(failedDevices, &api.DeviceOpResult{
+				Id:       id,
+				ErrorMsg: err.Error(),
+			})
+			continue
+		}
+		lse := res.GetMachineLSEs()[0]
+
+		crosDevice := &lab.ChromeOSDevice{
+			Id:              &lab.ChromeOSDeviceID{Value: machine.GetName()},
+			SerialNumber:    machine.GetSerialNumber(),
+			ManufacturingId: &manufacturing.ConfigID{Value: machine.GetChromeosMachine().GetHwid()},
+			DeviceConfigId:  getDeviceConfigIDFromMachine(machine),
+		}
+		if lse.GetChromeosMachineLse().GetDeviceLse().GetDut() != nil {
+			crosDevice.Device = &lab.ChromeOSDevice_Dut{
+				Dut: copyUFSDutToInvV2Dut(lse.GetChromeosMachineLse().GetDeviceLse().GetDut()),
+			}
+		} else {
+			crosDevice.Device = &lab.ChromeOSDevice_Labstation{
+				Labstation: copyUFSLabstationToInvV2Labstation(lse.GetChromeosMachineLse().GetDeviceLse().GetLabstation()),
+			}
+		}
+		devices = append(devices, crosDevice)
+	}
+	return devices, failedDevices
+}
+
+func getUFSDevicesByHostnames(ctx context.Context, ufsClient external.UFSClient, names []string) ([]*lab.ChromeOSDevice, []*api.DeviceOpResult) {
+	failedDevices := make([]*api.DeviceOpResult, 0, len(names))
+	var devices []*lab.ChromeOSDevice
+	for _, name := range names {
+		lse, err := ufsClient.GetMachineLSE(ctx, &ufsapi.GetMachineLSERequest{
+			Name: ufsutil.AddPrefix(ufsutil.MachineLSECollection, name),
+		})
+		if err != nil {
+			logging.Errorf(ctx, "MachineLSE not found for hostname %s", name)
+			failedDevices = append(failedDevices, &api.DeviceOpResult{
+				Hostname: name,
+				ErrorMsg: err.Error(),
+			})
+			continue
+		}
+		lse.Name = ufsutil.RemovePrefix(lse.Name)
+
+		if len(lse.GetMachines()) == 0 {
+			logging.Errorf(ctx, "Machine not found for hostname %s", name)
+			failedDevices = append(failedDevices, &api.DeviceOpResult{
+				Hostname: lse.GetName(),
+				ErrorMsg: err.Error(),
+			})
+			continue
+		}
+		machine, err := ufsClient.GetMachine(ctx, &ufsapi.GetMachineRequest{
+			Name: ufsutil.AddPrefix(ufsutil.MachineCollection, lse.GetMachines()[0]),
+		})
+		if err != nil {
+			logging.Errorf(ctx, "Machine not found for machine ID %s", lse.GetMachines()[0])
+			failedDevices = append(failedDevices, &api.DeviceOpResult{
+				Id:       lse.GetMachines()[0],
+				Hostname: lse.GetName(),
+				ErrorMsg: err.Error(),
+			})
+			continue
+		}
+		machine.Name = ufsutil.RemovePrefix(machine.Name)
+
+		crosDevice := &lab.ChromeOSDevice{
+			Id:              &lab.ChromeOSDeviceID{Value: machine.GetName()},
+			SerialNumber:    machine.GetSerialNumber(),
+			ManufacturingId: &manufacturing.ConfigID{Value: machine.GetChromeosMachine().GetHwid()},
+			DeviceConfigId:  getDeviceConfigIDFromMachine(machine),
+		}
+		if lse.GetChromeosMachineLse().GetDeviceLse().GetDut() != nil {
+			crosDevice.Device = &lab.ChromeOSDevice_Dut{
+				Dut: copyUFSDutToInvV2Dut(lse.GetChromeosMachineLse().GetDeviceLse().GetDut()),
+			}
+		} else {
+			crosDevice.Device = &lab.ChromeOSDevice_Labstation{
+				Labstation: copyUFSLabstationToInvV2Labstation(lse.GetChromeosMachineLse().GetDeviceLse().GetLabstation()),
+			}
+		}
+		devices = append(devices, crosDevice)
+	}
+	return devices, failedDevices
+}
+
+func getUFSDevicesByModels(ctx context.Context, ufsClient external.UFSClient, models []string) ([]*lab.ChromeOSDevice, []*api.DeviceOpResult) {
+	var ids []string
+	for _, model := range models {
+		var pageToken string
+		for {
+			req := &ufsapi.ListMachinesRequest{
+				PageSize:  1000,
+				PageToken: pageToken,
+				Filter:    fmt.Sprintf("model=%s", model),
+			}
+			res, err := ufsClient.ListMachines(ctx, req)
+			if err != nil {
+				logging.Errorf(ctx, "Failed to get MachineLSE for model %s", model)
+				break
+			}
+			if len(res.GetMachines()) == 0 {
+				logging.Errorf(ctx, "MachineLSE not found for model %s", model)
+				break
+			}
+			for _, machine := range res.GetMachines() {
+				ids = append(ids, machine.GetName())
+			}
+			pageToken = res.GetNextPageToken()
+			if pageToken == "" {
+				break
+			}
+		}
+	}
+	return getUFSDeviceByIds(ctx, ufsClient, ids)
+}
+
+func getUFSDutStateForDevices(ctx context.Context, ufsClient external.UFSClient, devices []*lab.ChromeOSDevice) ([]*api.ExtendedDeviceData, []*api.DeviceOpResult) {
+	extendedData := make([]*api.ExtendedDeviceData, 0, len(devices))
+	failedDevices := make([]*api.DeviceOpResult, 0, len(devices))
+	for i := range devices {
+		dutState, err := ufsClient.GetDutState(ctx, &ufsapi.GetDutStateRequest{
+			ChromeosDeviceId: devices[i].GetId().GetValue(),
+		})
+		if err != nil {
+			addFailedDevice(ctx, &failedDevices, devices[i], err, "dut state not found")
+			continue
+		}
+		data := &api.ExtendedDeviceData{
+			LabConfig: devices[i],
+			DutState:  copyUFSDutStateToInvV2DutState(dutState),
+		}
+		extendedData = append(extendedData, data)
+	}
+	return extendedData, failedDevices
+}
+
+func copyUFSDutStateToInvV2DutState(oldS *ufschromeoslab.DutState) *lab.DutState {
+	if oldS == nil {
+		return nil
+	}
+	s := proto.MarshalTextString(oldS)
+	var newS lab.DutState
+	proto.UnmarshalText(s, &newS)
+	return &newS
+}
+
+func copyUFSDutToInvV2Dut(dut *ufschromeoslab.DeviceUnderTest) *lab.DeviceUnderTest {
+	if dut == nil {
+		return nil
+	}
+	s := proto.MarshalTextString(dut)
+	var newDUT lab.DeviceUnderTest
+	proto.UnmarshalText(s, &newDUT)
+	return &newDUT
+}
+
+func copyUFSLabstationToInvV2Labstation(labstation *ufschromeoslab.Labstation) *lab.Labstation {
+	if labstation == nil {
+		return nil
+	}
+	s := proto.MarshalTextString(labstation)
+	var newL lab.Labstation
+	proto.UnmarshalText(s, &newL)
+	return &newL
+}
+
+func getDeviceConfigIDFromMachine(machine *ufspb.Machine) *device.ConfigId {
+	buildTarget := strings.ToLower(machine.GetChromeosMachine().GetBuildTarget())
+	model := strings.ToLower(machine.GetChromeosMachine().GetModel())
+	devConfigID := &device.ConfigId{
+		PlatformId: &device.PlatformId{
+			Value: buildTarget,
+		},
+		ModelId: &device.ModelId{
+			Value: model,
+		},
+	}
+	sku := strings.ToLower(machine.GetChromeosMachine().GetSku())
+	if sku != "" {
+		devConfigID.VariantId = &device.VariantId{
+			Value: sku,
+		}
+	}
+	return devConfigID
+}
+
+func getUFSClient(ctx context.Context) (external.UFSClient, error) {
+	es, err := external.GetServerInterface(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return es.NewUFSInterfaceFactory(ctx, config.Get(ctx).GetUfsService())
 }
