@@ -46,6 +46,30 @@
       },
       "revId": "81cd324daac1a8aba0a719c86d85046eb2923485",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e733eda_34196780",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest_status_parser/cmd/parse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-02-24T20:54:37Z",
+      "side": 1,
+      "message": "please edit your local commit to add the Change-Id footer, i.e. the below one, then push again\n\nChange-Id: I3792dd41ca34d7484e0758e0cdd41417cb53b3ea\n\nyou might be using a git workflow that isn\u0027t adding the Change-Id, which is why you\u0027re getting new commits every time. You should be using this repo via a checkout started with `fetch infra`\n\nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/master/doc/source.md",
+      "parentUuid": "26a89b1b_22153507",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "81cd324daac1a8aba0a719c86d85046eb2923485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
