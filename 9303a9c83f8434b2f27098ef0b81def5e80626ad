@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c2784f_aafd4f36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-02-24T23:31:47Z",
+      "side": 1,
+      "message": "PTAL\n\nI started working on migrating LUCI Scheduler to Buildbucket v2 API and needed to check what buckets are references in configs (and bummer, some of them are v1 only).",
+      "revId": "9303a9c83f8434b2f27098ef0b81def5e80626ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
