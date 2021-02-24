@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c339dab_2a211406",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-24T08:53:16Z",
+      "side": 1,
+      "message": "I\u0027m not certain this is the only format... I\u0027m looking for some advice from anyone who knows what other formats are supported.\n\nIn particular, I found a (currently-running) job 13b94d76d20000 which has its results_url as `/results2/13b94d76d20000`. I will check back tomorrow to see if its URL is updated to the more-full version I see for some other jobs which have finished.",
+      "range": {
+        "startLine": 19,
+        "startChar": 43,
+        "endLine": 19,
+        "endChar": 89
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15eb7110_8184df26",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-24T08:53:16Z",
+      "side": 1,
+      "message": "Let me know if you dislike this :)\n\nI don\u0027t love it (yet) but it seems to have worked out well: things are relatively uncoupled and flexible. So I think that I at least like it.",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
