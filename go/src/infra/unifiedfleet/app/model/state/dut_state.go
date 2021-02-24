@@ -10,7 +10,10 @@ import (
 	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
 	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsds "infra/unifiedfleet/app/model/datastore"
@@ -91,6 +94,41 @@ func queryAllDutStates(ctx context.Context) ([]ufsds.FleetEntity, error) {
 		fe[i] = e
 	}
 	return fe, nil
+}
+
+// QueryDutStateByPropertyNames queries DutState Entity in the datastore.
+// If keysOnly is true, then only key field is populated in returned DutStates.
+func QueryDutStateByPropertyNames(ctx context.Context, propertyMap map[string]string, keysOnly bool) ([]*chromeosLab.DutState, error) {
+	q := datastore.NewQuery(DutStateKind).KeysOnly(keysOnly).FirestoreMode(true)
+	var entities []*DutStateEntity
+	for propertyName, id := range propertyMap {
+		q = q.Eq(propertyName, id)
+	}
+	if err := datastore.GetAll(ctx, q, &entities); err != nil {
+		logging.Errorf(ctx, "Failed to query from datastore: %s", err)
+		return nil, status.Errorf(codes.Internal, ufsds.InternalError)
+	}
+	if len(entities) == 0 {
+		logging.Infof(ctx, "No DutStates found for the query: %s", q.String())
+		return nil, nil
+	}
+	dutStates := make([]*chromeosLab.DutState, 0, len(entities))
+	for _, entity := range entities {
+		if keysOnly {
+			dutState := &chromeosLab.DutState{
+				Id: &chromeosLab.ChromeOSDeviceID{Value: entity.ID},
+			}
+			dutStates = append(dutStates, dutState)
+		} else {
+			pm, perr := entity.GetProto()
+			if perr != nil {
+				logging.Errorf(ctx, "Failed to unmarshal proto: %s", perr)
+				continue
+			}
+			dutStates = append(dutStates, pm.(*chromeosLab.DutState))
+		}
+	}
+	return dutStates, nil
 }
 
 // GetAllDutStates returns all dut states in datastore.
