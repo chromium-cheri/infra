@@ -16,6 +16,23 @@
       "message": "FYI Robbie: this is because we want to run `recipes.py luciexe`, which uses the protoc tool, on arm64 hosts.",
       "revId": "c86fbd84beeb30d0bf5fc0924174f4950043cbb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a9c071_7d8ffdcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-02-24T22:59:40Z",
+      "side": 1,
+      "message": "lgtm, but I doubt that vpython is going to work correctly",
+      "revId": "c86fbd84beeb30d0bf5fc0924174f4950043cbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
