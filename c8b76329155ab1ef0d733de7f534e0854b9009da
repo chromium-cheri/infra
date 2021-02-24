@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30a46d44_32e18a35",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-24T08:43:43Z",
+      "side": 0,
+      "message": "Removed this as UpdateCrosDevices will be deprecated.\nThis was breaking due to UFS rpc call changes instead of getting devices from invV2.",
+      "revId": "c8b76329155ab1ef0d733de7f534e0854b9009da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2664e83b_bab46c8e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-24T08:43:43Z",
+      "side": 0,
+      "message": "Removed this as UpdateCrosDevices will be deprecated.\nThis was breaking due to UFS rpc call changes instead of getting devices from invV2.",
+      "revId": "c8b76329155ab1ef0d733de7f534e0854b9009da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46b3e96f_06186242",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-24T08:43:43Z",
+      "side": 0,
+      "message": "Removed this as UpdateCrosDevices will be deprecated.\nThis was breaking due to UFS rpc call changes instead of getting devices from invV2.",
+      "revId": "c8b76329155ab1ef0d733de7f534e0854b9009da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
