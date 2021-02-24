@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "819e4bb7_de5568cc",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build_configs.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-24T22:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87bc18e7_1975e688",
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "931a838e_87acb101",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-24T20:27:34Z",
       "side": 1,
       "message": "conventional to use \n\n var buf bytes.Buffer\n blah.Write(\u0026buf)",
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "050dbdef_9e097812",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build_configs.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-24T22:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "931a838e_87acb101",
       "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "402b9dee_39f59351",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build_configs.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-24T22:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8faa492c_3a7e5e11",
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a593efc_5f5893db",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build_configs.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-24T22:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12296d1e_3d7ef778",
+      "range": {
+        "startLine": 60,
+        "startChar": 52,
+        "endLine": 60,
+        "endChar": 65
+      },
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "006df4ec_6e0ef463",
@@ -88,6 +166,24 @@
       "writtenOn": "2021-02-24T20:27:34Z",
       "side": 1,
       "message": "Better to use a state field for this and keep the logic out of the template, in the conf function do\n\n if role \u003d\u003d coordinator {\n   d.State \u003d master\n } else {\n   d.State \u003d backup\n }",
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e29c010_70267c01",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/conf_templates.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-24T22:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "006df4ec_6e0ef463",
       "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +205,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7910bda9_9abdb06d",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/conf_templates.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-24T22:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5feb2dcc_a984922d",
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "512ad235_9a33fcf1",
@@ -122,6 +236,30 @@
       "writtenOn": "2021-02-24T20:27:34Z",
       "side": 1,
       "message": "Better: VIP\nBetter: VirtualIP (VIP is very important person?)",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9805c102_d954f0c9",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/conf_templates.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-24T22:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "512ad235_9a33fcf1",
       "range": {
         "startLine": 23,
         "startChar": 12,
@@ -155,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02869b96_c89bf5cf",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/conf_templates.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-24T22:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab5cc172_8d78e395",
+      "range": {
+        "startLine": 54,
+        "startChar": 15,
+        "endLine": 54,
+        "endChar": 27
+      },
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b83e6c7_74063eb3",
@@ -168,6 +330,24 @@
       "writtenOn": "2021-02-24T20:27:34Z",
       "side": 1,
       "message": "Add something like # This file is intentionally empty",
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1be72e7_af77e685",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/conf_templates.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-24T22:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b83e6c7_74063eb3",
       "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -195,6 +375,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e8a3d9_14cf5cb2",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-24T22:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7bebb3f_d9bf4580",
+      "range": {
+        "startLine": 29,
+        "startChar": 45,
+        "endLine": 29,
+        "endChar": 52
+      },
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a6079e2_c9b62b28",
@@ -208,6 +412,24 @@
       "writtenOn": "2021-02-24T20:27:34Z",
       "side": 1,
       "message": "Sorry, my previous comment was wrong.  This log belongs better in main rather than innerMain(), but it\u0027s better to rewords things a bit to be more consistent between the exit logs\n\n func main() {\n        log.SetPrefix(\"conf-creator: \")\n\tif err :\u003d innerMain(); err !\u003d nil {\n\t\tlog.Fatalf(\"Exiting due to an error: %s\", err)\n\t}\n\tlog.Printf(\"Exiting successfully\")\n }",
+      "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe485163_edb4a0ab",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-24T22:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a6079e2_c9b62b28",
       "revId": "a07841514c05671efdf9a4de1ee665463ffa1e44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
