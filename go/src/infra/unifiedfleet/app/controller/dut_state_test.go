@@ -87,6 +87,57 @@ func TestUpdateDutState(t *testing.T) {
 	})
 }
 
+func TestGetDutState(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	osCtx, _ := util.SetupDatastoreNamespace(ctx, util.OSNamespace)
+	Convey("GetDutState", t, func() {
+		Convey("Get dut state by id with non-existing host in dut state storage", func() {
+			_, err := GetDutState(ctx, "id1", "")
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "Entity not found")
+		})
+
+		Convey("Get dut state by hostname with non-existing host in dut state storage", func() {
+			_, err := GetDutState(ctx, "", "hostname1")
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "Dut State not found for hostname1.")
+		})
+
+		Convey("Get dut state by id - happy path with existing dut state", func() {
+			ds1 := mockDutState("update-dutstate-id2", "update-dutstate-hostname2")
+			ds1.Servo = chromeosLab.PeripheralState_WORKING
+			ds1.Chameleon = chromeosLab.PeripheralState_WORKING
+			ds1.StorageState = chromeosLab.HardwareState_HARDWARE_ACCEPTABLE
+
+			_, err := state.UpdateDutStates(osCtx, []*chromeosLab.DutState{ds1})
+			So(err, ShouldBeNil)
+
+			oldDS, err := GetDutState(osCtx, "update-dutstate-id2", "")
+			So(err, ShouldBeNil)
+			So(oldDS.GetServo(), ShouldEqual, chromeosLab.PeripheralState_WORKING)
+			So(oldDS.GetChameleon(), ShouldEqual, chromeosLab.PeripheralState_WORKING)
+			So(oldDS.GetStorageState(), ShouldEqual, chromeosLab.HardwareState_HARDWARE_ACCEPTABLE)
+		})
+
+		Convey("Get dut state by hostname - happy path with existing dut state", func() {
+			ds1 := mockDutState("update-dutstate-id3", "update-dutstate-hostname3")
+			ds1.Servo = chromeosLab.PeripheralState_WORKING
+			ds1.Chameleon = chromeosLab.PeripheralState_WORKING
+			ds1.StorageState = chromeosLab.HardwareState_HARDWARE_ACCEPTABLE
+
+			_, err := state.UpdateDutStates(osCtx, []*chromeosLab.DutState{ds1})
+			So(err, ShouldBeNil)
+
+			oldDS, err := GetDutState(osCtx, "", "update-dutstate-hostname3")
+			So(err, ShouldBeNil)
+			So(oldDS.GetServo(), ShouldEqual, chromeosLab.PeripheralState_WORKING)
+			So(oldDS.GetChameleon(), ShouldEqual, chromeosLab.PeripheralState_WORKING)
+			So(oldDS.GetStorageState(), ShouldEqual, chromeosLab.HardwareState_HARDWARE_ACCEPTABLE)
+		})
+	})
+}
+
 func mockDutState(id, hostname string) *chromeosLab.DutState {
 	return &chromeosLab.DutState{
 		Id: &chromeosLab.ChromeOSDeviceID{
