@@ -365,6 +365,8 @@ message Job {
     BisectionResults bisection_results = 8;
     ABExperimentResults ab_experiment_results = 9;
   }
+
+  string results_url = 10;
 }
 
 message GetJobRequest {
