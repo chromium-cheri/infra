@@ -16,6 +16,11 @@ import (
 	"infra/unifiedfleet/app/model/state"
 )
 
+// GetDutState returns the DutState for the ChromeOS device.
+func GetDutState(ctx context.Context, name string) (*chromeosLab.DutState, error) {
+	return state.GetDutState(ctx, name)
+}
+
 // UpdateDutState updates the dut state for a ChromeOS DUT
 func UpdateDutState(ctx context.Context, ds *chromeosLab.DutState) (*chromeosLab.DutState, error) {
 	f := func(ctx context.Context) error {
