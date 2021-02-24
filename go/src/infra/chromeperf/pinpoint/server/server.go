@@ -369,6 +369,7 @@ func (s *pinpointServer) GetJob(ctx context.Context, r *pinpoint.GetJobRequest) 
 				}
 			}(),
 		},
+		ResultsUrl: l.ResultsURL,
 	}
 
 	// We set the oneof field after initialising the proto because the
