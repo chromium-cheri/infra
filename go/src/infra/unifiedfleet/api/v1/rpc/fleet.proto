@@ -275,6 +275,9 @@ service Fleet {
   // GetState retrieves the state of a resource.
   rpc GetState(GetStateRequest) returns (models.StateRecord);
 
+  // GetDutState retrieves requested Chrome OS device DutState from UFS.
+  rpc GetDutState(GetDutStateRequest) returns (models.chromeos.lab.DutState);
+  
   // UpdateDutState updates the state config for a DUT
   // If the dut state doesn't exist before, it will create the dut state record.
   rpc UpdateDutState(UpdateDutStateRequest) returns (models.chromeos.lab.DutState);
@@ -1649,6 +1652,13 @@ message GetStateRequest {
   ];
 }
 
+message GetDutStateRequest {
+  // Machine/Asset id.
+  string chromeos_device_id = 1;
+  // Hostname of the DUT/MachineLSE.
+  string hostname = 2;
+}
+
 message UpdateStateRequest {
   // The state record to update.
   models.StateRecord state = 1 [(google.api.field_behavior) = REQUIRED];
@@ -1940,7 +1950,9 @@ message BatchGetRackLSEPrototypesResponse {
 }
 
 message GetChromeOSDeviceDataRequest {
+  // Machine/Asset id.
   string chromeos_device_id = 1;
+  // Hostname of the DUT/MachineLSE.
   string hostname = 2;
 }
 
