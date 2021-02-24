@@ -22,6 +22,30 @@
       },
       "revId": "64246b363627e737f7f5be56743a64aec6d221b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66f10e7b_e28eccf9",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-24T04:05:51Z",
+      "side": 1,
+      "message": "Done. Changed the GetDutStateRequest fields as well to include hostname.",
+      "parentUuid": "030b9d9e_bc7e8e7d",
+      "range": {
+        "startLine": 388,
+        "startChar": 2,
+        "endLine": 388,
+        "endChar": 17
+      },
+      "revId": "64246b363627e737f7f5be56743a64aec6d221b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
