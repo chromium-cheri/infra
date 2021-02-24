@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "682d522f_f3a8380c",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-02-24T18:30:04Z",
+      "side": 1,
+      "message": "Thanks for catching the typo. Will fix it.",
+      "parentUuid": "74e7f00e_175f47a6",
+      "range": {
+        "startLine": 290,
+        "startChar": 6,
+        "endLine": 290,
+        "endChar": 14
+      },
+      "revId": "59baa1b020db2f107ac87302f3391104837b1c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87d42ba3_79a0b1c1",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-02-24T02:25:48Z",
       "side": 1,
       "message": "This can easily confuse people, \"fetch_raw_workflow\" is the new workflow where custom scripts don\u0027t do any downloads.\n\nI\u0027d advise you to use it as false when you\u0027re trying to use checkout.",
+      "range": {
+        "startLine": 344,
+        "startChar": 24,
+        "endLine": 344,
+        "endChar": 46
+      },
+      "revId": "59baa1b020db2f107ac87302f3391104837b1c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b58d203_864c7339",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-02-24T18:30:04Z",
+      "side": 1,
+      "message": "The default value for a boolean in proto is false, according to https://developers.google.com/protocol-buffers/docs/proto3#default. So using it as false may break the existing 3pp packages.\n\nI reused this because I could not find any 3pp package that uses \"fetch_raw_workflow\" right now.\nBut if it could confuse people, I could add one more message in spec.proto, say \"use_fetch_checkout_workflow\".",
+      "parentUuid": "87d42ba3_79a0b1c1",
       "range": {
         "startLine": 344,
         "startChar": 24,
@@ -117,6 +165,30 @@
       "writtenOn": "2021-02-24T02:25:48Z",
       "side": 1,
       "message": "Where is this change coming from?",
+      "range": {
+        "startLine": 372,
+        "startChar": 6,
+        "endLine": 372,
+        "endChar": 15
+      },
+      "revId": "59baa1b020db2f107ac87302f3391104837b1c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6601a365_cf3ea14c",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.expected/building-package-failed.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-02-24T18:30:04Z",
+      "side": 1,
+      "message": "Hmm, I don\u0027t know. This is auto-generated after updating the full.py",
+      "parentUuid": "379e33d3_e2741f04",
       "range": {
         "startLine": 372,
         "startChar": 6,
