@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "414aac4e_ec140128",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-25T21:54:36Z",
+      "side": 1,
+      "message": "I\u0027m missing why this can\u0027t be cleanly applied to the parent change... the diff in gerrit seems to be working fine.\n\nIs there no support in the CQ dry run for (non-trivial) chaining like this? That would be unfortunate.",
+      "revId": "e8c38f9619a42e709689eb988031cdf5e2cf0ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2593e1b_5d5209fc",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-25T21:54:36Z",
+      "side": 1,
+      "message": "Every time I think \"there will only be one output file\" there ends up being more than one later, so I made this repeated.\n\nIf you two think that there really will only be one in the near/medium term, then I would vote to rename this to be \"summary_file\" to ensure that we can reorganize things better if and when we end up finding more files (long term).",
+      "range": {
+        "startLine": 371,
+        "startChar": 2,
+        "endLine": 371,
+        "endChar": 40
+      },
+      "revId": "e8c38f9619a42e709689eb988031cdf5e2cf0ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
