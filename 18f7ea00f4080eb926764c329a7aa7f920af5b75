@@ -16,6 +16,24 @@
       "message": "I think this change cannot be merge before https://crrev.com/c/2719289 or we need another CL which make UFS as primary updater for SSW. This change do not update and we can fail to update UFS and inventory will be not updated which bring us to lost of data?\n\n",
       "revId": "18f7ea00f4080eb926764c329a7aa7f920af5b75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f236ef3b_a63ad153",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-02-25T17:41:21Z",
+      "side": 1,
+      "message": "Maybe we can by pass this update to UFS till we turn off update in SSW?",
+      "parentUuid": "19c72bf5_f6f5a2ca",
+      "revId": "18f7ea00f4080eb926764c329a7aa7f920af5b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
