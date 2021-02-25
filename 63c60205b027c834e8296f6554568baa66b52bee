@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a524dde_a30ae31b",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-02-25T10:46:43Z",
+      "side": 1,
+      "message": "I think we shouldn\u0027t use ok_ret \u003d \u0027any\u0027 for long time. \nAfter Momo san prepare Windows machine, it\u0027s better to skip all failing tests and remove the ok_ret \u003d \u0027any\u0027.",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 51
+      },
+      "revId": "63c60205b027c834e8296f6554568baa66b52bee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
