@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "692a6b79_7aa9762d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-25T18:42:50Z",
+      "side": 1,
+      "message": "Sorry I keep moving everything in the project around, but it seemed like the convert package was a better place for the conversion of proto-\u003evalues and json-\u003eproto, rather than just one or the other.\n\nIf you disagree, please do not hesitate to say so and I will revert the CL.",
+      "revId": "a14e3163cc399a49ca9d9cb64d44a18f588eee1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
