@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d24b8498_2cc668c9",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1383,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-02-25T07:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f0fd5e8_7d612a2c",
+      "revId": "863045a8199d8452c9a0eac9214e20a0c30363ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41fc6eb7_58f58cf6",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Asset tag is the machineId in side MachineLSE\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2719142/5/go/src/infra/appengine/cros/lab_inventory/app/frontend/fake/ufs_fake.go#105\n\nCorresponding Asset/Machine https://chromium-review.googlesource.com/c/infra/infra/+/2719142/5/go/src/infra/appengine/cros/lab_inventory/app/frontend/fake/ufs_fake.go#244",
       "parentUuid": "41fc6eb7_58f58cf6",
+      "revId": "863045a8199d8452c9a0eac9214e20a0c30363ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "878d0509_1a1172fc",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1419,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-02-25T07:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a6bdc27_b06dc33d",
       "revId": "863045a8199d8452c9a0eac9214e20a0c30363ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
