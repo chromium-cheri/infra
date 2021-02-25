@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f75739af_8be631e1",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1383,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-02-25T05:10:31Z",
+      "side": 1,
+      "message": "Where are you setting the asset tag to equal this for the mock record?",
+      "revId": "863045a8199d8452c9a0eac9214e20a0c30363ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41fc6eb7_58f58cf6",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1419,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-02-25T05:10:31Z",
+      "side": 1,
+      "message": "Same with line 1383. Where are you setting the asset tag to equal this for the mock record?",
+      "revId": "863045a8199d8452c9a0eac9214e20a0c30363ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
