@@ -72,6 +72,14 @@ func MachineRegistration(ctx context.Context, machine *ufspb.Machine) (*ufspb.Ma
 			return errors.Annotate(err, "MachineRegistration - unable to batch update machine").Err()
 		}
 
+		// Update deployment record
+		if machine.GetChromeBrowserMachine() != nil && machine.GetSerialNumber() != "" {
+			dr := util.GetEmtpyDeploymentRecord(machine.GetSerialNumber())
+			if _, err := inventory.UpdateMachineLSEDeployments(ctx, []*ufspb.MachineLSEDeployment{dr}); err != nil {
+				return errors.Annotate(err, "unable to update deployment record").Err()
+			}
+		}
+
 		if machine.GetChromeBrowserMachine() != nil {
 			// We fill the machine object with newly created nics/drac from nic/drac table
 			// This will have all the extra information for nics/drac(machine name, updated time.. etc)
@@ -163,6 +171,14 @@ func UpdateMachine(ctx context.Context, machine *ufspb.Machine, mask *field_mask
 		// Update state
 		if err := hc.stUdt.updateStateHelper(ctx, machine.GetResourceState()); err != nil {
 			return errors.Annotate(err, "Fail to update state of machine %s", machine.GetName()).Err()
+		}
+
+		// Update deployment record if serial number is updated
+		if machine.GetChromeBrowserMachine() != nil && oldMachineCopy.GetSerialNumber() == "" && machine.GetSerialNumber() != "" {
+			dr := util.GetEmtpyDeploymentRecord(machine.GetSerialNumber())
+			if _, err := inventory.UpdateMachineLSEDeployments(ctx, []*ufspb.MachineLSEDeployment{dr}); err != nil {
+				return errors.Annotate(err, "unable to update deployment record").Err()
+			}
 		}
 
 		// update the machine
