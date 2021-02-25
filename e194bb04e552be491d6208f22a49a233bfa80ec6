@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71514348_694f4f1c",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-02-25T17:30:27Z",
+      "side": 1,
+      "message": "please update log messages",
+      "range": {
+        "startLine": 203,
+        "startChar": 1,
+        "endLine": 206,
+        "endChar": 2
+      },
+      "revId": "e194bb04e552be491d6208f22a49a233bfa80ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "662e2c6f_203b5b39",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-02-25T17:30:27Z",
+      "side": 1,
+      "message": "Update name?",
+      "range": {
+        "startLine": 387,
+        "startChar": 22,
+        "endLine": 387,
+        "endChar": 30
+      },
+      "revId": "e194bb04e552be491d6208f22a49a233bfa80ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a00c8962_aad3ee00",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-02-25T17:30:27Z",
+      "side": 1,
+      "message": "please remove as service has to be present.",
+      "range": {
+        "startLine": 388,
+        "startChar": 1,
+        "endLine": 391,
+        "endChar": 9
+      },
+      "revId": "e194bb04e552be491d6208f22a49a233bfa80ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
