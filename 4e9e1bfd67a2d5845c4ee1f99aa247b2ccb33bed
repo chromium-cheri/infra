@@ -148,6 +148,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d215be2c_9af6e974",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-25T06:48:24Z",
+      "side": 1,
+      "message": "might be simpler to have \n\n  defer dst.Close() before L47\n\nand also\n\n  if err :\u003d dst.Close(); err !\u003d nil { ... }\n\nafter copying.\n\nthis way copyErr and closeErr are decoupled",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "15eb7110_8184df26",
@@ -195,6 +218,167 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2161468b_d2571b24",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-25T06:48:24Z",
+      "side": 1,
+      "message": "i do use mixins for subcommands",
+      "range": {
+        "startLine": 63,
+        "startChar": 50,
+        "endLine": 63,
+        "endChar": 56
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab97b206_f8fc0278",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-25T06:48:24Z",
+      "side": 1,
+      "message": "unlike google3, in chops uses dashes",
+      "range": {
+        "startLine": 66,
+        "startChar": 46,
+        "endLine": 66,
+        "endChar": 47
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dd2a507_86e4c39b",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-25T06:48:24Z",
+      "side": 1,
+      "message": "imo unnecessary. Most flags are optional. Consider calling out required instead.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 12
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41d276f0_d39d6686",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-25T06:48:24Z",
+      "side": 1,
+      "message": "assumes posix",
+      "range": {
+        "startLine": 69,
+        "startChar": 50,
+        "endLine": 69,
+        "endChar": 54
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7c16e64_c2551901",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-25T06:48:24Z",
+      "side": 1,
+      "message": "mix of tabs and spaces",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 4
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f00a528_5021832b",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-25T06:48:24Z",
+      "side": 1,
+      "message": "why not more specific \"downloadResults\" ? it seems it is meant to be overridden anyway",
+      "range": {
+        "startLine": 80,
+        "startChar": 33,
+        "endLine": 80,
+        "endChar": 36
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78db291b_b5cdaa77",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-25T06:48:24Z",
+      "side": 1,
+      "message": "maybe just %s since this isn\u0027t user input (it seems), i.e. we know it doesn\u0027t have weird symbols and is not empty, etc",
+      "range": {
+        "startLine": 93,
+        "startChar": 44,
+        "endLine": 93,
+        "endChar": 45
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19646197_cd6cdc89",
@@ -232,6 +416,30 @@
       "side": 1,
       "message": "/shamecube about forgetting to add a comment for the field :)\n\nIt is not true that the legacy service will populate its results_url only on SUCCESS, but I am inferring that\u0027s the functionality you want in the new service?\n\nAlso, originally I was thinking that the goal was to keep the legacy and new APIs more similar than different, but on second thought *now* is the time to upgrade the API to be better! So parsing the URL into a more structured thing in the backend seems better.\n\nAs requested elsewhere, I\u0027ll split off the server-side changes and get those done first.",
       "parentUuid": "19646197_cd6cdc89",
+      "range": {
+        "startLine": 369,
+        "startChar": 2,
+        "endLine": 369,
+        "endChar": 26
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27a15ec9_287fd404",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-25T06:48:24Z",
+      "side": 1,
+      "message": "since this is new API (not legacy), I strongly recommend not returning generally free-form URLs, like storage.google.com, but rather either\n1) a URL with a specific format, e.g. gs://bucket/object/name\n2) or a proto message, with bucket and object name",
+      "parentUuid": "3da847eb_e0ec53e4",
       "range": {
         "startLine": 369,
         "startChar": 2,
