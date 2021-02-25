@@ -224,6 +224,11 @@ func GetHostnameWithNoHostPrefix(suffix string) string {
 	return fmt.Sprintf("%s%s", NoHostPrefix, suffix)
 }
 
+// WithNoHostPrefix checks if a hostname has the NoHostPrefix as prefix.
+func WithNoHostPrefix(hostname string) bool {
+	return strings.HasPrefix(hostname, NoHostPrefix)
+}
+
 // RemovePrefix extracts string appearing after a "/"
 func RemovePrefix(name string) string {
 	// Get substring after a string.
