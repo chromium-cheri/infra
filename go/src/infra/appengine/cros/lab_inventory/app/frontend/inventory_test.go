@@ -527,21 +527,6 @@ func TestListCrosDevicesLabConfig(t *testing.T) {
 			So(resp.PassedDevices, ShouldHaveLength, 1)
 
 		}
-		for _, d := range []*lab.ChromeOSDevice{&dut1, &dut2} {
-			resp2, err := tf.Inventory.UpdateDutsStatus(ctx, &api.UpdateDutsStatusRequest{
-				States: []*lab.DutState{
-					{
-						Id: &lab.ChromeOSDeviceID{
-							Value: d.GetId().GetValue(),
-						},
-						Servo: lab.PeripheralState_BROKEN,
-					},
-				},
-			})
-			So(err, ShouldBeNil)
-			So(resp2.GetUpdatedDevices(), ShouldHaveLength, 1)
-		}
-
 		resp, err := tf.Inventory.ListCrosDevicesLabConfig(tf.C, &api.ListCrosDevicesLabConfigRequest{})
 		So(err, ShouldBeNil)
 		So(resp.GetLabConfigs(), ShouldHaveLength, 3)
@@ -551,12 +536,9 @@ func TestListCrosDevicesLabConfig(t *testing.T) {
 			c := lc.GetConfig()
 			if c.GetDut() != nil {
 				duts = append(duts, c.GetDut().GetHostname())
-				So(lc.GetState().GetServo(), ShouldEqual, lab.PeripheralState_BROKEN)
-				So(lc.GetState().GetId().GetValue(), ShouldEqual, c.GetId().GetValue())
 			}
 			if c.GetLabstation() != nil {
 				labstations = append(labstations, c.GetLabstation().GetHostname())
-				So(lc.GetState(), ShouldResembleProto, &lab.DutState{})
 			}
 		}
 		So(duts, ShouldContain, "dut1")
@@ -695,160 +677,6 @@ func TestUpdateCrosDevicesSetup(t *testing.T) {
 	})
 }
 
-func TestUpdateDutsStatus(t *testing.T) {
-	t.Parallel()
-	dut1 := lab.ChromeOSDevice{
-		Id: &lab.ChromeOSDeviceID{Value: "UUID:01"},
-		Device: &lab.ChromeOSDevice_Dut{
-			Dut: &lab.DeviceUnderTest{
-				Hostname: "dut1",
-				Peripherals: &lab.Peripherals{
-					Servo: &lab.Servo{
-						ServoType: "",
-					},
-					SmartUsbhub: false,
-				},
-			},
-		},
-	}
-	labstation1 := lab.ChromeOSDevice{
-		Id: &lab.ChromeOSDeviceID{Value: "UUID:02"},
-		Device: &lab.ChromeOSDevice_Labstation{
-			Labstation: &lab.Labstation{Hostname: "labstation1"},
-		},
-	}
-	Convey("Update Dut status", t, func() {
-		ctx := testingContext()
-		tf, validate := newTestFixtureWithContext(ctx, t)
-		defer validate()
-
-		for _, d := range []*lab.ChromeOSDevice{&dut1, &labstation1} {
-			req := &api.AddCrosDevicesRequest{
-				Devices: []*lab.ChromeOSDevice{d},
-			}
-			resp, err := tf.Inventory.AddCrosDevices(tf.C, req)
-			So(err, ShouldBeNil)
-			So(resp.PassedDevices, ShouldHaveLength, 1)
-		}
-		dutStateGood := &lab.DutState{
-			Id: &lab.ChromeOSDeviceID{Value: "UUID:01"},
-		}
-		dutMetaGood := &api.DutMeta{
-			ChromeosDeviceId: "UUID:01",
-			SerialNumber:     "serial2",
-			HwID:             "hwid2",
-		}
-		labMetaGood := &api.LabMeta{
-			ChromeosDeviceId: "UUID:01",
-			ServoType:        "servo_v4_with_ccd_cr50",
-			ServoTopology: &lab.ServoTopology{
-				Main: &lab.ServoTopologyItem{
-					Type:         "servo_v4",
-					Serial:       "SomeSerial",
-					SysfsProduct: "1-4.6.5",
-				},
-			},
-			SmartUsbhub: true,
-		}
-		getUpdatedDevice := func(ctx context.Context) *lab.ChromeOSDevice {
-			r := datastore.GetDevicesByIds(ctx, []string{"UUID:01"})
-			So(r, ShouldHaveLength, 1)
-			var p lab.ChromeOSDevice
-			r[0].Entity.GetCrosDeviceProto(&p)
-			return &p
-		}
-
-		Convey("Happy path", func() {
-			req := &api.UpdateDutsStatusRequest{
-				States: []*lab.DutState{dutStateGood},
-			}
-			resp, err := tf.Inventory.UpdateDutsStatus(tf.C, req)
-			So(err, ShouldBeNil)
-			So(resp, ShouldNotBeNil)
-			So(resp.UpdatedDevices, ShouldHaveLength, 1)
-			So(resp.UpdatedDevices[0].Id, ShouldEqual, "UUID:01")
-
-			p := getUpdatedDevice(ctx)
-			So(p.GetSerialNumber(), ShouldEqual, "")
-			So(p.GetManufacturingId().GetValue(), ShouldEqual, "")
-			So(p.GetDut().GetPeripherals().GetServo().GetServoType(), ShouldEqual, "")
-			So(p.GetDut().GetPeripherals().GetServo().GetServoTopology(), ShouldBeNil)
-			So(p.GetDut().GetPeripherals().GetSmartUsbhub(), ShouldEqual, false)
-		})
-
-		Convey("Happy path with dut meta", func() {
-			req := &api.UpdateDutsStatusRequest{
-				States:   []*lab.DutState{dutStateGood},
-				DutMetas: []*api.DutMeta{dutMetaGood},
-			}
-			resp, err := tf.Inventory.UpdateDutsStatus(tf.C, req)
-			So(err, ShouldBeNil)
-			So(resp, ShouldNotBeNil)
-			So(resp.UpdatedDevices, ShouldHaveLength, 1)
-			So(resp.UpdatedDevices[0].Id, ShouldEqual, "UUID:01")
-
-			p := getUpdatedDevice(ctx)
-			So(p.GetSerialNumber(), ShouldEqual, "serial2")
-			So(p.GetManufacturingId().GetValue(), ShouldEqual, "hwid2")
-			So(p.GetDut().GetPeripherals().GetServo().GetServoType(), ShouldEqual, "")
-			So(p.GetDut().GetPeripherals().GetServo().GetServoTopology(), ShouldBeNil)
-			So(p.GetDut().GetPeripherals().GetSmartUsbhub(), ShouldEqual, false)
-		})
-
-		Convey("Happy path with lab meta", func() {
-			req := &api.UpdateDutsStatusRequest{
-				States:   []*lab.DutState{dutStateGood},
-				LabMetas: []*api.LabMeta{labMetaGood},
-			}
-			resp, err := tf.Inventory.UpdateDutsStatus(tf.C, req)
-			So(err, ShouldBeNil)
-			So(resp, ShouldNotBeNil)
-			So(resp.UpdatedDevices, ShouldHaveLength, 1)
-			So(resp.UpdatedDevices[0].Id, ShouldEqual, "UUID:01")
-
-			p := getUpdatedDevice(ctx)
-			So(p.GetSerialNumber(), ShouldEqual, "")
-			So(p.GetManufacturingId().GetValue(), ShouldEqual, "")
-			So(p.GetDut().GetPeripherals().GetServo().GetServoType(), ShouldEqual, "servo_v4_with_ccd_cr50")
-			So(proto.MarshalTextString(p.GetDut().GetPeripherals().GetServo().GetServoTopology()), ShouldEqual, proto.MarshalTextString(labMetaGood.GetServoTopology()))
-			So(p.GetDut().GetPeripherals().GetSmartUsbhub(), ShouldEqual, true)
-		})
-
-		Convey("Happy path with dut and lab meta", func() {
-			req := &api.UpdateDutsStatusRequest{
-				States:   []*lab.DutState{dutStateGood},
-				DutMetas: []*api.DutMeta{dutMetaGood},
-				LabMetas: []*api.LabMeta{labMetaGood},
-			}
-			resp, err := tf.Inventory.UpdateDutsStatus(tf.C, req)
-			So(err, ShouldBeNil)
-			So(resp, ShouldNotBeNil)
-			So(resp.UpdatedDevices, ShouldHaveLength, 1)
-			So(resp.UpdatedDevices[0].Id, ShouldEqual, "UUID:01")
-
-			p := getUpdatedDevice(ctx)
-			So(p.GetSerialNumber(), ShouldEqual, "serial2")
-			So(p.GetManufacturingId().GetValue(), ShouldEqual, "hwid2")
-			So(p.GetDut().GetPeripherals().GetServo().GetServoType(), ShouldEqual, "servo_v4_with_ccd_cr50")
-			So(proto.MarshalTextString(p.GetDut().GetPeripherals().GetServo().GetServoTopology()), ShouldEqual, proto.MarshalTextString(labMetaGood.GetServoTopology()))
-			So(p.GetDut().GetPeripherals().GetSmartUsbhub(), ShouldEqual, true)
-		})
-
-		Convey("Cannot update a labstation", func() {
-			req := &api.UpdateDutsStatusRequest{
-				States: []*lab.DutState{
-					{
-						Id: &lab.ChromeOSDeviceID{Value: "UUID:02"},
-					},
-				}}
-			resp, err := tf.Inventory.UpdateDutsStatus(tf.C, req)
-			So(err, ShouldBeNil)
-			So(resp, ShouldNotBeNil)
-			So(resp.FailedDevices, ShouldHaveLength, 1)
-			So(resp.FailedDevices[0].ErrorMsg, ShouldContainSubstring, "labstation")
-		})
-	})
-}
 func mockAsset(id, lab string) *fleet.ChopsAsset {
 	return &fleet.ChopsAsset{
 		Id: id,
