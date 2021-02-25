@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e195e12_91aab220",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/metrics/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2021-02-25T06:41:01Z",
+      "side": 1,
+      "message": "will this include the gerrit host?",
+      "range": {
+        "startLine": 20,
+        "startChar": 16,
+        "endLine": 20,
+        "endChar": 20
+      },
+      "revId": "04e84d5692b4d91b9ad9883f0a9969905d4bbae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
