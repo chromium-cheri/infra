@@ -1295,6 +1295,7 @@ func TestGetDeviceManualRepairRecord(t *testing.T) {
 func TestCreateDeviceManualRepairRecord(t *testing.T) {
 	t.Parallel()
 	ctx := testingContext()
+	ctx = external.WithTestingContext(ctx)
 	tf, validate := newTestFixtureWithContext(ctx, t)
 	defer validate()
 
@@ -1347,10 +1348,10 @@ func TestCreateDeviceManualRepairRecord(t *testing.T) {
 	})
 
 	// Datastore with DeviceEntity
-	record3 := mockDeviceManualRepairRecord("chromeos-createRecords-bb", "", 1, false)
-	record4 := mockDeviceManualRepairRecord("chromeos-createRecords-cc", "", 1, false)
+	record3 := mockDeviceManualRepairRecord("test-dut", "", 1, false)
+	record4 := mockDeviceManualRepairRecord("test-labstation", "", 1, false)
 	record5 := mockDeviceManualRepairRecord("", "", 1, false)
-	record6 := mockDeviceManualRepairRecord("chromeos-createRecords-ee", "", 1, true)
+	record6 := mockDeviceManualRepairRecord("test-dut-1", "", 1, true)
 
 	Convey("Test add devices using an non-empty datastore", t, func() {
 		dut1 := mockDut("chromeos-createRecords-bb", "mockDutAssetTag-111", "labstation1")
@@ -1378,8 +1379,8 @@ func TestCreateDeviceManualRepairRecord(t *testing.T) {
 			// Check added record
 			getRes, err := datastore.GetRepairRecordByPropertyName(ctx, propFilter, -1, 0, []string{})
 			So(getRes, ShouldHaveLength, 1)
-			So(getRes[0].Record.GetHostname(), ShouldEqual, "chromeos-createRecords-bb")
-			So(getRes[0].Record.GetAssetTag(), ShouldEqual, "mockDutAssetTag-111")
+			So(getRes[0].Record.GetHostname(), ShouldEqual, "test-dut")
+			So(getRes[0].Record.GetAssetTag(), ShouldEqual, "test-machine-dut")
 			So(getRes[0].Record.GetCreatedTime(), ShouldNotResemble, &timestamp.Timestamp{Seconds: 1, Nanos: 0})
 		})
 		Convey("Add single record using dut without asset tag", func() {
@@ -1392,7 +1393,7 @@ func TestCreateDeviceManualRepairRecord(t *testing.T) {
 			// Asset tag should be uuid generated for dut
 			getRes, err := datastore.GetRepairRecordByPropertyName(ctx, propFilter, -1, 0, []string{})
 			So(getRes, ShouldHaveLength, 1)
-			So(getRes[0].Record.GetHostname(), ShouldEqual, "chromeos-createRecords-cc")
+			So(getRes[0].Record.GetHostname(), ShouldEqual, "test-labstation")
 			So(getRes[0].Record.GetAssetTag(), ShouldNotEqual, "")
 			So(getRes[0].Record.GetAssetTag(), ShouldNotEqual, "n/a")
 			So(getRes[0].Record.GetCreatedTime(), ShouldNotResemble, &timestamp.Timestamp{Seconds: 1, Nanos: 0})
@@ -1414,8 +1415,8 @@ func TestCreateDeviceManualRepairRecord(t *testing.T) {
 			// Completed time should be same as created
 			getRes, err := datastore.GetRepairRecordByPropertyName(ctx, propFilter, -1, 0, []string{})
 			So(getRes, ShouldHaveLength, 1)
-			So(getRes[0].Record.GetHostname(), ShouldEqual, "chromeos-createRecords-ee")
-			So(getRes[0].Record.GetAssetTag(), ShouldEqual, "mockDutAssetTag-222")
+			So(getRes[0].Record.GetHostname(), ShouldEqual, "test-dut-1")
+			So(getRes[0].Record.GetAssetTag(), ShouldEqual, "test-machine-dut-1")
 			So(getRes[0].Record.GetCreatedTime(), ShouldNotResemble, &timestamp.Timestamp{Seconds: 1, Nanos: 0})
 			So(getRes[0].Record.GetCreatedTime(), ShouldResembleProto, getRes[0].Record.GetCompletedTime())
 		})
