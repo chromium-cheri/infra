@@ -380,61 +380,11 @@ func logDeviceOpResults(ctx context.Context, res datastore.DeviceOpResults) {
 }
 
 // UpdateDutsStatus updates selected Duts' status labels, metas related to testing.
+//
+// SSW updates UFS for Dutmeta, labmeta and DutState.
+// This func is deprecated.
 func (is *InventoryServerImpl) UpdateDutsStatus(ctx context.Context, req *api.UpdateDutsStatusRequest) (resp *api.UpdateDutsStatusResponse, err error) {
-	defer func() {
-		err = grpcutil.GRPCifyAndLogErr(ctx, err)
-	}()
-
-	if err = req.Validate(); err != nil {
-		return nil, err
-	}
-
-	meta := make(map[string]datastore.DutMeta, len(req.GetDutMetas()))
-	for _, d := range req.GetDutMetas() {
-		meta[d.GetChromeosDeviceId()] = datastore.DutMeta{
-			SerialNumber: d.GetSerialNumber(),
-			HwID:         d.GetHwID(),
-			DeviceSku:    d.GetDeviceSku(),
-		}
-	}
-	metaUpdateResults, err := datastore.UpdateDutMeta(ctx, meta)
-	logging.Debugf(ctx, "Meta update results")
-	logDeviceOpResults(ctx, metaUpdateResults)
-	if err != nil {
-		logging.Errorf(ctx, "fail to update dut meta: %s", err.Error())
-		return nil, err
-	}
-
-	labMeta := make(map[string]datastore.LabMeta, len(req.GetLabMetas()))
-	for _, d := range req.GetLabMetas() {
-		labMeta[d.GetChromeosDeviceId()] = datastore.LabMeta{
-			ServoType:     d.GetServoType(),
-			SmartUsbhub:   d.GetSmartUsbhub(),
-			ServoTopology: d.GetServoTopology(),
-		}
-	}
-	metaUpdateResults, err = datastore.UpdateLabMeta(ctx, labMeta)
-	logging.Debugf(ctx, "Lab meta update results")
-	logDeviceOpResults(ctx, metaUpdateResults)
-	if err != nil {
-		logging.Errorf(ctx, "fail to update lab meta: %s", err.Error())
-		return nil, err
-	}
-
-	updatingResults, err := datastore.UpdateDutsStatus(changehistory.Use(ctx, req.Reason), req.States)
-	if err != nil {
-		return nil, err
-	}
-	logging.Debugf(ctx, "State update results")
-	logDeviceOpResults(ctx, updatingResults)
-
-	updatedDevices := getPassedResults(ctx, updatingResults)
-	failedDevices := getFailedResults(ctx, updatingResults, false)
-	resp = &api.UpdateDutsStatusResponse{
-		UpdatedDevices: updatedDevices,
-		FailedDevices:  failedDevices,
-	}
-	return resp, nil
+	return &api.UpdateDutsStatusResponse{}, nil
 }
 
 // UpdateLabstations updates the given labstations.
