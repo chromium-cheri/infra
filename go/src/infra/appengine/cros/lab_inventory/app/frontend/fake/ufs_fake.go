@@ -99,6 +99,84 @@ var mockDUT = &ufspb.MachineLSE{
 	ResourceState: ufspb.State_STATE_REGISTERED,
 }
 
+var mockDUT1 = &ufspb.MachineLSE{
+	Name:     "test-dut-1",
+	Hostname: "test-dut-1",
+	Machines: []string{"test-machine-dut-1"},
+	Lse: &ufspb.MachineLSE_ChromeosMachineLse{
+		ChromeosMachineLse: &ufspb.ChromeOSMachineLSE{
+			ChromeosLse: &ufspb.ChromeOSMachineLSE_DeviceLse{
+				DeviceLse: &ufspb.ChromeOSDeviceLSE{
+					Device: &ufspb.ChromeOSDeviceLSE_Dut{
+						Dut: &lab.DeviceUnderTest{
+							Hostname: "test-dut-1",
+							Pools:    []string{"DUT_POOL_QUOTA", "hotrod"},
+							Peripherals: &lab.Peripherals{
+								Servo: &lab.Servo{
+									ServoHostname: "test_servo",
+									ServoPort:     int32(9999),
+									ServoSerial:   "test_servo_serial",
+									ServoType:     "v3",
+								},
+								Chameleon: &lab.Chameleon{
+									ChameleonPeripherals: []lab.ChameleonType{
+										lab.ChameleonType_CHAMELEON_TYPE_BT_BLE_HID,
+										lab.ChameleonType_CHAMELEON_TYPE_BT_PEER,
+									},
+									AudioBoard: true,
+								},
+								Rpm: &lab.OSRPM{
+									PowerunitName:   "test_power_unit_name",
+									PowerunitOutlet: "test_power_unit_outlet",
+								},
+								ConnectedCamera: []*lab.Camera{
+									{
+										CameraType: lab.CameraType_CAMERA_HUDDLY,
+									},
+									{
+										CameraType: lab.CameraType_CAMERA_PTZPRO2,
+									},
+								},
+								Audio: &lab.Audio{
+									AudioBox: true,
+									Atrus:    true,
+								},
+
+								Touch: &lab.Touch{
+									Mimo: true,
+								},
+								Carrier:   "att",
+								Camerabox: false,
+								CameraboxInfo: &lab.Camerabox{
+									Facing: lab.Camerabox_FACING_BACK,
+								},
+								Chaos: true,
+								Cable: []*lab.Cable{
+									{
+										Type: lab.CableType_CABLE_AUDIOJACK,
+									},
+									{
+										Type: lab.CableType_CABLE_USBAUDIO,
+									},
+									{
+										Type: lab.CableType_CABLE_USBPRINTING,
+									},
+									{
+										Type: lab.CableType_CABLE_HDMIAUDIO,
+									},
+								},
+								SmartUsbhub: true,
+							},
+						},
+					},
+				},
+			},
+		},
+	},
+	Zone:          "ZONE_CHROMEOS6",
+	ResourceState: ufspb.State_STATE_REGISTERED,
+}
+
 var mockLabstation = &ufspb.MachineLSE{
 	Name:     "test-labstation",
 	Hostname: "test-labstation",
@@ -163,6 +241,18 @@ var mockMachineForDUT = &ufspb.Machine{
 	},
 }
 
+var mockMachineForDUT1 = &ufspb.Machine{
+	Name:         "test-machine-dut-1",
+	SerialNumber: "test-machine-dut-1-serial",
+	Device: &ufspb.Machine_ChromeosMachine{
+		ChromeosMachine: &ufspb.ChromeOSMachine{
+			Model:       "testdut1model",
+			BuildTarget: "testdut1platform",
+			Sku:         "testdut1variant",
+		},
+	},
+}
+
 var mockMachineForLabStation = &ufspb.Machine{
 	Name:         "test-machine-labstation",
 	SerialNumber: "test-machine-labstation-serial",
@@ -182,6 +272,11 @@ func (ic *FleetClient) GetMachineLSE(ctx context.Context, in *ufsapi.GetMachineL
 		mockDUTCopy.Name = ufsutil.AddPrefix(ufsutil.MachineLSECollection, mockDUTCopy.Name)
 		return mockDUTCopy, nil
 	}
+	if in.GetName() == ufsutil.AddPrefix(ufsutil.MachineLSECollection, "test-dut-1") {
+		mockDUT1Copy := proto.Clone(mockDUT1).(*ufspb.MachineLSE)
+		mockDUT1Copy.Name = ufsutil.AddPrefix(ufsutil.MachineLSECollection, mockDUT1Copy.Name)
+		return mockDUT1Copy, nil
+	}
 	if in.GetName() == ufsutil.AddPrefix(ufsutil.MachineLSECollection, "test-labstation") {
 		mockLabstationCopy := proto.Clone(mockLabstation).(*ufspb.MachineLSE)
 		mockLabstationCopy.Name = ufsutil.AddPrefix(ufsutil.MachineLSECollection, mockLabstationCopy.Name)
@@ -196,6 +291,11 @@ func (ic *FleetClient) GetMachine(ctx context.Context, in *ufsapi.GetMachineRequ
 		mockMachineForDUTCopy := proto.Clone(mockMachineForDUT).(*ufspb.Machine)
 		mockMachineForDUTCopy.Name = ufsutil.AddPrefix(ufsutil.MachineCollection, mockMachineForDUTCopy.Name)
 		return mockMachineForDUTCopy, nil
+	}
+	if in.GetName() == ufsutil.AddPrefix(ufsutil.MachineCollection, "test-machine-dut-1") {
+		mockMachineForDUT1Copy := proto.Clone(mockMachineForDUT1).(*ufspb.Machine)
+		mockMachineForDUT1Copy.Name = ufsutil.AddPrefix(ufsutil.MachineCollection, mockMachineForDUT1Copy.Name)
+		return mockMachineForDUT1Copy, nil
 	}
 	if in.GetName() == ufsutil.AddPrefix(ufsutil.MachineCollection, "test-machine-labstation") {
 		mockMachineForLabStationCopy := proto.Clone(mockMachineForLabStation).(*ufspb.Machine)
