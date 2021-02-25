@@ -385,7 +385,7 @@ func convertServoTopology(st *inventory.ServoTopology) *lab.ServoTopology {
 }
 
 func (u labelUpdater) updateV2(ctx context.Context, dutID string, old, new *inventory.DeviceUnderTest) error {
-	// Duplicating updating dut state to UFS for testing without reporting failures
+	// Updating dutmeta, labmeta and dutstate to UFS
 	if u.botInfo.UFSService == "" {
 		log.Printf("Skipping label update since no UFS service was provided")
 	} else {
@@ -394,7 +394,7 @@ func (u labelUpdater) updateV2(ctx context.Context, dutID string, old, new *inve
 		ufsDutComponentState := getUFSDutComponentStateFromSpecs(dutID, new.GetCommon())
 		ufsClient, err := swmbot.UFSClient(ctx, u.botInfo)
 		if err != nil {
-			log.Printf("fail to create ufs client: %s", err.Error())
+			return errors.Annotate(err, "fail to create ufs client").Err()
 		}
 		osCtx := swmbot.SetupContext(ctx, ufsUtil.OSNamespace)
 		ufsResp, err := ufsClient.UpdateDutState(osCtx, &ufsAPI.UpdateDutStateRequest{
@@ -404,40 +404,8 @@ func (u labelUpdater) updateV2(ctx context.Context, dutID string, old, new *inve
 		})
 		log.Printf("resp for UFS update: %#v", ufsResp)
 		if err != nil {
-			log.Printf("fail to update UFS meta & component states: %s", err.Error())
+			return errors.Annotate(err, "fail to update UFS meta & component states").Err()
 		}
-	}
-
-	// Updating dut state to inventory V2 (Real update)
-	if u.botInfo.InventoryService == "" {
-		log.Printf("Skipping label update since no inventory service was provided")
-		return nil
-	}
-	oldState := getStatesFromLabel(dutID, old.GetCommon().GetLabels())
-	newState := getStatesFromLabel(dutID, new.GetCommon().GetLabels())
-	oldMeta := getMetaFromSpecs(dutID, old.GetCommon())
-	newMeta := getMetaFromSpecs(dutID, new.GetCommon())
-	oldLabMeta := getLabMetaFromLabel(dutID, old.GetCommon().GetLabels())
-	newLabMeta := getLabMetaFromLabel(dutID, new.GetCommon().GetLabels())
-	if proto.Equal(newState, oldState) && proto.Equal(oldMeta, newMeta) && proto.Equal(oldLabMeta, newLabMeta) {
-		log.Printf("Skipping dut state update since there are no changes")
-		return nil
-	}
-
-	req := invV2.UpdateDutsStatusRequest{
-		States:   []*lab.DutState{newState},
-		Reason:   "state update from ssw",
-		DutMetas: []*invV2.DutMeta{newMeta},
-		LabMetas: []*invV2.LabMeta{newLabMeta},
-	}
-	client, err := swmbot.InventoryV2Client(ctx, u.botInfo)
-	if err != nil {
-		return errors.Annotate(err, "update inventory V2 labels").Err()
-	}
-	resp, err := client.UpdateDutsStatus(ctx, &req)
-	log.Printf("resp for inventory V2 update: %#v", resp)
-	if err != nil {
-		return errors.Annotate(err, "update inventory V2 labels").Err()
 	}
 	return nil
 }
