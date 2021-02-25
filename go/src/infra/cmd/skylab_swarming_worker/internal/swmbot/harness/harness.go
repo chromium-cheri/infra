@@ -385,7 +385,7 @@ func convertServoTopology(st *inventory.ServoTopology) *lab.ServoTopology {
 }
 
 func (u labelUpdater) updateV2(ctx context.Context, dutID string, old, new *inventory.DeviceUnderTest) error {
-	// Duplicating updating dut state to UFS for testing without reporting failures
+	// Duplicating updating dut state to UFS for testing without reporting failures (Real update)
 	if u.botInfo.UFSService == "" {
 		log.Printf("Skipping label update since no UFS service was provided")
 	} else {
@@ -408,7 +408,8 @@ func (u labelUpdater) updateV2(ctx context.Context, dutID string, old, new *inve
 		}
 	}
 
-	// Updating dut state to inventory V2 (Real update)
+	// TODO(eshwarn): Remove this once UFS is in production
+	// Updating dut state to inventory V2
 	if u.botInfo.InventoryService == "" {
 		log.Printf("Skipping label update since no inventory service was provided")
 		return nil
@@ -432,12 +433,13 @@ func (u labelUpdater) updateV2(ctx context.Context, dutID string, old, new *inve
 	}
 	client, err := swmbot.InventoryV2Client(ctx, u.botInfo)
 	if err != nil {
-		return errors.Annotate(err, "update inventory V2 labels").Err()
+		log.Printf("fail to create invV2 client: %s", err.Error())
+		return nil
 	}
 	resp, err := client.UpdateDutsStatus(ctx, &req)
 	log.Printf("resp for inventory V2 update: %#v", resp)
 	if err != nil {
-		return errors.Annotate(err, "update inventory V2 labels").Err()
+		log.Printf("fail to update inventory V2 labels: %s", err.Error())
 	}
 	return nil
 }
