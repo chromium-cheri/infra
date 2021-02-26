@@ -16,6 +16,24 @@
       "message": "Logging and Change events?",
       "revId": "8d21310a5e0d817696f33ac8f15afd0f539a1d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bf5f641_dd9eac1e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_deployment.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-02-26T01:06:16Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I need to log change events now, so I skip the change event part.",
+      "parentUuid": "aacef735_02c84209",
+      "revId": "8d21310a5e0d817696f33ac8f15afd0f539a1d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
