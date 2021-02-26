@@ -33,6 +33,24 @@
       "message": "this dir probably needs to be restructured a bit, so it\u0027s clear what teams own what\n\nprovisioning versus crash versus ....\n\nstarting with per-file owners is a start to avoid any moves, but separate dir structures tend to be cleaner over time",
       "revId": "54a1aae0fbf46c3971a4bc72477f9e149de55a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8255c72b_4c5767e4",
+        "filename": "go/src/infra/cros/tlslib/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2021-02-26T15:55:17Z",
+      "side": 1,
+      "message": "yeah it seems like everything is mashed into this 1 server and dir. Possibly a topic to be discussed with the engprod/fleet meetings, as there is still heavy confusion on who will the features (https://buganizer.corp.google.com/issues/181267327)\n\nThus, who will be responsible for breaking this into cleaner file structure, etc",
+      "parentUuid": "37c1ef95_969ce10e",
+      "revId": "54a1aae0fbf46c3971a4bc72477f9e149de55a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
