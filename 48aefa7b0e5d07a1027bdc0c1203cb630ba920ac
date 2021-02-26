@@ -16,6 +16,132 @@
       "message": "Friendly ping!",
       "revId": "48aefa7b0e5d07a1027bdc0c1203cb630ba920ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ea66d2a_52756ac0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-26T21:01:35Z",
+      "side": 1,
+      "message": "LGTM % some cleanup comments",
+      "revId": "48aefa7b0e5d07a1027bdc0c1203cb630ba920ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6354d779_dbf7b3ca",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-26T21:01:35Z",
+      "side": 1,
+      "message": "Instead of setting these temp variables, you can set the values directly into the templates.",
+      "revId": "48aefa7b0e5d07a1027bdc0c1203cb630ba920ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63584a9c_069039fb",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-26T21:01:35Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to cast this.  Constant literals don\u0027t have a type and get implicitly converted to whatever type is needed.",
+      "range": {
+        "startLine": 79,
+        "startChar": 13,
+        "endLine": 79,
+        "endChar": 18
+      },
+      "revId": "48aefa7b0e5d07a1027bdc0c1203cb630ba920ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b9add4_e63bb579",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-26T21:01:35Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to cast this",
+      "range": {
+        "startLine": 84,
+        "startChar": 13,
+        "endLine": 84,
+        "endChar": 18
+      },
+      "revId": "48aefa7b0e5d07a1027bdc0c1203cb630ba920ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a53b04d0_15518a6b",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-26T21:01:35Z",
+      "side": 1,
+      "message": "Use the field names when building structs",
+      "range": {
+        "startLine": 90,
+        "startChar": 19,
+        "endLine": 90,
+        "endChar": 49
+      },
+      "revId": "48aefa7b0e5d07a1027bdc0c1203cb630ba920ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e86cfd39_12a967e7",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-02-26T21:01:35Z",
+      "side": 1,
+      "message": "Use the field names when building structs",
+      "range": {
+        "startLine": 99,
+        "startChar": 24,
+        "endLine": 99,
+        "endChar": 71
+      },
+      "revId": "48aefa7b0e5d07a1027bdc0c1203cb630ba920ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
