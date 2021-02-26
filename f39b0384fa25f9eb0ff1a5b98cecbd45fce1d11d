@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41c8389c_f965f941",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/external/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-26T04:02:34Z",
+      "side": 1,
+      "message": "If this is not given, error out. We cant have an asset/Machine without board.",
+      "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2cf751_7bc39d44",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/external/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-26T04:02:34Z",
+      "side": 1,
+      "message": "dconfigID",
+      "range": {
+        "startLine": 395,
+        "startChar": 14,
+        "endLine": 395,
+        "endChar": 40
+      },
+      "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e057e6f_93c5cb53",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/external/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-26T04:02:34Z",
+      "side": 1,
+      "message": "If this is not given, error out. We cant have an asset/Machine without model.",
+      "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9739c9e6_c26a7135",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/external/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-26T04:02:34Z",
+      "side": 1,
+      "message": "dconfigID",
+      "range": {
+        "startLine": 398,
+        "startChar": 14,
+        "endLine": 398,
+        "endChar": 40
+      },
+      "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ae2cb2e_03b72be8",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-26T04:02:34Z",
+      "side": 1,
+      "message": "Move this change to a different CL.",
+      "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5724b5d1_dd1a8591",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-26T04:02:34Z",
+      "side": 1,
+      "message": "You can move this inside CreateMachineLSEs.",
+      "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff46e466_cc272442",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-26T04:02:34Z",
+      "side": 1,
+      "message": "osctx, err :\u003d ufsutil.SetupDatastoreNamespace(ctx, ufsutil.OSNamespace)\n\t\tif err !\u003d nil {\n\t\t\treturn nil, err\n\t\t}",
+      "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
