@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66e23807_4639d1d5",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-26T21:27:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6354d779_dbf7b3ca",
+      "revId": "48aefa7b0e5d07a1027bdc0c1203cb630ba920ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63584a9c_069039fb",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-02-26T21:01:35Z",
       "side": 1,
       "message": "I don\u0027t think you need to cast this.  Constant literals don\u0027t have a type and get implicitly converted to whatever type is needed.",
+      "range": {
+        "startLine": 79,
+        "startChar": 13,
+        "endLine": 79,
+        "endChar": 18
+      },
+      "revId": "48aefa7b0e5d07a1027bdc0c1203cb630ba920ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c96348_5e58742e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-26T21:27:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63584a9c_069039fb",
       "range": {
         "startLine": 79,
         "startChar": 13,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63d4e809_233274d4",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-26T21:27:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43b9add4_e63bb579",
+      "range": {
+        "startLine": 84,
+        "startChar": 13,
+        "endLine": 84,
+        "endChar": 18
+      },
+      "revId": "48aefa7b0e5d07a1027bdc0c1203cb630ba920ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a53b04d0_15518a6b",
@@ -121,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2dc1646_4bcd3abf",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-26T21:27:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a53b04d0_15518a6b",
+      "range": {
+        "startLine": 90,
+        "startChar": 19,
+        "endLine": 90,
+        "endChar": 49
+      },
+      "revId": "48aefa7b0e5d07a1027bdc0c1203cb630ba920ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e86cfd39_12a967e7",
@@ -134,6 +224,30 @@
       "writtenOn": "2021-02-26T21:01:35Z",
       "side": 1,
       "message": "Use the field names when building structs",
+      "range": {
+        "startLine": 99,
+        "startChar": 24,
+        "endLine": 99,
+        "endChar": 71
+      },
+      "revId": "48aefa7b0e5d07a1027bdc0c1203cb630ba920ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "325194e2_b46d665a",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-02-26T21:27:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e86cfd39_12a967e7",
       "range": {
         "startLine": 99,
         "startChar": 24,
