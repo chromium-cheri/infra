@@ -16,6 +16,24 @@
       "message": "Please merge only when UFS became primary",
       "revId": "682ddc49971c1dc6434a1a02d2c2c6670f128313",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b38efee6_83dfb55a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-26T19:11:17Z",
+      "side": 1,
+      "message": "Ack.\nThis CL will be merged after UFS goes to production.\nMarch 2nd/3rd week.",
+      "parentUuid": "baf6d982_06385ab5",
+      "revId": "682ddc49971c1dc6434a1a02d2c2c6670f128313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
