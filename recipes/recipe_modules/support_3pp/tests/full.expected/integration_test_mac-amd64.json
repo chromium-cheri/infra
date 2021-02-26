@@ -54,6 +54,7 @@
       "@@@STEP_LOG_LINE@glob@[CACHE]/builder/package_repo/dir_fetch/fetch_and_package/3pp.pb@@@",
       "@@@STEP_LOG_LINE@glob@[CACHE]/builder/package_repo/dir_tools/already_uploaded/3pp.pb@@@",
       "@@@STEP_LOG_LINE@glob@[CACHE]/builder/package_repo/dir_tools/pkg/3pp.pb@@@",
+      "@@@STEP_LOG_LINE@glob@[CACHE]/builder/package_repo/dir_tools/pkg_faw/3pp.pb@@@",
       "@@@STEP_LOG_LINE@glob@[CACHE]/builder/package_repo/dir_tools/posix_tool/3pp.pb@@@",
       "@@@STEP_LOG_LINE@glob@[CACHE]/builder/package_repo/dir_tools/windows_experiment/3pp.pb@@@",
       "@@@STEP_LOG_LINE@glob@[CACHE]/builder/package_repo/unsupported/3pp.pb@@@",
@@ -672,6 +673,61 @@
       "--json-output",
       "/path/to/tmp/json",
       "copy",
+      "[CACHE]/builder/package_repo/dir_tools/pkg_faw/3pp.pb",
+      "/path/to/tmp/"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1"
+    },
+    "infra_step": true,
+    "name": "load package specs.read 'dir_tools/pkg_faw/3pp.pb'",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@  create {@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@    source { script {@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@      name: \"fetch.py\"@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@      use_fetch_raw_workflow: true@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@    } }@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@    build {@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@      tool: \"build_tools/tool\"@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@      dep:  \"deps/dep\"@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@    }@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@  }@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@  upload { pkg_prefix: \"tools\" }@@@",
+      "@@@STEP_LOG_LINE@3pp.pb@  @@@",
+      "@@@STEP_LOG_END@3pp.pb@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "compute_hash",
+      "[START_DIR]",
+      "../[CACHE]/builder/package_repo/dir_tools/pkg_faw"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1"
+    },
+    "infra_step": true,
+    "name": "load package specs.Compute hash for 'tools/pkg_faw'",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_TEXT@Hash calculated: deadbeef@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
       "[CACHE]/builder/package_repo/dir_tools/posix_tool/3pp.pb",
       "/path/to/tmp/"
     ],
@@ -1087,7 +1143,7 @@
       "git",
       "fetch",
       "origin",
-      "hash",
+      "master",
       "--progress"
     ],
     "cwd": "[START_DIR]/3pp/wd/deps/bottom_dep_git/mac-amd64/1.5.0-rc1/checkout",
@@ -1761,7 +1817,7 @@
       "-ref",
       "latest",
       "-tag",
-      "3pp_ecosystem_hash:09bf399824ec55f467ffb664b9fe2fd53a922c66a348be85166c236dea13ed26",
+      "3pp_ecosystem_hash:e7ab990ab919fb02c42374f1e90b11103cf0806dd7c4b58158801745a84acfb7",
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
@@ -2477,7 +2533,7 @@
       "-ref",
       "latest",
       "-tag",
-      "3pp_ecosystem_hash:09bf399824ec55f467ffb664b9fe2fd53a922c66a348be85166c236dea13ed26",
+      "3pp_ecosystem_hash:e7ab990ab919fb02c42374f1e90b11103cf0806dd7c4b58158801745a84acfb7",
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
@@ -2780,7 +2836,7 @@
       "-ref",
       "latest",
       "-tag",
-      "3pp_ecosystem_hash:09bf399824ec55f467ffb664b9fe2fd53a922c66a348be85166c236dea13ed26",
+      "3pp_ecosystem_hash:e7ab990ab919fb02c42374f1e90b11103cf0806dd7c4b58158801745a84acfb7",
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
@@ -3031,12 +3087,12 @@
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"ext\": \".test\", @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"ext\": \".zip\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"name\": [@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"test_source\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"test_source.zip\"@@@",
       "@@@STEP_LOG_LINE@json.output@  ], @@@",
       "@@@STEP_LOG_LINE@json.output@  \"url\": [@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"https://some.internet.example.com/tools/fetch_and_package\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"https://some.internet.example.com/tools/fetch_and_package.zip\"@@@",
       "@@@STEP_LOG_LINE@json.output@  ]@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -3048,11 +3104,11 @@
       "-u",
       "RECIPE_MODULE[recipe_engine::url]/resources/pycurl.py",
       "--url",
-      "https://some.internet.example.com/tools/fetch_and_package",
+      "https://some.internet.example.com/tools/fetch_and_package.zip",
       "--status-json",
       "/path/to/tmp/json",
       "--outfile",
-      "[START_DIR]/3pp/wd/tools/fetch_and_package/linux-amd64/2.0.0/checkout/test_source"
+      "[START_DIR]/3pp/wd/tools/fetch_and_package/linux-amd64/2.0.0/checkout/test_source.zip"
     ],
     "env": {
       "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
@@ -3063,7 +3119,7 @@
       "_3PP_TOOL_PLATFORM": "linux-amd64",
       "_3PP_VERSION": "2.0.0"
     },
-    "name": "building tools/fetch_and_package.fetch sources.GET https://some.internet.example.com/tools/fetch_and_package",
+    "name": "building tools/fetch_and_package.fetch sources.GET https://some.internet.example.com/tools/fetch_and_package.zip",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@"
     ]
@@ -3357,7 +3413,7 @@
       "-ref",
       "latest",
       "-tag",
-      "3pp_ecosystem_hash:09bf399824ec55f467ffb664b9fe2fd53a922c66a348be85166c236dea13ed26",
+      "3pp_ecosystem_hash:e7ab990ab919fb02c42374f1e90b11103cf0806dd7c4b58158801745a84acfb7",
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
@@ -4040,7 +4096,7 @@
       "-ref",
       "latest",
       "-tag",
-      "3pp_ecosystem_hash:09bf399824ec55f467ffb664b9fe2fd53a922c66a348be85166c236dea13ed26",
+      "3pp_ecosystem_hash:e7ab990ab919fb02c42374f1e90b11103cf0806dd7c4b58158801745a84acfb7",
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
@@ -4242,12 +4298,12 @@
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"ext\": \".test\", @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"ext\": \".zip\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"name\": [@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"test_source\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"test_source.zip\"@@@",
       "@@@STEP_LOG_LINE@json.output@  ], @@@",
       "@@@STEP_LOG_LINE@json.output@  \"url\": [@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"https://some.internet.example.com/tools/windows_experiment\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"https://some.internet.example.com/tools/windows_experiment.zip\"@@@",
       "@@@STEP_LOG_LINE@json.output@  ]@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -4259,11 +4315,11 @@
       "-u",
       "RECIPE_MODULE[recipe_engine::url]/resources/pycurl.py",
       "--url",
-      "https://some.internet.example.com/tools/windows_experiment",
+      "https://some.internet.example.com/tools/windows_experiment.zip",
       "--status-json",
       "/path/to/tmp/json",
       "--outfile",
-      "[START_DIR]/3pp/wd/tools/windows_experiment/mac-amd64/2.0.0/checkout/test_source"
+      "[START_DIR]/3pp/wd/tools/windows_experiment/mac-amd64/2.0.0/checkout/test_source.zip"
     ],
     "env": {
       "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
@@ -4275,7 +4331,7 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "2.0.0"
     },
-    "name": "building tools/windows_experiment.fetch sources.GET https://some.internet.example.com/tools/windows_experiment",
+    "name": "building tools/windows_experiment.fetch sources.GET https://some.internet.example.com/tools/windows_experiment.zip",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@"
     ]
@@ -4810,7 +4866,7 @@
       "-ref",
       "latest",
       "-tag",
-      "3pp_ecosystem_hash:09bf399824ec55f467ffb664b9fe2fd53a922c66a348be85166c236dea13ed26",
+      "3pp_ecosystem_hash:e7ab990ab919fb02c42374f1e90b11103cf0806dd7c4b58158801745a84acfb7",
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
@@ -5266,7 +5322,7 @@
       "git",
       "fetch",
       "origin",
-      "hash",
+      "master",
       "--progress"
     ],
     "cwd": "[START_DIR]/3pp/wd/build_tools/git_tool/mac-amd64/1.5.0-rc1/checkout/src/go.repo/tool",
@@ -6280,7 +6336,7 @@
       "-ref",
       "latest",
       "-tag",
-      "3pp_ecosystem_hash:09bf399824ec55f467ffb664b9fe2fd53a922c66a348be85166c236dea13ed26",
+      "3pp_ecosystem_hash:e7ab990ab919fb02c42374f1e90b11103cf0806dd7c4b58158801745a84acfb7",
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
@@ -7598,7 +7654,7 @@
       "pkg-register",
       "[CACHE]/3pp_cipd/3pp/build_tools/tool/mac-amd64/40-chars-fake-of-the-package-instance_id",
       "-tag",
-      "3pp_ecosystem_hash:09bf399824ec55f467ffb664b9fe2fd53a922c66a348be85166c236dea13ed26",
+      "3pp_ecosystem_hash:e7ab990ab919fb02c42374f1e90b11103cf0806dd7c4b58158801745a84acfb7",
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
@@ -8349,7 +8405,7 @@
       "-ref",
       "latest",
       "-tag",
-      "3pp_ecosystem_hash:09bf399824ec55f467ffb664b9fe2fd53a922c66a348be85166c236dea13ed26",
+      "3pp_ecosystem_hash:e7ab990ab919fb02c42374f1e90b11103cf0806dd7c4b58158801745a84acfb7",
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
@@ -8661,12 +8717,12 @@
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"ext\": \".test\", @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"ext\": \".zip\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"name\": [@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"test_source\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"test_source.zip\"@@@",
       "@@@STEP_LOG_LINE@json.output@  ], @@@",
       "@@@STEP_LOG_LINE@json.output@  \"url\": [@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"https://some.internet.example.com/tools/pkg\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"https://some.internet.example.com/tools/pkg.zip\"@@@",
       "@@@STEP_LOG_LINE@json.output@  ]@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -8678,11 +8734,11 @@
       "-u",
       "RECIPE_MODULE[recipe_engine::url]/resources/pycurl.py",
       "--url",
-      "https://some.internet.example.com/tools/pkg",
+      "https://some.internet.example.com/tools/pkg.zip",
       "--status-json",
       "/path/to/tmp/json",
       "--outfile",
-      "[START_DIR]/3pp/wd/tools/pkg/mac-amd64/2.0.0/checkout/test_source"
+      "[START_DIR]/3pp/wd/tools/pkg/mac-amd64/2.0.0/checkout/test_source.zip"
     ],
     "env": {
       "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
@@ -8694,7 +8750,7 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "2.0.0"
     },
-    "name": "building tools/pkg.fetch sources.GET https://some.internet.example.com/tools/pkg",
+    "name": "building tools/pkg.fetch sources.GET https://some.internet.example.com/tools/pkg.zip",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@"
     ]
@@ -9364,7 +9420,7 @@
       "-ref",
       "latest",
       "-tag",
-      "3pp_ecosystem_hash:09bf399824ec55f467ffb664b9fe2fd53a922c66a348be85166c236dea13ed26",
+      "3pp_ecosystem_hash:e7ab990ab919fb02c42374f1e90b11103cf0806dd7c4b58158801745a84acfb7",
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
@@ -9393,6 +9449,985 @@
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@",
       "@@@STEP_LINK@3pp/tools/pkg/mac-amd64@https://chrome-infra-packages.appspot.com/p/3pp/tools/pkg/mac-amd64/+/40-chars-fake-of-the-package-instance_id@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "building tools/pkg_faw"
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "[CACHE]/builder/package_repo/dir_tools/pkg_faw/fetch.py",
+      "latest"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64"
+    },
+    "name": "building tools/pkg_faw.fetch.py latest",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_TEXT@resolved version: 2.0.0@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "describe",
+      "3pp/tools/pkg_faw/mac-amd64",
+      "-version",
+      "version:2.0.0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64"
+    },
+    "name": "building tools/pkg_faw.cipd describe 3pp/tools/pkg_faw/mac-amd64",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_TEXT@tag 'version:2.0.0' not found@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "infra_step": true,
+    "name": "building tools/pkg_faw.mkdir -p [workdir]",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "building tools/pkg_faw.fetch sources",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "building tools/pkg_faw.fetch sources.installing tools",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-deploy",
+      "[CACHE]/3pp_cipd/3pp/build_tools/tool/mac-amd64/40-chars-fake-of-the-package-instance_id",
+      "-root",
+      "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/tools_prefix",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building tools/pkg_faw.fetch sources.installing tools.cipd pkg-deploy [CACHE]/3pp_cipd/3pp/build_tools/tool/mac-amd64/40-chars-fake-of-the-package-instance_id",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@3@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/40-ch\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/40-chars-fake-of-the-package-instance_id\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "building tools/pkg_faw.fetch sources.installing deps",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-deploy",
+      "[CACHE]/3pp_cipd/3pp/deps/deep_dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
+      "-root",
+      "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/deps_prefix",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building tools/pkg_faw.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/3pp/deps/deep_dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@3@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/40-ch\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/40-chars-fake-of-the-package-instance_id\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-deploy",
+      "[CACHE]/3pp_cipd/3pp/deps/dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
+      "-root",
+      "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/deps_prefix",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building tools/pkg_faw.fetch sources.installing deps.cipd pkg-deploy [CACHE]/3pp_cipd/3pp/deps/dep/mac-amd64/40-chars-fake-of-the-package-instance_id",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@3@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/40-ch\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/40-chars-fake-of-the-package-instance_id\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/checkout"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "infra_step": true,
+    "name": "building tools/pkg_faw.fetch sources.mkdir -p [workdir]/checkout/",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "describe",
+      "3pp/sources/script/tools/pkg_faw/mac-amd64",
+      "-version",
+      "version:2.0.0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building tools/pkg_faw.fetch sources.cipd describe 3pp/sources/script/tools/pkg_faw/mac-amd64",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_TEXT@tag 'version:2.0.0' not found@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "[CACHE]/builder/package_repo/dir_tools/pkg_faw/fetch.py",
+      "checkout",
+      "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/checkout"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building tools/pkg_faw.fetch sources.fetch.py checkout [START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/checkout",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-build",
+      "-pkg-def",
+      "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"3pp/sources/script/tools/pkg_faw/mac-amd64\", \"preserve_writable\": true, \"root\": \"[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/checkout\"}",
+      "-out",
+      "[CLEANUP]/tmp_tmp_21",
+      "-hash-algo",
+      "sha256",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building tools/pkg_faw.fetch sources.build 3pp/sources/script/tools/pkg_faw/mac-amd64",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"3pp/sources/script/tools/pkg_faw/mac-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]/3pp_cipd/3pp/sources/script/tools/pkg_faw/mac-amd64"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "infra_step": true,
+    "name": "building tools/pkg_faw.fetch sources.ensure cipd pkg cache exists",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "move",
+      "[CLEANUP]/tmp_tmp_21",
+      "[CACHE]/3pp_cipd/3pp/sources/script/tools/pkg_faw/mac-amd64/40-chars-fake-of-the-package-instance_id"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "infra_step": true,
+    "name": "building tools/pkg_faw.fetch sources.mv built cipd pkg to cache",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "building tools/pkg_faw.fetch sources.upload source to cipd",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "describe",
+      "3pp/sources/script/tools/pkg_faw/mac-amd64",
+      "-version",
+      "version:2.0.0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building tools/pkg_faw.fetch sources.upload source to cipd.cipd describe 3pp/sources/script/tools/pkg_faw/mac-amd64",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@3@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-register",
+      "[CACHE]/3pp_cipd/3pp/sources/script/tools/pkg_faw/mac-amd64/40-chars-fake-of-the-package-instance_id",
+      "-tag",
+      "build_id:8945511751514863184",
+      "-tag",
+      "version:2.0.0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building tools/pkg_faw.fetch sources.upload source to cipd.register 3pp/sources/script/tools/pkg_faw/mac-amd64",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@3@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"3pp/sources/script/tools/pkg_faw/mac-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@",
+      "@@@STEP_LINK@3pp/sources/script/tools/pkg_faw/mac-amd64@https://chrome-infra-packages.appspot.com/p/3pp/sources/script/tools/pkg_faw/mac-amd64/+/40-chars-fake-of-the-package-instance_id@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copytree",
+      "[CACHE]/builder/package_repo/dir_deps/bottom_dep_git",
+      "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/checkout/.3pp/deps/bottom_dep_git"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "infra_step": true,
+    "name": "building tools/pkg_faw.fetch sources.copy package definition deps/bottom_dep_git",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copytree",
+      "[CACHE]/builder/package_repo/dir_deps/bottom_dep_url",
+      "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/checkout/.3pp/deps/bottom_dep_url"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "infra_step": true,
+    "name": "building tools/pkg_faw.fetch sources.copy package definition deps/bottom_dep_url",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copytree",
+      "[CACHE]/builder/package_repo/dir_deps/deep_dep",
+      "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/checkout/.3pp/deps/deep_dep"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "infra_step": true,
+    "name": "building tools/pkg_faw.fetch sources.copy package definition deps/deep_dep",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copytree",
+      "[CACHE]/builder/package_repo/dir_build_tools/tool",
+      "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/checkout/.3pp/build_tools/tool"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "infra_step": true,
+    "name": "building tools/pkg_faw.fetch sources.copy package definition build_tools/tool",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copytree",
+      "[CACHE]/builder/package_repo/dir_deps/dep",
+      "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/checkout/.3pp/deps/dep"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "infra_step": true,
+    "name": "building tools/pkg_faw.fetch sources.copy package definition deps/dep",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copytree",
+      "[CACHE]/builder/package_repo/dir_tools/pkg_faw",
+      "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/checkout/.3pp/tools/pkg_faw"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "infra_step": true,
+    "name": "building tools/pkg_faw.fetch sources.copy package definition tools/pkg_faw",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "building tools/pkg_faw.run installation",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/out"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "infra_step": true,
+    "name": "building tools/pkg_faw.run installation.make output dir",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "ensure",
+      "-root",
+      "[CACHE]/osx_sdk",
+      "-ensure-file",
+      "infra/tools/mac_toolchain/${platform} git_revision:9a1adc55bf4a1173784da3ba2f8cb06421606748",
+      "-max-threads",
+      "0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "cwd": "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/checkout",
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "env_prefixes": {
+      "PATH": [
+        "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/tools_prefix",
+        "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/tools_prefix/bin"
+      ]
+    },
+    "infra_step": true,
+    "name": "building tools/pkg_faw.run installation.ensure_installed",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@      {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-git_revision:9a1\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"package\": \"infra/tools/mac_toolchain/resolved-platform\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }@@@",
+      "@@@STEP_LOG_LINE@json.output@    ]@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "[CACHE]/osx_sdk/mac_toolchain",
+      "install",
+      "-kind",
+      "mac",
+      "-xcode-version",
+      "9f2000",
+      "-output-dir",
+      "[CACHE]/osx_sdk/XCode.app"
+    ],
+    "cwd": "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/checkout",
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "env_prefixes": {
+      "PATH": [
+        "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/tools_prefix",
+        "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/tools_prefix/bin"
+      ]
+    },
+    "infra_step": true,
+    "name": "building tools/pkg_faw.run installation.install xcode",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "sudo",
+      "xcode-select",
+      "--switch",
+      "[CACHE]/osx_sdk/XCode.app"
+    ],
+    "cwd": "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/checkout",
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "env_prefixes": {
+      "PATH": [
+        "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/tools_prefix",
+        "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/tools_prefix/bin"
+      ]
+    },
+    "infra_step": true,
+    "name": "building tools/pkg_faw.run installation.select XCode",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "bash",
+      "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/checkout/.3pp/tools/pkg_faw/install.sh",
+      "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/out",
+      "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/deps_prefix"
+    ],
+    "cwd": "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/checkout",
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "env_prefixes": {
+      "PATH": [
+        "RECIPE_MODULE[infra::support_3pp]/resources/mac_support",
+        "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/tools_prefix",
+        "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/tools_prefix/bin"
+      ]
+    },
+    "name": "building tools/pkg_faw.run installation.install.sh [START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/out [START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/deps_prefix",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "sudo",
+      "xcode-select",
+      "--reset"
+    ],
+    "cwd": "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/checkout",
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "env_prefixes": {
+      "PATH": [
+        "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/tools_prefix",
+        "[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/tools_prefix/bin"
+      ]
+    },
+    "infra_step": true,
+    "name": "building tools/pkg_faw.run installation.reset XCode",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-build",
+      "-pkg-def",
+      "{\"data\": [{\"dir\": \".\", \"exclude\": []}], \"install_mode\": \"copy\", \"package\": \"3pp/tools/pkg_faw/mac-amd64\", \"root\": \"[START_DIR]/3pp/wd/tools/pkg_faw/mac-amd64/2.0.0/out\"}",
+      "-out",
+      "[CLEANUP]/tmp_tmp_22",
+      "-hash-algo",
+      "sha256",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building tools/pkg_faw.build 3pp/tools/pkg_faw/mac-amd64",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"3pp/tools/pkg_faw/mac-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]/3pp_cipd/3pp/tools/pkg_faw/mac-amd64"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "infra_step": true,
+    "name": "building tools/pkg_faw.ensure cipd pkg cache exists",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "move",
+      "[CLEANUP]/tmp_tmp_22",
+      "[CACHE]/3pp_cipd/3pp/tools/pkg_faw/mac-amd64/40-chars-fake-of-the-package-instance_id"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "infra_step": true,
+    "name": "building tools/pkg_faw.mv built cipd pkg to cache",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "building tools/pkg_faw.do upload",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LINK@40-chars-fake-of-the-package-instance_id@https://chrome-infra-packages.appspot.com/p/3pp/tools/pkg_faw/mac-amd64/+/40-chars-fake-of-the-package-instance_id@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "describe",
+      "3pp/tools/pkg_faw/mac-amd64",
+      "-version",
+      "version:2.0.0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building tools/pkg_faw.do upload.cipd describe 3pp/tools/pkg_faw/mac-amd64",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "pkg-register",
+      "[CACHE]/3pp_cipd/3pp/tools/pkg_faw/mac-amd64/40-chars-fake-of-the-package-instance_id",
+      "-ref",
+      "latest",
+      "-tag",
+      "3pp_ecosystem_hash:e7ab990ab919fb02c42374f1e90b11103cf0806dd7c4b58158801745a84acfb7",
+      "-tag",
+      "build_id:8945511751514863184",
+      "-tag",
+      "version:2.0.0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "env": {
+      "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
+      "GOARCH": "amd64",
+      "GOOS": "darwin",
+      "MACOSX_DEPLOYMENT_TARGET": "10.10",
+      "_3PP_CIPD_PACKAGE_NAME": "tools/pkg_faw",
+      "_3PP_PLATFORM": "mac-amd64",
+      "_3PP_TOOL_PLATFORM": "mac-amd64",
+      "_3PP_VERSION": "2.0.0"
+    },
+    "name": "building tools/pkg_faw.do upload.register 3pp/tools/pkg_faw/mac-amd64",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"3pp/tools/pkg_faw/mac-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@",
+      "@@@STEP_LINK@3pp/tools/pkg_faw/mac-amd64@https://chrome-infra-packages.appspot.com/p/3pp/tools/pkg_faw/mac-amd64/+/40-chars-fake-of-the-package-instance_id@@@"
     ]
   },
   {
