@@ -9,6 +9,7 @@ import (
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"google.golang.org/protobuf/encoding/prototext"
 )
 
@@ -46,6 +47,9 @@ func (lj *listJobs) Run(ctx context.Context, a subcommands.Application, args []s
 		return err
 	}
 
+	// TODO(chowski): there are a couple cases where we can't parse the JSON job
+	// correctly; warn users in the meantime.
+	logging.Infof(ctx, "Listing jobs... (note: may return partial results)")
 	req := &pinpoint.ListJobsRequest{Filter: lj.filter}
 	resp, err := c.ListJobs(ctx, req)
 	if err != nil {
