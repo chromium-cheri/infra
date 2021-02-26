@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d211247f_2ab788e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1478595
+      },
+      "writtenOn": "2021-02-26T20:25:43Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "36e4196b2ca16d973fa8995f05a80207ec27fdd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c44438_bc1b8f44",
+        "filename": "go/src/infra/cmd/crosfleet/internal/buildbucket/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1478595
+      },
+      "writtenOn": "2021-02-26T20:25:43Z",
+      "side": 1,
+      "message": "Looks like there isn\u0027t a Go style guide for this, but I like to name my boolean variables and functions so they read like a question. It\u0027s just a personal preference, but I\u0027d probably call this isUnfinishedBuildWithBotID. No biggie, I understood what this function did based on the current name.",
+      "range": {
+        "startLine": 204,
+        "startChar": 5,
+        "endLine": 204,
+        "endChar": 29
+      },
+      "revId": "36e4196b2ca16d973fa8995f05a80207ec27fdd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0963c749_b3e49510",
+        "filename": "go/src/infra/cmd/crosfleet/internal/dut/lease.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1478595
+      },
+      "writtenOn": "2021-02-26T20:25:43Z",
+      "side": 1,
+      "message": "I appreciate showing it in minutes and hours.",
+      "range": {
+        "startLine": 165,
+        "startChar": 59,
+        "endLine": 165,
+        "endChar": 84
+      },
+      "revId": "36e4196b2ca16d973fa8995f05a80207ec27fdd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
