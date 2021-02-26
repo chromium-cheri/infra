@@ -16,6 +16,23 @@
       "message": "Is this the OWNERS changes you were wanting per the last meeting\n\nWill add all OWNERS to the review after clarification",
       "revId": "54a1aae0fbf46c3971a4bc72477f9e149de55a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c1ef95_969ce10e",
+        "filename": "go/src/infra/cros/tlslib/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2021-02-26T10:54:35Z",
+      "side": 1,
+      "message": "this dir probably needs to be restructured a bit, so it\u0027s clear what teams own what\n\nprovisioning versus crash versus ....\n\nstarting with per-file owners is a start to avoid any moves, but separate dir structures tend to be cleaner over time",
+      "revId": "54a1aae0fbf46c3971a4bc72477f9e149de55a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
