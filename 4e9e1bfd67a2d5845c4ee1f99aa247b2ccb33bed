@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f1e374_7979e1e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-26T05:59:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f76ee116_c765c495",
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c339dab_2a211406",
@@ -148,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe091097_9fb234c5",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-26T05:59:16Z",
+      "side": 1,
+      "message": "Since we are proactively parsing on the backend now, it seemed bad to return an error if the results file was not the expected format. So for now it\u0027s a soft error if there is a problem understanding the format of the results_url, and we can work on getting support for bisection jobs, etc, in future CLs.",
+      "parentUuid": "8d395168_57d3c8b2",
+      "range": {
+        "startLine": 19,
+        "startChar": 43,
+        "endLine": 19,
+        "endChar": 89
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d215be2c_9af6e974",
@@ -161,6 +203,30 @@
       "writtenOn": "2021-02-25T06:48:24Z",
       "side": 1,
       "message": "might be simpler to have \n\n  defer dst.Close() before L47\n\nand also\n\n  if err :\u003d dst.Close(); err !\u003d nil { ... }\n\nafter copying.\n\nthis way copyErr and closeErr are decoupled",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37546509_d8bd4a58",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-26T05:59:16Z",
+      "side": 1,
+      "message": "Since it\u0027s safe to call os.File.Close multiple times (after the first Close it is defined to return an error): done.\n\n(Note this is an unsafe pattern unless you know the specific type you\u0027re using because io.Closer does not specify whether you can call Close more than once (https://golang.org/pkg/io/#Closer). I have a vague recollection of a very similar thing biting me in the past due to some assumption made in an HTTP or RPC library, but I couldn\u0027t find a reference after searching around for a bit.)",
+      "parentUuid": "d215be2c_9af6e974",
       "range": {
         "startLine": 48,
         "startChar": 1,
@@ -241,6 +307,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6caa95e_3519b856",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-26T05:59:16Z",
+      "side": 1,
+      "message": "Sounds like we have consensus it\u0027s worthwhile moving forwards then! Thanks for the advice.",
+      "parentUuid": "2161468b_d2571b24",
+      "range": {
+        "startLine": 63,
+        "startChar": 50,
+        "endLine": 63,
+        "endChar": 56
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab97b206_f8fc0278",
@@ -254,6 +344,30 @@
       "writtenOn": "2021-02-25T06:48:24Z",
       "side": 1,
       "message": "unlike google3, in chops uses dashes",
+      "range": {
+        "startLine": 66,
+        "startChar": 46,
+        "endLine": 66,
+        "endChar": 47
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0eb9b0_78200cb9",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-26T05:59:16Z",
+      "side": 1,
+      "message": "Thanks, more muscle memory to relearn ;)\n\nLooks like 20% of the people made the same mistake I did, though it is a small sample set :)\n\n* 75 files using dash: http://source/search?q\u003dpackage:chromium_infra%20flags%5C..*Var%5C(%5B%5E,%5D*,%5C%20%5C%22%5B%5E_%22-%5D*-\n* 20 files using underscore: http://source/search?q\u003dpackage:chromium_infra%20flags%5C..*Var%5C(%5B%5E,%5D*,%5C%20%5C%22%5B%5E_%22-%5D*_\u0026sq\u003d",
+      "parentUuid": "ab97b206_f8fc0278",
       "range": {
         "startLine": 66,
         "startChar": 46,
@@ -287,6 +401,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b8082ff_3bec5cb4",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-26T05:59:16Z",
+      "side": 1,
+      "message": "Makes sense to me.",
+      "parentUuid": "4dd2a507_86e4c39b",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 12
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41d276f0_d39d6686",
@@ -300,6 +438,30 @@
       "writtenOn": "2021-02-25T06:48:24Z",
       "side": 1,
       "message": "assumes posix",
+      "range": {
+        "startLine": 69,
+        "startChar": 50,
+        "endLine": 69,
+        "endChar": 54
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc10c961_2205d82c",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-26T05:59:16Z",
+      "side": 1,
+      "message": "I guess I\u0027ve never had to deal with non-posix at Google :) changed to os.TempDir()\n\n(note that xdg-open probably doesn\u0027t exist on Windows or other platforms, so -open-results only works on linux at the moment; I think that\u0027s fine for now, but let me know if you want me to find a library to get generic support instead.)",
+      "parentUuid": "41d276f0_d39d6686",
       "range": {
         "startLine": 69,
         "startChar": 50,
@@ -333,6 +495,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cc920cc_0424868c",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-26T05:59:16Z",
+      "side": 1,
+      "message": "Not sure how that happened...",
+      "parentUuid": "f7c16e64_c2551901",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 4
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f00a528_5021832b",
@@ -356,6 +542,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff6807e_70a8b3f8",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-26T05:59:16Z",
+      "side": 1,
+      "message": "That is a great point, done!",
+      "parentUuid": "3f00a528_5021832b",
+      "range": {
+        "startLine": 80,
+        "startChar": 33,
+        "endLine": 80,
+        "endChar": 36
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78db291b_b5cdaa77",
@@ -369,6 +579,30 @@
       "writtenOn": "2021-02-25T06:48:24Z",
       "side": 1,
       "message": "maybe just %s since this isn\u0027t user input (it seems), i.e. we know it doesn\u0027t have weird symbols and is not empty, etc",
+      "range": {
+        "startLine": 93,
+        "startChar": 44,
+        "endLine": 93,
+        "endChar": 45
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a4ebf34_bbe9d15a",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-26T05:59:16Z",
+      "side": 1,
+      "message": "It is both user input (the directory comes from a flag) and input from the backend (result_file field), but I don\u0027t feel strongly so done :)\n\n(I usually use %q for paths because sometimes it\u0027s easier for humans to skim an error message containing a very long path (they just look for a closing quote), but it\u0027s not a big deal.)",
+      "parentUuid": "78db291b_b5cdaa77",
       "range": {
         "startLine": 93,
         "startChar": 44,
@@ -440,6 +674,30 @@
       "side": 1,
       "message": "since this is new API (not legacy), I strongly recommend not returning generally free-form URLs, like storage.google.com, but rather either\n1) a URL with a specific format, e.g. gs://bucket/object/name\n2) or a proto message, with bucket and object name",
       "parentUuid": "3da847eb_e0ec53e4",
+      "range": {
+        "startLine": 369,
+        "startChar": 2,
+        "endLine": 369,
+        "endChar": 26
+      },
+      "revId": "4e9e1bfd67a2d5845c4ee1f99aa247b2ccb33bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be5c4d82_99f492b6",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-26T05:59:16Z",
+      "side": 1,
+      "message": "+1; I actually almost did the gs:// URL during the first iteration but decided to just do a dumb plumbing-through.\n\nI\u0027ve gone with #2: specific proto message for a result file; ptal.",
+      "parentUuid": "27a15ec9_287fd404",
       "range": {
         "startLine": 369,
         "startChar": 2,
