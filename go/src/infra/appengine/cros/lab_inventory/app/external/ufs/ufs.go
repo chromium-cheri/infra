@@ -459,6 +459,45 @@ func CreateMachineLSEs(ctx context.Context, ufsClient external.UFSClient, device
 	return &resp
 }
 
+// UpdateMachineLSEs updates the ChromeOSDevices to UFS and returns the CrosUpdateDevicesSetupResponse.
+// This is intended to be used to route the UpdateCrosDevicesSetup API to UFS.
+func UpdateMachineLSEs(ctx context.Context, ufsClient external.UFSClient, devices []*lab.ChromeOSDevice, pickServoPort bool) *api.UpdateCrosDevicesSetupResponse {
+	resp := &api.UpdateCrosDevicesSetupResponse{
+		UpdatedDevices: []*api.DeviceOpResult{},
+		FailedDevices:  []*api.DeviceOpResult{},
+	}
+	for _, device := range devices {
+		var mlse *ufspb.MachineLSE
+		if device.GetDut() != nil {
+			// Copy the dut to UFS dut.
+			mlse = ufsutil.DUTToLSE(device.GetDut(), device.GetId().GetValue(), nil)
+			if pickServoPort {
+				// UFS assigns a servo port if its set to 0
+				mlse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().ServoPort = int32(0)
+			}
+		} else {
+			mlse = ufsutil.LabstationToLSE(device.GetLabstation(), device.GetId().GetValue(), nil)
+		}
+		mlse.Name = ufsutil.AddPrefix(ufsutil.MachineLSECollection, mlse.Name)
+		_, err := ufsClient.UpdateMachineLSE(ctx, &ufsapi.UpdateMachineLSERequest{
+			MachineLSE: mlse,
+		})
+		if err != nil {
+			resp.FailedDevices = append(resp.FailedDevices, &api.DeviceOpResult{
+				Id:       device.GetId().GetValue(),
+				Hostname: mlse.GetHostname(),
+				ErrorMsg: errors.Annotate(err, "UpdateMachineLSEs - [UFS] Failed to update Host %s", mlse.GetHostname()).Err().Error(),
+			})
+			continue
+		}
+		resp.UpdatedDevices = append(resp.UpdatedDevices, &api.DeviceOpResult{
+			Id:       device.GetId().GetValue(),
+			Hostname: mlse.GetHostname(),
+		})
+	}
+	return resp
+}
+
 // CopyUFSDutStateToInvV2DutState converts UFS DutState to InvV2 DutState proto format.
 func CopyUFSDutStateToInvV2DutState(oldS *ufschromeoslab.DutState) *lab.DutState {
 	if oldS == nil {
