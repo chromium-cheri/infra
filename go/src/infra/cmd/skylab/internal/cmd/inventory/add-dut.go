@@ -16,18 +16,14 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
 
-	invV2Api "infra/appengine/cros/lab_inventory/api/v1"
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	skycmdlib "infra/cmd/skylab/internal/cmd/cmdlib"
 	"infra/cmd/skylab/internal/site"
 	"infra/cmd/skylab/internal/userinput"
 	"infra/cmdsupport/cmdlib"
 	"infra/libs/skylab/inventory"
-	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 const addDutWarning = `
@@ -151,39 +147,9 @@ func (c *addDutRun) innerRun(a subcommands.Application, args []string, env subco
 		setIgnoredID(spec)
 	}
 
-	// Duplicate traffic to UFS (in experiment)
-	ufsClient := ufsAPI.NewFleetPRPCClient(&prpc.Client{
-		C:       hc,
-		Host:    e.UFSService,
-		Options: site.UFSPRPCOptions,
-	})
-	inv2Client := invV2Api.NewInventoryPRPCClient(&prpc.Client{
-		C:       hc,
-		Host:    e.InventoryService,
-		Options: site.DefaultPRPCOptions,
-	})
-
 	deploymentID, err := c.triggerDeploy(ctx, ic, specs)
 	if err != nil {
 		return err
-	}
-
-	// Deploy to UFS after they're already successfully deployed to Inventory V2,
-	// So that we could get DUT ID.
-	err = c.deployToUFS(ctx, ufsClient, inv2Client, specs)
-	if c.commonFlags.Verbose() {
-		fmt.Fprintf(a.GetOut(), "####### TESTING with ufs service: %s #######\n", e.UFSService)
-		if err != nil {
-			fmt.Fprintf(a.GetOut(), "%s\n", err.Error())
-			fmt.Fprintf(a.GetOut(), "####### The above error is NOT FATAL #######\n")
-		} else {
-			fmt.Fprintf(a.GetOut(), "Successfully deploy the following duts to UFS:\n")
-			for _, spec := range specs {
-				fmt.Fprintf(a.GetOut(), "\t%s\n", spec.GetCommon().GetHostname())
-			}
-			fmt.Fprintf(a.GetOut(), "####### Finish TESTING #######\n")
-		}
-		fmt.Fprintf(a.GetOut(), "\n")
 	}
 
 	ds, err := ic.GetDeploymentStatus(ctx, &fleet.GetDeploymentStatusRequest{DeploymentId: deploymentID})
@@ -260,40 +226,6 @@ func serializeMany(specs []*inventory.DeviceUnderTest) ([][]byte, error) {
 		out = append(out, serialized)
 	}
 	return out, nil
-}
-
-// deployToUFS kicks off the inventory updates to UFS
-func (c *addDutRun) deployToUFS(ctx context.Context, ufsClient ufsAPI.FleetClient, ic invV2Api.InventoryClient, specs []*inventory.DeviceUnderTest) error {
-	// Ignore other loggings from other packages, only expose error logging.
-	newCtx := skycmdlib.SetLogging(ctx, logging.Error)
-	// Set the namespace to os in context metadata for UFS api call
-	newCtx = skycmdlib.SetupContext(newCtx, ufsUtil.OSNamespace)
-	for _, spec := range specs {
-		devID := &invV2Api.DeviceID{Id: &invV2Api.DeviceID_Hostname{Hostname: spec.GetCommon().GetHostname()}}
-		dutResp, err := ic.GetCrosDevices(ctx, &invV2Api.GetCrosDevicesRequest{
-			Ids: []*invV2Api.DeviceID{devID},
-		})
-		if err != nil || len(dutResp.FailedDevices) > 0 || len(dutResp.Data) != 1 {
-			continue
-		}
-		dut, err := invV2Api.AdaptToV1DutSpec(dutResp.Data[0])
-		if err != nil {
-			continue
-		}
-		devicesToAdd, _, _, err := invV2Api.ImportFromV1DutSpecs([]*inventory.CommonDeviceSpecs{spec.GetCommon()})
-		if len(devicesToAdd) != 1 {
-			return errors.Reason("Cannot parse lab config from the host %s's spec", spec.GetCommon().GetHostname()).Err()
-		}
-		mlse := ufsUtil.DUTToLSE(devicesToAdd[0].GetDut(), dut.GetCommon().GetId(), nil)
-		_, err = ufsClient.CreateMachineLSE(newCtx, &ufsAPI.CreateMachineLSERequest{
-			MachineLSE:   mlse,
-			MachineLSEId: mlse.GetName(),
-		})
-		if err != nil {
-			return errors.Annotate(err, "fail to add host %s to UFS inventory system", mlse.GetName()).Err()
-		}
-	}
-	return nil
 }
 
 // triggerDeploy kicks off a DeployDut attempt via crosskylabadmin.

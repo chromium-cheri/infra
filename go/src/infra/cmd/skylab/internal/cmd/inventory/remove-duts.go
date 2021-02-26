@@ -6,7 +6,6 @@ package inventory
 
 import (
 	"bufio"
-	"context"
 	"fmt"
 	"io"
 	"os"
@@ -17,9 +16,6 @@ import (
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/grpc/prpc"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	skycmdlib "infra/cmd/skylab/internal/cmd/cmdlib"
@@ -30,8 +26,6 @@ import (
 	"infra/libs/skylab/inventory"
 	iv "infra/libs/skylab/inventory/inventoryclient"
 	rem "infra/libs/skylab/inventory/removalreason"
-	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 const removeDutsWarning = `
@@ -101,28 +95,6 @@ func (c *removeDutsRun) innerRun(a subcommands.Application, args []string, env s
 		return nil
 	}
 
-	// Duplicate traffic to UFS (in experiment)
-	ufsClient := ufsAPI.NewFleetPRPCClient(&prpc.Client{
-		C:       hc,
-		Host:    e.UFSService,
-		Options: site.UFSPRPCOptions,
-	})
-	err = c.deleteFromUFS(ctx, ufsClient, hostnames)
-	if c.commonFlags.Verbose() {
-		fmt.Fprintf(a.GetOut(), "####### TESTING with ufs service: %s #######\n", e.UFSService)
-		if err != nil {
-			fmt.Fprintf(a.GetOut(), "%s\n", err.Error())
-			fmt.Fprintf(a.GetOut(), "####### The above error is NOT FATAL #######\n")
-		} else {
-			fmt.Fprintf(a.GetOut(), "Successfully undeploy the following machines from UFS:\n")
-			for _, h := range hostnames {
-				fmt.Fprintf(a.GetOut(), "\t%s\n", h)
-			}
-			fmt.Fprintf(a.GetOut(), "####### Finish TESTING #######\n")
-		}
-		fmt.Fprintf(a.GetOut(), "\n")
-	}
-
 	ic := iv.NewInventoryClient(hc, e.InventoryService, site.DefaultPRPCOptions)
 	modified, err := ic.DeleteDUTs(ctx, c.Flags.Args(), &c.authFlags, c.removalReason, a.GetOut())
 	if err != nil {
@@ -131,23 +103,6 @@ func (c *removeDutsRun) innerRun(a subcommands.Application, args []string, env s
 	if !modified {
 		fmt.Fprintln(a.GetOut(), "No DUTs modified")
 		return nil
-	}
-	return nil
-}
-
-// deleteFromUFS kicks off the inventory updates to UFS
-func (c *removeDutsRun) deleteFromUFS(ctx context.Context, ufsClient ufsAPI.FleetClient, hostnames []string) error {
-	// Ignore other loggings from other packages, only expose error logging.
-	newCtx := skycmdlib.SetLogging(ctx, logging.Error)
-	// Set the namespace to os in context metadata for UFS api call
-	newCtx = skycmdlib.SetupContext(newCtx, ufsUtil.OSNamespace)
-	for _, hostname := range hostnames {
-		_, err := ufsClient.DeleteMachineLSE(newCtx, &ufsAPI.DeleteMachineLSERequest{
-			Name: ufsUtil.AddPrefix(ufsUtil.MachineLSECollection, hostname),
-		})
-		if err != nil {
-			return errors.Annotate(err, "fail to delete host %s from UFS inventory system", hostname).Err()
-		}
 	}
 	return nil
 }

@@ -20,10 +20,7 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/grpc/prpc"
 
-	invV2Api "infra/appengine/cros/lab_inventory/api/v1"
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	skycmdlib "infra/cmd/skylab/internal/cmd/cmdlib"
 	"infra/cmd/skylab/internal/cmd/utils"
@@ -33,8 +30,6 @@ import (
 	"infra/libs/skylab/inventory"
 	inv "infra/libs/skylab/inventory/inventoryclient"
 	"infra/libs/skylab/swarming"
-	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 const updateDutWarning = `
@@ -136,26 +131,6 @@ func (c *updateDutRun) innerRun(a subcommands.Application, args []string, env su
 		return nil
 	}
 
-	// Duplicate traffic to UFS (in experiment)
-	ufsClient := ufsAPI.NewFleetPRPCClient(&prpc.Client{
-		C:       hc,
-		Host:    e.UFSService,
-		Options: site.UFSPRPCOptions,
-	})
-	err = c.redeployToUFS(ctx, ufsClient, newSpecs)
-	if c.commonFlags.Verbose() {
-		fmt.Fprintf(a.GetOut(), "####### TESTING with ufs service: %s #######\n", e.UFSService)
-		if err != nil {
-			fmt.Fprintf(a.GetOut(), "%s\n", err.Error())
-			fmt.Fprintf(a.GetOut(), "####### The above error is NOT FATAL #######\n")
-		} else {
-			fmt.Fprintf(a.GetOut(), "Successfully redeploy the following duts to UFS:\n")
-			fmt.Fprintf(a.GetOut(), "\t%s\n", newSpecs.GetCommon().GetHostname())
-			fmt.Fprintf(a.GetOut(), "####### Finish TESTING #######\n")
-		}
-		fmt.Fprintf(a.GetOut(), "\n")
-	}
-
 	creator, err := utils.NewTaskCreator(ctx, &c.authFlags, c.envFlags)
 	if err != nil {
 		return err
@@ -168,27 +143,6 @@ func (c *updateDutRun) innerRun(a subcommands.Application, args []string, env su
 		return err
 	}
 	fmt.Fprintf(a.GetOut(), "Deploy task URL:\t%s\n", swarming.TaskURL(creator.Environment.SwarmingService, taskID))
-	return nil
-}
-
-// redeployToUFS kicks off the inventory updates to UFS
-func (c *updateDutRun) redeployToUFS(ctx context.Context, ufsClient ufsAPI.FleetClient, spec *inventory.DeviceUnderTest) error {
-	// Ignore other loggings from other packages, only expose error logging.
-	newCtx := skycmdlib.SetLogging(ctx, logging.Error)
-	// Set the namespace to os in context metadata for UFS api call
-	newCtx = skycmdlib.SetupContext(newCtx, ufsUtil.OSNamespace)
-	devicesToAdd, _, _, err := invV2Api.ImportFromV1DutSpecs([]*inventory.CommonDeviceSpecs{spec.GetCommon()})
-	if len(devicesToAdd) != 1 {
-		return errors.Reason("Cannot parse lab config from the host %s's spec", spec.GetCommon().GetHostname()).Err()
-	}
-	mlse := ufsUtil.DUTToLSE(devicesToAdd[0].GetDut(), "", nil)
-	mlse.Name = ufsUtil.AddPrefix(ufsUtil.MachineLSECollection, mlse.Name)
-	_, err = ufsClient.UpdateMachineLSE(newCtx, &ufsAPI.UpdateMachineLSERequest{
-		MachineLSE: mlse,
-	})
-	if err != nil {
-		return errors.Annotate(err, "fail to update host %s to UFS inventory system", mlse.GetHostname()).Err()
-	}
 	return nil
 }
 
