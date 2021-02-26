@@ -33,6 +33,109 @@
       "message": "LGTM",
       "revId": "bfb0f8f325aff7bdaab61388071c756b8b08048f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2614f5ac_aecbaa4c",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-26T23:30:01Z",
+      "side": 1,
+      "message": "microTime{}",
+      "range": {
+        "startLine": 161,
+        "startChar": 7,
+        "endLine": 161,
+        "endChar": 29
+      },
+      "revId": "bfb0f8f325aff7bdaab61388071c756b8b08048f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e909f897_44bf8333",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-26T23:30:01Z",
+      "side": 1,
+      "message": "why not errors.MultiError to begin with?",
+      "range": {
+        "startLine": 246,
+        "startChar": 10,
+        "endLine": 246,
+        "endChar": 17
+      },
+      "revId": "bfb0f8f325aff7bdaab61388071c756b8b08048f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e88810b_76cc6f5a",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-26T23:30:01Z",
+      "side": 1,
+      "message": "var errs errors.MultiError\n\nbut stepping back, this case looks like a perfect candidate for https://pkg.go.dev/chromium.googlesource.com/external/github.com/luci/luci-go.git/common/errors#LazyMultiError",
+      "revId": "bfb0f8f325aff7bdaab61388071c756b8b08048f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4660cc60_9e9d772b",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-26T23:30:01Z",
+      "side": 1,
+      "message": "we check auth at a higher level, right?",
+      "revId": "bfb0f8f325aff7bdaab61388071c756b8b08048f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a5180f1_ae1edcff",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-26T23:30:01Z",
+      "side": 1,
+      "message": "it could be 404 too, right?\nplease think about other statuses too\n\nmaybe other RPCs must be checked for this problem too",
+      "range": {
+        "startLine": 240,
+        "startChar": 28,
+        "endLine": 240,
+        "endChar": 42
+      },
+      "revId": "bfb0f8f325aff7bdaab61388071c756b8b08048f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
