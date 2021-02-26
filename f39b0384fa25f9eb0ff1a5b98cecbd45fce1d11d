@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57a00437_4c89e89e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/external/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-26T23:01:28Z",
+      "side": 1,
+      "message": "skip adding prefix.",
+      "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41c8389c_f965f941",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/external/ufs/ufs.go",
         "patchSetId": 2
@@ -77,6 +94,40 @@
         "endLine": 398,
         "endChar": 40
       },
+      "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27d7e610_1f2141d1",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/external/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-26T23:01:28Z",
+      "side": 1,
+      "message": "This is not required. Remove this.\nTest cases should cover this.",
+      "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58a92c44_e232235a",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/external/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-26T23:01:28Z",
+      "side": 1,
+      "message": "MachineLSEId: mlse.GetName()",
       "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
