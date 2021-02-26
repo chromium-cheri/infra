@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5dfdee8_c7833eb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-02-26T20:31:50Z",
+      "side": 1,
+      "message": "On that note, `dep` is kind of a precursor to go modules; I\u0027d see if anyone is still using this.",
+      "revId": "4d1444f911b9edae44d50dd2d03b6c4f6e406432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
