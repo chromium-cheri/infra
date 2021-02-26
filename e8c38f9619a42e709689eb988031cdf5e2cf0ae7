@@ -103,6 +103,30 @@
       },
       "revId": "e8c38f9619a42e709689eb988031cdf5e2cf0ae7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78523efb_9e10c00b",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-02-26T05:30:04Z",
+      "side": 1,
+      "message": "Thanks for your thoughts, this did seem very simple to me but I don\u0027t want to code anything more complex before I understood the needs :)",
+      "parentUuid": "5026ff94_14dcb8c1",
+      "range": {
+        "startLine": 374,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 1
+      },
+      "revId": "e8c38f9619a42e709689eb988031cdf5e2cf0ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
