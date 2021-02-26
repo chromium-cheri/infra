@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c87f79ca_d9baa06f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-26T23:00:04Z",
+      "side": 1,
+      "message": "Interested to know why you\u0027re using `GetGcsBucket()` instead of accessing the string member directly? Or is that not possible for some reason?",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 21,
+        "endChar": 56
+      },
+      "revId": "3d50ce7bd6ba446041707e116bd1f6ed06c6e4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ad0dce_e4725e42",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-26T23:00:04Z",
+      "side": 1,
+      "message": "What does this do when `dstFile` already exists?\n\nOne of the patterns we\u0027ve employed in the client is the use of temporary files as \"staging\" areas then doing an \"atomic swap\" (see some functions in the token cache for doing this). In this case for ergonomics, we\u0027d want to consider whether the user wants us to overwrite the destination, or by default make a backup of the file being overwritten.\n\nThe general pattern is like this:\n\n- Create a temporarily-named file in a staging area somewhere, usually in a temporary directory\n- Attempt to populate that file\n- If for any reason we fail, the temporary file is deleted and return an error\n- Move the temporary file into the desired name\n\nWe do this for a couple of reasons:\n\n1. Avoid concurrent invocations from trampling on the data, causing corruption\n2. Be more robust to failure in the write process, avoiding incomplete results",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "3d50ce7bd6ba446041707e116bd1f6ed06c6e4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9189a3d1_4e187aac",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-26T23:00:04Z",
+      "side": 1,
+      "message": "Just wondering aloud, it is possible to re-use this client when we start supporting downloading results from a list of jobs? Probably not to change right now, just for my curiosity.",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 35
+      },
+      "revId": "3d50ce7bd6ba446041707e116bd1f6ed06c6e4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b13e55c_c0eb21a9",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-26T23:00:04Z",
+      "side": 1,
+      "message": "On windows it seems the way to do this is with the `start` command. I don\u0027t know how much effort you want to put into this though.\n\nhttps://www.quora.com/What-is-the-equivalent-of-xdg-open-on-Windows\n\nIf you also want to support macOS, it seems this is called `open`.",
+      "range": {
+        "startLine": 94,
+        "startChar": 26,
+        "endLine": 94,
+        "endChar": 36
+      },
+      "revId": "3d50ce7bd6ba446041707e116bd1f6ed06c6e4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
