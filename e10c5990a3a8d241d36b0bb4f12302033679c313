@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72bffb13_cb4b4076",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-02-26T23:00:49Z",
+      "side": 1,
+      "message": "This is very important.\n\nosctx, err :\u003d ufsutil.SetupDatastoreNamespace(ctx, ufsutil.OSNamespace)\n\n\t\tif err !\u003d nil {\n\t\t\treturn nil, err\n\t\t}",
+      "revId": "e10c5990a3a8d241d36b0bb4f12302033679c313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
