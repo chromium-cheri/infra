@@ -538,6 +538,16 @@ func (is *InventoryServerImpl) DeleteCrosDevices(ctx context.Context, req *api.D
 	if err = req.Validate(); err != nil {
 		return nil, err
 	}
+
+	if config.Get(ctx).GetRouting().GetDeleteCrosDevices() {
+		// Pipe the delete to UFS
+		ufsClient, err := ufs.GetUFSClient(ctx)
+		if err != nil {
+			return nil, errors.Annotate(err, "UpdateCrosDevicesSetup - [UFS] Failed to get UFS RPC instance").Err()
+		}
+		return ufs.DeleteMachineLSEs(ctx, ufsClient, req.GetIds()), nil
+	}
+
 	ctxWithRemovalReason := changehistory.Use(ctx, getRemovalReason(req))
 	hostnames, ids := extractHostnamesAndDeviceIDs(ctxWithRemovalReason, req)
 	deletingResults := datastore.DeleteDevicesByIds(ctxWithRemovalReason, ids)
