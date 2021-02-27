@@ -72,6 +72,14 @@ func MachineRegistration(ctx context.Context, machine *ufspb.Machine) (*ufspb.Ma
 			return errors.Annotate(err, "MachineRegistration - unable to batch update machine").Err()
 		}
 
+		// Update deployment record
+		if machine.GetChromeBrowserMachine() != nil && machine.GetSerialNumber() != "" {
+			dr := util.GetEmtpyDeploymentRecord(machine.GetSerialNumber())
+			if _, err := inventory.UpdateMachineLSEDeployments(ctx, []*ufspb.MachineLSEDeployment{dr}); err != nil {
+				return errors.Annotate(err, "unable to update deployment record").Err()
+			}
+		}
+
 		if machine.GetChromeBrowserMachine() != nil {
 			// Update deployment record
 			if machine.GetSerialNumber() != "" {
