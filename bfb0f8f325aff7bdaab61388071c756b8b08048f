@@ -115,6 +115,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5236bb16_e8b7940c",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-27T07:38:29Z",
+      "side": 1,
+      "message": "Yes, auth is different from whether the provided filter is defined. 😊\n\nThe legacy service just recently got support for a limited kind of filtering when listing jobs. We don\u0027t do ACL checks in the legacy service right now for viewing the state of jobs. This is where the visibility checks should happen though when we support job-level visibility constraints in the future.",
+      "parentUuid": "4660cc60_9e9d772b",
+      "revId": "bfb0f8f325aff7bdaab61388071c756b8b08048f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a5180f1_ae1edcff",
@@ -128,6 +146,30 @@
       "writtenOn": "2021-02-26T23:30:01Z",
       "side": 1,
       "message": "it could be 404 too, right?\nplease think about other statuses too\n\nmaybe other RPCs must be checked for this problem too",
+      "range": {
+        "startLine": 240,
+        "startChar": 28,
+        "endLine": 240,
+        "endChar": 42
+      },
+      "revId": "bfb0f8f325aff7bdaab61388071c756b8b08048f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed30ba0_eea073da",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-02-27T07:38:29Z",
+      "side": 1,
+      "message": "The legacy service doesn\u0027t respond with a 404 though for empty responses, which is why this is the case here. Because we\u0027re proxying requests, any failures encountered from the legacy service would be considered internal.\n\nWhen we implement the replacement for the current legacy service, then we can have more nuance on listing jobs.",
+      "parentUuid": "1a5180f1_ae1edcff",
       "range": {
         "startLine": 240,
         "startChar": 28,
