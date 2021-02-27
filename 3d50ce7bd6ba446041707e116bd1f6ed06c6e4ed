@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f7f23db_0c272ffc",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-27T00:41:20Z",
+      "side": 1,
+      "message": "nit: this text is repeated 3 times, and the caller already knows this info. I think the error anotations should be limited to things that the caller doesn\u0027t know about it. They can attach bucket/file information if they need to do.\n\nSo I think this error message should be scoped to downloading.\nexcept this error has little to do with downloading, and the error @L37 might happen if we there was an error while writing the file as well.",
+      "range": {
+        "startLine": 40,
+        "startChar": 55,
+        "endLine": 40,
+        "endChar": 81
+      },
+      "revId": "3d50ce7bd6ba446041707e116bd1f6ed06c6e4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9189a3d1_4e187aac",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
         "patchSetId": 4
@@ -65,6 +88,29 @@
         "startChar": 1,
         "endLine": 78,
         "endChar": 35
+      },
+      "revId": "3d50ce7bd6ba446041707e116bd1f6ed06c6e4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f5ac1b4_6edaf56e",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-02-27T00:41:20Z",
+      "side": 1,
+      "message": "errors.MultiError\n\nbut also maybe LazyMultiError",
+      "range": {
+        "startLine": 84,
+        "startChar": 10,
+        "endLine": 84,
+        "endChar": 17
       },
       "revId": "3d50ce7bd6ba446041707e116bd1f6ed06c6e4ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
