@@ -633,6 +633,14 @@ func (is *InventoryServerImpl) GetAssets(ctx context.Context, req *api.AssetIDLi
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if config.Get(ctx).GetRouting().GetGetAssets() {
+		// Pipe the get to UFS
+		ufsClient, err := ufs.GetUFSClient(ctx)
+		if err != nil {
+			return nil, errors.Annotate(err, "UpdateCrosDevicesSetup - [UFS] Failed to get UFS RPC instance").Err()
+		}
+		return ufs.GetAssets(ctx, ufsClient, req.GetId()), nil
+	}
 	res := datastore.GetAssetsByID(ctx, req.Id)
 	passed, failed := seperateAssetResults(res)
 	response = &api.AssetResponse{
