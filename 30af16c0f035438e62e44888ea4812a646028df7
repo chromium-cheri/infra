@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3041c6ac_51f205f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-02-27T00:38:57Z",
+      "side": 1,
+      "message": "If we don\u0027t use prefixed feature, then there\u0027s no increase in code size from using an autoprefixer because the code size increase only comes from actually adding the prefixes. For this reason, I usually like to enable autoprefixing by default on frontend projects that build CSS because the cost is low, and the value of not having to worry about vendor prefixes at all is high. \n\nAutoprefixers can also be configured to automatically add CSS to support more or fewer browsers. \n\nVendor prefixes for CSS are recommended for many common CSS properties. Here\u0027s a useful site: http://shouldiprefix.com/",
+      "parentUuid": "c794e137_797af05c",
+      "revId": "30af16c0f035438e62e44888ea4812a646028df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b6753416_3d7fc7f5",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b25b8a53_6ed54587",
+        "filename": "appengine/monorail/.babelrc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-02-27T00:38:57Z",
+      "side": 1,
+      "message": "Yes! I just learned that .babelrc\u0027s can have comments, so I added them. :D",
+      "parentUuid": "409fa1f8_02a37bfa",
+      "revId": "30af16c0f035438e62e44888ea4812a646028df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97fd0350_2debe5d0",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-01-13T22:56:56Z",
       "side": 1,
       "message": "May also need \"@babel/plugin-syntax-dynamic-import\"",
+      "revId": "30af16c0f035438e62e44888ea4812a646028df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a46afc5f_a70fc129",
+        "filename": "appengine/monorail/.babelrc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-02-27T00:38:57Z",
+      "side": 1,
+      "message": "Added! Thanks. :D",
+      "parentUuid": "97fd0350_2debe5d0",
       "revId": "30af16c0f035438e62e44888ea4812a646028df7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd2b07ac_4e8c756e",
+        "filename": "appengine/monorail/tsconfig.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-02-27T00:38:57Z",
+      "side": 1,
+      "message": "Updated to ES2018 - thank you for checking! 2018 should still be within our latest 2 versions of browsers supported goal.",
+      "parentUuid": "560aef78_48000d1c",
+      "revId": "30af16c0f035438e62e44888ea4812a646028df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b6a65a4_448716d6",
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7d372ed_3bc3c28f",
+        "filename": "appengine/monorail/tsconfig.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-02-27T00:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b6a65a4_448716d6",
+      "revId": "30af16c0f035438e62e44888ea4812a646028df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff178819_a061d6fa",
@@ -116,6 +206,24 @@
       "writtenOn": "2021-01-13T22:56:56Z",
       "side": 1,
       "message": "If we use ES Modules maybe we don\u0027t need this one?",
+      "revId": "30af16c0f035438e62e44888ea4812a646028df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d461cd6_d1087013",
+        "filename": "appengine/monorail/tsconfig.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-02-27T00:38:57Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "ff178819_a061d6fa",
       "revId": "30af16c0f035438e62e44888ea4812a646028df7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
