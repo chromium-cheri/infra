@@ -16,6 +16,24 @@
       "message": "Should handle the error from this by printing log, might provide info for bugs in the future.",
       "revId": "c4da9fbead84c9bd4be1b14f9b7745eae965e2d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef7f2d3_aadd4ca3",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-01T19:48:12Z",
+      "side": 1,
+      "message": "The err is logged in the line above.",
+      "parentUuid": "7b12d9f5_d28f80e5",
+      "revId": "c4da9fbead84c9bd4be1b14f9b7745eae965e2d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
