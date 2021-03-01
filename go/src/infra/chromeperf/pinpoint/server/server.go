@@ -210,8 +210,31 @@ func (s *pinpointServer) ListJobs(ctx context.Context, r *pinpoint.ListJobsReque
 }
 
 func (s *pinpointServer) CancelJob(ctx context.Context, r *pinpoint.CancelJobRequest) (*pinpoint.Job, error) {
-	// TODO(dberris): Implement this!
-	return nil, status.Error(codes.Unimplemented, "TODO")
+	if r.Reason == "" || r.Name == "" {
+		return nil, status.Error(codes.InvalidArgument, "must set the 'reason' and 'name' fields")
+	}
+
+	query := url.Values{
+		"job_id": {r.Name},
+		"reason": {r.Reason},
+	}.Encode()
+	u := fmt.Sprintf("%s/api/job/cancel?%s", s.legacyPinpointService, query)
+	if _, err := url.Parse(u); err != nil {
+		grpclog.Errorf("Invalid URL: %s", err)
+		return nil, status.Errorf(codes.Internal, "failed to form a valid legacy request")
+	}
+	grpclog.Infof("POST %s", u)
+	res, err := s.LegacyClient.Post(u, "", nil)
+	if err != nil {
+		grpclog.Errorf("HTTP Request Error: %s", err)
+		return nil, status.Errorf(codes.Internal, "failed retrieving job data from legacy service")
+	}
+	res.Body.Close()
+
+	if res.StatusCode != http.StatusOK {
+		return nil, status.Errorf(codes.Internal, "failed request: %s", res.Status)
+	}
+	return s.GetJob(ctx, &pinpoint.GetJobRequest{Name: r.Name})
 }
 
 // Email address for the service account to use.
