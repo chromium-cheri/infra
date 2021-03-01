@@ -342,8 +342,9 @@ type ModAccountRequest struct {
 	MaxFanout        *wrapperspb.Int32Value `protobuf:"bytes,5,opt,name=max_fanout,json=maxFanout,proto3" json:"max_fanout,omitempty"`
 	DisableFreeTasks *wrapperspb.BoolValue  `protobuf:"bytes,6,opt,name=disable_free_tasks,json=disableFreeTasks,proto3" json:"disable_free_tasks,omitempty"`
 	// If true, reset this account's balance to 0.
-	ResetBalance bool                    `protobuf:"varint,7,opt,name=reset_balance,json=resetBalance,proto3" json:"reset_balance,omitempty"`
-	Description  *wrapperspb.StringValue `protobuf:"bytes,8,opt,name=description,proto3" json:"description,omitempty"`
+	ResetBalance       bool                    `protobuf:"varint,7,opt,name=reset_balance,json=resetBalance,proto3" json:"reset_balance,omitempty"`
+	Description        *wrapperspb.StringValue `protobuf:"bytes,8,opt,name=description,proto3" json:"description,omitempty"`
+	PerLabelTaskLimits *wrapperspb.Int32Value  `protobuf:"bytes,9,opt,name=per_label_task_limits,json=perLabelTaskLimits,proto3" json:"per_label_task_limits,omitempty"`
 }
 
 func (x *ModAccountRequest) Reset() {
@@ -430,6 +431,13 @@ func (x *ModAccountRequest) GetResetBalance() bool {
 func (x *ModAccountRequest) GetDescription() *wrapperspb.StringValue {
 	if x != nil {
 		return x.Description
+	}
+	return nil
+}
+
+func (x *ModAccountRequest) GetPerLabelTaskLimits() *wrapperspb.Int32Value {
+	if x != nil {
+		return x.PerLabelTaskLimits
 	}
 	return nil
 }
@@ -1271,7 +1279,7 @@ var file_infra_qscheduler_service_api_qscheduler_v1_admin_proto_rawDesc = []byte
 	0x0a, 0x0b, 0x57, 0x69, 0x70, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x17, 0x0a,
 	0x07, 0x70, 0x6f, 0x6f, 0x6c, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x06,
 	0x70, 0x6f, 0x6f, 0x6c, 0x49, 0x64, 0x22, 0x0e, 0x0a, 0x0c, 0x57, 0x69, 0x70, 0x65, 0x52, 0x65,
-	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0xa2, 0x03, 0x0a, 0x11, 0x4d, 0x6f, 0x64, 0x41, 0x63,
+	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0xf2, 0x03, 0x0a, 0x11, 0x4d, 0x6f, 0x64, 0x41, 0x63,
 	0x63, 0x6f, 0x75, 0x6e, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x17, 0x0a, 0x07,
 	0x70, 0x6f, 0x6f, 0x6c, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x06, 0x70,
 	0x6f, 0x6f, 0x6c, 0x49, 0x64, 0x12, 0x1d, 0x0a, 0x0a, 0x61, 0x63, 0x63, 0x6f, 0x75, 0x6e, 0x74,
@@ -1297,7 +1305,12 @@ var file_infra_qscheduler_service_api_qscheduler_v1_admin_proto_rawDesc = []byte
 	0x65, 0x73, 0x63, 0x72, 0x69, 0x70, 0x74, 0x69, 0x6f, 0x6e, 0x18, 0x08, 0x20, 0x01, 0x28, 0x0b,
 	0x32, 0x1c, 0x2e, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62,
 	0x75, 0x66, 0x2e, 0x53, 0x74, 0x72, 0x69, 0x6e, 0x67, 0x56, 0x61, 0x6c, 0x75, 0x65, 0x52, 0x0b,
-	0x64, 0x65, 0x73, 0x63, 0x72, 0x69, 0x70, 0x74, 0x69, 0x6f, 0x6e, 0x22, 0x14, 0x0a, 0x12, 0x4d,
+	0x64, 0x65, 0x73, 0x63, 0x72, 0x69, 0x70, 0x74, 0x69, 0x6f, 0x6e, 0x12, 0x4e, 0x0a, 0x15, 0x70,
+	0x65, 0x72, 0x5f, 0x6c, 0x61, 0x62, 0x65, 0x6c, 0x5f, 0x74, 0x61, 0x73, 0x6b, 0x5f, 0x6c, 0x69,
+	0x6d, 0x69, 0x74, 0x73, 0x18, 0x09, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1b, 0x2e, 0x67, 0x6f, 0x6f,
+	0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x49, 0x6e, 0x74,
+	0x33, 0x32, 0x56, 0x61, 0x6c, 0x75, 0x65, 0x52, 0x12, 0x70, 0x65, 0x72, 0x4c, 0x61, 0x62, 0x65,
+	0x6c, 0x54, 0x61, 0x73, 0x6b, 0x4c, 0x69, 0x6d, 0x69, 0x74, 0x73, 0x22, 0x14, 0x0a, 0x12, 0x4d,
 	0x6f, 0x64, 0x41, 0x63, 0x63, 0x6f, 0x75, 0x6e, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
 	0x65, 0x22, 0xd0, 0x01, 0x0a, 0x17, 0x4d, 0x6f, 0x64, 0x53, 0x63, 0x68, 0x65, 0x64, 0x75, 0x6c,
 	0x65, 0x72, 0x50, 0x6f, 0x6f, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x17, 0x0a,
@@ -1522,40 +1535,41 @@ var file_infra_qscheduler_service_api_qscheduler_v1_admin_proto_depIdxs = []int3
 	27, // 3: qscheduler.ModAccountRequest.max_fanout:type_name -> google.protobuf.Int32Value
 	28, // 4: qscheduler.ModAccountRequest.disable_free_tasks:type_name -> google.protobuf.BoolValue
 	29, // 5: qscheduler.ModAccountRequest.description:type_name -> google.protobuf.StringValue
-	28, // 6: qscheduler.ModSchedulerPoolRequest.disable_preemption:type_name -> google.protobuf.BoolValue
-	27, // 7: qscheduler.ModSchedulerPoolRequest.bot_expiration_seconds:type_name -> google.protobuf.Int32Value
-	18, // 8: qscheduler.ListAccountsResponse.accounts:type_name -> qscheduler.ListAccountsResponse.AccountsEntry
-	19, // 9: qscheduler.InspectPoolResponse.account_balances:type_name -> qscheduler.InspectPoolResponse.AccountBalancesEntry
-	20, // 10: qscheduler.InspectPoolResponse.running_tasks:type_name -> qscheduler.InspectPoolResponse.RunningTask
-	21, // 11: qscheduler.InspectPoolResponse.waiting_tasks:type_name -> qscheduler.InspectPoolResponse.WaitingTask
-	22, // 12: qscheduler.InspectPoolResponse.idle_bots:type_name -> qscheduler.InspectPoolResponse.IdleBot
-	23, // 13: qscheduler.InspectPoolResponse.account_configs:type_name -> qscheduler.InspectPoolResponse.AccountConfigsEntry
-	25, // 14: qscheduler.ListAccountsResponse.AccountsEntry.value:type_name -> protos.AccountConfig
-	30, // 15: qscheduler.InspectPoolResponse.AccountBalancesEntry.value:type_name -> protos.SchedulerState.Balance
-	25, // 16: qscheduler.InspectPoolResponse.AccountConfigsEntry.value:type_name -> protos.AccountConfig
-	0,  // 17: qscheduler.QSchedulerAdmin.CreateSchedulerPool:input_type -> qscheduler.CreateSchedulerPoolRequest
-	2,  // 18: qscheduler.QSchedulerAdmin.CreateAccount:input_type -> qscheduler.CreateAccountRequest
-	4,  // 19: qscheduler.QSchedulerAdmin.Wipe:input_type -> qscheduler.WipeRequest
-	6,  // 20: qscheduler.QSchedulerAdmin.ModAccount:input_type -> qscheduler.ModAccountRequest
-	8,  // 21: qscheduler.QSchedulerAdmin.ModSchedulerPool:input_type -> qscheduler.ModSchedulerPoolRequest
-	10, // 22: qscheduler.QSchedulerAdmin.DeleteAccount:input_type -> qscheduler.DeleteAccountRequest
-	12, // 23: qscheduler.QSchedulerAdmin.DeleteSchedulerPool:input_type -> qscheduler.DeleteSchedulerPoolRequest
-	14, // 24: qscheduler.QSchedulerView.ListAccounts:input_type -> qscheduler.ListAccountsRequest
-	16, // 25: qscheduler.QSchedulerView.InspectPool:input_type -> qscheduler.InspectPoolRequest
-	1,  // 26: qscheduler.QSchedulerAdmin.CreateSchedulerPool:output_type -> qscheduler.CreateSchedulerPoolResponse
-	3,  // 27: qscheduler.QSchedulerAdmin.CreateAccount:output_type -> qscheduler.CreateAccountResponse
-	5,  // 28: qscheduler.QSchedulerAdmin.Wipe:output_type -> qscheduler.WipeResponse
-	7,  // 29: qscheduler.QSchedulerAdmin.ModAccount:output_type -> qscheduler.ModAccountResponse
-	9,  // 30: qscheduler.QSchedulerAdmin.ModSchedulerPool:output_type -> qscheduler.ModSchedulerPoolResponse
-	11, // 31: qscheduler.QSchedulerAdmin.DeleteAccount:output_type -> qscheduler.DeleteAccountResponse
-	13, // 32: qscheduler.QSchedulerAdmin.DeleteSchedulerPool:output_type -> qscheduler.DeleteSchedulerPoolResponse
-	15, // 33: qscheduler.QSchedulerView.ListAccounts:output_type -> qscheduler.ListAccountsResponse
-	17, // 34: qscheduler.QSchedulerView.InspectPool:output_type -> qscheduler.InspectPoolResponse
-	26, // [26:35] is the sub-list for method output_type
-	17, // [17:26] is the sub-list for method input_type
-	17, // [17:17] is the sub-list for extension type_name
-	17, // [17:17] is the sub-list for extension extendee
-	0,  // [0:17] is the sub-list for field type_name
+	27, // 6: qscheduler.ModAccountRequest.per_label_task_limits:type_name -> google.protobuf.Int32Value
+	28, // 7: qscheduler.ModSchedulerPoolRequest.disable_preemption:type_name -> google.protobuf.BoolValue
+	27, // 8: qscheduler.ModSchedulerPoolRequest.bot_expiration_seconds:type_name -> google.protobuf.Int32Value
+	18, // 9: qscheduler.ListAccountsResponse.accounts:type_name -> qscheduler.ListAccountsResponse.AccountsEntry
+	19, // 10: qscheduler.InspectPoolResponse.account_balances:type_name -> qscheduler.InspectPoolResponse.AccountBalancesEntry
+	20, // 11: qscheduler.InspectPoolResponse.running_tasks:type_name -> qscheduler.InspectPoolResponse.RunningTask
+	21, // 12: qscheduler.InspectPoolResponse.waiting_tasks:type_name -> qscheduler.InspectPoolResponse.WaitingTask
+	22, // 13: qscheduler.InspectPoolResponse.idle_bots:type_name -> qscheduler.InspectPoolResponse.IdleBot
+	23, // 14: qscheduler.InspectPoolResponse.account_configs:type_name -> qscheduler.InspectPoolResponse.AccountConfigsEntry
+	25, // 15: qscheduler.ListAccountsResponse.AccountsEntry.value:type_name -> protos.AccountConfig
+	30, // 16: qscheduler.InspectPoolResponse.AccountBalancesEntry.value:type_name -> protos.SchedulerState.Balance
+	25, // 17: qscheduler.InspectPoolResponse.AccountConfigsEntry.value:type_name -> protos.AccountConfig
+	0,  // 18: qscheduler.QSchedulerAdmin.CreateSchedulerPool:input_type -> qscheduler.CreateSchedulerPoolRequest
+	2,  // 19: qscheduler.QSchedulerAdmin.CreateAccount:input_type -> qscheduler.CreateAccountRequest
+	4,  // 20: qscheduler.QSchedulerAdmin.Wipe:input_type -> qscheduler.WipeRequest
+	6,  // 21: qscheduler.QSchedulerAdmin.ModAccount:input_type -> qscheduler.ModAccountRequest
+	8,  // 22: qscheduler.QSchedulerAdmin.ModSchedulerPool:input_type -> qscheduler.ModSchedulerPoolRequest
+	10, // 23: qscheduler.QSchedulerAdmin.DeleteAccount:input_type -> qscheduler.DeleteAccountRequest
+	12, // 24: qscheduler.QSchedulerAdmin.DeleteSchedulerPool:input_type -> qscheduler.DeleteSchedulerPoolRequest
+	14, // 25: qscheduler.QSchedulerView.ListAccounts:input_type -> qscheduler.ListAccountsRequest
+	16, // 26: qscheduler.QSchedulerView.InspectPool:input_type -> qscheduler.InspectPoolRequest
+	1,  // 27: qscheduler.QSchedulerAdmin.CreateSchedulerPool:output_type -> qscheduler.CreateSchedulerPoolResponse
+	3,  // 28: qscheduler.QSchedulerAdmin.CreateAccount:output_type -> qscheduler.CreateAccountResponse
+	5,  // 29: qscheduler.QSchedulerAdmin.Wipe:output_type -> qscheduler.WipeResponse
+	7,  // 30: qscheduler.QSchedulerAdmin.ModAccount:output_type -> qscheduler.ModAccountResponse
+	9,  // 31: qscheduler.QSchedulerAdmin.ModSchedulerPool:output_type -> qscheduler.ModSchedulerPoolResponse
+	11, // 32: qscheduler.QSchedulerAdmin.DeleteAccount:output_type -> qscheduler.DeleteAccountResponse
+	13, // 33: qscheduler.QSchedulerAdmin.DeleteSchedulerPool:output_type -> qscheduler.DeleteSchedulerPoolResponse
+	15, // 34: qscheduler.QSchedulerView.ListAccounts:output_type -> qscheduler.ListAccountsResponse
+	17, // 35: qscheduler.QSchedulerView.InspectPool:output_type -> qscheduler.InspectPoolResponse
+	27, // [27:36] is the sub-list for method output_type
+	18, // [18:27] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_infra_qscheduler_service_api_qscheduler_v1_admin_proto_init() }

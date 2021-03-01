@@ -91,6 +91,8 @@ message ModAccountRequest {
   bool reset_balance = 7;
 
   google.protobuf.StringValue description = 8;
+
+  google.protobuf.Int32Value per_label_task_limits = 9;
 }
 
 message ModAccountResponse {}
