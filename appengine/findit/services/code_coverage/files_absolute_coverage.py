@@ -17,7 +17,10 @@ _PAGE_SIZE = 100
 
 # List of builders for which coverage metrics to be exported.
 # These should be ci builders.
-_SOURCE_BUILDERS = ['linux-code-coverage']
+_SOURCE_BUILDERS = [
+    'linux-code-coverage', 'win10-code-coverage', 'android-code-coverage',
+    'ios-simulator-code-coverage', 'linux-chromeos-code-coverage'
+]
 
 
 def ExportFilesAbsoluteCoverage():
