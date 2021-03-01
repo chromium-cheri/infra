@@ -25,6 +25,7 @@ import (
 
 	api "infra/appengine/cros/lab_inventory/api/v1"
 	"infra/appengine/cros/lab_inventory/app/config"
+	"infra/appengine/cros/lab_inventory/app/external/ufs"
 	"infra/cros/lab_inventory/changehistory"
 	"infra/cros/lab_inventory/datastore"
 	"infra/cros/lab_inventory/deviceconfig"
@@ -111,6 +112,10 @@ func (is *InventoryServerImpl) AddCrosDevices(ctx context.Context, req *api.AddC
 	}()
 	if err = req.Validate(); err != nil {
 		return nil, err
+	}
+	// Check if the UFS routing is enabled.
+	if config.Get(ctx).GetRouting().GetAddCrosDevices() {
+		return ufs.CreateMachineLSEs(ctx, req.Devices, req.PickServoPort), nil
 	}
 	addingResults, err := datastore.AddDevices(ctx, req.Devices, req.PickServoPort)
 	if err != nil {
