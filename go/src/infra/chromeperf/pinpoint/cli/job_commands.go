@@ -174,3 +174,57 @@ func (wj *waitJob) Run(ctx context.Context, a subcommands.Application, args []st
 		}
 	}
 }
+
+type cancelJob struct {
+	baseCommandRun
+	name   string
+	reason string
+}
+
+func cmdCancelJob(p Param) *subcommands.Command {
+	return &subcommands.Command{
+		UsageLine: "cancel-job -name='...' -reason='required reason'",
+		ShortDesc: "Cancels an ongoing job",
+		LongDesc: text.Doc(`
+			Cancels an ongoing job. You must specify a reason. Note that you
+			can only cancel jobs you started unless you have administrator rights.
+		`),
+		CommandRun: wrapCommand(p, func() pinpointCommand {
+			return &cancelJob{}
+		}),
+	}
+}
+
+func (cj *cancelJob) RegisterFlags(p Param) {
+	cj.baseCommandRun.RegisterFlags(p)
+	cj.Flags.StringVar(&cj.name, "name", "", text.Doc(`
+		Required; the name of the job to Cancel.
+		Example: "-name=XXXXXXXXXXXXXX"
+	`))
+	cj.Flags.StringVar(&cj.reason, "reason", "", text.Doc(`
+		Required; the reason you are cancelling the job.
+	`))
+}
+
+func (cj *cancelJob) Run(ctx context.Context, a subcommands.Application, args []string) error {
+	if cj.name == "" || cj.reason == "" {
+		return errors.Reason("must set -name and -reason").Err()
+	}
+
+	c, err := cj.pinpointClient(ctx)
+	if err != nil {
+		return err
+	}
+
+	req := &pinpoint.CancelJobRequest{
+		Name:   pinpoint.LegacyJobName(cj.name),
+		Reason: cj.reason,
+	}
+	resp, err := c.CancelJob(ctx, req)
+	if err != nil {
+		return errors.Annotate(err, "failed during CancelJob").Err()
+	}
+	out := prototext.MarshalOptions{Multiline: true}.Format(resp)
+	fmt.Println(out)
+	return nil
+}
