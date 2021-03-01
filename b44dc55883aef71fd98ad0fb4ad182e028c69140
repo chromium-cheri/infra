@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "581de222_4b890b29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-01T23:29:04Z",
+      "side": 1,
+      "message": "In server_test.go we have a way to set up a mock legacy service, and we can simulate failures/success scenarios. Adding test cases there would be sufficient.",
+      "parentUuid": "6afd44a7_09f5f6d7",
+      "revId": "b44dc55883aef71fd98ad0fb4ad182e028c69140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "085a4bc0_c8f89bb0",
         "filename": "go/src/infra/chromeperf/pinpoint/server/server.go",
         "patchSetId": 1
