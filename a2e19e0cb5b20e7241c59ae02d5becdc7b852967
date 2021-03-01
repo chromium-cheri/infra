@@ -16,6 +16,24 @@
       "message": "Please change the corresponding tests.",
       "revId": "a2e19e0cb5b20e7241c59ae02d5becdc7b852967",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8b6a6c_3a168e7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-03-01T20:33:46Z",
+      "side": 1,
+      "message": "Refactored tests a bit. Though I don\u0027t think it makes sense to test against a constant",
+      "parentUuid": "b7a98625_d9ee81ff",
+      "revId": "a2e19e0cb5b20e7241c59ae02d5becdc7b852967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
