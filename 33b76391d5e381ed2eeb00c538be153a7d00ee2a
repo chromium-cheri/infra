@@ -134,6 +134,30 @@
       },
       "revId": "33b76391d5e381ed2eeb00c538be153a7d00ee2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "126f9806_ce3245b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-01T05:13:25Z",
+      "side": 1,
+      "message": "\u003e \u003e Just so this is clear to me -- this is how the dependencies will look like in the codebase?\n\u003e \u003e \n\u003e \n\u003e This would be the \u0027source of truth\u0027 location of the files. The import path (in go code) would just be \"go.chromium.org/infra/blah\", which is what you\u0027d expect.\n\u003e \n\u003e \"go.chromium.org/infra/blah\" SHOULD redirect to the correct docs location when hit from a browser. Probably.\n\u003e \n\nAh, that would be good.\n\n\u003e \u003e If that\u0027s the case then I\u0027m deeply uncomfortable with dependencies that look like this in the codebase. It\u0027s going to be very hard to convince a lot of folks that this would be workable?\n\u003e \u003e \n\u003e \u003e How hard would it be for us to have a proper proxy in place for this? Maybe something like a reverse proxy that has a static mapping between a module URL and these fully expanded names (so that we don\u0027t have to write those out fully)? Or are we saying these already exist and we just use `go.chromium.org/...` dependencies and they should \"just work\" -- in that case I think we\u0027re fine?\n\u003e \u003e \n\u003e \u003e I see that this change is pretty large, and that we may need to actually communicate this early, but I\u0027m supportive of this direction if this means we can get away from relying solely on the GOPATH approach in the future.\n\u003e \u003e \n\u003e \u003e PS. Where is the vanity config for the dependencies?\n\u003e \n\u003e This is in a different repo (infra_internal, I think).\n\u003e \n\u003e \n\u003e Another problem which vadimsh pointed out to me after I uploaded this CL is that even though the go meta import docs claim that subdirectories work for redirection, this is unlikely to work for GOPATH based sources (which this would still be, even in this state). This means that `pkg.go.dev` (aka `godoc.org`) would likely work, but `go get` and `go install` would not. To fix this the repos would have to be converted somehow to use modules.\n\nWhen you say the repos, did you mean the individual \"modules\"? The ones that will be defined here?\n\nIn my limited understanding of this, maybe we need the DAG of the dependencies and start with the \"terminal\" modules so that we can create the modules in that order? I\u0027m not sure yet whether that\u0027s possible having multiple modules in the same repo depending on each other in the same change...",
+      "parentUuid": "be837c22_43168a97",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 77
+      },
+      "revId": "33b76391d5e381ed2eeb00c538be153a7d00ee2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
