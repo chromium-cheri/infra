@@ -619,6 +619,15 @@ func (is *InventoryServerImpl) UpdateAssets(ctx context.Context, req *api.AssetL
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
+
+	if config.Get(ctx).GetRouting().GetUpdateAssets() {
+		// Pipe update to UFS
+		ufsClient, err := ufs.GetUFSClient(ctx)
+		if err != nil {
+			return nil, errors.Annotate(err, "UpdateAssets - [UFS] Failed to get UFS RPC instance").Err()
+		}
+		return ufs.UpdateAssets(ctx, ufsClient, req.GetAsset()), nil
+	}
 	res, err := datastore.UpdateAssets(ctx, req.Asset)
 	passed, failed := seperateAssetResults(res)
 	response = &api.AssetResponse{
