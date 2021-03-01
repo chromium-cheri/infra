@@ -16,6 +16,24 @@
       "message": "I\u0027m actually not sure how to test this at the moment - when running locally, apparently the appropriate credentials are not passed because I get a \"User not authenticated\" error from the legacy service. Any tips? I\u0027m fine to commit-and-iterate if it comes to that, but admittedly it\u0027s not ideal.",
       "revId": "b44dc55883aef71fd98ad0fb4ad182e028c69140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6afd44a7_09f5f6d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-01T22:20:08Z",
+      "side": 1,
+      "message": "(unresolved)",
+      "parentUuid": "689793bc_3bb7d296",
+      "revId": "b44dc55883aef71fd98ad0fb4ad182e028c69140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
