@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58aa5757_73cae70e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2021-03-01T19:00:34Z",
+      "side": 1,
+      "message": "LGTM % comments\n(the code is reviewed in cl/356352576).",
+      "revId": "185a18d6539dc8ff6badfb790b28292a96567edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e628c2a3_e115d9ce",
+        "filename": "stats-ui/sql/cq_builder_metrics/cq_builder_metrics_week.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2021-03-01T19:00:34Z",
+      "side": 1,
+      "message": "Typo? Seems not there in cl/356352576 and other sql files.",
+      "range": {
+        "startLine": 11,
+        "startChar": 11,
+        "endLine": 11,
+        "endChar": 13
+      },
+      "revId": "185a18d6539dc8ff6badfb790b28292a96567edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e34901d3_f95e8cb3",
+        "filename": "stats-ui/sql/cq_builder_metrics/cq_builder_metrics_week.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2021-03-01T19:00:34Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 14,
+        "startChar": 52,
+        "endLine": 14,
+        "endChar": 54
+      },
+      "revId": "185a18d6539dc8ff6badfb790b28292a96567edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
