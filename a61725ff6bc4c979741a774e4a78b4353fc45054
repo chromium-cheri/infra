@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f24fe66_a3260bcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1478595
+      },
+      "writtenOn": "2021-03-01T23:29:08Z",
+      "side": 1,
+      "message": "LGTM, but I\u0027d like Sean or someone else to review as I\u0027m not sure if there\u0027s some underlying change in this proto files that could cause trouble.",
+      "revId": "a61725ff6bc4c979741a774e4a78b4353fc45054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
