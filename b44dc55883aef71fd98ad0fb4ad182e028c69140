@@ -34,6 +34,46 @@
       "parentUuid": "689793bc_3bb7d296",
       "revId": "b44dc55883aef71fd98ad0fb4ad182e028c69140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "085a4bc0_c8f89bb0",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-01T23:18:36Z",
+      "side": 1,
+      "message": "Test?",
+      "revId": "b44dc55883aef71fd98ad0fb4ad182e028c69140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dfc7bc1_4e01808d",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-01T23:18:36Z",
+      "side": 1,
+      "message": "Cancel requires that a user is authenticated. The `getRequestingUserEmail()` function does the request header validation. See how we\u0027re doing it with ScheduleJob(...)",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 1
+      },
+      "revId": "b44dc55883aef71fd98ad0fb4ad182e028c69140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
