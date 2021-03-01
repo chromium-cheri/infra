@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9802d6f6_cf02d10d",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-03-01T16:53:59Z",
+      "side": 1,
+      "message": "dropping this down since we\u0027ll quickly get up to that 2 minute limit with 100 possible retries, and 2 mins seems like a lot of extra time to impose on each retry",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 33
+      },
+      "revId": "49ad2c03c3f3c241b616578a4acf13eba009672b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
