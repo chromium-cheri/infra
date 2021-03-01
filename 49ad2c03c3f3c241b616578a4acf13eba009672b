@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6d7a4b45_4e7a6b23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1478595
+      },
+      "writtenOn": "2021-03-01T17:01:06Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "49ad2c03c3f3c241b616578a4acf13eba009672b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9802d6f6_cf02d10d",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
         "patchSetId": 1
