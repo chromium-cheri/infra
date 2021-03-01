@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66a6a2ca_7a972073",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/external/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-01T18:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57a00437_4c89e89e",
+      "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41c8389c_f965f941",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-26T04:02:34Z",
       "side": 1,
       "message": "If this is not given, error out. We cant have an asset/Machine without board.",
+      "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d952c115_8659f574",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/external/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-01T18:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41c8389c_f965f941",
       "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68240226_159d3dce",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/external/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-01T18:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be2cf751_7bc39d44",
+      "range": {
+        "startLine": 395,
+        "startChar": 14,
+        "endLine": 395,
+        "endChar": 40
+      },
+      "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e057e6f_93c5cb53",
@@ -71,6 +131,24 @@
       "writtenOn": "2021-02-26T04:02:34Z",
       "side": 1,
       "message": "If this is not given, error out. We cant have an asset/Machine without model.",
+      "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a5c4fe2_1d90736e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/external/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-01T18:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e057e6f_93c5cb53",
       "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b648652_b3d4b3a1",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/external/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-01T18:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9739c9e6_c26a7135",
+      "range": {
+        "startLine": 398,
+        "startChar": 14,
+        "endLine": 398,
+        "endChar": 40
+      },
+      "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27d7e610_1f2141d1",
@@ -115,6 +217,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58b328d7_4c5c53bd",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/external/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-01T18:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27d7e610_1f2141d1",
+      "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58a92c44_e232235a",
@@ -128,6 +248,24 @@
       "writtenOn": "2021-02-26T23:01:28Z",
       "side": 1,
       "message": "MachineLSEId: mlse.GetName()",
+      "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e72098_a8f2770c",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/external/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-01T18:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58a92c44_e232235a",
       "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -184,6 +322,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab37689_2a6300c8",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-01T18:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5724b5d1_dd1a8591",
+      "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff46e466_cc272442",
@@ -197,6 +353,24 @@
       "writtenOn": "2021-02-26T04:02:34Z",
       "side": 1,
       "message": "osctx, err :\u003d ufsutil.SetupDatastoreNamespace(ctx, ufsutil.OSNamespace)\n\t\tif err !\u003d nil {\n\t\t\treturn nil, err\n\t\t}",
+      "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26d4259e_068cf603",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-01T18:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff46e466_cc272442",
       "revId": "f39b0384fa25f9eb0ff1a5b98cecbd45fce1d11d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
