@@ -246,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53aa2bc6_7d81d716",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-01T23:32:13Z",
+      "side": 1,
+      "message": "SGTM -- that can be a follow-on. 😊",
+      "parentUuid": "67078d6c_49a58601",
+      "range": {
+        "startLine": 215,
+        "startChar": 2,
+        "endLine": 216,
+        "endChar": 76
+      },
+      "revId": "bfb0f8f325aff7bdaab61388071c756b8b08048f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a5180f1_ae1edcff",
