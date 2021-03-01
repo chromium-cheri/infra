@@ -135,6 +135,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44e7ea37_995bdb3f",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-01T13:04:32Z",
+      "side": 1,
+      "message": "Note, in https://chromium-review.googlesource.com/c/catapult/+/2727169 we now support a rudimentary filter expression mechanism using exact equality. When that lands we\u0027ll start supporting things like:\n\n- user\u003d\u003csome-value\u003e\n- configuration\u003d\u003csome-value\u003e\n\nWe can \"AND\" these together:\n\n- user\u003d\u003csome-value\u003e AND configuration\u003d\u003csome-value\u003e\n\nWhat\u0027s missing is pagination and potentially more complex queries (ranges and status for example, which are not straightforward yet to look up).",
+      "range": {
+        "startLine": 215,
+        "startChar": 2,
+        "endLine": 216,
+        "endChar": 76
+      },
+      "revId": "bfb0f8f325aff7bdaab61388071c756b8b08048f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a5180f1_ae1edcff",
         "filename": "go/src/infra/chromeperf/pinpoint/server/server.go",
         "patchSetId": 2
