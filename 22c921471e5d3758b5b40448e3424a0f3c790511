@@ -16,6 +16,24 @@
       "message": "namespace",
       "revId": "22c921471e5d3758b5b40448e3424a0f3c790511",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b306fe3_ded62a2c",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-01T19:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7eb5ced_bc5e97fa",
+      "revId": "22c921471e5d3758b5b40448e3424a0f3c790511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
