@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27034a2d_b75f166b",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-01T20:12:39Z",
+      "side": 1,
+      "message": "The reason I would use the GetField method as opposed to just accessing the Field directly is that GetField will work \"correctly\" (return the zero value) if the proto pointer you\u0027re calling it on is nil.\n\nBut... I don\u0027t see the situation where \u0027result\u0027 would be nil here, so there\u0027s not really a reason I see to use the getter; I\u0027m not quite sure why I used the getters :) \n\nSo, good question! I\u0027ve moved it to direct field accesses since there\u0027s no reason to use the getters.",
+      "parentUuid": "c87f79ca_d9baa06f",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 21,
+        "endChar": 56
+      },
+      "revId": "3d50ce7bd6ba446041707e116bd1f6ed06c6e4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0ad0dce_e4725e42",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-26T23:00:04Z",
       "side": 1,
       "message": "What does this do when `dstFile` already exists?\n\nOne of the patterns we\u0027ve employed in the client is the use of temporary files as \"staging\" areas then doing an \"atomic swap\" (see some functions in the token cache for doing this). In this case for ergonomics, we\u0027d want to consider whether the user wants us to overwrite the destination, or by default make a backup of the file being overwritten.\n\nThe general pattern is like this:\n\n- Create a temporarily-named file in a staging area somewhere, usually in a temporary directory\n- Attempt to populate that file\n- If for any reason we fail, the temporary file is deleted and return an error\n- Move the temporary file into the desired name\n\nWe do this for a couple of reasons:\n\n1. Avoid concurrent invocations from trampling on the data, causing corruption\n2. Be more robust to failure in the write process, avoiding incomplete results",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "3d50ce7bd6ba446041707e116bd1f6ed06c6e4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef835e07_cd128d17",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-01T20:12:39Z",
+      "side": 1,
+      "message": "\u003e What does this do when `dstFile` already exists?\n\nAny existing file is truncated before we write to it, so it\u0027ll overwrite (http://go/godoc/os/#Create).\n\nI was not really sure about the best user experience for this, so I just opted to document that we overwrite any existing files in the flag description ;)  but I\u0027m happy to think through a better UX.\n\nI think creating a backup of a file that already exists is not ideal, because that\u0027s an extra can of worms of how to do that exactly. I think I\u0027d prefer to fail the download operation in that case rather than move people\u0027s files around for them.\n\nIf you\u0027d like to hash it out a little more right now, let\u0027s have a short meeting today to discuss. Otherwise, I suggest we drop a TODO to revisit the UX here and get some user feedback before spending more time on it.\n\n\u003e \"atomic swap\"\n\nDone, though note that Go doesn\u0027t seem to have a cross-platform way to \"rename file but fail if the destination file already exists\" so there is still a race window where we would overwrite someone\u0027s file by accident, though at least it wouldn\u0027t become corrupted. This is usually why I go with using the standard routes for creating files and using O_EXCL (passed to os.OpenFile) when I don\u0027t want to overwrite the file; that should solve any issues related to concurrent invocations as well. We can always revisit if the atomic swap causes problems in practice.",
+      "parentUuid": "b0ad0dce_e4725e42",
       "range": {
         "startLine": 30,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "854e4609_ad02678c",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-01T20:12:39Z",
+      "side": 1,
+      "message": "These errors are not very good, thank you very much for pointing it out. I even have the ordering of the format parameters wrong... sorry for the sloppy. I\u0027ve updated the error texts to be more precise and only include relevant values.\n\nAs far as I know, there isn\u0027t really a consensus about whether callers or callees should add parameter information into errors. In fact, I happen to know that this storage library does not annotate its errors very well, which is why I\u0027m adding some relevant info here :)\n\nI personally think that (in general) a callee should not care whether the caller has the information too when considering which values to add to an error message: a caller doesn\u0027t really know which parameters are relevant for a given error from a callee (e.g. no need to talk about the GCS bucket if the error is about creating a local file), so the caller would be forced to add all of the information it passed to the callee which can be both quite verbose and misleading. Also, from a repetition perspective, other than for one-off helper functions usually there are more callers of a function than the count of return statements in said function, so it is often less repetition in the long run to have the duplication all close together in a function rather than to spread around that repetition across a codebase to all the random callers.",
+      "parentUuid": "4f7f23db_0c272ffc",
+      "range": {
+        "startLine": 40,
+        "startChar": 55,
+        "endLine": 40,
+        "endChar": 81
+      },
+      "revId": "3d50ce7bd6ba446041707e116bd1f6ed06c6e4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9189a3d1_4e187aac",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-02-26T23:00:04Z",
       "side": 1,
       "message": "Just wondering aloud, it is possible to re-use this client when we start supporting downloading results from a list of jobs? Probably not to change right now, just for my curiosity.",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 35
+      },
+      "revId": "3d50ce7bd6ba446041707e116bd1f6ed06c6e4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3df8428c_b7949953",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-01T20:12:39Z",
+      "side": 1,
+      "message": "I\u0027m sure we can figure out how to reuse the client when it comes to that. I\u0027m not quite sure what the API would look like for that anyway, but at this point I\u0027m thinking we\u0027d just change doDownloadResults to take a list of jobs instead, so yeah we\u0027d just reuse the client in this function.",
+      "parentUuid": "9189a3d1_4e187aac",
       "range": {
         "startLine": 78,
         "startChar": 1,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad91b447_1a539cb5",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-01T20:12:39Z",
+      "side": 1,
+      "message": "I usually try to avoid storing variables whose nil value implements error because then it becomes easy to accidentally fall into the trap of https://golang.org/doc/faq#nil_error. Kinda just a defensive programming tactic. But I don\u0027t feel strongly, so done.\n\nI would prefer to avoid LazyMultiError: it seems like a lot of abstraction for something that is as simple as a list of errors. As per http://go/go-style/guide#least-mechanism, I\u0027d vote to do the simple thing since it\u0027s sufficient.\n\nLet me know if you feel strongly here, but LazyMultiError just seems much more complicated yet in this case it gives me the exact same functionality as using a regular MultiError. I guess there\u0027s an argument that LazyMultiError prevents the nil_error issue I raised, but so does using []error directly, so if the nil_error issue is a big enough concern I\u0027d prefer []error over LazyMultiError since []error is a simple, core-language construct.",
+      "parentUuid": "4f5ac1b4_6edaf56e",
+      "range": {
+        "startLine": 84,
+        "startChar": 10,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "3d50ce7bd6ba446041707e116bd1f6ed06c6e4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b13e55c_c0eb21a9",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-02-26T23:00:04Z",
       "side": 1,
       "message": "On windows it seems the way to do this is with the `start` command. I don\u0027t know how much effort you want to put into this though.\n\nhttps://www.quora.com/What-is-the-equivalent-of-xdg-open-on-Windows\n\nIf you also want to support macOS, it seems this is called `open`.",
+      "range": {
+        "startLine": 94,
+        "startChar": 26,
+        "endLine": 94,
+        "endChar": 36
+      },
+      "revId": "3d50ce7bd6ba446041707e116bd1f6ed06c6e4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "300717a9_32adeb7e",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-01T20:12:39Z",
+      "side": 1,
+      "message": "At this point I\u0027d like to just get the simple functionality working for linux and when more people start using it then we can get more support for non-linux.\n\nFWIW I\u0027d prefer using a library (https://github.com/skratchdot/open-golang) instead of doing this myself since it\u0027s a little niche and I don\u0027t have the devices to test everything. If that library or an equivalent it were already vendored into the infra tree I\u0027d just use it now, but at the moment I can\u0027t find that library nor an equivalent so I\u0027d vote to defer for now.\n\nAs always, let me know if you feel strongly.",
+      "parentUuid": "1b13e55c_c0eb21a9",
       "range": {
         "startLine": 94,
         "startChar": 26,
