@@ -281,6 +281,30 @@
       },
       "revId": "3d50ce7bd6ba446041707e116bd1f6ed06c6e4ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ecd29ad_6468c39e",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-01T23:13:44Z",
+      "side": 1,
+      "message": "Oh cool, #TIL. Yes, let\u0027s do that in a later CL. It shouldn\u0027t be too hard to get a new vendored library. Let\u0027s sync on that later.",
+      "parentUuid": "300717a9_32adeb7e",
+      "range": {
+        "startLine": 94,
+        "startChar": 26,
+        "endLine": 94,
+        "endChar": 36
+      },
+      "revId": "3d50ce7bd6ba446041707e116bd1f6ed06c6e4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
