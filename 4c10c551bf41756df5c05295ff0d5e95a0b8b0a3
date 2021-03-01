@@ -16,6 +16,52 @@
       "message": "Oh whoops, we had definitely talked about a nicer UX than this. WIP again.",
       "revId": "4c10c551bf41756df5c05295ff0d5e95a0b8b0a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47fcae8d_a8aab569",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-01T23:24:29Z",
+      "side": 1,
+      "message": "Consider using the positional arguments as the reason instead?",
+      "range": {
+        "startLine": 186,
+        "startChar": 37,
+        "endLine": 186,
+        "endChar": 62
+      },
+      "revId": "4c10c551bf41756df5c05295ff0d5e95a0b8b0a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2f1a8bc_6757faa5",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-01T23:24:29Z",
+      "side": 1,
+      "message": "Consider writing out a link to the job through the legacy URL and whether it\u0027s successful. Something like:\n\n```\nJob cancelled, see https://...\n```",
+      "range": {
+        "startLine": 227,
+        "startChar": 1,
+        "endLine": 228,
+        "endChar": 17
+      },
+      "revId": "4c10c551bf41756df5c05295ff0d5e95a0b8b0a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
