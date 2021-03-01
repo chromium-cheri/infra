@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc5f1699_2e38c290",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-01T20:25:35Z",
+      "side": 1,
+      "message": "Yes, duh, thank you :) I remembering getting stuck when typing this out for some reason, I don\u0027t know why I confused myself.",
+      "parentUuid": "2614f5ac_aecbaa4c",
+      "range": {
+        "startLine": 161,
+        "startChar": 7,
+        "endLine": 161,
+        "endChar": 29
+      },
+      "revId": "bfb0f8f325aff7bdaab61388071c756b8b08048f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e909f897_44bf8333",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdbc9ff9_a7d97f1d",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-01T20:25:35Z",
+      "side": 1,
+      "message": "Done. (I have a longer comment on why I defaulted to not doing this in the other CL.)",
+      "parentUuid": "e909f897_44bf8333",
+      "range": {
+        "startLine": 246,
+        "startChar": 10,
+        "endLine": 246,
+        "endChar": 17
+      },
+      "revId": "bfb0f8f325aff7bdaab61388071c756b8b08048f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e88810b_76cc6f5a",
@@ -94,6 +142,24 @@
       "writtenOn": "2021-02-26T23:30:01Z",
       "side": 1,
       "message": "var errs errors.MultiError\n\nbut stepping back, this case looks like a perfect candidate for https://pkg.go.dev/chromium.googlesource.com/external/github.com/luci/luci-go.git/common/errors#LazyMultiError",
+      "revId": "bfb0f8f325aff7bdaab61388071c756b8b08048f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd62778d_626ad351",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-01T20:25:35Z",
+      "side": 1,
+      "message": "Done for MultiError.\n\nI would prefer to avoid LazyMultiError (same reason as here: https://crrev.com/c/2717545/4..6/go/src/infra/chromeperf/pinpoint/cli/results.go#b84)\n\nLet me know if you feel strongly.",
+      "parentUuid": "8e88810b_76cc6f5a",
       "revId": "bfb0f8f325aff7bdaab61388071c756b8b08048f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -156,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67078d6c_49a58601",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-01T20:25:35Z",
+      "side": 1,
+      "message": "Nice! I had seen the prior one for filtering based on email. I\u0027m going to hold off implementing the filter for a future CL unless you feel strongly about doing it sooner.",
+      "parentUuid": "44e7ea37_995bdb3f",
+      "range": {
+        "startLine": 215,
+        "startChar": 2,
+        "endLine": 216,
+        "endChar": 76
+      },
+      "revId": "bfb0f8f325aff7bdaab61388071c756b8b08048f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a5180f1_ae1edcff",
@@ -193,6 +283,30 @@
       "side": 1,
       "message": "The legacy service doesn\u0027t respond with a 404 though for empty responses, which is why this is the case here. Because we\u0027re proxying requests, any failures encountered from the legacy service would be considered internal.\n\nWhen we implement the replacement for the current legacy service, then we can have more nuance on listing jobs.",
       "parentUuid": "1a5180f1_ae1edcff",
+      "range": {
+        "startLine": 240,
+        "startChar": 28,
+        "endLine": 240,
+        "endChar": 42
+      },
+      "revId": "bfb0f8f325aff7bdaab61388071c756b8b08048f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d52d5ff3_e872ef8c",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-01T20:25:35Z",
+      "side": 1,
+      "message": "Thanks for the comment Dean, that was my thought as well. Let us know if you have any other comments for this, Nodir.",
+      "parentUuid": "4ed30ba0_eea073da",
       "range": {
         "startLine": 240,
         "startChar": 28,
