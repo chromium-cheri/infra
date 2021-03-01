@@ -16,6 +16,23 @@
       "message": "lgtm (but no test changes?)",
       "revId": "9d56e1ab0c728304056a6eccd6a26a49d37122c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce71e9db_66eac5fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-03-01T18:51:13Z",
+      "side": 1,
+      "message": "I was expecting some changes in the expectation as we removed cipd.ensure, which I believe is a step that will show up there? Tried to CQ+1 to see, but 😞",
+      "revId": "9d56e1ab0c728304056a6eccd6a26a49d37122c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
