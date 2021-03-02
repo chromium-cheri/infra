@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eed84cf_55b79625",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2021-03-02T01:49:51Z",
+      "side": 1,
+      "message": "This impacts: EZT issue entry, Endpoints API, alert2issue, and will impact MakeIssueFromTemplate                                                      when that\u0027s implemented.\n\nDemo: https://38794-49a1028-tainted-kweng-monorail-9116-dot-monorail-dev.appspot.com/p/monkeyrail/issues/entry?components\u003ddonotuse\n\n1. Try to submit with component \"donotuse\", which is defined as a deprecated component in the monkeyrail project.\n2. Expect submission to fail and to see \"Undefined or deprecated component\" under the components field.",
+      "revId": "c6af6a03bb18841651c3b671fbff7b013710b183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
