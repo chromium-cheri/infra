@@ -61,6 +61,9 @@ message Config {
 
   // UFS routing control
   UfsRouting routing = 19;
+
+  // UFS datastore endpoint
+  string ufs_datastore = 20;
 }
 
 // Next tag: 6

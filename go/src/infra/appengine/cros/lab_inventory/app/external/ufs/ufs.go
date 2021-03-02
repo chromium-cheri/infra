@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	"cloud.google.com/go/datastore"
 	proto "github.com/golang/protobuf/proto"
 	"go.chromium.org/chromiumos/infra/proto/go/device"
 	"go.chromium.org/chromiumos/infra/proto/go/lab"
@@ -29,6 +30,9 @@ import (
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufschromeoslab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
+	ufsinventory "infra/unifiedfleet/app/model/inventory"
+	ufsregistration "infra/unifiedfleet/app/model/registration"
+	ufsstate "infra/unifiedfleet/app/model/state"
 	ufsutil "infra/unifiedfleet/app/util"
 )
 
@@ -43,6 +47,43 @@ type DutStateData struct {
 	DutState   *lab.DutState
 	UpdateTime *timestamppb.Timestamp
 }
+
+// MachineEntity is a datastore entity that tracks Machine.
+type MachineEntity struct {
+	_kind string `gae:"$kind,Machine"`
+	// ufspb.Machine.Name
+	ID string `gae:"$id"`
+	// ufspb.Machine cannot be directly used as it contains pointer.
+	Machine []byte `gae:",noindex"`
+}
+
+/*
+// MachineLSEEntity is a datastore entity that tracks MachineLSE.
+type MachineLSEEntity struct {
+	_kind string `gae:"$kind,MachineLSE"`
+	ID    string `gae:"$id"`
+	// ufspb.MachineLSE cannot be directly used as it contains pointer.
+	MachineLSE []byte `gae:",noindex"`
+}*/
+
+// GetProto returns the unmarshaled Machine.
+func (e *MachineEntity) GetProto() (proto.Message, error) {
+	var p ufspb.Machine
+	if err := proto.Unmarshal(e.Machine, &p); err != nil {
+		return nil, err
+	}
+	return &p, nil
+}
+
+/*
+// GetProto returns the unmarshaled MachineLSE.
+func (e *MachineLSEEntity) GetProto() (proto.Message, error) {
+	var p ufspb.MachineLSE
+	if err := proto.Unmarshal(e.MachineLSE, &p); err != nil {
+		return nil, err
+	}
+	return &p, nil
+}*/
 
 // UpdateUFSDutState updates dutmeta, labmeta and dutstate in UFS
 func UpdateUFSDutState(ctx context.Context, req *api.UpdateDutsStatusRequest) ([]*api.DeviceOpResult, []*api.DeviceOpResult, error) {
@@ -248,85 +289,96 @@ func GetUFSDutStateForDevices(ctx context.Context, ufsClient external.UFSClient,
 }
 
 // GetAllUFSDevicesData Gets all the MachineLSEs and Machines from UFS and returns invV2 Devices and updatedtime.
-func GetAllUFSDevicesData(ctx context.Context, ufsClient external.UFSClient) ([]*DeviceData, error) {
-	ctx = SetupOSNameSpaceContext(ctx)
-	var devicesData []*DeviceData
-	idToMachine := make(map[string]*ufspb.Machine, 0)
-	for curPageToken := ""; ; {
-		req := &ufsapi.ListMachinesRequest{
-			PageSize:  1000,
-			PageToken: curPageToken,
-		}
-		res, err := ufsClient.ListMachines(ctx, req)
-		if err != nil {
-			return nil, errors.Annotate(err, "Failed to get Machines from UFS").Err()
-		}
-		for _, machine := range res.GetMachines() {
-			machine.Name = ufsutil.RemovePrefix(machine.Name)
-			idToMachine[machine.GetName()] = machine
-		}
-		if res.GetNextPageToken() == "" {
-			break
-		}
-		curPageToken = res.GetNextPageToken()
+func GetAllUFSDevicesData(iv2ctx context.Context) ([]*DeviceData, error) {
+	client, err := datastore.NewClient(iv2ctx, config.Get(iv2ctx).GetUfsDatastore())
+	if err != nil {
+		return nil, err
 	}
-	for curPageToken := ""; ; {
-		req := &ufsapi.ListMachineLSEsRequest{
-			PageSize:  1000,
-			PageToken: curPageToken,
+	// In UFS read from 'os' namespace
+	ctx, err := ufsutil.SetupDatastoreNamespace(iv2ctx, ufsutil.OSNamespace)
+	if err != nil {
+		return nil, err
+	}
+	var machineEntities []*MachineEntity
+	_, err = client.GetAll(ctx, datastore.NewQuery(ufsregistration.MachineKind).Namespace(ufsutil.OSNamespace), &machineEntities)
+	if err != nil {
+		logging.Errorf(ctx, "Failed to query from datastore: %s", err)
+		return nil, err
+	}
+	logging.Debugf(ctx, "Found %d machineEntities", len(machineEntities))
+	idToMachine := make(map[string]*ufspb.Machine, 0)
+	for _, entity := range machineEntities {
+		pm, perr := entity.GetProto()
+		if perr != nil {
+			logging.Errorf(ctx, "Failed to unmarshal proto: %s", perr)
+			continue
 		}
-		res, err := ufsClient.ListMachineLSEs(ctx, req)
-		if err != nil {
-			return nil, errors.Annotate(err, "Failed to get MachineLSEs from UFS").Err()
+		machine := pm.(*ufspb.Machine)
+		idToMachine[machine.GetName()] = machine
+	}
+
+	var lseEntities []*ufsinventory.MachineLSEEntity
+	_, err = client.GetAll(ctx, datastore.NewQuery(ufsinventory.MachineLSEKind).Namespace(ufsutil.OSNamespace), &lseEntities)
+	if err != nil {
+		logging.Errorf(ctx, "Failed to query from datastore: %s", err)
+		return nil, err
+	}
+	logging.Debugf(ctx, "Found %d lseEntities", len(lseEntities))
+	var devicesData []*DeviceData
+	for _, entity := range lseEntities {
+		pm, perr := entity.GetProto()
+		if perr != nil {
+			logging.Errorf(ctx, "Failed to unmarshal proto: %s", perr)
+			continue
 		}
-		for _, lse := range res.GetMachineLSEs() {
-			lse.Name = ufsutil.RemovePrefix(lse.Name)
-			if len(lse.GetMachines()) == 0 {
-				logging.Errorf(ctx, "no Machine in LSE %s", lse.GetName())
-				continue
+		lse := pm.(*ufspb.MachineLSE)
+		if len(lse.GetMachines()) == 0 {
+			logging.Errorf(ctx, "no Machine in LSE %s", lse.GetName())
+			continue
+		}
+		if machine, found := idToMachine[lse.GetMachines()[0]]; found {
+			deviceData := &DeviceData{
+				Device:     ConstructInvV2Device(machine, lse),
+				UpdateTime: lse.GetUpdateTime(),
 			}
-			if machine, found := idToMachine[lse.GetMachines()[0]]; found {
-				deviceData := &DeviceData{
-					Device:     ConstructInvV2Device(machine, lse),
-					UpdateTime: lse.GetUpdateTime(),
-				}
-				devicesData = append(devicesData, deviceData)
-				continue
-			}
-			logging.Errorf(ctx, "no Machine found %s", lse.GetMachines()[0])
+			devicesData = append(devicesData, deviceData)
+			continue
 		}
-		if res.GetNextPageToken() == "" {
-			break
-		}
-		curPageToken = res.GetNextPageToken()
+		logging.Errorf(ctx, "no Machine found %s", lse.GetMachines()[0])
 	}
 	return devicesData, nil
 }
 
 // GetAllUFSDutStatesData Gets all the DutStateLSEs and DutStates from UFS and returns invV2 DutStates and updatedtime.
-func GetAllUFSDutStatesData(ctx context.Context, ufsClient external.UFSClient) ([]*DutStateData, error) {
-	ctx = SetupOSNameSpaceContext(ctx)
+func GetAllUFSDutStatesData(iv2ctx context.Context) ([]*DutStateData, error) {
+	client, err := datastore.NewClient(iv2ctx, config.Get(iv2ctx).GetUfsDatastore())
+	if err != nil {
+		return nil, err
+	}
+	// In UFS read from 'os' namespace
+	ctx, err := ufsutil.SetupDatastoreNamespace(iv2ctx, ufsutil.OSNamespace)
+	if err != nil {
+		return nil, err
+	}
+	var dutStateEntities []*ufsstate.DutStateEntity
+	_, err = client.GetAll(ctx, datastore.NewQuery(ufsstate.DutStateKind).Namespace(ufsutil.OSNamespace), &dutStateEntities)
+	if err != nil {
+		return nil, err
+	}
+	logging.Debugf(ctx, "Found %d dutStateEntities", len(dutStateEntities))
 	var dutStatesData []*DutStateData
-	for curPageToken := ""; ; {
-		req := &ufsapi.ListDutStatesRequest{
-			PageSize:  1000,
-			PageToken: curPageToken,
+	for _, entity := range dutStateEntities {
+		pm, perr := entity.GetProto()
+		if perr != nil {
+			logging.Errorf(ctx, "Failed to unmarshal proto: %s", perr)
+			continue
 		}
-		res, err := ufsClient.ListDutStates(ctx, req)
-		if err != nil {
-			return nil, errors.Annotate(err, "Failed to get DutStates from UFS").Err()
+		dutState := pm.(*ufschromeoslab.DutState)
+		dutStateData := &DutStateData{
+			DutState:   CopyUFSDutStateToInvV2DutState(dutState),
+			UpdateTime: dutState.GetUpdateTime(),
 		}
-		for _, dutState := range res.GetDutStates() {
-			dutStateData := &DutStateData{
-				DutState:   CopyUFSDutStateToInvV2DutState(dutState),
-				UpdateTime: dutState.GetUpdateTime(),
-			}
-			dutStatesData = append(dutStatesData, dutStateData)
-		}
-		if res.GetNextPageToken() == "" {
-			break
-		}
-		curPageToken = res.GetNextPageToken()
+		dutStatesData = append(dutStatesData, dutStateData)
 	}
 	return dutStatesData, nil
 }

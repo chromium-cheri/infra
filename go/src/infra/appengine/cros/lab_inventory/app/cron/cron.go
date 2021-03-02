@@ -664,14 +664,10 @@ func dumpInventoryDeviceSnapshot(c *router.Context) (err error) {
 			return fmt.Errorf("bq client: %s", err)
 		}
 		labconfigUploader := bqlib.InitBQUploaderWithClient(ctx, client, dataset, fmt.Sprintf("lab$%s", curTimeStr))
-		ufsClient, err := ufs.GetUFSClient(ctx)
-		if err != nil {
-			return fmt.Errorf("UFS client: %s", err)
-		}
 		logging.Debugf(ctx, "getting all Devices from UFS")
-		devicesData, err := ufs.GetAllUFSDevicesData(ctx, ufsClient)
+		devicesData, err := ufs.GetAllUFSDevicesData(ctx)
 		if err != nil {
-			return fmt.Errorf("UFS ListMachine and ListMachineLSE failed: %s", err)
+			return fmt.Errorf("UFS GetAllMachine and GetAllMachineLSE failed: %s", err)
 		}
 		labconfigs := converter.DeviceDataToBQDeviceMsgs(ctx, devicesData)
 		if len(labconfigs) > 0 {
@@ -706,14 +702,10 @@ func dumpInventoryDutStateSnapshot(c *router.Context) (err error) {
 			return fmt.Errorf("bq client: %s", err)
 		}
 		stateUploader := bqlib.InitBQUploaderWithClient(ctx, client, dataset, fmt.Sprintf("stateconfig$%s", curTimeStr))
-		ufsClient, err := ufs.GetUFSClient(ctx)
-		if err != nil {
-			return fmt.Errorf("UFS client: %s", err)
-		}
 		logging.Debugf(ctx, "getting all DutStates from UFS")
-		dutStatesData, err := ufs.GetAllUFSDutStatesData(ctx, ufsClient)
+		dutStatesData, err := ufs.GetAllUFSDutStatesData(ctx)
 		if err != nil {
-			return fmt.Errorf("UFS ListDutState failed: %s", err)
+			return fmt.Errorf("UFS GetAllDutState failed: %s", err)
 		}
 		stateconfigs := converter.DutStateDataToBQDutStateMsgs(ctx, dutStatesData)
 		if len(stateconfigs) > 0 {
@@ -723,6 +715,7 @@ func dumpInventoryDutStateSnapshot(c *router.Context) (err error) {
 			}
 		}
 		logging.Debugf(ctx, "successfully uploaded DutStates(UFS) to bigquery")
+		return nil
 	}
 	logging.Infof(c.Context, "UFS migration NOT done, skipping DutStates(UFS) dump to BQ")
 	return nil
