@@ -16,6 +16,23 @@
       "message": "Updated",
       "revId": "972d88ae358ecc9dfaeab5948d5fef5d861d2818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae7c5e77_2d409757",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2021-03-02T16:19:48Z",
+      "side": 1,
+      "message": "I thought it might be ok to have go code outside of go/src but I see we don\u0027t have any right now (and we aren\u0027t using modules yet). Since there\u0027s an appengine piece as a follow up I think it would be best to move it there now.\n\nI want to be helpful about integrating with the go/src ecosystem so I\u0027m patching this in to see what suggestions I can give.\n\ncc\u0027ing vadimsh who made all of our Go setup work.",
+      "revId": "972d88ae358ecc9dfaeab5948d5fef5d861d2818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
