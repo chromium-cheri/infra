@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a274e97_974039b3",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/metrics/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2021-03-02T20:18:43Z",
+      "side": 1,
+      "message": "oh I missed that. fixed by adding a \"host\" field.",
+      "parentUuid": "0e195e12_91aab220",
+      "range": {
+        "startLine": 20,
+        "startChar": 16,
+        "endLine": 20,
+        "endChar": 20
+      },
+      "revId": "04e84d5692b4d91b9ad9883f0a9969905d4bbae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d40b334f_c4a084c7",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d525c699_a84705b7",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/metrics/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2021-03-02T20:18:43Z",
+      "side": 1,
+      "message": "i see. i replaced it with \"review_type\".",
+      "parentUuid": "d40b334f_c4a084c7",
+      "range": {
+        "startLine": 21,
+        "startChar": 16,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "04e84d5692b4d91b9ad9883f0a9969905d4bbae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cb67d55_a27ecda8",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-02-25T17:25:18Z",
       "side": 1,
       "message": "Same as above: maybe call this \"reviewType\"? since pattern makes me think of our allowed patterns",
+      "range": {
+        "startLine": 87,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 15
+      },
+      "revId": "04e84d5692b4d91b9ad9883f0a9969905d4bbae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef7a3d59_b70b288f",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/reviewer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2021-03-02T20:18:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cb67d55_a27ecda8",
       "range": {
         "startLine": 87,
         "startChar": 5,
