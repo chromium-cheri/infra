@@ -25,6 +25,10 @@ func (e mockEnv) IsBackendHealthy(s string) bool {
 	return e.healthChecker(s)
 }
 
+func (e mockEnv) Close() error {
+	return nil
+}
+
 func TestAssignBackend_dutInASubnet(t *testing.T) {
 	t.Parallel()
 	m := net.CIDRMask(24, 32)
