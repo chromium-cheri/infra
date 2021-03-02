@@ -114,3 +114,7 @@ func (e devserverEnv) IsBackendHealthy(s string) bool {
 	err := exec.Command("ssh", host, "curl", s).Run()
 	return err == nil
 }
+
+func (e devserverEnv) Close() error {
+	return nil
+}

@@ -115,3 +115,7 @@ func (fakeEnv) Subnets() []cache.Subnet {
 func (fakeEnv) IsBackendHealthy(string) bool {
 	return false
 }
+
+func (fakeEnv) Close() error {
+	return nil
+}

@@ -56,6 +56,7 @@ func (s *tlwServer) Close() {
 	s.tMgr.Close()
 	s.tPool.Close()
 	s.lroMgr.Close()
+	s.cFrontend.Close()
 }
 
 func (s *tlwServer) OpenDutPort(ctx context.Context, req *tls.OpenDutPortRequest) (*tls.OpenDutPortResponse, error) {
@@ -132,7 +133,9 @@ func (s *tlwServer) cache(ctx context.Context, parsedURL *url.URL, addr, opName 
 	cs, err := s.cFrontend.AssignBackend(addr, path)
 	if err != nil {
 		log.Printf("CacheForDut: %s", err)
-		s.lroMgr.SetError(opName, status.New(codes.FailedPrecondition, err.Error()))
+		if err := s.lroMgr.SetError(opName, status.New(codes.FailedPrecondition, err.Error())); err != nil {
+			log.Printf("CacheForDut: set error to the operation: %s", err)
+		}
 		return
 	}
 

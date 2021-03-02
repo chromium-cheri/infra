@@ -7,6 +7,7 @@ package cache
 import (
 	"fmt"
 	"hash/fnv"
+	"log"
 	"net"
 )
 
@@ -23,6 +24,9 @@ type Environment interface {
 	// cluster. Health checking for devservers is necessary since they are not
 	// highly available.
 	IsBackendHealthy(string) bool
+	// Close closes the environment.
+	// This function is concurrency safe.
+	Close() error
 }
 
 // Subnet is a network in labs (i.e. test VLAN).
@@ -57,6 +61,13 @@ func (f *Frontend) AssignBackend(dutAddr, filename string) (string, error) {
 		return "", fmt.Errorf("select backend for %q: %s", dutAddr, err)
 	}
 	return c, nil
+}
+
+// Close closes the environment of the frontend.
+func (f *Frontend) Close() {
+	if err := f.env.Close(); err != nil {
+		log.Printf("closing cache frontend: %s", err)
+	}
 }
 
 func (f *Frontend) findSubnet(ip net.IP) (*Subnet, bool) {
