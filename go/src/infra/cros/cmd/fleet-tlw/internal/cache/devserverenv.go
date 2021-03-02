@@ -8,6 +8,7 @@ import (
 	"bufio"
 	"fmt"
 	"io"
+	"log"
 	"net"
 	"net/url"
 	"os"
@@ -32,6 +33,7 @@ func NewDevserverEnv(configFilename string) (Environment, error) {
 	if err != nil {
 		return nil, fmt.Errorf("new devserver env: %s", err)
 	}
+	log.Printf("The caching subnets from devserver config: %#v", s)
 	return devserverEnv{subnets: s}, nil
 }
 
@@ -113,4 +115,8 @@ func (e devserverEnv) IsBackendHealthy(s string) bool {
 	host, _, _ := net.SplitHostPort(u.Host)
 	err := exec.Command("ssh", host, "curl", s).Run()
 	return err == nil
+}
+
+func (e devserverEnv) Close() error {
+	return nil
 }
