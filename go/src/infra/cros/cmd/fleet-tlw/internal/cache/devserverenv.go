@@ -8,6 +8,7 @@ import (
 	"bufio"
 	"fmt"
 	"io"
+	"log"
 	"net"
 	"net/url"
 	"os"
@@ -32,6 +33,7 @@ func NewDevserverEnv(configFilename string) (Environment, error) {
 	if err != nil {
 		return nil, fmt.Errorf("new devserver env: %s", err)
 	}
+	log.Printf("NewDevserverEnv: got these caching subnets from config %s: %s", configFilename, s)
 	return devserverEnv{subnets: s}, nil
 }
 
