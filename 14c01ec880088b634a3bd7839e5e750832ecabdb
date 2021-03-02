@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69953908_028534db",
+        "filename": "3pp/gcloud/install.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-02T23:45:52Z",
+      "side": 1,
+      "message": "would it be possible to reduce copy-pasta a bit, e.g.\n\n  LINUX_EXTRAS\u003d\n  if [ \"$(uname -s)\" \u003d\u003d \"Linux\" ]; then\n    LINUX_EXTRAS\u003d\"cloud-spanner-emulator\"\n  fi\n  ./google-cloud-sdk/bin/gcloud components install -q \\\n     ... \\\n     ${LINUX_EXTRAS}\n\n(assuming it works when LINUX_EXTRAS is empty, I\u0027m no bash expert)\n\n?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "14c01ec880088b634a3bd7839e5e750832ecabdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
