@@ -45,13 +45,7 @@ def RunSteps(api, go_version_variant):
   co.commit_change()
   co.gclient_runhooks()
 
-
   files = co.get_changed_files()
-  is_deps_roll = bool(files.intersection([
-      'DEPS',
-      api.path.join('bootstrap', 'deps.pyl'),
-      api.path.join('go', 'deps.lock')
-  ]))
 
   with api.step.defer_results():
     if api.platform.arch != 'arm':
@@ -77,6 +71,20 @@ def RunSteps(api, go_version_variant):
           co.path.join('infra', 'recipes', 'recipes.py'),
           ['lint'])
 
+  # Skip steps related to Go or CIPD packages if possible. This speeds up
+  # testing of CLs that touch only Python GAE apps.
+  is_deps_roll = bool(files.intersection([
+      'DEPS',
+      api.path.join('bootstrap', 'deps.pyl'),
+      api.path.join('go', 'deps.lock')
+  ]))
+  is_build_change = any(f.startswith('build/') for f in files)
+  is_go_change = any(f.startswith('go/') for f in files)
+
+  if not (is_deps_roll or is_build_change or is_go_change):
+    api.step('skipping Go and CIPD packaging tests', cmd=None)
+    return
+
   # Some third_party go packages on OSX rely on cgo and thus a configured
   # clang toolchain.
   with api.osx_sdk('mac'), co.go_env():
@@ -85,7 +93,7 @@ def RunSteps(api, go_version_variant):
     # Do slow *.cipd packaging tests only when touching build/* or DEPS. This
     # will build all registered packages (without uploading them), and run
     # package tests from build/tests/.
-    if any(f.startswith('build/') for f in files) or is_deps_roll:
+    if is_build_change or is_deps_roll:
       api.python(
           'cipd - build packages',
           co.path.join(patch_root, 'build', 'build.py'),
