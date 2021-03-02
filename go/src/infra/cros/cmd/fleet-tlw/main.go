@@ -6,19 +6,26 @@
 package main
 
 import (
+	"context"
 	"flag"
 	"fmt"
 	"log"
 	"net"
 	"sync"
-
-	"infra/cros/cmd/fleet-tlw/internal/cache"
+	"time"
 
 	"google.golang.org/grpc"
+
+	"google.golang.org/grpc/reflection"
+
+	"infra/cros/cmd/fleet-tlw/internal/cache"
+	ufsapi "infra/unifiedfleet/api/v1/rpc"
 )
 
 var (
-	port = flag.Int("port", 0, "Port to listen to")
+	port            = flag.Int("port", 0, "Port to listen to")
+	ufsService      = flag.String("ufs-service", "ufs.api.cr.dev", "Host of the UFS service")
+	svcAcctJSONPath = flag.String("service-account-json", "", "Path to JSON file with service account credentials to use")
 )
 
 func main() {
@@ -34,10 +41,15 @@ func innerMain() error {
 		log.Fatalf("fleet-tlw: %s", err)
 	}
 	s := grpc.NewServer()
+	reflection.Register(s)
 
-	// TODO (guocb) Fetch caching backends data from UFS after migration to
-	// caching cluster.
-	ce, err := cache.NewDevserverEnv(cache.AutotestConfig)
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	uc, err := ufsapi.NewClient(ctx, ufsapi.ServiceName(*ufsService), ufsapi.ServiceAccountJSONPath(*svcAcctJSONPath), ufsapi.UserAgent("fleet-tlw/3.0.0"))
+	cancel()
+	if err != nil {
+		return err
+	}
+	ce, err := cache.NewUFSEnv(uc)
 	if err != nil {
 		return err
 	}
