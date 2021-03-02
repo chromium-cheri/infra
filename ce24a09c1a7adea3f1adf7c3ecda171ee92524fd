@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c636c1_990211b2",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-03-02T18:58:34Z",
+      "side": 1,
+      "message": "Does this need to go here or can you put this earlier in the for loop:\n\nif zone not in zones_to_test:\n  continue",
+      "revId": "ce24a09c1a7adea3f1adf7c3ecda171ee92524fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
