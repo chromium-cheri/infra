@@ -12,13 +12,15 @@ import (
 	"net"
 	"sync"
 
-	"infra/cros/cmd/fleet-tlw/internal/cache"
-
 	"google.golang.org/grpc"
+
+	"infra/cros/cmd/fleet-tlw/internal/cache"
 )
 
 var (
-	port = flag.Int("port", 0, "Port to listen to")
+	port       = flag.Int("port", 0, "Port to listen to")
+	svcAcct    = flag.String("service-account-json", "", "Path to JSON file with service account credentials to use")
+	ufsService = flag.String("ufs-host", "ufs.api.cr.dev", "Host of the UFS service")
 )
 
 func main() {
@@ -35,9 +37,8 @@ func innerMain() error {
 	}
 	s := grpc.NewServer()
 
-	// TODO (guocb) Fetch caching backends data from UFS after migration to
-	// caching cluster.
-	ce, err := cache.NewDevserverEnv(cache.AutotestConfig)
+	// TODO (guocb): Change to 'NewUFSEnv' after the migration.
+	ce, err := cache.NewMigrationEnv(*ufsService, *svcAcct)
 	if err != nil {
 		return err
 	}
