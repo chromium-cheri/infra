@@ -16,6 +16,23 @@
       "message": "I\u0027m not sure if go/src/infra/cros/internal is the right place to put libraries to be shared between all the cros cmds, but I also don\u0027t know off the top of my head where would be better",
       "revId": "a34fb1424d6480cb56296174095867e850308218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f05480fb_0cbb23f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-03-02T23:47:04Z",
+      "side": 1,
+      "message": "please add a license header to all of the files. Some are missing that",
+      "revId": "a34fb1424d6480cb56296174095867e850308218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
