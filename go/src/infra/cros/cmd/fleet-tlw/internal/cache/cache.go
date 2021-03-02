@@ -16,6 +16,7 @@ type Environment interface {
 	// Subnets returns the caching subnets.
 	// The callers cannot modify the returned slice.
 	// This function is concurrency safe.
+	// Callers must not modify the returned slice.
 	Subnets() []Subnet
 	// IsBackendHealthy checks whether the current backend is healthy.
 	// This function is concurrency safe.
