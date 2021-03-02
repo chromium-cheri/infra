@@ -21,7 +21,7 @@ from proto import user_pb2
 from proto import tracker_pb2
 from services import spam_svc
 from testing import fake
-from mock import Mock
+from mock import Mock, call
 
 
 def assert_unreached():
@@ -409,13 +409,13 @@ class SpamServiceTest(unittest.TestCase):
     user_ids = [3, 4, 5]
     self.spam_service.ExpungeUsersInSpam(self.cnxn, user_ids=user_ids)
 
-    self.spam_service.report_tbl.Delete.assert_called_once_with(
-        self.cnxn, reported_user_id=user_ids, commit=False)
-    delta = {'user_id': framework_constants.DELETED_USER_ID}
-    self.spam_service.report_tbl.Update.assert_called_once_with(
-        self.cnxn, delta, user_id=user_ids, commit=False)
-    self.spam_service.verdict_tbl.Update.assert_called_once_with(
-        self.cnxn, delta, user_id=user_ids, commit=False)
+    self.spam_service.report_tbl.Delete.assert_has_calls(
+        [
+            call(self.cnxn, reported_user_id=user_ids, commit=False),
+            call(self.cnxn, user_id=user_ids, commit=False),
+        ])
+    self.spam_service.verdict_tbl.Delete.assert_called_once_with(
+        self.cnxn, user_id=user_ids, commit=False)
 
   def testLookupIssueVerdicts(self):
     self.spam_service.verdict_tbl.Select = Mock(return_value=[
