@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "367e203d_1eee601e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-02T19:40:25Z",
+      "side": 1,
+      "message": "Please move this code under https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra especially if you plan to add more Go code that uses existing infra or LUCI libraries (and if you plan to use GAE, it likely will).\n\nSee also https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/README.md. \n\nTL;DR: use\n  cd go\n  eval `./env.py`\n\nTo get an environment with a Go version managed by Chops (\u003d\u003d same one as on bots), with all third party dependencies.\n\nAdvantages of that:\n1. No unique snowflakes.\n2. You\u0027ll get automated testing coverage in presubmit/postsubmit.\n3. Other people will more likely be able to build or modify this code.",
+      "revId": "972d88ae358ecc9dfaeab5948d5fef5d861d2818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b11cbbec_e12f95b3",
