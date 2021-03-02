@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6d302c6_af2588cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-02T20:35:28Z",
+      "side": 1,
+      "message": "PTAL\n\nI noticed a Monorail CL getting stuck for \u003e30min waiting for Xcode to be installed. It\u0027s kind of annoying.",
+      "revId": "29db2117a7f4a7984ad48f2650590b0abe3bb1ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
