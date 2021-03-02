@@ -33,6 +33,24 @@
       "message": "case \"dut.camerabox.facing\":\n\t\tcase \"dut.camerabox.light\":",
       "revId": "78ea26a5d58ec48d6da9c03656aa1e5150b02449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "309a3471_5d029da4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-02T21:38:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec0fb1d1_0b51fe29",
+      "revId": "78ea26a5d58ec48d6da9c03656aa1e5150b02449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
