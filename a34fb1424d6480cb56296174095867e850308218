@@ -33,6 +33,23 @@
       "message": "please add a license header to all of the files. Some are missing that",
       "revId": "a34fb1424d6480cb56296174095867e850308218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "553536f3_312d9196",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-03-02T23:49:32Z",
+      "side": 1,
+      "message": "I assume we\u0027re not good to delete the source of these libs? What would it take to do that?",
+      "revId": "a34fb1424d6480cb56296174095867e850308218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
