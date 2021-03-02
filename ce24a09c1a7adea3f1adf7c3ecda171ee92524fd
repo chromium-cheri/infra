@@ -16,6 +16,24 @@
       "message": "Does this need to go here or can you put this earlier in the for loop:\n\nif zone not in zones_to_test:\n  continue",
       "revId": "ce24a09c1a7adea3f1adf7c3ecda171ee92524fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1938e577_507d6015",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-03-02T19:08:10Z",
+      "side": 1,
+      "message": "It needs os_version from 2 lines above.  I could move it up 1 line if you want but figured the indentation flowed better this way.",
+      "parentUuid": "e6c636c1_990211b2",
+      "revId": "ce24a09c1a7adea3f1adf7c3ecda171ee92524fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
