@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0360a9a6_dc4f6f27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-02T05:33:42Z",
+      "side": 1,
+      "message": "Probably want to describe the constraints, like:\n\n- Supports a single job.\n- Verifies whether the job exists first.\n\netc.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "730baa51bdad5861787e66cdc37e37d69fc0907a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51cd3e23_d6957713",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-02T05:33:42Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "730baa51bdad5861787e66cdc37e37d69fc0907a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "626c16c7_716d9279",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-02T05:33:42Z",
+      "side": 1,
+      "message": "I can imagine potentially making this more generic in the future, something that allows commands to confirm whether the user wants to proceed. Maybe useful in the download path too?",
+      "range": {
+        "startLine": 240,
+        "startChar": 1,
+        "endLine": 248,
+        "endChar": 0
+      },
+      "revId": "730baa51bdad5861787e66cdc37e37d69fc0907a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

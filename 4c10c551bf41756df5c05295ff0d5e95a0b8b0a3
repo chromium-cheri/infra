@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eba8b9c_08da0891",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-02T05:33:42Z",
+      "side": 1,
+      "message": "I think wait-job and get-job might be better with the job name being positional arguments (and flags). That also allows us to support multiple jobs quite easily.\n\nIt might even be something we could get from stdin if that becomes useful.\n\nBut the design space here is pretty large and the simplest thing that works is probably good enough for now. 😊",
+      "parentUuid": "b35b445d_5078dad8",
+      "range": {
+        "startLine": 186,
+        "startChar": 37,
+        "endLine": 186,
+        "endChar": 62
+      },
+      "revId": "4c10c551bf41756df5c05295ff0d5e95a0b8b0a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2f1a8bc_6757faa5",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "I\u0027m thinking that if the backend responds that it is cancelled, it better be cancelled ;) but printing out a link is fine with me!\n\nDo you think we should still be printing out the proto value if we are printing a link anyway? I\u0027m not sure, but I\u0027m trending toward including both.",
       "parentUuid": "c2f1a8bc_6757faa5",
+      "range": {
+        "startLine": 227,
+        "startChar": 1,
+        "endLine": 228,
+        "endChar": 17
+      },
+      "revId": "4c10c551bf41756df5c05295ff0d5e95a0b8b0a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c31980_b7a27871",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-02T05:33:42Z",
+      "side": 1,
+      "message": "\u003e I\u0027m thinking that if the backend responds that it is cancelled, it better be cancelled ;) but printing out a link is fine with me!\n\nYes, a job that\u0027s cancelled is definitely cancelled, but the data about it is still available from the service. Printing the link a \"being nice\" and providing additional context if they need it (e.g. if they want to see the state of the queue from there, or look through the logs, etc.).\n\n\u003e \n\u003e Do you think we should still be printing out the proto value if we are printing a link anyway? I\u0027m not sure, but I\u0027m trending toward including both.\n\nI\u0027m fine with both, but for ergonomics I might see a `-verbose` flag which allows us to print all/more useful information. That probably is something we can add as a mixin, with output helpers. 😊\n\nBut... something we could do later too if this turns out to be more verbose than necessary.",
+      "parentUuid": "149f0bf0_c3ea4710",
       "range": {
         "startLine": 227,
         "startChar": 1,
