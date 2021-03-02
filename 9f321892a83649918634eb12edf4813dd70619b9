@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "9f321892a83649918634eb12edf4813dd70619b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea64acfc_6a80a47e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-03-02T00:20:14Z",
+      "side": 1,
+      "message": "lgtm\n\n(bummer about ensure... I wonder if we should fix that...)",
+      "revId": "9f321892a83649918634eb12edf4813dd70619b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
