@@ -39,6 +39,30 @@
       },
       "revId": "c6c0565a396b6f8e61e29ce957412aa0e98607ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b4a3f20_ce27df50",
+        "filename": "3pp/gcloud/install.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-03-02T20:44:54Z",
+      "side": 1,
+      "message": "We have packages on Linux and mac.",
+      "parentUuid": "c32399cd_4a143872",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "c6c0565a396b6f8e61e29ce957412aa0e98607ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
