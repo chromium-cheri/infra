@@ -22,12 +22,22 @@ fi
 # We assume here that "overall" gcloud SDK version is bumped whenever some of
 # the dependencies change in a significant way. If a dependency changes without
 # gcloud SDK version bump, 3pp won't notice this.
-./google-cloud-sdk/bin/gcloud components install -q \
+if [ "$(uname -s)" == "Linux" ]; then
+  ./google-cloud-sdk/bin/gcloud components install -q \
+      app-engine-go \
+      app-engine-python \
+      app-engine-python-extras \
+      docker-credential-gcr \
+      kubectl \
+      cloud-spanner-emulator
+else
+  ./google-cloud-sdk/bin/gcloud components install -q \
     app-engine-go \
     app-engine-python \
     app-engine-python-extras \
     docker-credential-gcr \
     kubectl
+fi
 
 # This is just a dead weight in the package, we won't rollback.
 rm -rf ./google-cloud-sdk/.install/.backup
