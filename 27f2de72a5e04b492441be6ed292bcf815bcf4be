@@ -39,6 +39,30 @@
       },
       "revId": "27f2de72a5e04b492441be6ed292bcf815bcf4be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "159a99a3_e556ed92",
+        "filename": "go/src/infra/cmd/crosfleet/internal/common/cli.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-03-03T20:30:50Z",
+      "side": 1,
+      "message": "I think making most function titles verbs is better. Changing this to GetUserEmail.\n\nI\u0027m guilty of flip-flopping on this convention which is why we have functions like earliestActiveLeaseTimestamp.",
+      "parentUuid": "2210d67b_eb877171",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 14
+      },
+      "revId": "27f2de72a5e04b492441be6ed292bcf815bcf4be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
