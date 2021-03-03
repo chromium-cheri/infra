@@ -23,6 +23,8 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
+	"infra/cros/cmd/fleet-tlw/external"
+	"infra/cros/cmd/fleet-tlw/external/ufs"
 	"infra/cros/cmd/fleet-tlw/internal/cache"
 	"infra/libs/lro"
 	"infra/libs/sshpool"
@@ -177,4 +179,29 @@ func getSSHClientConfig() *ssh.ClientConfig {
 		Timeout:         5 * time.Second,
 		Auth:            []ssh.AuthMethod{ssh.PublicKeys(sshSigner)},
 	}
+}
+
+func (s *tlwServer) GetDut(ctx context.Context, req *tls.GetDutRequest) (*tls.Dut, error) {
+	name := req.GetName()
+	if name == "" {
+		return nil, status.Errorf(codes.InvalidArgument, fmt.Sprintf("GetDut: unsupported name %s in request", name))
+	}
+
+	ctx = external.WithServerInterface(ctx)
+	ufsClient, err := ufs.GetUFSClient(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	// TODO: How do we want to handle no licenses found for DUT? Return empty licenses array?
+	licensesRes := ufs.GetUFSDeviceLicenses(ctx, ufsClient, []string{name})
+	if licensesRes[0].Error != nil {
+		log.Printf("GetDut: %s", licensesRes[0].Error.Error())
+	}
+
+	response := &tls.Dut{
+		Name:     name,
+		Licenses: licensesRes[0].Licenses,
+	}
+	return response, nil
 }
