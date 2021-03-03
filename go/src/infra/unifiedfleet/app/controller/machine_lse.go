@@ -569,6 +569,10 @@ func ImportOSMachineLSEs(ctx context.Context, labConfigs []*invV2Api.ListCrosDev
 
 	dutStates := util.ToOSDutStates(labConfigs)
 	deleteNonExistingDutStates(ctx, dutStates, pageSize)
+	// Labstation doesnt have DutState in InvV2.
+	// So the pagesize is lesser than length of labconfigs.
+	// It is only number of DutStates available in InvV2.
+	pageSize = len(dutStates)
 	logging.Infof(ctx, "Importing %d dut states", len(dutStates))
 	for i := 0; ; i += pageSize {
 		end := util.Min(i+pageSize, len(dutStates))
