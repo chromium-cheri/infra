@@ -158,6 +158,30 @@
       },
       "revId": "4c10c551bf41756df5c05295ff0d5e95a0b8b0a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92e5e1ec_040fa3c5",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-03T21:34:07Z",
+      "side": 1,
+      "message": "I guess the design space for output logic is quite large too... maybe this is one that we can wait for user feedback for? I think the only one I \"know\" people might want is a -quiet flag like wait-job has, but that sounds tricky to do well because presumably that would imply -force?\n\nI vote to defer since keeping things simple for the MVP sounds like a good strategy here, but please feel free to follow up with your idea of what a `-verbose` flag would do here and we can try to make it happen.",
+      "parentUuid": "c2c31980_b7a27871",
+      "range": {
+        "startLine": 227,
+        "startChar": 1,
+        "endLine": 228,
+        "endChar": 17
+      },
+      "revId": "4c10c551bf41756df5c05295ff0d5e95a0b8b0a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

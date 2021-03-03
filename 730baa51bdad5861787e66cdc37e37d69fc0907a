@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "938bf669_27ad4397",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-03T21:34:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0360a9a6_dc4f6f27",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "730baa51bdad5861787e66cdc37e37d69fc0907a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "51cd3e23_d6957713",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-02T05:33:42Z",
       "side": 1,
       "message": "I can imagine potentially making this more generic in the future, something that allows commands to confirm whether the user wants to proceed. Maybe useful in the download path too?",
+      "range": {
+        "startLine": 240,
+        "startChar": 1,
+        "endLine": 248,
+        "endChar": 0
+      },
+      "revId": "730baa51bdad5861787e66cdc37e37d69fc0907a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fcbce1d_1be7639b",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-03T21:34:07Z",
+      "side": 1,
+      "message": "Hmm, having something like this in the download path does sound like a convenient way to decide whether to overwrite a file. I kinda want to avoid writing something generic for this before we need it because in this case I\u0027m not exactly confident what the best interface would be for that, and I think we can decide about that when we add a prompt like this for the second time.\n\nLet me know if you feel strongly, and I can send a followup CL to extract it out early.",
+      "parentUuid": "626c16c7_716d9279",
       "range": {
         "startLine": 240,
         "startChar": 1,
