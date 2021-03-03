@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ed5a682_b4b7f9eb",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/servo.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-03T18:32:53Z",
+      "side": 1,
+      "message": "https://google.aip.dev/126\nMake the first value as UNSPECIFIED.",
+      "revId": "e30565518f56abeb57c2936fc389c5f99f1866cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
