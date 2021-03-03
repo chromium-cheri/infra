@@ -16,6 +16,29 @@
       "message": "I\u0027ll land this tomorrow",
       "revId": "57cff7cb2f218a33181fe468cc1bcf8af8eb2c4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11bb2343_dd10adcc",
+        "filename": "3pp/gcloud/install.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-03T03:00:11Z",
+      "side": 1,
+      "message": "just \n\n  LINUX_EXTRAS\u003dcloud-spanner-emulator\n\n(so it gets added to \"components install\" below)",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 41
+      },
+      "revId": "57cff7cb2f218a33181fe468cc1bcf8af8eb2c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
