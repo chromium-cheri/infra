@@ -22,6 +22,30 @@
       },
       "revId": "68995634e19e7d66b71624a518b6410aa3c95dd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "023852a5_f87a873f",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-03-03T20:34:00Z",
+      "side": 1,
+      "message": "I\u0027m not sure about the safety; we could be opening ourselves up to errors if we ever add code to CTP such as:\nif testArgs !\u003d \"\" {\n  // do something that should only be done if there are real test args\n}\nThe special-casing is less-than-ideal but I\u0027d rather we were confident on the CTP side that testArgs will actually be blank if the caller didn\u0027t intend for there to be testArgs.",
+      "parentUuid": "33c5d667_0498d576",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 20
+      },
+      "revId": "68995634e19e7d66b71624a518b6410aa3c95dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
