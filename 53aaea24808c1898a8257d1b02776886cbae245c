@@ -16,6 +16,24 @@
       "message": "f ?",
       "revId": "53aaea24808c1898a8257d1b02776886cbae245c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9fa5ff6_fabc00fa",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-03T00:14:42Z",
+      "side": 1,
+      "message": "Line 114. newSpecsFile",
+      "parentUuid": "d40e9e60_50165cb8",
+      "revId": "53aaea24808c1898a8257d1b02776886cbae245c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
