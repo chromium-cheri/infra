@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a23623_f326e4be",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/osutil/impl_linux.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-03-03T16:25:07Z",
+      "side": 0,
+      "message": "this was previously unreachable code",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 3
+      },
+      "revId": "6317338cb48b212a8dd8b40057d503f24c91cb7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2fddd30_16740358",
+        "filename": "go/src/infra/cros/cmd/prototype-rts/internal/cmd/flags.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-03-03T16:25:07Z",
+      "side": 0,
+      "message": "this was setting the local f, but not returning that value to the caller",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "6317338cb48b212a8dd8b40057d503f24c91cb7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
