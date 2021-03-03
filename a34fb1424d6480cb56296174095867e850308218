@@ -50,6 +50,42 @@
       "message": "I assume we\u0027re not good to delete the source of these libs? What would it take to do that?",
       "revId": "a34fb1424d6480cb56296174095867e850308218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c0851d6_e933f35c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-03-03T16:18:27Z",
+      "side": 1,
+      "message": "I had the license headers and golint was unhappy so I removed them. If we don\u0027t care so much about golint I\u0027ll copy the files verbatim from infra/go (I made a bunch of other trivial changes to satisfy the linter).",
+      "parentUuid": "f05480fb_0cbb23f5",
+      "revId": "a34fb1424d6480cb56296174095867e850308218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "559afcdd_30587b5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-03-03T16:18:27Z",
+      "side": 1,
+      "message": "We would need to migrate everything from infra/go (see go/cros-golang-migration). I could probably delete libs incrementally as they become unused in infra/go.",
+      "parentUuid": "553536f3_312d9196",
+      "revId": "a34fb1424d6480cb56296174095867e850308218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
