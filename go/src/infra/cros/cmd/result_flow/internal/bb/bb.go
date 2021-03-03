@@ -8,7 +8,6 @@ package bb
 import (
 	"context"
 	"net/http"
-	"strconv"
 	"time"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/result_flow"
@@ -102,10 +101,3 @@ func batchRequest(f []string, bIDs []int64) *pb.BatchRequest {
 	return &pb.BatchRequest{Requests: r}
 }
 
-func toString(bIDs []int64) []string {
-	var s []string
-	for bID := range bIDs {
-		s = append(s, strconv.Itoa(bID))
-	}
-	return s
-}
