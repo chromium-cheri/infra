@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f638a178_a1e525da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-03-03T16:45:25Z",
+      "side": 1,
+      "message": "huh ok. I added the commit hook but it doesn\u0027t seem to work with `git push origin HEAD refs/for/master`. I\u0027ll look into getting this to work with CL stacks. For now I manually updated the commit messages.",
+      "parentUuid": "286ece09_10729e47",
+      "revId": "500fb7ec88a75dfc98b6a7c7aa8aa326e2ea0c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "663155eb_a56798b5",
         "filename": "go/src/infra/cros/cmd/version_bumper/execute/execute.go",
         "patchSetId": 1
@@ -49,6 +67,30 @@
       "writtenOn": "2021-03-02T23:43:12Z",
       "side": 1,
       "message": "not necessarily now, but consider using the luci annotator errors rather than fmt.Errorf, since they provide additional context\n\ne.g.\nhttp://cs/chromeos_public/infra/go/internal/branch/common.go?l\u003d155\u0026rcl\u003d817a5f60ada3754fffa25c0ec7b5b2e86117413b",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 2
+      },
+      "revId": "500fb7ec88a75dfc98b6a7c7aa8aa326e2ea0c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05c4c3a1_3dcbc394",
+        "filename": "go/src/infra/cros/cmd/version_bumper/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-03-03T16:45:25Z",
+      "side": 1,
+      "message": "switched where appropriate",
+      "parentUuid": "663155eb_a56798b5",
       "range": {
         "startLine": 19,
         "startChar": 0,
