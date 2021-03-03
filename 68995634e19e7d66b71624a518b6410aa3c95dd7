@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33c5d667_0498d576",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-03-03T15:50:56Z",
+      "side": 1,
+      "message": "is this check necessary? If the dummy arg can always be safely prepended, it\u0027d be good to do that to reduce special-casing",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 20
+      },
+      "revId": "68995634e19e7d66b71624a518b6410aa3c95dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
