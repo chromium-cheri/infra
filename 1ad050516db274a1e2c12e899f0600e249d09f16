@@ -16,6 +16,24 @@
       "message": "same in ufs folder.",
       "revId": "1ad050516db274a1e2c12e899f0600e249d09f16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b871ab21_c4ff66cc",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-03T22:19:16Z",
+      "side": 1,
+      "message": "https://crrev.com/c/2733137, Done",
+      "parentUuid": "65a47f96_5e8a4c52",
+      "revId": "1ad050516db274a1e2c12e899f0600e249d09f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
