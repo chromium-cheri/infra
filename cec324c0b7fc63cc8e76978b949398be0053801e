@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e5a45dd_67445e1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2021-03-04T19:06:47Z",
+      "side": 1,
+      "message": "Before reviewing, highly recommend to separate this CL to two, one for cmd line and one for server side.",
+      "revId": "cec324c0b7fc63cc8e76978b949398be0053801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
