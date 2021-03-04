@@ -46,6 +46,30 @@
       },
       "revId": "7dfc2ba295443bd99da6462e46b214c77be6da95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "894b91cc_32e31590",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-03-04T02:30:02Z",
+      "side": 1,
+      "message": "Ah, right I forgot the py3 versions are separate platforms.",
+      "parentUuid": "3ee8eb39_53742aba",
+      "range": {
+        "startLine": 254,
+        "startChar": 32,
+        "endLine": 254,
+        "endChar": 35
+      },
+      "revId": "7dfc2ba295443bd99da6462e46b214c77be6da95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
