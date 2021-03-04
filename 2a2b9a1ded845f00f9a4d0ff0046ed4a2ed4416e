@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dcdd3d5_0b63a053",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-03-04T00:39:14Z",
+      "side": 1,
+      "message": "Since in your follow up CL there would not be an entry with both overall data and unit data, would it make sense to use a boolean field to indicate what data it is? (Or integer, string for extensions when there can be \u003e 2 data types.) This would make this class and putting data logic simpler.\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2732730/2",
+      "range": {
+        "startLine": 175,
+        "startChar": 6,
+        "endLine": 175,
+        "endChar": 27
+      },
+      "revId": "2a2b9a1ded845f00f9a4d0ff0046ed4a2ed4416e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
