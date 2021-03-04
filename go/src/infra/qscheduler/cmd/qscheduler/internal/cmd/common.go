@@ -6,7 +6,9 @@ package cmd
 
 import (
 	"context"
+	"encoding/json"
 	"flag"
+	"fmt"
 	"net/http"
 	"strconv"
 
@@ -91,4 +93,15 @@ func toFloats(s []string) ([]float32, error) {
 		floats[i] = float32(f)
 	}
 	return floats, nil
+}
+
+// parseLabelLimitsJSON converts the given per-label task limits JSON
+// string to a map[string]int32.
+func parseLabelLimitsJSON(limitsJSON string) (map[string]int32, error) {
+	var limitsMap map[string]int32
+	err := json.Unmarshal([]byte(limitsJSON), &limitsMap)
+	if err != nil {
+		return nil, fmt.Errorf("qscheduler: Error unmarshalling per-label-task-limits JSON map %s: %s", limitsJSON, err)
+	}
+	return limitsMap, nil
 }
