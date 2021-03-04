@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b204508_0d315e6f",
+        "filename": "go/src/infra/qscheduler/cmd/qscheduler/internal/cmd/add_account.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-03-04T20:25:21Z",
+      "side": 1,
+      "message": "it\u0027s a bit unusual to pass a JSON string as a command line flag\nfeel free to disregard this suggestion (or try it later), but IMO it would be more conventional to make this a list of key-vals\ne.g.\n\nper-label-task-limits\u003ddog:1,cat:5,ape:3\nor similar",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 69
+      },
+      "revId": "c30e7cc221433293fa3761686b662395b97f2113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
