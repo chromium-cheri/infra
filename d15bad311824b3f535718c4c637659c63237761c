@@ -1,0 +1,324 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7ed1a99_7e374347",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/devserverenv.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-04T22:17:07Z",
+      "side": 1,
+      "message": "needs more context, e.g.\n\nNewDevserverEnv: got these caching subnets from config %s: %s",
+      "revId": "d15bad311824b3f535718c4c637659c63237761c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c36410d_b4814518",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-04T22:17:07Z",
+      "side": 1,
+      "message": "why return error if always nil?",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 14
+      },
+      "revId": "d15bad311824b3f535718c4c637659c63237761c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c974061_259e158b",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-04T22:17:07Z",
+      "side": 1,
+      "message": "cli is weird, sounds like command line interface.  Just c or client",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 4
+      },
+      "revId": "d15bad311824b3f535718c4c637659c63237761c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0915f2e_412aed6d",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-04T22:17:07Z",
+      "side": 1,
+      "message": "suggest naming subnetsMu if it\u0027s protecting the subnets field.  Also move it above the field it\u0027s protecting",
+      "revId": "d15bad311824b3f535718c4c637659c63237761c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebc64400_e1bd8c42",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-04T22:17:07Z",
+      "side": 1,
+      "message": "This is overkill for how it\u0027s used, just store the timestamp of last time refreshed and compare to now.  You don\u0027t need the Close method either",
+      "revId": "d15bad311824b3f535718c4c637659c63237761c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff6df7a2_b7438523",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-04T22:17:07Z",
+      "side": 1,
+      "message": "A Subnet has many pointers to other things that don\u0027t get copied.  I think it\u0027s better to document that the returned slice cannot be modified than just doing a shallow copy",
+      "revId": "d15bad311824b3f535718c4c637659c63237761c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b425330_060fadf8",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-04T22:17:07Z",
+      "side": 1,
+      "message": "what about when the very first call fails?",
+      "range": {
+        "startLine": 65,
+        "startChar": 24,
+        "endLine": 65,
+        "endChar": 41
+      },
+      "revId": "d15bad311824b3f535718c4c637659c63237761c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "818264e1_8d3274f1",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-04T22:17:07Z",
+      "side": 1,
+      "message": "space after :",
+      "range": {
+        "startLine": 65,
+        "startChar": 68,
+        "endLine": 65,
+        "endChar": 70
+      },
+      "revId": "d15bad311824b3f535718c4c637659c63237761c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a80e78_c3e484f4",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-04T22:17:07Z",
+      "side": 1,
+      "message": "suggest name fetchCachingSubnets",
+      "range": {
+        "startLine": 74,
+        "startChar": 17,
+        "endLine": 74,
+        "endChar": 31
+      },
+      "revId": "d15bad311824b3f535718c4c637659c63237761c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e1181e4_d371f906",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-04T22:17:07Z",
+      "side": 1,
+      "message": "needs a timeout",
+      "range": {
+        "startLine": 75,
+        "startChar": 43,
+        "endLine": 75,
+        "endChar": 63
+      },
+      "revId": "d15bad311824b3f535718c4c637659c63237761c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bc7c7b7_0497c943",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-04T22:17:07Z",
+      "side": 1,
+      "message": "needs comment, what does this return\n\nsuggest name extractBackendInfo",
+      "revId": "d15bad311824b3f535718c4c637659c63237761c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b55704_839d2918",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-04T22:17:07Z",
+      "side": 1,
+      "message": "Why Cli?  Client?  avoid inventing abbreviations, Client is better",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "d15bad311824b3f535718c4c637659c63237761c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c5f0aeb_f13f84c8",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-04T22:17:07Z",
+      "side": 1,
+      "message": "IMO it\u0027s not worth testing the caching like this 1) because it\u0027s transparent to users and 2) if you need to hack around the internals it makes the test fragile.",
+      "revId": "d15bad311824b3f535718c4c637659c63237761c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19e4aebb_15e7c7aa",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-04T22:17:07Z",
+      "side": 1,
+      "message": "Don\u0027t sleep in tests",
+      "revId": "d15bad311824b3f535718c4c637659c63237761c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7015adb1_18f3fe9b",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-04T22:17:07Z",
+      "side": 1,
+      "message": "suggest using envvars for the acct and ufs service as they get configured in the k8s deployment and passed through a layer",
+      "revId": "d15bad311824b3f535718c4c637659c63237761c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8155886_8bf9d71e",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-04T22:17:07Z",
+      "side": 1,
+      "message": "need to include opName, make this consistent with the SetResult log\n\nfailed to set error on %s: %s\nfailed to set result on %s: %s",
+      "range": {
+        "startLine": 137,
+        "startChar": 35,
+        "endLine": 137,
+        "endChar": 60
+      },
+      "revId": "d15bad311824b3f535718c4c637659c63237761c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
