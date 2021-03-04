@@ -39,6 +39,30 @@
       },
       "revId": "f87f655df5cf9856953e6a492bb303c10ff9c16d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a30dab0b_a4e7eb0c",
+        "filename": "go/src/infra/qscheduler/service/app/state/nodestore/nodestore_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-03-04T21:21:14Z",
+      "side": 1,
+      "message": "Done--thanks.",
+      "parentUuid": "f5be068e_95bbec3d",
+      "range": {
+        "startLine": 46,
+        "startChar": 102,
+        "endLine": 46,
+        "endChar": 105
+      },
+      "revId": "f87f655df5cf9856953e6a492bb303c10ff9c16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
