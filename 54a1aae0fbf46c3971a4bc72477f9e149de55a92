@@ -51,6 +51,24 @@
       "parentUuid": "37c1ef95_969ce10e",
       "revId": "54a1aae0fbf46c3971a4bc72477f9e149de55a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2a7659d_a80296cd",
+        "filename": "go/src/infra/cros/tlslib/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2021-03-04T19:02:40Z",
+      "side": 1,
+      "message": "i can take a go at this also ... let\u0027s land and iterate",
+      "parentUuid": "8255c72b_4c5767e4",
+      "revId": "54a1aae0fbf46c3971a4bc72477f9e149de55a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
