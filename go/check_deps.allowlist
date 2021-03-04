@@ -44,6 +44,8 @@ github.com/Masterminds/squirrel
 github.com/StackExchange/wmi
 github.com/VividCortex/mysqlerr
 github.com/andygrunwald/go-gerrit
+github.com/coreos/go-oidc/oidc
+github.com/dgraph-io/badger/v3
 github.com/dustin/go-humanize
 github.com/go-sql-driver/mysql
 github.com/gomodule/redigo/redis
@@ -68,7 +70,6 @@ github.com/smartystreets/
 github.com/waigani/diffparser
 github.com/xtgo/set
 github.com/yosuke-furukawa/json5/encoding/json5
-github.com/coreos/go-oidc/oidc
 
 # Other stuff
 contrib.go.opencensus.io/exporter
