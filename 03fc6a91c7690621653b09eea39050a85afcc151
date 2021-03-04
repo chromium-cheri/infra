@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31daa239_70bad736",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2021-03-04T19:41:36Z",
+      "side": 1,
+      "message": "Following their bug report --\u003e 500 error in our log --\u003e UnknownReference --\u003e dot notation access for a dict.",
+      "parentUuid": "fcb73503_d890bfed",
+      "revId": "03fc6a91c7690621653b09eea39050a85afcc151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ce74e12_3c8206de",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-03-04T04:55:27Z",
       "side": 1,
       "message": "nit: use keyword arguments rather than **{}.",
+      "revId": "03fc6a91c7690621653b09eea39050a85afcc151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee2710f_32c26d81",
+        "filename": "appengine/monorail/tracker/tablecell.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2021-03-04T19:41:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ce74e12_3c8206de",
       "revId": "03fc6a91c7690621653b09eea39050a85afcc151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
