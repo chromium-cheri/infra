@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd7abc13_21b488c0",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/external/ufs/ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-04T02:04:05Z",
+      "side": 1,
+      "message": "check \nif err !\u003d nil\n  continue",
+      "revId": "adbe1de9c41e0beb136d973ee9112e4b4ed7908b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "074d29be_3c075233",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/external/ufs/ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-04T02:04:05Z",
+      "side": 1,
+      "message": "continue;\n\nNo need to revert. batchupdate in datastore does partial updates.\nElse you have revert many updates in defer func.",
+      "revId": "adbe1de9c41e0beb136d973ee9112e4b4ed7908b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de467c13_f1027093",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/external/ufs/ufs.go",
         "patchSetId": 1
