@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5ce60fc_c15ed64b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-03-04T06:05:41Z",
+      "side": 1,
+      "message": "Did you run \u0027recipes.py test train\u0027 and there is no change in json files?",
+      "revId": "102a4980c6eee685e15d0cbc90c317122714c596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
