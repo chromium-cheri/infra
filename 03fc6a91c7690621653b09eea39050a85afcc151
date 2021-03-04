@@ -16,6 +16,40 @@
       "message": "Demo:\n1. Visit https://39060-1ed4ffd-tainted-kweng-monorail-9159-dot-monorail-dev.uc.r.appspot.com/u/kweng@google.com/hotlists/test-deploy?can\u003d2\u0026q\u003d\u0026sort\u003d\u0026groupby\u003d\u0026colspec\u003dRank+Project+Status+Type+ID+Stars+Owner+Summary+Modified+Blocking\n2. Expect page to load\n\nRepro:\n1. Visit https://monorail-dev.appspot.com/u/kweng@google.com/hotlists/test-deploy?can\u003d2\u0026q\u003d\u0026sort\u003d\u0026groupby\u003d\u0026colspec\u003dRank+Project+Status+Type+ID+Stars+Owner+Summary+Modified+Blocking\n2. Expect 500",
       "revId": "03fc6a91c7690621653b09eea39050a85afcc151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcb73503_d890bfed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-04T04:55:27Z",
+      "side": 1,
+      "message": "lgtm with nit. Also curious as to how you figured this one out, it\u0027s quite a rabbit hole",
+      "revId": "03fc6a91c7690621653b09eea39050a85afcc151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce74e12_3c8206de",
+        "filename": "appengine/monorail/tracker/tablecell.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-04T04:55:27Z",
+      "side": 1,
+      "message": "nit: use keyword arguments rather than **{}.",
+      "revId": "03fc6a91c7690621653b09eea39050a85afcc151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
