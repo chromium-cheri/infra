@@ -47,7 +47,9 @@ func (m *tunnelManager) Close() {
 		wg.Add(1)
 		go func(t *sshtunnel.Tunnel) {
 			defer wg.Done()
-			t.Close()
+			if t.IsAlive() {
+				t.Close()
+			}
 		}(t)
 	}
 	wg.Wait()

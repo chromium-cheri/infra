@@ -91,6 +91,11 @@ func (s *tlwServer) ExposePortToDut(ctx context.Context, req *tls.ExposePortToDu
 	if err != nil {
 		return nil, status.Errorf(codes.Aborted, "Error setting up SSH tunnel: %s", err)
 	}
+	go func() {
+		err := <-t.MonitorChan
+		log.Printf("ExposePortToDut: received %s; closing tunnel", err)
+		t.Close()
+	}()
 	listenAddr := t.RemoteAddr().(*net.TCPAddr)
 	response := &tls.ExposePortToDutResponse{
 		ExposedAddress: listenAddr.IP.String(),
