@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "028bb367_2c331962",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/servo.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-04T18:53:57Z",
+      "side": 1,
+      "message": "Did you add this message in infra/go/src/go.chromium.org/chromiumos/infra/proto ?",
+      "parentUuid": "c417905e_6a39e3f9",
+      "revId": "e30565518f56abeb57c2936fc389c5f99f1866cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ed5a682_b4b7f9eb",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/servo.proto",
         "patchSetId": 3
