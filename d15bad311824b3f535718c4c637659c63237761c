@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e204dc6_114b18f9",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/migrationenv.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-04T22:19:32Z",
+      "side": 1,
+      "message": "I\u0027m not sure the extra complexity from the migration env is needed?  Are we going to partially move devservers to UFS?  My thought was to mirror the devserver config to UFS, then build a drone completely switched to UFS and test via dev -\u003e canary -\u003e prod",
+      "revId": "d15bad311824b3f535718c4c637659c63237761c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c36410d_b4814518",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
         "patchSetId": 2
