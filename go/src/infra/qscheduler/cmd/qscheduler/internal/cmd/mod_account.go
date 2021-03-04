@@ -5,7 +5,6 @@
 package cmd
 
 import (
-	"encoding/json"
 	"errors"
 	"fmt"
 
@@ -103,10 +102,9 @@ func (c *modAccountRun) Run(a subcommands.Application, args []string, env subcom
 		req.MaxFanout = &wrappers.Int32Value{Value: *c.fanout}
 	}
 	if c.labelLimitsJSON != "" {
-		var limitsMap map[string]int32
-		err := json.Unmarshal([]byte(c.labelLimitsJSON), &limitsMap)
+		limitsMap, err := parseLabelLimitsJSON(c.labelLimitsJSON)
 		if err != nil {
-			fmt.Fprintf(a.GetErr(), "qscheduler: Error unmarshalling per-label-task-limits JSON map %s: %s", c.labelLimitsJSON, err)
+			fmt.Fprintf(a.GetErr(), err.Error())
 			return 1
 		}
 		req.PerLabelTaskLimits = limitsMap
