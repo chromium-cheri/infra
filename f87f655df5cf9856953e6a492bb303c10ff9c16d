@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c57a4f0a_bc1c8b6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2021-03-04T20:36:25Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "f87f655df5cf9856953e6a492bb303c10ff9c16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5be068e_95bbec3d",
+        "filename": "go/src/infra/qscheduler/service/app/state/nodestore/nodestore_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2021-03-04T20:36:25Z",
+      "side": 1,
+      "message": "Generic suggestion. Add some value here, say \"map[string]int32{\"label-model\": 2}\". Maybe two Modify()?\n\nBecause nodestore is usually hard to debug. A simple test to cover the perTaskLabelLimits would help the following changes.",
+      "range": {
+        "startLine": 46,
+        "startChar": 102,
+        "endLine": 46,
+        "endChar": 105
+      },
+      "revId": "f87f655df5cf9856953e6a492bb303c10ff9c16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
