@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03cce35_cf892f75",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-03-04T02:14:45Z",
+      "side": 1,
+      "message": "Don\u0027t we need to also remove windows-x64 from \"packaged\" if you want to test the compiling?",
+      "range": {
+        "startLine": 254,
+        "startChar": 32,
+        "endLine": 254,
+        "endChar": 35
+      },
+      "revId": "7dfc2ba295443bd99da6462e46b214c77be6da95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
