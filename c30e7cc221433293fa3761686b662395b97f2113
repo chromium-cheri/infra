@@ -22,6 +22,30 @@
       },
       "revId": "c30e7cc221433293fa3761686b662395b97f2113",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49f47b12_2c6997c5",
+        "filename": "go/src/infra/qscheduler/cmd/qscheduler/internal/cmd/add_account.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-03-04T21:14:24Z",
+      "side": 1,
+      "message": "Done.\n\nTaylor also brought this up on the last CL. My initial response was that it\u0027s too much code to add a custom parser for a CLI that isn\u0027t being used often and mostly used by our team. But we also have very similar parsing code in crosfleet, so I mostly copied that over.",
+      "parentUuid": "4b204508_0d315e6f",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 69
+      },
+      "revId": "c30e7cc221433293fa3761686b662395b97f2113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
