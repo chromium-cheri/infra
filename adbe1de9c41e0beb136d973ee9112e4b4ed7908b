@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc383f3_c2883b47",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/external/ufs/ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-04T02:19:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd7abc13_21b488c0",
+      "revId": "adbe1de9c41e0beb136d973ee9112e4b4ed7908b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "074d29be_3c075233",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94ec9ba1_8754947e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/external/ufs/ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-04T02:19:27Z",
+      "side": 1,
+      "message": "Reverting the updates. To keep the BatchUpdate behavior consistent to the API it\u0027s replacing",
+      "parentUuid": "074d29be_3c075233",
+      "revId": "adbe1de9c41e0beb136d973ee9112e4b4ed7908b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de467c13_f1027093",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-03-04T01:57:58Z",
       "side": 1,
       "message": "What is this doing?",
+      "revId": "adbe1de9c41e0beb136d973ee9112e4b4ed7908b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3139085_d5cb71c9",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/external/ufs/ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-04T02:19:27Z",
+      "side": 1,
+      "message": "Reverting the updates. To keep the BatchUpdate behavior consistent to the API it\u0027s replacing",
+      "parentUuid": "de467c13_f1027093",
       "revId": "adbe1de9c41e0beb136d973ee9112e4b4ed7908b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
