@@ -16,6 +16,23 @@
       "message": "fyi vadim, there are some (I think) minor starlark changes in this: https://chromium.googlesource.com/external/github.com/google/starlark-go.git/+log/0a10e4fe7402..e043a3d3c984\n\nI don\u0027t think they should affect any lucicfg usage, but just so you know.\n\nI browsed through the other non-google diffs and nothing jumps out at me as particularly impactful.",
       "revId": "45a438aec98bd410874e37a796371fb698a4ece9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40ba5bf6_20f69eb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-03-05T18:22:08Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "45a438aec98bd410874e37a796371fb698a4ece9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
