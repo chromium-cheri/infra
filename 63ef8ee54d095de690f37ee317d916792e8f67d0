@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b91a9530_4c7448a2",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-05T23:34:16Z",
+      "side": 1,
+      "message": "Similar check for servo fw channel.",
+      "revId": "63ef8ee54d095de690f37ee317d916792e8f67d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddd7b938_09682f09",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-05T23:34:16Z",
+      "side": 1,
+      "message": "this is not supported in csv option.\nRemove this.",
+      "revId": "63ef8ee54d095de690f37ee317d916792e8f67d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34775645_d2afdb68",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-05T23:34:16Z",
+      "side": 1,
+      "message": "move this near line 623.",
+      "revId": "63ef8ee54d095de690f37ee317d916792e8f67d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfc87aad_ba5c198b",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-05T23:34:16Z",
+      "side": 1,
+      "message": "Does a change to servo fw channel require a deploy task?",
+      "revId": "63ef8ee54d095de690f37ee317d916792e8f67d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
