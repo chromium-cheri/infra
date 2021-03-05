@@ -6,6 +6,7 @@ import (
 
 	"cloud.google.com/go/pubsub"
 	"github.com/golang/protobuf/proto"
+	"github.com/google/uuid"
 	"go.chromium.org/luci/common/logging"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
@@ -44,8 +45,8 @@ func SyncAssetInfoFromHaRT(ctx context.Context) error {
 	ids := make([]string, 0, len(res))
 	for _, r := range res {
 		// Request an update, if we don't have asset info or the last update
-		// was more than 2 days ago.
-		if !macRegex.MatchString(r.Name) && (r.Info == nil || time.Since(r.UpdateTime.AsTime()).Hours() > 48.00) {
+		// was more than 2 days ago. Filter out uuids and macs
+		if _, err := uuid.Parse(r.Name); err != nil && !macRegex.MatchString(r.Name) && (r.Info == nil || time.Since(r.UpdateTime.AsTime()).Hours() > 48.00) {
 			ids = append(ids, r.Name)
 		}
 	}
