@@ -104,6 +104,24 @@
       "parentUuid": "aa9c249d_f2f17531",
       "revId": "b2c68c28d94d5624583b8b2e20543dbc43da75b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "194e7be2_caba0668",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2021-03-05T21:52:45Z",
+      "side": 1,
+      "message": "Talked again with Jae. Seems that this string for version can be anything. We do not need a real version here.\nJae proposed to use the GCS path here. Then we save the toil to create a version file inside the squashfs.",
+      "parentUuid": "c33beac9_c40eed6a",
+      "revId": "b2c68c28d94d5624583b8b2e20543dbc43da75b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
