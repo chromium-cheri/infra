@@ -7,10 +7,13 @@ package tlslib
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"log"
+	"path"
 	"regexp"
+	"strings"
 	"time"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
@@ -146,6 +149,210 @@ func (s *Server) provision(req *tls.ProvisionDutRequest, opName string) {
 	}
 }
 
+const (
+	componentsPath         = "/var/lib/imageloader"
+	hashtreeFileName       = "hashtree"
+	lacrosComponentName    = "lacros"
+	lacrosGsImage          = "lacros_compressed.squash"
+	lacrosImage            = "image.squash"
+	lastestVersionFileName = "latest-version"
+	manifestFileName       = "imageloader.json"
+	tableFileName          = "table"
+)
+
+var reLacrosVersion = regexp.MustCompile(`[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+`)
+
+func (s *Server) provisionLacros(req *tls.ProvisionLacrosRequest, opName string) {
+	log.Printf("provisionLacros: started %v", opName)
+
+	// Set a timeout for provisioning Lacros.
+	// TODO(kimjae): Tie the context with timeout to op by passing to lroMgr.
+	ctx, cancel := context.WithTimeout(s.ctx, time.Hour)
+	defer cancel()
+
+	defer func() {
+		log.Printf("provisionLacros: finished %v", opName)
+	}()
+
+	setError := func(opErr *status.Status) {
+		if err := s.lroMgr.SetError(opName, opErr); err != nil {
+			log.Printf("provision: failed to set Operation error, %s", err)
+		}
+	}
+
+	// Verify the incoming request path oneof is valid.
+	lacrosGsPathPrefix := ""
+	switch t := req.GetImage().GetPathOneof().(type) {
+	// Requests with gs_path_prefix should be in the format:
+	// gs://chrome-unsigned/desktop-5c0tCh/RELEASE_VERSION/lacros/PLATFORM_NAME
+	case *tls.ProvisionLacrosRequest_LacrosImage_GsPathPrefix:
+		lacrosGsPathPrefix = req.GetImage().GetGsPathPrefix()
+	default:
+		setError(newOperationError(
+			codes.InvalidArgument,
+			fmt.Sprintf("provisionLacros: unsupported ImagePathOneof in ProvisionLacrosRequest, %T", t),
+			tls.ProvisionLacrosResponse_REASON_INVALID_REQUEST))
+		return
+	}
+
+	// Extract the Lacros version number from the path.
+	match := reLacrosVersion.FindStringSubmatch(lacrosGsPathPrefix)
+	if match == nil {
+		setError(newOperationError(
+			codes.InvalidArgument,
+			fmt.Sprintf("provisionLacros: cannot find Lacros version in ImagePathOneof of %s", lacrosGsPathPrefix),
+			tls.ProvisionLacrosResponse_REASON_INVALID_REQUEST))
+	}
+	lacrosVersion := match[0]
+
+	// Verify that the DUT is reachable.
+	dutName := req.GetName()
+	addr, err := s.getSSHAddr(ctx, dutName)
+	if err != nil {
+		setError(newOperationError(
+			codes.InvalidArgument,
+			fmt.Sprintf("provisionLacros: DUT SSH address unattainable prior to provisioning Lacros, %s", err),
+			tls.ProvisionLacrosResponse_REASON_INVALID_REQUEST))
+		return
+	}
+
+	// Create a connection to the DUT.
+	c, err := s.clientPool.GetContext(ctx, addr)
+	if err != nil {
+		setError(newOperationError(
+			codes.Aborted,
+			fmt.Sprintf("provisionLacros: DUT unreachable prior to provisioning Lacros (SSH client), %s", err),
+			tls.ProvisionLacrosResponse_REASON_DUT_UNREACHABLE_PRE_PROVISION))
+		return
+	}
+	defer s.clientPool.Put(addr, c)
+
+	lacrosRootComponentPath := path.Join(componentsPath, lacrosComponentName)
+	lacrosComponentPath := path.Join(lacrosRootComponentPath, lacrosVersion)
+	lacrosImagePath := path.Join(lacrosComponentPath, lacrosImage)
+
+	// Install Lacros as a component.
+	installLacros := func(ctx context.Context, lacrosGsImagePath string) error {
+		url, err := s.cacheForDut(ctx, lacrosGsImagePath, dutName)
+		if err != nil {
+			return fmt.Errorf("install DLC: failed to get GS Cache server, %s", err)
+		}
+		return runCmd(c, fmt.Sprintf("mkdir -p %s && curl %s --output %s",
+			lacrosComponentPath, url, lacrosImagePath))
+	}
+	lacrosGsImagePath := path.Join(lacrosGsPathPrefix, lacrosGsImage)
+	if err := installLacros(ctx, lacrosGsImagePath); err != nil {
+		setError(newOperationError(
+			codes.Aborted,
+			fmt.Sprintf("provisionLacros: Failed to install Lacros image from %s, %s", lacrosGsImagePath, err),
+			tls.ProvisionLacrosResponse_REASON_PROVISIONING_FAILED))
+		return
+	}
+
+	// Get the Lacros image block count.
+	lacrosBlocks, err := runCmdOutput(c,
+		"echo \"($(stat -c%s "+lacrosImagePath+") + 4096 - 1) / 4096\" | bc")
+	if err != nil {
+		setError(newOperationError(
+			codes.Aborted,
+			fmt.Sprintf("provisionLacros: failed to get lacros squashfs blocks count, %s", err),
+			tls.ProvisionLacrosResponse_REASON_PROVISIONING_FAILED))
+		return
+	}
+	lacrosBlocks = strings.TrimSpace(lacrosBlocks)
+
+	// Generate the verity (hashtree and table) from Lacros squashfs.
+	lacrosHashtreePath := path.Join(lacrosComponentPath, hashtreeFileName)
+	lacrosTablePath := path.Join(lacrosComponentPath, tableFileName)
+	if err := runCmd(c,
+		fmt.Sprintf("verity mode=create alg=sha256 payload=%s payload_blocks=%s hashtree=%s salt=random > %s",
+			lacrosImagePath, lacrosBlocks, lacrosHashtreePath, lacrosTablePath)); err != nil {
+		setError(newOperationError(
+			codes.Aborted,
+			fmt.Sprintf("provisionLacros: failed to generate verity for Lacros image, %s", err),
+			tls.ProvisionLacrosResponse_REASON_PROVISIONING_FAILED))
+		return
+	}
+
+	// Write the Lacros version to the latest-version file.
+	lacrosLastestVersionPath := path.Join(lacrosRootComponentPath, lastestVersionFileName)
+	if err := runCmd(c, fmt.Sprintf("echo -n %s > %s", lacrosVersion, lacrosLastestVersionPath)); err != nil {
+		setError(newOperationError(
+			codes.Aborted,
+			fmt.Sprintf("provisionLacros: failed to write lacros version to latest-version file, %s", err),
+			tls.ProvisionLacrosResponse_REASON_PROVISIONING_FAILED))
+		return
+	}
+
+	// Append the hashtree (merkle tree) onto the end of the Lacros squashfs.
+	if err := runCmd(c, fmt.Sprintf("cat %s >> %s", lacrosHashtreePath, lacrosImagePath)); err != nil {
+		setError(newOperationError(
+			codes.Aborted,
+			fmt.Sprintf("provisionLacros: failed to append hashtree to Lacros image, %s", err),
+			tls.ProvisionLacrosResponse_REASON_PROVISIONING_FAILED))
+		return
+	}
+
+	// Get the Lacros image hash. (Must be after appending the hashtree)
+	lacrosImageHash, err := runCmdOutput(c, fmt.Sprintf("sha256sum %s | cut -d' ' -f1", lacrosImagePath))
+	if err != nil {
+		setError(newOperationError(
+			codes.Aborted,
+			fmt.Sprintf("provisionLacros: failed to get lacros image hash, %s", err),
+			tls.ProvisionLacrosResponse_REASON_PROVISIONING_FAILED))
+		return
+	}
+	lacrosImageHash = strings.TrimSpace(lacrosImageHash)
+
+	// Get the Lacros table hash.
+	lacrosTableHash, err := runCmdOutput(c, fmt.Sprintf("sha256sum %s | cut -d' ' -f1", lacrosTablePath))
+	if err != nil {
+		setError(newOperationError(
+			codes.Aborted,
+			fmt.Sprintf("provisionLacros: failed to get lacros table hash, %s", err),
+			tls.ProvisionLacrosResponse_REASON_PROVISIONING_FAILED))
+		return
+	}
+	lacrosTableHash = strings.TrimSpace(lacrosTableHash)
+
+	// Create the Lacros manifest file.
+	lacrosManifestJson, err := json.MarshalIndent(struct {
+		ManifestVersion int    `json:"manifest-version"`
+		FsType          string `json:"fs-type"`
+		Version         string `json:"version"`
+		ImageSha256Hash string `json:"image-sha256-hash"`
+		TableSha256Hash string `json:"table-sha256-hash"`
+	}{
+		ManifestVersion: 1,
+		FsType:          "squashfs",
+		Version:         lacrosVersion,
+		ImageSha256Hash: lacrosImageHash,
+		TableSha256Hash: lacrosTableHash,
+	}, "", "  ")
+	if err != nil {
+		setError(newOperationError(
+			codes.Aborted,
+			fmt.Sprintf("provisionLacros: failed to Marshal Lacros manifest json, %s", err),
+			tls.ProvisionLacrosResponse_REASON_PROVISIONING_FAILED))
+		return
+	}
+	lacrosManifestPath := path.Join(lacrosComponentPath, manifestFileName)
+	if err := runCmd(c, fmt.Sprintf("echo '%s' > %s", lacrosManifestJson, lacrosManifestPath)); err != nil {
+		setError(newOperationError(
+			codes.Aborted,
+			fmt.Sprintf("provisionLacros: failed to write Lacros manifest json to DUT, %s", err),
+			tls.ProvisionLacrosResponse_REASON_PROVISIONING_FAILED))
+		return
+	}
+
+	// TODO(b/177259613): Mount the Lacros component onto a mount point.
+
+	// Lacros provisioning was successful!
+	if err := s.lroMgr.SetResult(opName, &tls.ProvisionLacrosResponse{}); err != nil {
+		log.Printf("provisionLacros: failed to set Opertion result for %v, %s", opName, err)
+	}
+}
+
 // runCmd interprets the given string command in a shell and returns the error if any.
 func runCmd(c *ssh.Client, cmd string) error {
 	s, err := c.NewSession()
@@ -172,10 +379,19 @@ func runCmdOutput(c *ssh.Client, cmd string) (string, error) {
 }
 
 // newOperationError is a helper in creating Operation_Error and marshals ErrorInfo.
-func newOperationError(c codes.Code, msg string, reason tls.ProvisionDutResponse_Reason) *status.Status {
+func newOperationError(c codes.Code, msg string, reason interface{}) *status.Status {
+	reason_str := ""
+	switch v := reason.(type) {
+	case tls.ProvisionDutResponse_Reason:
+		reason_str = v.String()
+	case tls.ProvisionLacrosResponse_Reason:
+		reason_str = v.String()
+	default:
+		panic("Failed to get reason type")
+	}
 	s := status.New(c, msg)
 	s, err := s.WithDetails(&errdetails.ErrorInfo{
-		Reason: reason.String(),
+		Reason: reason_str,
 	})
 	if err != nil {
 		panic("Failed to set status details")
