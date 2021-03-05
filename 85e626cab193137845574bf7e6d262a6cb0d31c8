@@ -63,6 +63,30 @@
       },
       "revId": "85e626cab193137845574bf7e6d262a6cb0d31c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32667363_e3c747d7",
+        "filename": "go/deps.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-05T03:37:46Z",
+      "side": 1,
+      "message": "I assumed so, but looks like Glide ignores it for some reason :( I don\u0027t think there\u0027s an easy solution to this problem. You can try to put badger and all its dependencies into \"data/embeddedkvs/vendor/...\" (\"go mod vendor\" in a separate environment with modules may help to prepare it), but it\u0027s not something we want to keep doing.",
+      "parentUuid": "e84b5e52_9aa3c30f",
+      "range": {
+        "startLine": 589,
+        "startChar": 11,
+        "endLine": 589,
+        "endChar": 38
+      },
+      "revId": "85e626cab193137845574bf7e6d262a6cb0d31c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
