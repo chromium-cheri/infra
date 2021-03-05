@@ -39,6 +39,30 @@
       },
       "revId": "85e626cab193137845574bf7e6d262a6cb0d31c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e84b5e52_9aa3c30f",
+        "filename": "go/deps.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-03-05T03:20:20Z",
+      "side": 1,
+      "message": "I did that, but I still see\n```\n$ go test ./common/data/embeddedkvs/\ncommon/data/embeddedkvs/kvs.go:20:2: cannot find package \"github.com/dgraph-io/badger/v3\" in any of:\n        /usr/local/google/home/tikuta/chrome_infra/golang/go/src/github.com/dgraph-io/badger/v3 (from $GOROOT)\n        /usr/local/google/home/tikuta/chrome_infra/infra/go/.vendor/src/github.com/dgraph-io/badger/v3 (from $GOPATH)\n        /usr/local/google/home/tikuta/chrome_infra/infra/go/src/github.com/dgraph-io/badger/v3\ncommon/data/embeddedkvs/kvs.go:21:2: cannot find package \"github.com/dgraph-io/badger/v3/options\" in any of:\n        /usr/local/google/home/tikuta/chrome_infra/golang/go/src/github.com/dgraph-io/badger/v3/options (from $GOROOT)\n        /usr/local/google/home/tikuta/chrome_infra/infra/go/.vendor/src/github.com/dgraph-io/badger/v3/options (from $GOPATH)\n        /usr/local/google/home/tikuta/chrome_infra/infra/go/src/github.com/dgraph-io/badger/v3/options\n```\n\nDoes \"github.com/dgraph-io/badger/v3\" here change directory downloading the package?",
+      "parentUuid": "0b50142f_6f505d0c",
+      "range": {
+        "startLine": 589,
+        "startChar": 11,
+        "endLine": 589,
+        "endChar": 38
+      },
+      "revId": "85e626cab193137845574bf7e6d262a6cb0d31c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
