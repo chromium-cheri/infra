@@ -13,6 +13,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
+	"google.golang.org/appengine/log"
 	"google.golang.org/genproto/protobuf/field_mask"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -180,7 +181,11 @@ func UpdateMachine(ctx context.Context, machine *ufspb.Machine, mask *field_mask
 			}
 			if oldMachineCopy.GetSerialNumber() != "" {
 				if err := inventory.DeleteDeployment(ctx, oldMachineCopy.GetSerialNumber()); err != nil {
-					return errors.Annotate(err, "unable to update deployment record").Err()
+					if util.IsNotFoundError(err) {
+						log.Infof(ctx, "no deployment record for %s", oldMachineCopy.GetSerialNumber())
+					} else {
+						return errors.Annotate(err, "unable to delete deployment record").Err()
+					}
 				}
 			}
 		}
