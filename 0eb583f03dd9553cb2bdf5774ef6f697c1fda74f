@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "082978bc_13321d5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-03-05T01:17:13Z",
+      "side": 1,
+      "message": "Had to revert this change in chromium/src after I realized that it started running on CI immediately after landing. Would like to try it out in a more forgiving environment first.\n\nA couple of questions:\n- Is there no infra PRESUBMIT unit test?\n- Copy and Paste seems like suboptimal way to share this code if decide to use it in multiple repos. Should it have gone into a library somewhere first instead?",
+      "revId": "0eb583f03dd9553cb2bdf5774ef6f697c1fda74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
