@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0ca14c5_94e4f54d",
+        "filename": "go/src/infra/tools/migrator/report.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-05T21:29:21Z",
+      "side": 1,
+      "message": "update?",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 50
+      },
+      "revId": "3f3349041c0c840fe410bfc45d9eb661dec20088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01808561_75e0c23a",
+        "filename": "go/src/infra/tools/migrator/report.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-05T21:29:21Z",
+      "side": 1,
+      "message": "err.. I don\u0027t understand this\n\nSo if `r.Actionable` is true,`ret` will be {..., ..., \"true\", \"true\"}?",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 2
+      },
+      "revId": "3f3349041c0c840fe410bfc45d9eb661dec20088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00714fa5_bc2d3655",
+        "filename": "go/src/infra/tools/migrator/report.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-05T21:29:21Z",
+      "side": 1,
+      "message": "fixed?",
+      "range": {
+        "startLine": 150,
+        "startChar": 3,
+        "endLine": 150,
+        "endChar": 8
+      },
+      "revId": "3f3349041c0c840fe410bfc45d9eb661dec20088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b15f16b_d7dbcd87",
+        "filename": "go/src/infra/tools/migrator/report_dump_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-05T21:29:21Z",
+      "side": 1,
+      "message": "a test case with \"true\" wouldn\u0027t have hurt (and exposed the problem I commented above)",
+      "range": {
+        "startLine": 109,
+        "startChar": 3,
+        "endLine": 116,
+        "endChar": 5
+      },
+      "revId": "3f3349041c0c840fe410bfc45d9eb661dec20088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
