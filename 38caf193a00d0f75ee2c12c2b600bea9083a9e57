@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a7173e3_61bd1528",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-03-05T22:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33950645_a7922980",
+      "range": {
+        "startLine": 853,
+        "startChar": 33,
+        "endLine": 853,
+        "endChar": 37
+      },
+      "revId": "38caf193a00d0f75ee2c12c2b600bea9083a9e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f095e8e0_8ed85f23",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-04T00:39:36Z",
       "side": 1,
       "message": "Should we remove these lines since it now accepts multiple?",
+      "range": {
+        "startLine": 948,
+        "startChar": 0,
+        "endLine": 951,
+        "endChar": 74
+      },
+      "revId": "38caf193a00d0f75ee2c12c2b600bea9083a9e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c97082_bb77c286",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-03-05T22:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f095e8e0_8ed85f23",
       "range": {
         "startLine": 948,
         "startChar": 0,
