@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e2d5b1_619db226",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2021-03-05T23:15:40Z",
+      "side": 1,
+      "message": "Demo:\n\nRepro:\n1. Use monorail-dev as is\n2. Use test appscript: https://script.google.com/corp/home/projects/1augcRs9Zf53pi67VhArGmIdJ0F6MX-mKOejmBkvH3j7HPt0MDe7YrZD8/edit\n3. Run testAddFieldValueChangesRequiredFunkyness\n4. Expect failure\n\nFixed demo:\n1. Set https://39115-a46e5ea-kweng-monorail-9156-follow-dot-monorail-dev.uc.r.appspot.com as monorail-dev default\n2. Use same test appscript\n3. Run testAddFieldValueChangesRequiredFunkyness\n5. Expect success\n",
+      "revId": "ec46e0136d6ee74a5ca29b344dbd3397de9ebf39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
