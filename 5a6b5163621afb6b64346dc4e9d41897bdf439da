@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a8ee051_01920e10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-05T21:20:24Z",
+      "side": 1,
+      "message": "do you want remove this as well?\n\nfunc PushHandler(ctx context.Context, r *http.Request)",
+      "revId": "5a6b5163621afb6b64346dc4e9d41897bdf439da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
