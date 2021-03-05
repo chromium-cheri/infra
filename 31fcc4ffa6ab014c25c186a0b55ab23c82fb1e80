@@ -52,6 +52,24 @@
       "parentUuid": "f8a30cf9_069d060f",
       "revId": "31fcc4ffa6ab014c25c186a0b55ab23c82fb1e80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a9e541_7c4d9a29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-05T01:21:10Z",
+      "side": 1,
+      "message": "https://source.corp.google.com/chops_infra_internal/infra/go/src/infra/libs/skylab/inventory/inventoryclient/inventoryclient.go;l\u003d149\n\nThey look for failed devices in `skylab internal-print-bot-info` command.\n\nOld InvV2: If device existed, it would get a empty Dutstate and no error.\nhttps://source.corp.google.com/chops_infra_internal/infra/go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go;l\u003d305",
+      "parentUuid": "5478a8fc_97642883",
+      "revId": "31fcc4ffa6ab014c25c186a0b55ab23c82fb1e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
