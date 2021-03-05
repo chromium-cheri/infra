@@ -122,6 +122,24 @@
       "parentUuid": "c33beac9_c40eed6a",
       "revId": "b2c68c28d94d5624583b8b2e20543dbc43da75b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e43cd8d_28fd3682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2021-03-05T22:37:10Z",
+      "side": 1,
+      "message": "\u003e create a version file inside the squashfs.\n\nWe can\u0027t use that. We need the version number before mounting the squashfs. Did you mean creating version number as a file in the gsbucket?\n\n@erik, what is the proper value for \"version\" when dealing with lacros (both stateful and rootfs)? It seems like there are multiple formats here.",
+      "parentUuid": "194e7be2_caba0668",
+      "revId": "b2c68c28d94d5624583b8b2e20543dbc43da75b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
