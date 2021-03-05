@@ -155,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5341d3a_cea048fc",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-03-05T01:17:09Z",
+      "side": 1,
+      "message": "Even if it\u0027s temporary, I\u0027d prefer adding a new use_fetch_checkout_workflow field. Proto tags are cheap. We should also retire use_fetch_raw_workflow if nothing is still using it.",
+      "parentUuid": "ccee8a8e_6de9681e",
+      "range": {
+        "startLine": 344,
+        "startChar": 24,
+        "endLine": 344,
+        "endChar": 46
+      },
+      "revId": "59baa1b020db2f107ac87302f3391104837b1c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c880d30a_86b08640",
         "filename": "recipes/recipe_modules/support_3pp/spec.proto",
         "patchSetId": 3

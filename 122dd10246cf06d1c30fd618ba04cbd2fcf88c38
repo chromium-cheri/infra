@@ -16,6 +16,23 @@
       "message": "Hey Brian, can you take a look at the latest code and LMK your thoughts?",
       "revId": "122dd10246cf06d1c30fd618ba04cbd2fcf88c38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b8f4a5b_e8e29ae3",
+        "filename": "3pp/gsutil/fetch.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-03-05T01:17:09Z",
+      "side": 1,
+      "message": "To future-proof this, probably good to apply a change similar to https://chromium-review.googlesource.com/c/infra/infra/+/2547651",
+      "revId": "122dd10246cf06d1c30fd618ba04cbd2fcf88c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
