@@ -16,6 +16,41 @@
       "message": "Had to revert this change in chromium/src after I realized that it started running on CI immediately after landing. Would like to try it out in a more forgiving environment first.\n\nA couple of questions:\n- Is there no infra PRESUBMIT unit test?\n- Copy and Paste seems like suboptimal way to share this code if decide to use it in multiple repos. Should it have gone into a library somewhere first instead?",
       "revId": "0eb583f03dd9553cb2bdf5774ef6f697c1fda74f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a293b0ec_42afc689",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2021-03-05T02:35:05Z",
+      "side": 1,
+      "message": "\u003e Had to revert this change in chromium/src after I realized that it started running on CI immediately after landing. Would like to try it out in a more forgiving environment first.\n\u003e \n\u003e A couple of questions:\n\u003e - Is there no infra PRESUBMIT unit test?\n\nDoesn\u0027t look like it. The presubmit checks in infra look pretty straightforward, so I wouldn\u0027t necessarily bother writing tests for them either.\n\n\u003e - Copy and Paste seems like suboptimal way to share this code if decide to use it in multiple repos. Should it have gone into a library somewhere first instead?\n\nI wouldn\u0027t necessarily put it into a common place until I was sure I was going to reuse it. \n\nBut, if you did want to reuse it, you can put the logic in presubmit_canned_checks.py in depot_tools.",
+      "parentUuid": "082978bc_13321d5f",
+      "revId": "0eb583f03dd9553cb2bdf5774ef6f697c1fda74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9815884_54c1eb52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2021-03-05T02:35:05Z",
+      "side": 1,
+      "message": "I\u0027m not actually an OWNER in infra, so I defer the review to ehmaldonado@.",
+      "revId": "0eb583f03dd9553cb2bdf5774ef6f697c1fda74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
