@@ -194,6 +194,24 @@
       "parentUuid": "31eecb33_5bc8cbad",
       "revId": "b2c68c28d94d5624583b8b2e20543dbc43da75b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4441914_8a20c5da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2021-03-05T23:10:20Z",
+      "side": 1,
+      "message": "The value of the version needs to be very strict format so it is comparable by the client (component updater, ash-chrome). It can\u0027t be any random format.\n\nThere seems to be conflicting issues here. I\u0027ll setup a meeting for next week to clarify the issue with versioning.",
+      "parentUuid": "37929af5_ec460cbc",
+      "revId": "b2c68c28d94d5624583b8b2e20543dbc43da75b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
