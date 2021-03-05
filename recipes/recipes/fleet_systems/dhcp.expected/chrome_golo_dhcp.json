@@ -239,7 +239,8 @@
       "-json",
       "-namespace",
       "browser",
-      "-noemit"
+      "-noemit",
+      "test-host"
     ],
     "infra_step": true,
     "name": "get ufs host data",
@@ -263,7 +264,8 @@
       "-json",
       "-namespace",
       "browser",
-      "-noemit"
+      "-noemit",
+      "test-host"
     ],
     "infra_step": true,
     "name": "get ufs vm data",
