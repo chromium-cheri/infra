@@ -87,6 +87,30 @@
       },
       "revId": "85e626cab193137845574bf7e6d262a6cb0d31c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3673ac0_15e5f567",
+        "filename": "go/deps.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-05T03:40:12Z",
+      "side": 1,
+      "message": "Relevant Glide issue: https://github.com/Masterminds/glide/issues/1063\n\nNote that Glide is abandoned, so there\u0027s no hope it will be fixed.\n\nWe already have some local patches to Glide: https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/patches/. Maybe if the fix is trivial, we can keep it as a patch.",
+      "parentUuid": "32667363_e3c747d7",
+      "range": {
+        "startLine": 589,
+        "startChar": 11,
+        "endLine": 589,
+        "endChar": 38
+      },
+      "revId": "85e626cab193137845574bf7e6d262a6cb0d31c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
