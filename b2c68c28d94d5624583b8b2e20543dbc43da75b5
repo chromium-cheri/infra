@@ -16,6 +16,23 @@
       "message": "PTAL, this is downloading+generating all the required files for imageloader to mount the lacros squashfs.\n\nIf we want to add the mount porition (need to know the path), we can do so in this CL in a later PS as well.\n\nThanks!",
       "revId": "b2c68c28d94d5624583b8b2e20543dbc43da75b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b78d26_adc13992",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-05T19:14:01Z",
+      "side": 1,
+      "message": "Need to add support for CI builder path + paths without version numbers.\nMounting will be done by lacros users, so the provisioning Lacros logic doesn\u0027t need to do so.\n\nWIP, will send a followup PS",
+      "revId": "b2c68c28d94d5624583b8b2e20543dbc43da75b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
