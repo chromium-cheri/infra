@@ -86,6 +86,24 @@
       "parentUuid": "44047779_5e098dc7",
       "revId": "b2c68c28d94d5624583b8b2e20543dbc43da75b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c33beac9_c40eed6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-05T21:13:07Z",
+      "side": 1,
+      "message": "You can put a file called \"version\" with any formats.\nEither \"123\" or \"0.0.0.0\", etc.\n\nFor CI can create a file with build number in the file.\nFor Release can create a file with the release version.\n\ni.e . $\u003e echo -n 123 \u003e version",
+      "parentUuid": "aa9c249d_f2f17531",
+      "revId": "b2c68c28d94d5624583b8b2e20543dbc43da75b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
