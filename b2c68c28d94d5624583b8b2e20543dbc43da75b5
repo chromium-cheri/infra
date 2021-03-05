@@ -140,6 +140,24 @@
       "parentUuid": "194e7be2_caba0668",
       "revId": "b2c68c28d94d5624583b8b2e20543dbc43da75b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e514c4d_0e4cd603",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2021-03-05T22:45:47Z",
+      "side": 1,
+      "message": "Sorry, reword my comment:\n\nIf the VERSION is just a string of name of the lacros fetched, we don\u0027t need to put a real version or create a file along with the squashfs(a file in the same gcs folder).",
+      "parentUuid": "9e43cd8d_28fd3682",
+      "revId": "b2c68c28d94d5624583b8b2e20543dbc43da75b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
