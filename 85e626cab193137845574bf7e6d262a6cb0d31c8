@@ -111,6 +111,30 @@
       },
       "revId": "85e626cab193137845574bf7e6d262a6cb0d31c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5313034e_4e5b158b",
+        "filename": "go/deps.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-03-05T03:45:57Z",
+      "side": 1,
+      "message": "I see, thanks.\nLet me track this in https://crbug.com/1185004",
+      "parentUuid": "e3673ac0_15e5f567",
+      "range": {
+        "startLine": 589,
+        "startChar": 11,
+        "endLine": 589,
+        "endChar": 38
+      },
+      "revId": "85e626cab193137845574bf7e6d262a6cb0d31c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
