@@ -50,6 +50,24 @@
       "message": "Talked with Jae, main takeaways:\n\n- We have 3 use case of this provision\n - OS release: fetch chrome from chrome release builder, the gcs path is like `gs://chrome-unsigned/desktop-5c0tCh/RELEASE_VERSION/lacros/PLATFORM_NAME(e.g. amd64-generic)/lacros.sqfs`\n - Chrome CI, aka lacros on skylab: fetch the chrome from chrome CI builder, gs://chrome-test-builds/lacros/BUILDER/BUILD_NUMER/lacros.sqfs\n - Others, none of above, say the test is manually kicked off by skylab command with an arbitrary gcs.\n\n- We may not be able to parse a version number from the gcs path. Currently, CTP request only can carry a string of lacros_gcs_path.\n\n- Workaround is to catch RELEASE_VERSION or BUILD_NUMER given the GCS bucket name. If neither chrome-unsigned nor chrome-test-builds, create a dummy version for it. If in future we have more use cases than above, maybe consider add a field in CTP request proto.",
       "revId": "b2c68c28d94d5624583b8b2e20543dbc43da75b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44047779_5e098dc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2021-03-05T19:45:20Z",
+      "side": 1,
+      "message": "Can we actually create a VERSION file in the lacros gsbucket so we can jsut read it instead. That would solve all the problems above and we don\u0027t need to parse the version number from the path that can be quite fragile.",
+      "parentUuid": "e02f960b_4dbcc261",
+      "revId": "b2c68c28d94d5624583b8b2e20543dbc43da75b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
