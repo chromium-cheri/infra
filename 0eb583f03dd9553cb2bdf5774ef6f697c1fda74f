@@ -51,6 +51,47 @@
       "message": "I\u0027m not actually an OWNER in infra, so I defer the review to ehmaldonado@.",
       "revId": "0eb583f03dd9553cb2bdf5774ef6f697c1fda74f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5747d4da_6aeeecd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2021-03-05T23:04:51Z",
+      "side": 1,
+      "message": "Yeah, what Dirk said.\n\nAlso, as it is this won\u0027t be executed. If you want it to, you should add it to CheckChangeOnUpload or CheckChangeOnCommit.\n\nThe reason it was executed on chromium/src\u0027s PRESUBMIT.py is because it uses a different version of presubmit [1] and it will execute everything that starts with Check.\nThis PRESUBMIT.py file doesn\u0027t have that, so you\u0027ll have to call it from CheckChangeOnUpload or CheckChangeOnCommit.\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:PRESUBMIT.py;l\u003d10;drc\u003df5cdfea58b164edc24144ca40f277fc7e5cf5760",
+      "parentUuid": "a293b0ec_42afc689",
+      "revId": "0eb583f03dd9553cb2bdf5774ef6f697c1fda74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32bd911d_ef5f0fc1",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2021-03-05T23:04:51Z",
+      "side": 1,
+      "message": "Where is this defined?",
+      "range": {
+        "startLine": 517,
+        "startChar": 15,
+        "endLine": 517,
+        "endChar": 41
+      },
+      "revId": "0eb583f03dd9553cb2bdf5774ef6f697c1fda74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
