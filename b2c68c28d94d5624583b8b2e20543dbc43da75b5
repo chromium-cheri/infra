@@ -158,6 +158,24 @@
       "parentUuid": "9e43cd8d_28fd3682",
       "revId": "b2c68c28d94d5624583b8b2e20543dbc43da75b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31eecb33_5bc8cbad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2021-03-05T22:50:35Z",
+      "side": 1,
+      "message": "That\u0027s what I\u0027m not sure, because it seems there are two different formats. What I was suggesting is to have a file named \"VERSION\" (you can name it anything you want) and content of the file have the proper version value that is going to be used to compare the higher priority lacros later so the system would know which one it needs to load.\ne.g:\n\necho \"R90-123.45.67\" \u003e VERSION.",
+      "parentUuid": "1e514c4d_0e4cd603",
+      "revId": "b2c68c28d94d5624583b8b2e20543dbc43da75b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
