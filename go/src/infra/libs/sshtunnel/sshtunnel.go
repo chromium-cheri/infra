@@ -18,11 +18,12 @@ import (
 
 // Tunnel to create SSH port forwarding between hosts.
 type Tunnel struct {
-	client   *ssh.Client
-	listener net.Listener
-	ctx      context.Context
-	cancel   context.CancelFunc
-	wg       sync.WaitGroup
+	client      *ssh.Client
+	listener    net.Listener
+	ctx         context.Context
+	cancel      context.CancelFunc
+	wg          sync.WaitGroup
+	MonitorChan chan error
 }
 
 // NewTunnel sets up SSH port forwarding so that commands sent to the remote
@@ -38,10 +39,11 @@ func NewTunnel(localAddr string, remoteAddr string, c *ssh.Client) (*Tunnel, err
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	t := &Tunnel{
-		client:   c,
-		listener: listener,
-		ctx:      ctx,
-		cancel:   cancel,
+		client:      c,
+		listener:    listener,
+		ctx:         ctx,
+		cancel:      cancel,
+		MonitorChan: make(chan error),
 	}
 	t.logf("Starting SSH Tunnel.")
 	t.wg.Add(1)
@@ -58,16 +60,21 @@ func NewTunnel(localAddr string, remoteAddr string, c *ssh.Client) (*Tunnel, err
 }
 
 func (t *Tunnel) closeListenerWhenDone() {
-	<-t.ctx.Done()
+	<-t.GetDone()
 	if err := t.listener.Close(); err != nil {
 		t.logf("%s", err)
 	}
 }
 
+// GetDone returns the done channel of the context.
+func (t *Tunnel) GetDone() <-chan struct{} {
+	return t.ctx.Done()
+}
+
 // handleConn copies the data between the remote and local service for as long
 // as the tunnel is not interrupted.
 func (t *Tunnel) handleConn(localAddr string) {
-	for t.IsAlive() {
+	for t.IsAlive() && t.isClientAlive() {
 		remoteConn, err := t.listener.Accept()
 		if err != nil {
 			t.logf("%s", err)
@@ -122,6 +129,18 @@ func (t *Tunnel) IsAlive() bool {
 	return t.ctx.Err() == nil
 }
 
+// isClientAlive checks if the SSH client is alive.
+func (t *Tunnel) isClientAlive() bool {
+	s, err := t.client.NewSession()
+	if err != nil {
+		// This SSH client is bad.
+		t.MonitorChan <- err
+		return false
+	}
+	s.Close()
+	return true
+}
+
 // RemoteAddr returns the address and port on which the service is
 // running on the remote device.
 func (t *Tunnel) RemoteAddr() net.Addr {
@@ -133,6 +152,7 @@ func (t *Tunnel) Close() {
 	t.logf("Tunnel stopping...")
 	t.cancel()
 	t.wg.Wait()
+	close(t.MonitorChan)
 	t.logf("Tunnel stopped")
 }
 
