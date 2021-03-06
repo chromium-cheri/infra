@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "331ebaaf_fee0f78b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-03-06T01:52:00Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "2a2b9a1ded845f00f9a4d0ff0046ed4a2ed4416e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dcdd3d5_0b63a053",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "Actually, there would be both overall and unit test data for a given builder. For e.g. we plan to generate both kind of reports for linux-rel - it will have 2 mimic builder names - linux-rel and linux-rel_unit - former would populate overall coverage fields, while later would populate unit test coverage fields.\n\nBut both would be operate on a single PresubmitCoverageDataEntity for a given CL/pathcset",
       "parentUuid": "7dcdd3d5_0b63a053",
+      "range": {
+        "startLine": 175,
+        "startChar": 6,
+        "endLine": 175,
+        "endChar": 27
+      },
+      "revId": "2a2b9a1ded845f00f9a4d0ff0046ed4a2ed4416e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9ce0b6_47bed2a8",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-03-06T01:52:00Z",
+      "side": 1,
+      "message": "Thanks for explaining! I see the link that they\u0027re getting the same entry.",
+      "parentUuid": "85c21f4d_36f9957e",
       "range": {
         "startLine": 175,
         "startChar": 6,
