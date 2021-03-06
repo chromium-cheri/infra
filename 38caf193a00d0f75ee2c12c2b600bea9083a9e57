@@ -50,6 +50,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95b2fcc2_fba7a50c",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-03-06T01:52:32Z",
+      "side": 1,
+      "message": "Should these be kept? This seems not related with multiple coverage data types in CQ.",
+      "range": {
+        "startLine": 945,
+        "startChar": 0,
+        "endLine": 947,
+        "endChar": 77
+      },
+      "revId": "38caf193a00d0f75ee2c12c2b600bea9083a9e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f095e8e0_8ed85f23",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 2
