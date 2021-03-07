@@ -108,6 +108,52 @@
       },
       "revId": "63842882a13fbb078c6e2bf90ee8a17b4beb1f03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ca31248_04a92009",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-07T21:54:47Z",
+      "side": 1,
+      "message": "nit: is the a reason we need to write all this stuff to disk instead of sending the manifest via stdin and reading the generated provenance via stdout?",
+      "range": {
+        "startLine": 152,
+        "startChar": 35,
+        "endLine": 152,
+        "endChar": 53
+      },
+      "revId": "63842882a13fbb078c6e2bf90ee8a17b4beb1f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2596044d_65c37740",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.expected/integration_test_linux-amd64.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1791,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-07T21:54:47Z",
+      "side": 1,
+      "message": "Please use `-metadata provenance(application/json):...` for it. Tags are not appropriate for storing large values.",
+      "range": {
+        "startLine": 1790,
+        "startChar": 6,
+        "endLine": 1791,
+        "endChar": 49
+      },
+      "revId": "63842882a13fbb078c6e2bf90ee8a17b4beb1f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
