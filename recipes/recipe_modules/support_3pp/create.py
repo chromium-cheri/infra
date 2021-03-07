@@ -7,6 +7,7 @@
 This defines the encapsulating logic for fetching, building, packaging, testing
 and uploading a ResolvedSpec.
 """
+import json
 import re
 
 from . import source
@@ -126,8 +127,31 @@ def _build_impl(api, cipd_spec, is_latest, spec_lookup, force_build, recurse_fn,
         verify.run_test(api, workdir, spec, cipd_spec)
 
     if not force_build:
+      # Generates BCID attestation for built cipd package.
+      with api.step.nest('attach provenance'):
+        key_path = ('projects/chops-kms/locations/global/keyRings/'
+                   'chrome-official/cryptoKeys/official-signing-key/'
+                   'cryptoKeyVersions/1')
+        provenance_manifest = {
+          'recipe': api.properties.get('recipe'),
+          'exp': 0,
+        }
+        package_hash = api.file.file_hash(cipd_spec.local_pkg_path(),
+                                          test_data='deadbeef')
+        provenance_manifest['subjectHash'] = package_hash
+        temp_dir = api.path.mkdtemp('tmp')
+        manifest_path = api.path.join(temp_dir, 'manifest.json')
+        api.file.write_text('Provenance manifest', manifest_path,
+                            json.dumps(provenance_manifest))
+        provenance_path = api.path.join(temp_dir,
+                                        spec.cipd_pkg_name.split('/')[-1] +
+                                        '.attestation')
+        api.provenance.generate(key_path, manifest_path, provenance_path)
       with api.step.nest('do upload') as upload_presentation:
         extra_tags = {'3pp_ecosystem_hash': ecosystem_hash}
+        extra_tags['provenance'] = api.file.read_text(
+            'Read provenance', provenance_path,
+            test_data='{"jwt": "aaaa.bbbb.cccc"}')
         if spec.create_pb.package.alter_version_re:
           extra_tags['real_version'] = version
         cipd_spec.ensure_uploaded(is_latest, extra_tags)
