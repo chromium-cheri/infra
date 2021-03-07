@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9646d49f_9e353e86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-03-07T09:21:03Z",
+      "side": 1,
+      "message": "Notes for reviewers:\n\nThis is how it will look like when we attach provenance to 3pp builds at BCID L1.\n\nFew things before this CL can be submitted:\n  * New project created for managing Crypto keys (or use chops-kms and add new keys for each IAM roles).\n  * Terraform config to add perms to required roles (both ChOps side and BCID side)\n  * Add the key to BCID allowlisted keys (not a strict requirement for this CL, but will save time in future debugging).",
+      "revId": "63842882a13fbb078c6e2bf90ee8a17b4beb1f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0c9a9a1_dce36296",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-03-07T09:21:03Z",
+      "side": 1,
+      "message": "Was considering abstracting the implementation out from this method, but did not see much value doing so (since there\u0027s not much, also doing that will require passing around bunch of args).\n\nBut I am open to it.",
+      "range": {
+        "startLine": 131,
+        "startChar": 6,
+        "endLine": 131,
+        "endChar": 46
+      },
+      "revId": "63842882a13fbb078c6e2bf90ee8a17b4beb1f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f927007_0925cde7",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-03-07T09:21:03Z",
+      "side": 1,
+      "message": "Key path will be changed to appropriate one before submitting this CL.",
+      "range": {
+        "startLine": 132,
+        "startChar": 8,
+        "endLine": 132,
+        "endChar": 16
+      },
+      "revId": "63842882a13fbb078c6e2bf90ee8a17b4beb1f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef7d8a8d_804bd845",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-03-07T09:21:03Z",
+      "side": 1,
+      "message": "Agree that it looks ugly and can be something hardcoded as we are not using this file anywhere anyway.\n\nFor pkg_name \"tools/pkg\", trying to get pkg out of it, as windows will complain about `/` file separator.",
+      "range": {
+        "startLine": 147,
+        "startChar": 40,
+        "endLine": 147,
+        "endChar": 74
+      },
+      "revId": "63842882a13fbb078c6e2bf90ee8a17b4beb1f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
