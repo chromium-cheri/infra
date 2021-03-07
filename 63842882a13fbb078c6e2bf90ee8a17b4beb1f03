@@ -66,6 +66,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d155650d_0ae32774",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-03-07T09:29:53Z",
+      "side": 1,
+      "message": "One thing to confirm here is AFAIK cipd packages are single archives, if not we might need to add a dir_hash method to file recipe_api.\n\nCIPD client does this sha calculation somewhere as go/cipd shows this value.\n\nWDYT?",
+      "range": {
+        "startLine": 139,
+        "startChar": 32,
+        "endLine": 139,
+        "endChar": 41
+      },
+      "revId": "63842882a13fbb078c6e2bf90ee8a17b4beb1f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef7d8a8d_804bd845",
         "filename": "recipes/recipe_modules/support_3pp/create.py",
         "patchSetId": 1
