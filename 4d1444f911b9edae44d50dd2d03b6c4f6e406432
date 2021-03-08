@@ -16,6 +16,24 @@
       "message": "On that note, `dep` is kind of a precursor to go modules; I\u0027d see if anyone is still using this.",
       "revId": "4d1444f911b9edae44d50dd2d03b6c4f6e406432",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66707168_01911e46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-03-08T00:31:05Z",
+      "side": 1,
+      "message": "What would be a good way to check? https://source.chromium.org/search?q\u003dgolang%2Fdep\u0026sq\u003d doesn\u0027t turn up anything.",
+      "parentUuid": "e5dfdee8_c7833eb9",
+      "revId": "4d1444f911b9edae44d50dd2d03b6c4f6e406432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
