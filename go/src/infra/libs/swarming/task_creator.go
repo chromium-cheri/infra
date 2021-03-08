@@ -56,9 +56,11 @@ type TaskCreator struct {
 	authenticator *auth.Authenticator
 	// LogdogService is the logdog service for the task logs
 	LogdogService string
-	// SwarmingServiceAccount is the service account to be used
+	// logdogTaskCode represents unique code for each created task. Please use GenerateLogdogTaskCode() for each task.
+	logdogTaskCode string
+	// SwarmingServiceAccount is the service account to be used.
 	SwarmingServiceAccount string
-
+	// LUCIProject is the name of the project used to create the task.
 	LUCIProject string
 }
 
@@ -99,9 +101,14 @@ func NewTaskCreator(ctx context.Context, authFlags *authcli.Flags, swarmingServi
 // LogdogURL returns the logdog URL for task logs, empty string if logdog service not set.
 func (tc *TaskCreator) LogdogURL() string {
 	if tc.LogdogService != "" {
-		return fmt.Sprintf("logdog://%s/%s/%s/+/annotations", tc.LogdogService, tc.LUCIProject, tc.session)
+		return fmt.Sprintf("logdog://%s/%s/%s/+/annotations", tc.LogdogService, tc.LUCIProject, tc.logdogTaskCode)
 	}
 	return ""
+}
+
+// GenerateLogdogTaskCode generate new unique code for each task used in logdog URL.
+func (tc *TaskCreator) GenerateLogdogTaskCode() {
+	tc.logdogTaskCode = uuid.New().String()
 }
 
 // MapToSwarmingDimensions converts from a go map to SwarmingRpcsStringPair
