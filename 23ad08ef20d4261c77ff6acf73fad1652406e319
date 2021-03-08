@@ -16,6 +16,57 @@
       "message": "Here is example of protos for Karte. ",
       "revId": "23ad08ef20d4261c77ff6acf73fad1652406e319",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53ce73a5_416b1297",
+        "filename": "go/src/infra/appengine/karte/api/v1/models/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-03-08T17:58:39Z",
+      "side": 1,
+      "message": "should the case be referenced directly or by its UUID?",
+      "revId": "23ad08ef20d4261c77ff6acf73fad1652406e319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb2f4085_32c3467e",
+        "filename": "go/src/infra/appengine/karte/api/v1/models/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-03-08T17:58:39Z",
+      "side": 1,
+      "message": "extra whitespace",
+      "revId": "23ad08ef20d4261c77ff6acf73fad1652406e319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "688dafee_8f8bba6a",
+        "filename": "go/src/infra/appengine/karte/api/v1/models/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-03-08T17:58:39Z",
+      "side": 1,
+      "message": "please replace EVENT_STATTUS with EVENT_STATUS",
+      "revId": "23ad08ef20d4261c77ff6acf73fad1652406e319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
