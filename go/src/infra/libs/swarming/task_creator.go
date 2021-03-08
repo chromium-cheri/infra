@@ -96,10 +96,14 @@ func NewTaskCreator(ctx context.Context, authFlags *authcli.Flags, swarmingServi
 	return tc, nil
 }
 
-// LogdogURL returns the logdog URL for task logs, empty string if logdog service not set.
-func (tc *TaskCreator) LogdogURL() string {
+// NewLogdogURL returns always new logdog URL for task logs, empty string if logdog service not set.
+//
+// For each call method generate new write code to make URL unique.
+func (tc *TaskCreator) NewLogdogURL() string {
 	if tc.LogdogService != "" {
-		return fmt.Sprintf("logdog://%s/%s/%s/+/annotations", tc.LogdogService, tc.LUCIProject, tc.session)
+		// Generating new writer code as it has to be unique for each task.
+		logdogWriterCode := uuid.New().String()
+		return fmt.Sprintf("logdog://%s/%s/%s/+/annotations", tc.LogdogService, tc.LUCIProject, logdogWriterCode)
 	}
 	return ""
 }

@@ -67,7 +67,7 @@ func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subc
 	errorMap := make(map[string]error)
 	for _, host := range args {
 		cmd := &worker.Command{TaskName: c.taskName()}
-		cmd.LogDogAnnotationURL = creator.LogdogURL()
+		cmd.LogDogAnnotationURL = creator.NewLogdogURL()
 		var task *swarming.TaskInfo
 		if c.onlyVerify {
 			task, err = creator.VerifyTask(ctx, e.SwarmingServiceAccount, host, c.expirationMins*60, cmd.Args(), cmd.LogDogAnnotationURL)
