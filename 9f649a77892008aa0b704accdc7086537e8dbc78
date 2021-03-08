@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f175b72d_a81cb503",
+        "filename": "go/src/infra/libs/swarming/task_creator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-08T19:08:07Z",
+      "side": 1,
+      "message": "LogdogURL looks like member function accessing a struct field. Doing uuid.New().String() generates a new URL string everytime it\u0027s called. Create a new funtion called NewLogdogURL and a struct field to store that URL. Let the LogdogURL function be the getter for that sruct field. Otherwise it\u0027s easy for someone to call this function twice expecting the same result",
+      "range": {
+        "startLine": 100,
+        "startChar": 22,
+        "endLine": 100,
+        "endChar": 34
+      },
+      "revId": "9f649a77892008aa0b704accdc7086537e8dbc78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
