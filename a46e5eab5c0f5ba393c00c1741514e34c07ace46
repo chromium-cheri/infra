@@ -70,6 +70,30 @@
       },
       "revId": "a46e5eab5c0f5ba393c00c1741514e34c07ace46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd231031_aab979d3",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1592,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-03-08T20:01:12Z",
+      "side": 0,
+      "message": "kweng@ clarified this over a call - My understanding was wrong - posting explanation here for others - this wasn\u0027t working for non-enum required fields either because we pass in only the the field values being added, not all field values. \n\nSo the only case where this would have worked I think would have been: \n\n* the user didn\u0027t change the issue type. \n* the only required fields on the issue are not enum fields. \n* the user filled out *all* required fields in their edit, including any required fields that were already filled out.  \n\nFor an issue edit to meet all of these conditions is pretty contrived - I would guess that an edit in v3 ModifyIssues that meets all of these conditions has never been made by an end user before.\n\nAs kweng@ suggests, this code should probably run a check on the anticipated future issue state, so we can re-use issue filing and issue updating code.",
+      "parentUuid": "aa28c1d1_bc5db101",
+      "range": {
+        "startLine": 1592,
+        "startChar": 63,
+        "endLine": 1592,
+        "endChar": 76
+      },
+      "revId": "a46e5eab5c0f5ba393c00c1741514e34c07ace46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
