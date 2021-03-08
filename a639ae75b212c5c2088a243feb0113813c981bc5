@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8dcb34c_3d7527ed",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-03-08T21:44:01Z",
+      "side": 1,
+      "message": "If you\u0027re not messing around with the step_result at all in callsites, just have this return the json directly, ie:\n\n  return step_result.stdout",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 17
+      },
+      "revId": "a639ae75b212c5c2088a243feb0113813c981bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87f0a065_a7a10a63",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-03-08T21:44:01Z",
+      "side": 1,
+      "message": "I\u0027d make the scope of this func zone-agnostic. ie: just pass in the list of hosts you want versions for. (And move the zones_to_test/zone_host_map massaging out to the callsites of this func, eg: into RunSteps)",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 22
+      },
+      "revId": "a639ae75b212c5c2088a243feb0113813c981bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9315289b_ede123cd",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-03-08T21:44:01Z",
+      "side": 1,
+      "message": "That\u0027s hard to parse with eyeballs... just split it out?\n\n\n  hosts_to_test \u003d set()\n  for zone in zones_to_test:\n    hosts_to_test.update(zone_host_map[zone])",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 3
+      },
+      "revId": "a639ae75b212c5c2088a243feb0113813c981bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d500e90_c9210db4",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-03-08T21:44:01Z",
+      "side": 1,
+      "message": "nit: group this and the _PullDockerImages callsite together",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 18
+      },
+      "revId": "a639ae75b212c5c2088a243feb0113813c981bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3c3c29b_f92252f3",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-03-08T21:44:01Z",
+      "side": 1,
+      "message": "I want to complain about this, but I got no alternative.",
+      "range": {
+        "startLine": 150,
+        "startChar": 14,
+        "endLine": 152,
+        "endChar": 4
+      },
+      "revId": "a639ae75b212c5c2088a243feb0113813c981bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
