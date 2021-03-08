@@ -539,6 +539,8 @@ Below are some templates for commonly used `vpython` wheel bundles.
 
 This template can be used to include `requests`. The largest transitive set
 of dependencies that `requests` has is derived from the `PyOpenSSL` package.
+For Python 2.7, cryptography 2.9.2 is recommended instead, to avoid a prominent
+deprecation warning (all other dependencies remain the same).
 
 ```protobuf
 
