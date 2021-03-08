@@ -28,7 +28,7 @@ func (tc *TaskCreator) deployTaskCommand(actions []string) []string {
 	if actions != nil && len(actions) != 0 {
 		cmd = append(cmd, "-actions", strings.Join(actions, ","))
 	}
-	logLocation := tc.LogdogURL()
+	logLocation := tc.NewLogdogURL()
 	if logLocation != "" {
 		cmd = append(cmd, "-logdog-annotation-url", logLocation)
 	}
@@ -44,7 +44,7 @@ func (tc *TaskCreator) deployTaskTags(dutID string, newTags []string) []string {
 	tags = append(tags, fmt.Sprintf("luci_project:%s", LuciProject))
 	tags = append(tags, fmt.Sprintf("admin_session:%s", tc.session))
 	tags = append(tags, fmt.Sprintf("deploy_task:%s", dutID))
-	logLocation := tc.LogdogURL()
+	logLocation := tc.NewLogdogURL()
 	if logLocation != "" {
 		tags = append(tags, fmt.Sprintf("log_location:%s", logLocation))
 	}
