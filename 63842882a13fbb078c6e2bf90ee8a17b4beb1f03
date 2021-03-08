@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "490cd578_92d2021c",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-03-08T03:06:42Z",
+      "side": 1,
+      "message": "The cipd package is just a zip file, this should be ok.",
+      "parentUuid": "d155650d_0ae32774",
+      "range": {
+        "startLine": 139,
+        "startChar": 32,
+        "endLine": 139,
+        "endChar": 41
+      },
+      "revId": "63842882a13fbb078c6e2bf90ee8a17b4beb1f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef7d8a8d_804bd845",
         "filename": "recipes/recipe_modules/support_3pp/create.py",
         "patchSetId": 1
@@ -100,6 +124,30 @@
       "writtenOn": "2021-03-07T09:21:03Z",
       "side": 1,
       "message": "Agree that it looks ugly and can be something hardcoded as we are not using this file anywhere anyway.\n\nFor pkg_name \"tools/pkg\", trying to get pkg out of it, as windows will complain about `/` file separator.",
+      "range": {
+        "startLine": 147,
+        "startChar": 40,
+        "endLine": 147,
+        "endChar": 74
+      },
+      "revId": "63842882a13fbb078c6e2bf90ee8a17b4beb1f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6178acf3_0e41199e",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-03-08T03:06:42Z",
+      "side": 1,
+      "message": "I\u0027d just hardcode it since as you said it\u0027s only a temp file name.",
+      "parentUuid": "ef7d8a8d_804bd845",
       "range": {
         "startLine": 147,
         "startChar": 40,
