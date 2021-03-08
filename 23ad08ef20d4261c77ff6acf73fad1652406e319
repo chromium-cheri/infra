@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f1f3f7_e4a32e18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-08T19:05:42Z",
+      "side": 1,
+      "message": "will aplly changes today",
+      "revId": "23ad08ef20d4261c77ff6acf73fad1652406e319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53ce73a5_416b1297",
@@ -31,6 +48,24 @@
       "writtenOn": "2021-03-08T17:58:39Z",
       "side": 1,
       "message": "should the case be referenced directly or by its UUID?",
+      "revId": "23ad08ef20d4261c77ff6acf73fad1652406e319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "570580a5_ab891cac",
+        "filename": "go/src/infra/appengine/karte/api/v1/models/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-08T19:05:42Z",
+      "side": 1,
+      "message": "If case is part of Karte then we can use directly. if we count Case as part of summary service then it should be a string",
+      "parentUuid": "53ce73a5_416b1297",
       "revId": "23ad08ef20d4261c77ff6acf73fad1652406e319",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
