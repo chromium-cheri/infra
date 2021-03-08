@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f46cfa4_4dd43ee0",
+        "filename": "go/src/infra/appengine/karte/api/v1/models/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-08T19:15:43Z",
+      "side": 1,
+      "message": "leaving as type Case because it is going to be part of Karte service. And changing to teh sting in summary as it can be separated later.",
+      "parentUuid": "570580a5_ab891cac",
+      "revId": "23ad08ef20d4261c77ff6acf73fad1652406e319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb2f4085_32c3467e",
         "filename": "go/src/infra/appengine/karte/api/v1/models/event.proto",
         "patchSetId": 1
@@ -83,6 +101,24 @@
       "writtenOn": "2021-03-08T17:58:39Z",
       "side": 1,
       "message": "extra whitespace",
+      "revId": "23ad08ef20d4261c77ff6acf73fad1652406e319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97ba4c95_899bcdd9",
+        "filename": "go/src/infra/appengine/karte/api/v1/models/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-08T19:15:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb2f4085_32c3467e",
       "revId": "23ad08ef20d4261c77ff6acf73fad1652406e319",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -100,6 +136,24 @@
       "writtenOn": "2021-03-08T17:58:39Z",
       "side": 1,
       "message": "please replace EVENT_STATTUS with EVENT_STATUS",
+      "revId": "23ad08ef20d4261c77ff6acf73fad1652406e319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a915e198_d38228f1",
+        "filename": "go/src/infra/appengine/karte/api/v1/models/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-08T19:15:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "688dafee_8f8bba6a",
       "revId": "23ad08ef20d4261c77ff6acf73fad1652406e319",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
