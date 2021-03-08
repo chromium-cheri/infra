@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fcbfcaf_c34b3e86",
+        "filename": "go/src/infra/libs/swarming/deploy_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-08T20:26:56Z",
+      "side": 1,
+      "message": "The issue here is that both deployTaskCommand and deployTaskTags are called to create one task. This means we pass `-logdog-annotation-url` with a new URL and `log_location:` with a different URL. We can avoid this by creating the URL once and reusing it.\n\nLet NewLogdogURL function stay the same. Just add a new string field in taskCreator struct and write to that field when you call NewLogdogURL. \n\nCreate another member function LogdogURL to retrieve the same URL and use it here.",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "28cf77f427b8ba898cbc3e3450e914de493d929b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56d81df2_e77750d7",
+        "filename": "go/src/infra/libs/swarming/task_creator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-08T20:26:56Z",
+      "side": 1,
+      "message": "Add a new string to the struct. Call it task. Update this string with UUID per task. You can use this string to create new logdog URL",
+      "revId": "28cf77f427b8ba898cbc3e3450e914de493d929b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
