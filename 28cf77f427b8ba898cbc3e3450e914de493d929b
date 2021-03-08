@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "898ace83_3b89a265",
+        "filename": "go/src/infra/libs/swarming/deploy_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-08T21:59:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fcbfcaf_c34b3e86",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "28cf77f427b8ba898cbc3e3450e914de493d929b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56d81df2_e77750d7",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-03-08T20:26:56Z",
       "side": 1,
       "message": "Add a new string to the struct. Call it task. Update this string with UUID per task. You can use this string to create new logdog URL",
+      "revId": "28cf77f427b8ba898cbc3e3450e914de493d929b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce838f9_e2538ddc",
+        "filename": "go/src/infra/libs/swarming/task_creator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-08T21:59:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56d81df2_e77750d7",
       "revId": "28cf77f427b8ba898cbc3e3450e914de493d929b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
