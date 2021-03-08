@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15f280d1_2a72b7c3",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-08T22:06:41Z",
+      "side": 1,
+      "message": "I was wondering can we use a \"Set\" instead of map? i.e. map[*sshtunnel.Tunnel]bool or map[*sshtunnel.Tunnel]struct{}",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 39
+      },
+      "revId": "9edc0624500689950bdf9432328feacae26e0702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "004e88ac_726b2036",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
         "patchSetId": 2
@@ -43,6 +66,23 @@
         "endLine": 35,
         "endChar": 23
       },
+      "revId": "9edc0624500689950bdf9432328feacae26e0702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d199bc16_deb68e58",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-08T22:06:41Z",
+      "side": 1,
+      "message": "I guess we don\u0027t need to select two channels here. Instead, just \u0027t.MonitorChan\u0027. i.e.\n    err:\u003d\u003c-t.MonitorChan:\n    log.Printf(..)\n    t.Close()\n    // Remove t from the manager here.\n\n\nBecause in t.Close(), we close the \u0027MonitorChan\u0027, so in the case of normal closing, this goroutine can also unblock and exit.",
       "revId": "9edc0624500689950bdf9432328feacae26e0702",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
