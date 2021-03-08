@@ -46,6 +46,30 @@
       },
       "revId": "a46e5eab5c0f5ba393c00c1741514e34c07ace46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa28c1d1_bc5db101",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1592,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-03-08T18:56:56Z",
+      "side": 0,
+      "message": "Thanks, SGTM. \n\nAs a tiny nit, I think there might be a bit more nuance here: \n\n- Assuming the issue\u0027s type doesn\u0027t change during the edit, the set of required fields for an issue should stay the same before and after an issue edit. \n- For non-enum fields, ValidateCustomFields() only uses issue to get which fields are required, not to actually check whether required fields are set. \n\nThis means that I think this required fields check was possibly previously in the case when: \n\n- the required field being set was not an enum\n- and the issue type didn\u0027t change which fields were applicable. \n\nThis is probably a small enough case that\u0027s it\u0027s fine to remove the check for now, but noting that I think some edge cases might have been working before. \n\nImpact of unblocking edits on required enum fields is likely a lot higher than the impact of removing required checks for non-enum fields given that we don\u0027t have a lot of required non-enum fields in Monorail.",
+      "parentUuid": "8388d47f_a1b01b92",
+      "range": {
+        "startLine": 1592,
+        "startChar": 63,
+        "endLine": 1592,
+        "endChar": 76
+      },
+      "revId": "a46e5eab5c0f5ba393c00c1741514e34c07ace46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
