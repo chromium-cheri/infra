@@ -111,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47877ce1_1a20da9e",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-03-08T04:48:31Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "490cd578_92d2021c",
+      "range": {
+        "startLine": 139,
+        "startChar": 32,
+        "endLine": 139,
+        "endChar": 41
+      },
+      "revId": "63842882a13fbb078c6e2bf90ee8a17b4beb1f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef7d8a8d_804bd845",
@@ -158,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad19f1e8_a7a803e9",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-03-08T04:48:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6178acf3_0e41199e",
+      "range": {
+        "startLine": 147,
+        "startChar": 40,
+        "endLine": 147,
+        "endChar": 74
+      },
+      "revId": "63842882a13fbb078c6e2bf90ee8a17b4beb1f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ca31248_04a92009",
@@ -183,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7280d47c_c5f680ca",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-03-08T04:48:31Z",
+      "side": 1,
+      "message": "Current provenance binary only supports file as i/o. But this definitely can be done.\n\nOne of the reasons we chose the file option for provenance was Chrome attestation is uploaded as a file alongside the binary.",
+      "parentUuid": "8ca31248_04a92009",
+      "range": {
+        "startLine": 152,
+        "startChar": 35,
+        "endLine": 152,
+        "endChar": 53
+      },
+      "revId": "63842882a13fbb078c6e2bf90ee8a17b4beb1f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2596044d_65c37740",
         "filename": "recipes/recipe_modules/support_3pp/tests/full.expected/integration_test_linux-amd64.json",
         "patchSetId": 1
@@ -194,6 +266,30 @@
       "writtenOn": "2021-03-07T21:54:47Z",
       "side": 1,
       "message": "Please use `-metadata provenance(application/json):...` for it. Tags are not appropriate for storing large values.",
+      "range": {
+        "startLine": 1790,
+        "startChar": 6,
+        "endLine": 1791,
+        "endChar": 49
+      },
+      "revId": "63842882a13fbb078c6e2bf90ee8a17b4beb1f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aa73781_7609ab2a",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.expected/integration_test_linux-amd64.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1791,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-03-08T04:48:31Z",
+      "side": 1,
+      "message": "How do we attach metadata to cipd packages, looking at the cipd recipe_module used by support_3pp: https://source.chromium.org/chromium/chromium/tools/depot_tools/+/main:recipes/recipe_modules/cipd/api.py;l\u003d264?q\u003dcipd%20recipe_api\u0026ss\u003dchromium I am not sure how metadata will be attached to packages 😕",
+      "parentUuid": "2596044d_65c37740",
       "range": {
         "startLine": 1790,
         "startChar": 6,
