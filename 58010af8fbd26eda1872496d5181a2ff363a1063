@@ -63,6 +63,30 @@
       },
       "revId": "58010af8fbd26eda1872496d5181a2ff363a1063",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9752f2f3_96778f9f",
+        "filename": "doc/users/vpython.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-03-08T23:48:37Z",
+      "side": 1,
+      "message": "oh... er... maybe not\n\nNote that you can put comments in this bit, too; maybe a \"NOTE!\" comment right here with the correct `version:` line would be more visible for python2 people?",
+      "parentUuid": "e31a4a0a_29676d65",
+      "range": {
+        "startLine": 579,
+        "startChar": 0,
+        "endLine": 579,
+        "endChar": 26
+      },
+      "revId": "58010af8fbd26eda1872496d5181a2ff363a1063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
