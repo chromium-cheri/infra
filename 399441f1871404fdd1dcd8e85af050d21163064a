@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "253ec3ec_7d5ba011",
+        "filename": "go/src/infra/tools/dirmd/proto/mapping.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2021-03-08T22:42:31Z",
+      "side": 1,
+      "message": "Is this intentional?",
+      "range": {
+        "startLine": 18,
+        "startChar": 54,
+        "endLine": 18,
+        "endChar": 55
+      },
+      "revId": "399441f1871404fdd1dcd8e85af050d21163064a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
