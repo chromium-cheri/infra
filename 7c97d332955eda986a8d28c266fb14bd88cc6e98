@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef06e583_9f04535a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-08T23:54:18Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "85986d72_eb666862",
+      "revId": "7c97d332955eda986a8d28c266fb14bd88cc6e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fe686e6_6013ddc9",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-03-08T22:33:14Z",
       "side": 1,
       "message": "why not directly use uuid.New().String() here?",
+      "range": {
+        "startLine": 104,
+        "startChar": 93,
+        "endLine": 104,
+        "endChar": 107
+      },
+      "revId": "7c97d332955eda986a8d28c266fb14bd88cc6e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f715ed33_74b3bc53",
+        "filename": "go/src/infra/libs/swarming/task_creator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-08T23:54:18Z",
+      "side": 1,
+      "message": "i though about it but Anu brought the point that we have to clear to say that lagdog info will be updated for each task. And because task part can build before scheduling then we need update them.\n\nAlternative to generate new code after each scheduled task.",
+      "parentUuid": "4fe686e6_6013ddc9",
       "range": {
         "startLine": 104,
         "startChar": 93,
