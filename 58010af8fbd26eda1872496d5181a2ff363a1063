@@ -39,6 +39,30 @@
       },
       "revId": "58010af8fbd26eda1872496d5181a2ff363a1063",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e31a4a0a_29676d65",
+        "filename": "doc/users/vpython.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-03-08T22:23:35Z",
+      "side": 1,
+      "message": "Well, it\u0027s correct as written for python3. Are you advocating for duplicating the whole template to make a py2 version?",
+      "parentUuid": "d59cfa68_3885a55a",
+      "range": {
+        "startLine": 579,
+        "startChar": 0,
+        "endLine": 579,
+        "endChar": 26
+      },
+      "revId": "58010af8fbd26eda1872496d5181a2ff363a1063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
