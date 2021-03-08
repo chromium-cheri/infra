@@ -139,6 +139,24 @@
       "parentUuid": "dfc87aad_ba5c198b",
       "revId": "63ef8ee54d095de690f37ee317d916792e8f67d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4bd7e78_b482fe8f",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-08T17:30:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "66ae199e_797b6615",
+      "revId": "63ef8ee54d095de690f37ee317d916792e8f67d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
