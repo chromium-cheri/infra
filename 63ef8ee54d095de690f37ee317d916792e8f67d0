@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eb97b8c_1cacd313",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-08T04:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b91a9530_4c7448a2",
+      "revId": "63ef8ee54d095de690f37ee317d916792e8f67d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddd7b938_09682f09",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-03-05T23:34:16Z",
       "side": 1,
       "message": "this is not supported in csv option.\nRemove this.",
+      "revId": "63ef8ee54d095de690f37ee317d916792e8f67d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a7191ad_75686116",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-08T04:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddd7b938_09682f09",
       "revId": "63ef8ee54d095de690f37ee317d916792e8f67d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "954dbad0_efc597b0",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-08T04:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34775645_d2afdb68",
+      "revId": "63ef8ee54d095de690f37ee317d916792e8f67d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfc87aad_ba5c198b",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-03-05T23:34:16Z",
       "side": 1,
       "message": "Does a change to servo fw channel require a deploy task?",
+      "revId": "63ef8ee54d095de690f37ee317d916792e8f67d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ae199e_797b6615",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-08T04:40:54Z",
+      "side": 1,
+      "message": "no. it does not.",
+      "parentUuid": "dfc87aad_ba5c198b",
       "revId": "63ef8ee54d095de690f37ee317d916792e8f67d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
