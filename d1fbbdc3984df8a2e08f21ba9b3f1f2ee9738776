@@ -16,6 +16,23 @@
       "message": "Sean, were you suggesting move _all_ output to stderr? I was thinking the end-of-command output where we say which DUT was leased, etc. would still count as command output, not logging, and thus belong in stdout.",
       "revId": "d1fbbdc3984df8a2e08f21ba9b3f1f2ee9738776",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f0cfcd_8a5814d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1478595
+      },
+      "writtenOn": "2021-03-08T23:29:14Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "d1fbbdc3984df8a2e08f21ba9b3f1f2ee9738776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
