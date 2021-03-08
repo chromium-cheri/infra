@@ -39,6 +39,30 @@
       },
       "revId": "57cff7cb2f218a33181fe468cc1bcf8af8eb2c4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4899ffba_92a8d14c",
+        "filename": "3pp/gcloud/install.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-03-08T21:02:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11bb2343_dd10adcc",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 41
+      },
+      "revId": "57cff7cb2f218a33181fe468cc1bcf8af8eb2c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
