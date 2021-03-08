@@ -1,6 +1,7 @@
 package swarming
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 
@@ -15,30 +16,31 @@ func TestDeployTaskCommand(t *testing.T) {
 			LogdogService: "logdog://fake-logdog.appspot.com",
 			LUCIProject:   "chromeos",
 		}
+		logdogURLPrefix := fmt.Sprintf("logdog://%s/%s/", tc.LogdogService, tc.LUCIProject)
 		Convey("deployTaskCommand - Happy path", func() {
 			actions := []string{"do-nothing", "do-something"}
-			cmd := tc.deployTaskCommand(actions)
-			So(cmd, ShouldContain, SSWPath)
-			So(cmd, ShouldContain, "-actions")
-			So(cmd, ShouldContain, strings.Join(actions, ","))
-			So(cmd, ShouldContain, "-logdog-annotation-url")
-			So(cmd, ShouldContain, tc.LogdogURL())
+			cmd := strings.Join(tc.deployTaskCommand(actions), " ")
+			So(cmd, ShouldContainSubstring, SSWPath)
+			So(cmd, ShouldContainSubstring, "-actions")
+			So(cmd, ShouldContainSubstring, strings.Join(actions, ","))
+			So(cmd, ShouldContainSubstring, "-logdog-annotation-url")
+			So(cmd, ShouldContainSubstring, logdogURLPrefix)
 		})
 		Convey("deployTaskCommand - Without actions", func() {
-			cmd := tc.deployTaskCommand([]string{})
-			So(cmd, ShouldContain, SSWPath)
-			So(cmd, ShouldNotContain, "-actions")
-			So(cmd, ShouldContain, "-logdog-annotation-url")
-			So(cmd, ShouldContain, tc.LogdogURL())
+			cmd := strings.Join(tc.deployTaskCommand([]string{}), " ")
+			So(cmd, ShouldContainSubstring, SSWPath)
+			So(cmd, ShouldNotContainSubstring, "-actions")
+			So(cmd, ShouldContainSubstring, "-logdog-annotation-url")
+			So(cmd, ShouldContainSubstring, logdogURLPrefix)
 		})
 		Convey("deployTaskCommand - Without logdog", func() {
 			tc.LogdogService = ""
 			actions := []string{"do-nothing", "do-something"}
-			cmd := tc.deployTaskCommand(actions)
-			So(cmd, ShouldContain, SSWPath)
-			So(cmd, ShouldContain, "-actions")
-			So(cmd, ShouldContain, strings.Join(actions, ","))
-			So(cmd, ShouldNotContain, "-logdog-annotation-url")
+			cmd := strings.Join(tc.deployTaskCommand(actions), " ")
+			So(cmd, ShouldContainSubstring, SSWPath)
+			So(cmd, ShouldContainSubstring, "-actions")
+			So(cmd, ShouldContainSubstring, strings.Join(actions, ","))
+			So(cmd, ShouldNotContainSubstring, "-logdog-annotation-url")
 		})
 	})
 }
@@ -52,20 +54,23 @@ func TestDeployDUTTask(t *testing.T) {
 			LUCIProject:            "chromeos",
 			SwarmingServiceAccount: "testServiceAccount@testmail.com",
 		}
+		logdogURLPrefix := fmt.Sprintf("logdog://%s/%s/", tc.LogdogService, tc.LUCIProject)
 		Convey("deployDUTTask - Happy path", func() {
 			req := tc.deployDUTTask("test-1", "testDUT", "testPool", "testUser", 30, []string{"reboot"}, []string{"test:yes"}, map[string]string{"bluetooth": "NO"})
 			So(req.EvaluateOnly, ShouldBeFalse)
 			So(req.Name, ShouldEqual, "Deploy")
 			So(req.Priority, ShouldEqual, DeployTaskPriority)
-			So(req.Tags, ShouldContain, "task:Deploy")
-			So(req.Tags, ShouldContain, "admin_session:TestSession")
-			So(req.Tags, ShouldContain, "deploy_task:testDUT")
-			So(req.Tags, ShouldContain, "log_location:"+tc.LogdogURL())
+			tags := strings.Join(req.Tags, "|")
+			So(tags, ShouldContainSubstring, "task:Deploy")
+			So(tags, ShouldContainSubstring, "admin_session:TestSession")
+			So(tags, ShouldContainSubstring, "deploy_task:testDUT")
+			So(tags, ShouldContainSubstring, "log_location:"+logdogURLPrefix)
 			So(req.TaskSlices, ShouldHaveLength, 1)
-			So(req.TaskSlices[0].Properties.Command, ShouldContain, SSWPath)
-			So(req.TaskSlices[0].Properties.Command, ShouldContain, "-actions")
-			So(req.TaskSlices[0].Properties.Command, ShouldContain, "-logdog-annotation-url")
-			So(req.TaskSlices[0].Properties.Command, ShouldContain, tc.LogdogURL())
+			cmd := strings.Join(req.TaskSlices[0].Properties.Command, "|")
+			So(cmd, ShouldContainSubstring, SSWPath)
+			So(cmd, ShouldContainSubstring, "-actions")
+			So(cmd, ShouldContainSubstring, "-logdog-annotation-url")
+			So(cmd, ShouldContainSubstring, logdogURLPrefix)
 			So(req.User, ShouldEqual, "testUser")
 			So(req.ServiceAccount, ShouldEqual, "testServiceAccount@testmail.com")
 		})
@@ -75,15 +80,17 @@ func TestDeployDUTTask(t *testing.T) {
 			So(req.EvaluateOnly, ShouldBeFalse)
 			So(req.Name, ShouldEqual, "Deploy")
 			So(req.Priority, ShouldEqual, DeployTaskPriority)
-			So(req.Tags, ShouldContain, "task:Deploy")
-			So(req.Tags, ShouldContain, "admin_session:TestSession")
-			So(req.Tags, ShouldContain, "deploy_task:testDUT")
-			So(req.Tags, ShouldNotContain, "log_location:"+tc.LogdogURL())
+			tags := strings.Join(req.Tags, "|")
+			So(tags, ShouldContainSubstring, "task:Deploy")
+			So(tags, ShouldContainSubstring, "admin_session:TestSession")
+			So(tags, ShouldContainSubstring, "deploy_task:testDUT")
+			So(tags, ShouldNotContainSubstring, "log_location:"+logdogURLPrefix)
 			So(req.TaskSlices, ShouldHaveLength, 1)
-			So(req.TaskSlices[0].Properties.Command, ShouldContain, SSWPath)
-			So(req.TaskSlices[0].Properties.Command, ShouldNotContain, "-actions")
-			So(req.TaskSlices[0].Properties.Command, ShouldNotContain, "-logdog-annotation-url")
-			So(req.TaskSlices[0].Properties.Command, ShouldNotContain, tc.LogdogURL())
+			cmd := strings.Join(req.TaskSlices[0].Properties.Command, "|")
+			So(cmd, ShouldContainSubstring, SSWPath)
+			So(cmd, ShouldNotContainSubstring, "-actions")
+			So(cmd, ShouldNotContainSubstring, "-logdog-annotation-url")
+			So(cmd, ShouldNotContainSubstring, logdogURLPrefix)
 			So(req.User, ShouldEqual, "testUser")
 			So(req.ServiceAccount, ShouldEqual, "testServiceAccount@testmail.com")
 		})
