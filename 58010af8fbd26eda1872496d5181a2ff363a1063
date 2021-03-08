@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65cd5cd2_6aae8cc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-03-08T18:38:04Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "58010af8fbd26eda1872496d5181a2ff363a1063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d59cfa68_3885a55a",
+        "filename": "doc/users/vpython.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-03-08T18:38:04Z",
+      "side": 1,
+      "message": "change this too for people who copypasta?",
+      "range": {
+        "startLine": 579,
+        "startChar": 0,
+        "endLine": 579,
+        "endChar": 26
+      },
+      "revId": "58010af8fbd26eda1872496d5181a2ff363a1063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
