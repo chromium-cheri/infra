@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdcc48f2_526e91ae",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-09T17:21:58Z",
+      "side": 1,
+      "message": "By default I\u0027d say you should list fields on a new line rather than grouping fields up just based on the fact that they share a type. It can still be reasonable to put more than one field on a given line, but I would suggest making them grouped up in a logical way rather than in a way that is basically a grab-bag list. (Grouping them logically rather than arbitrarily makes it easier to document the fields as well, though in this case since they are set via flags, and flags have documentation on them, that\u0027s less of an issue here.)\n\nAlso, (optionally) I suggest adding in new lines between different field groups to indicate which field groups are more related than others. (I guessed below at a good grouping, please feel free to override and do it differently.)\n\ne.g. if you want to group some fields together, I\u0027d suggest doing something more like this:\n\n   type experimentBaseRun struct {\n      baseCommandRun\n\n      issue bugValue\n      configuration string\n      gitilesHost, gerritHost string\n      repository, project string\n\n      baseCommit, expCommit string\n      baseCL, expCL clValue\n   }",
+      "revId": "c9a679fe0d9a44bd112d2d8ab6ee97751ac7090d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8831990e_17b2971c",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-09T17:21:58Z",
+      "side": 1,
+      "message": "Having both \"repo\" and \"repository\" in this struct is a bit confusing.\n\nActually, it seems like \"repo\" isn\u0027t even used?",
+      "range": {
+        "startLine": 28,
+        "startChar": 45,
+        "endLine": 28,
+        "endChar": 55
+      },
+      "revId": "c9a679fe0d9a44bd112d2d8ab6ee97751ac7090d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08ddbbba_79649580",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-09T17:21:58Z",
+      "side": 1,
+      "message": "Optional, not necessarily for this CL: I find it easier to navigate a CLI\u0027s first layer of abstraction if the variables used for holding named parameters are called the same thing as the flag name, notwithstanding simple things like turning kebab-style-names to camelCaseNames. So I personally probably would have named the field \u0027repo\u0027 instead of \u0027repository\u0027, and \u0027cfg\u0027 instead of \u0027configuration\u0027, or at least vice-versa.",
+      "revId": "c9a679fe0d9a44bd112d2d8ab6ee97751ac7090d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f78fb1_c128587b",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-09T17:21:58Z",
+      "side": 1,
+      "message": "Optional: wdyt about making the name of the flag gitiles-host to match the field it is assigned to? Ditto for gerrit-host. I find it easier to transition between writing this code and using this code if they are named the same thing.",
+      "revId": "c9a679fe0d9a44bd112d2d8ab6ee97751ac7090d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78e9a26_c62b4b98",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-09T17:21:58Z",
+      "side": 1,
+      "message": "I\u0027m curious about the situation where someone would need to modify the gitilesHost or gerritHost (project has an example in the docs a-la testing v8, so that makes sense); are you just preparing for the possibility of people using this outside of the context of Chrome?",
+      "revId": "c9a679fe0d9a44bd112d2d8ab6ee97751ac7090d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
