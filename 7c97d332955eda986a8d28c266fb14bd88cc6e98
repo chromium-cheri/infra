@@ -98,6 +98,30 @@
       },
       "revId": "7c97d332955eda986a8d28c266fb14bd88cc6e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58c6a52c_7a0ed41b",
+        "filename": "go/src/infra/libs/swarming/task_creator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-03-09T00:04:23Z",
+      "side": 1,
+      "message": "could you add the concerns in comment of GenerateLogdogTaskCode() to tell users please explicitly call this to set a logdog URL for each task?",
+      "parentUuid": "f715ed33_74b3bc53",
+      "range": {
+        "startLine": 104,
+        "startChar": 93,
+        "endLine": 104,
+        "endChar": 107
+      },
+      "revId": "7c97d332955eda986a8d28c266fb14bd88cc6e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
