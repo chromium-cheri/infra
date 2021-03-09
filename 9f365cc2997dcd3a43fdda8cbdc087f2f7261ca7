@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aac01e68_8858b58d",
+        "filename": "3pp/gsutil/fetch.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-03-09T17:36:52Z",
+      "side": 1,
+      "message": "Is there something I missed, do we really wanna hardcode the version string here?",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 14
+      },
+      "revId": "9f365cc2997dcd3a43fdda8cbdc087f2f7261ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b56bd5f_b1b666af",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 10
