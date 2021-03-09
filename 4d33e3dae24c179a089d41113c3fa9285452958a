@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5a00ce3_a65c9e5a",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-09T22:14:23Z",
+      "side": 1,
+      "message": "Ack.\n\nYou can use this bug: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1185896\u0026q\u003dlabel%3AUFS-OSlab-Beta",
+      "parentUuid": "e7421632_9fe6a266",
+      "revId": "4d33e3dae24c179a089d41113c3fa9285452958a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17b7c806_723281b4",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "This code already does that. If you give a rack input then location is derived from the rack input (Zone is included in it). The last piece of code is support for the use case where the user provides every location detail and we create a location data out of it. See 368",
       "parentUuid": "17b7c806_723281b4",
+      "revId": "4d33e3dae24c179a089d41113c3fa9285452958a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d85968_d2fb025d",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-09T22:14:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a2cdf611_a9717814",
       "revId": "4d33e3dae24c179a089d41113c3fa9285452958a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
