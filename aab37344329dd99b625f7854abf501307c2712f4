@@ -16,6 +16,29 @@
       "message": "Thanks for all the help and the metadata CL (Vadim).",
       "revId": "aab37344329dd99b625f7854abf501307c2712f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85393d92_e55e62c2",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-09T20:30:10Z",
+      "side": 1,
+      "message": "I think this should not be hardcoded and probably should be optional.\n\nsupport_3pp recipe module is used by chromium too https://source.chromium.org/chromium/chromium/tools/build/+/master:recipes/recipes/chromium_3pp.py;l\u003d39?q\u003dsupport_3pp\u0026ss\u003dchromium\u0026start\u003d31 \n\nIt should probably use different signing key. \n\nAlso it appears to support running as a tryjob. Packages produced from a tryjob don\u0027t need provenance (or if they do, they should use a different key).",
+      "range": {
+        "startLine": 132,
+        "startChar": 20,
+        "endLine": 134,
+        "endChar": 40
+      },
+      "revId": "aab37344329dd99b625f7854abf501307c2712f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
