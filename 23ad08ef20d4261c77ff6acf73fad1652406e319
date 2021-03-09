@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0099453e_b45d1c41",
+        "filename": "go/src/infra/appengine/karte/api/v1/models/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-09T01:34:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f46cfa4_4dd43ee0",
+      "revId": "23ad08ef20d4261c77ff6acf73fad1652406e319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb2f4085_32c3467e",
