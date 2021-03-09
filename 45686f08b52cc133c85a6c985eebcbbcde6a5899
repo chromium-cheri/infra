@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c22af79_c1b9dc04",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-09T18:33:30Z",
+      "side": 1,
+      "message": "I don\u0027t see a reason to embed this type into waitJob if we aren\u0027t going to register flags on it. I suggest just creating a local variable of this mixin type within waitJob.Run, setting fields appropriately (e.g. plumb through the quiet flag that waitJob already has), and then calling the helper method to execute the wait.\n\nBasically: don\u0027t add something to a struct unless you need to; since we don\u0027t need to (afaict), I don\u0027t think we should.",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "490a483d_5c14cafd",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-09T18:33:30Z",
+      "side": 1,
+      "message": "I think it\u0027s super confusing that this registers a flag on the mixin, not the waitJob proper; it took me like 5 minutes to figure out how/why the quiet field was being removed from waitJob. The (admittedly single case of) precedent for mixins in this tool is that the enclosing command struct calls RegisterFlags on it, and I feel somewhat strongly that it\u0027s a bad idea for the enclosing command struct to instead manually register flags on the fields that are owned by the mixin. I see many mistakes being made if we start doing that.\n\nIt would be more straightforward (with albeit a bit more plumbing) to duplicate the \u0027quiet\u0027 flag in the waitJob struct, and then set up the waitForJobMixin as a local variable in waitJob.Run and then call it there.\n\nwdyt?",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d87596_ef6e11f7",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-09T18:33:30Z",
+      "side": 1,
+      "message": "Note: along the lines of some other comments I have, you\u0027re already sort-of manually initializing this mixin here. I think it would be more straightforward for the code to explicitly set up a full waitForJobMixin, rather than rely on partially initializing it at flag-parse-time and then fully initializing it during run-time. The way the code is right now introduces ordering dependencies on the code which makes it much harder to maintain and extend.",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c903239_c2370e02",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-09T18:33:30Z",
+      "side": 1,
+      "message": "Please document (at least) what this function returns; in particular, mention that a valid Job object will be returned even if an error is returned since that is not the default assumption in Go APIs.",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "452fff90_9e8a640e",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-09T18:33:30Z",
+      "side": 1,
+      "message": "Why take a pinpoint.Job if we just need the name? Just have people pass the name?",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0126ec90_fb45f738",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-09T18:33:30Z",
+      "side": 1,
+      "message": "I don\u0027t understand the situation where the calling code calls this mixin\u0027s helper with a nil Job. By my read, that\u0027s not possible (or at least highly unlikely) for the existing callers, so I\u0027m not quite sure why this needs to be here.\n\nIt could always be added back if the need arises, so I\u0027d suggest removing this check unless I missed an existing usecase for it.",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18268fe5_22e241cd",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-09T18:33:30Z",
+      "side": 1,
+      "message": "You should not need to check whether lastJob is nil - using the GetLastUpdateTime helper should work correctly in that case and return a zero-value proto instead.\n\n(The old code in the wait-job command didn\u0027t check for nil here, and afaict if that were required then that logic would have crashed.)",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56924f76_c50bd415",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-09T18:33:30Z",
+      "side": 1,
+      "message": "I think we should return lastJob if it isn\u0027t nil, since it\u0027s likely more up-to-date than the \u0027j\u0027 that was passed in.",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34f02683_011dff37",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-09T18:33:30Z",
+      "side": 1,
+      "message": "I think we should return lastJob instead here since it\u0027s likely the metadata of the job has updated since we started waiting.",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3beb532_87d4caf1",
+        "filename": "go/src/infra/chromeperf/pinpoint/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-09T18:33:30Z",
+      "side": 1,
+      "message": "Just a thought: I guess I was thinking that we should be careful about which strings are legacy IDs and which are not, rather than calling this helper all over the place because no one can remember whether they have a legacy or new ID. That sounds a style that could get out of hand quickly.\n\nIf you think mistakes are likely if we don\u0027t use swiss-army-converters everywhere, we could use simple type abstractions (e.g. `type LegacyJobID string`) to ensure that our APIs accept/return legacy or new job IDs when they are expected.\n\nI\u0027m fine with moving forward with this for now, though.",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
