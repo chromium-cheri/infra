@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2887b034_ab4b59fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-09T18:44:36Z",
+      "side": 1,
+      "message": "Have you tested your luci-go CL builds with this change? I expect you\u0027ll need to import badger\u0027s own dependencies too (like github.com/DataDog/zstd, github.com/cespare/xxhash, github.com/dgraph-io/ristretto, github.com/gogo/protobuf, github.com/golang/snappy, github.com/google/flatbuffers).",
+      "revId": "801345e8790c16d533a82381e38b4660c5e3b655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
