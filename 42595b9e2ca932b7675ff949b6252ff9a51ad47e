@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848aa9e1_0aaf0e1d",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-09T19:27:18Z",
+      "side": 1,
+      "message": "this should be temp_dir.join(\u0027manifest.json\u0027)\n\nSame below. It would preserve Paths as Paths.",
+      "range": {
+        "startLine": 143,
+        "startChar": 24,
+        "endLine": 143,
+        "endChar": 64
+      },
+      "revId": "42595b9e2ca932b7675ff949b6252ff9a51ad47e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
