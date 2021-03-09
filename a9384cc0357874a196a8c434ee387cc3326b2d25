@@ -87,6 +87,54 @@
       },
       "revId": "a9384cc0357874a196a8c434ee387cc3326b2d25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c66c63_f7214ad9",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-03-09T19:32:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ef75c4d_382f737c",
+      "range": {
+        "startLine": 151,
+        "startChar": 30,
+        "endLine": 153,
+        "endChar": 52
+      },
+      "revId": "a9384cc0357874a196a8c434ee387cc3326b2d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17895ff9_50d3b6fb",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-03-09T19:32:17Z",
+      "side": 1,
+      "message": "Yeah it was from path recipe_module, thanks!\n\nThat makes me wonder, was there a reason for that or just like os.path std lib?",
+      "parentUuid": "9ef75c4d_382f737c",
+      "range": {
+        "startLine": 151,
+        "startChar": 30,
+        "endLine": 153,
+        "endChar": 52
+      },
+      "revId": "a9384cc0357874a196a8c434ee387cc3326b2d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
