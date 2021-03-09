@@ -418,6 +418,30 @@
       },
       "revId": "63842882a13fbb078c6e2bf90ee8a17b4beb1f03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "296fabef_0b614ec6",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.expected/integration_test_linux-amd64.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1791,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-03-09T20:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65b5819f_2e2cdcdd",
+      "range": {
+        "startLine": 1790,
+        "startChar": 6,
+        "endLine": 1791,
+        "endChar": 49
+      },
+      "revId": "63842882a13fbb078c6e2bf90ee8a17b4beb1f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
