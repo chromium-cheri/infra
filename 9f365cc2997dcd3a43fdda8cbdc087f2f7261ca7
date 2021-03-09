@@ -16,6 +16,29 @@
       "message": "Thanks for the inputs!\n\nI have updated the code, and an example can be found at https://ci.chromium.org/swarming/task/522d14490ac5ef10?server\u003dchrome-swarming.appspot.com, which is created by calling:\n  ./run_remotely.sh \u0027force_build\u003dtrue\u0027 \u0027platform\u003d\"linux-amd64\"\u0027 \u0027to_build\u003d[\"tools/gsutil\"]\u0027",
       "revId": "9f365cc2997dcd3a43fdda8cbdc087f2f7261ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b56bd5f_b1b666af",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-03-09T05:08:38Z",
+      "side": 1,
+      "message": "This branch of the code is for packages that are using the \"new\" workflow, right?\n\nIf so, I\u0027m not sure I understand why any changes are needed to the logic.",
+      "range": {
+        "startLine": 363,
+        "startChar": 53,
+        "endLine": 363,
+        "endChar": 54
+      },
+      "revId": "9f365cc2997dcd3a43fdda8cbdc087f2f7261ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
