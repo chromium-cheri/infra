@@ -39,6 +39,30 @@
       },
       "revId": "aab37344329dd99b625f7854abf501307c2712f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a9ffcf9_d246a7c3",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-03-09T21:02:40Z",
+      "side": 1,
+      "message": "Yeah, that is a good observation. Do you think passing it via input properties makes sense?\n\nAs you have identified, this is supposed to be coupled with the builder, so passing it thru input property might be a way to go?",
+      "parentUuid": "85393d92_e55e62c2",
+      "range": {
+        "startLine": 132,
+        "startChar": 20,
+        "endLine": 134,
+        "endChar": 40
+      },
+      "revId": "aab37344329dd99b625f7854abf501307c2712f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
