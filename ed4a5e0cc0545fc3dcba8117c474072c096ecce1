@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac312a8_8fdeb984",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344215
+      },
+      "writtenOn": "2021-03-09T01:25:52Z",
+      "side": 1,
+      "message": "LGTM % nit.",
+      "revId": "ed4a5e0cc0545fc3dcba8117c474072c096ecce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e495118c_094b916c",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.pb.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1344215
+      },
+      "writtenOn": "2021-03-09T01:25:52Z",
+      "side": 1,
+      "message": "nit: potential intent to use \"that\" instead?",
+      "range": {
+        "startLine": 185,
+        "startChar": 39,
+        "endLine": 185,
+        "endChar": 43
+      },
+      "revId": "ed4a5e0cc0545fc3dcba8117c474072c096ecce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bf15ed1_96fdc6f2",
