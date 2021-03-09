@@ -16,6 +16,29 @@
       "message": "Updated to use metadata. PTAL.\n\n",
       "revId": "a9384cc0357874a196a8c434ee387cc3326b2d25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b869205_bafb5bde",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-09T18:57:26Z",
+      "side": 1,
+      "message": "value_from_file\u003dprovenance_path",
+      "range": {
+        "startLine": 151,
+        "startChar": 30,
+        "endLine": 153,
+        "endChar": 52
+      },
+      "revId": "a9384cc0357874a196a8c434ee387cc3326b2d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
