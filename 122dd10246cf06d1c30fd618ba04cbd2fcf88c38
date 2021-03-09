@@ -33,6 +33,24 @@
       "message": "To future-proof this, probably good to apply a change similar to https://chromium-review.googlesource.com/c/infra/infra/+/2547651",
       "revId": "122dd10246cf06d1c30fd618ba04cbd2fcf88c38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "123ba36e_5e2d4904",
+        "filename": "3pp/gsutil/fetch.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-03-09T00:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b8f4a5b_e8e29ae3",
+      "revId": "122dd10246cf06d1c30fd618ba04cbd2fcf88c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

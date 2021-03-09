@@ -177,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b61e5464_6d52918d",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-03-09T00:08:43Z",
+      "side": 1,
+      "message": "SG. Switched to `use_fetch_checkout_workflow`",
+      "parentUuid": "e5341d3a_cea048fc",
+      "range": {
+        "startLine": 344,
+        "startChar": 24,
+        "endLine": 344,
+        "endChar": 46
+      },
+      "revId": "59baa1b020db2f107ac87302f3391104837b1c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c880d30a_86b08640",
@@ -190,6 +214,30 @@
       "writtenOn": "2021-02-24T02:25:48Z",
       "side": 1,
       "message": "Update the docstring according to suggestion above, `use_fetch_raw_workflow` is new secure way, reusing it to do exactly opposite can be counter intuitive 😊",
+      "range": {
+        "startLine": 434,
+        "startChar": 5,
+        "endLine": 435,
+        "endChar": 35
+      },
+      "revId": "59baa1b020db2f107ac87302f3391104837b1c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e142f532_98db5144",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-03-09T00:08:43Z",
+      "side": 1,
+      "message": "Thanks. Introduced to a new `user_fetch_checkout_workflow` to avoid confusion.",
+      "parentUuid": "c880d30a_86b08640",
       "range": {
         "startLine": 434,
         "startChar": 5,
@@ -261,6 +309,30 @@
       "side": 1,
       "message": "I am a bit worried since it replaced the word `hash` which was a test value for calculating hash.",
       "parentUuid": "6601a365_cf3ea14c",
+      "range": {
+        "startLine": 372,
+        "startChar": 6,
+        "endLine": 372,
+        "endChar": 15
+      },
+      "revId": "59baa1b020db2f107ac87302f3391104837b1c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c3eaaf9_3fd1d8f3",
+        "filename": "recipes/recipe_modules/support_3pp/tests/full.expected/building-package-failed.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-03-09T00:08:43Z",
+      "side": 1,
+      "message": "I suspect it is related to the recipe changes for `git` since my changes should not affect this test",
+      "parentUuid": "074dee5b_d25436f1",
       "range": {
         "startLine": 372,
         "startChar": 6,
