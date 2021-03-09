@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55456fa2_53740c94",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-03-09T01:25:39Z",
+      "side": 1,
+      "message": "I\u0027m thinking we could maybe clean up the nested for loops below if we called _GetHostOsVersions multiple times (one call for each zone), instead of just once for all combined zones. Something like:\n\n  for zone in zones_to_test:\n    zone_os_hosts[zone] \u003d _GetHostOsVersions(api, zone_host_map[zone])\n\nThen maybe we can change _GetHostOsVersions() to return just the versions instead of a map of host to version. WDYT?",
+      "range": {
+        "startLine": 148,
+        "startChar": 16,
+        "endLine": 148,
+        "endChar": 34
+      },
+      "revId": "8ccc931a80d36d092477f7622e2512b71b6513f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b934a19e_f2f346aa",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-03-09T01:25:39Z",
+      "side": 1,
+      "message": "use a collections.defaultdict?",
+      "range": {
+        "startLine": 157,
+        "startChar": 6,
+        "endLine": 157,
+        "endChar": 55
+      },
+      "revId": "8ccc931a80d36d092477f7622e2512b71b6513f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
