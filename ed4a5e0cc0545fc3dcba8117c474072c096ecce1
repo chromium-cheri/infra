@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f59edb14_6b84c9f6",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.pb.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-03-09T21:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e495118c_094b916c",
+      "range": {
+        "startLine": 185,
+        "startChar": 39,
+        "endLine": 185,
+        "endChar": 43
+      },
+      "revId": "ed4a5e0cc0545fc3dcba8117c474072c096ecce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bf15ed1_96fdc6f2",
@@ -71,6 +95,24 @@
       "writtenOn": "2021-03-09T00:01:06Z",
       "side": 1,
       "message": "I suppose the plan is not to support relative paths ever. It might be worth documenting that such thing is not an option. If we are open to implementation in the future, perhaps root-relative path should start with //",
+      "revId": "ed4a5e0cc0545fc3dcba8117c474072c096ecce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5767862_22703c00",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-03-09T21:09:28Z",
+      "side": 1,
+      "message": "explicitly specified that paths relative to DIR_METADATA file are not supported.\n\nand yes, it would be a breaking change if we start supporting that.",
+      "parentUuid": "4bf15ed1_96fdc6f2",
       "revId": "ed4a5e0cc0545fc3dcba8117c474072c096ecce1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
