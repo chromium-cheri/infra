@@ -16,14 +16,16 @@ import (
 // tunnelManager keeps track of SSH tunnels. Any client using tunnelManager must
 // call Close() to ensure all tunnels are cleaned up after use.
 type tunnelManager struct {
-	mu         sync.Mutex
-	tunnelList []*sshtunnel.Tunnel
+	mu      sync.Mutex
+	tunnels map[*sshtunnel.Tunnel]bool
 }
 
 // newTunnelManager creates a new tunnelManager which should be closed after
 // use.
 func newTunnelManager() *tunnelManager {
-	return &tunnelManager{}
+	return &tunnelManager{
+		tunnels: make(map[*sshtunnel.Tunnel]bool),
+	}
 }
 
 // NewTunnel creates a Tunnel and returns it.
@@ -34,8 +36,26 @@ func (m *tunnelManager) NewTunnel(localAddr string, remoteAddr string, c *ssh.Cl
 	}
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	m.tunnelList = append(m.tunnelList, t)
+	m.tunnels[t] = true
+	go m.monitorTunnel(t)
 	return t, nil
+}
+
+func (m *tunnelManager) monitorTunnel(t *sshtunnel.Tunnel) {
+	// Wait on both MonitorChan and Done channels to avoid closing the tunnel
+	// twice in the case where Done returns before MonitorChan closes but after
+	// preconditions for MonitorChan have been evaluated.
+	select {
+	case <-t.MonitorChan:
+		// Lock m.tunnels and delete this tunnel reference from m.tunnels.
+		m.mu.Lock()
+		delete(m.tunnels, t)
+		m.mu.Unlock()
+		t.Close()
+	case <-t.Done():
+		// Do nothing because tunnel is closed.
+	}
+
 }
 
 // Close closes all tunnels in the list.
@@ -43,7 +63,7 @@ func (m *tunnelManager) Close() {
 	var wg sync.WaitGroup
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	for _, t := range m.tunnelList {
+	for t := range m.tunnels {
 		wg.Add(1)
 		go func(t *sshtunnel.Tunnel) {
 			defer wg.Done()
@@ -51,6 +71,6 @@ func (m *tunnelManager) Close() {
 		}(t)
 	}
 	wg.Wait()
-	m.tunnelList = nil
+	m.tunnels = nil
 	log.Printf("sshtunnel manager: All tunnels closed")
 }

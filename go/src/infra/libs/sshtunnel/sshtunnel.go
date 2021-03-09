@@ -18,11 +18,12 @@ import (
 
 // Tunnel to create SSH port forwarding between hosts.
 type Tunnel struct {
-	client   *ssh.Client
-	listener net.Listener
-	ctx      context.Context
-	cancel   context.CancelFunc
-	wg       sync.WaitGroup
+	client      *ssh.Client
+	listener    net.Listener
+	ctx         context.Context
+	cancel      context.CancelFunc
+	wg          sync.WaitGroup
+	MonitorChan chan struct{}
 }
 
 // NewTunnel sets up SSH port forwarding so that commands sent to the remote
@@ -38,10 +39,11 @@ func NewTunnel(localAddr string, remoteAddr string, c *ssh.Client) (*Tunnel, err
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	t := &Tunnel{
-		client:   c,
-		listener: listener,
-		ctx:      ctx,
-		cancel:   cancel,
+		client:      c,
+		listener:    listener,
+		ctx:         ctx,
+		cancel:      cancel,
+		MonitorChan: make(chan struct{}),
 	}
 	t.logf("Starting SSH Tunnel.")
 	t.wg.Add(1)
@@ -58,16 +60,21 @@ func NewTunnel(localAddr string, remoteAddr string, c *ssh.Client) (*Tunnel, err
 }
 
 func (t *Tunnel) closeListenerWhenDone() {
-	<-t.ctx.Done()
+	<-t.Done()
 	if err := t.listener.Close(); err != nil {
 		t.logf("%s", err)
 	}
 }
 
+// Done returns the done channel of the context.
+func (t *Tunnel) Done() <-chan struct{} {
+	return t.ctx.Done()
+}
+
 // handleConn copies the data between the remote and local service for as long
 // as the tunnel is not interrupted.
 func (t *Tunnel) handleConn(localAddr string) {
-	for t.IsAlive() {
+	for t.isClientAlive() && t.IsAlive() {
 		remoteConn, err := t.listener.Accept()
 		if err != nil {
 			t.logf("%s", err)
@@ -111,7 +118,7 @@ func (t *Tunnel) registerConnToClose(ctx context.Context, conn net.Conn) {
 	t.wg.Add(1)
 	go func() {
 		defer t.wg.Done()
-		<-ctx.Done()
+		<-t.Done()
 		conn.Close()
 	}()
 }
@@ -120,6 +127,18 @@ func (t *Tunnel) registerConnToClose(ctx context.Context, conn net.Conn) {
 // shutting down but not fully shut down, this method will return false.
 func (t *Tunnel) IsAlive() bool {
 	return t.ctx.Err() == nil
+}
+
+// isClientAlive checks if the SSH client is alive.
+func (t *Tunnel) isClientAlive() bool {
+	s, err := t.client.NewSession()
+	if err != nil {
+		// This SSH client is bad. So close MonitorChan.
+		close(t.MonitorChan)
+		return false
+	}
+	s.Close()
+	return true
 }
 
 // RemoteAddr returns the address and port on which the service is
