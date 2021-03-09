@@ -122,6 +122,30 @@
       },
       "revId": "7c97d332955eda986a8d28c266fb14bd88cc6e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daaada96_3b94ed9b",
+        "filename": "go/src/infra/libs/swarming/task_creator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-09T00:32:53Z",
+      "side": 1,
+      "message": "add comments for methods and fields to call GenerateLogdogTaskCode() for each task to guaranty uniqueness of the logdogURL.",
+      "parentUuid": "58c6a52c_7a0ed41b",
+      "range": {
+        "startLine": 104,
+        "startChar": 93,
+        "endLine": 104,
+        "endChar": 107
+      },
+      "revId": "7c97d332955eda986a8d28c266fb14bd88cc6e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
