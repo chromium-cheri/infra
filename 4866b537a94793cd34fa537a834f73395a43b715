@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72bdaf14_70356912",
+        "filename": "recipes/recipes/windows_image_builder/offline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-03-09T17:33:42Z",
+      "side": 1,
+      "message": "nit; I would do this explicitly and raise a useful error:\n\n   if not api.platform.is_win:\n     raise AssertionError(\"This recipe only runs on Windows\")",
+      "revId": "4866b537a94793cd34fa537a834f73395a43b715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49d19373_77758030",
+        "filename": "recipes/recipes/windows_image_builder/offline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-03-09T17:33:42Z",
+      "side": 1,
+      "message": "not possible",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 15
+      },
+      "revId": "4866b537a94793cd34fa537a834f73395a43b715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f63fe339_88d9a384",
+        "filename": "recipes/recipes/windows_image_builder/offline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-03-09T17:33:42Z",
+      "side": 1,
+      "message": "imo \"`config_path` is a required property\"",
+      "range": {
+        "startLine": 22,
+        "startChar": 34,
+        "endLine": 22,
+        "endChar": 63
+      },
+      "revId": "4866b537a94793cd34fa537a834f73395a43b715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
