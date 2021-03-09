@@ -1,8 +1,8 @@
-hash: a2d102954aa5ee1e7326133add59e0cb7c34c0db262f7e6c68d79242eafd3a14
-updated: 2021-03-08T16:05:23.387498701-05:00
+hash: 595f4f48a65ec6c453b04aa1b161c21895f71a0d5e2cd40ebf1eb7f7233fd651
+updated: 2021-03-09T20:01:18.326852831+09:00
 imports:
 - name: cloud.google.com/go
-  version: 3dd245dbdbfa84f0bbe5a476412d8463fe3e700c
+  version: 97e6c696c39bf4cf49fa5ef51145cfcb2a1a5d71
   repo: https://code.googlesource.com/gocloud.git
   subpackages:
   - bigtable
@@ -83,6 +83,9 @@ imports:
   repo: https://chromium.googlesource.com/external/github.com/davecgh/go-spew.git
   subpackages:
   - spew
+- name: github.com/dgraph-io/badger/v3
+  version: 2245c18dfd1f6242681749b247fe2f09803a68a4
+  repo: https://chromium.googlesource.com/external/github.com/dgraph-io/badger.git
 - name: github.com/disintegration/imaging
   version: d40f48ce0f098c53ab1fcd6e0e402da682262da5
   repo: https://chromium.googlesource.com/external/github.com/disintegration/imaging.git
@@ -192,7 +195,7 @@ imports:
   version: 7b00e5db719c64d14dd0caaacbd13e76254d02c0
   repo: https://chromium.googlesource.com/external/github.com/hashicorp/errwrap.git
 - name: github.com/hashicorp/go-multierror
-  version: 7795f06f94b03e0fb27702faed3d1e4555a2c74b
+  version: ab6846acb1cf402787cde041fcff5f01c0b8e362
   repo: https://chromium.googlesource.com/external/github.com/hashicorp/go-multierror.git
 - name: github.com/hashicorp/golang-lru
   version: 80c98217689d6df152309d574ccc682b21dc802c
@@ -484,7 +487,7 @@ imports:
   subpackages:
   - errgroup
 - name: golang.org/x/sys
-  version: 88b6017d06564827ae436c619d52116f470a3611
+  version: 68d13333faf24bbe12c06419ed07e851a9dbf8f9
   repo: https://go.googlesource.com/sys.git
   subpackages:
   - unix
@@ -551,7 +554,7 @@ imports:
   - googleapis/...
   - protobuf/...
 - name: google.golang.org/grpc
-  version: 19c44c2e0f8e9c5c60b8f703bd56653ac164c168
+  version: fce74a94bdffb3c990969e32720bf4a131e4f787
   repo: https://chromium.googlesource.com/external/github.com/grpc/grpc-go.git
   subpackages:
   - codes
