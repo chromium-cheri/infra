@@ -63,6 +63,30 @@
       },
       "revId": "a9384cc0357874a196a8c434ee387cc3326b2d25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef75c4d_382f737c",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-09T19:24:04Z",
+      "side": 1,
+      "message": "This usually indicates a bug in the recipe. Can you figure out why and where it becomes str?",
+      "parentUuid": "2270f3b8_04b3ca15",
+      "range": {
+        "startLine": 151,
+        "startChar": 30,
+        "endLine": 153,
+        "endChar": 52
+      },
+      "revId": "a9384cc0357874a196a8c434ee387cc3326b2d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
