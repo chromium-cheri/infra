@@ -1,7 +1,11 @@
 package asset
 
 import (
+	"bufio"
+	"context"
 	"fmt"
+	"io"
+	"os"
 	"strings"
 
 	"github.com/maruel/subcommands"
@@ -136,7 +140,7 @@ func (c *addAsset) innerRun(a subcommands.Application, args []string, env subcom
 		fmt.Printf("Not implemented")
 		return nil
 	} else if c.scan {
-		fmt.Printf("Not implemented")
+		c.scanAndAddAsset(ctx, ic, a.GetOut(), os.Stdin)
 		return nil
 	}
 
@@ -174,6 +178,16 @@ func (c *addAsset) validateArgs() error {
 		}
 		if c.location == "" && !ufsUtil.IsUFSZone(ufsUtil.RemoveZonePrefix(c.zone)) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Invalid zone %s", c.zone)
+		}
+		if c.assetType == "" {
+			return cmdlib.NewQuietUsageError(c.Flags, "Missing asset type")
+		} else if !ufsUtil.IsAssetType(c.assetType) {
+			return cmdlib.NewQuietUsageError(c.Flags, "Invalid asset type %s", c.assetType)
+		}
+	}
+	if c.scan {
+		if c.location == "" && c.rack == "" {
+			return cmdlib.NewQuietUsageError(c.Flags, "Need location or rack to start scan")
 		}
 		if c.assetType == "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Missing asset type")
@@ -280,4 +294,77 @@ func (c *addAsset) parseMCSV() ([]*ufsAPI.CreateAssetRequest, error) {
 		reqs = append(reqs, req)
 	}
 	return reqs, nil
+}
+
+func (c *addAsset) scanAndAddAsset(ctx context.Context, ic ufsAPI.FleetClient, w io.Writer, r io.Reader) error {
+	var location *ufspb.Location
+	scanner := bufio.NewScanner(r)
+	fmt.Fprintf(w, "Connect the barcode scanner to your device.\n")
+
+	location, err := deriveLocation(ctx, ic, c.location, c.rack, c.zone, c.aisle, c.row, c.position)
+	if err != nil {
+		fmt.Println(err)
+		return err
+	}
+
+	assetType := ufsUtil.ToAssetType(c.assetType)
+	prompt(w, location.GetRack())
+	for scanner.Scan() {
+		token := scanner.Text()
+		if utils.IsLocation(token) {
+			location, err = utils.GetLocation(token)
+			if err != nil || location.GetRack() == "" {
+				fmt.Fprintf(w, "Cannot determine rack for the location %s. %s\n", token, err.Error())
+				continue
+			}
+			prompt(w, location.GetRack())
+			continue
+		}
+		asset := &ufspb.Asset{
+			Name:     ufsUtil.AddPrefix(ufsUtil.AssetCollection, token),
+			Location: location,
+			Type:     assetType,
+		}
+
+		_, err := ic.CreateAsset(ctx, &ufsAPI.CreateAssetRequest{
+			Asset: asset,
+		})
+
+		if err != nil {
+			fmt.Fprintf(w, "Failed to add asset %s to UFS. %s \n", token, err.Error())
+		} else {
+			fmt.Fprintf(w, "Added asset %s to UFS \n", token)
+		}
+		prompt(w, location.GetRack())
+	}
+	return nil
+}
+
+func deriveLocation(ctx context.Context, ic ufsAPI.FleetClient, location, rack, zone, aisle, row, position string) (*ufspb.Location, error) {
+	var loc *ufspb.Location
+	if location != "" {
+		loc, _ = utils.GetLocation(location)
+	} else if rack != "" {
+		rack, err := ic.GetRack(ctx, &ufsAPI.GetRackRequest{
+			Name: ufsUtil.AddPrefix(ufsUtil.RackCollection, rack),
+		})
+		if err != nil {
+			return nil, err
+		}
+		loc = rack.GetLocation()
+		return loc, nil
+	}
+	if loc == nil {
+		loc = &ufspb.Location{}
+	}
+	loc.Rack = rack
+	loc.Zone = ufsUtil.ToUFSZone(zone)
+	loc.Aisle = aisle
+	loc.Position = position
+	loc.Row = row
+	return loc, nil
+}
+
+func prompt(w io.Writer, rack string) {
+	fmt.Fprintf(w, "Scan asset to be placed in %s: ", rack)
 }
