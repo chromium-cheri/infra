@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "897be9bb_d409fc08",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-09T03:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15f280d1_2a72b7c3",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 39
+      },
+      "revId": "9edc0624500689950bdf9432328feacae26e0702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef76fb0c_3dfce016",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-09T03:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13610b34_ab9b0897",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "9edc0624500689950bdf9432328feacae26e0702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "004e88ac_726b2036",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-03-08T19:53:39Z",
       "side": 1,
       "message": "IIUC, the name is for a tunnel, so why it is \u0027tunnelManager/xxx\u0027?",
+      "range": {
+        "startLine": 35,
+        "startChar": 10,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "revId": "9edc0624500689950bdf9432328feacae26e0702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41ef95f0_b204207b",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-09T03:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "004e88ac_726b2036",
       "range": {
         "startLine": 35,
         "startChar": 10,
@@ -89,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28aa9eea_fdd041b2",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-09T03:22:17Z",
+      "side": 1,
+      "message": "**The close of MonitorChan in t.Close() has been removed.**\n\nWaiting on both MonitorChan and Done channels helps us avoid closing the tunnel\ntwice in the case where the SSH connection is bad and Done returns while we are evaluating the SSH connection and before MonitorChan is closed.",
+      "parentUuid": "d199bc16_deb68e58",
+      "revId": "9edc0624500689950bdf9432328feacae26e0702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20cdf4f4_32ad782a",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
         "patchSetId": 2
@@ -100,6 +190,24 @@
       "writtenOn": "2021-03-08T19:53:39Z",
       "side": 1,
       "message": "We add MonitorChan to sshtunnel and close it in sshtunnel.Close. This makes sshtunnel.Close cannot be called multiple times. Otherwise we will panic due to \u0027close a closed channel\u0027.\n\nBut we may close a tunnel twice when a tunnel disconnected while we close the tunnel manager simultaneously, i.e. The tunnel disconnected and closed here. But before we delete from the map, we call tunnelManager.Close and it tries to close it again.",
+      "revId": "9edc0624500689950bdf9432328feacae26e0702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f054f40_f2f97a96",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-09T03:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20cdf4f4_32ad782a",
       "revId": "9edc0624500689950bdf9432328feacae26e0702",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -117,6 +225,30 @@
       "writtenOn": "2021-03-08T19:53:39Z",
       "side": 1,
       "message": "Don\u0027t name a getter \u0027GetFoo\u0027, just \u0027Foo\u0027 (or use other action word, e.g. fetchFoo,  extractFoo, etc.)\nhttps://golang.org/doc/effective_go#Getters",
+      "range": {
+        "startLine": 70,
+        "startChar": 17,
+        "endLine": 70,
+        "endChar": 20
+      },
+      "revId": "9edc0624500689950bdf9432328feacae26e0702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1921c0a_ae0b53c3",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-09T03:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "525e0ac6_6775c053",
       "range": {
         "startLine": 70,
         "startChar": 17,
@@ -163,6 +295,24 @@
       "writtenOn": "2021-03-08T19:53:39Z",
       "side": 1,
       "message": "This makes the \u0027Close\u0027 cannot be called multiple times. We should pay attention to it.",
+      "revId": "9edc0624500689950bdf9432328feacae26e0702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9339b45_8ca4d664",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-09T03:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc11cf9e_6e688f1f",
       "revId": "9edc0624500689950bdf9432328feacae26e0702",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
