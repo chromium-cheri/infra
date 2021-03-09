@@ -1,5 +1,7 @@
 # infra.git repository
 
+This should trigger a warning comment from CheckInclusiveLanguage.
+
 Testing
 Welcome to the Chrome Infra repository!
 
