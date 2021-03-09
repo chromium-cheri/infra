@@ -39,6 +39,30 @@
       },
       "revId": "a9384cc0357874a196a8c434ee387cc3326b2d25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2270f3b8_04b3ca15",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-03-09T19:10:50Z",
+      "side": 1,
+      "message": "Tried this, but cipd api is asserting this to be a Path object, where as in recipe test, temp file path is coming out to be a str object.",
+      "parentUuid": "9b869205_bafb5bde",
+      "range": {
+        "startLine": 151,
+        "startChar": 30,
+        "endLine": 153,
+        "endChar": 52
+      },
+      "revId": "a9384cc0357874a196a8c434ee387cc3326b2d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
