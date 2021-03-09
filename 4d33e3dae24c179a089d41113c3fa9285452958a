@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c23ec730_9e1471a3",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-09T22:57:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f5a00ce3_a65c9e5a",
+      "revId": "4d33e3dae24c179a089d41113c3fa9285452958a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17b7c806_723281b4",
