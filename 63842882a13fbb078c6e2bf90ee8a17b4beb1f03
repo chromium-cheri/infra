@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "208b1755_7c565830",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-03-09T18:54:59Z",
+      "side": 1,
+      "message": "Looks like we can revisit this later, I expect some changes when we get to L2, which is going to happen irrespective of abstraction here.",
+      "parentUuid": "c0c9a9a1_dce36296",
+      "range": {
+        "startLine": 131,
+        "startChar": 6,
+        "endLine": 131,
+        "endChar": 46
+      },
+      "revId": "63842882a13fbb078c6e2bf90ee8a17b4beb1f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f927007_0925cde7",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-07T09:21:03Z",
       "side": 1,
       "message": "Key path will be changed to appropriate one before submitting this CL.",
+      "range": {
+        "startLine": 132,
+        "startChar": 8,
+        "endLine": 132,
+        "endChar": 16
+      },
+      "revId": "63842882a13fbb078c6e2bf90ee8a17b4beb1f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f727f801_4ed7a6bb",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-03-09T18:54:59Z",
+      "side": 1,
+      "message": "New signing key has been created under chopd-kms named: infra-signing-key",
+      "parentUuid": "7f927007_0925cde7",
       "range": {
         "startLine": 132,
         "startChar": 8,
@@ -243,6 +291,30 @@
       "side": 1,
       "message": "Current provenance binary only supports file as i/o. But this definitely can be done.\n\nOne of the reasons we chose the file option for provenance was Chrome attestation is uploaded as a file alongside the binary.",
       "parentUuid": "8ca31248_04a92009",
+      "range": {
+        "startLine": 152,
+        "startChar": 35,
+        "endLine": 152,
+        "endChar": 53
+      },
+      "revId": "63842882a13fbb078c6e2bf90ee8a17b4beb1f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9afab0fd_890bac5d",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-03-09T18:54:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7280d47c_c5f680ca",
       "range": {
         "startLine": 152,
         "startChar": 35,
