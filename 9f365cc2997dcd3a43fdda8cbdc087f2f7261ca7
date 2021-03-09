@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d3958da_72b48ee5",
+        "filename": "3pp/gsutil/fetch.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-03-09T17:47:13Z",
+      "side": 1,
+      "message": "The changes in gsutil is to show how the new manifest works and will be reverted before the submittion.",
+      "parentUuid": "aac01e68_8858b58d",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 14
+      },
+      "revId": "9f365cc2997dcd3a43fdda8cbdc087f2f7261ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b56bd5f_b1b666af",
         "filename": "recipes/recipe_modules/support_3pp/source.py",
         "patchSetId": 10
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-09T05:08:38Z",
       "side": 1,
       "message": "This branch of the code is for packages that are using the \"new\" workflow, right?\n\nIf so, I\u0027m not sure I understand why any changes are needed to the logic.",
+      "range": {
+        "startLine": 363,
+        "startChar": 53,
+        "endLine": 363,
+        "endChar": 54
+      },
+      "revId": "9f365cc2997dcd3a43fdda8cbdc087f2f7261ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbed31c4_fdc3dcda",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-03-09T17:47:13Z",
+      "side": 1,
+      "message": "Sorry for the confusion. Yes, these lines of changes are not necessarily related to this CL. I have split them into a separate CL.",
+      "parentUuid": "4b56bd5f_b1b666af",
       "range": {
         "startLine": 363,
         "startChar": 53,
