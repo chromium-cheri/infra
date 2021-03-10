@@ -33,6 +33,24 @@
       "message": "Where is the JSON located and how will this path be provided? How do I use this to test TLW APIs that use UFS locally?",
       "revId": "53482df6049d170210eb8990177f953bfab47ebd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee1d4023_d4a56a72",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-10T18:28:11Z",
+      "side": 1,
+      "message": "The service account seems to be coming from here: https://chromium-review.googlesource.com/c/infra/infra/+/2734697/6/go/src/infra/cros/cmd/fleet-tlw/main.go#22\n\nYou will probably need to fetch both the CLs on your machine to test TLW api locally. Any service account that has access to UFS should work. You can find the list here: https://chrome-infra-auth.appspot.com/auth/groups/chromeos-inventory-readonly-access",
+      "parentUuid": "1e852738_fc1f3482",
+      "revId": "53482df6049d170210eb8990177f953bfab47ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
