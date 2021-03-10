@@ -16,6 +16,23 @@
       "message": "This is necessary to land crrev.com/c/2749758.\nIt seems that deps need to be added in their own CLs",
       "revId": "1b69114f181dffc89ebb92ba3c0b2c26ff131da9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "936bfd12_a83a54cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-03-10T21:09:02Z",
+      "side": 1,
+      "message": "I\u0027m no expert on software licensing, but since this dependency uses the MIT license, I don\u0027t think there\u0027s much to worry about. Also we\u0027re not the firsts. https://source.corp.google.com/search?q\u003ddoublestar%5C%22%20f:go$\u0026sq\u003d",
+      "revId": "1b69114f181dffc89ebb92ba3c0b2c26ff131da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
