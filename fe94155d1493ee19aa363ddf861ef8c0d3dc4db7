@@ -34,6 +34,24 @@
       "parentUuid": "42b98e6c_8854f324",
       "revId": "fe94155d1493ee19aa363ddf861ef8c0d3dc4db7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f186d22_296aa408",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/state/reducers/repair-record.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-10T01:53:31Z",
+      "side": 1,
+      "message": "And useragent\n\n\u0027User-Agent\u0027: \u0027manual-repair/6.0.0\u0027,",
+      "parentUuid": "6d52b502_8a11c85d",
+      "revId": "fe94155d1493ee19aa363ddf861ef8c0d3dc4db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
