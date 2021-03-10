@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb1c1e3_508038f4",
+        "filename": "go/src/infra/appengine/karte/api/v1/models/case.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-10T01:39:01Z",
+      "side": 1,
+      "message": "v1 is not necessary, both here in and in the file name.\n\nThe standard for versioning in go is:\n\nv1: \u003cbase path\u003e/\u003csub path\u003e\nv2 onward:  \u003cbase path\u003e/v2/\u003csub path\u003e\n\nIf you need a v2, then add a v2 path when the times comes.  But don\u0027t assume it when starting off, it\u0027s not necessary.\n\nHaving a models subpackage is also unnecessary.  It makes it more inconvenient for users who will almost always be required to import multiple packages whenever interacting with the api.  The point of packages is to define sets of code that can be imported independently.\n\ntl;dr this should just be infra/appengine/karte/api",
+      "range": {
+        "startLine": 9,
+        "startChar": 47,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "e1213bdffc217c126926563c01ccbae4d84a93e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f851c41_65c3d62d",
+        "filename": "go/src/infra/appengine/karte/api/v1/models/case.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-10T01:39:01Z",
+      "side": 1,
+      "message": "resource name fields should be name",
+      "range": {
+        "startLine": 15,
+        "startChar": 11,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "e1213bdffc217c126926563c01ccbae4d84a93e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3517136_ae2ff8ed",
+        "filename": "go/src/infra/appengine/karte/api/v1/models/event.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-10T01:39:01Z",
+      "side": 1,
+      "message": "repeated?",
+      "revId": "e1213bdffc217c126926563c01ccbae4d84a93e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4df3f5c2_e5ff31cc",
+        "filename": "go/src/infra/appengine/karte/api/v1/models/event.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-10T01:39:01Z",
+      "side": 1,
+      "message": "repeated?",
+      "revId": "e1213bdffc217c126926563c01ccbae4d84a93e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "910cf65d_fa504933",
+        "filename": "go/src/infra/appengine/karte/api/v1/models/summary/device_profile.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-10T01:39:01Z",
+      "side": 1,
+      "message": "This package name is overkill.  The point of the package name is to disambiguate names in the global protobuf namespace when compiling.  karte is not going to be a big enough service that we require five levels of namespaces to disambiguate.\n\nSuggest something like karte.summary or chrome.karte.summary\n\nTry running \"git --no-pager grep -n --color -i -e \\^package\\ \\[a-z.\\]\\\\\\+\\;\\$ --\" to see examples of package names",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "e1213bdffc217c126926563c01ccbae4d84a93e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
