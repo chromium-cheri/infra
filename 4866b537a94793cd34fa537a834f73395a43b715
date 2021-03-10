@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdbd5905_1ef75f60",
+        "filename": "recipes/recipes/windows_image_builder/offline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-03-10T00:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72bdaf14_70356912",
+      "revId": "4866b537a94793cd34fa537a834f73395a43b715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49d19373_77758030",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "034d5d7b_da87b52d",
+        "filename": "recipes/recipes/windows_image_builder/offline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-03-10T00:27:23Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "49d19373_77758030",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 15
+      },
+      "revId": "4866b537a94793cd34fa537a834f73395a43b715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f63fe339_88d9a384",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-03-09T17:33:42Z",
       "side": 1,
       "message": "imo \"`config_path` is a required property\"",
+      "range": {
+        "startLine": 22,
+        "startChar": 34,
+        "endLine": 22,
+        "endChar": 63
+      },
+      "revId": "4866b537a94793cd34fa537a834f73395a43b715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28876865_7930f08e",
+        "filename": "recipes/recipes/windows_image_builder/offline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-03-10T00:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f63fe339_88d9a384",
       "range": {
         "startLine": 22,
         "startChar": 34,
