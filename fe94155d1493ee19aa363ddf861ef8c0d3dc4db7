@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b98e6c_8854f324",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/state/reducers/repair-record.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-10T01:48:35Z",
+      "side": 1,
+      "message": "Can you put this in the headers?\n\n\u0027Grpc-Metadata-namespace\u0027: \u0027os\u0027\n\nRefer: https://critique-ng.corp.google.com/cl/335759628/depot/google3/googleclient/chrome/infra/device_ticket_filer/device_ticket_filer.py",
+      "revId": "fe94155d1493ee19aa363ddf861ef8c0d3dc4db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
