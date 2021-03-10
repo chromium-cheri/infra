@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39d1e2b7_901aa3fa",
+        "filename": "go/deps.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-10T18:30:35Z",
+      "side": 1,
+      "message": "I\u0027m afraid you still need to setup git mirrors for these.",
+      "range": {
+        "startLine": 592,
+        "startChar": 0,
+        "endLine": 598,
+        "endChar": 40
+      },
+      "revId": "a661a73715c8bb62fd573a93a8768fe919b2231f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
