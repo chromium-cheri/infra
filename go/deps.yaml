@@ -586,3 +586,13 @@ import:
 - package: gopkg.in/square/go-jose.v2
   version: ~2.5.1
   repo: https://chromium.googlesource.com/external/github.com/square/go-jose.git
+- package: github.com/dgraph-io/badger/v3
+  version: master
+  repo: https://chromium.googlesource.com/external/github.com/dgraph-io/badger.git
+- package: github.com/DataDog/zstd
+- package: github.com/cespare/xxhash
+  repo: https://chromium.googlesource.com/external/github.com/cespare/xxhash.git
+- package: github.com/dgraph-io/ristretto
+- package: github.com/gogo/protobuf
+- package: github.com/golang/snappy
+- package: github.com/google/flatbuffers

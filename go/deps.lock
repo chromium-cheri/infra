@@ -1,5 +1,5 @@
-hash: 1a1dc29a07ec488f51be7527c552a09b8b8fccdad384ed4a0ebdbf20aa2dc9af
-updated: 2021-03-09T16:39:13.965756185-05:00
+hash: 7810e0ab6302b7c437457931a3e19ffb8836ebcd0d039d423842a2388245ab4f
+updated: 2021-03-10T13:52:55.451226441+09:00
 imports:
 - name: cloud.google.com/go
   version: 18c88c437bd1741eaf5bf5911b9da6f6ea7cd75d
@@ -54,6 +54,9 @@ imports:
 - name: github.com/census-instrumentation/opencensus-proto
   version: 54c9a4c53e1fa422b92e3ae1cd6c72e181f744db
   repo: https://chromium.googlesource.com/external/github.com/census-instrumentation/opencensus-proto.git
+- name: github.com/cespare/xxhash
+  version: 1a548c8655f85f3ffcf3578aa1dc8f922ecb6a98
+  repo: https://chromium.googlesource.com/external/github.com/cespare/xxhash.git
 - name: github.com/chromedp/cdproto
   version: 50b9f457e822393897f36c685c6877390a076894
   repo: https://chromium.googlesource.com/external/github.com/chromedp/cdproto.git
@@ -78,11 +81,18 @@ imports:
 - name: github.com/DATA-DOG/go-sqlmock
   version: 07eed2a098e9dafef5b368a00e005341398dc6d8
   repo: https://chromium.googlesource.com/external/github.com/DATA-DOG/go-sqlmock.git
+- name: github.com/DataDog/zstd
+  version: e292af4a227fc134cefd1dd5d9c6566f69e38958
 - name: github.com/davecgh/go-spew
   version: d8f796af33cc11cb798c1aaeb27a4ebc5099927d
   repo: https://chromium.googlesource.com/external/github.com/davecgh/go-spew.git
   subpackages:
   - spew
+- name: github.com/dgraph-io/badger/v3
+  version: 2245c18dfd1f6242681749b247fe2f09803a68a4
+  repo: https://chromium.googlesource.com/external/github.com/dgraph-io/badger.git
+- name: github.com/dgraph-io/ristretto
+  version: 3836124cdc5a27eba5bf0a545e04906671ad3c41
 - name: github.com/disintegration/imaging
   version: d40f48ce0f098c53ab1fcd6e0e402da682262da5
   repo: https://chromium.googlesource.com/external/github.com/disintegration/imaging.git
@@ -115,6 +125,8 @@ imports:
 - name: github.com/go-sql-driver/mysql
   version: 33267428f77eb99023f936a2b9b330416053d67a
   repo: https://chromium.googlesource.com/external/github.com/go-sql-driver/mysql.git
+- name: github.com/gogo/protobuf
+  version: b03c65ea87cdc3521ede29f62fe3ce239267c1bc
 - name: github.com/golang/glog
   version: 23def4e6c14b4da8ac2ed8007337bc5eb5007998
   repo: https://chromium.googlesource.com/external/github.com/golang/glog.git
@@ -141,6 +153,8 @@ imports:
   - jsonpb
   - proto
   - protoc-gen-go
+- name: github.com/golang/snappy
+  version: 674baa8c7fc30da5df3074a459494a7e6b427dff
 - name: github.com/gomodule/redigo
   version: 72af8129e040d6f962772a8c582e5e9f22085788
   repo: https://chromium.googlesource.com/external/github.com/gomodule/redigo.git
@@ -149,6 +163,8 @@ imports:
 - name: github.com/google/cel-go
   version: 385dcdcbc4865cb64aa953c12d7549615cb5fd03
   repo: https://chromium.googlesource.com/external/github.com/google/cel-go.git
+- name: github.com/google/flatbuffers
+  version: fc4fffea41f5b682198edfc72eca536d33fd848c
 - name: github.com/google/go-cmp
   version: 8fa37b4dd109f12e42b131e485268768f18bcbf8
   repo: https://chromium.googlesource.com/external/github.com/google/go-cmp.git
@@ -465,7 +481,7 @@ imports:
   subpackages:
   - cmd/gomobile
 - name: golang.org/x/mod
-  version: c8bb1bd8a2aaa5c50fa106c8116850d503792d16
+  version: d6ab96f2441f9631f81862375ef66782fc4a9c12
   repo: https://go.googlesource.com/mod.git
 - name: golang.org/x/net
   version: e18ecbb051101a46fc263334b127c89bc7bff7ea
@@ -551,7 +567,7 @@ imports:
   - googleapis/...
   - protobuf/...
 - name: google.golang.org/grpc
-  version: fce74a94bdffb3c990969e32720bf4a131e4f787
+  version: d5b628860d4e17d106f1964097c0a297659e8110
   repo: https://chromium.googlesource.com/external/github.com/grpc/grpc-go.git
   subpackages:
   - codes
