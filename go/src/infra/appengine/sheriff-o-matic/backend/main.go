@@ -19,6 +19,13 @@ import (
 	"go.chromium.org/luci/server/router"
 )
 
+type testInclusiveLanguage struct {
+	master    string
+	slave     string
+	whitelist string
+	blacklist string
+}
+
 // base is the root of the middleware chain.
 func base() router.MiddlewareChain {
 	a := auth.Authenticator{
