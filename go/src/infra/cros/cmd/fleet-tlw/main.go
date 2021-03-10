@@ -12,9 +12,10 @@ import (
 	"net"
 	"sync"
 
-	"infra/cros/cmd/fleet-tlw/internal/cache"
-
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/reflection"
+
+	"infra/cros/cmd/fleet-tlw/internal/cache"
 )
 
 var (
@@ -34,6 +35,7 @@ func innerMain() error {
 		log.Fatalf("fleet-tlw: %s", err)
 	}
 	s := grpc.NewServer()
+	reflection.Register(s)
 
 	// TODO (guocb) Fetch caching backends data from UFS after migration to
 	// caching cluster.
