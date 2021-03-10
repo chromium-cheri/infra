@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5741a3f3_8879a37a",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-10T21:32:44Z",
+      "side": 1,
+      "message": "Why do we close twice? IIUC, you should only be closing the writers on each path.\n\nBe consistent with whether you use defer or close on both paths, suggest not using defer on both paths.",
+      "revId": "270dcd0518c37350c26362207339ec5064c24b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
