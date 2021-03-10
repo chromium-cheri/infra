@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008862009",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2749758?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b7b2fc11_be6da7a8",
+        "filename": "go/src/infra/cros/cmd/build_plan_generator/sample/input.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-03-10T21:04:13Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 85,
+        "endChar": 21
+      },
+      "revId": "6a535d127c488b2bd8375e64c7efab6dd5fd1ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
