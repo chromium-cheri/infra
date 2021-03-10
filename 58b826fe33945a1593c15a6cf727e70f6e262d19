@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcb565d0_6976d3b2",
+        "filename": "go/src/infra/cros/internal/gerrit/gerrit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-03-10T23:09:46Z",
+      "side": 1,
+      "message": "Can we change all these to 2021?",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "58b826fe33945a1593c15a6cf727e70f6e262d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
