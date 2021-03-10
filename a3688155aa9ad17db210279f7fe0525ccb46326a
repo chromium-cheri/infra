@@ -81,6 +81,30 @@
       },
       "revId": "a3688155aa9ad17db210279f7fe0525ccb46326a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e810fd1_440a9c79",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-10T02:50:53Z",
+      "side": 1,
+      "message": "Create separate package is based on the consideration that it may be used by ExposePortToDut and/or GetDut.",
+      "parentUuid": "9679990e_29c0a22d",
+      "range": {
+        "startLine": 30,
+        "startChar": 65,
+        "endLine": 30,
+        "endChar": 71
+      },
+      "revId": "a3688155aa9ad17db210279f7fe0525ccb46326a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
