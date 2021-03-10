@@ -22,6 +22,30 @@
       },
       "revId": "58b826fe33945a1593c15a6cf727e70f6e262d19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ef1f87_640e6434",
+        "filename": "go/src/infra/cros/internal/gerrit/gerrit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-03-10T23:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcb565d0_6976d3b2",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "58b826fe33945a1593c15a6cf727e70f6e262d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
