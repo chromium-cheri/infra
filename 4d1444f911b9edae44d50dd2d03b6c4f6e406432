@@ -88,6 +88,24 @@
       "parentUuid": "6817735b_404dea84",
       "revId": "4d1444f911b9edae44d50dd2d03b6c4f6e406432",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec422a3_3b4634d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-03-10T02:59:32Z",
+      "side": 1,
+      "message": "Seems likely no longer needed then, per https://fuchsia-review.googlesource.com/c/infra/recipes/+/195511",
+      "parentUuid": "69bcf553_b454b1fc",
+      "revId": "4d1444f911b9edae44d50dd2d03b6c4f6e406432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
