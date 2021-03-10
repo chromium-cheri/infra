@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dad1a0d_8fbc5807",
+        "filename": "3pp/gsutil/fetch.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-03-10T16:54:21Z",
+      "side": 1,
+      "message": "Changes have been reverted",
+      "parentUuid": "5d3958da_72b48ee5",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 14
+      },
+      "revId": "9f365cc2997dcd3a43fdda8cbdc087f2f7261ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b56bd5f_b1b666af",
