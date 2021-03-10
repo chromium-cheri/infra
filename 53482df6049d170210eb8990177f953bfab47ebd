@@ -51,6 +51,24 @@
       "parentUuid": "1e852738_fc1f3482",
       "revId": "53482df6049d170210eb8990177f953bfab47ebd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a8fc109_ca12fa47",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-10T19:20:27Z",
+      "side": 1,
+      "message": "Do we need a TLW specific service account*? That will be better than sharing a service account with other services.\n\n*Admittedly, I don\u0027t know if we already have one.",
+      "parentUuid": "ee1d4023_d4a56a72",
+      "revId": "53482df6049d170210eb8990177f953bfab47ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
