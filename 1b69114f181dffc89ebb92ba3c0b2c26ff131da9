@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6baeb57b_cedb8a8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-03-10T20:57:29Z",
+      "side": 1,
+      "message": "This is necessary to land crrev.com/c/2749758.\nIt seems that deps need to be added in their own CLs",
+      "revId": "1b69114f181dffc89ebb92ba3c0b2c26ff131da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
