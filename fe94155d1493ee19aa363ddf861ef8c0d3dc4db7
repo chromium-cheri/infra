@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13ee3fb2_8a48ba81",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/shared/oauth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-10T05:32:26Z",
+      "side": 1,
+      "message": "Yes that is correct. Any service that uses chrome-infra-auth will be able to use this client id to auth.",
+      "parentUuid": "21278320_0756a670",
+      "range": {
+        "startLine": 6,
+        "startChar": 2,
+        "endLine": 6,
+        "endChar": 79
+      },
+      "revId": "fe94155d1493ee19aa363ddf861ef8c0d3dc4db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42b98e6c_8854f324",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/state/reducers/repair-record.ts",
         "patchSetId": 2
@@ -90,6 +114,24 @@
       "side": 1,
       "message": "And useragent\n\n\u0027User-Agent\u0027: \u0027manual-repair/6.0.0\u0027,",
       "parentUuid": "6d52b502_8a11c85d",
+      "revId": "fe94155d1493ee19aa363ddf861ef8c0d3dc4db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff232867_bb7bca3d",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/state/reducers/repair-record.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-10T05:32:26Z",
+      "side": 1,
+      "message": "Ack. We decided it\u0027s not critical and raised a new bug for \u0027Grpc-Metadata-namespace\u0027 https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1186517",
+      "parentUuid": "0f186d22_296aa408",
       "revId": "fe94155d1493ee19aa363ddf861ef8c0d3dc4db7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
