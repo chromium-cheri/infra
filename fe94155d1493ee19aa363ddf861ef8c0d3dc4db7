@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21278320_0756a670",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/shared/oauth.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-03-10T01:57:16Z",
+      "side": 1,
+      "message": "One question, this oauth client ID is already registered to be used for multiple services via https://chrome-internal-review.googlesource.com/c/infradata/config/+/3671952?",
+      "range": {
+        "startLine": 6,
+        "startChar": 2,
+        "endLine": 6,
+        "endChar": 79
+      },
+      "revId": "fe94155d1493ee19aa363ddf861ef8c0d3dc4db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42b98e6c_8854f324",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/ui/manual-repair/src/state/reducers/repair-record.ts",
         "patchSetId": 2
