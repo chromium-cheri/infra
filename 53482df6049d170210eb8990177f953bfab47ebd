@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f3557a9_eaf409fd",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-10T19:27:06Z",
+      "side": 1,
+      "message": "Is there a particular reason you\u0027re wrapping it in another struct instead of returning ufsapi.FleetClient directly?  Being able to call the UFS APIs directly with the client gives users of this package more flexibility, and this package isn\u0027t adding much besides the initial creation of the client.",
+      "revId": "53482df6049d170210eb8990177f953bfab47ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a1cc212_a7678a09",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-10T19:27:06Z",
+      "side": 1,
+      "message": "comment should describe in more detail what the arguments are. e.g., what format is ufsService, is svcAcct a path or the contents of the file?",
+      "revId": "53482df6049d170210eb8990177f953bfab47ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e852738_fc1f3482",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
         "patchSetId": 3
@@ -67,6 +101,29 @@
       "side": 1,
       "message": "Do we need a TLW specific service account*? That will be better than sharing a service account with other services.\n\n*Admittedly, I don\u0027t know if we already have one.",
       "parentUuid": "ee1d4023_d4a56a72",
+      "revId": "53482df6049d170210eb8990177f953bfab47ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ddcdd3d_b3542d13",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-10T19:27:06Z",
+      "side": 1,
+      "message": "Suggest calling it GetCachingServices/FetchCachingServices.  This might seem like it contradicts the advice to not add Get to getters, but getters mostly refers to methods that just read a field, e.g.\n\n func (f Foo) Bar() int { return f.bar }\n\nIn Python, this would just be a property.\n\n f.bar # canonical Python\n f.Bar() // canonical Go\n f.getBar() // Java uses this style\n\nThis method is fundamentally making a request to another service, so it\u0027s not a getter in that sense.  You can also call it",
+      "range": {
+        "startLine": 47,
+        "startChar": 16,
+        "endLine": 47,
+        "endChar": 31
+      },
       "revId": "53482df6049d170210eb8990177f953bfab47ebd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
