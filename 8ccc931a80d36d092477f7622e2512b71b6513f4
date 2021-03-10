@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e5789f3_33a671b4",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-03-10T16:36:29Z",
+      "side": 1,
+      "message": "Tried to simplify it but still keep hosts, I think they\u0027re useful in the output.",
+      "parentUuid": "55456fa2_53740c94",
+      "range": {
+        "startLine": 148,
+        "startChar": 16,
+        "endLine": 148,
+        "endChar": 34
+      },
+      "revId": "8ccc931a80d36d092477f7622e2512b71b6513f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b934a19e_f2f346aa",
         "filename": "recipes/recipes/fleet_systems/dhcp.py",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-09T01:25:39Z",
       "side": 1,
       "message": "use a collections.defaultdict?",
+      "range": {
+        "startLine": 157,
+        "startChar": 6,
+        "endLine": 157,
+        "endChar": 55
+      },
+      "revId": "8ccc931a80d36d092477f7622e2512b71b6513f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "739ae16b_b7659a7e",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2021-03-10T16:36:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b934a19e_f2f346aa",
       "range": {
         "startLine": 157,
         "startChar": 6,
