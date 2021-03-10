@@ -16,6 +16,24 @@
       "message": "This is how old codesearch used to work?",
       "revId": "add16a549c1aee2fd75997a29e874aa18bf14962",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b257fc_01d5afa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-03-10T23:23:14Z",
+      "side": 1,
+      "message": "Old codesearch had support for overlays, so it would so something similar what we did here. Codesearch repo was a bit different than what we have right now:\nhttps://chrome-internal.googlesource.com/chrome/tools/build/codesearch/+/refs/heads/master-old/.gitmodules#5",
+      "parentUuid": "cbab85a1_d227d651",
+      "revId": "add16a549c1aee2fd75997a29e874aa18bf14962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
