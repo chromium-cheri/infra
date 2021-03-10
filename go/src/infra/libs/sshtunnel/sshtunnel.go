@@ -97,6 +97,8 @@ func (t *Tunnel) mirrorConn(lConn, rConn net.Conn) {
 	wg.Add(1)
 	go func() {
 		defer wg.Done()
+		defer lConn.Close()
+		defer rConn.Close()
 		if _, err := io.Copy(lConn, rConn); err != nil {
 			t.logf("%s", err)
 		}
@@ -104,6 +106,8 @@ func (t *Tunnel) mirrorConn(lConn, rConn net.Conn) {
 	if _, err := io.Copy(rConn, lConn); err != nil {
 		t.logf("%s", err)
 	}
+	lConn.Close()
+	rConn.Close()
 	wg.Wait()
 }
 
