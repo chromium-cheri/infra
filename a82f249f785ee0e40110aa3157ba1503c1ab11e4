@@ -16,6 +16,24 @@
       "message": "Changing the version to 3 here?",
       "revId": "a82f249f785ee0e40110aa3157ba1503c1ab11e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71ef7ddd_b98c956c",
+        "filename": "go/src/infra/cmd/crosfleet/internal/site/site.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-03-10T19:22:00Z",
+      "side": 1,
+      "message": "I was lazy and edited the CL description before making the change. :/ Changed now.",
+      "parentUuid": "4f902004_499e6737",
+      "revId": "a82f249f785ee0e40110aa3157ba1503c1ab11e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
