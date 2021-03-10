@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c64b4ac7_59a76ade",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-10T23:23:53Z",
+      "side": 1,
+      "message": "Where does it say here that it should upload to infra/3pp/tools/go/${platform}? Based on `pkg_prefix: \"tools\"` I\u0027d assume it will upload to infra/3pp/tools/go115/${platform} which is not what we want.",
+      "revId": "d383d17925e5e7021ef5c15281f2477adca0a451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
