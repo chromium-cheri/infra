@@ -18,9 +18,10 @@ import {RepairHistoryList, RepairHistoryRow, rspActions} from '../../components/
 export function checkDeviceType(deviceInfo): string {
   if (isEmpty(deviceInfo)) return TYPE_UNKNOWN;
 
-  if (TYPE_DUT in deviceInfo.labConfig) {
+  if (TYPE_DUT in deviceInfo.labConfig?.chromeosMachineLse?.deviceLse) {
     return TYPE_DUT;
-  } else if (TYPE_LABSTATION in deviceInfo.labConfig) {
+  } else if (
+      TYPE_LABSTATION in deviceInfo.labConfig?.chromeosMachineLse?.deviceLse) {
     return TYPE_LABSTATION;
   }
   return TYPE_UNKNOWN;
@@ -49,13 +50,7 @@ export function getRepairTargetType(deviceInfo): number {
  */
 export function getHostname(deviceInfo): string {
   if (isEmpty(deviceInfo)) return '';
-
-  if (checkDeviceType(deviceInfo) === TYPE_DUT) {
-    return deviceInfo.labConfig?.dut?.hostname;
-  } else if (checkDeviceType(deviceInfo) === TYPE_LABSTATION) {
-    return deviceInfo.labConfig?.labstation?.hostname;
-  }
-  return '';
+  return deviceInfo.labConfig?.hostname;
 }
 
 /**
@@ -65,7 +60,8 @@ export function getHostname(deviceInfo): string {
  * @returns           Asset tag of device.
  */
 export function getAssetTag(deviceInfo): string {
-  return deviceInfo.labConfig?.id?.value;
+  if (isEmpty(deviceInfo)) return '';
+  return deviceInfo.machine?.name;
 }
 
 /**
