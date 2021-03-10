@@ -1,5 +1,11 @@
 # infra.git repository
 
+This should not trigger a warning comment from CheckInclusiveLanguage.
+blacklist
+whitelist
+master
+slave
+
 Testing
 Welcome to the Chrome Infra repository!
 

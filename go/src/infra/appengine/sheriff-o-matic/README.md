@@ -1,5 +1,11 @@
 # sheriff-o-matic
 
+blacklist
+whitelist
+master
+slave
+
+
 aka SoM
 
 **NOTE: All of the instructions below assume you are working in a single shell
