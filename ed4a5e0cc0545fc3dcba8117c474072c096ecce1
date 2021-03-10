@@ -115,6 +115,24 @@
       "parentUuid": "4bf15ed1_96fdc6f2",
       "revId": "ed4a5e0cc0545fc3dcba8117c474072c096ecce1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a08c955_9a0d87df",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-03-10T20:52:11Z",
+      "side": 1,
+      "message": "maybe we should do this now, before it is too late:\n\nI have discovered a problem while implementing this: to inherit from root, one must specify \".\" which does not look like root at all.\n\nI think ideally the format of the path here matches exactly the format of the Mapping.dirs key. Changing that to be source-absolute (double slash: \"//foo/bar\") is a breaking change, but I am not sure if anyone is using Mapping proto in the production today.\n\nWDYT?",
+      "parentUuid": "f5767862_22703c00",
+      "revId": "ed4a5e0cc0545fc3dcba8117c474072c096ecce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
