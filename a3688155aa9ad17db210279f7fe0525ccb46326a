@@ -16,6 +16,29 @@
       "message": "Please merge with next CL.  You add an interface for testing, but it\u0027s not used in this CL.",
       "revId": "a3688155aa9ad17db210279f7fe0525ccb46326a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "618b4bab_63716d1c",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-10T01:57:24Z",
+      "side": 1,
+      "message": "Generally, you want to return concrete types.\n\nInstead of:\n\npackage 1:\n type Client interface\n func NewClient() Client\n\npackage 2:\n var x Client\n if test { x \u003d foo.NewClient() } else { x \u003d fakeClient() }\n\nBetter:\n\npackage 1:\n type Client struct\n func NewClient() *Client\n\npackage 2:\n type Client interface\n var x Client\n if test { x \u003d foo.NewClient() } else { x \u003d fakeClient() }\n\nAlthough, it seems like you should just return ufsapi.FleetClient here rather than triple wrapping it.  If you need to wrap it in package 2 in an interface for testing, then do it in that package rather than this package.\n\nYet another thing, this package is small enough that it should probably be merged into package 2 rather than making a separate package, unless there\u0027s a package 3 that also depends on this code and we need to dedupe.\n\nComment: I haven\u0027t looked at the other CL yet so I don\u0027t know exactly, that\u0027s why I\u0027m asking for this to be merged into the next CL.  It\u0027s hard to review this CL by itself.",
+      "range": {
+        "startLine": 30,
+        "startChar": 65,
+        "endLine": 30,
+        "endChar": 71
+      },
+      "revId": "a3688155aa9ad17db210279f7fe0525ccb46326a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
