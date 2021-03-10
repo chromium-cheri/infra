@@ -85,25 +85,37 @@ func (t *Tunnel) handleConn(localAddr string) {
 			}
 			t.registerConnToClose(ctx, localConn)
 			t.registerConnToClose(ctx, remoteConn)
-			t.mirrorConn(remoteConn, localConn)
+			t.mirrorConn(remoteConn.(ssh.Channel), localConn)
 		}()
 	}
 }
 
 // mirrorConn is a helper function that mirrors input and output between two
 // connections.
-func (t *Tunnel) mirrorConn(lConn, rConn net.Conn) {
+func (t *Tunnel) mirrorConn(rConn ssh.Channel, lConn net.Conn) {
 	var wg sync.WaitGroup
 	wg.Add(1)
 	go func() {
 		defer wg.Done()
-		if _, err := io.Copy(lConn, rConn); err != nil {
-			t.logf("%s", err)
+		if n, err := io.Copy(lConn, rConn); err != nil {
+			t.logf("Error when write data from remote DUT to local server: %s", err)
+		} else {
+			t.logf("Wrote %d bytes from remote DUT to local server", n)
 		}
 	}()
-	if _, err := io.Copy(rConn, lConn); err != nil {
-		t.logf("%s", err)
+	if n, err := io.Copy(rConn, lConn); err != nil {
+		t.logf("Error when write data from local server to remote DUT: %s", err)
+	} else {
+		t.logf("Wrote %d bytes from local server to remote DUT", n)
 	}
+	// In cases like an HTTP 1.0 server which doesn't respond 'Content-Length',
+	// the server closes the local connection to finish the response. However,
+	// the DUT side client may not aware of the closing since the remote
+	// connection (i.e. SSH connection) is still open (and the client has no
+	// other ways to tell if the connection should be closed since there's no
+	// 'Content-Length' or 'Transfer-Encoding'). Thus we need to close the
+	// writing to the remote connection to notify the client.
+	rConn.CloseWrite()
 	wg.Wait()
 }
 
