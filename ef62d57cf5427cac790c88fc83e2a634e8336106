@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3793212e_ecdd2a0c",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-03-10T04:33:17Z",
+      "side": 1,
+      "message": "Is it intentional that you\u0027re not adding manylinux-x86-py3?",
+      "revId": "ef62d57cf5427cac790c88fc83e2a634e8336106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
