@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "613b476a_9a592e59",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-11T23:45:09Z",
+      "side": 1,
+      "message": "Ack and change the return type to ufsapi.FleetClient.",
+      "parentUuid": "b61602ff_df6eff8f",
+      "revId": "53482df6049d170210eb8990177f953bfab47ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a1cc212_a7678a09",
