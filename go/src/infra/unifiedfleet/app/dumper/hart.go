@@ -6,11 +6,10 @@ import (
 	"time"
 
 	"cloud.google.com/go/pubsub"
-	"github.com/golang/protobuf/proto"
 	"github.com/google/uuid"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
-	ufspb "infra/unifiedfleet/api/v1/models"
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/model/registration"
 	"infra/unifiedfleet/app/util"
@@ -28,15 +27,18 @@ func SyncAssetInfoFromHaRT(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
+
+	// Create a pubsub topic for publishing
 	conf := config.Get(ctx).GetHart()
 	proj := conf.GetProject()
 	topic := conf.GetTopic()
 	client, err := pubsub.NewClient(ctx, proj)
 	if err != nil {
-		logging.Errorf(ctx, "Unable to create pubsub client %v", err)
-		return err
+		return errors.Annotate(err, "Unable to create pubsub client for %s", proj).Err()
 	}
 	top := client.Topic(topic)
+	// Topic's publish methods creates a few go routines. Call stop before returning.
+	defer top.Stop()
 
 	res, err := registration.GetAllAssets(ctx)
 	if err != nil {
@@ -57,28 +59,15 @@ func SyncAssetInfoFromHaRT(ctx context.Context) error {
 	// TODO(anushruth): Get batchSize from config
 	batchSize := 100
 	for i := 0; i < len(ids); i += batchSize {
-		var msg *ufspb.AssetInfoRequest
+		var req []string
 		if (i + batchSize) <= len(ids) {
-			msg = &ufspb.AssetInfoRequest{
-				AssetTags: ids[i : i+batchSize],
-			}
+			req = ids[i : i+batchSize]
 		} else {
-			msg = &ufspb.AssetInfoRequest{
-				AssetTags: ids[i:],
-			}
+			req = ids[i:]
 		}
-		data, e := proto.Marshal(msg)
-		if e != nil {
-			logging.Errorf(ctx, "Failed to marshal message: %v", err)
-			continue
-		}
-		result := top.Publish(ctx, &pubsub.Message{
-			Data: data,
-		})
-		// Wait until the transaction is completed
-		s, e := result.Get(ctx)
-		if e != nil {
-			logging.Errorf(ctx, "PubSub req %v failed: %v", s, e)
+		err := util.PublishHaRTAssetInfoRequest(ctx, top, req)
+		if err != nil {
+			logging.Warningf(ctx, "Failed to publish asset info request to %s: %v", proj, err)
 		}
 	}
 	return nil

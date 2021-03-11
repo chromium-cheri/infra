@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"strings"
 
+	"cloud.google.com/go/pubsub"
 	"github.com/golang/protobuf/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -18,6 +19,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
+	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
 	"infra/unifiedfleet/app/util"
@@ -25,8 +27,23 @@ import (
 
 // AssetRegistration registers the given asset to the datastore after validation
 func AssetRegistration(ctx context.Context, asset *ufspb.Asset) (*ufspb.Asset, error) {
+	// Create a pubsub topic for publish to HaRT for update
+	conf := config.Get(ctx).GetHart()
+	proj := conf.GetProject()
+	topic := conf.GetTopic()
+	client, err := pubsub.NewClient(ctx, proj)
+	var top *pubsub.Topic
+	if err != nil {
+		logging.Warningf(ctx, "Failed to publish asset info update request to HaRT, %v", err)
+	} else {
+		top = client.Topic(topic)
+		// Topic's publish methods creates a few go routines. Call stop before returning.
+		defer top.Stop()
+	}
+	// Return resources at the end of request
+	defer client.Close()
+
 	hc := &HistoryClient{}
-	var err error
 	f := func(ctx context.Context) error {
 		if err := validateAssetRegistration(ctx, asset); err != nil {
 			return err
@@ -47,7 +64,14 @@ func AssetRegistration(ctx context.Context, asset *ufspb.Asset) (*ufspb.Asset, e
 	if err = datastore.RunInTransaction(ctx, f, nil); err != nil {
 		return nil, errors.Annotate(err, "AddAsset - unable to update asset %s", asset.GetName()).Err()
 	}
-	return asset, err
+	// If we were successful creating a topic then publish a request for asset.
+	if top != nil {
+		herr := util.PublishHaRTAssetInfoRequest(ctx, top, []string{asset.GetName()})
+		if herr != nil {
+			logging.Warningf(ctx, "Faild to publish request for asset info to HaRT. %v", herr)
+		}
+	}
+	return asset, nil
 }
 
 // UpdateAsset updates the asset record to the datastore after validation
