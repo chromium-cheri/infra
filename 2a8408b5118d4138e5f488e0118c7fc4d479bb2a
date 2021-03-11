@@ -58,6 +58,58 @@
       "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2753454?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "0e6ca6d1_0869208f",
+        "filename": "infra/update_inclusive_language_presubmit_exempt_dirs.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-03-11T22:38:19Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 7,
+        "startChar": 61,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "2a8408b5118d4138e5f488e0118c7fc4d479bb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008908551",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2753454?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2f8cd554_69e36298",
+        "filename": "infra/update_inclusive_language_presubmit_exempt_dirs.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-03-11T22:38:19Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 7,
+        "startChar": 31,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "2a8408b5118d4138e5f488e0118c7fc4d479bb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008908551",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2753454?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "faa50167_dac97e71",
         "filename": "infra/update_inclusive_language_presubmit_exempt_dirs.sh",
         "patchSetId": 1
@@ -67,6 +119,32 @@
         "id": 1493702
       },
       "writtenOn": "2021-03-11T22:37:29Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 31,
+        "startChar": 49,
+        "endLine": 31,
+        "endChar": 54
+      },
+      "revId": "2a8408b5118d4138e5f488e0118c7fc4d479bb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008908551",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2753454?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d9d9ba74_22fe55cc",
+        "filename": "infra/update_inclusive_language_presubmit_exempt_dirs.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-03-11T22:38:19Z",
       "side": 1,
       "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
       "range": {
