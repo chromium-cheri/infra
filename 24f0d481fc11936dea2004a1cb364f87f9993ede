@@ -182,6 +182,29 @@
       },
       "revId": "24f0d481fc11936dea2004a1cb364f87f9993ede",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27dd813b_cf7d256e",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2021-03-11T20:08:25Z",
+      "side": 1,
+      "message": "I agree with Amin that it\u0027s a bit strange to just wait for an arbitrary duration and assume that\u0027s enough for all to be well.\n\nPlease at least leave a more detailed comment above the time.Sleep saying why this is an appropriate way to do it. This is something that will otherwise lead to many people scratching their heads in the future.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 28
+      },
+      "revId": "24f0d481fc11936dea2004a1cb364f87f9993ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
