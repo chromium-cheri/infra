@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f53eafd4_e6e314b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-11T18:13:05Z",
+      "side": 1,
+      "message": "Almost all the comments turned out optional, so LGTM :)",
+      "revId": "ff322398ea00f64630c960010f58ad7e502dba61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec2c5312_31300d9f",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-11T18:13:05Z",
+      "side": 1,
+      "message": "Since this tests gerritChangeToURL, I think it should be called TestGerritChangeToURL",
+      "revId": "ff322398ea00f64630c960010f58ad7e502dba61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3efebef_3e3ab41d",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-11T18:13:05Z",
+      "side": 1,
+      "message": "Optional: Why not just validate the actual output directly instead of making sure that it ends with something specific? That would make it clear what formats the application code supports without having to require people to grok that code.\n\nI agree that hard-coding the expected URL in the test is making it closer to a change-detector test (which are usually not very ideal), but I think that checking that the output ends with \"/1\" is within the same order of magnitude of \"change-detector-ness\" so it\u0027s not much worse than what already exists.\n\n(Note that if you can just directly compare the data, then this can turn into a very straightforward table-driven test, since this is just a simple input/output verification: https://play.golang.org/p/GBF2Q89gpkO)",
+      "revId": "ff322398ea00f64630c960010f58ad7e502dba61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5307104d_dd0aa38c",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-11T18:13:05Z",
+      "side": 1,
+      "message": "I spend about 20 minutes trying to figure out why this test case didn\u0027t fail: you are setting \u0027c.Patchset\u0027 to 1 above, and I couldn\u0027t see why it was not also one here.\n\nTurns out goconvey does some super crazy acrobatics and the func closure you are passing to it might execute *multiple times*. That\u0027s pretty darn confusing if you ask me, and I can see some weird edge cases here. I guess that\u0027s good to keep in mind.",
+      "revId": "ff322398ea00f64630c960010f58ad7e502dba61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "401fabcd_2ab6f6d2",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-11T18:13:05Z",
+      "side": 1,
+      "message": "In my experience, using a mutable style in unit tests is a recipe for silently being incorrect due to some nuanced mistake, so I\u0027d personally just duplicate the input data for each test case so that it\u0027s super obvious what the input is for the test. See this tott which claims that duplication of test data in tests is better than using abstractions or other strategies to achieve don\u0027t-repeat-yourself style in tests: http://go/tott/598\n\nFeel free to leave it if you like it this way instead. (IMO this is the perfect situation for a table-driven test, since these are very simple input/output pairs and is absolutely a unit test rather than integration: https://play.golang.org/p/1Uat-fZXUIL)",
+      "revId": "ff322398ea00f64630c960010f58ad7e502dba61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bea9e6b9_b64f449c",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-11T18:13:05Z",
+      "side": 1,
+      "message": "I think it would be useful in debugging the test to print out the URL value that was returned by gerritChangeToURL. Just saying that there was a nil error but not giving other output leaves a bit to be desired from the perspective of \"how to I debug this error?\" Ditto for all these \"error\" test cases.\n\nFeel free to leave it out if you disagree.",
+      "revId": "ff322398ea00f64630c960010f58ad7e502dba61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
