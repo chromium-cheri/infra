@@ -154,6 +154,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0e5fcf7_dc17b7e7",
+        "filename": "stats-ui/sql/cq_builder_metrics/cq_builder_metrics_week.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2021-03-11T00:44:08Z",
+      "side": 1,
+      "message": "Is that possible to use parameterized queries here? As we are scheduling them via golang, we can place parameter into them. I am not sure, but just FYI.\n\nhttps://cloud.google.com/bigquery/docs/parameterized-queries#go_3",
+      "range": {
+        "startLine": 37,
+        "startChar": 47,
+        "endLine": 37,
+        "endChar": 61
+      },
+      "revId": "972d88ae358ecc9dfaeab5948d5fef5d861d2818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5b65fff_9eb7a59c",
