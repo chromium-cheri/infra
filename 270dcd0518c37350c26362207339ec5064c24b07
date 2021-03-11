@@ -52,6 +52,24 @@
       "parentUuid": "424ce544_3423f9b3",
       "revId": "270dcd0518c37350c26362207339ec5064c24b07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0243df29_0af13d94",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-11T22:04:22Z",
+      "side": 1,
+      "message": "okay, two things (+1)\n\n1.  I remember why we have registerConnToClose, it\u0027s to tie the cancellation context to conn.Close.  That way we can easily propagate the closing of the tunnel to all of the connections belonging to it.  The net package API is otherwise entirely synchronous so there would be no way to interrupt it.  We should add a comment since it\u0027s clearly not obvious why we did it like that.\n\n2. I think the way to solve the problem correctly is using the TCPConn.CloseRead, CloseWrite methods.\n\n3. We aren\u0027t handling UDP port forwards.  We should check what type of connection the incoming request is and copy it.",
+      "parentUuid": "5017bba6_ee935163",
+      "revId": "270dcd0518c37350c26362207339ec5064c24b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
