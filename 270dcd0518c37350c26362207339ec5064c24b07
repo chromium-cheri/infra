@@ -34,6 +34,24 @@
       "parentUuid": "5741a3f3_8879a37a",
       "revId": "270dcd0518c37350c26362207339ec5064c24b07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5017bba6_ee935163",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-11T19:29:29Z",
+      "side": 1,
+      "message": "Actually, I don\u0027t understand this problem as well 😊\nHowever, the problem is there. A easy way to reproduce it is run the integration test of FakeOmaha API. You will find the curl command we run will always timeout. It shouldn\u0027t be a problem of curl because I also tested with `update_engine_client --update` which still works but take much longer (each http request takes 180+ seconds which should be finished immediately. The update can be finished because, I guess, internally update_engine_client can handle bad networking).\n\nSo far my understanding is:\n1. we set up two connections (local (tcp conn) and remote (ssh conn))\n2. client (on remote end) sends request -\u003e remote conn -\u003e local conn -\u003e server (on local end)\n3. since the client need to read from the connection, so it cannot close it now.\n4. server responds and close the local connection. Thus the io.Copy in L106 exit (there\u0027s a bug of the code that lConn and rConn should swap).\n5. However, somehow the io.Copy in L102 cannot exit. So the client stuck.\n\nThus, we need to at least close remote conn(i.e. client side) to exit the goroutine.\n\nI think it\u0027s safe to close the remote conn(client side) even we may lost some data because the server has closed server side connection, which means the server won\u0027t do anything more regardless the client sending more data or not.",
+      "parentUuid": "424ce544_3423f9b3",
+      "revId": "270dcd0518c37350c26362207339ec5064c24b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
