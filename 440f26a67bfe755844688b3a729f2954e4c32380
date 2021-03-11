@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008904985",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2750864?revision\u003d5",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7fd7cde1_77034cad",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-03-11T21:01:14Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "440f26a67bfe755844688b3a729f2954e4c32380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
