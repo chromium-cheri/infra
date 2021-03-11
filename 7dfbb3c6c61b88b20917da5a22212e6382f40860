@@ -1,0 +1,82 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008873150",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2751546?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6258ef34_0ba09a3a",
+        "filename": "go/src/infra/cros/lab_inventory/deviceconfig/test_device_config_v2.jsonproto",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-03-11T02:26:17Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 42,
+        "startChar": 22,
+        "endLine": 42,
+        "endChar": 185
+      },
+      "revId": "7dfbb3c6c61b88b20917da5a22212e6382f40860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008873150",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2751546?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a99d699e_4d050840",
+        "filename": "go/src/infra/cros/lab_inventory/deviceconfig/test_device_config_v2.jsonproto",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-03-11T02:26:17Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 51,
+        "startChar": 22,
+        "endLine": 51,
+        "endChar": 185
+      },
+      "revId": "7dfbb3c6c61b88b20917da5a22212e6382f40860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008873150",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2751546?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ed9f3031_7d5446cc",
+        "filename": "go/src/infra/cros/lab_inventory/deviceconfig/test_device_config_v2.jsonproto",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-03-11T02:26:17Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 60,
+        "startChar": 22,
+        "endLine": 60,
+        "endChar": 185
+      },
+      "revId": "7dfbb3c6c61b88b20917da5a22212e6382f40860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
